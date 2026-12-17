@@ -56,7 +56,7 @@ The KCNA questions follow the domains in force since November 2025: Kubernetes F
 
 ## Run it locally
 
-You need [Node.js](https://nodejs.org) 22 or later.
+You need [Node.js](https://nodejs.org) 26 or later.
 
 ```sh
 git clone https://github.com/user-cube/seatrials.git
