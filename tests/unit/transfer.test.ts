@@ -4,7 +4,7 @@ import { exportText, importText } from '../../src/lib/transfer';
 import type { Progress } from '../../src/lib/types';
 import { bank, emptyProgress, exam } from './data';
 
-const progress: Progress = { stage: 'test', studied: { storage: true }, answers: { 'mock1-01': true, 'practice-05': false }, mistakes: { 'practice-05': '', 'mock1-02': '2026-12-15' }, steps: { mock1: true }, tries: [{ kind: 'mock1', right: 50, of: 60, at: 1797400000000, fresh: 60, freshRight: 50 }], date: '2026-12-21' };
+const progress: Progress = { stage: 'test', studied: { storage: true, security: false }, answers: { 'mock1-01': true, 'practice-05': false }, mistakes: { 'practice-05': '', 'mock1-02': '2026-12-15' }, steps: { mock1: true }, tries: [{ kind: 'mock1', right: 50, of: 60, at: 1797400000000, fresh: 60, freshRight: 50 }], date: '2026-12-21' };
 
 test('an import gives back what was exported, with the mock in progress', () => {
   const saved = { progress, run: newRun(exam, bank, emptyProgress(), 'mock2', '2026-12-16') };

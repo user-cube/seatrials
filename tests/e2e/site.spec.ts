@@ -38,6 +38,7 @@ test('those still studying get sources before mocks', async ({ page }) => {
   await page.getByLabel('Still studying').check();
   await expect(page.locator('#study .sources a').first()).toHaveAttribute('href', /^https:/);
   await expect(page.locator('#plan')).toHaveCount(0);
+  await expect(page.locator('#study .score').first()).toHaveText('0 of 8 questions answered');
   for (const box of await page.locator('#study input').all()) await box.check();
   await expect(page.locator('#study')).toContainText('13 of 13 topics studied');
   await page.reload();

@@ -1,6 +1,7 @@
 <script lang="ts">
   // Asks where the person is. Those still studying get the sources and a list of topics; those ready to test get the review steps.
   import { app } from '../lib/app.svelte';
+  import { isStudied, topicScore } from '../lib/engine';
   import { adviceFor, daysLeft, isReview, STEPS, type Step } from '../lib/plan';
   import type { Stage } from '../lib/types';
   import { pct, topicName } from '../lib/util';
@@ -9,7 +10,9 @@
   let { onlast }: { onlast: () => void } = $props();
   const stages: Stage[] = ['study', 'test'];
   const topics = $derived(app.current.domains.flatMap(d => d.topics));
-  const studied = $derived(topics.filter(t => app.progress.studied[t]).length);
+  const done = $derived(Object.fromEntries(topics.map(t => [t, isStudied(app.bank, app.progress, t)])));
+  const score = $derived(Object.fromEntries(topics.map(t => [t, topicScore(app.bank, app.progress, t)])));
+  const studied = $derived(topics.filter(t => done[t]).length);
   const days = $derived(daysLeft(app.progress.date));
   const lastTry = $derived(app.lastNew), last = $derived(lastTry && pct(lastTry.right, lastTry.of));
   const advice = $derived(app.stage ? adviceFor(app.stage, days, last) : null);
@@ -39,8 +42,8 @@
       <div class="groups">{#each app.current.domains as d (d.id)}
         <div class="group" style:--c={app.colourOf(d.id)}><h3>{d.name} <small>{d.weight}%</small></h3>
           {#each d.topics as topic (topic)}
-            <div class="item" class:done={app.progress.studied[topic]}>
-              <div><label><input type="checkbox" id="studied-{topic}" checked={!!app.progress.studied[topic]} onchange={e => app.setStudied(topic, e.currentTarget.checked)}><b>{topicName(topic)}</b></label><Sources {topic} /></div>
+            <div class="item" class:done={done[topic]}>
+              <div><label><input type="checkbox" id="studied-{topic}" checked={done[topic]} onchange={e => app.setStudied(topic, e.currentTarget.checked)}><b>{topicName(topic)}</b></label><span class="score">{app.t.topicq(score[topic].answered, score[topic].total, score[topic].right)}</span><Sources {topic} /></div>
               <button data-go={topic} onclick={() => app.begin(topic)}>{app.t.practice}</button>
             </div>
           {/each}
