@@ -48,7 +48,8 @@ test('verifies, corrects and takes back', async ({ page, context }) => {
   // Verified, then changed: the verification goes
   await page.getByLabel('Show').selectOption('All');
   await verify.click();
-  await expect.poll(() => question(id).reviewedBy).toEqual(['octocat']);
+  await expect(page.locator('#msg')).toHaveText('kcna/mock1-01 verified.'); // the page draws the form again before this, which would undo what we write
+  expect(question(id).reviewedBy).toEqual(['octocat']);
   await page.locator('#expen').fill('A better explanation.');
   await page.locator('#save').click();
   await expect(page.locator('#msg')).toHaveText('kcna/mock1-01 saved.');
