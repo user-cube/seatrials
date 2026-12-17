@@ -1,7 +1,6 @@
 {
   "name": "seatrials",
   "private": true,
-  "version": "1.0.0",
   "description": "Free, open source practice exams for cloud native certifications",
   "license": "MIT",
   "type": "module",

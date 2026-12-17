@@ -1,0 +1,6 @@
+# "Report a problem" in the site opens a blank issue that is already filled in, so blank issues must stay on.
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/user-cube/seatrials/security/policy
+    about: Please report it in private

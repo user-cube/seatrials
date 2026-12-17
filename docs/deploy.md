@@ -1,0 +1,29 @@
+# Deploy
+
+The build writes static files to `dist/`, so any static host works. Choose one address and keep it: progress is saved in the browser for each address, so people who move to a new one have to export and import it.
+
+## Set your addresses
+
+If you publish your own copy, change `src/config.ts` first:
+
+- `SITE` is the published site. Shared links need it for their picture.
+- `REPO` is the repository. It gets the problem reports as issues.
+
+## Cloudflare Pages (recommended)
+
+1. Connect the repository.
+2. Set the build command to `npm run build` and the output directory to `dist`.
+3. Add your domain under Custom domains.
+
+Security headers are in `public/_headers`.
+
+## GitHub Pages
+
+1. Choose "GitHub Actions" in Settings > Pages.
+2. Run the workflow "Publish to GitHub Pages" in the Actions tab.
+
+The security headers do not apply there.
+
+## Addresses of the pages
+
+Each page has its own address, title and picture, so people can share only what they want: `/` to choose an exam, `/kcna`, `/kcna-mocks`, `/kcna-topics`, `/kcna-reference` and `/kcna-exam`. The build writes one HTML file for each, and a `sitemap.xml`: see `scripts/pages.ts`.
