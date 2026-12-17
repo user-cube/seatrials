@@ -4,9 +4,9 @@ const en = {
   name: 'English',
   // x is the short name of the exam, such as KCNA
   ttl: (x: string) => `Test what you know for the ${x}`,
-  stageh: 'How far along are you?', stages: { study: ['Still studying', 'Start with the subject. Mark the topics as you study them, and test yourself on each one.'], test: ['I have studied', 'Check what you know with a mock, and review only what you get wrong.'] },
+  stageh: 'How far along are you?', stages: { study: ['Still studying', 'Start with the subject. Mark the topics as you study them, and test yourself on each one. A topic is marked for you once you answer all its questions.'], test: ['I have studied', 'Check what you know with a mock, and review only what you get wrong.'] },
   stagebtn: { study: 'I am still studying', test: 'Test what I know' }, tostudy: 'See what to study', alldone: 'All done, test what I know',
-  honest: 'This site tests and reviews. It does not replace studying the subject.', studied: (n: number, all: number) => `${n} of ${all} topics studied`, sources: 'Official sources', read: 'Read',
+  honest: 'This site tests and reviews. It does not replace studying the subject.', studied: (n: number, all: number) => `${n} of ${all} topics studied`, topicq: (n: number, all: number, right: number) => `${n} of ${all} questions answered${n ? `, ${right} right` : ''}`, sources: 'Official sources', read: 'Read',
   plan: { mock1: ['Mock 1', 'Timed and without notes, to see where you stand.'], review1: ['Review what you missed', 'Read the sources for your weakest topics, then practice them.'], mock2: ['Mock 2', 'New questions, to see if the review worked.'], review2: ['Review again', 'Only what you still get wrong.'], mix: ['Final mock', 'Starts with the questions you missed. It is for review, not to measure.'], last: ['Before the exam', 'Reread "Easy to mix up" and check the rules on the Exam page.'] },
   advice: {
     today: () => 'Your exam is today. Only reread what you tend to mix up. Good luck.',
@@ -66,9 +66,9 @@ export type InterfaceText = typeof en;
 const pt: InterfaceText = {
   name: 'Português',
   ttl: (x: string) => `Testa o que sabes para o ${x}`,
-  stageh: 'Em que ponto estás?', stages: { study: ['Ainda estou a estudar', 'Começa pela matéria. Marca os temas à medida que os estudas e testa-te em cada um.'], test: ['Já estudei a matéria', 'Confirma o que sabes com um mock e revê só o que falhares.'] },
+  stageh: 'Em que ponto estás?', stages: { study: ['Ainda estou a estudar', 'Começa pela matéria. Marca os temas à medida que os estudas e testa-te em cada um. Um tema fica marcado quando respondes a todas as suas perguntas.'], test: ['Já estudei a matéria', 'Confirma o que sabes com um mock e revê só o que falhares.'] },
   stagebtn: { study: 'Ainda estou a estudar', test: 'Testar o que sei' }, tostudy: 'Ver o que estudar', alldone: 'Já está tudo, quero testar-me',
-  honest: 'Este site serve para testar e rever. Não substitui o estudo da matéria.', studied: (n: number, all: number) => `${n} de ${all} temas estudados`, sources: 'Fontes oficiais', read: 'Ler',
+  honest: 'Este site serve para testar e rever. Não substitui o estudo da matéria.', studied: (n: number, all: number) => `${n} de ${all} temas estudados`, topicq: (n: number, all: number, right: number) => `${n} de ${all} perguntas respondidas${n ? `, ${right} certas` : ''}`, sources: 'Fontes oficiais', read: 'Ler',
   plan: { mock1: ['Mock 1', 'Cronometrado e sem notas, para veres em que ponto estás.'], review1: ['Rever o que falhaste', 'Lê as fontes dos temas mais fracos e depois treina-os.'], mock2: ['Mock 2', 'Perguntas novas, para veres se a revisão resultou.'], review2: ['Rever outra vez', 'Só o que ainda falhas.'], mix: ['Mock final', 'Começa pelas perguntas que erraste. Serve para rever, não para medir.'], last: ['Antes do exame', 'Relê o "Fácil de confundir" e confirma as regras na página Exame.'] },
   advice: {
     today: () => 'O teu exame é hoje. Relê só o que costumas confundir. Boa sorte.',

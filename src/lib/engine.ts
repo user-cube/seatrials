@@ -13,6 +13,17 @@ export function record(progress: Progress, id: string, right: boolean, day: stri
   else if (progress.mistakes[id] === '') progress.mistakes[id] = day;
   else if (progress.mistakes[id] && progress.mistakes[id] !== day) delete progress.mistakes[id];
 }
+/** The practice questions of a topic: how many there are, how many were answered, and how many of those were right. */
+export function topicScore(bank: Bank, progress: Progress, topic: string) {
+  const ids = Object.keys(bank).filter(id => bank[id].set === 'practice' && bank[id].topic === topic), seen = ids.filter(id => id in progress.answers);
+  return { total: ids.length, answered: seen.length, right: seen.filter(id => progress.answers[id]).length };
+}
+/** A topic is studied when the person marks it, or when they have answered all its practice questions. A box they uncheck stays unchecked. */
+export function isStudied(bank: Bank, progress: Progress, topic: string) {
+  if (typeof progress.studied[topic] === 'boolean') return progress.studied[topic];
+  const s = topicScore(bank, progress, topic);
+  return s.total > 0 && s.answered === s.total;
+}
 /** Mistakes to practice now, and those already right today, which come back another day. */
 export function mistakes(bank: Bank, progress: Progress, day: string) {
   const all = Object.keys(bank).filter(id => id in progress.mistakes);

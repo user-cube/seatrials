@@ -57,7 +57,7 @@ export interface Progress {
   answers: Record<string, boolean>;
   /** Where the person is: still studying, or ready to test. Empty until they say. */
   stage: Stage | '';
-  /** topics they have marked as studied */
+  /** topics they have checked (true) or unchecked (false) by hand. A topic with neither follows its practice questions. */
   studied: Record<string, boolean>;
   /** Questions to fix -> '' until answered right, then the day (YYYY-MM-DD) of the first right answer. A second one on another day clears it. */
   mistakes: Record<string, string>;

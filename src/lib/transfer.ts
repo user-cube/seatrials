@@ -31,7 +31,7 @@ export function importText(exam: Exam, bank: Bank, text: string): Import {
     saved: {
       progress: complete({
         stage: d.stage === 'study' || d.stage === 'test' ? d.stage : '',
-        studied: Object.fromEntries(topics.filter(t => studied[t] === true).map(t => [t, true])),
+        studied: Object.fromEntries(topics.filter(t => typeof studied[t] === 'boolean').map(t => [t, studied[t] as boolean])),
         answers: Object.fromEntries(Object.entries(d.answers).filter((e): e is [string, boolean] => Object.hasOwn(bank, e[0]) && typeof e[1] === 'boolean')),
         steps: Object.fromEntries(STEPS.filter(s => steps[s] === true).map(s => [s, true])),
         tries: d.tries.filter(t => isObject(t) && typeof t.kind === 'string' && isMock(exam, t.kind) && isInt(t.of, 1, 500) && isInt(t.right, 0, t.of) && isInt(t.at, 0, 8e15))

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { applyResult, isNew, lastNew, mistakes, newRun, pick, record, weakTopics } from '../../src/lib/engine';
+import { applyResult, isNew, isStudied, lastNew, mistakes, newRun, pick, record, topicScore, weakTopics } from '../../src/lib/engine';
 import { bank, emptyProgress, exam } from './data';
 
 const DAY = '2026-12-16';
@@ -67,4 +67,17 @@ test('older scores: only the first time in each mock was new', () => {
   const t = (kind: string, right: number) => ({ kind, right, of: 60, at: 1 });
   expect(lastNew([t('mock1', 40), t('mock1', 59), t('mix', 60)])).toMatchObject({ right: 40 });
   expect(lastNew([t('mix', 60)])).toBeUndefined();
+});
+test('a topic is studied once all its practice questions are answered, unless it was unchecked by hand', () => {
+  const p = emptyProgress(), ids = pick(exam, bank, p, 'storage', DAY);
+  expect(topicScore(bank, p, 'storage')).toEqual({ total: ids.length, answered: 0, right: 0 });
+  ids.slice(1).forEach((id, i) => record(p, id, i > 0, DAY));
+  expect(isStudied(bank, p, 'storage')).toBe(false);
+  record(p, ids[0], true, DAY);
+  expect(topicScore(bank, p, 'storage')).toEqual({ total: ids.length, answered: ids.length, right: ids.length - 1 });
+  expect(isStudied(bank, p, 'storage')).toBe(true);
+  p.studied.storage = false;
+  expect(isStudied(bank, p, 'storage')).toBe(false);
+  p.studied.security = true;
+  expect(isStudied(bank, p, 'security')).toBe(true);
 });
