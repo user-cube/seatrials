@@ -1,0 +1,174 @@
+// The state of the site and everything that changes it. Components read "app" and call its methods.
+import * as engine from './engine';
+import { stageOf } from './plan';
+import { emptyProgress, load, loadProgress, loadSettings, put } from './storage';
+import { TEXT } from './text';
+import { readRun, type Saved } from './transfer';
+import type { Bank, ByLang, Exam, ExamEntry, Lang, Page, Progress, Question, QuestionFile, Reference, Run, Stage, Text } from './types';
+import { isoDay, topicName } from './util';
+
+const PAGES: Page[] = ['home', 'mocks', 'topics', 'reference', 'exam'];
+/** Each page has its own address. The "hash" mode (vite build --mode hash) is for places that only serve index.html. */
+const PATHS = import.meta.env.MODE !== 'hash';
+const COLOURS = 6; // --p0 to --p5 in app.css
+const json = async <T>(path: string): Promise<T> => {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error(`${r.status} ${path}`);
+  return r.json();
+};
+export const colour = (index: number) => `var(--p${index % COLOURS})`;
+
+class App {
+  settings = $state(loadSettings());
+  exams = $state.raw<ExamEntry[]>([]);
+  /** What is on screen. "loading" until we know which exam to open. */
+  view = $state<Page | 'loading' | 'quiz' | 'result'>('loading');
+  failed = $state(false);
+
+  // The open exam, its questions and the progress in it.
+  exam = $state.raw<Exam | null>(null);
+  bank = $state.raw<Bank>({});
+  reference = $state.raw<Reference | null>(null);
+  progress = $state<Progress>(emptyProgress());
+  run = $state<Run | null>(null);
+  result = $state.raw<Run | null>(null);
+  reporting = $state.raw<Question | null>(null);
+  pdfOpen = $state(false);
+  /** What the person asked to start while a mock with answers is paused, until they confirm. */
+  replacing = $state<string | null>(null);
+
+  /** Interface text plus the text of the open exam, in the chosen language. */
+  t = $derived(this.#texts(this.settings.lang));
+  /** Mock exams are fully in English, like the real one. Practice keeps the chosen language around the English questions. */
+  quizText = $derived(this.run?.exam ? this.#texts('en') : this.t);
+  ids = $derived(Object.keys(this.bank));
+  stage = $derived(stageOf(this.progress));
+  /** Today, read again whenever a page opens. */
+  day = $state(isoDay(new Date()));
+  mistakes = $derived(engine.mistakes(this.bank, this.progress, this.day));
+  /** The last mock with new questions: the only kind of score we give advice on. */
+  lastNew = $derived(engine.lastNew(this.progress.tries));
+
+  #texts(lang: Lang): Text {
+    const own = this.exam?.text;
+    return { ...(TEXT[lang] ?? TEXT.en), ...(own?.[lang] ?? own?.en) } as Text;
+  }
+
+  /** The open exam, for components that are only shown when there is one. */
+  get current(): Exam { if (!this.exam) throw new Error('No exam is open'); return this.exam; }
+  colourOf(domain: string) { return colour(this.current.domains.findIndex(d => d.id === domain)); }
+  say(text: ByLang) { return text[this.settings.lang] ?? text.en; }
+  explain(q: Question) { return this.say(q.explanation); }
+
+  /** Why a wrong option is wrong, when we have something to say about it. */
+  whyNot(q: Question, option: number | null) { const note = option ? q.whyNot?.[q.options[option]] : undefined; return note && this.say(note); }
+
+  /** The name of a mock, domain or topic. */
+  nameOf(kind: string): string {
+    if (kind === 'err') return this.t.err;
+    if (this.t.mocks[kind]) return this.t.mocks[kind][0].split(':')[0];
+    return this.current.domains.find(d => d.id === kind)?.name ?? topicName(kind);
+  }
+
+  // --- Saving
+  saveProgress() { put('cm.state.' + this.current.id, this.progress); }
+  saveRun() { put('cm.run.' + this.current.id, this.run); }
+  setLang(lang: Lang) { this.settings.lang = lang; put('cm.settings', this.settings); }
+  setDate(date: string) { this.progress.date = date; this.saveProgress(); }
+  setStage(stage: Stage) { this.progress.stage = stage; this.saveProgress(); }
+  setStudied(topic: string, done: boolean) { this.progress.studied[topic] = done; this.saveProgress(); }
+  setStep(step: string, done: boolean) { this.progress.steps[step] = done; this.saveProgress(); }
+
+  // --- Addresses: ./ to choose an exam, then /kcna, /kcna-mocks, /kcna-topics, /kcna-reference and /kcna-exam
+  /** The address of a page, of the open exam unless you name another. */
+  address(page: Page, exam = this.exam?.id) {
+    const name = page === 'exams' ? '' : `${exam}${page === 'home' ? '' : '-' + page}`;
+    return PATHS ? name || './' : '#' + name;
+  }
+  #where(): { page: Page; exam?: string } {
+    const name = PATHS ? location.pathname.split('/').pop()!.replace(/\.html$/, '') : location.hash.slice(1), [id, page = 'home'] = name.split('-');
+    return this.exams.some(e => e.id === id && !e.soon) ? { exam: id, page: PAGES.includes(page as Page) ? (page as Page) : 'home' } : { page: 'exams' };
+  }
+  /** Links inside the site change the page without loading it again. */
+  #follow(e: MouseEvent) {
+    const link = (e.target as Element).closest?.('a');
+    if (!link || link.target || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const here = new URL('./', location.href), to = link.href;
+    if (!to.startsWith(here.href) || !/^[a-z0-9-]*$/.test(to.slice(here.href.length))) return;
+    e.preventDefault(); this.#visit(to);
+  }
+  #visit(address: string) { if (new URL(address, location.href).href !== location.href) history.pushState(null, '', address); this.route(); }
+  async start() {
+    try { this.exams = await json<ExamEntry[]>('exams/index.json'); } catch { this.failed = true; this.view = 'exams'; return; }
+    addEventListener(PATHS ? 'popstate' : 'hashchange', () => this.route());
+    if (PATHS) document.addEventListener('click', e => this.#follow(e));
+    await this.route();
+  }
+  async route() {
+    this.#pause();
+    const to = this.#where();
+    if (to.exam && to.exam !== this.exam?.id) {
+      try { await this.#open(to.exam); } catch { this.failed = true; this.view = 'exams'; return; }
+    }
+    this.#show(to.page);
+  }
+  go(page: Page) {
+    const address = this.address(page);
+    if (PATHS) this.#visit(address); else if (location.hash === address) this.route(); else location.hash = address;
+  }
+  #show(view: typeof this.view) { this.day = isoDay(new Date()); this.replacing = null; this.view = view; scrollTo(0, 0); }
+  async #open(id: string) {
+    const exam = await json<Exam>(`exams/${id}/exam.json`);
+    const [reference, ...lists] = await Promise.all([json<Reference>(`exams/${id}/reference.json`), ...exam.domains.map(d => json<QuestionFile[]>(`exams/${id}/${d.file}.json`))]);
+    const bank: Bank = {};
+    exam.domains.forEach((d, i) => { for (const q of lists[i]) bank[q.id] = { ...q, domain: d.id, options: [q.correct, ...q.wrong] }; });
+    this.exam = exam; this.bank = bank; this.reference = reference; this.result = null;
+    this.progress = loadProgress(id); this.run = readRun(exam, bank, load('cm.run.' + id));
+  }
+
+  // --- Mocks and practice
+  #last = 0; // when the clock was last read
+  /** Starts a mock or practice. It takes the place of the saved one, so a mock with answers needs a confirmation first. */
+  begin(kind: string, confirmed = false) {
+    if (!confirmed && this.run?.exam && this.run.picked.some(p => p !== null)) { this.replacing = kind; return; }
+    this.run = engine.newRun(this.current, this.bank, this.progress, kind, this.day); this.resume();
+  }
+  resume() { this.#last = Date.now(); this.saveRun(); this.#show('quiz'); }
+  /** Takes the time since the last call from the clock and adds it to the question on screen. Returns false when time is up. */
+  elapse(): boolean {
+    const run = this.run, now = Date.now(), d = now - this.#last;
+    this.#last = now;
+    if (!run?.exam) return true;
+    run.ms -= d; if (run.spent) run.spent[run.at] += d;
+    if (run.ms > 0) return true;
+    this.finish(); return false;
+  }
+  /** Leaving a running mock, by a button, a link or the browser's Back button, stops its clock. */
+  #pause() { if (this.view === 'quiz' && this.run && this.elapse()) this.saveRun(); }
+  moveTo(i: number) {
+    if (!this.elapse() || !this.run) return;
+    this.run.at = Math.max(0, Math.min(this.run.ids.length - 1, i)); this.saveRun(); scrollTo(0, 0);
+  }
+  answer(option: number) {
+    const run = this.run; if (!run) return;
+    run.picked[run.at] = option;
+    if (!run.exam) { engine.record(this.progress, run.ids[run.at], option === 0, isoDay(new Date())); this.saveProgress(); }
+    this.saveRun();
+  }
+  flag() { const run = this.run; if (run) { run.flags[run.at] = !run.flags[run.at]; this.saveRun(); } }
+  finish() {
+    if (!this.run) return;
+    if (this.run.exam && this.run.ms > 0) { const d = Date.now() - this.#last; this.run.ms -= d; if (this.run.spent) this.run.spent[this.run.at] += d; }
+    const run = $state.snapshot(this.run);
+    this.run = null; this.saveRun();
+    this.progress = engine.applyResult($state.snapshot(this.progress), run, Date.now(), isoDay(new Date())); this.saveProgress();
+    this.result = run; this.#show('result');
+  }
+
+  // --- Moving and deleting progress
+  get saved(): Saved { return { progress: $state.snapshot(this.progress), run: $state.snapshot(this.run) }; }
+  restore({ progress, run }: Saved) { this.progress = progress; this.run = run; this.saveProgress(); this.saveRun(); }
+  wipe() { this.restore({ progress: emptyProgress(), run: null }); this.go('home'); }
+}
+
+export const app = new App();

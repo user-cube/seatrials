@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Review questions</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a30);--up:light-dark(#eaf4fd,#162a4a);--line:light-dark(#8aa5c0,#5d7ba6);--ink:light-dark(#0b2345,#f4f9ff);--soft:light-dark(#47607f,#b3c7e2);--act:light-dark(#0f55b8,#8fd3ff);--onact:light-dark(#fff,#0b1d3c);--good:light-dark(#d5efe4,#17493f);--bad:light-dark(#b81f35,#ff97a1)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--up);padding:14px 20px}.in{max-width:1100px;margin:auto}main.in{padding:20px;max-width:1140px}
+h1{font-size:22px;margin:0 0 10px}h2{font-size:17px;margin:26px 0 8px}p{margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}label{display:grid;gap:4px;align-content:start;font-weight:600;font-size:14px}
+input,select,textarea,button{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}textarea{resize:vertical;field-sizing:content;min-height:44px}
+button{width:auto;min-height:44px;padding:8px 16px;font-weight:600;cursor:pointer}button.go{background:var(--act);color:var(--onact);border-color:var(--act)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}a{color:var(--act)}
+.two{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.opt{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;display:grid;gap:10px}.opt.right{background:var(--good)}
+#bar{height:8px;background:var(--bg);border-radius:8px;overflow:hidden;margin-top:12px}#bar i{display:block;height:100%;background:var(--act)}
+#foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;margin-top:20px}#msg{min-height:24px;margin:8px 0 0}#msg.bad{color:var(--bad);font-weight:600}.soft{color:var(--soft)}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="in"><h1 data-t="title"></h1>
+<div class="row"><label><span data-t="user"></span><input id="user" autocomplete="off" spellcheck="false"></label><label><span data-t="show"></span><select id="state"></select></label><label><span data-t="where"></span><select id="place"></select></label><label><span data-t="find"></span><input id="find" type="search"></label><label><span data-t="language"></span><select id="ui"><option value="en">English</option><option value="pt">Português</option></select></label></div>
+<p id="count" class="soft" style="margin:12px 0 0"></p><div id="bar"><i></i></div></div></header>
+<main class="in"><p id="none" hidden></p><form id="form" hidden>
+<p id="meta" class="soft"></p>
+<label><span data-t="question"></span><textarea id="question" rows="2" lang="en"></textarea></label>
+<h2 data-t="answers"></h2><div id="answers"></div>
+<h2 data-t="explanation"></h2><div id="explanation" class="two"></div>
+<h2 data-t="source"></h2><div class="row"><label style="flex:1 1 320px"><span data-t="address"></span><input id="source" type="url"></label><button type="button" id="open" data-t="open"></button></div>
+<div id="foot"><div class="row"><button type="button" id="prev" data-t="prev"></button><button type="button" id="verify" class="go"></button><button type="button" id="save" data-t="save"></button><button type="button" id="next" data-t="next"></button></div><p id="msg" role="status"></p></div>
+</form></main>
+<script>
+'use strict';
+const TEXT = {
+  en: { title: 'Review questions', user: 'Your GitHub user name', show: 'Show', where: 'Where', find: 'Search', language: 'Language', question: 'Question', answers: 'Answers', explanation: 'Why the correct answer is right', source: 'Source', address: 'Address of the official page', open: 'Open the source', prev: 'Previous', next: 'Skip', save: 'Save changes', verify: 'Verified, next', unverify: 'Remove my verification',
+    todo: 'Not verified', mine: 'Verified by me', all: 'All', anywhere: 'All questions', right: 'Correct answer', wrong: n => `Wrong answer ${n}`, why: 'Why not? (optional)', count: (n, all, left) => `${n} of ${all} verified. ${left} in this list.`, none: 'No questions here. Change the filters above.',
+    by: w => w.length ? `Verified by ${w.join(', ')}` : 'Not verified yet', first: 'Open the source and confirm that it supports the answer. Then you can mark it as verified.', who: 'Write your GitHub user name above to mark questions as verified.', ready: 'Does the source support the answer and the explanation? Could any wrong answer also be right?', saved: id => `${id} saved.`, done: id => `${id} verified.`, undone: id => `Your verification of ${id} was removed.`, lose: 'You have changes that are not saved. Leave them?', fail: 'Could not save. Is "npm run review" still running?', again: 'Saving changes removes the verifications of other people, because they saw the old version.' },
+  pt: { title: 'Rever perguntas', user: 'O teu nome de utilizador do GitHub', show: 'Mostrar', where: 'Onde', find: 'Procurar', language: 'Idioma', question: 'Pergunta', answers: 'Respostas', explanation: 'Porque é que a resposta certa está certa', source: 'Fonte', address: 'Endereço da página oficial', open: 'Abrir a fonte', prev: 'Anterior', next: 'Saltar', save: 'Guardar alterações', verify: 'Verificada, seguinte', unverify: 'Retirar a minha verificação',
+    todo: 'Por verificar', mine: 'Verificadas por mim', all: 'Todas', anywhere: 'Todas as perguntas', right: 'Resposta certa', wrong: n => `Resposta errada ${n}`, why: 'Porque não? (opcional)', count: (n, all, left) => `${n} de ${all} verificadas. ${left} nesta lista.`, none: 'Não há perguntas aqui. Muda os filtros em cima.',
+    by: w => w.length ? `Verificada por ${w.join(', ')}` : 'Ainda não verificada', first: 'Abre a fonte e confirma que apoia a resposta. Depois já a podes marcar como verificada.', who: 'Escreve em cima o teu nome de utilizador do GitHub para marcares perguntas como verificadas.', ready: 'A fonte apoia a resposta e a explicação? Alguma resposta errada também podia estar certa?', saved: id => `${id} guardada.`, done: id => `${id} verificada.`, undone: id => `A tua verificação de ${id} foi retirada.`, lose: 'Tens alterações por guardar. Queres perdê-las?', fail: 'Não foi possível guardar. O "npm run review" ainda está a correr?', again: 'Guardar alterações retira as verificações de outras pessoas, porque elas viram a versão antiga.' },
+};
+const $ = id => document.getElementById(id), keep = (k, v) => { try { if (v === undefined) return localStorage.getItem('review.' + k) ?? ''; localStorage.setItem('review.' + k, v); } catch { return ''; } };
+let all = [], langs = [], list = [], at = 0, original = '', T, opened = new Set();
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const key = q => q.examId + '/' + q.id, user = () => $('user').value.trim().replace(/^@/, ''), isUser = u => /^[a-z\d](-?[a-z\d]){0,38}$/i.test(u);
+const mine = q => !!user() && q.reviewedBy.some(u => u.toLowerCase() === user().toLowerCase());
+const field = (label, id, value, lang, rows = 1) => el('label', {}, el('span', { textContent: label }), el('textarea', { id, rows, lang, value }));
+
+function language() {
+  const l = $('ui').value; T = TEXT[l]; document.documentElement.lang = l; document.title = T.title; keep('ui', l);
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = T[e.dataset.t];
+  const s = $('state').value || 'todo', p = $('place').value;
+  $('state').replaceChildren(...['todo', 'mine', 'all'].map(v => el('option', { value: v, textContent: T[v], selected: v === s })));
+  const places = [...new Set(all.flatMap(q => [`${q.exam}: ${q.set}`, `${q.exam}: ${q.topic}`]))].sort();
+  $('place').replaceChildren(el('option', { value: '', textContent: T.anywhere }), ...places.map(v => el('option', { value: v, textContent: v, selected: v === p })));
+}
+function filter(stay) {
+  const s = $('state').value, p = $('place').value, f = $('find').value.trim().toLowerCase();
+  list = all.filter(q => (s === 'all' || (s === 'mine' ? mine(q) : !q.reviewedBy.length)) && (!p || [`${q.exam}: ${q.set}`, `${q.exam}: ${q.topic}`].includes(p)) && (!f || JSON.stringify([q.id, q.question, q.correct, q.wrong]).toLowerCase().includes(f)));
+  const i = stay ? list.findIndex(q => key(q) === stay) : -1;
+  at = i >= 0 ? i : Math.min(at, Math.max(0, list.length - 1)); draw();
+}
+function draw() {
+  const q = list[at], n = all.filter(x => x.reviewedBy.length).length;
+  $('count').textContent = T.count(n, all.length, list.length); $('bar').firstElementChild.style.width = n / all.length * 100 + '%';
+  $('none').textContent = T.none; $('none').hidden = !!q; $('form').hidden = !q; if (!q) return;
+  $('meta').textContent = `${key(q)} · ${q.domain} · ${q.topic} · ${T.by(q.reviewedBy)}`;
+  $('question').value = q.question; $('source').value = q.source;
+  $('answers').replaceChildren(el('div', { className: 'opt right' }, field(T.right, 'correct', q.correct, 'en')),
+    ...q.wrong.map((w, i) => el('div', { className: 'opt' }, field(T.wrong(i + 1), 'wrong' + i, w, 'en'), el('div', { className: 'two' }, ...langs.map(l => field(`${T.why} ${l.toUpperCase()}`, `why${i}${l}`, q.whyNot?.[w]?.[l] ?? '', l))))));
+  $('explanation').replaceChildren(...langs.map(l => field(l.toUpperCase(), 'exp' + l, q.explanation[l] ?? '', l, 3)));
+  original = JSON.stringify(read()); state();
+}
+function read() {
+  const v = id => $(id).value.trim(), wrong = [0, 1, 2].map(i => v('wrong' + i)), whyNot = {};
+  wrong.forEach((w, i) => { const note = Object.fromEntries(langs.map(l => [l, v(`why${i}${l}`)])); if (Object.values(note).some(Boolean)) whyNot[w] = note; });
+  return { question: v('question'), correct: v('correct'), wrong, explanation: Object.fromEntries(langs.map(l => [l, v('exp' + l)])), whyNot, source: v('source') };
+}
+const changed = () => !!list[at] && JSON.stringify(read()) !== original;
+function say(text, bad) { $('msg').textContent = text; $('msg').className = bad ? 'bad' : ''; }
+function state(keepMessage) {
+  const q = list[at]; if (!q) return;
+  const c = changed(), undo = mine(q) && !c, seen = opened.has($('source').value.trim());
+  $('verify').textContent = undo ? T.unverify : T.verify; $('verify').dataset.action = undo ? 'unverify' : 'verify';
+  $('verify').disabled = !isUser(user()) || (!undo && !seen); $('save').disabled = !c; $('prev').disabled = !at; $('next').disabled = at >= list.length - 1;
+  if (!keepMessage) say(!isUser(user()) ? T.who : c && q.reviewedBy.length ? T.again : undo ? '' : seen ? T.ready : T.first);
+}
+function move(d) { if (changed() && !confirm(T.lose)) return; at = Math.max(0, Math.min(list.length - 1, at + d)); draw(); scrollTo(0, 0); }
+async function send(action) {
+  const q = list[at], id = key(q);
+  try {
+    const r = await fetch('/save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ examId: q.examId, id: q.id, action, user: user(), changes: changed() ? read() : undefined }) }), d = await r.json();
+    if (!r.ok) return say(d.problems.join('. '), true);
+    if (!d.question.whyNot) delete q.whyNot;
+    Object.assign(q, d.question);
+    if (action === 'verify') { const next = list[at + 1]; filter(next ? key(next) : ''); scrollTo(0, 0); } else filter(id);
+    say({ save: T.saved, verify: T.done, unverify: T.undone }[action](id)); // after drawing, which writes its own message
+  } catch { say(T.fail, true); }
+}
+$('open').onclick = () => { const u = $('source').value.trim(); if (!/^https:\/\//.test(u)) return; opened.add(u); window.open(u, '_blank', 'noopener'); state(); };
+$('verify').onclick = () => send($('verify').dataset.action); $('save').onclick = () => send('save'); $('prev').onclick = () => move(-1); $('next').onclick = () => move(1);
+$('form').onsubmit = e => e.preventDefault(); $('form').oninput = () => state();
+$('user').oninput = () => { keep('user', user()); if ($('state').value === 'mine') filter(); else state(); };
+for (const id of ['state', 'place', 'find']) $(id).oninput = () => { if (changed() && !confirm(T.lose)) { return; } at = 0; filter(); };
+$('ui').onchange = () => { if (changed() && !confirm(T.lose)) { $('ui').value = document.documentElement.lang; return; } language(); draw(); };
+addEventListener('beforeunload', e => { if (changed()) e.preventDefault(); });
+$('user').value = keep('user'); $('ui').value = keep('ui') || (navigator.language.startsWith('pt') ? 'pt' : 'en');
+fetch('/questions').then(r => r.json()).then(d => { all = d.questions; langs = d.langs; language(); filter(); });
+</script></body></html>

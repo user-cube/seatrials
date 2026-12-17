@@ -1,0 +1,13 @@
+[
+  {
+    "id": "kcna",
+    "name": "KCNA",
+    "title": "Kubernetes and Cloud Native Associate"
+  },
+  {
+    "id": "kcsa",
+    "name": "KCSA",
+    "title": "Kubernetes and Cloud Native Security Associate",
+    "soon": true
+  }
+]

@@ -1,0 +1,62 @@
+<script lang="ts">
+  // Asks where the person is. Those still studying get the sources and a list of topics; those ready to test get the review steps.
+  import { app } from '../lib/app.svelte';
+  import { adviceFor, daysLeft, isReview, STEPS, type Step } from '../lib/plan';
+  import type { Stage } from '../lib/types';
+  import { pct, topicName } from '../lib/util';
+  import Sources from './Sources.svelte';
+
+  let { onlast }: { onlast: () => void } = $props();
+  const stages: Stage[] = ['study', 'test'];
+  const topics = $derived(app.current.domains.flatMap(d => d.topics));
+  const studied = $derived(topics.filter(t => app.progress.studied[t]).length);
+  const days = $derived(daysLeft(app.progress.date));
+  const lastTry = $derived(app.lastNew), last = $derived(lastTry && pct(lastTry.right, lastTry.of));
+  const advice = $derived(app.stage ? adviceFor(app.stage, days, last) : null);
+  const next = $derived(STEPS.find(s => !app.progress.steps[s]));
+  const running = $derived(app.run?.kind);
+  const start = (step: Step) => (step === 'last' ? onlast() : isReview(step) ? app.begin('err') : running === step ? app.resume() : app.begin(step));
+</script>
+
+<section id="stage">
+  <h2>{app.t.stageh}</h2>
+  <div id="stages">
+    {#each stages as stage (stage)}
+      <label class:on={app.stage === stage}><input type="radio" name="stage" value={stage} checked={app.stage === stage} onchange={() => app.setStage(stage)}><span><b>{app.t.stages[stage][0]}</b>{app.t.stages[stage][1]}</span></label>
+    {/each}
+  </div>
+  <p class="soft">{app.t.honest}</p>
+
+  {#if app.stage}
+    <div class="row when"><label for="date">{app.t.datel}</label><input type="date" id="date" value={app.progress.date} onchange={e => app.setDate(e.currentTarget.value)}></div>
+    {#if advice}<p id="advice" role="status">{app.t.advice[advice](days, last ?? 0)}</p>{/if}
+  {/if}
+
+  {#if app.stage === 'study'}
+    <div id="study">
+      <h3>{app.t.sources}</h3>
+      {#each app.t.courses as [name, url, text]}<p><a href={url} target="_blank" rel="noopener">{name}</a><br>{text}</p>{/each}
+      <div class="groups">{#each app.current.domains as d (d.id)}
+        <div class="group" style:--c={app.colourOf(d.id)}><h3>{d.name} <small>{d.weight}%</small></h3>
+          {#each d.topics as topic (topic)}
+            <div class="item" class:done={app.progress.studied[topic]}>
+              <div><label><input type="checkbox" id="studied-{topic}" checked={!!app.progress.studied[topic]} onchange={e => app.setStudied(topic, e.currentTarget.checked)}><b>{topicName(topic)}</b></label><Sources {topic} /></div>
+              <button data-go={topic} onclick={() => app.begin(topic)}>{app.t.practice}</button>
+            </div>
+          {/each}
+        </div>
+      {/each}</div>
+      <div class="row end"><b>{app.t.studied(studied, topics.length)}</b>{#if studied === topics.length}<button class="go" onclick={() => app.setStage('test')}>{app.t.alldone}</button>{/if}</div>
+    </div>
+  {:else if app.stage === 'test'}
+    <h3>{app.t.planh}</h3>
+    <div id="plan">
+      {#each STEPS as step (step)}
+        <div class="item" class:now={step === next} class:done={app.progress.steps[step]}>
+          <label><input type="checkbox" id="step-{step}" checked={!!app.progress.steps[step]} onchange={e => app.setStep(step, e.currentTarget.checked)}><span><b>{app.t.plan[step][0]}</b>{app.t.plan[step][1]}</span></label>
+          <button class:go={step === next} data-go={isReview(step) ? 'err' : step} disabled={isReview(step) && !app.mistakes.due.length} onclick={() => start(step)}>{step === 'last' ? app.t.read : isReview(step) ? app.t.review : running === step ? app.t.cont : app.progress.tries.some(t => t.kind === step) ? app.t.again : app.t.start}</button>
+        </div>
+      {/each}
+    </div>
+  {/if}
+</section>

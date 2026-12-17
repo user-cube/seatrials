@@ -1,0 +1,28 @@
+<script lang="ts">
+  // Export and import of the progress in the open exam.
+  import { app } from '../lib/app.svelte';
+  import { saveFile } from '../lib/files';
+  import { exportText, type Saved } from '../lib/transfer';
+  import { isoDay } from '../lib/util';
+  import ImportDialog from './ImportDialog.svelte';
+
+  let status = $state(''), importing = $state(false), before = $state.raw<Saved | null>(null);
+  const text = () => exportText(app.current, app.saved);
+  const say = (message: string, undo: Saved | null = null) => { status = message; before = undo; };
+
+  async function toFile() {
+    try { await saveFile(`sea-trials-${app.current.id}-${isoDay(new Date())}.json`, text(), 'application/json'); say(app.t.exported); } catch { say(app.t.nofile); }
+  }
+  async function toClipboard() {
+    try { await navigator.clipboard.writeText(text()); say(app.t.copied); } catch { say(app.t.nocopy); }
+  }
+  function replace(saved: Saved) { const old = app.saved; app.restore(saved); say(app.t.imported, old); }
+  function undo() { if (before) { app.restore(before); say(app.t.undone); } }
+</script>
+
+<section>
+  <h2>{app.t.datah}</h2><p>{app.t.datap}</p>
+  <div class="row"><button id="export" onclick={toFile}>{app.t.exportb}</button><button id="copy" onclick={toClipboard}>{app.t.copyb}</button><button id="import" onclick={() => (importing = true)}>{app.t.importb}</button></div>
+  <div class="row" id="datamsg"><p id="dataok" role="status">{status}</p>{#if before}<button id="undo" onclick={undo}>{app.t.undo}</button>{/if}</div>
+</section>
+{#if importing}<ImportDialog onimport={replace} onclose={() => (importing = false)} />{/if}

@@ -1,0 +1,40 @@
+<script lang="ts">
+  import Footer from './components/Footer.svelte';
+  import Header from './components/Header.svelte';
+  import PdfDialog from './components/PdfDialog.svelte';
+  import ReplaceDialog from './components/ReplaceDialog.svelte';
+  import ReportDialog from './components/ReportDialog.svelte';
+  import { app } from './lib/app.svelte';
+  import { titleOf } from './lib/title';
+  import ExamInfo from './pages/ExamInfo.svelte';
+  import Exams from './pages/Exams.svelte';
+  import Home from './pages/Home.svelte';
+  import Mocks from './pages/Mocks.svelte';
+  import Quiz from './pages/Quiz.svelte';
+  import Reference from './pages/Reference.svelte';
+  import Result from './pages/Result.svelte';
+  import Topics from './pages/Topics.svelte';
+
+  const pages = { exams: Exams, home: Home, mocks: Mocks, topics: Topics, reference: Reference, exam: ExamInfo };
+  $effect(() => { document.documentElement.lang = app.settings.lang; });
+  $effect(() => { const page = app.view in pages ? (app.view as keyof typeof pages) : null; if (page) document.title = titleOf(page, app.t, app.exam?.name); });
+</script>
+
+<div style:--pass="{app.exam?.pass ?? 75}%">
+  {#if app.view === 'quiz'}
+    {#if app.run}<main><Quiz run={app.run} /></main>{/if}
+  {:else}
+    <Header />
+    {#if app.view === 'result'}
+      {#if app.result}<main><Result run={app.result} /></main>{/if}
+    {:else if app.view !== 'loading'}
+      {@const Page = pages[app.view]}
+      <!-- A page starts afresh when the exam changes -->
+      {#key app.exam?.id}<main><Page /></main>{/key}
+    {/if}
+    {#if app.view !== 'loading'}<Footer />{/if}
+  {/if}
+  {#if app.reporting}<ReportDialog question={app.reporting} />{/if}
+  {#if app.replacing && app.run}<ReplaceDialog run={app.run} kind={app.replacing} />{/if}
+  {#if app.pdfOpen}<PdfDialog />{/if}
+</div>

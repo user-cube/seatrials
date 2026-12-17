@@ -1,0 +1,80 @@
+import type { InterfaceText, TEXT } from './text';
+
+export type Lang = keyof typeof TEXT;
+export type Page = 'exams' | 'home' | 'mocks' | 'topics' | 'reference' | 'exam';
+
+/** One line of public/exams/index.json. "soon" exams only show a card. */
+export interface ExamEntry { id: string; name: string; title: string; soon?: boolean }
+
+export interface Domain { id: string; name: string; weight: number; perMock: number; file: string; topics: string[] }
+
+/** Text about one exam, in one language. */
+export interface ExamText {
+  intro: string; mockp: string; topicp: string; checked: string;
+  courses: [name: string, url: string, text: string][];
+  mocks: Record<string, [name: string, text: string]>;
+  conf: [string, string][]; facts: [string, string][]; links: [name: string, url: string][];
+  rules: [title: string, items: string[]][];
+  labs: string[];
+}
+export type Text = InterfaceText & ExamText;
+
+/** public/exams/<id>/exam.json */
+export interface Exam {
+  id: string; name: string; title: string; questions: number; minutes: number; pass: number;
+  domains: Domain[]; labs: string[];
+  /** Official pages to study each topic from. */
+  study: Record<string, [title: string, url: string][]>;
+  text: { en: ExamText } & Record<string, ExamText>;
+}
+
+export type ByLang = { en: string } & Record<string, string>;
+/** public/exams/<id>/reference.json: the short version of the subject, to look things up while reviewing. */
+export interface Reference {
+  /** topic -> the points to remember */
+  points: Record<string, ByLang[]>;
+  failures: { sign: string; run: string; text: ByLang }[];
+  commands: { title: ByLang; items: { run: string; text: ByLang }[] }[];
+  numbers: { value: string; text: ByLang }[];
+  sources: Record<'failures' | 'commands' | 'numbers', [title: string, url: string][]>;
+}
+
+/** A question as written in the JSON files. */
+export interface QuestionFile { id: string; set: string; topic: string; question: string; correct: string; wrong: string[]; explanation: { en: string } & Record<string, string>;
+  /** Wrong options that are easy to confuse -> why they are wrong, in each language. */
+  whyNot?: Record<string, { en: string } & Record<string, string>>;
+  /** Official page that supports the answer, and the people who checked the question against it. */
+  source: string; reviewedBy: string[] }
+/** The same, ready to use. options[0] is always the correct one. */
+export interface Question extends QuestionFile { domain: string; options: string[] }
+export type Bank = Record<string, Question>;
+
+export type Stage = 'study' | 'test';
+/** "fresh" counts the questions the person had never seen, and "freshRight" how many of those were right. Missing in older progress. */
+export interface Try { kind: string; right: number; of: number; at: number; fresh?: number; freshRight?: number }
+export interface Progress {
+  /** question id -> was the last answer correct? */
+  answers: Record<string, boolean>;
+  /** Where the person is: still studying, or ready to test. Empty until they say. */
+  stage: Stage | '';
+  /** topics they have marked as studied */
+  studied: Record<string, boolean>;
+  /** Questions to fix -> '' until answered right, then the day (YYYY-MM-DD) of the first right answer. A second one on another day clears it. */
+  mistakes: Record<string, string>;
+  /** review step -> done */
+  steps: Record<string, boolean>;
+  /** finished mocks, oldest first */
+  tries: Try[];
+  /** exam date as YYYY-MM-DD, or empty */
+  date: string;
+}
+
+/** A mock or a practice in progress. All the lists have one item per question. The names are also the saved format. */
+export interface Run {
+  kind: string; exam: boolean; ids: string[];
+  /** shuffled positions of the options */
+  order: number[][];
+  picked: (number | null)[]; flags: boolean[]; at: number;
+  /** time left, and time spent per question, in milliseconds */
+  ms: number; spent?: number[];
+}

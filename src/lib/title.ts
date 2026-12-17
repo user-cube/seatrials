@@ -1,0 +1,7 @@
+import type { InterfaceText } from './text';
+import type { Page } from './types';
+
+export function titleOf(page: Page, t: InterfaceText, exam = ''): string {
+  const titles = { exams: t.exams, home: t.ttl(exam), mocks: `${exam}: ${t.mockh}`, topics: `${exam}: ${t.topich}`, reference: `${exam}: ${t.refh}`, exam: `${exam}: ${t.examh}` };
+  return `${titles[page]} · Sea Trials`;
+}

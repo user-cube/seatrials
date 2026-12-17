@@ -1,0 +1,894 @@
+[
+  {
+    "id": "mock1-54",
+    "set": "mock1",
+    "topic": "observability",
+    "question": "What are commonly called the three pillars of observability?",
+    "correct": "Metrics, logs and traces",
+    "wrong": [
+      "CPU, memory and disk",
+      "Alerts, dashboards and reports",
+      "Build, test and deploy"
+    ],
+    "explanation": {
+      "en": "Metrics tell you there is a problem, traces show where, and logs help explain why.",
+      "pt": "Métricas dizem que há um problema, traces mostram onde e logs ajudam a perceber porquê."
+    },
+    "source": "https://opentelemetry.io/docs/concepts/observability-primer/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-55",
+    "set": "mock1",
+    "topic": "observability",
+    "question": "How does Prometheus normally collect metrics?",
+    "correct": "It scrapes HTTP endpoints at regular intervals",
+    "wrong": [
+      "It receives metrics pushed by every application",
+      "It reads the metrics from container log files",
+      "It queries etcd for the current usage of Pods"
+    ],
+    "explanation": {
+      "en": "Each app publishes its metrics at an address, and Prometheus goes there to read them. Prometheus uses a pull model. The Pushgateway is only for special cases, such as short-lived jobs.",
+      "pt": "Cada aplicação publica as métricas num endereço, e o Prometheus vai lá lê-las. O modelo é pull. O Pushgateway existe só para casos especiais, como jobs curtos."
+    },
+    "whyNot": {
+      "It receives metrics pushed by every application": {
+        "en": "That is a push model. Prometheus pulls.",
+        "pt": "Isso é um modelo push. O Prometheus vai buscar as métricas (pull)."
+      }
+    },
+    "source": "https://prometheus.io/docs/introduction/overview/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-56",
+    "set": "mock1",
+    "topic": "observability",
+    "question": "Which project offers vendor-neutral APIs, SDKs and a collector for traces, metrics and logs?",
+    "correct": "OpenTelemetry",
+    "wrong": [
+      "Grafana",
+      "Kubernetes Metrics Server",
+      "Alertmanager"
+    ],
+    "explanation": {
+      "en": "It is an open standard that many tools accept, so your code does not depend on one vendor. OpenTelemetry generates and exports telemetry. It is not a storage backend.",
+      "pt": "É uma norma aberta que muitas ferramentas aceitam, por isso o teu código não depende de um fabricante. O OpenTelemetry gera e exporta telemetria. Não é um backend de armazenamento."
+    },
+    "whyNot": {
+      "Grafana": {
+        "en": "Grafana displays data. It does not define how applications produce it.",
+        "pt": "O Grafana mostra dados. Não define como as aplicações os produzem."
+      }
+    },
+    "source": "https://opentelemetry.io/docs/what-is-opentelemetry/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-57",
+    "set": "mock1",
+    "topic": "ecosystem-and-principles",
+    "question": "Which characteristic is typical of a cloud native application?",
+    "correct": "It is built from loosely coupled services that can scale independently",
+    "wrong": [
+      "It depends on one large server that is upgraded when load increases",
+      "It needs manual changes on each server to release a new version",
+      "It stores user sessions on the local disk of one specific machine"
+    ],
+    "explanation": {
+      "en": "Each service can be changed, scaled and recovered without touching the others. Automation and resilience are also typical.",
+      "pt": "Cada serviço pode ser alterado, escalado e recuperado sem mexer nos outros. A automação e a resiliência também são típicas."
+    },
+    "source": "https://glossary.cncf.io/cloud-native-tech/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-58",
+    "set": "mock1",
+    "topic": "ecosystem-and-principles",
+    "question": "What is the main benefit of horizontal scaling?",
+    "correct": "It adds more instances to handle more load",
+    "wrong": [
+      "It gives one instance more CPU and memory",
+      "It reduces the number of nodes in a cluster",
+      "It moves the workload to a newer CPU type"
+    ],
+    "explanation": {
+      "en": "The load is shared by more replicas, and if one fails the others go on. Horizontal = more replicas. Vertical = more resources for the same replica.",
+      "pt": "A carga é dividida por mais réplicas, e se uma falhar as outras continuam. Horizontal = mais réplicas. Vertical = mais recursos para a mesma réplica."
+    },
+    "source": "https://glossary.cncf.io/horizontal-scaling/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-59",
+    "set": "mock1",
+    "topic": "community-and-collaboration",
+    "question": "What are the CNCF project maturity levels, from lowest to highest?",
+    "correct": "Sandbox, Incubating, Graduated",
+    "wrong": [
+      "Alpha, Beta, Stable",
+      "Incubating, Sandbox, Graduated",
+      "Draft, Candidate, Released"
+    ],
+    "explanation": {
+      "en": "Projects enter as Sandbox, grow in Incubating and reach Graduated when they are mature. Alpha, Beta and Stable are the stages of Kubernetes features, not of CNCF projects.",
+      "pt": "Os projetos entram como Sandbox, crescem em Incubating e chegam a Graduated quando estão maduros. Alpha, Beta e Stable são as fases das funcionalidades do Kubernetes, não dos projetos CNCF."
+    },
+    "source": "https://github.com/cncf/toc/blob/HEAD/process/README.md",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-60",
+    "set": "mock1",
+    "topic": "community-and-collaboration",
+    "question": "What is a Special Interest Group (SIG) in the Kubernetes community?",
+    "correct": "A group that is responsible for a specific area of the project",
+    "wrong": [
+      "A paid support team for companies that use Kubernetes",
+      "A closed committee that approves every pull request made",
+      "A certification body that writes the Kubernetes exams"
+    ],
+    "explanation": {
+      "en": "Kubernetes is too large for a single team, so each SIG looks after one area. Examples: SIG Network, SIG Node, SIG Docs. Meetings are open to everyone.",
+      "pt": "O Kubernetes é demasiado grande para uma só equipa, por isso cada SIG cuida de uma área. Exemplos: SIG Network, SIG Node, SIG Docs. As reuniões são abertas a todos."
+    },
+    "source": "https://github.com/kubernetes/community/blob/HEAD/governance.md",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-54",
+    "set": "mock2",
+    "topic": "observability",
+    "question": "Which tool is most commonly used to build dashboards from Prometheus data?",
+    "correct": "Grafana",
+    "wrong": [
+      "Fluent Bit",
+      "Jaeger",
+      "CoreDNS"
+    ],
+    "explanation": {
+      "en": "Grafana sends queries to Prometheus and turns the results into charts. Prometheus collects and stores. Grafana displays.",
+      "pt": "O Grafana faz consultas ao Prometheus e transforma os resultados em gráficos. O Prometheus recolhe e guarda. O Grafana mostra."
+    },
+    "whyNot": {
+      "Jaeger": {
+        "en": "It displays traces, not metrics dashboards.",
+        "pt": "Mostra traces, não dashboards de métricas."
+      }
+    },
+    "source": "https://github.com/grafana/grafana",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-55",
+    "set": "mock2",
+    "topic": "observability",
+    "question": "What does distributed tracing show?",
+    "correct": "The path of one request through several services",
+    "wrong": [
+      "The total memory used by each node over time",
+      "The text output written by one container",
+      "The list of changes made to a Git repository"
+    ],
+    "explanation": {
+      "en": "Each service records its part of the request, and the tool joins them to show where the time went. A trace is made of spans. Jaeger is one example of a tracing tool.",
+      "pt": "Cada serviço regista a sua parte do pedido, e a ferramenta junta-as para mostrar onde foi gasto o tempo. Um trace é composto por spans. O Jaeger é um exemplo de ferramenta de tracing."
+    },
+    "source": "https://opentelemetry.io/docs/concepts/observability-primer/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-56",
+    "set": "mock2",
+    "topic": "observability",
+    "question": "What is a service level objective (SLO)?",
+    "correct": "A target value for a measured level of service",
+    "wrong": [
+      "A contract with penalties for missing a target",
+      "A raw measurement such as request latency",
+      "A list of people who are on call this week"
+    ],
+    "explanation": {
+      "en": "It is the goal you set, such as 99.9% of requests without errors. SLI = measurement, SLO = target, SLA = contract with consequences.",
+      "pt": "É a meta que defines, como 99,9% dos pedidos sem erros. SLI = medição, SLO = objetivo, SLA = contrato com consequências."
+    },
+    "source": "https://opentelemetry.io/docs/concepts/observability-primer/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-57",
+    "set": "mock2",
+    "topic": "ecosystem-and-principles",
+    "question": "What is a defining trait of serverless computing?",
+    "correct": "The platform manages servers and can scale to zero",
+    "wrong": [
+      "The application runs directly without any servers",
+      "The customer patches the operating system each month",
+      "The application must run on a single large machine"
+    ],
+    "explanation": {
+      "en": "When nobody uses the app, it can stop completely and start again with the next request. Servers exist, but the platform runs them. Knative brings this model to Kubernetes.",
+      "pt": "Quando ninguém usa a aplicação, ela pode parar por completo e voltar a arrancar com o pedido seguinte. Os servidores existem, mas são geridos pela plataforma. O Knative traz este modelo para o Kubernetes."
+    },
+    "whyNot": {
+      "The application runs directly without any servers": {
+        "en": "The name misleads: there are servers, but you do not manage them.",
+        "pt": "O nome engana: há servidores, mas não és tu que os geres."
+      }
+    },
+    "source": "https://glossary.cncf.io/serverless/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-58",
+    "set": "mock2",
+    "topic": "ecosystem-and-principles",
+    "question": "Which resource changes the number of Pod replicas automatically, based on metrics such as CPU?",
+    "correct": "HorizontalPodAutoscaler",
+    "wrong": [
+      "VerticalPodAutoscaler",
+      "Cluster Autoscaler",
+      "PodDisruptionBudget"
+    ],
+    "explanation": {
+      "en": "It compares the metric with your target, and adds or removes replicas to get close to it. HPA = number of Pods. VPA = the Pod's requests. Cluster Autoscaler = number of nodes.",
+      "pt": "Compara a métrica com o teu objetivo e acrescenta ou retira réplicas para se aproximar dele. HPA = número de Pods. VPA = requests do Pod. Cluster Autoscaler = número de nós."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-59",
+    "set": "mock2",
+    "topic": "community-and-collaboration",
+    "question": "What does the CNCF Technical Oversight Committee (TOC) do?",
+    "correct": "It defines the technical vision and approves new projects",
+    "wrong": [
+      "It writes the code for every one of the CNCF projects",
+      "It sells commercial support for the graduated projects",
+      "It manages the cloud accounts of the member companies"
+    ],
+    "explanation": {
+      "en": "It is the technical leadership of the CNCF, so it decides which projects enter and move up. The Governing Board handles budget and marketing. The TOC handles technical matters.",
+      "pt": "É a liderança técnica da CNCF, por isso decide que projetos entram e sobem de nível. O Governing Board trata do orçamento e do marketing. O TOC trata da parte técnica."
+    },
+    "source": "https://github.com/cncf/foundation/blob/HEAD/charter.md",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-60",
+    "set": "mock2",
+    "topic": "community-and-collaboration",
+    "question": "What is a Kubernetes Enhancement Proposal (KEP)?",
+    "correct": "A document that proposes and tracks a significant change to Kubernetes",
+    "wrong": [
+      "A paid request for a new feature made by a CNCF member company",
+      "A report that describes a security vulnerability in a release",
+      "A certification that is awarded to long-time Kubernetes contributors"
+    ],
+    "explanation": {
+      "en": "It records why the change is needed, how it works and how far along it is. Large changes go through a KEP, sponsored by a SIG.",
+      "pt": "Regista porque é que a alteração é necessária, como funciona e em que fase está. As alterações grandes passam por um KEP, patrocinado por um SIG."
+    },
+    "source": "https://github.com/kubernetes/enhancements/blob/HEAD/keps/README.md",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-49",
+    "set": "practice",
+    "topic": "observability",
+    "question": "What is the query language of Prometheus?",
+    "correct": "PromQL",
+    "wrong": [
+      "SQL",
+      "GraphQL",
+      "LogQL"
+    ],
+    "explanation": {
+      "en": "PromQL was made for Prometheus, to select and calculate with time series. LogQL belongs to Grafana Loki.",
+      "pt": "O PromQL foi feito para o Prometheus, para selecionar e calcular com séries temporais. O LogQL é do Grafana Loki."
+    },
+    "whyNot": {
+      "LogQL": {
+        "en": "It is similar, but it queries logs in Grafana Loki.",
+        "pt": "É parecida, mas consulta logs no Grafana Loki."
+      }
+    },
+    "source": "https://prometheus.io/docs/prometheus/latest/querying/basics/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-50",
+    "set": "practice",
+    "topic": "observability",
+    "question": "Which Prometheus metric type only goes up, or resets to zero on restart?",
+    "correct": "Counter",
+    "wrong": [
+      "Gauge",
+      "Histogram",
+      "Summary"
+    ],
+    "explanation": {
+      "en": "It counts things that happened, and those only add up. Total requests is a counter. Memory in use is a gauge, because it goes up and down.",
+      "pt": "Conta coisas que aconteceram, e essas só se acumulam. Total de pedidos é counter. Memória usada é gauge, porque sobe e desce."
+    },
+    "source": "https://prometheus.io/docs/concepts/metric_types/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-51",
+    "set": "practice",
+    "topic": "observability",
+    "question": "Which component of the Prometheus ecosystem groups alerts and sends the notifications?",
+    "correct": "Alertmanager",
+    "wrong": [
+      "Pushgateway",
+      "node_exporter",
+      "Grafana Loki"
+    ],
+    "explanation": {
+      "en": "Prometheus evaluates the rules. Alertmanager groups, silences and sends.",
+      "pt": "O Prometheus avalia as regras. O Alertmanager agrupa, silencia e envia."
+    },
+    "whyNot": {
+      "Pushgateway": {
+        "en": "It receives metrics from short-lived jobs. It does not send alerts.",
+        "pt": "Recebe métricas de jobs curtos. Não envia alertas."
+      }
+    },
+    "source": "https://prometheus.io/docs/alerting/latest/overview/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-52",
+    "set": "practice",
+    "topic": "observability",
+    "question": "Which CNCF projects are commonly used to collect and forward logs?",
+    "correct": "Fluentd and Fluent Bit",
+    "wrong": [
+      "Envoy and Linkerd",
+      "Harbor and Dragonfly",
+      "Rook and Longhorn"
+    ],
+    "explanation": {
+      "en": "They read the logs of each node and send them to where you store them. They usually run as a DaemonSet, one instance per node.",
+      "pt": "Leem os logs de cada nó e enviam-nos para onde os guardas. Costumam correr como DaemonSet, uma instância por nó."
+    },
+    "source": "https://github.com/fluent/fluent-bit",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-53",
+    "set": "practice",
+    "topic": "observability",
+    "question": "Which practice helps a team control cloud costs?",
+    "correct": "Comparing actual usage with requests and rightsizing",
+    "wrong": [
+      "Setting very high requests on each of the containers",
+      "Keeping all of the test environments running all the time",
+      "Removing the resource limits from each of the namespaces"
+    ],
+    "explanation": {
+      "en": "If a Pod requests much more than it uses, you pay for capacity that nobody uses. OpenCost is a CNCF project that measures cost per workload.",
+      "pt": "Se um Pod pedir muito mais do que usa, pagas capacidade que ninguém usa. O OpenCost é um projeto CNCF que mede custos por workload."
+    },
+    "source": "https://github.com/opencost/opencost",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-54",
+    "set": "practice",
+    "topic": "ecosystem-and-principles",
+    "question": "What does a microservices architecture allow teams to do?",
+    "correct": "Deploy and scale each service independently",
+    "wrong": [
+      "Avoid network calls between parts of the app",
+      "Use one shared codebase with a single release",
+      "Remove the need for monitoring the application"
+    ],
+    "explanation": {
+      "en": "Each service is a separate application, so it can be released without waiting for the others. The price is more complexity in networking, observability and operations.",
+      "pt": "Cada serviço é uma aplicação à parte, por isso pode ser lançado sem esperar pelos outros. O preço é mais complexidade de rede, observabilidade e operação."
+    },
+    "source": "https://glossary.cncf.io/microservices-architecture/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-55",
+    "set": "practice",
+    "topic": "ecosystem-and-principles",
+    "question": "Which CNCF project provides event-driven autoscaling based on sources such as queues?",
+    "correct": "KEDA",
+    "wrong": [
+      "Knative Build",
+      "Keycloak",
+      "Kubeflow"
+    ],
+    "explanation": {
+      "en": "It reads the source, such as the length of a queue, and adjusts the replicas to the work waiting. KEDA works with the HPA and can scale to zero.",
+      "pt": "Lê a origem, como o tamanho de uma fila, e ajusta as réplicas ao trabalho em espera. O KEDA trabalha com o HPA e permite escalar até zero."
+    },
+    "source": "https://github.com/kedacore/keda",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-56",
+    "set": "practice",
+    "topic": "ecosystem-and-principles",
+    "question": "What is an important benefit of open standards such as OCI, CRI and CNI?",
+    "correct": "Components can be swapped without vendor lock-in",
+    "wrong": [
+      "Components must all come from the same vendor",
+      "Clusters no longer need to be upgraded over time",
+      "Applications run faster than native processes do"
+    ],
+    "explanation": {
+      "en": "Any tool that follows the standard fits in the place of another. This is why you can change the runtime or network plugin without changing applications.",
+      "pt": "Qualquer ferramenta que siga a norma encaixa no lugar de outra. Por isso podes trocar de runtime ou de plugin de rede sem mudar as aplicações."
+    },
+    "source": "https://kubernetes.io/docs/concepts/containers/cri/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-57",
+    "set": "practice",
+    "topic": "ecosystem-and-principles",
+    "question": "Which autoscaler adds nodes when Pods cannot be scheduled because of missing capacity?",
+    "correct": "Cluster Autoscaler",
+    "wrong": [
+      "HorizontalPodAutoscaler",
+      "VerticalPodAutoscaler",
+      "KEDA"
+    ],
+    "explanation": {
+      "en": "When a Pod does not fit on any node, it asks the provider for another node. The signal is Pending Pods. Karpenter is another option.",
+      "pt": "Quando um Pod não cabe em nenhum nó, pede outro nó ao fornecedor. O sinal são Pods Pending. O Karpenter é outra opção."
+    },
+    "whyNot": {
+      "HorizontalPodAutoscaler": {
+        "en": "It adds Pods. If there is no room for them, they stay Pending.",
+        "pt": "Acrescenta Pods. Se não houver espaço para eles, ficam em Pending."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-58",
+    "set": "practice",
+    "topic": "community-and-collaboration",
+    "question": "Which organization hosts the Kubernetes project?",
+    "correct": "Cloud Native Computing Foundation",
+    "wrong": [
+      "Apache Software Foundation",
+      "Open Container Initiative",
+      "Google Cloud Platform"
+    ],
+    "explanation": {
+      "en": "Google created Kubernetes and donated it to the CNCF, as its first project. The CNCF is part of the Linux Foundation.",
+      "pt": "A Google criou o Kubernetes e doou-o à CNCF, como primeiro projeto. A CNCF faz parte da Linux Foundation."
+    },
+    "whyNot": {
+      "Open Container Initiative": {
+        "en": "The OCI maintains container standards. It does not host Kubernetes.",
+        "pt": "A OCI mantém normas de containers. Não acolhe o Kubernetes."
+      }
+    },
+    "source": "https://github.com/cncf/foundation/blob/HEAD/charter.md",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-59",
+    "set": "practice",
+    "topic": "community-and-collaboration",
+    "question": "What does it mean when a CNCF project reaches the Graduated level?",
+    "correct": "It is considered stable, widely adopted and well governed",
+    "wrong": [
+      "It has been merged into the core Kubernetes repository",
+      "It is no longer maintained and should be replaced soon",
+      "It has become a commercial product sold by the CNCF"
+    ],
+    "explanation": {
+      "en": "It is the highest level, for projects that have already proved themselves. It requires production adoption and a security audit, among other things.",
+      "pt": "É o nível mais alto, para projetos que já deram provas. Exige, entre outras coisas, adoção em produção e uma auditoria de segurança."
+    },
+    "source": "https://github.com/cncf/toc/blob/HEAD/process/README.md",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-60",
+    "set": "practice",
+    "topic": "community-and-collaboration",
+    "question": "How can someone without coding experience contribute to Kubernetes?",
+    "correct": "By improving documentation, translations or triaging issues",
+    "wrong": [
+      "By purchasing a Platinum membership of the foundation first",
+      "By passing the CKA exam, which is a requirement to join in",
+      "By asking the TOC for permission to open a pull request"
+    ],
+    "explanation": {
+      "en": "The project needs more than code, and these tasks are open to everyone. SIG Docs welcomes documentation and localization work.",
+      "pt": "O projeto precisa de mais do que código, e estas tarefas estão abertas a todos. O SIG Docs aceita documentação e localizações."
+    },
+    "source": "https://github.com/kubernetes/community/blob/HEAD/contributors/guide/non-code-contributions.md",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-93",
+    "set": "practice",
+    "topic": "observability",
+    "question": "Which Prometheus metric type counts observations in buckets, for example request durations?",
+    "correct": "Histogram",
+    "wrong": [
+      "Counter",
+      "Gauge",
+      "Label"
+    ],
+    "explanation": {
+      "en": "Each bucket counts the values up to a limit, such as requests that took less than 0.5 seconds. With histograms you can estimate percentiles such as p95 latency.",
+      "pt": "Cada bucket conta os valores até um limite, como os pedidos que demoraram menos de 0,5 segundos. Com histogramas podes estimar percentis, como a latência p95."
+    },
+    "whyNot": {
+      "Gauge": {
+        "en": "It is a single value that goes up and down, without buckets.",
+        "pt": "É um valor único que sobe e desce, sem buckets."
+      }
+    },
+    "source": "https://prometheus.io/docs/concepts/metric_types/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-94",
+    "set": "practice",
+    "topic": "observability",
+    "question": "What does a Prometheus exporter do?",
+    "correct": "It exposes metrics of a system that has no native support",
+    "wrong": [
+      "It sends the alerts from Prometheus to the on-call team",
+      "It moves old metrics from Prometheus to cheaper storage",
+      "It draws the dashboards that are based on PromQL queries"
+    ],
+    "explanation": {
+      "en": "It reads the state of the system and translates it into the format that Prometheus understands. node_exporter, for example, exposes the metrics of a Linux host.",
+      "pt": "Lê o estado do sistema e traduz-o para o formato que o Prometheus entende. O node_exporter, por exemplo, expõe as métricas de uma máquina Linux."
+    },
+    "source": "https://prometheus.io/docs/instrumenting/exporters/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-95",
+    "set": "practice",
+    "topic": "observability",
+    "question": "What is the Metrics Server used for in Kubernetes?",
+    "correct": "Current CPU and memory usage for autoscaling and kubectl top",
+    "wrong": [
+      "Long-term storage of the metrics for monthly capacity reports",
+      "Tracing the requests that pass through many different services",
+      "Collecting the logs of all the containers in a central place"
+    ],
+    "explanation": {
+      "en": "It collects the current use from the kubelet of each node and offers it in the Metrics API. It only keeps recent values. For history and alerts, use Prometheus.",
+      "pt": "Recolhe o uso atual no kubelet de cada nó e disponibiliza-o na Metrics API. Só guarda valores recentes. Para histórico e alertas usa-se o Prometheus."
+    },
+    "source": "https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-96",
+    "set": "practice",
+    "topic": "ecosystem-and-principles",
+    "question": "What does it mean for an application to be stateless?",
+    "correct": "Any instance can handle any request, as no data is kept locally",
+    "wrong": [
+      "The application does not use any database or any other service",
+      "The application cannot be restarted without losing some requests",
+      "Each user is always served by the same instance of the application"
+    ],
+    "explanation": {
+      "en": "State lives in an external service, so replicas can be added or replaced freely.",
+      "pt": "O estado fica num serviço externo, por isso podes acrescentar ou substituir réplicas à vontade."
+    },
+    "whyNot": {
+      "The application does not use any database or any other service": {
+        "en": "It can use a database. What matters is that the instance itself keeps nothing.",
+        "pt": "Pode usar uma base de dados. O que conta é a própria instância não guardar nada."
+      }
+    },
+    "source": "https://glossary.cncf.io/stateless-apps/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-97",
+    "set": "practice",
+    "topic": "ecosystem-and-principles",
+    "question": "What is a declarative approach to infrastructure?",
+    "correct": "You describe the desired result and the system works towards it",
+    "wrong": [
+      "You write each of the steps that the system must run in order",
+      "You make changes by hand and write them down in a document",
+      "You ask the cloud provider to make the changes on your behalf"
+    ],
+    "explanation": {
+      "en": "You say what you want, not how to get there. Kubernetes manifests are declarative. A shell script with steps is imperative.",
+      "pt": "Dizes o que queres, não como lá chegar. Os manifestos do Kubernetes são declarativos. Um script com passos é imperativo."
+    },
+    "source": "https://kubernetes.io/docs/concepts/architecture/controller/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-98",
+    "set": "practice",
+    "topic": "ecosystem-and-principles",
+    "question": "What is the CNCF Landscape?",
+    "correct": "A map of projects and products in the cloud native ecosystem",
+    "wrong": [
+      "A map of the data centers that are running Kubernetes today",
+      "A ranking of the cloud providers according to their prices",
+      "A template for the network design of a production cluster"
+    ],
+    "explanation": {
+      "en": "It groups tools by category, such as runtime, observability and provisioning.",
+      "pt": "Agrupa ferramentas por categoria, como runtime, observabilidade e provisioning."
+    },
+    "source": "https://github.com/cncf/landscape",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-99",
+    "set": "practice",
+    "topic": "ecosystem-and-principles",
+    "question": "Which approach improves resilience in a distributed application?",
+    "correct": "Designing each service to handle the failure of others",
+    "wrong": [
+      "Running all services on one node to avoid the network",
+      "Removing timeouts so that requests can always complete",
+      "Keeping a single replica to avoid inconsistent answers"
+    ],
+    "explanation": {
+      "en": "In a distributed system some part will fail, so the others must be able to go on. Timeouts, retries with backoff and multiple replicas are common techniques.",
+      "pt": "Num sistema distribuído alguma parte vai falhar, por isso as outras têm de conseguir continuar. Timeouts, retries com backoff e várias réplicas são técnicas comuns."
+    },
+    "source": "https://glossary.cncf.io/self-healing/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-100",
+    "set": "practice",
+    "topic": "community-and-collaboration",
+    "question": "What is KubeCon + CloudNativeCon?",
+    "correct": "The main conference organized by the CNCF",
+    "wrong": [
+      "The certification exam for cluster administrators",
+      "The release meeting of the Kubernetes maintainers",
+      "The private summit of the CNCF Platinum members"
+    ],
+    "explanation": {
+      "en": "It brings users, maintainers and vendors together in several regions each year.",
+      "pt": "Reúne utilizadores, maintainers e empresas em várias regiões todos os anos."
+    },
+    "source": "https://www.cncf.io/kubecon-cloudnativecon-events/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-101",
+    "set": "practice",
+    "topic": "community-and-collaboration",
+    "question": "Where is the development of Kubernetes mainly coordinated?",
+    "correct": "In public repositories on GitHub and in open meetings",
+    "wrong": [
+      "In a private repository that only Google employees can read",
+      "In a paid portal for the companies that are CNCF members",
+      "In a closed mailing list managed by the Linux Foundation"
+    ],
+    "explanation": {
+      "en": "The code, the issues and the discussions are public. Slack and public mailing lists are also used, and anyone can take part.",
+      "pt": "O código, os issues e as discussões são públicos. Também se usam o Slack e listas de email públicas, e qualquer pessoa pode participar."
+    },
+    "source": "https://github.com/kubernetes/community",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-102",
+    "set": "practice",
+    "topic": "community-and-collaboration",
+    "question": "At which maturity level do early-stage, experimental projects usually enter the CNCF?",
+    "correct": "Sandbox",
+    "wrong": [
+      "Incubating",
+      "Graduated",
+      "Archived"
+    ],
+    "explanation": {
+      "en": "Sandbox is the entry level, for new ideas that still have to prove themselves. Projects then move up as adoption and governance grow. Archived ones are no longer active.",
+      "pt": "Sandbox é o nível de entrada, para ideias novas que ainda têm de dar provas. Depois sobem de nível com a adoção e a governação. Os Archived já não estão ativos."
+    },
+    "whyNot": {
+      "Incubating": {
+        "en": "It is the next level, for projects with more adoption.",
+        "pt": "É o nível seguinte, para projetos com mais adoção."
+      }
+    },
+    "source": "https://github.com/cncf/toc/blob/HEAD/process/README.md",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-103",
+    "set": "practice",
+    "topic": "community-and-collaboration",
+    "question": "What is a working group (WG) in Kubernetes?",
+    "correct": "A temporary group for a topic that spans several SIGs",
+    "wrong": [
+      "A permanent group that owns one part of the source code",
+      "A commercial team that gives support to large customers",
+      "A group of users who meet in the same city every month"
+    ],
+    "explanation": {
+      "en": "SIGs are permanent and own code. Working groups end when their goal is reached.",
+      "pt": "Os SIGs são permanentes e donos de código. Os working groups terminam quando cumprem o objetivo."
+    },
+    "source": "https://github.com/kubernetes/community/blob/HEAD/governance.md",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-104",
+    "set": "practice",
+    "topic": "community-and-collaboration",
+    "question": "Why does the CNCF require a vendor-neutral home for its projects?",
+    "correct": "So that no single company controls the direction of a project",
+    "wrong": [
+      "So that the projects can be sold to the company that bids most",
+      "So that only non-profit organizations may use the source code",
+      "So that each project is maintained by exactly one large vendor"
+    ],
+    "explanation": {
+      "en": "If one company owned the project, it could decide alone and shut out the others. Neutral governance builds trust, so competing companies can contribute to the same project.",
+      "pt": "Se uma empresa fosse dona do projeto, podia decidir sozinha e excluir as outras. A governação neutra cria confiança e permite que empresas concorrentes contribuam para o mesmo projeto."
+    },
+    "source": "https://github.com/cncf/foundation/blob/HEAD/charter.md",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-54",
+    "set": "mock3",
+    "topic": "observability",
+    "question": "On which HTTP path do applications usually expose metrics for Prometheus?",
+    "correct": "/metrics",
+    "wrong": [
+      "/healthz",
+      "/logs",
+      "/status"
+    ],
+    "explanation": {
+      "en": "Prometheus looks there when you do not set another path. The path is a convention and can be changed in the scrape configuration.",
+      "pt": "O Prometheus procura aí quando não indicas outro caminho. O caminho é uma convenção e pode ser alterado na configuração de scrape."
+    },
+    "whyNot": {
+      "/healthz": {
+        "en": "It is a usual path for health checks, not for metrics.",
+        "pt": "É um caminho habitual para verificar a saúde da aplicação, não para métricas."
+      }
+    },
+    "source": "https://github.com/prometheus/prometheus",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-55",
+    "set": "mock3",
+    "topic": "observability",
+    "question": "What makes an alert useful for the person on call?",
+    "correct": "It points to a problem for users that needs action",
+    "wrong": [
+      "It is sent each time a metric changes its value",
+      "It is sent for every Pod that has been restarted",
+      "It contains the full logs of the whole cluster"
+    ],
+    "explanation": {
+      "en": "If there is nothing to do, the alert is only an interruption. Too many alerts without action lead to alert fatigue.",
+      "pt": "Se não houver nada a fazer, o alerta é só uma interrupção. Demasiados alertas sem ação levam a que as pessoas os ignorem."
+    },
+    "source": "https://prometheus.io/docs/practices/alerting/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-56",
+    "set": "mock3",
+    "topic": "observability",
+    "question": "How do services keep one trace together across several requests?",
+    "correct": "They pass a trace ID in the request headers",
+    "wrong": [
+      "They write their logs to the same shared file",
+      "They run on the same node with the same clock",
+      "They use the same database for all their data"
+    ],
+    "explanation": {
+      "en": "Each service receives the ID and passes it on, so the tool knows which parts belong together. This is called context propagation. W3C Trace Context is the common format.",
+      "pt": "Cada serviço recebe o ID e passa-o ao seguinte, por isso a ferramenta sabe que partes pertencem ao mesmo pedido. Chama-se propagação de contexto. O formato comum é o W3C Trace Context."
+    },
+    "source": "https://opentelemetry.io/docs/concepts/context-propagation/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-57",
+    "set": "mock3",
+    "topic": "ecosystem-and-principles",
+    "question": "What does the VerticalPodAutoscaler adjust?",
+    "correct": "The CPU and memory requests of Pods",
+    "wrong": [
+      "The number of replicas of a Deployment",
+      "The number of worker nodes in a cluster",
+      "The size of the persistent volumes"
+    ],
+    "explanation": {
+      "en": "It watches how much the Pods really use and adjusts how much they request. It is installed separately and helps when you do not know the right requests.",
+      "pt": "Observa quanto os Pods usam realmente e ajusta quanto pedem. É instalado à parte e ajuda quando não sabes quais são os requests certos."
+    },
+    "whyNot": {
+      "The number of replicas of a Deployment": {
+        "en": "That is the HorizontalPodAutoscaler.",
+        "pt": "Isso é o HorizontalPodAutoscaler."
+      },
+      "The number of worker nodes in a cluster": {
+        "en": "That is the Cluster Autoscaler.",
+        "pt": "Isso é o Cluster Autoscaler."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-58",
+    "set": "mock3",
+    "topic": "ecosystem-and-principles",
+    "question": "What does immutable infrastructure mean?",
+    "correct": "Servers are replaced with new versions, not changed in place",
+    "wrong": [
+      "Servers are never updated after they are first installed",
+      "Servers can only be changed by the owner of the company",
+      "Servers keep the same IP address for their whole lifetime"
+    ],
+    "explanation": {
+      "en": "Nobody edits a running server: you build a new version and swap it in. Replacing avoids drift, and going back means using the previous version.",
+      "pt": "Ninguém edita um servidor em funcionamento: crias uma versão nova e trocas. Substituir evita desvios, e voltar atrás é usar a versão anterior."
+    },
+    "source": "https://glossary.cncf.io/immutable-infrastructure/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-59",
+    "set": "mock3",
+    "topic": "community-and-collaboration",
+    "question": "What must new contributors usually sign before their code is merged into Kubernetes?",
+    "correct": "The CNCF Contributor License Agreement",
+    "wrong": [
+      "An employment contract with the CNCF",
+      "A support agreement with a cloud vendor",
+      "The exam agreement of the CKA program"
+    ],
+    "explanation": {
+      "en": "With it you confirm that you have the right to contribute the code. It covers the rights to the contribution. A bot checks it on the pull request.",
+      "pt": "Com ele confirmas que tens o direito de contribuir com o código. Trata dos direitos sobre a contribuição. Um bot verifica-o no pull request."
+    },
+    "source": "https://github.com/kubernetes/community/blob/HEAD/CLA.md",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-60",
+    "set": "mock3",
+    "topic": "community-and-collaboration",
+    "question": "What is the CNCF Code of Conduct for?",
+    "correct": "Setting expected behavior in community spaces",
+    "wrong": [
+      "Defining the code style of the Go programs",
+      "Listing the steps needed to release a version",
+      "Ranking the projects by number of contributors"
+    ],
+    "explanation": {
+      "en": "It says what is acceptable and what is not, so that everyone can take part safely. It applies to events, repositories, chat and other project spaces.",
+      "pt": "Diz o que é aceitável e o que não é, para que todos possam participar em segurança. Aplica-se a eventos, repositórios, chat e outros espaços dos projetos."
+    },
+    "source": "https://github.com/cncf/foundation/blob/HEAD/code-of-conduct.md",
+    "reviewedBy": []
+  }
+]

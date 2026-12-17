@@ -1,0 +1,912 @@
+[
+  {
+    "id": "mock1-44",
+    "set": "mock1",
+    "topic": "application-delivery",
+    "question": "What is the main idea of GitOps?",
+    "correct": "Git holds the desired state and an agent reconciles the cluster to it",
+    "wrong": [
+      "Developers run kubectl by hand after each merge to the main branch",
+      "Git stores the container images that the cluster will later pull",
+      "Each environment is configured by scripts that run on a laptop"
+    ],
+    "explanation": {
+      "en": "Git is the source of truth. An agent such as Argo CD or Flux compares and corrects continuously.",
+      "pt": "Git é a fonte de verdade. Um agente como o Argo CD ou o Flux compara e corrige continuamente."
+    },
+    "whyNot": {
+      "Git stores the container images that the cluster will later pull": {
+        "en": "Images live in a registry. Git holds the manifests that point to them.",
+        "pt": "As imagens ficam num registo. O Git guarda os manifestos que apontam para elas."
+      }
+    },
+    "source": "https://glossary.cncf.io/gitops/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-45",
+    "set": "mock1",
+    "topic": "application-delivery",
+    "question": "Which tool is a package manager for Kubernetes applications?",
+    "correct": "Helm",
+    "wrong": [
+      "Prometheus",
+      "Fluentd",
+      "containerd"
+    ],
+    "explanation": {
+      "en": "It installs, upgrades and removes an application with all its resources, like apt does for Linux packages. Helm packages manifests into charts. An installed chart is called a release.",
+      "pt": "Instala, atualiza e remove uma aplicação com todos os seus recursos, como o apt faz com os pacotes do Linux. O Helm empacota manifestos em charts. Uma instalação de um chart chama-se release."
+    },
+    "source": "https://helm.sh/docs/intro/introduction/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-46",
+    "set": "mock1",
+    "topic": "application-delivery",
+    "question": "In a Deployment, what does the RollingUpdate strategy do?",
+    "correct": "It replaces old Pods gradually with new ones",
+    "wrong": [
+      "It stops all old Pods before starting new ones",
+      "It runs two full environments and then switches",
+      "It sends new traffic to a copy for testing only"
+    ],
+    "explanation": {
+      "en": "It starts some new Pods, waits until they are ready and removes old ones, until all are replaced. Stopping everything first is Recreate. Two full environments with a switch is blue/green.",
+      "pt": "Arranca alguns Pods novos, espera que estejam prontos e remove antigos, até todos estarem substituídos. Parar tudo primeiro é Recreate. Dois ambientes completos com troca é blue/green."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-47",
+    "set": "mock1",
+    "topic": "application-delivery",
+    "question": "Which command returns a Deployment to its previous revision?",
+    "correct": "kubectl rollout undo deployment/web",
+    "wrong": [
+      "kubectl rollout restart deployment/web",
+      "kubectl delete deployment/web --previous",
+      "kubectl scale deployment/web --revision=1"
+    ],
+    "explanation": {
+      "en": "undo goes back to the previous revision. restart only recreates the Pods with the same configuration.",
+      "pt": "undo volta à revisão anterior. restart só recria os Pods com a mesma configuração."
+    },
+    "whyNot": {
+      "kubectl rollout restart deployment/web": {
+        "en": "It recreates the Pods with the current version, so the problem stays.",
+        "pt": "Recria os Pods com a versão atual, por isso o problema mantém-se."
+      }
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-48",
+    "set": "mock1",
+    "topic": "application-delivery",
+    "question": "What is a canary deployment?",
+    "correct": "Releasing a new version to a small share of users first",
+    "wrong": [
+      "Releasing a new version to all the users at one time",
+      "Keeping an old version running only as a cold backup",
+      "Running a new version only in the developer's cluster"
+    ],
+    "explanation": {
+      "en": "You start with a small share of traffic, observe, and only then widen the release.",
+      "pt": "Começas com uma fração pequena do tráfego, observas e só depois alargas."
+    },
+    "source": "https://glossary.cncf.io/canary-deployment/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-49",
+    "set": "mock1",
+    "topic": "application-delivery",
+    "question": "What does Kustomize use to customize manifests for different environments?",
+    "correct": "Bases and overlays, without templates",
+    "wrong": [
+      "Go templates with a values file",
+      "A proprietary scripting language",
+      "Container images with baked-in config"
+    ],
+    "explanation": {
+      "en": "The base has the common manifests, and each overlay has only what changes in one environment. Kustomize applies patches to plain YAML. Templates with values are the Helm model.",
+      "pt": "A base tem os manifestos comuns, e cada overlay tem só o que muda num ambiente. O Kustomize aplica patches sobre YAML normal. Templates com values é o modelo do Helm."
+    },
+    "whyNot": {
+      "Go templates with a values file": {
+        "en": "That is how Helm works.",
+        "pt": "É assim que funciona o Helm."
+      }
+    },
+    "source": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-50",
+    "set": "mock1",
+    "topic": "debugging",
+    "question": "Which command shows the logs of the previous, crashed instance of a container?",
+    "correct": "kubectl logs web --previous",
+    "wrong": [
+      "kubectl logs web --follow",
+      "kubectl describe web --logs",
+      "kubectl get logs web --last"
+    ],
+    "explanation": {
+      "en": "--previous shows the earlier instance. It is essential for a CrashLoopBackOff.",
+      "pt": "--previous mostra a instância anterior. É essencial num CrashLoopBackOff."
+    },
+    "whyNot": {
+      "kubectl logs web --follow": {
+        "en": "It follows the current container, not the one that crashed.",
+        "pt": "Acompanha o container atual, não o que falhou."
+      }
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-51",
+    "set": "mock1",
+    "topic": "debugging",
+    "question": "You need a shell inside a running container to inspect its files. Which command do you use?",
+    "correct": "kubectl exec -it web -- sh",
+    "wrong": [
+      "kubectl attach web --shell sh",
+      "kubectl run web --shell sh",
+      "kubectl port-forward web sh"
+    ],
+    "explanation": {
+      "en": "sh is the shell, and -it lets you type in it. exec runs a command in an existing container. The -- separates kubectl options from the command.",
+      "pt": "sh é a shell, e o -it permite-te escrever nela. exec corre um comando num container existente. O -- separa as opções do kubectl do comando."
+    },
+    "whyNot": {
+      "kubectl attach web --shell sh": {
+        "en": "It connects to the process already running. It does not start a shell.",
+        "pt": "Liga-se ao processo que já está a correr. Não inicia uma shell."
+      }
+    },
+    "source": "https://kubernetes.io/docs/tasks/debug/debug-application/get-shell-running-container/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-52",
+    "set": "mock1",
+    "topic": "debugging",
+    "question": "A running container is built from a distroless image with no shell. How can you debug it in place?",
+    "correct": "Add an ephemeral container with kubectl debug",
+    "wrong": [
+      "Install bash in it by using kubectl exec",
+      "Change its image to ubuntu with kubectl logs",
+      "Open a shell in it by using kubectl attach"
+    ],
+    "explanation": {
+      "en": "kubectl debug adds an ephemeral container, with your own tools, to the Pod that is already running.",
+      "pt": "kubectl debug junta um container efémero, com as tuas ferramentas, ao Pod que já está a correr."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-53",
+    "set": "mock1",
+    "topic": "debugging",
+    "question": "How can you reach a Pod's port 8080 from your laptop without creating a Service?",
+    "correct": "kubectl port-forward pod/web 8080:8080",
+    "wrong": [
+      "kubectl expose pod web --port=8080",
+      "kubectl proxy pod/web --port=8080",
+      "kubectl attach pod/web 8080:8080"
+    ],
+    "explanation": {
+      "en": "port-forward opens a tunnel through the API server. expose creates a Service.",
+      "pt": "port-forward abre um túnel através do API server. expose cria um Service."
+    },
+    "source": "https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-44",
+    "set": "mock2",
+    "topic": "application-delivery",
+    "question": "What is the difference between continuous delivery and continuous deployment?",
+    "correct": "Delivery keeps a manual approval before production, deployment does not",
+    "wrong": [
+      "Delivery is for containers only, while deployment is for virtual machines",
+      "Delivery runs the tests of the application, while deployment skips them",
+      "Delivery happens once per year, while deployment happens every month"
+    ],
+    "explanation": {
+      "en": "In both, the code is always ready to ship. With deployment, every change that passes the tests goes to production.",
+      "pt": "Nas duas o código está sempre pronto. Na deployment cada alteração aprovada nos testes vai para produção."
+    },
+    "source": "https://glossary.cncf.io/continuous-deployment/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-45",
+    "set": "mock2",
+    "topic": "application-delivery",
+    "question": "What happens in a blue/green deployment?",
+    "correct": "Two environments exist and traffic switches from one to the other",
+    "wrong": [
+      "Pods are replaced a few at a time within one single environment",
+      "A small percentage of the users receives the new version first",
+      "The old version is stopped completely before the new one starts"
+    ],
+    "explanation": {
+      "en": "Blue is the current version and green is the new one. When green is ready, the traffic moves to it. It allows a fast rollback, at the cost of double the resources during the switch.",
+      "pt": "Blue é a versão atual e green é a nova. Quando a green está pronta, o tráfego passa para ela. Permite voltar atrás depressa, à custa do dobro dos recursos durante a troca."
+    },
+    "whyNot": {
+      "Pods are replaced a few at a time within one single environment": {
+        "en": "That is a rolling update.",
+        "pt": "Isso é um rolling update."
+      },
+      "A small percentage of the users receives the new version first": {
+        "en": "That is a canary deployment.",
+        "pt": "Isso é um deployment canary."
+      }
+    },
+    "source": "https://glossary.cncf.io/blue-green-deployment/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-46",
+    "set": "mock2",
+    "topic": "application-delivery",
+    "question": "What is a Helm release?",
+    "correct": "An instance of a chart installed in a cluster",
+    "wrong": [
+      "A new version of the Helm command line tool",
+      "A YAML file that lists the default values",
+      "A repository where the charts are published"
+    ],
+    "explanation": {
+      "en": "You can install the same chart several times. Each installation is a release.",
+      "pt": "Podes instalar o mesmo chart várias vezes. Cada instalação é uma release."
+    },
+    "whyNot": {
+      "A repository where the charts are published": {
+        "en": "That is a chart repository.",
+        "pt": "Isso é um repositório de charts."
+      }
+    },
+    "source": "https://helm.sh/docs/intro/using_helm/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-47",
+    "set": "mock2",
+    "topic": "application-delivery",
+    "question": "Which two CNCF projects are GitOps tools for Kubernetes?",
+    "correct": "Argo CD and Flux",
+    "wrong": [
+      "Helm and Harbor",
+      "Jaeger and Fluentd",
+      "Istio and Linkerd"
+    ],
+    "explanation": {
+      "en": "Argo and Flux are both Graduated projects. Both pull the desired state from Git.",
+      "pt": "Argo e Flux são ambos projetos Graduated. Os dois puxam o estado a partir do Git."
+    },
+    "source": "https://github.com/argoproj/argo-cd",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-48",
+    "set": "mock2",
+    "topic": "application-delivery",
+    "question": "What is \"configuration drift\" in a GitOps setup?",
+    "correct": "The live state differs from the state declared in Git",
+    "wrong": [
+      "The Git repository has several open merge requests",
+      "The container image is older than the base image",
+      "The cluster runs on a newer version than kubectl"
+    ],
+    "explanation": {
+      "en": "Something changed the cluster without changing Git, so the two no longer match. The agent detects drift and can correct it. In Argo CD the application shows as OutOfSync.",
+      "pt": "Algo alterou o cluster sem alterar o Git, por isso os dois deixaram de coincidir. O agente deteta drift e pode corrigi-lo sozinho. No Argo CD a aplicação aparece OutOfSync."
+    },
+    "source": "https://glossary.cncf.io/gitops/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-49",
+    "set": "mock2",
+    "topic": "application-delivery",
+    "question": "Which Deployment strategy causes downtime because all old Pods are terminated before new ones start?",
+    "correct": "Recreate",
+    "wrong": [
+      "RollingUpdate",
+      "Canary",
+      "Blue/green"
+    ],
+    "explanation": {
+      "en": "It removes the old Pods first, so nothing answers until the new ones are ready. Useful when two versions cannot run together. Deployments natively support only RollingUpdate and Recreate.",
+      "pt": "Remove primeiro os Pods antigos, por isso nada responde até os novos estarem prontos. Útil quando duas versões não podem correr ao mesmo tempo. O Deployment só suporta RollingUpdate e Recreate nativamente."
+    },
+    "whyNot": {
+      "RollingUpdate": {
+        "en": "It replaces Pods little by little, so some keep answering.",
+        "pt": "Substitui os Pods aos poucos, por isso há sempre alguns a responder."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-50",
+    "set": "mock2",
+    "topic": "debugging",
+    "question": "A Pod has two containers. How do you read the logs of the one called sidecar?",
+    "correct": "kubectl logs web -c sidecar",
+    "wrong": [
+      "kubectl logs sidecar -p web",
+      "kubectl describe web -c sidecar",
+      "kubectl logs web/sidecar --tail"
+    ],
+    "explanation": {
+      "en": "-c selects the container. -p is the short form of --previous.",
+      "pt": "-c escolhe o container. -p é a forma curta de --previous."
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-51",
+    "set": "mock2",
+    "topic": "debugging",
+    "question": "Which command shows whether a Deployment update has finished successfully?",
+    "correct": "kubectl rollout status deployment/web",
+    "wrong": [
+      "kubectl get status deployment/web",
+      "kubectl explain deployment/web",
+      "kubectl apply status deployment/web"
+    ],
+    "explanation": {
+      "en": "It waits for the rollout and returns an error if progressDeadlineSeconds is exceeded.",
+      "pt": "Espera pelo rollout e termina com erro se passar o progressDeadlineSeconds."
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-52",
+    "set": "mock2",
+    "topic": "debugging",
+    "question": "A new release starts but the app exits with \"DB_HOST not set\". What should you check?",
+    "correct": "The env section and the ConfigMap it references",
+    "wrong": [
+      "The taints on the node where the Pod is running",
+      "The access mode of the persistent volume in use",
+      "The number of replicas set in the Deployment"
+    ],
+    "explanation": {
+      "en": "The message names a variable that the app needs, so look at where it should be defined. The container starts, and the application itself fails because configuration is missing.",
+      "pt": "A mensagem indica uma variável de que a aplicação precisa, por isso vê onde devia estar definida. O container arranca e é a aplicação que falha por falta de configuração."
+    },
+    "source": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-53",
+    "set": "mock2",
+    "topic": "debugging",
+    "question": "Which command previews what would change in the cluster before you apply a manifest?",
+    "correct": "kubectl diff -f app.yaml",
+    "wrong": [
+      "kubectl get -f app.yaml",
+      "kubectl patch -f app.yaml",
+      "kubectl replace -f app.yaml"
+    ],
+    "explanation": {
+      "en": "diff compares the object in the cluster with the result of the local manifest.",
+      "pt": "O diff compara o objeto que está no cluster com o resultado do manifesto local."
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-37",
+    "set": "practice",
+    "topic": "application-delivery",
+    "question": "What is continuous integration (CI)?",
+    "correct": "Merging code often, with automated builds and tests each time",
+    "wrong": [
+      "Deploying to production automatically after each single commit",
+      "Connecting several clusters so that they share their workloads",
+      "Writing the documentation of the code in the same repository"
+    ],
+    "explanation": {
+      "en": "Small changes that are merged and tested at once show problems early. CI ends with a tested artifact, such as an image in a registry.",
+      "pt": "Alterações pequenas, integradas e testadas logo, mostram os problemas cedo. O CI termina com um artefacto testado, por exemplo uma imagem num registo."
+    },
+    "whyNot": {
+      "Deploying to production automatically after each single commit": {
+        "en": "That is continuous deployment, which comes after CI.",
+        "pt": "Isso é continuous deployment, que vem depois do CI."
+      }
+    },
+    "source": "https://glossary.cncf.io/continuous-integration/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-38",
+    "set": "practice",
+    "topic": "application-delivery",
+    "question": "Which file in a Helm chart holds the default configuration values?",
+    "correct": "values.yaml",
+    "wrong": [
+      "Chart.yaml",
+      "templates.yaml",
+      "defaults.json"
+    ],
+    "explanation": {
+      "en": "The templates take their values from this file when you do not give others. Chart.yaml holds the metadata. You can override values with -f or --set.",
+      "pt": "Os templates usam os valores deste ficheiro quando não indicas outros. Chart.yaml tem os metadados. Podes substituir valores com -f ou --set."
+    },
+    "whyNot": {
+      "Chart.yaml": {
+        "en": "It describes the chart: name, version and dependencies.",
+        "pt": "Descreve o chart: nome, versão e dependências."
+      }
+    },
+    "source": "https://helm.sh/docs/topics/charts/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-39",
+    "set": "practice",
+    "topic": "application-delivery",
+    "question": "Why is pull-based GitOps considered safer than push-based deployment?",
+    "correct": "The CI system does not need credentials to the cluster",
+    "wrong": [
+      "The cluster does not need any access to a Git repository",
+      "The images are scanned before they reach the registry",
+      "The manifests are encrypted before they are committed"
+    ],
+    "explanation": {
+      "en": "The access stays inside the cluster, so an attack on the CI system does not open it. The agent inside the cluster is the one that fetches the changes.",
+      "pt": "O acesso fica dentro do cluster, por isso um ataque ao sistema de CI não o abre. O agente dentro do cluster é que vai buscar as alterações."
+    },
+    "source": "https://github.com/open-gitops/documents/blob/HEAD/PRINCIPLES.md",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-40",
+    "set": "practice",
+    "topic": "application-delivery",
+    "question": "What does Infrastructure as Code mean?",
+    "correct": "Infrastructure is defined in versioned files and created by tools",
+    "wrong": [
+      "Infrastructure is documented in a wiki and created by hand",
+      "Applications contain the drivers for the hardware they run on",
+      "Servers are managed by scripts that nobody is allowed to change"
+    ],
+    "explanation": {
+      "en": "The files say what should exist, and the tool creates it the same way every time. Examples: Terraform, OpenTofu and Crossplane.",
+      "pt": "Os ficheiros dizem o que deve existir, e a ferramenta cria-o sempre da mesma forma. Exemplos: Terraform, OpenTofu e Crossplane."
+    },
+    "source": "https://glossary.cncf.io/infrastructure-as-code/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-41",
+    "set": "practice",
+    "topic": "application-delivery",
+    "question": "What does maxSurge control during a rolling update?",
+    "correct": "How many extra Pods can exist above the desired number",
+    "wrong": [
+      "How many Pods may be unavailable during the update",
+      "How many old ReplicaSets are kept for a rollback",
+      "How many seconds to wait before a Pod is replaced"
+    ],
+    "explanation": {
+      "en": "With 4 replicas and maxSurge: 1, there can be up to 5 Pods during the update. maxUnavailable is how many may be missing. revisionHistoryLimit is the history.",
+      "pt": "Com 4 réplicas e maxSurge: 1, pode haver até 5 Pods durante a atualização. maxUnavailable é quantos podem faltar. revisionHistoryLimit é o histórico."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-42",
+    "set": "practice",
+    "topic": "application-delivery",
+    "question": "Which artifact can an OCI registry store besides container images?",
+    "correct": "Helm charts",
+    "wrong": [
+      "Running Pods",
+      "etcd members",
+      "Node taints"
+    ],
+    "explanation": {
+      "en": "Helm can package a chart in the OCI format, and the registry stores it like an image. OCI registries also store signatures, SBOMs and other artifacts.",
+      "pt": "O Helm consegue empacotar um chart no formato OCI, e o registo guarda-o como uma imagem. Os registos OCI guardam também assinaturas, SBOMs e outros artefactos."
+    },
+    "source": "https://helm.sh/docs/topics/registries/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-43",
+    "set": "practice",
+    "topic": "application-delivery",
+    "question": "Why are immutable artifacts important in a delivery pipeline?",
+    "correct": "The same tested build is promoted through each environment",
+    "wrong": [
+      "The build can be edited in production when a bug is found",
+      "The build is made again from source for each environment",
+      "The artifact uses less storage space inside the registry"
+    ],
+    "explanation": {
+      "en": "What you tested is exactly what reaches production. Build once and promote. What changes between environments is the configuration.",
+      "pt": "O que testaste é exatamente o que chega a produção. Constrói uma vez e promove. O que muda entre ambientes é a configuração."
+    },
+    "source": "https://12factor.net/build-release-run",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-44",
+    "set": "practice",
+    "topic": "debugging",
+    "question": "Your app returns errors only through the Service, but works with port-forward to the Pod. What should you check?",
+    "correct": "The selector and targetPort of the Service",
+    "wrong": [
+      "The base image and the entrypoint of the container",
+      "The resource requests and the limits of the Pod",
+      "The Git history of the application's source code"
+    ],
+    "explanation": {
+      "en": "port-forward goes straight to the Pod and the app answers, so the app is fine. The problem is in the Service: which Pods it selects or to which port it sends.",
+      "pt": "O port-forward vai diretamente ao Pod e a aplicação responde, por isso a aplicação está bem. O problema está no Service: que Pods seleciona ou para que porta envia."
+    },
+    "source": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-45",
+    "set": "practice",
+    "topic": "debugging",
+    "question": "Which command starts a temporary Pod to test connectivity and removes it afterwards?",
+    "correct": "kubectl run tmp --rm -it --image=busybox -- sh",
+    "wrong": [
+      "kubectl exec tmp --rm -it --image=busybox -- sh",
+      "kubectl create tmp --rm -it --image=busybox -- sh",
+      "kubectl attach tmp --rm -it --image=busybox -- sh"
+    ],
+    "explanation": {
+      "en": "run creates the Pod, -it opens the shell in it, and --rm deletes it when you leave.",
+      "pt": "O run cria o Pod, o -it abre a shell nele, e o --rm apaga-o quando sais."
+    },
+    "whyNot": {
+      "kubectl exec tmp --rm -it --image=busybox -- sh": {
+        "en": "It runs a command in a Pod that already exists. It does not create one.",
+        "pt": "Corre um comando num Pod que já existe. Não cria nenhum."
+      }
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_run/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-46",
+    "set": "practice",
+    "topic": "debugging",
+    "question": "What does an exit code of 137 usually mean for a container?",
+    "correct": "It was killed with SIGKILL, often for using too much memory",
+    "wrong": [
+      "It ended normally after it had completed all of its work",
+      "It could not find the command that it was told to run",
+      "It was stopped because its image failed a signature check"
+    ],
+    "explanation": {
+      "en": "Codes above 128 usually mean that a signal ended the process. 137 = 128 + 9 (SIGKILL). 0 is success and 127 is command not found.",
+      "pt": "Códigos acima de 128 indicam normalmente que um sinal terminou o processo. 137 = 128 + 9 (SIGKILL). 0 é sucesso e 127 é comando não encontrado."
+    },
+    "source": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-47",
+    "set": "practice",
+    "topic": "debugging",
+    "question": "How should a containerized app write its logs so that kubectl logs can show them?",
+    "correct": "To standard output and standard error",
+    "wrong": [
+      "To a file inside the /var/log directory",
+      "To a table in an external database",
+      "To an annotation on its own Pod"
+    ],
+    "explanation": {
+      "en": "The runtime captures stdout and stderr. Files inside the container do not show up.",
+      "pt": "O runtime captura stdout e stderr. Ficheiros dentro do container não aparecem."
+    },
+    "source": "https://kubernetes.io/docs/concepts/cluster-administration/logging/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-48",
+    "set": "practice",
+    "topic": "debugging",
+    "question": "Which tool shows the manifests that a Helm chart would produce, without installing it?",
+    "correct": "helm template",
+    "wrong": [
+      "helm history",
+      "helm rollback",
+      "helm repo list"
+    ],
+    "explanation": {
+      "en": "helm template renders the manifests locally. It is good for finding mistakes in values.",
+      "pt": "helm template gera os manifestos localmente. É bom para encontrar erros nos values."
+    },
+    "source": "https://helm.sh/docs/helm/helm_template/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-89",
+    "set": "practice",
+    "topic": "application-delivery",
+    "question": "In a typical pipeline, when should the container image be scanned for vulnerabilities?",
+    "correct": "Before it is deployed, as a step of the pipeline",
+    "wrong": [
+      "Only after users have reported a security problem",
+      "Only once a year, as a part of the external audit",
+      "Never, because the base images are always secure"
+    ],
+    "explanation": {
+      "en": "This way, an image with a serious flaw does not reach the cluster. Scan again later too, since new vulnerabilities are found in old images.",
+      "pt": "Assim, uma imagem com uma falha grave não chega ao cluster. Convém repetir o scan mais tarde, porque surgem vulnerabilidades novas em imagens antigas."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/cloud-native-security/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-90",
+    "set": "practice",
+    "topic": "debugging",
+    "question": "Which command copies a file from a running container to your computer?",
+    "correct": "kubectl cp web:/tmp/dump.txt ./dump.txt",
+    "wrong": [
+      "kubectl get web:/tmp/dump.txt ./dump.txt",
+      "kubectl logs web:/tmp/dump.txt ./dump.txt",
+      "kubectl apply web:/tmp/dump.txt ./dump.txt"
+    ],
+    "explanation": {
+      "en": "cp copies files to or from a container, and web:/tmp/dump.txt is the path inside the Pod web. It needs the tar program inside the container, so it fails on many minimal images.",
+      "pt": "O cp copia ficheiros de ou para um container, e web:/tmp/dump.txt é o caminho dentro do Pod web. Precisa do programa tar dentro do container, por isso falha em muitas imagens mínimas."
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_cp/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-91",
+    "set": "practice",
+    "topic": "debugging",
+    "question": "A ConfigMap used as environment variables was updated, but the app still shows old values. Why?",
+    "correct": "Environment variables are only read when the container starts",
+    "wrong": [
+      "ConfigMaps can never be changed after they have been created",
+      "The Service in front of the app has cached the old response",
+      "The kubelet updates the environment variables once per day"
+    ],
+    "explanation": {
+      "en": "The process receives its variables when it starts, and they do not change while it runs. Restart the Pods with kubectl rollout restart. Mounted volumes do get updated after a while.",
+      "pt": "O processo recebe as variáveis quando arranca, e elas não mudam enquanto corre. Reinicia os Pods com kubectl rollout restart. Já os volumes montados são atualizados passado algum tempo."
+    },
+    "whyNot": {
+      "ConfigMaps can never be changed after they have been created": {
+        "en": "Only those marked immutable: true cannot change.",
+        "pt": "Só os que têm immutable: true não podem mudar."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-92",
+    "set": "practice",
+    "topic": "debugging",
+    "question": "Which command follows the logs of all Pods with the label app=web?",
+    "correct": "kubectl logs -f -l app=web",
+    "wrong": [
+      "kubectl logs -f --name app=web",
+      "kubectl get logs -w app=web",
+      "kubectl describe -f -l app=web"
+    ],
+    "explanation": {
+      "en": "-l selects by label and -f keeps streaming new lines.",
+      "pt": "-l escolhe por label e -f continua a mostrar as linhas novas."
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-44",
+    "set": "mock3",
+    "topic": "application-delivery",
+    "question": "In a GitOps workflow, what is the usual way to roll back a bad change?",
+    "correct": "Revert the commit in Git and let the agent sync",
+    "wrong": [
+      "Run kubectl rollout undo and leave Git unchanged",
+      "Delete the cluster and create a new one from zero",
+      "Edit the live objects until the application works"
+    ],
+    "explanation": {
+      "en": "Git defines what runs, so going back in Git also takes the cluster back. If you only change the cluster, the agent may bring the bad version back.",
+      "pt": "O Git define o que corre, por isso voltar atrás no Git também faz o cluster voltar atrás. Se mudares só o cluster, o agente pode voltar a aplicar a versão má."
+    },
+    "source": "https://github.com/argoproj/argo-cd",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-45",
+    "set": "mock3",
+    "topic": "application-delivery",
+    "question": "What does the command helm upgrade --install do?",
+    "correct": "Upgrades the release, or installs it if it is missing",
+    "wrong": [
+      "Upgrades the Helm client before it installs the chart",
+      "Installs a second copy of the chart next to the first",
+      "Upgrades the cluster before it installs the release"
+    ],
+    "explanation": {
+      "en": "upgrade alone fails if the release does not exist. With --install, it creates it. It is common in pipelines because the same command works every time.",
+      "pt": "O upgrade sozinho falha se a release não existir. Com --install, cria-a. É comum em pipelines porque o mesmo comando funciona sempre."
+    },
+    "source": "https://helm.sh/docs/helm/helm_upgrade/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-46",
+    "set": "mock3",
+    "topic": "application-delivery",
+    "question": "What do feature flags allow a team to do?",
+    "correct": "Turn a feature on or off without a new deployment",
+    "wrong": [
+      "Mark the nodes that support a certain CPU feature",
+      "Block a merge until all of the tests have passed",
+      "Choose the programming language of each service"
+    ],
+    "explanation": {
+      "en": "The code is already in production, and a setting decides if the feature is active. They separate deploying code from releasing a feature to users.",
+      "pt": "O código já está em produção, e uma definição decide se a funcionalidade está ativa. Separam a instalação do código do lançamento da funcionalidade aos utilizadores."
+    },
+    "source": "https://github.com/open-feature/spec",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-47",
+    "set": "mock3",
+    "topic": "application-delivery",
+    "question": "What is the purpose of a staging environment?",
+    "correct": "To test a release in conditions similar to production",
+    "wrong": [
+      "To store the backups of the production environment",
+      "To give customers a cheaper version of the service",
+      "To run the build tools of the pipeline in isolation"
+    ],
+    "explanation": {
+      "en": "A problem that shows up there does not affect users. The closer it is to production, the more problems you find in time.",
+      "pt": "Um problema que apareça aí não afeta os utilizadores. Quanto mais parecido com produção, mais problemas encontras a tempo."
+    },
+    "source": "https://12factor.net/dev-prod-parity",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-48",
+    "set": "mock3",
+    "topic": "application-delivery",
+    "question": "With maxUnavailable: 0 and maxSurge: 1, how does a rolling update behave?",
+    "correct": "It adds one new Pod and removes an old one once it is ready",
+    "wrong": [
+      "It removes one old Pod and then it starts the new one",
+      "It replaces all the Pods at once when the images are ready",
+      "It never finishes, because no Pod may be unavailable"
+    ],
+    "explanation": {
+      "en": "maxUnavailable: 0 does not let it remove a Pod first, and maxSurge: 1 lets it add one. Capacity never drops, but the cluster needs room for one extra Pod.",
+      "pt": "O maxUnavailable: 0 não deixa remover primeiro um Pod, e o maxSurge: 1 deixa acrescentar um. A capacidade nunca baixa, mas o cluster precisa de espaço para mais um Pod."
+    },
+    "whyNot": {
+      "It removes one old Pod and then it starts the new one": {
+        "en": "That would need maxUnavailable of at least 1.",
+        "pt": "Para isso, maxUnavailable teria de ser pelo menos 1."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-49",
+    "set": "mock3",
+    "topic": "application-delivery",
+    "question": "What is Harbor?",
+    "correct": "A registry with scanning and access control",
+    "wrong": [
+      "A GitOps agent that syncs Helm charts",
+      "A service mesh based on sidecar proxies",
+      "A tool that creates Kubernetes clusters"
+    ],
+    "explanation": {
+      "en": "It stores images like any registry, and adds security functions on top. Harbor is a Graduated CNCF project. It can also sign and replicate images.",
+      "pt": "Guarda imagens como qualquer registo e acrescenta funções de segurança. O Harbor é um projeto CNCF Graduated. Também pode assinar e replicar imagens."
+    },
+    "source": "https://github.com/goharbor/harbor",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-50",
+    "set": "mock3",
+    "topic": "debugging",
+    "question": "Which command lists the earlier revisions of a Deployment?",
+    "correct": "kubectl rollout history deployment/web",
+    "wrong": [
+      "kubectl get revisions deployment/web",
+      "kubectl logs deployment/web --history",
+      "kubectl describe history deployment/web"
+    ],
+    "explanation": {
+      "en": "The Deployment keeps its earlier ReplicaSets, and history lists them as revisions. Add --revision=2 to see the details of one revision.",
+      "pt": "O Deployment guarda os ReplicaSets anteriores, e o history lista-os como revisões. Com --revision=2 vês os detalhes de uma revisão."
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_history/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-51",
+    "set": "mock3",
+    "topic": "debugging",
+    "question": "You want to check which environment variables a running container really has. What do you run?",
+    "correct": "kubectl exec web -- env",
+    "wrong": [
+      "kubectl explain web.env",
+      "kubectl get env web",
+      "kubectl top web --env"
+    ],
+    "explanation": {
+      "en": "env prints the variables, and exec runs it inside the container. This shows the final result, with values from ConfigMaps and Secrets included.",
+      "pt": "O env mostra as variáveis, e o exec corre-o dentro do container. Mostra o resultado final, já com os valores de ConfigMaps e Secrets."
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_exec/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-52",
+    "set": "mock3",
+    "topic": "debugging",
+    "question": "Your app works locally but fails in the cluster with \"connection refused\" to localhost:5432. Why?",
+    "correct": "The database is not in the same Pod as the app",
+    "wrong": [
+      "The image of the app was built without any layers",
+      "The Deployment has too many revisions in history",
+      "The cluster does not support TCP connections"
+    ],
+    "explanation": {
+      "en": "Inside a Pod, localhost is the Pod itself. Use the name of the database Service.",
+      "pt": "Dentro de um Pod, localhost é o próprio Pod. Usa o nome do Service da base de dados."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/pods/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock3-53",
+    "set": "mock3",
+    "topic": "debugging",
+    "question": "Which command shows the full live definition of a Pod, including its status?",
+    "correct": "kubectl get pod web -o yaml",
+    "wrong": [
+      "kubectl explain pod web -o yaml",
+      "kubectl logs pod/web -o yaml",
+      "kubectl create pod web -o yaml"
+    ],
+    "explanation": {
+      "en": "-o yaml prints the whole object as it is in the API server, with spec and status. It includes defaults and changes made by admission webhooks.",
+      "pt": "O -o yaml mostra o objeto completo tal como está no API server, com spec e status. Inclui os valores por omissão e as alterações feitas por admission webhooks."
+    },
+    "source": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+    "reviewedBy": []
+  }
+]

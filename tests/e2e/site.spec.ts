@@ -1,0 +1,261 @@
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+
+// The right answer to each question, from the question files.
+const right = new Map<string, string>();
+for (const file of ['fundamentals', 'orchestration', 'delivery', 'architecture'])
+  for (const q of JSON.parse(readFileSync(`public/exams/kcna/${file}.json`, 'utf8'))) right.set(q.question, q.correct);
+
+async function letter(page: Page, correct = true) {
+  const answer = right.get((await page.locator('#q').textContent())!)!, options = await page.locator('#opts span').allTextContents();
+  return 'abcd'[options.findIndex(o => (o === answer) === correct)];
+}
+
+test.beforeEach(({ page }) => { page.on('pageerror', e => { throw e; }); });
+
+test('a whole mock with the keyboard', async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto('/kcna');
+  await page.getByRole('button', { name: 'Test what I know' }).click();
+  await page.locator('#plan [data-go=mock1]').click();
+  for (let i = 1; i <= 60; i++) {
+    await expect(page.locator('#pos')).toHaveText(`${i} of 60`);
+    await page.keyboard.press(await letter(page, i <= 48));
+    await page.keyboard.press('Enter');
+  }
+  await expect(page.getByRole('button', { name: 'Keep going' })).toBeFocused(); // a second Enter must not finish
+  await page.getByRole('button', { name: 'Finish now' }).click();
+  await expect(page.locator('#score')).toHaveText('80%');
+  await expect(page.getByRole('heading', { name: 'What to review next' })).toBeVisible();
+  await expect(page.locator('#rev article')).toHaveCount(12);
+  await page.getByRole('button', { name: 'Back' }).click();
+  await expect(page.locator('#hist .try')).toHaveCount(1);
+});
+
+test('those still studying get sources before mocks', async ({ page }) => {
+  await page.goto('/kcna');
+  await expect(page.locator('#plan, #study')).toHaveCount(0);
+  await page.getByLabel('Still studying').check();
+  await expect(page.locator('#study .sources a').first()).toHaveAttribute('href', /^https:/);
+  await expect(page.locator('#plan')).toHaveCount(0);
+  for (const box of await page.locator('#study input').all()) await box.check();
+  await expect(page.locator('#study')).toContainText('13 of 13 topics studied');
+  await page.reload();
+  await page.getByRole('button', { name: 'All done, test what I know' }).click();
+  await expect(page.locator('#plan .item')).toHaveCount(6);
+});
+
+test('a few days before the exam it advises review, not learning', async ({ page }) => {
+  await page.goto('/kcna');
+  await page.getByLabel('I have studied').check();
+  const d = new Date(); d.setDate(d.getDate() + 5);
+  await page.getByLabel('Exam date').fill(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+  await page.getByLabel('Exam date').blur();
+  await expect(page.locator('#advice')).toContainText('5 days left. That is enough to review what you know, not to learn the subject from zero.');
+});
+
+test('mistakes come back until they are right on two days', async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 11, 16, 10) });
+  await page.goto('/kcna-topics');
+  await page.locator('[data-go=storage]').click();
+  await page.locator('#opts button').nth('abcd'.indexOf(await letter(page, false))).click();
+  await expect(page.locator('.origin a')).toHaveAttribute('href', /^https:/);
+  const review = async () => {
+    await page.locator('#nav-main [data-p=topics]').click();
+    await page.locator('[data-go=err]').click();
+    await page.locator('#opts button').nth('abcd'.indexOf(await letter(page))).click();
+    await page.locator('#leave').click();
+    await page.locator('#nav-main [data-p=topics]').click();
+  };
+  await page.locator('#leave').click();
+  await review();
+  await expect(page.locator('#err')).toContainText('1 is right today and comes back another day.');
+  await expect(page.locator('[data-go=err]')).toBeDisabled();
+  await page.clock.setSystemTime(new Date(2026, 11, 17, 10));
+  await page.locator('#nav-main [data-p=home]').click();
+  await review();
+  await expect(page.locator('#err')).toContainText('No mistakes saved yet.');
+});
+
+test('a repeated mock is marked and does not change the advice', async ({ page }) => {
+  await page.goto('/kcna-mocks');
+  for (let i = 0; i < 2; i++) {
+    await page.locator('.card [data-go=mock1]').click();
+    await page.locator('#end').click();
+    await page.locator('#yes').click();
+    if (!i) await page.locator('#back').click();
+  }
+  await expect(page.locator('#verd')).toContainText('You had already seen 60 of these 60 questions');
+  await page.locator('#back').click();
+  await expect(page.locator('#hist .try').first()).toContainText('repeat');
+  await expect(page.locator('#hist .try').last()).not.toContainText('repeat');
+});
+
+test('leaving a mock stops the clock and keeps the answers', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/kcna-mocks');
+  await page.locator('[data-go=mock1]').click();
+  await page.locator('#opts button').first().click();
+  await page.clock.runFor(60_000);
+  await page.getByRole('button', { name: 'Save and exit' }).click();
+  await page.clock.runFor(3_600_000);
+  await page.getByRole('button', { name: 'Continue Mock 1' }).click();
+  await expect(page.locator('#clock')).toHaveText(/^(89:00|88:5\d)$/);
+  await expect(page.locator('#opts .sel')).toHaveCount(1);
+});
+
+test('the browser Back button leaves a mock without losing it', async ({ page }) => {
+  await page.goto('/kcna');
+  await page.locator('#nav-main [data-p=mocks]').click();
+  await page.locator('[data-go=mock2]').click();
+  await page.locator('#next').click();
+  await page.goBack();
+  await expect(page.locator('#cta')).toContainText('You stopped at question 2 of 60');
+});
+
+test('starting something else asks before it discards a paused mock', async ({ page }) => {
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('cm.run.kcna')!).kind);
+  await page.goto('/kcna-mocks');
+  await page.locator('[data-go=mock1]').click();
+  await page.locator('#opts button').first().click();
+  await page.locator('#leave').click();
+  await page.locator('#nav-main [data-p=topics]').click();
+  await page.locator('.topic[data-go=networking]').click();
+  await expect(page.locator('#replace')).toContainText('You answered 1 of 60 questions');
+  await page.getByRole('button', { name: 'Close' }).click();
+  await expect(page.locator('#replace')).toHaveCount(0);
+  expect(await saved()).toBe('mock1');
+  await page.locator('.topic[data-go=networking]').click();
+  await page.getByRole('button', { name: 'Continue Mock 1' }).click();
+  await expect(page.locator('#opts .sel')).toHaveCount(1);
+  await page.locator('#leave').click();
+  await page.locator('#nav-main [data-p=topics]').click();
+  await page.locator('.topic[data-go=networking]').click();
+  await page.getByRole('button', { name: 'Discard it and start Networking' }).click();
+  await expect(page.locator('#quiz')).toBeVisible();
+  await expect(page.locator('#replace')).toHaveCount(0);
+  expect(await saved()).toBe('networking');
+});
+
+test('a mock ends when the time is up', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/kcna-mocks');
+  await page.locator('[data-go=mock1]').click();
+  await page.clock.fastForward('01:31:00');
+  await expect(page.locator('#score')).toHaveText('0%');
+});
+
+test('practice shows the answer and the report', async ({ page }) => {
+  await page.goto('/kcna-topics');
+  await page.locator('[data-go=networking]').click();
+  await page.locator('#opts button').nth('abcd'.indexOf(await letter(page, false))).click();
+  await expect(page.locator('#why')).toContainText('Wrong. The answer is');
+  await page.getByRole('button', { name: 'Report a problem' }).click();
+  await page.getByLabel('The explanation is wrong').check();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByRole('button', { name: 'Close' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('mocks stay in English when the site is in Portuguese', async ({ page }) => {
+  await page.goto('/kcna-mocks');
+  await page.getByRole('button', { name: 'Português' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt');
+  await page.locator('[data-go=mock1]').click();
+  await expect(page.locator('#next')).toHaveText('Next');
+});
+
+test('export, import and undo', async ({ page, browser }) => {
+  await page.goto('/kcna-topics');
+  await page.locator('[data-go=storage]').click();
+  await page.locator('#opts button').first().click();
+  await page.getByRole('button', { name: 'Save and exit' }).click();
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export file' }).click()]);
+  const other = await (await browser.newContext({ locale: 'en-US' })).newPage();
+  await other.goto('/kcna');
+  await other.getByRole('button', { name: 'Import progress' }).click();
+  await other.locator('#impf').setInputFiles(await file.path());
+  await other.getByRole('button', { name: 'Replace my progress' }).click();
+  await expect(other.locator('#stats')).toContainText('1/284');
+  await other.getByRole('button', { name: 'Undo' }).click();
+  await expect(other.locator('#stats')).toContainText('0/284');
+});
+
+test('works offline, with the PDF', async ({ page, context }) => {
+  await page.goto('/kcna');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await context.setOffline(true);
+  await page.goto('/kcna-topics');
+  await page.reload();
+  await page.getByRole('button', { name: 'Questions as PDF' }).click();
+  await page.getByLabel('Mock 1').check();
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Create PDF' }).click()]);
+  expect(readFileSync(await file.path()).subarray(0, 5).toString()).toBe('%PDF-');
+});
+
+test('nothing is wider than the screen', async ({ page }) => {
+  await page.setViewportSize({ width: 340, height: 700 });
+  for (const address of ['kcna', 'kcna-mocks', 'kcna-topics', 'kcna-exam', '']) {
+    await page.goto('/' + address);
+    await expect(page.locator('h1')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(340);
+  }
+});
+
+test('explains the wrong answer that was chosen', async ({ page }) => {
+  await page.goto('/kcna-topics');
+  await page.locator('[data-go=networking]').click();
+  const questions = new Map((await (await page.request.get('/exams/kcna/orchestration.json')).json()).map((q: { question: string }) => [q.question, q]));
+  for (let seen = false; !seen;) {
+    const q = questions.get(await page.locator('#q').innerText()) as { correct: string; wrong: string[]; whyNot?: Record<string, { en: string }> };
+    const [option, note] = Object.entries(q.whyNot ?? {})[0] ?? [q.correct];
+    await page.locator('#opts button', { has: page.getByText(option, { exact: true }) }).click();
+    if (note) { await expect(page.locator('.whynot')).toContainText(note.en); seen = true; }
+    else { await expect(page.locator('.whynot')).toHaveCount(0); await page.locator('#next').click(); }
+  }
+});
+
+test('searches the quick reference and practices from it', async ({ page }) => {
+  await page.goto('/kcna');
+  await page.locator('#nav-main [data-p=reference]').click();
+  for (const id of ['points', 'mixed', 'failures', 'commands', 'numbers', 'labs']) await expect(page.locator('#' + id)).toBeVisible();
+  await page.getByLabel('Search').fill('oomkilled');
+  await expect(page.locator('#failures .lines > div')).toHaveCount(1);
+  await expect(page.locator('#commands')).toHaveCount(0);
+  await page.getByLabel('Search').fill('zzz');
+  await expect(page.locator('#found')).toContainText('Nothing found');
+  await page.getByLabel('Search').fill('');
+  await page.getByRole('button', { name: 'Practice: Storage' }).click();
+  await expect(page.locator('#pos')).toHaveText('1 of 8');
+});
+
+test('the menu fits on small phones', async ({ page }) => {
+  for (const width of [320, 360, 412, 479, 760]) for (const lang of ['en', 'pt']) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto('/kcna-reference');
+    await page.locator(`[data-l=${lang}]`).click();
+    const cut = await page.locator('#nav-main a').evaluateAll(links => links.filter(a => a.scrollWidth > a.clientWidth || a.getBoundingClientRect().right > innerWidth).map(a => a.textContent));
+    expect(cut, `${width} ${lang}`).toEqual([]);
+  }
+});
+
+test('each page has its own address, title and shared image', async ({ page, request }) => {
+  const html = async (address: string) => (await request.get(address)).text();
+  expect(await html('/kcna-mocks')).toContain('<title>KCNA: Mock exams · Sea Trials</title>');
+  expect(await html('/kcna')).toMatch(/og:image" content="https:.*\/og-kcna\.png"/);
+  expect(await html('/')).toMatch(/rel="canonical" href="https:[^"]*\/"/);
+
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
+  await page.evaluate(() => { (window as unknown as { same: boolean }).same = true; });
+  await page.locator('a.examcard').first().click();
+  await expect(page).toHaveURL(/\/kcna$/);
+  await page.locator('#nav-main [data-p=reference]').click();
+  await expect(page).toHaveURL(/\/kcna-reference$/);
+  await expect(page).toHaveTitle('KCNA: Quick reference · Sea Trials');
+  await page.goBack();
+  await expect(page).toHaveTitle('Test what you know for the KCNA · Sea Trials');
+  expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true); // never loaded again
+  await page.goto('/not-a-page');
+  await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
+});
