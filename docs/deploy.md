@@ -15,6 +15,8 @@ If you publish your own copy, change `src/config.ts` first:
 2. Set the build command to `npm run build` and the output directory to `dist`.
 3. Add your domain under Custom domains.
 
+Cloudflare reads the version of Node.js from `.node-version`, like the workflows.
+
 Security headers are in `public/_headers`.
 
 ## GitHub Pages

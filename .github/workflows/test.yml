@@ -18,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version-file: .node-version
           cache: npm
       - run: npm ci
       - run: npm run questions
@@ -39,18 +39,15 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
-    env:
-      # renovate: datasource=npm depName=semantic-release
-      SEMANTIC_RELEASE_VERSION: 26.0.2
-      # renovate: datasource=npm depName=conventional-changelog-conventionalcommits
-      CONVENTIONALCOMMITS_VERSION: 10.4.1
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # every commit and tag
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26 # semantic-release needs a newer Node.js than the site
-      - run: npx --yes --package "semantic-release@$SEMANTIC_RELEASE_VERSION" --package "conventional-changelog-conventionalcommits@$CONVENTIONALCOMMITS_VERSION" semantic-release
+          node-version-file: .node-version
+      # This job can write to the repository, so every package comes from a lockfile and none runs a script when installed.
+      - run: npm ci --prefix .github/release --ignore-scripts
+      - run: .github/release/node_modules/.bin/semantic-release
         env:
           GITHUB_TOKEN: ${{ github.token }}
