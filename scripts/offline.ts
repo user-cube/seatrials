@@ -4,7 +4,7 @@ import { join, relative, sep } from 'node:path';
 import type { Plugin } from 'vite';
 
 // Files nobody needs offline.
-const SKIP = new Set(['_headers', 'robots.txt', 'sitemap.xml', 'icon-512.png', 'font-license.txt', 'licenses.md', 'sw.js']);
+const SKIP = new Set(['_headers', 'robots.txt', 'sitemap.xml', 'icon-512.png', 'font-license.txt', 'licenses.md', 'sw.js', '404.js']);
 
 /** Writes the service worker at the end of the build, with the list of every published file. */
 export function offline(): Plugin {

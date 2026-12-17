@@ -15,7 +15,6 @@
 <div id="exams"><Banner title={app.t.exams} text={app.t.examsp} />
   <div class="wrap page">
     <section>
-      {#if app.failed}<p id="load" role="status">{app.t.fail}</p>{/if}
       <div id="examlist">
         {#each cards as { exam, colour, answered, right, last } (exam.id)}
           {#if exam.soon}

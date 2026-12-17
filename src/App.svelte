@@ -8,6 +8,7 @@
   import { titleOf } from './lib/title';
   import ExamInfo from './pages/ExamInfo.svelte';
   import Exams from './pages/Exams.svelte';
+  import Failed from './pages/Failed.svelte';
   import Home from './pages/Home.svelte';
   import Mocks from './pages/Mocks.svelte';
   import Quiz from './pages/Quiz.svelte';
@@ -17,7 +18,7 @@
 
   const pages = { exams: Exams, home: Home, mocks: Mocks, topics: Topics, reference: Reference, exam: ExamInfo };
   $effect(() => { document.documentElement.lang = app.settings.lang; });
-  $effect(() => { const page = app.view in pages ? (app.view as keyof typeof pages) : null; if (page) document.title = titleOf(page, app.t, app.exam?.name); });
+  $effect(() => { const page = app.view in pages ? (app.view as keyof typeof pages) : null; if (page) document.title = titleOf(page, app.t, app.exam?.name); else if (app.view === 'failed') document.title = `${app.t.loadh} · Sea Trials`; });
 </script>
 
 <div style:--pass="{app.exam?.pass ?? 75}%">
@@ -27,6 +28,7 @@
     <Header />
     {#if app.view === 'result'}
       {#if app.result}<main><Result run={app.result} /></main>{/if}
+    {:else if app.view === 'failed'}<main><Failed /></main>
     {:else if app.view !== 'loading'}
       {@const Page = pages[app.view]}
       <!-- A page starts afresh when the exam changes -->

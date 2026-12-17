@@ -13,11 +13,17 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
   test.use({ colorScheme });
 
   test('pages', async ({ page }) => {
-    for (const address of ['', 'kcna', 'kcna-mocks', 'kcna-topics', 'kcna-reference', 'kcna-exam']) {
+    for (const address of ['', 'kcna', 'kcna-mocks', 'kcna-topics', 'kcna-reference', 'kcna-exam', '404.html']) {
       await page.goto('/' + address);
-      await expect(page.locator('h1')).toBeVisible();
+      await expect(page.locator('h1:visible')).toBeVisible();
       await check(page);
     }
+  });
+  test('questions that do not load', async ({ page }) => {
+    await page.route('**/exams/kcna/exam.json', route => route.abort());
+    await page.goto('/kcna');
+    await expect(page.locator('#failed')).toBeVisible();
+    await check(page);
   });
   test('studying and reviewing', async ({ page }) => {
     await page.goto('/kcna');

@@ -2,11 +2,24 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import { SITE } from '../src/config.ts';
-import { TEXT } from '../src/lib/text.ts';
+import { TEXT, type InterfaceText } from '../src/lib/text.ts';
 import { titleOf } from '../src/lib/title.ts';
 import type { Exam, ExamEntry, Page } from '../src/lib/types.ts';
 
 const safe = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/** The page for addresses that do not exist. It can appear at any depth, so its links start at the root of the site. Only English shows until public/404.js runs. */
+function notFound(html: string): string {
+  const base = new URL(SITE).pathname.replace(/\/?$/, '/'), css = html.match(/<link rel="stylesheet"[^>]*href="\.\/([^"]+)"/)![1];
+  const each = (write: (t: InterfaceText) => string) => Object.entries(TEXT).map(([l, t]) => `<div data-l="${l}" lang="${l}"${l === 'en' ? '' : ' hidden'}>${write(t)}</div>`).join('\n');
+  const parts: Record<string, string> = {
+    TITLE: `${safe(TEXT.en.losth)} · Sea Trials`, BASE: base, CSS: base + css,
+    TEXTS: `<div class="wrap pitch">${each(t => `<h1>${safe(t.losth)}</h1><p>${safe(t.lostp)}</p><a class="btn" href="${base}">${safe(t.exams)}</a>`)}</div>`,
+    NOTES: each(t => `<p>${safe(t.disc)}</p>`),
+    WAVE: readFileSync(new URL('../src/components/Wave.svelte', import.meta.url), 'utf8').match(/<svg[\s\S]*<\/svg>/)![0],
+  };
+  return readFileSync(new URL('./404.template.html', import.meta.url), 'utf8').replace(/__([A-Z]+)__/g, (_, name) => parts[name]);
+}
 
 /** Writes one HTML file for each page of each exam: the same app, with its own title, description and image for shared links and search engines. */
 export function pages(): Plugin {
@@ -37,6 +50,7 @@ export function pages(): Plugin {
           const about: Record<Exclude<Page, 'exams'>, string> = { home: text.intro, mocks: text.mockp, topics: text.topicp, reference: t.refp, exam: t.examp(exam.name) };
           for (const [page, description] of Object.entries(about)) write(page === 'home' ? id : `${id}-${page}`, titleOf(page as Page, t, exam.name), description, `og-${id}.png`);
         }
+        writeFileSync(join(out, '404.html'), notFound(base));
         writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${addresses.map(a => `<url><loc>${a}</loc></url>`).join('\n')}\n</urlset>\n`);
         writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
       },

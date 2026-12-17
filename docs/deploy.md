@@ -29,3 +29,5 @@ The security headers do not apply there.
 ## Addresses of the pages
 
 Each page has its own address, title and picture, so people can share only what they want: `/` to choose an exam, `/kcna`, `/kcna-mocks`, `/kcna-topics`, `/kcna-reference` and `/kcna-exam`. The build writes one HTML file for each, and a `sitemap.xml`: see `scripts/pages.ts`.
+
+Addresses that do not exist get `404.html`, which the build makes from `scripts/404.template.html`. Its links start at the path in `SITE`.

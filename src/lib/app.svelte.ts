@@ -21,9 +21,8 @@ export const colour = (index: number) => `var(--p${index % COLOURS})`;
 class App {
   settings = $state(loadSettings());
   exams = $state.raw<ExamEntry[]>([]);
-  /** What is on screen. "loading" until we know which exam to open. */
-  view = $state<Page | 'loading' | 'quiz' | 'result'>('loading');
-  failed = $state(false);
+  /** What is on screen. "loading" until we know which exam to open, "failed" when its files did not arrive. */
+  view = $state<Page | 'loading' | 'failed' | 'quiz' | 'result'>('loading');
 
   // The open exam, its questions and the progress in it.
   exam = $state.raw<Exam | null>(null);
@@ -99,7 +98,7 @@ class App {
   }
   #visit(address: string) { if (new URL(address, location.href).href !== location.href) history.pushState(null, '', address); this.route(); }
   async start() {
-    try { this.exams = await json<ExamEntry[]>('exams/index.json'); } catch { this.failed = true; this.view = 'exams'; return; }
+    try { this.exams = await json<ExamEntry[]>('exams/index.json'); } catch { this.#show('failed'); return; }
     addEventListener(PATHS ? 'popstate' : 'hashchange', () => this.route());
     if (PATHS) document.addEventListener('click', e => this.#follow(e));
     await this.route();
@@ -108,7 +107,7 @@ class App {
     this.#pause();
     const to = this.#where();
     if (to.exam && to.exam !== this.exam?.id) {
-      try { await this.#open(to.exam); } catch { this.failed = true; this.view = 'exams'; return; }
+      try { await this.#open(to.exam); } catch { this.#show('failed'); return; }
     }
     this.#show(to.page);
   }

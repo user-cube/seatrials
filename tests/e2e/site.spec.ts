@@ -195,9 +195,9 @@ test('works offline, with the PDF', async ({ page, context }) => {
 
 test('nothing is wider than the screen', async ({ page }) => {
   await page.setViewportSize({ width: 340, height: 700 });
-  for (const address of ['kcna', 'kcna-mocks', 'kcna-topics', 'kcna-exam', '']) {
+  for (const address of ['kcna', 'kcna-mocks', 'kcna-topics', 'kcna-exam', '', '404.html']) {
     await page.goto('/' + address);
-    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('h1:visible')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(340);
   }
 });
@@ -258,4 +258,46 @@ test('each page has its own address, title and shared image', async ({ page, req
   expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true); // never loaded again
   await page.goto('/not-a-page');
   await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
+});
+
+// The preview server shows the app for unknown addresses. Cloudflare Pages and GitHub Pages show this file.
+test.describe('the page for addresses that do not exist', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  test('looks like the site at any depth and uses the saved language and theme', async ({ page }) => {
+    const html = await (await page.request.get('/404.html')).text();
+    await page.route('**/old/link/here', route => route.fulfill({ status: 404, contentType: 'text/html', body: html }));
+    const missing: string[] = [];
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Português' }).click();
+    await page.evaluate(() => localStorage.setItem('cm.theme', 'dark'));
+    page.on('response', r => { if (!r.url().endsWith('/old/link/here') && (!r.ok() || (r.headers()['content-type'] ?? '').includes('html'))) missing.push(r.url()); });
+    await page.goto('/old/link/here');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Página não encontrada');
+    await expect(page).toHaveTitle('Página não encontrada · Sea Trials');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('body')).toHaveCSS('font-family', /Hanken Grotesk/);
+    expect(missing).toEqual([]);
+    await page.getByRole('link', { name: 'Escolhe um exame' }).click();
+    await expect(page).toHaveURL(/:4173\/$/);
+  });
+  test('works without JavaScript', async ({ browser }) => {
+    const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+    await page.goto('/404.html');
+    await expect(page.locator('h1:visible')).toHaveText('Page not found');
+  });
+});
+
+test.describe('when the questions do not load', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  for (const file of ['index.json', 'kcna/fundamentals.json']) test(`says so and tries again: ${file}`, async ({ page }) => {
+    await page.route('**/exams/' + file, route => route.abort());
+    await page.goto('/kcna');
+    await expect(page.getByRole('heading', { name: 'The questions did not load' })).toBeVisible();
+    await expect(page).toHaveTitle('The questions did not load · Sea Trials');
+    await page.unrouteAll();
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(page.getByRole('heading', { name: 'Test what you know for the KCNA' })).toBeVisible();
+  });
 });
