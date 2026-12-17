@@ -575,25 +575,21 @@
     "id": "mock2-35",
     "set": "mock2",
     "topic": "security",
-    "question": "Which CNCF project detects suspicious runtime behavior, such as a shell opened in a container?",
-    "correct": "Falco",
+    "question": "What can runtime security tools find that scanning an image before deployment cannot?",
+    "correct": "Suspicious actions inside a container that is running",
     "wrong": [
-      "Harbor",
-      "Trivy",
-      "cert-manager"
+      "Known vulnerabilities in the packages of an image",
+      "Passwords that were left in one of the image layers",
+      "Old versions of the base image used in the build"
     ],
     "explanation": {
-      "en": "It has rules for behavior that looks like an attack, and sends an alert when something matches. Falco watches system calls. Trivy scans images and comes from Aqua Security.",
-      "pt": "Tem regras para comportamentos que parecem um ataque e envia um alerta quando algo corresponde. O Falco observa system calls. O Trivy faz scan de imagens e é da Aqua Security."
+      "en": "Some attacks only show while the app runs, such as someone opening a shell in a container. Runtime tools watch what containers do and send an alert. Falco, a CNCF project, is one example.",
+      "pt": "Alguns ataques só se notam com a aplicação a correr, como alguém abrir uma shell num container. As ferramentas de runtime observam o que os containers fazem e enviam um alerta. O Falco, um projeto da CNCF, é um exemplo."
     },
     "whyNot": {
-      "Trivy": {
-        "en": "It scans images and configuration for known problems. It does not watch running containers.",
-        "pt": "Analisa imagens e configuração à procura de problemas conhecidos. Não vigia containers a correr."
-      },
-      "Harbor": {
-        "en": "It is a registry. It can scan images, but does not see what happens at runtime.",
-        "pt": "É um registo. Pode analisar imagens, mas não vê o que acontece em execução."
+      "Known vulnerabilities in the packages of an image": {
+        "en": "Scanning the image already finds these, before anything runs.",
+        "pt": "O scan da imagem já as encontra, antes de alguma coisa correr."
       }
     },
     "source": "https://github.com/falcosecurity/falco",
