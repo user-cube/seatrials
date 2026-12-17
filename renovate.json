@@ -3,6 +3,7 @@
   "extends": [
     "config:recommended",
     ":semanticCommits",
+    "helpers:pinGitHubActionDigestsToSemver",
     "customManagers:githubActionsVersions"
   ]
 }
