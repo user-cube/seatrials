@@ -735,7 +735,7 @@
     "id": "practice-104",
     "set": "practice",
     "topic": "community-and-collaboration",
-    "question": "Why does the CNCF require a vendor-neutral home for its projects?",
+    "question": "Why does the CNCF give its projects a vendor-neutral home?",
     "correct": "So that no single company controls the direction of a project",
     "wrong": [
       "So that the projects can be sold to the company that bids most",

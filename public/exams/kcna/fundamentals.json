@@ -1551,7 +1551,7 @@
     "id": "practice-62",
     "set": "practice",
     "topic": "administration",
-    "question": "Which command shows the differences between client and server versions?",
+    "question": "Which command shows the versions of kubectl and of the API server?",
     "correct": "kubectl version",
     "wrong": [
       "kubectl cluster-info",
@@ -2056,8 +2056,8 @@
     },
     "whyNot": {
       "It is experimental and is always switched off": {
-        "en": "That is closer to alpha, which is off by default.",
-        "pt": "Isso aproxima-se mais da fase alpha, que vem desligada por omissão."
+        "en": "Experimental describes alpha. New beta APIs are also off by default, but an administrator can turn them on.",
+        "pt": "Experimental descreve a fase alpha. As APIs beta novas também vêm desligadas por omissão, mas um administrador pode ligá-las."
       }
     },
     "source": "https://kubernetes.io/docs/reference/using-api/",
@@ -2265,18 +2265,18 @@
     "id": "mock3-25",
     "set": "mock3",
     "topic": "containerization",
-    "question": "Which two parts make up most containers, as seen by the Linux kernel?",
-    "correct": "Isolated processes and a layered filesystem",
+    "question": "What is a running container, from the point of view of its host?",
+    "correct": "A process that the operating system isolates and limits",
     "wrong": [
-      "A guest kernel and a virtual network card",
-      "A hypervisor and an emulated hard disk",
-      "A boot loader and a system service manager"
+      "A virtual machine that boots its own operating system",
+      "An image file that the host opens in read-only mode",
+      "A user account that has its own home directory"
     ],
     "explanation": {
-      "en": "To the host, a container is a process with namespaces, cgroups and its own root filesystem.",
-      "pt": "Para o host, um container é um processo com namespaces, cgroups e um sistema de ficheiros próprio."
+      "en": "The host runs it like any other process, with its own view of the system (namespaces) and limits on resources (cgroups). Its files come from the container image.",
+      "pt": "O host corre-o como qualquer outro processo, com uma vista própria do sistema (namespaces) e limites de recursos (cgroups). Os ficheiros vêm da imagem do container."
     },
-    "source": "https://kubernetes.io/docs/concepts/workloads/pods/",
+    "source": "https://glossary.cncf.io/container/",
     "reviewedBy": []
   },
   {

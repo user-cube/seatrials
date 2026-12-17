@@ -631,7 +631,7 @@
     "id": "practice-48",
     "set": "practice",
     "topic": "debugging",
-    "question": "Which tool shows the manifests that a Helm chart would produce, without installing it?",
+    "question": "Which command shows the manifests that a Helm chart would produce, without installing it?",
     "correct": "helm template",
     "wrong": [
       "helm history",

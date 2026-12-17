@@ -312,15 +312,15 @@
     "set": "mock1",
     "topic": "troubleshooting",
     "question": "A Service returns no response, and its EndpointSlices are empty. What is the most likely cause?",
-    "correct": "The selector does not match the labels of any ready Pod",
+    "correct": "The selector does not match the labels of any Pod",
     "wrong": [
       "The Service has been created without an external IP",
       "The cluster has run out of NodePort numbers to assign",
       "The Deployment has more replicas than the Service allows"
     ],
     "explanation": {
-      "en": "Without ready Pods that match the selector, there are no endpoints to send traffic to.",
-      "pt": "Sem Pods prontos que correspondam ao selector, não há endpoints para onde enviar o tráfego."
+      "en": "Kubernetes fills the EndpointSlices with the Pods that match the selector, so an empty list usually means that none does. Compare the selector of the Service with the labels of the Pods.",
+      "pt": "O Kubernetes preenche os EndpointSlices com os Pods que correspondem ao selector, por isso uma lista vazia significa normalmente que nenhum corresponde. Compara o selector do Service com as labels dos Pods."
     },
     "whyNot": {
       "The Service has been created without an external IP": {
@@ -837,18 +837,18 @@
     "id": "practice-25",
     "set": "practice",
     "topic": "networking",
-    "question": "Which technology does Cilium use to handle networking and security inside the Linux kernel?",
-    "correct": "eBPF",
+    "question": "You create a NetworkPolicy, but it does not block any traffic. What is the most likely cause?",
+    "correct": "The network plugin does not support NetworkPolicy",
     "wrong": [
-      "VRRP",
-      "BGP only",
-      "FUSE"
+      "The cluster has no Ingress controller installed",
+      "The Pods have no ServiceAccount of their own",
+      "The cluster DNS has not loaded the new policy"
     ],
     "explanation": {
-      "en": "eBPF runs small programs inside the kernel, where they can see and filter the traffic. With eBPF, Cilium can even replace kube-proxy.",
-      "pt": "O eBPF corre pequenos programas dentro do kernel, onde podem ver e filtrar o tráfego. Com eBPF o Cilium pode até substituir o kube-proxy."
+      "en": "Kubernetes only stores the policy. The network plugin applies it, so with a plugin that does not support policies nothing happens, and you get no error. Calico and Cilium support them.",
+      "pt": "O Kubernetes só guarda a policy. Quem a aplica é o plugin de rede, por isso com um plugin que não suporta policies nada acontece, e não recebes nenhum erro. O Calico e o Cilium suportam-nas."
     },
-    "source": "https://github.com/cilium/cilium",
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
     "reviewedBy": []
   },
   {
@@ -891,18 +891,18 @@
     "id": "practice-28",
     "set": "practice",
     "topic": "security",
-    "question": "Which tool lets you write admission policies in the Rego language?",
-    "correct": "Open Policy Agent (OPA)",
+    "question": "What does a policy engine such as Kyverno or OPA Gatekeeper do in a cluster?",
+    "correct": "It checks API requests and can reject those that break a rule",
     "wrong": [
-      "Kyverno",
-      "Falco",
-      "SPIFFE"
+      "It scans running containers and stops those that look infected",
+      "It encrypts the traffic between the Pods of different namespaces",
+      "It creates user accounts and stores the passwords of each one"
     ],
     "explanation": {
-      "en": "Rego is the language of OPA policies. OPA Gatekeeper uses Rego. Kyverno policies are written in YAML.",
-      "pt": "Rego é a linguagem das políticas da OPA. OPA Gatekeeper usa Rego. O Kyverno escreve as políticas em YAML."
+      "en": "It works as an admission webhook: the API server asks it about each request before saving the object. This way you can require, for example, that every image comes from your own registry.",
+      "pt": "Funciona como um admission webhook: o API server consulta-o sobre cada pedido antes de guardar o objeto. Assim podes exigir, por exemplo, que todas as imagens venham do teu próprio registo."
     },
-    "source": "https://github.com/open-policy-agent/opa",
+    "source": "https://kubernetes.io/docs/concepts/policy/",
     "reviewedBy": []
   },
   {
@@ -1047,18 +1047,18 @@
     "id": "practice-36",
     "set": "practice",
     "topic": "storage",
-    "question": "Which CNCF project is an orchestrator for storage systems such as Ceph on Kubernetes?",
-    "correct": "Rook",
+    "question": "Two Pods on the same node use the same ReadWriteOnce volume. Can both write to it?",
+    "correct": "Yes, because the limit is one node and not one Pod",
     "wrong": [
-      "Harbor",
-      "Vitess",
-      "Longhorn"
+      "No, the second Pod stays Pending until the first one ends",
+      "No, the second Pod can only read from the volume",
+      "Yes, and Pods on any other node can write to it too"
     ],
     "explanation": {
-      "en": "Rook is an Operator that installs and runs the storage system for you. Rook manages Ceph. Longhorn is itself a block storage system.",
-      "pt": "O Rook é um Operator que instala e gere o sistema de storage por ti. O Rook gere Ceph. O Longhorn é ele próprio um sistema de block storage."
+      "en": "ReadWriteOnce lets a single node mount the volume for reading and writing, and every Pod on that node can use it. To allow only one Pod in the whole cluster, use ReadWriteOncePod.",
+      "pt": "ReadWriteOnce deixa um único nó montar o volume para ler e escrever, e todos os Pods nesse nó o podem usar. Para permitir um só Pod em todo o cluster, usa ReadWriteOncePod."
     },
-    "source": "https://github.com/rook/rook",
+    "source": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
     "reviewedBy": []
   },
   {
@@ -1299,18 +1299,24 @@
     "id": "practice-85",
     "set": "practice",
     "topic": "storage",
-    "question": "What does volumeBindingMode: WaitForFirstConsumer do?",
-    "correct": "It delays creating the volume until a Pod needs it",
+    "question": "What is static provisioning of storage?",
+    "correct": "An administrator creates the PersistentVolumes in advance",
     "wrong": [
-      "It deletes the volume after the first Pod has finished",
-      "It lets only the first Pod that starts write to the volume",
-      "It copies the data to a second volume before it is mounted"
+      "Kubernetes creates a volume each time a claim is made",
+      "Each Pod gets a fixed amount of disk space on its node",
+      "The data of a volume is made read-only after it is written"
     ],
     "explanation": {
-      "en": "The first consumer is the first Pod that uses the claim. The volume is then created in the zone where the Pod is scheduled.",
-      "pt": "O primeiro consumidor é o primeiro Pod que usa o pedido. Assim o volume é criado na zona onde o Pod foi agendado."
+      "en": "Static means that the volumes exist before anyone asks for them, and a claim is then matched to one that fits. With dynamic provisioning, a StorageClass creates the volume when the claim is made.",
+      "pt": "Estático quer dizer que os volumes já existem antes de alguém os pedir, e cada pedido é depois ligado a um que sirva. No aprovisionamento dinâmico, uma StorageClass cria o volume quando o pedido é feito."
     },
-    "source": "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+    "whyNot": {
+      "Kubernetes creates a volume each time a claim is made": {
+        "en": "That is dynamic provisioning, which uses a StorageClass.",
+        "pt": "Isso é o aprovisionamento dinâmico, que usa uma StorageClass."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
     "reviewedBy": []
   },
   {
@@ -1353,16 +1359,16 @@
     "id": "practice-88",
     "set": "practice",
     "topic": "storage",
-    "question": "What must a StorageClass allow before you can make a bound PVC larger?",
-    "correct": "allowVolumeExpansion: true",
+    "question": "A PVC asks for 5 GiB, and the only matching PersistentVolume has 10 GiB. What happens?",
+    "correct": "The PVC binds to it and gets the whole volume",
     "wrong": [
-      "reclaimPolicy: Retain",
-      "accessModes: ReadWriteMany",
-      "volumeBindingMode: Immediate"
+      "The PVC stays Pending until a 5 GiB volume exists",
+      "The volume is split, and 5 GiB stay free for others",
+      "The volume is reduced to 5 GiB before it is bound"
     ],
     "explanation": {
-      "en": "Without this setting in the class, Kubernetes refuses to increase the claim. You then edit the size requested in the PVC. Shrinking is not supported.",
-      "pt": "Sem esta definição na classe, o Kubernetes recusa aumentar o pedido. Depois editas o tamanho pedido no PVC. Diminuir não é suportado."
+      "en": "A claim gets at least what it asked for, and the volume may be larger. One volume binds to one claim only, so no other claim can use the space that is left.",
+      "pt": "Um pedido recebe pelo menos o que pediu, e o volume pode ser maior. Cada volume liga-se a um só pedido, por isso nenhum outro pode usar o espaço que sobra."
     },
     "source": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
     "reviewedBy": []
