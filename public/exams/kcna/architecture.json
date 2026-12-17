@@ -141,24 +141,24 @@
     "id": "mock2-54",
     "set": "mock2",
     "topic": "observability",
-    "question": "Which tool is most commonly used to build dashboards from Prometheus data?",
-    "correct": "Grafana",
+    "question": "You want to see how the memory use of a service changed over the last week. Which type of data fits best?",
+    "correct": "Metrics",
     "wrong": [
-      "Fluent Bit",
-      "Jaeger",
-      "CoreDNS"
+      "Logs",
+      "Traces",
+      "Events"
     ],
     "explanation": {
-      "en": "Grafana sends queries to Prometheus and turns the results into charts. Prometheus collects and stores. Grafana displays.",
-      "pt": "O Grafana faz consultas ao Prometheus e transforma os resultados em gráficos. O Prometheus recolhe e guarda. O Grafana mostra."
+      "en": "Metrics are numbers measured over time, so they are easy to store, compare and draw in a chart. Prometheus is often used to collect them, and Grafana to show them in dashboards.",
+      "pt": "As métricas são números medidos ao longo do tempo, por isso são fáceis de guardar, comparar e mostrar num gráfico. O Prometheus é muito usado para as recolher, e o Grafana para as mostrar em dashboards."
     },
     "whyNot": {
-      "Jaeger": {
-        "en": "It displays traces, not metrics dashboards.",
-        "pt": "Mostra traces, não dashboards de métricas."
+      "Traces": {
+        "en": "A trace follows one request through the services. It does not show a trend over a week.",
+        "pt": "Um trace segue um pedido pelos vários serviços. Não mostra a evolução ao longo de uma semana."
       }
     },
-    "source": "https://github.com/grafana/grafana",
+    "source": "https://opentelemetry.io/docs/concepts/observability-primer/",
     "reviewedBy": []
   },
   {
@@ -735,7 +735,7 @@
     "id": "practice-104",
     "set": "practice",
     "topic": "community-and-collaboration",
-    "question": "Why does the CNCF require a vendor-neutral home for its projects?",
+    "question": "Why does the CNCF give its projects a vendor-neutral home?",
     "correct": "So that no single company controls the direction of a project",
     "wrong": [
       "So that the projects can be sold to the company that bids most",
