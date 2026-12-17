@@ -6,14 +6,14 @@ const DAY = '2026-12-16';
 const perDomain = (ids: string[]) => exam.domains.map(d => ids.filter(id => bank[id].domain === d.id).length);
 
 test('every mock follows the weights of the exam', () => {
-  for (const kind of ['mock1', 'mock2', 'mock3', 'mix']) expect(perDomain(pick(exam, bank, emptyProgress(), kind, DAY))).toEqual(exam.domains.map(d => d.perMock));
+  for (const kind of ['mock1', 'mock2', 'mock3', 'mock4', 'mock5', 'mix']) expect(perDomain(pick(exam, bank, emptyProgress(), kind, DAY))).toEqual(exam.domains.map(d => d.perMock));
 });
 test('the final mock starts with mistakes and does not spoil mocks not taken yet', () => {
   const progress = emptyProgress();
   for (const id of pick(exam, bank, progress, 'mock1', DAY)) record(progress, id, id !== 'mock1-05', DAY);
   const ids = pick(exam, bank, progress, 'mix', DAY);
   expect(ids).toContain('mock1-05');
-  expect(ids.filter(id => /^mock[23]/.test(id))).toEqual([]);
+  expect(ids.filter(id => /^mock[2-5]/.test(id))).toEqual([]);
 });
 test('practice uses only practice questions', () => {
   for (const kind of ['F', 'A', 'security']) expect(pick(exam, bank, emptyProgress(), kind, DAY).every(id => bank[id].set === 'practice')).toBe(true);

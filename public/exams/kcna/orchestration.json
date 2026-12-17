@@ -1710,5 +1710,635 @@
     },
     "source": "https://kubernetes.io/docs/concepts/storage/volumes/",
     "reviewedBy": []
+  },
+  {
+    "id": "mock4-27",
+    "set": "mock4",
+    "topic": "networking",
+    "question": "Why do clients connect to a Service instead of directly to the IP address of a Pod?",
+    "correct": "The Service address stays the same when Pods are replaced",
+    "wrong": [
+      "The IP address of a Pod only works inside its own namespace",
+      "The Service makes the app start again when it stops responding",
+      "The Service stores the answers of the Pods to reply faster"
+    ],
+    "explanation": {
+      "en": "Pods come and go, and a new one normally has another IP address. The Service gives one stable address and name, and sends traffic to the Pods that are ready at that moment.",
+      "pt": "Os Pods vão e vêm, e um novo tem normalmente outro endereço IP. O Service dá um endereço e um nome estáveis, e envia o tráfego para os Pods que estão prontos nesse momento."
+    },
+    "source": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-28",
+    "set": "mock4",
+    "topic": "networking",
+    "question": "A ClusterIP Service has port: 80 and targetPort: 8080. Which port do clients in the cluster use?",
+    "correct": "80, on the address of the Service",
+    "wrong": [
+      "8080, on the address of the Service",
+      "80, on the address of the node",
+      "8080, on the address of the node"
+    ],
+    "explanation": {
+      "en": "port is where the Service receives traffic, and targetPort is where the container listens. The client uses 80, and the Service sends the traffic to 8080 in the Pod.",
+      "pt": "port é onde o Service recebe o tráfego, e targetPort é onde o contentor escuta. O cliente usa 80, e o Service envia o tráfego para a 8080 no Pod."
+    },
+    "source": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-29",
+    "set": "mock4",
+    "topic": "networking",
+    "question": "How can one Ingress serve shop.example.com and blog.example.com from the same IP address?",
+    "correct": "With one rule for each host name",
+    "wrong": [
+      "With one node for each host name",
+      "With both apps in the same container",
+      "With one Ingress controller for each Pod"
+    ],
+    "explanation": {
+      "en": "An Ingress rule can name a host and say which Service receives its traffic. The controller reads the host name in each request and chooses the rule.",
+      "pt": "Uma regra do Ingress pode indicar um host e dizer que Service recebe o seu tráfego. O controlador lê o nome do host em cada pedido e escolhe a regra."
+    },
+    "source": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-30",
+    "set": "mock4",
+    "topic": "networking",
+    "question": "You create a Service without a selector, to point to a database outside the cluster. How does it know where to send the traffic?",
+    "correct": "From an EndpointSlice that you create yourself",
+    "wrong": [
+      "From the labels of the nodes in the cluster",
+      "From the first Pod that is created after it",
+      "From a list of databases that CoreDNS keeps"
+    ],
+    "explanation": {
+      "en": "Without a selector, Kubernetes does not create the EndpointSlices for you. You add one with the address of the database, and the apps use the Service name as usual.",
+      "pt": "Sem seletor, o Kubernetes não cria os EndpointSlices por ti. Acrescentas um com o endereço da base de dados, e as aplicações usam o nome do Service como sempre."
+    },
+    "source": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-31",
+    "set": "mock4",
+    "topic": "networking",
+    "question": "Two NetworkPolicies select the same Pod. One allows ingress from app=a, the other from app=b. What can reach the Pod?",
+    "correct": "Both app=a and app=b",
+    "wrong": [
+      "Only the app in the newest policy",
+      "Nothing, because the policies conflict",
+      "Only Pods that have both of the labels"
+    ],
+    "explanation": {
+      "en": "NetworkPolicies add up. Traffic is allowed if at least one policy allows it, and the order does not matter. A policy cannot cancel what another one allows.",
+      "pt": "As NetworkPolicies somam-se. O tráfego é permitido se pelo menos uma policy o permitir, e a ordem não interessa. Uma policy não pode anular o que outra permite."
+    },
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-32",
+    "set": "mock4",
+    "topic": "security",
+    "question": "A user can create Pods in a namespace but cannot read its Secrets. Why can the Secrets still be exposed?",
+    "correct": "The user can create a Pod that mounts them",
+    "wrong": [
+      "Secrets are copied to the logs of each new Pod",
+      "Creating Pods also makes the user a cluster admin",
+      "Every Pod receives all the Secrets automatically"
+    ],
+    "explanation": {
+      "en": "A Pod can use any Secret in its namespace, so whoever creates the Pod can make it show the content. Treat permission to create Pods as access to the Secrets of that namespace.",
+      "pt": "Um Pod pode usar qualquer Secret do seu namespace, por isso quem cria o Pod pode fazê-lo mostrar o conteúdo. Trata a permissão para criar Pods como acesso aos Secrets desse namespace."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-33",
+    "set": "mock4",
+    "topic": "security",
+    "question": "You turn on encryption at rest for Secrets. What does it protect?",
+    "correct": "The copies of the Secrets stored in etcd",
+    "wrong": [
+      "The Secrets while they travel between two Pods",
+      "The Secrets from users who can read them with RBAC",
+      "The files in the containers that mount the Secrets"
+    ],
+    "explanation": {
+      "en": "The API server encrypts the data before it writes it to etcd, so a stolen disk or backup is not enough to read it. Users with permission still get the normal value.",
+      "pt": "O API server cifra os dados antes de os escrever no etcd, por isso um disco ou uma cópia de segurança roubados não chegam para os ler. Quem tem permissão continua a ver o valor normal."
+    },
+    "source": "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-34",
+    "set": "mock4",
+    "topic": "security",
+    "question": "What is the difference between authentication and authorization?",
+    "correct": "One checks who you are, the other what you may do",
+    "wrong": [
+      "One is for people only, the other is for programs only",
+      "One happens in the cluster, the other only on your computer",
+      "One protects the nodes, the other protects the network"
+    ],
+    "explanation": {
+      "en": "Authentication confirms the identity, for example with a certificate or token. Authorization then decides if that identity may do the action, usually with RBAC.",
+      "pt": "A autenticação confirma a identidade, por exemplo com um certificado ou token. A autorização decide depois se essa identidade pode fazer a ação, normalmente com RBAC."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/controlling-access/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-35",
+    "set": "mock4",
+    "topic": "security",
+    "question": "Which securityContext setting stops a process from gaining more privileges than its parent process?",
+    "correct": "allowPrivilegeEscalation: false",
+    "wrong": [
+      "readOnlyRootFilesystem: true",
+      "runAsUser: 1000",
+      "procMount: Default"
+    ],
+    "explanation": {
+      "en": "With this setting, a program in the container cannot raise its privileges, for example through a setuid file such as sudo. It is one of the rules of the Restricted level.",
+      "pt": "Com esta opção, um programa no contentor não consegue aumentar os seus privilégios, por exemplo através de um ficheiro setuid como o sudo. É uma das regras do nível Restricted."
+    },
+    "whyNot": {
+      "runAsUser: 1000": {
+        "en": "It chooses the first user, but the process could still gain privileges afterwards.",
+        "pt": "Escolhe o utilizador inicial, mas o processo ainda podia ganhar privilégios depois."
+      }
+    },
+    "source": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-36",
+    "set": "mock4",
+    "topic": "security",
+    "question": "A namespace enforces the Restricted Pod Security Standard. What happens when someone creates a privileged Pod there?",
+    "correct": "The API server refuses to create the Pod",
+    "wrong": [
+      "The Pod runs, but without access to the network",
+      "The Pod starts with the privileged setting removed",
+      "The Pod stays Pending until an admin approves it"
+    ],
+    "explanation": {
+      "en": "In enforce mode, a Pod that breaks the rules is rejected before it exists. The built-in controller never changes the Pod. The audit and warn modes only report it.",
+      "pt": "No modo enforce, um Pod que não cumpre as regras é rejeitado antes de existir. O controlador incluído nunca altera o Pod. Os modos audit e warn só o assinalam."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/pod-security-admission/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-37",
+    "set": "mock4",
+    "topic": "troubleshooting",
+    "question": "Every kubectl command fails with \"connection refused\". Which component can kubectl not reach?",
+    "correct": "kube-apiserver",
+    "wrong": [
+      "kube-scheduler",
+      "kube-proxy",
+      "kube-controller-manager"
+    ],
+    "explanation": {
+      "en": "kubectl only talks to the API server. Check the address in your kubeconfig, the network, and if the API server is running.",
+      "pt": "O kubectl só fala com o API server. Verifica o endereço no teu kubeconfig, a rede, e se o API server está a correr."
+    },
+    "source": "https://kubernetes.io/docs/tasks/debug/debug-cluster/troubleshoot-kubectl/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-38",
+    "set": "mock4",
+    "topic": "troubleshooting",
+    "question": "The container of a Deployment exits with code 0 each time, and the Pod shows CrashLoopBackOff. Why?",
+    "correct": "Its main process finishes instead of staying active",
+    "wrong": [
+      "Its image was removed from the registry after the first start",
+      "Its node does not have enough memory to run the process",
+      "Its Service does not send any requests to the container"
+    ],
+    "explanation": {
+      "en": "Code 0 means the process ended without an error. A Deployment expects it to keep running, so the container is restarted every time. For work that ends, use a Job.",
+      "pt": "O código 0 significa que o processo terminou sem erro. Um Deployment espera que ele continue a correr, por isso o contentor é reiniciado sempre. Para trabalho que termina, usa um Job."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-39",
+    "set": "mock4",
+    "topic": "troubleshooting",
+    "question": "A Pod failed to start yesterday, but today kubectl describe shows no events about it. Why?",
+    "correct": "Events are only kept for a short time",
+    "wrong": [
+      "Events are only shown to the user who created the Pod",
+      "Events are only recorded while kubectl is open",
+      "Events are deleted when someone reads them"
+    ],
+    "explanation": {
+      "en": "By default, the API server keeps events for one hour. To look at older problems, send events and logs to a system that stores them.",
+      "pt": "Por omissão, o API server guarda os eventos durante uma hora. Para veres problemas mais antigos, envia os eventos e os logs para um sistema que os guarde."
+    },
+    "source": "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-40",
+    "set": "mock4",
+    "topic": "troubleshooting",
+    "question": "A node lost its network connection, and its Pods stay in Terminating. Why are they not removed?",
+    "correct": "The kubelet cannot confirm that they have stopped",
+    "wrong": [
+      "The scheduler is waiting for a node with the same name",
+      "The Pods are waiting for their logs to be downloaded",
+      "The Pods must first be moved to another namespace"
+    ],
+    "explanation": {
+      "en": "The API server keeps the Pods until the kubelet on that node says the containers are gone. They disappear when the node comes back, or when it is removed from the cluster.",
+      "pt": "O API server mantém os Pods até o kubelet desse nó dizer que os contentores já não existem. Desaparecem quando o nó volta, ou quando é removido do cluster."
+    },
+    "source": "https://kubernetes.io/docs/tasks/run-application/force-delete-stateful-set-pod/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-41",
+    "set": "mock4",
+    "topic": "storage",
+    "question": "What does the access mode ReadOnlyMany allow?",
+    "correct": "Many nodes can mount the volume, only to read",
+    "wrong": [
+      "Many nodes can mount the volume, and one can write",
+      "One node can mount the volume, and many Pods can write",
+      "Many volumes can be mounted by one Pod, only to read"
+    ],
+    "explanation": {
+      "en": "ReadOnlyMany (ROX) lets many nodes use the same data at once without changing it. It suits shared content, such as reference files.",
+      "pt": "O ReadOnlyMany (ROX) permite que muitos nós usem os mesmos dados ao mesmo tempo, sem os alterar. Serve para conteúdo partilhado, como ficheiros de referência."
+    },
+    "source": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-42",
+    "set": "mock4",
+    "topic": "storage",
+    "question": "You delete a PersistentVolumeClaim that a running Pod is using. What happens?",
+    "correct": "It is removed only after the Pod stops using it",
+    "wrong": [
+      "It is removed at once, and the Pod loses its data",
+      "It is removed at once, and the Pod gets an emptyDir",
+      "It is never removed, even after the Pod is deleted"
+    ],
+    "explanation": {
+      "en": "Kubernetes protects claims that are in use, to avoid losing data. The claim shows Terminating until no Pod uses it.",
+      "pt": "O Kubernetes protege os claims que estão em uso, para evitar perder dados. O claim mostra Terminating até nenhum Pod o usar."
+    },
+    "source": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-43",
+    "set": "mock4",
+    "topic": "storage",
+    "question": "You want to ask for more space in an existing PersistentVolumeClaim. What must its StorageClass have?",
+    "correct": "allowVolumeExpansion: true",
+    "wrong": [
+      "reclaimPolicy: Retain",
+      "volumeBindingMode: Immediate",
+      "provisioner: expandable"
+    ],
+    "explanation": {
+      "en": "With this field, you can raise the size in the claim and the storage driver expands the volume, if it supports it. You can make a volume larger, but not smaller.",
+      "pt": "Com este campo, podes aumentar o tamanho no claim e o driver de armazenamento expande o volume, se o suportar. Podes aumentar um volume, mas não diminuí-lo."
+    },
+    "source": "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-27",
+    "set": "mock5",
+    "topic": "networking",
+    "question": "A StatefulSet named db uses the headless Service db in the namespace data. Which DNS name reaches its first Pod?",
+    "correct": "db-0.db.data.svc.cluster.local",
+    "wrong": [
+      "db.db-0.data.svc.cluster.local",
+      "db-0.data.pod.cluster.local",
+      "data.db-0.svc.cluster.local"
+    ],
+    "explanation": {
+      "en": "Each Pod of a StatefulSet gets a stable name: the Pod, then the Service, the namespace and svc. Clients can reach one specific replica, such as the primary database.",
+      "pt": "Cada Pod de um StatefulSet tem um nome estável: o Pod, depois o Service, o namespace e svc. Os clientes podem chegar a uma réplica concreta, como a base de dados principal."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-28",
+    "set": "mock5",
+    "topic": "networking",
+    "question": "What does sessionAffinity: ClientIP do in a Service?",
+    "correct": "It sends requests from one client to the same Pod",
+    "wrong": [
+      "It allows only one client IP address to connect",
+      "It shows the IP address of the client to the user",
+      "It gives each client its own Service address"
+    ],
+    "explanation": {
+      "en": "The Service remembers which Pod each client IP address used and keeps sending it there, for three hours by default. It helps apps that keep sessions in memory.",
+      "pt": "O Service lembra-se do Pod que cada endereço IP de cliente usou e continua a enviá-lo para lá, durante três horas por omissão. Ajuda aplicações que guardam sessões em memória."
+    },
+    "source": "https://kubernetes.io/docs/reference/networking/virtual-ips/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-29",
+    "set": "mock5",
+    "topic": "networking",
+    "question": "A NetworkPolicy has podSelector: {}, policyTypes: [Ingress] and no ingress rules. What does it do?",
+    "correct": "It blocks all incoming traffic to the Pods in its namespace",
+    "wrong": [
+      "It allows all incoming traffic to the Pods in its namespace",
+      "It blocks all outgoing traffic from every Pod in the cluster",
+      "It has no effect, because it has no rules"
+    ],
+    "explanation": {
+      "en": "The empty selector picks every Pod in the namespace, and no rule allows anything in. It is the usual starting point for a default deny, with other policies that then allow what is needed.",
+      "pt": "O seletor vazio escolhe todos os Pods do namespace, e nenhuma regra deixa entrar nada. É o ponto de partida habitual para negar tudo por omissão, com outras policies que depois permitem o que é preciso."
+    },
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-30",
+    "set": "mock5",
+    "topic": "networking",
+    "question": "How does a container learn the address of the cluster DNS server?",
+    "correct": "The kubelet writes it to /etc/resolv.conf in the container",
+    "wrong": [
+      "The app must find it by itself when it starts",
+      "It is written into the image when it is built",
+      "kube-proxy sends it in the first network packet the app receives"
+    ],
+    "explanation": {
+      "en": "With the default dnsPolicy, ClusterFirst, the kubelet points the container to the cluster DNS and adds search domains. That is why short names such as api work.",
+      "pt": "Com o dnsPolicy por omissão, ClusterFirst, o kubelet aponta o contentor para o DNS do cluster e acrescenta domínios de pesquisa. É por isso que nomes curtos como api funcionam."
+    },
+    "source": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-31",
+    "set": "mock5",
+    "topic": "networking",
+    "question": "In the Gateway API, which resource describes a type of load balancer, offered by an infrastructure provider?",
+    "correct": "GatewayClass",
+    "wrong": [
+      "HTTPRoute",
+      "IngressClass",
+      "ReferenceGrant"
+    ],
+    "explanation": {
+      "en": "The infrastructure provider offers a GatewayClass, the cluster operator creates Gateways from it, and application teams attach routes. Each role has its own resource.",
+      "pt": "O fornecedor da infraestrutura oferece uma GatewayClass, quem opera o cluster cria Gateways a partir dela, e as equipas das aplicações ligam rotas. Cada papel tem o seu recurso."
+    },
+    "whyNot": {
+      "IngressClass": {
+        "en": "It plays a similar role, but for Ingress, not for the Gateway API.",
+        "pt": "Tem um papel parecido, mas para o Ingress e não para a Gateway API."
+      }
+    },
+    "source": "https://gateway-api.sigs.k8s.io/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-32",
+    "set": "mock5",
+    "topic": "security",
+    "question": "How are the ServiceAccount tokens that the kubelet mounts in Pods handled today?",
+    "correct": "They expire, and the kubelet renews them",
+    "wrong": [
+      "They never expire, until the Secret is deleted",
+      "They are typed in by an administrator for each Pod",
+      "They are valid only while the node is being created"
+    ],
+    "explanation": {
+      "en": "The kubelet asks the API server for a short-lived token tied to the Pod, and replaces it before it expires. A stolen token stops working on its own.",
+      "pt": "O kubelet pede ao API server um token de curta duração ligado ao Pod, e substitui-o antes de expirar. Um token roubado deixa de funcionar sozinho."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/service-accounts/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-33",
+    "set": "mock5",
+    "topic": "security",
+    "question": "Why should a Role avoid the wildcard * in its resources and verbs?",
+    "correct": "It also covers resources that are added later",
+    "wrong": [
+      "It makes the Role valid in every namespace",
+      "It is not accepted by the API server",
+      "It makes RBAC much slower for the cluster"
+    ],
+    "explanation": {
+      "en": "A wildcard grants access to every type that exists now and in the future, such as new custom resources. Listing what is needed keeps the Role to least privilege.",
+      "pt": "Um wildcard dá acesso a todos os tipos que existem agora e no futuro, como novos recursos personalizados. Indicar o que é preciso mantém a Role no mínimo privilégio."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-34",
+    "set": "mock5",
+    "topic": "security",
+    "question": "What is imagePullSecrets used for?",
+    "correct": "Giving the credentials of a private registry",
+    "wrong": [
+      "Encrypting the image before it is stored",
+      "Checking that the image was signed",
+      "Passing Secrets to the app inside the image"
+    ],
+    "explanation": {
+      "en": "The node needs to sign in to the registry to download a private image. The Secret named in imagePullSecrets holds those credentials. It can also be set on the ServiceAccount.",
+      "pt": "O nó precisa de entrar no registo para descarregar uma imagem privada. O Secret indicado em imagePullSecrets guarda essas credenciais. Também pode ser definido na ServiceAccount."
+    },
+    "source": "https://kubernetes.io/docs/concepts/containers/images/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-35",
+    "set": "mock5",
+    "topic": "security",
+    "question": "What is the aim of the Baseline Pod Security Standard?",
+    "correct": "Blocking known privilege escalations, while most apps still run",
+    "wrong": [
+      "Allowing every setting, for trusted system workloads",
+      "Following every hardening practice, even if many common apps break",
+      "Checking images for vulnerabilities before they run"
+    ],
+    "explanation": {
+      "en": "Baseline blocks settings such as privileged containers and host namespaces, but accepts a typical Pod as it is. Restricted goes further, and Privileged allows everything.",
+      "pt": "O Baseline bloqueia opções como contentores privilegiados e namespaces do host, mas aceita um Pod típico tal como está. O Restricted vai mais longe, e o Privileged permite tudo."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-36",
+    "set": "mock5",
+    "topic": "security",
+    "question": "A NetworkPolicy must allow traffic only from the Pods in the namespace monitoring. What do you use in its rule?",
+    "correct": "A namespaceSelector that matches that namespace",
+    "wrong": [
+      "A podSelector with the name monitoring",
+      "An ipBlock with the IP range of the nodes",
+      "A Service of type ClusterIP named monitoring"
+    ],
+    "explanation": {
+      "en": "A namespaceSelector chooses namespaces by their labels, such as kubernetes.io/metadata.name: monitoring. A podSelector alone only looks at Pods in the namespace of the policy.",
+      "pt": "Um namespaceSelector escolhe namespaces pelas suas labels, como kubernetes.io/metadata.name: monitoring. Um podSelector sozinho só olha para os Pods do namespace da policy."
+    },
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-37",
+    "set": "mock5",
+    "topic": "troubleshooting",
+    "question": "A Pod stays Pending with the event \"pod has unbound immediate PersistentVolumeClaims\". What do you check?",
+    "correct": "The claim, and whether a volume can be bound to it",
+    "wrong": [
+      "The image tag, and whether it exists in the registry",
+      "The readiness probe, and its timeout",
+      "The Service selector, and the Pod labels"
+    ],
+    "explanation": {
+      "en": "The Pod waits for its claim. Look at the claim with kubectl describe pvc: maybe no volume matches, or the StorageClass cannot create one.",
+      "pt": "O Pod espera pelo seu claim. Vê o claim com kubectl describe pvc: talvez nenhum volume sirva, ou a StorageClass não consiga criar um."
+    },
+    "source": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-38",
+    "set": "mock5",
+    "topic": "troubleshooting",
+    "question": "kubectl logs answers that the container \"is waiting to start\". What does it mean?",
+    "correct": "The container has not started yet, so it has no logs",
+    "wrong": [
+      "The container started, but its logs were deleted when it stopped",
+      "You do not have permission to read the logs",
+      "The logs are too large to show at once"
+    ],
+    "explanation": {
+      "en": "There are no logs before the process runs. Use kubectl describe pod to see why it is waiting, such as an image pull or a missing ConfigMap.",
+      "pt": "Não há logs antes de o processo correr. Usa kubectl describe pod para ver porque está à espera, por exemplo uma imagem a descarregar ou um ConfigMap em falta."
+    },
+    "source": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-39",
+    "set": "mock5",
+    "topic": "troubleshooting",
+    "question": "A Deployment wants 3 replicas, shows 0 available, and has no Pods at all. Where do you look first?",
+    "correct": "At the events of its ReplicaSet",
+    "wrong": [
+      "At the logs of the containers",
+      "At the logs of kube-proxy",
+      "At the DNS records of the Service"
+    ],
+    "explanation": {
+      "en": "If no Pod exists, the ReplicaSet could not create one, for example because of a quota or a Pod Security rule. Its events show the FailedCreate reason.",
+      "pt": "Se não existe nenhum Pod, o ReplicaSet não conseguiu criá-lo, por exemplo por causa de uma quota ou de uma regra de Pod Security. Os seus eventos mostram o motivo FailedCreate."
+    },
+    "whyNot": {
+      "At the logs of the containers": {
+        "en": "There are no containers yet, because no Pod was created.",
+        "pt": "Ainda não há contentores, porque nenhum Pod foi criado."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-40",
+    "set": "mock5",
+    "topic": "troubleshooting",
+    "question": "A node shows NotReady. Which command shows its conditions, such as memory or disk pressure?",
+    "correct": "kubectl describe node worker-1",
+    "wrong": [
+      "kubectl logs node/worker-1",
+      "kubectl top pods -A",
+      "kubectl get events -n default"
+    ],
+    "explanation": {
+      "en": "The Conditions section shows Ready, MemoryPressure, DiskPressure and others, with the last message from the kubelet. The events at the end can also help.",
+      "pt": "A secção Conditions mostra Ready, MemoryPressure, DiskPressure e outras, com a última mensagem do kubelet. Os eventos no fim também podem ajudar."
+    },
+    "source": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-41",
+    "set": "mock5",
+    "topic": "storage",
+    "question": "What does volumeBindingMode: WaitForFirstConsumer do?",
+    "correct": "It waits for a Pod before creating the volume",
+    "wrong": [
+      "It creates the volume at once, in any zone",
+      "It lets only one Pod ever use the volume",
+      "It deletes the volume when the Pod ends"
+    ],
+    "explanation": {
+      "en": "The volume is created after the Pod is scheduled, so it ends up in the same zone as the node. With Immediate, the volume could be in a zone that the Pod cannot use.",
+      "pt": "O volume é criado depois de o Pod ser agendado, por isso fica na mesma zona do nó. Com Immediate, o volume podia ficar numa zona que o Pod não consegue usar."
+    },
+    "source": "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-42",
+    "set": "mock5",
+    "topic": "storage",
+    "question": "A PersistentVolume has the reclaim policy Delete. What happens when its claim is deleted?",
+    "correct": "The volume and the storage behind it are deleted",
+    "wrong": [
+      "The volume is kept, and its data is erased",
+      "The volume is kept for another claim to use after it is cleaned",
+      "Nothing until an administrator approves it"
+    ],
+    "explanation": {
+      "en": "Delete is the default for volumes that a StorageClass creates. It saves space, but the data is gone. Use Retain for data you must keep.",
+      "pt": "Delete é o padrão para os volumes que uma StorageClass cria. Poupa espaço, mas os dados desaparecem. Usa Retain para dados que tens de guardar."
+    },
+    "source": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-43",
+    "set": "mock5",
+    "topic": "storage",
+    "question": "Why use a PersistentVolumeClaim instead of hostPath for the data of an app?",
+    "correct": "The data is not tied to the disk of one node",
+    "wrong": [
+      "The data is copied to every node automatically",
+      "The data is kept inside the container image",
+      "The data is kept only in memory, so it is faster"
+    ],
+    "explanation": {
+      "en": "With hostPath, a Pod that moves to another node does not find its data. A claim uses storage that Kubernetes can attach where the Pod runs. hostPath also gives access to the node.",
+      "pt": "Com hostPath, um Pod que muda de nó não encontra os seus dados. Um claim usa armazenamento que o Kubernetes consegue ligar onde o Pod corre. O hostPath também dá acesso ao nó."
+    },
+    "source": "https://kubernetes.io/docs/concepts/storage/volumes/",
+    "reviewedBy": []
   }
 ]

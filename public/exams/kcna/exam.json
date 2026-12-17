@@ -70,7 +70,7 @@
     "en": {
       "intro": "Practice exams and questions by topic, to check what you already know and find what to review. Study first, then test yourself here.",
       "mockp": "60 questions in 90 minutes, fully in English, like the real one. You can save and continue later.",
-      "topicp": "The 13 topics in the curriculum, with instant answers. Each block is a question and fills in when you get it right. They are not in Mocks 1 to 3.",
+      "topicp": "The 13 topics in the curriculum, with instant answers. Each block is a question and fills in when you get it right. They are not in Mocks 1 to 5.",
       "mocks": {
         "mock1": [
           "Mock 1: diagnostic",
@@ -83,6 +83,14 @@
         "mock3": [
           "Mock 3: extra",
           "Another 60, for when you have more time or want one more try"
+        ],
+        "mock4": [
+          "Mock 4: one more",
+          "60 more, all different from the other mocks"
+        ],
+        "mock5": [
+          "Mock 5: the last one",
+          "60 more. After this, review your mistakes instead"
         ],
         "mix": [
           "Final mock: mixed",
@@ -278,7 +286,7 @@
     "pt": {
       "intro": "Exames de treino e perguntas por tema, para confirmares o que já sabes e veres o que falta rever. Primeiro estuda, depois testa-te aqui. As perguntas são sempre em inglês.",
       "mockp": "60 perguntas em 90 minutos, totalmente em inglês, como no exame real. Podes guardar e continuar depois.",
-      "topicp": "Os 13 temas do currículo, com resposta imediata. Cada bloco é uma pergunta e ganha cor quando acertas. Não saem nos Mocks 1 a 3.",
+      "topicp": "Os 13 temas do currículo, com resposta imediata. Cada bloco é uma pergunta e ganha cor quando acertas. Não saem nos Mocks 1 a 5.",
       "mocks": {
         "mock1": [
           "Mock 1: diagnóstico",
@@ -291,6 +299,14 @@
         "mock3": [
           "Mock 3: extra",
           "Mais 60, para quando tens mais tempo ou queres outra tentativa"
+        ],
+        "mock4": [
+          "Mock 4: mais um",
+          "Mais 60, todas diferentes das dos outros mocks"
+        ],
+        "mock5": [
+          "Mock 5: o último",
+          "Mais 60. Depois deste, revê os teus erros"
         ],
         "mix": [
           "Mock final: misto",
