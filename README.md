@@ -1,69 +1,82 @@
 # Sea Trials
 
+[![Test](https://github.com/user-cube/seatrials/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/user-cube/seatrials/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/user-cube/seatrials)](https://github.com/user-cube/seatrials/releases)
+[![License: MIT](https://img.shields.io/github/license/user-cube/seatrials)](LICENSE)
+
 Free, open source practice exams for cloud native certifications. No account, no tracking, works offline.
 
-Sea trials are the tests a ship goes through after it is built and before it enters service. This site does the same for what you know, before the exam.
+**[Open the site: seatrials.ruicoelho.dev](https://seatrials.ruicoelho.dev)**
 
-**It tests and reviews what you know. It does not teach the subject:** study first, then test yourself here. For those still studying, it links to the official sources for each topic.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
+  <img src="docs/images/home-light.png" alt="The KCNA page: a cargo ship that fills with containers as you answer questions right">
+</picture>
+
+Sea trials are the tests a ship goes through after it is built and before it enters service. This site does the same for what you know, before the exam. It tests and reviews. It does not teach the subject, but it links to the official sources for each topic.
+
+## Exams
 
 | Exam | Questions |
 | --- | --- |
-| KCNA, Kubernetes and Cloud Native Associate | 284 |
+| [KCNA, Kubernetes and Cloud Native Associate](https://seatrials.ruicoelho.dev/kcna) | 284 |
 | KCSA, Kubernetes and Cloud Native Security Associate | Coming soon |
 
-Each exam has its own questions, sources, progress and information page.
+The KCNA questions follow the domains in force since November 2025: Kubernetes Fundamentals 44%, Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12%.
 
-- Three timed mock exams (60 questions, 90 minutes) and a mixed one that starts with the questions you missed
-- After each mock: the weakest topics to review, with links to the official pages, and the time spent on each question
-- Tells first attempts from repeats, so a mock you already know does not count as a measure
-- Mistakes come back until you get them right on two different days
-- An official source and the review status in every question, and a note on the wrong answers that are easy to confuse
-- Keyboard shortcuts for answering
+> [!IMPORTANT]
+> The questions were drafted with AI assistance. Each one links to an official page, but people still have to confirm them, and the site shows which ones were reviewed. You can help: [review a question](CONTRIBUTING.md#review-a-question).
+
+## Features
+
+**Test**
+
+- Three timed mock exams of 60 questions in 90 minutes, and a mixed one that starts with the questions you missed
 - Practice by domain or by one of the 13 curriculum topics, with instant explanations
-- Asks where you are. If you are still studying: official sources and a list of topics to tick. If you have studied: mocks and review, step by step
-- A quick reference with search: the essentials by topic, what is easy to mix up, what to check when something fails, commands and default values
-- A page with the exam rules and what you need on the day, linked to the official sources
-- Interface and explanations in English and Portuguese. Questions and mock exams are always in English
-- PDF with the questions and, at the end, the answers
+- Keyboard shortcuts for answering
+
+**Review**
+
+- The weakest topics after each mock, with links to the official pages, and the time spent on each question
+- Mistakes that come back until you get them right on two different days
+- First attempts kept apart from repeats, so a mock you already know does not count as a measure
+- An official source in every question, and a note on the wrong answers that are easy to confuse
+
+**Look up**
+
+- A quick reference with search: the essentials, what is easy to mix up, what to check when something fails, commands and default values
+- The exam rules and what you need on the day
+
+**Use it your way**
+
+- Interface and explanations in English and Portuguese. Questions are always in English, like the exam
+- A PDF with the questions and, at the end, the answers
+- Export and import of progress, to change device without an account
 - Light and dark themes
-- Export and import of progress, to move between devices without an account
-
-The KCNA question mix follows the domains in force since November 2025: Kubernetes Fundamentals 44%, Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12%.
-
-> The 284 questions were drafted with AI assistance. Each one links to an official page, but people still have to confirm them: see [Review a question](CONTRIBUTING.md#review-a-question). The site shows which ones were reviewed.
 
 ## Run it locally
 
 You need [Node.js](https://nodejs.org) 22 or later.
 
 ```sh
+git clone https://github.com/user-cube/seatrials.git
+cd seatrials
 npm install
 npm run dev
 ```
 
 | Command | What it does |
 | --- | --- |
-| `npm run questions` | Checks the question files. Needs no install. |
-| `npm run review` | Starts a page on your computer to review and correct the questions. Needs no install. |
-| `npm run links` | Checks the official pages the questions link to. It also runs every Monday on GitHub and opens an issue if a link is broken. |
+| `npm run dev` | Starts the site on your computer |
+| `npm run build` | Writes the site to `dist/` |
 | `npm run check` | Checks the types |
 | `npm test` | Runs the unit tests |
 | `npm run e2e` | Builds the site and tests it in a browser. Run `npx playwright install chromium` once first. |
-| `npm run build` | Writes the site to `dist/` |
+| `npm run questions` | Checks the question files. Needs no install. |
+| `npm run review` | Starts a page on your computer to review and correct the questions. Needs no install. |
+| `npm run links` | Checks the official pages the questions link to. Needs no install. |
 
-## Deploy
-
-**Cloudflare Pages (recommended):** connect the repository and set the build command to `npm run build` and the output directory to `dist`. Then add your domain, such as `seatrials.ruicoelho.dev`, under Custom domains. Security headers are in `public/_headers`.
-
-**GitHub Pages:** choose "GitHub Actions" in Settings > Pages, then run the workflow "Publish to GitHub Pages". The security headers do not apply there.
-
-Choose one address and keep it. Progress is saved in the browser for each address, so people who move to a new one have to export and import it.
-
-If you publish your own copy, set your addresses in `src/config.ts`: `SITE` is the published site, which shared links need for their picture, and `REPO` is the repository, which gets the problem reports as issues.
-
-## Share a page
-
-Each page has its own address, title and picture, so you can share only what you want: `/` to choose an exam, `/kcna`, `/kcna-mocks`, `/kcna-topics`, `/kcna-reference` and `/kcna-exam`. The build writes one HTML file for each, and a `sitemap.xml`: see `scripts/pages.ts`.
+To publish your own copy, see [Deploy](docs/deploy.md).
 
 ## How it is made
 
@@ -74,16 +87,21 @@ Each page has its own address, title and picture, so you can share only what you
 | `public/exams/` | The exams: questions, sources and information, as JSON |
 | `src/pages/`, `src/components/` | What is on screen |
 | `src/lib/` | The rules of mocks and practice, the saved progress, the PDF and the interface text |
+| `scripts/` | The build steps and the tools for the questions |
 | `tests/` | Unit and browser tests |
 
 ## Contribute
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The most useful help is checking questions, adding new ones and translating.
+The most useful help is checking questions, adding new ones and translating. You do not need to know how to code for the first. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Disclaimer
+- Something wrong or an idea? [Open an issue](https://github.com/user-cube/seatrials/issues/new/choose).
+- A security problem? [Report it in private](SECURITY.md).
+- Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).
 
-Independent community project. Not affiliated with, sponsored or endorsed by The Linux Foundation or the CNCF. Kubernetes and the names of the exams are trademarks of The Linux Foundation. The questions are original and are not real exam questions.
+What changed in each version is in the [releases](https://github.com/user-cube/seatrials/releases).
 
 ## License
 
-[MIT](LICENSE). The Hanken Grotesk font uses the SIL Open Font License, in `public/font-license.txt`. The build writes the licenses of the libraries it includes to `dist/licenses.md`.
+[MIT](LICENSE). The Hanken Grotesk font uses the SIL Open Font License, in [`public/font-license.txt`](public/font-license.txt). The build writes the licenses of the libraries it includes to `dist/licenses.md`.
+
+Sea Trials is an independent community project. It is not affiliated with, sponsored or endorsed by The Linux Foundation or the CNCF. Kubernetes and the names of the exams are trademarks of The Linux Foundation. The questions are original and are not real exam questions.

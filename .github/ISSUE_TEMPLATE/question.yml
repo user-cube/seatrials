@@ -1,0 +1,28 @@
+name: Problem in a question
+description: A wrong answer, a confusing text, a bad source or something out of date
+title: '[kcna/question-id] '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The quickest way is "Report a problem" under any explanation in the site: it fills in the question for you.
+        **Never include content from the real exam.**
+  - type: input
+    id: question
+    attributes:
+      label: Question
+      description: Its id, such as kcna/mock1-03, or its text
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official page that supports it
+      placeholder: https://kubernetes.io/docs/

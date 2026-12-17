@@ -1,5 +1,18 @@
 # Contributing
 
+Thank you for helping. Choose what you want to do:
+
+| I want to | Needs code? |
+| --- | --- |
+| [Report a problem](#report-a-problem) | No |
+| [Review a question](#review-a-question), the most useful help right now | No |
+| [Add or fix a question](#add-or-fix-a-question) | Only JSON |
+| [Update the exam information](#update-the-exam-information) or the [quick reference](#update-the-quick-reference) | Only JSON |
+| [Add an exam](#add-an-exam) or [a language](#add-a-language) | A little |
+| [Change the site](#change-the-site) | Yes |
+
+Every pull request needs a title in [this format](#titles-and-releases). By taking part you agree to follow the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## Never submit real exam questions
 
 Everyone who sits the exam accepts the Linux Foundation's certification and confidentiality agreement. Do not submit questions you saw in the exam, reworded versions of them, or hints about what came up. Do not copy from paid courses or other question banks either. We remove any such content.
@@ -106,7 +119,22 @@ It is a [Svelte](https://svelte.dev) app in TypeScript. See "How it is made" in 
 - `src/lib/app.svelte.ts` holds the state of the site and everything that changes it. Components read it and call its methods.
 - The rules are in plain functions, such as `src/lib/engine.ts`. Add a unit test when you change them.
 - The names in the saved progress (`src/lib/types.ts`) cannot change without converting what people already have in their browsers.
-
 - Everything must work with a keyboard and a screen reader. `npm run e2e` checks contrast, names, headings and labels on every page, in the light and dark themes. If you add a page or a window, add it to `tests/e2e/accessibility.spec.ts`.
 
 Run `npm run check`, `npm test` and `npm run e2e` before you open the pull request.
+
+## Titles and releases
+
+Versions are published by [semantic-release](https://semantic-release.gitbook.io), so nobody writes a version number by hand. When a pull request is merged with "Squash and merge", its title becomes the commit on `main`. If the tests pass there, the type at the start of the title decides what happens:
+
+| Title | Use it for | New version |
+| --- | --- | --- |
+| `feat: add the KCSA exam` | Something new for people who use the site, such as an exam, new questions or a language | Minor, 1.2.0 to 1.3.0 |
+| `fix(kcna): correct practice-12` | A correction, in a question or in the site | Patch, 1.2.0 to 1.2.1 |
+| `perf: load the questions faster` | The same, but faster | Patch |
+| `feat!: change the export format` | A change that breaks saved or exported progress. Explain it in the description. | Major, 1.2.0 to 2.0.0 |
+| `docs:`, `test:`, `ci:`, `build:`, `refactor:`, `style:`, `chore:` | Everything else | None |
+
+The part in brackets is optional. Use the id of the exam when the change is about only one. A check on each pull request tells you if the title is not right, and you can edit it at any time.
+
+Releases appear [on GitHub](https://github.com/user-cube/seatrials/releases), with notes written from these titles. The site itself is published from `main`, with or without a new version.

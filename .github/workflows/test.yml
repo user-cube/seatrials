@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: test-${{ github.ref }}
-  cancel-in-progress: true
+  # On main a run may be publishing a release, so it always finishes.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -29,3 +30,27 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # Builds the site first: see webServer in playwright.config.ts.
       - run: npm run e2e
+
+  # Reads the commits since the last release and publishes a new one on GitHub when they need it: see .releaserc.json.
+  release:
+    needs: test
+    if: github.event_name == 'push' && github.repository == 'user-cube/seatrials'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      # renovate: datasource=npm depName=semantic-release
+      SEMANTIC_RELEASE_VERSION: 26.0.2
+      # renovate: datasource=npm depName=conventional-changelog-conventionalcommits
+      CONVENTIONALCOMMITS_VERSION: 10.4.1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # every commit and tag
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26 # semantic-release needs a newer Node.js than the site
+      - run: npx --yes --package "semantic-release@$SEMANTIC_RELEASE_VERSION" --package "conventional-changelog-conventionalcommits@$CONVENTIONALCOMMITS_VERSION" semantic-release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
