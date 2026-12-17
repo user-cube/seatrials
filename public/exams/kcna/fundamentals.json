@@ -2043,7 +2043,7 @@
     "id": "mock3-14",
     "set": "mock3",
     "topic": "administration",
-    "question": "What does the API version v1beta1 tell you about a resource?",
+    "question": "What does v1beta1 in an apiVersion field tell you about that version of the API?",
     "correct": "It is well tested, but details may still change",
     "wrong": [
       "It is experimental and is always switched off",
@@ -2295,6 +2295,1018 @@
       "pt": "Define os pedidos HTTP que os clientes e os registos usam para trocar imagens. É por isso que qualquer cliente compatível funciona com qualquer registo compatível."
     },
     "source": "https://github.com/opencontainers/distribution-spec",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-01",
+    "set": "mock4",
+    "topic": "core-concepts",
+    "question": "A Pod has three containers. Can Kubernetes place them on different nodes?",
+    "correct": "No, the containers of a Pod always share one node",
+    "wrong": [
+      "Yes, the scheduler places each container separately",
+      "Yes, but only if each container has its own Service",
+      "No, unless the Pod belongs to a DaemonSet"
+    ],
+    "explanation": {
+      "en": "The Pod is the unit that gets scheduled, so all its containers go to the same node. That is how they can share the network and volumes. Parts that should run apart belong in different Pods.",
+      "pt": "O Pod é a unidade que é agendada, por isso todos os seus contentores vão para o mesmo nó. É assim que podem partilhar a rede e os volumes. Partes que devem correr separadas ficam em Pods diferentes."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/pods/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-02",
+    "set": "mock4",
+    "topic": "core-concepts",
+    "question": "Can two Deployments in the same cluster both be named web?",
+    "correct": "Yes, if they are in different namespaces",
+    "wrong": [
+      "Yes, if they use different container images",
+      "No, names are unique in the whole cluster",
+      "No, unless their labels are also the same"
+    ],
+    "explanation": {
+      "en": "A name must be unique for each type of resource within one namespace. Two namespaces can each have a Deployment named web. Only cluster-scoped objects, such as nodes, need a unique name in the whole cluster.",
+      "pt": "Um nome tem de ser único para cada tipo de recurso dentro de um namespace. Dois namespaces podem ter cada um o seu Deployment chamado web. Só os objetos do cluster, como os nós, precisam de um nome único em todo o cluster."
+    },
+    "source": "https://kubernetes.io/docs/concepts/overview/working-with-objects/names/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-03",
+    "set": "mock4",
+    "topic": "core-concepts",
+    "question": "Why would you mark a ConfigMap as immutable?",
+    "correct": "To prevent changes to its data by accident",
+    "wrong": [
+      "To encrypt its data before it is stored in etcd",
+      "To share its data with every namespace",
+      "To keep its data after the cluster is deleted"
+    ],
+    "explanation": {
+      "en": "The data of an immutable ConfigMap cannot be changed, so a mistake cannot break the apps that use it. To change a value, you create a new ConfigMap. It also reduces the load on the API server.",
+      "pt": "Os dados de um ConfigMap imutável não podem ser alterados, por isso um engano não estraga as aplicações que o usam. Para mudar um valor, crias um ConfigMap novo. Também reduz a carga no API server."
+    },
+    "source": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-04",
+    "set": "mock4",
+    "topic": "core-concepts",
+    "question": "The API server is down for a few minutes. What happens to the Pods that are already running?",
+    "correct": "They keep running on their nodes",
+    "wrong": [
+      "They are stopped until the API server is back",
+      "They move to the control plane nodes",
+      "They restart and lose their IP addresses"
+    ],
+    "explanation": {
+      "en": "The containers run on the nodes and do not need the API server to keep working. What stops is the management: you cannot create, change or schedule anything until it is back.",
+      "pt": "Os contentores correm nos nós e não precisam do API server para continuar a funcionar. O que para é a gestão: não podes criar, alterar nem agendar nada até ele voltar."
+    },
+    "source": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-05",
+    "set": "mock4",
+    "topic": "core-concepts",
+    "question": "What does the status field of a Kubernetes object contain?",
+    "correct": "The current state, as the system last saw it",
+    "wrong": [
+      "The state you want, as written in the manifest",
+      "The list of users who can change the object",
+      "The history of all the changes to the object"
+    ],
+    "explanation": {
+      "en": "Kubernetes fills in status with what is really happening. Controllers compare it with spec, which holds what you asked for, and act when they are different.",
+      "pt": "O Kubernetes preenche o status com o que está realmente a acontecer. Os controladores comparam-no com o spec, que tem o que pediste, e agem quando são diferentes."
+    },
+    "whyNot": {
+      "The state you want, as written in the manifest": {
+        "en": "That is the spec field, which you write.",
+        "pt": "Isso é o campo spec, que és tu que escreves."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/overview/working-with-objects/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-06",
+    "set": "mock4",
+    "topic": "core-concepts",
+    "question": "Which controller notices that a node has stopped responding?",
+    "correct": "Node controller",
+    "wrong": [
+      "Job controller",
+      "EndpointSlice controller",
+      "ServiceAccount controller"
+    ],
+    "explanation": {
+      "en": "The node controller watches the signals that each node sends and reacts when they stop. It runs inside the kube-controller-manager, like the other controllers in this list.",
+      "pt": "O node controller vigia os sinais que cada nó envia e reage quando eles param. Corre dentro do kube-controller-manager, tal como os outros controladores desta lista."
+    },
+    "source": "https://kubernetes.io/docs/concepts/architecture/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-07",
+    "set": "mock4",
+    "topic": "core-concepts",
+    "question": "A Job has completions: 5 and parallelism: 2. How does it run?",
+    "correct": "Up to two Pods at a time, until five succeed",
+    "wrong": [
+      "Five Pods at the same time, each of them run twice",
+      "Two Pods in total, with five containers in each",
+      "Five Pods at a time, until two of them succeed"
+    ],
+    "explanation": {
+      "en": "completions is how many Pods must finish successfully, and parallelism is how many can run at the same time. The Job starts new Pods as others finish, until it reaches five.",
+      "pt": "completions é quantos Pods têm de terminar com sucesso, e parallelism é quantos podem correr ao mesmo tempo. O Job arranca novos Pods à medida que outros terminam, até chegar a cinco."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-08",
+    "set": "mock4",
+    "topic": "core-concepts",
+    "question": "A StatefulSet named db has three replicas. What are its Pods called?",
+    "correct": "db-0, db-1 and db-2",
+    "wrong": [
+      "db-a, db-b and db-c",
+      "db, db-copy-1 and db-copy-2",
+      "db, each with a random suffix"
+    ],
+    "explanation": {
+      "en": "A StatefulSet gives each Pod a fixed number, starting at 0. A Pod that is replaced keeps the same name, so the others can always find it.",
+      "pt": "Um StatefulSet dá a cada Pod um número fixo, a começar em 0. Um Pod que é substituído mantém o mesmo nome, por isso os outros encontram-no sempre."
+    },
+    "whyNot": {
+      "db, each with a random suffix": {
+        "en": "Random suffixes are typical of the Pods of a Deployment.",
+        "pt": "Os sufixos aleatórios são típicos dos Pods de um Deployment."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-09",
+    "set": "mock4",
+    "topic": "core-concepts",
+    "question": "Which objects does the label selector app=web,tier=front match?",
+    "correct": "Those that have both labels",
+    "wrong": [
+      "Those that have at least one of the labels",
+      "Those that have these labels and no others",
+      "Those that have web or front in their name"
+    ],
+    "explanation": {
+      "en": "The comma means AND, so an object must meet every condition. It can also have other labels, which the selector ignores.",
+      "pt": "A vírgula significa E, por isso um objeto tem de cumprir todas as condições. Também pode ter outras labels, que o seletor ignora."
+    },
+    "source": "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-10",
+    "set": "mock4",
+    "topic": "administration",
+    "question": "You created several objects with kubectl apply -f app.yaml. How do you remove all of them?",
+    "correct": "kubectl delete -f app.yaml",
+    "wrong": [
+      "kubectl apply --undo app.yaml",
+      "kubectl drain -f app.yaml",
+      "kubectl rollout undo -f app.yaml"
+    ],
+    "explanation": {
+      "en": "kubectl delete accepts the same file and deletes each object described in it. This is safer than deleting the objects one by one, because you do not forget any.",
+      "pt": "O kubectl delete aceita o mesmo ficheiro e apaga cada objeto descrito nele. É mais seguro do que apagar os objetos um a um, porque não te esqueces de nenhum."
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_delete/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-11",
+    "set": "mock4",
+    "topic": "administration",
+    "question": "What does a context in a kubeconfig file combine?",
+    "correct": "A cluster, a user and a namespace",
+    "wrong": [
+      "A node, a Pod and a container",
+      "A role, a token and a Secret",
+      "A Service, a port and an address"
+    ],
+    "explanation": {
+      "en": "A context groups the cluster to contact, the user to sign in as and the default namespace under one name. Changing the context changes all three at once.",
+      "pt": "Um contexto junta, com um só nome, o cluster a contactar, o utilizador com que entras e o namespace por omissão. Mudar de contexto muda os três de uma vez."
+    },
+    "source": "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-12",
+    "set": "mock4",
+    "topic": "administration",
+    "question": "What happens to the Pods and Services in a namespace when you delete the namespace?",
+    "correct": "They are deleted with it",
+    "wrong": [
+      "They move to the default namespace",
+      "They keep running without a namespace",
+      "They block it until you remove them by hand"
+    ],
+    "explanation": {
+      "en": "Deleting a namespace deletes everything inside it, so check what it contains before you do it. The deletion runs in the background, and the namespace shows Terminating until it ends.",
+      "pt": "Apagar um namespace apaga tudo o que está lá dentro, por isso confirma o conteúdo antes de o fazeres. A remoção corre em segundo plano, e o namespace mostra Terminating até acabar."
+    },
+    "source": "https://kubernetes.io/docs/tasks/administer-cluster/namespaces/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-13",
+    "set": "mock4",
+    "topic": "administration",
+    "question": "How does Kubernetes handle the accounts of people who use the cluster?",
+    "correct": "They are managed outside Kubernetes, for example with certificates",
+    "wrong": [
+      "Each person is a User object, created with kubectl create user",
+      "Each person gets a ServiceAccount in the kube-system namespace",
+      "They are stored in a ConfigMap that the API server reads at startup"
+    ],
+    "explanation": {
+      "en": "Kubernetes has no object for normal users. It trusts an outside source, such as a certificate authority or an identity provider. Only service accounts, which are meant for programs, are objects in the API.",
+      "pt": "O Kubernetes não tem um objeto para utilizadores normais. Confia numa fonte externa, como uma autoridade de certificação ou um fornecedor de identidade. Só as service accounts, que são para programas, são objetos na API."
+    },
+    "source": "https://kubernetes.io/docs/reference/access-authn-authz/authentication/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-14",
+    "set": "mock4",
+    "topic": "administration",
+    "question": "Which command lists only the Pods with the label env=prod?",
+    "correct": "kubectl get pods -l env=prod",
+    "wrong": [
+      "kubectl get pods -n env=prod",
+      "kubectl get pods -o env=prod",
+      "kubectl get pods --context env=prod"
+    ],
+    "explanation": {
+      "en": "The -l option, short for --selector, filters objects by their labels. It works with most kubectl commands, such as delete and logs.",
+      "pt": "A opção -l, abreviatura de --selector, filtra os objetos pelas suas labels. Funciona com a maioria dos comandos do kubectl, como delete e logs."
+    },
+    "whyNot": {
+      "kubectl get pods -n env=prod": {
+        "en": "-n chooses a namespace, not a label.",
+        "pt": "-n escolhe um namespace, não uma label."
+      },
+      "kubectl get pods -o env=prod": {
+        "en": "-o chooses the output format, such as yaml or wide.",
+        "pt": "-o escolhe o formato do resultado, como yaml ou wide."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-15",
+    "set": "mock4",
+    "topic": "administration",
+    "question": "In the middle of an upgrade, the kubelets are one minor version behind the API server. Is this supported?",
+    "correct": "Yes, a kubelet can be older than the API server",
+    "wrong": [
+      "No, both must always have exactly the same version",
+      "No, the kubelet must be newer than the API server",
+      "Yes, but the Pods stop until the versions match"
+    ],
+    "explanation": {
+      "en": "A kubelet can be a few minor versions older than the API server, but never newer. This is why you can upgrade the control plane first and the nodes after it, one at a time.",
+      "pt": "Um kubelet pode estar algumas versões minor atrás do API server, mas nunca à frente. É por isso que podes atualizar primeiro o control plane e depois os nós, um de cada vez."
+    },
+    "source": "https://kubernetes.io/releases/version-skew-policy/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-16",
+    "set": "mock4",
+    "topic": "administration",
+    "question": "A ResourceQuota allows 10 Pods in a namespace that already has 10. What happens when you create another Pod?",
+    "correct": "The API server rejects the request",
+    "wrong": [
+      "The new Pod stays Pending until another one ends",
+      "The oldest Pod is deleted to make room for it",
+      "The new Pod is created in the default namespace"
+    ],
+    "explanation": {
+      "en": "The quota is checked when the request arrives, so a Pod above the limit is never created. You get a Forbidden error that names the quota.",
+      "pt": "A quota é verificada quando o pedido chega, por isso um Pod acima do limite nunca chega a ser criado. Recebes um erro Forbidden com o nome da quota."
+    },
+    "whyNot": {
+      "The new Pod stays Pending until another one ends": {
+        "en": "Pending is for Pods that exist but cannot run yet. This one is never created.",
+        "pt": "Pending é para Pods que existem mas ainda não podem correr. Este nunca chega a ser criado."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/policy/resource-quotas/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-17",
+    "set": "mock4",
+    "topic": "scheduling",
+    "question": "A container requests cpu: 500m. How much is that?",
+    "correct": "Half of one CPU",
+    "wrong": [
+      "500 CPUs",
+      "500 MHz of one CPU",
+      "5% of the CPUs of the node"
+    ],
+    "explanation": {
+      "en": "The m means thousandths of a CPU, so 1000m is one whole CPU and 500m is half. The amount is the same on any node, whatever its size.",
+      "pt": "O m significa milésimos de CPU, por isso 1000m é um CPU inteiro e 500m é metade. A quantidade é a mesma em qualquer nó, seja qual for o seu tamanho."
+    },
+    "source": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-18",
+    "set": "mock4",
+    "topic": "scheduling",
+    "question": "You add an empty node to a busy cluster. What does the scheduler do with the Pods already running on other nodes?",
+    "correct": "Nothing, it only places Pods that have no node yet",
+    "wrong": [
+      "It moves Pods until every node has the same number",
+      "It moves only the Pods with the lowest priority",
+      "It restarts all Deployments to use the new node"
+    ],
+    "explanation": {
+      "en": "The scheduler chooses a node once, when a Pod is new. Running Pods stay where they are. The new node gets Pods as they are created or replaced.",
+      "pt": "O scheduler escolhe o nó uma vez, quando o Pod é novo. Os Pods em execução ficam onde estão. O nó novo recebe Pods à medida que são criados ou substituídos."
+    },
+    "source": "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-19",
+    "set": "mock4",
+    "topic": "scheduling",
+    "question": "What happens to a new Pod when no node meets its requirements?",
+    "correct": "It waits without a node until one is suitable",
+    "wrong": [
+      "It is deleted and its controller reports an error",
+      "It runs on the node with the most free memory",
+      "It gets lower requests until a node can take it"
+    ],
+    "explanation": {
+      "en": "The Pod stays Pending, and the scheduler tries again when something changes, such as a new node or free capacity. Its events say which requirement was not met.",
+      "pt": "O Pod fica em Pending, e o scheduler volta a tentar quando algo muda, como um nó novo ou capacidade livre. Os eventos dizem que requisito não foi cumprido."
+    },
+    "source": "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-20",
+    "set": "mock4",
+    "topic": "scheduling",
+    "question": "Only the GPU nodes have a taint. A Pod tolerates it and has no other scheduling rule. Where can it run?",
+    "correct": "On any node with enough free resources",
+    "wrong": [
+      "Only on the GPU nodes, because of the toleration",
+      "Only on the nodes that do not have a GPU",
+      "On no node, until it also has a nodeSelector"
+    ],
+    "explanation": {
+      "en": "A toleration lets the Pod onto the nodes with the taint, but does not send it there. To keep it on the GPU nodes, you also need a node label with a nodeSelector or node affinity.",
+      "pt": "Uma toleration deixa o Pod entrar nos nós com o taint, mas não o envia para lá. Para o manter nos nós com GPU, precisas também de uma label no nó com nodeSelector ou node affinity."
+    },
+    "whyNot": {
+      "Only on the GPU nodes, because of the toleration": {
+        "en": "A toleration gives permission, it does not attract the Pod.",
+        "pt": "Uma toleration dá permissão, não atrai o Pod."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-21",
+    "set": "mock4",
+    "topic": "scheduling",
+    "question": "Why can a node offer less memory to Pods than it physically has?",
+    "correct": "Some is reserved for the system and the kubelet",
+    "wrong": [
+      "Some is used to store the images of the containers",
+      "Each namespace keeps an equal part for itself",
+      "The scheduler always keeps half of it free"
+    ],
+    "explanation": {
+      "en": "The operating system and the Kubernetes components on the node also need memory. What is left for Pods is called allocatable, and it is what the scheduler uses.",
+      "pt": "O sistema operativo e os componentes do Kubernetes no nó também precisam de memória. O que sobra para os Pods chama-se allocatable, e é o que o scheduler usa."
+    },
+    "source": "https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-22",
+    "set": "mock4",
+    "topic": "containerization",
+    "question": "Which Dockerfile instruction adds files from your project to the image?",
+    "correct": "COPY",
+    "wrong": [
+      "EXPOSE",
+      "WORKDIR",
+      "ENTRYPOINT"
+    ],
+    "explanation": {
+      "en": "COPY takes files from the build context, usually the project folder, and puts them in a new layer of the image.",
+      "pt": "O COPY leva ficheiros do contexto de build, normalmente a pasta do projeto, e coloca-os numa nova camada da imagem."
+    },
+    "source": "https://docs.docker.com/reference/dockerfile/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-23",
+    "set": "mock4",
+    "topic": "containerization",
+    "question": "What does the instruction EXPOSE 8080 do in a Dockerfile?",
+    "correct": "It documents the port the app listens on",
+    "wrong": [
+      "It opens the port to clients outside the host",
+      "It makes the app listen on that port",
+      "It blocks all the other ports of the container"
+    ],
+    "explanation": {
+      "en": "EXPOSE is information for whoever runs the image. It does not publish the port, and the app itself decides where it listens. Publishing happens when you run the container.",
+      "pt": "O EXPOSE é informação para quem corre a imagem. Não publica a porta, e é a própria aplicação que decide onde escuta. A publicação acontece quando corres o contentor."
+    },
+    "whyNot": {
+      "It opens the port to clients outside the host": {
+        "en": "That needs a published port, such as docker run -p, or a Service in Kubernetes.",
+        "pt": "Para isso é preciso publicar a porta, por exemplo com docker run -p, ou um Service no Kubernetes."
+      }
+    },
+    "source": "https://docs.docker.com/reference/dockerfile/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-24",
+    "set": "mock4",
+    "topic": "containerization",
+    "question": "Why does a container usually start much faster than a virtual machine?",
+    "correct": "It does not have to boot an operating system",
+    "wrong": [
+      "It loads the whole image into memory in advance",
+      "It always has more CPU than a virtual machine",
+      "It runs without using the kernel of the host"
+    ],
+    "explanation": {
+      "en": "A container is a process that uses the kernel that is already running on the host. A virtual machine first has to start its own operating system.",
+      "pt": "Um contentor é um processo que usa o kernel que já está a correr no host. Uma máquina virtual tem primeiro de arrancar o seu próprio sistema operativo."
+    },
+    "source": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-25",
+    "set": "mock4",
+    "topic": "containerization",
+    "question": "A Dockerfile copies a password file, and a later instruction deletes it. Why is this still unsafe?",
+    "correct": "The file is still in an earlier layer of the image",
+    "wrong": [
+      "The file comes back each time the container starts",
+      "The file is sent to every node of the cluster as a Secret",
+      "The file is only deleted when the registry is restarted"
+    ],
+    "explanation": {
+      "en": "Each instruction adds a layer and does not change the ones before it. Anyone who can download the image can read the earlier layer. Use build secrets, or give the password to the container when it runs.",
+      "pt": "Cada instrução acrescenta uma camada e não altera as anteriores. Quem puder descarregar a imagem consegue ler a camada anterior. Usa segredos de build, ou entrega a password ao contentor quando ele corre."
+    },
+    "source": "https://docs.docker.com/build/building/secrets/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-26",
+    "set": "mock4",
+    "topic": "containerization",
+    "question": "A Pod uses image: nginx, without a tag. Which image does Kubernetes ask for?",
+    "correct": "The one with the tag latest",
+    "wrong": [
+      "The one with the tag stable",
+      "The one with the most recent build date",
+      "None, because the Pod is rejected"
+    ],
+    "explanation": {
+      "en": "Without a tag or digest, Kubernetes assumes latest. It is only a name that the publisher can move, so it may not be the newest version. In production, use a fixed version.",
+      "pt": "Sem tag nem digest, o Kubernetes assume latest. É só um nome que quem publica pode mudar, por isso pode não ser a versão mais recente. Em produção, usa uma versão fixa."
+    },
+    "whyNot": {
+      "The one with the most recent build date": {
+        "en": "Nothing compares dates. latest is an ordinary tag and may point to an older image.",
+        "pt": "Nada compara datas. latest é uma tag normal e pode apontar para uma imagem mais antiga."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/containers/images/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-01",
+    "set": "mock5",
+    "topic": "core-concepts",
+    "question": "All the containers of a Pod ended with exit code 0, and its restartPolicy is Never. Which phase does the Pod show?",
+    "correct": "Succeeded",
+    "wrong": [
+      "Failed",
+      "Running",
+      "Unknown"
+    ],
+    "explanation": {
+      "en": "Succeeded means every container ended without an error and none will be restarted. kubectl shows this as the status Completed.",
+      "pt": "Succeeded quer dizer que todos os contentores terminaram sem erro e nenhum vai ser reiniciado. O kubectl mostra isto com o estado Completed."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-02",
+    "set": "mock5",
+    "topic": "core-concepts",
+    "question": "Which restartPolicy values can the Pods of a Job use?",
+    "correct": "Never or OnFailure",
+    "wrong": [
+      "Only Always",
+      "Always or OnFailure",
+      "Any value, including Always"
+    ],
+    "explanation": {
+      "en": "A Job is for work that ends, so its Pods must be allowed to finish. Always would restart them forever, so it is not accepted.",
+      "pt": "Um Job é para trabalho que termina, por isso os seus Pods têm de poder acabar. Always reiniciava-os para sempre, por isso não é aceite."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-03",
+    "set": "mock5",
+    "topic": "core-concepts",
+    "question": "With the default settings, how does a StatefulSet with three replicas create its Pods?",
+    "correct": "One at a time, from 0 to 2, each after the last is ready",
+    "wrong": [
+      "All three at the same time, in a random order",
+      "One at a time, from 2 down to 0, without waiting for any",
+      "All three at the same time, after the volumes exist"
+    ],
+    "explanation": {
+      "en": "The default OrderedReady policy starts the Pods in order and waits for each one. This helps apps such as databases, where the first member must exist before the others join.",
+      "pt": "A política por omissão, OrderedReady, arranca os Pods por ordem e espera por cada um. Isto ajuda aplicações como bases de dados, em que o primeiro membro tem de existir antes de os outros se juntarem."
+    },
+    "whyNot": {
+      "One at a time, from 2 down to 0, without waiting for any": {
+        "en": "That reverse order is used when the StatefulSet is scaled down.",
+        "pt": "Essa ordem inversa é a que se usa quando o StatefulSet é reduzido."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-04",
+    "set": "mock5",
+    "topic": "core-concepts",
+    "question": "When a Pod is deleted, how long does Kubernetes wait by default between SIGTERM and SIGKILL?",
+    "correct": "30 seconds",
+    "wrong": [
+      "5 seconds",
+      "2 minutes",
+      "10 minutes"
+    ],
+    "explanation": {
+      "en": "The default terminationGracePeriodSeconds is 30. The app should use this time to finish its requests and close cleanly. You can change the value for each Pod.",
+      "pt": "O terminationGracePeriodSeconds por omissão é 30. A aplicação deve usar este tempo para acabar os pedidos e fechar como deve ser. Podes mudar o valor em cada Pod."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-05",
+    "set": "mock5",
+    "topic": "core-concepts",
+    "question": "What is a preStop hook used for?",
+    "correct": "To run an action right before a container is stopped",
+    "wrong": [
+      "To run an action before the image of the container is downloaded",
+      "To stop a Pod before it is scheduled on a node",
+      "To check that a container is ready for traffic"
+    ],
+    "explanation": {
+      "en": "Kubernetes runs the hook before it sends SIGTERM, for example to let the app stop accepting new requests. The hook counts toward the grace period.",
+      "pt": "O Kubernetes corre o hook antes de enviar o SIGTERM, por exemplo para a aplicação deixar de aceitar novos pedidos. O hook conta para o período de tolerância."
+    },
+    "source": "https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-06",
+    "set": "mock5",
+    "topic": "core-concepts",
+    "question": "How do you declare a sidecar that starts before the app container and keeps running beside it?",
+    "correct": "As an init container with restartPolicy: Always",
+    "wrong": [
+      "As a second Pod with the same labels as the app",
+      "As an init container with restartPolicy: Never",
+      "As a container in a DaemonSet on the same node"
+    ],
+    "explanation": {
+      "en": "An init container with restartPolicy: Always starts first and is not waited on to finish. It keeps running and is stopped after the app containers.",
+      "pt": "Um init container com restartPolicy: Always arranca primeiro e ninguém espera que termine. Continua a correr e só é parado depois dos contentores da aplicação."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-07",
+    "set": "mock5",
+    "topic": "core-concepts",
+    "question": "A ConfigMap is mounted as a volume, without subPath. You change one of its values. What does the running container see?",
+    "correct": "The file changes after a short delay",
+    "wrong": [
+      "Nothing until the Pod is created again",
+      "The container restarts with the new value",
+      "An error, because a mounted ConfigMap cannot change"
+    ],
+    "explanation": {
+      "en": "The kubelet updates the mounted files on its next sync, usually within a minute. The app must read the file again to use the new value. Environment variables and subPath mounts are not updated.",
+      "pt": "O kubelet atualiza os ficheiros montados na sincronização seguinte, normalmente em menos de um minuto. A aplicação tem de voltar a ler o ficheiro para usar o valor novo. Variáveis de ambiente e montagens com subPath não são atualizadas."
+    },
+    "source": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-08",
+    "set": "mock5",
+    "topic": "core-concepts",
+    "question": "Which Secret type is meant for a TLS certificate and its private key?",
+    "correct": "kubernetes.io/tls",
+    "wrong": [
+      "Opaque",
+      "kubernetes.io/basic-auth",
+      "kubernetes.io/dockerconfigjson"
+    ],
+    "explanation": {
+      "en": "The tls type expects the keys tls.crt and tls.key, and the API server checks that both are there. An Ingress uses this type for HTTPS.",
+      "pt": "O tipo tls espera as chaves tls.crt e tls.key, e o API server confirma que as duas existem. Um Ingress usa este tipo para HTTPS."
+    },
+    "whyNot": {
+      "Opaque": {
+        "en": "Opaque accepts any data, but nothing checks that the certificate and key are there.",
+        "pt": "Opaque aceita quaisquer dados, mas nada confirma que o certificado e a chave lá estão."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/configuration/secret/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-09",
+    "set": "mock5",
+    "topic": "core-concepts",
+    "question": "What does the Pod phase Unknown usually mean?",
+    "correct": "The node of the Pod cannot be reached for its state",
+    "wrong": [
+      "The image of the Pod was not found in the container registry",
+      "The Pod was created but has no labels yet",
+      "The containers are running but are not ready"
+    ],
+    "explanation": {
+      "en": "The control plane gets the state of a Pod from the kubelet of its node. When that node stops answering, the state cannot be known.",
+      "pt": "O control plane recebe o estado de um Pod do kubelet do seu nó. Quando esse nó deixa de responder, não é possível saber o estado."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-10",
+    "set": "mock5",
+    "topic": "administration",
+    "question": "What does kubectl get pods -w do?",
+    "correct": "It keeps watching and prints each change",
+    "wrong": [
+      "It shows the Pods together with their warnings",
+      "It writes the list of Pods to a file",
+      "It waits until every Pod is ready, then exits"
+    ],
+    "explanation": {
+      "en": "-w, or --watch, keeps the command open after the first list. It helps you follow a rollout or a Pod that keeps restarting.",
+      "pt": "-w, ou --watch, mantém o comando aberto depois da primeira lista. Ajuda a acompanhar um rollout ou um Pod que está sempre a reiniciar."
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-11",
+    "set": "mock5",
+    "topic": "administration",
+    "question": "What does kubectl apply --dry-run=server do?",
+    "correct": "The API server checks the request but saves nothing",
+    "wrong": [
+      "kubectl checks the file on your computer only",
+      "The change is saved, but no Pods are created until you confirm it",
+      "The change is saved and undone a minute later"
+    ],
+    "explanation": {
+      "en": "The request goes through validation and admission as usual, so you see the errors the cluster would give. Nothing is stored. With --dry-run=client, nothing is sent to the server.",
+      "pt": "O pedido passa pela validação e pela admissão como sempre, por isso vês os erros que o cluster daria. Nada é guardado. Com --dry-run=client, nada é enviado ao servidor."
+    },
+    "whyNot": {
+      "kubectl checks the file on your computer only": {
+        "en": "That is --dry-run=client.",
+        "pt": "Isso é o --dry-run=client."
+      }
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-12",
+    "set": "mock5",
+    "topic": "administration",
+    "question": "You change a Deployment with kubectl edit. What happens to the manifest file in your project?",
+    "correct": "Nothing, only the live object changes",
+    "wrong": [
+      "It is updated with the same change",
+      "It is replaced by the live object",
+      "It is deleted, as it is out of date"
+    ],
+    "explanation": {
+      "en": "kubectl edit changes the object in the cluster. Your file no longer matches it, so the next apply of the file can undo the change. Make lasting changes in the file.",
+      "pt": "O kubectl edit altera o objeto no cluster. O teu ficheiro deixa de coincidir com ele, por isso o próximo apply do ficheiro pode desfazer a alteração. Faz as alterações permanentes no ficheiro."
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_edit/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-13",
+    "set": "mock5",
+    "topic": "administration",
+    "question": "Which command adds the label tier=front to an existing Pod named web?",
+    "correct": "kubectl label pod web tier=front",
+    "wrong": [
+      "kubectl annotate pod web tier=front",
+      "kubectl set selector pod web tier=front",
+      "kubectl tag pod web tier=front"
+    ],
+    "explanation": {
+      "en": "kubectl label adds or changes labels on an object. To change a label that already exists, add --overwrite.",
+      "pt": "O kubectl label acrescenta ou altera labels num objeto. Para mudar uma label que já existe, acrescenta --overwrite."
+    },
+    "whyNot": {
+      "kubectl annotate pod web tier=front": {
+        "en": "That adds an annotation, which selectors do not use.",
+        "pt": "Isso acrescenta uma anotação, que os seletores não usam."
+      }
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_label/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-14",
+    "set": "mock5",
+    "topic": "administration",
+    "question": "What is kubeadm for?",
+    "correct": "Creating a cluster and joining nodes to it",
+    "wrong": [
+      "Running containers on each of the nodes",
+      "Sending the logs of the cluster to storage",
+      "Choosing a node for each new Pod"
+    ],
+    "explanation": {
+      "en": "kubeadm init sets up a control plane, and kubeadm join adds nodes. It also helps with upgrades. It does not run Pods or install add-ons such as the network plugin.",
+      "pt": "O kubeadm init prepara um control plane, e o kubeadm join acrescenta nós. Também ajuda nas atualizações. Não corre Pods nem instala extras como o plugin de rede."
+    },
+    "source": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-15",
+    "set": "mock5",
+    "topic": "administration",
+    "question": "Which namespaces does a new Kubernetes cluster have?",
+    "correct": "default, kube-system, kube-public and kube-node-lease",
+    "wrong": [
+      "default and kube-system only",
+      "default, kube-system, kube-dns, kube-proxy and kube-scheduler",
+      "One namespace for each node, plus default"
+    ],
+    "explanation": {
+      "en": "Objects without a namespace go to default, and system components run in kube-system. kube-public can be read by everyone, and kube-node-lease holds the heartbeats of the nodes.",
+      "pt": "Os objetos sem namespace vão para o default, e os componentes do sistema correm no kube-system. O kube-public pode ser lido por todos, e o kube-node-lease guarda os sinais de vida dos nós."
+    },
+    "source": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-16",
+    "set": "mock5",
+    "topic": "administration",
+    "question": "A manifest has no namespace field. Where does kubectl apply create the object?",
+    "correct": "In the namespace of your current context",
+    "wrong": [
+      "Always in the kube-system namespace",
+      "In a new namespace named after the file",
+      "In every namespace of the cluster"
+    ],
+    "explanation": {
+      "en": "kubectl uses the namespace set in the context, or default if there is none. Adding the namespace to the manifest, or -n to the command, avoids surprises.",
+      "pt": "O kubectl usa o namespace definido no contexto, ou default se não houver nenhum. Pôr o namespace no manifesto, ou -n no comando, evita surpresas."
+    },
+    "source": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-17",
+    "set": "mock5",
+    "topic": "scheduling",
+    "question": "A node affinity rule uses the operator NotIn with zone=a. What does it do?",
+    "correct": "Keeps the Pod off nodes in zone a",
+    "wrong": [
+      "Sends the Pod only to nodes in zone a",
+      "Keeps the Pod off nodes without a zone label",
+      "Moves Pods already in zone a to another zone"
+    ],
+    "explanation": {
+      "en": "NotIn matches nodes whose label has none of the listed values, so those in zone a are excluded. It is a way to repel Pods with affinity instead of a taint.",
+      "pt": "NotIn escolhe os nós cuja label não tem nenhum dos valores da lista, por isso os da zona a ficam de fora. É uma forma de afastar Pods com affinity em vez de um taint."
+    },
+    "source": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-18",
+    "set": "mock5",
+    "topic": "scheduling",
+    "question": "What does the taint effect PreferNoSchedule mean?",
+    "correct": "The scheduler tries to avoid the node, but may still use it",
+    "wrong": [
+      "No new Pod can be placed on the node, whatever its tolerations",
+      "Pods already on the node are evicted at once",
+      "Only Pods with high priority can use the node"
+    ],
+    "explanation": {
+      "en": "It is the soft version of NoSchedule. A Pod without the toleration goes there only when no other node fits.",
+      "pt": "É a versão suave do NoSchedule. Um Pod sem a toleration só vai para lá quando nenhum outro nó serve."
+    },
+    "source": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-19",
+    "set": "mock5",
+    "topic": "scheduling",
+    "question": "A cluster runs a second scheduler. How does a Pod ask to be placed by it?",
+    "correct": "With the field schedulerName in the Pod spec",
+    "wrong": [
+      "With a label on the node it wants to use",
+      "With a toleration for the second scheduler",
+      "With an annotation on its namespace"
+    ],
+    "explanation": {
+      "en": "Each Pod names its scheduler, and the default one only handles Pods that ask for it. Pods without the field use default-scheduler.",
+      "pt": "Cada Pod indica o seu scheduler, e o padrão só trata dos Pods que o pedem. Os Pods sem o campo usam o default-scheduler."
+    },
+    "source": "https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-20",
+    "set": "mock5",
+    "topic": "scheduling",
+    "question": "A node has 4 CPUs allocatable and nothing else running. Each Pod requests 1 CPU and has a limit of 2. How many fit?",
+    "correct": "4",
+    "wrong": [
+      "2",
+      "3",
+      "8"
+    ],
+    "explanation": {
+      "en": "The scheduler adds up the requests, not the limits. Four requests of 1 CPU fill the 4 CPUs, even if the Pods may use more when there is spare time.",
+      "pt": "O scheduler soma os pedidos, não os limites. Quatro pedidos de 1 CPU ocupam os 4 CPUs, mesmo que os Pods possam usar mais quando há tempo livre."
+    },
+    "whyNot": {
+      "2": {
+        "en": "That would use the limits. The scheduler uses the requests.",
+        "pt": "Isso usaria os limites. O scheduler usa os pedidos."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-21",
+    "set": "mock5",
+    "topic": "scheduling",
+    "question": "In a Pod anti-affinity rule, what does topologyKey: topology.kubernetes.io/zone mean?",
+    "correct": "Nodes in the same zone count as the same place",
+    "wrong": [
+      "The Pods must use a volume in the same zone",
+      "The rule applies only to nodes with no zone label",
+      "Each node must be in a zone of its own"
+    ],
+    "explanation": {
+      "en": "The rule looks at the value of that label on each node. With zone, the replicas spread across zones and not only across nodes.",
+      "pt": "A regra olha para o valor dessa label em cada nó. Com zone, as réplicas espalham-se por zonas e não apenas por nós."
+    },
+    "source": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-22",
+    "set": "mock5",
+    "topic": "containerization",
+    "question": "What does a .dockerignore file do?",
+    "correct": "It leaves files out of the build context",
+    "wrong": [
+      "It hides files from users of the container",
+      "It removes files from the image after the build",
+      "It lists files that the container cannot open"
+    ],
+    "explanation": {
+      "en": "Files listed there are never sent to the builder, so COPY cannot add them by mistake. This keeps secrets and large folders out, and the build is faster.",
+      "pt": "Os ficheiros indicados nunca são enviados para o builder, por isso o COPY não os pode acrescentar por engano. Isto deixa de fora segredos e pastas grandes, e o build fica mais rápido."
+    },
+    "source": "https://docs.docker.com/build/concepts/context/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-23",
+    "set": "mock5",
+    "topic": "containerization",
+    "question": "What is the relationship between an image and a container?",
+    "correct": "A container is a running instance of an image",
+    "wrong": [
+      "An image is a container that has stopped",
+      "A container is a compressed copy of an image",
+      "An image can only be used by one container"
+    ],
+    "explanation": {
+      "en": "The image is the read-only template. Each container adds a writable layer on top of it and runs its own process, so many containers can use the same image.",
+      "pt": "A imagem é o modelo, só de leitura. Cada contentor acrescenta uma camada de escrita por cima e corre o seu próprio processo, por isso muitos contentores podem usar a mesma imagem."
+    },
+    "source": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-24",
+    "set": "mock5",
+    "topic": "containerization",
+    "question": "On a Kubernetes node, which component downloads the images?",
+    "correct": "The container runtime, when the kubelet asks it",
+    "wrong": [
+      "The kube-scheduler, before it chooses the node",
+      "The API server, which sends them to each node",
+      "kube-proxy, as it handles the network traffic"
+    ],
+    "explanation": {
+      "en": "The kubelet tells the runtime, such as containerd or CRI-O, which image the Pod needs. The runtime pulls it from the registry and keeps it on the node.",
+      "pt": "O kubelet diz ao runtime, como o containerd ou o CRI-O, que imagem o Pod precisa. O runtime descarrega-a do registo e guarda-a no nó."
+    },
+    "source": "https://kubernetes.io/docs/concepts/containers/images/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-25",
+    "set": "mock5",
+    "topic": "containerization",
+    "question": "Why use FROM node:22.4 instead of FROM node in a Dockerfile?",
+    "correct": "Builds stay the same until you choose to update",
+    "wrong": [
+      "The image becomes smaller than with node",
+      "The container starts faster than with node",
+      "The base image no longer needs a registry"
+    ],
+    "explanation": {
+      "en": "Without a tag, the base image is latest, which changes when a new version is published. A fixed version avoids surprises. A digest is even more exact.",
+      "pt": "Sem tag, a imagem base é a latest, que muda quando sai uma nova versão. Uma versão fixa evita surpresas. Um digest é ainda mais exato."
+    },
+    "source": "https://docs.docker.com/build/building/best-practices/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-26",
+    "set": "mock5",
+    "topic": "containerization",
+    "question": "In the image name ghcr.io/team/app:1.2, what is ghcr.io?",
+    "correct": "The registry that stores the image",
+    "wrong": [
+      "The tag of the image",
+      "The namespace of the Pod",
+      "The base image it was built from"
+    ],
+    "explanation": {
+      "en": "The first part, before the first slash, is the registry host. Then come the repository, team/app, and the tag, 1.2. Without a host, Docker Hub is assumed.",
+      "pt": "A primeira parte, antes da primeira barra, é o servidor do registo. Depois vem o repositório, team/app, e a tag, 1.2. Sem servidor, assume-se o Docker Hub."
+    },
+    "source": "https://kubernetes.io/docs/concepts/containers/images/",
     "reviewedBy": []
   }
 ]

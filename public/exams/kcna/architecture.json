@@ -890,5 +890,275 @@
     },
     "source": "https://github.com/cncf/foundation/blob/HEAD/code-of-conduct.md",
     "reviewedBy": []
+  },
+  {
+    "id": "mock4-54",
+    "set": "mock4",
+    "topic": "observability",
+    "question": "An alert says that errors increased. Which type of data usually holds the exact error message?",
+    "correct": "Logs",
+    "wrong": [
+      "Metrics",
+      "Dashboards",
+      "Service level objectives"
+    ],
+    "explanation": {
+      "en": "A log is a record of one event, with its time and details, so it can hold the full message. Metrics tell you that something changed and how much, but not the text of each error.",
+      "pt": "Um log é o registo de um evento, com a hora e os detalhes, por isso pode ter a mensagem completa. As métricas dizem que algo mudou e quanto, mas não o texto de cada erro."
+    },
+    "source": "https://opentelemetry.io/docs/concepts/signals/logs/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-55",
+    "set": "mock4",
+    "topic": "observability",
+    "question": "A service has an SLO of 99.9% successful requests. What is its error budget?",
+    "correct": "The 0.1% of requests that are allowed to fail",
+    "wrong": [
+      "The money reserved to repair the service",
+      "The 99.9% of requests that must succeed",
+      "The time the team has to answer an alert"
+    ],
+    "explanation": {
+      "en": "The error budget is what is left between the target and 100%. While there is some left, the team can take risks such as new releases. When it runs out, reliability comes first.",
+      "pt": "O error budget é o que sobra entre o objetivo e os 100%. Enquanto houver, a equipa pode arriscar, por exemplo com novas versões. Quando acaba, a fiabilidade passa à frente."
+    },
+    "source": "https://sre.google/sre-book/embracing-risk/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-56",
+    "set": "mock4",
+    "topic": "observability",
+    "question": "Which Prometheus metric type fits the number of requests in progress right now?",
+    "correct": "Gauge",
+    "wrong": [
+      "Counter",
+      "Histogram",
+      "Summary"
+    ],
+    "explanation": {
+      "en": "A gauge is a value that can go up and down, like the requests in progress, the temperature or the memory in use.",
+      "pt": "Um gauge é um valor que pode subir e descer, como os pedidos em curso, a temperatura ou a memória em uso."
+    },
+    "whyNot": {
+      "Counter": {
+        "en": "A counter never goes down, except when it restarts at zero. It fits the total number of requests.",
+        "pt": "Um counter nunca desce, exceto quando recomeça do zero. Serve para o número total de pedidos."
+      }
+    },
+    "source": "https://prometheus.io/docs/concepts/metric_types/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-57",
+    "set": "mock4",
+    "topic": "ecosystem-and-principles",
+    "question": "A HorizontalPodAutoscaler targets 70% CPU utilization, but the Pods have no CPU request. What happens?",
+    "correct": "It cannot calculate the percentage, so it does not scale",
+    "wrong": [
+      "It uses 70% of the CPU of the whole node as the target",
+      "It adds Pods until it reaches the maximum number",
+      "It sets a CPU request of 70% in each of the Pods"
+    ],
+    "explanation": {
+      "en": "The percentage is a share of the CPU request, so without a request there is nothing to compare with. Set CPU requests before you scale by utilization.",
+      "pt": "A percentagem é uma parte do pedido de CPU, por isso sem esse pedido não há com que comparar. Define os pedidos de CPU antes de escalar por utilização."
+    },
+    "source": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-58",
+    "set": "mock4",
+    "topic": "ecosystem-and-principles",
+    "question": "What does it mean to scale an application vertically?",
+    "correct": "To give each instance more CPU or memory",
+    "wrong": [
+      "To run more instances of it side by side",
+      "To split it into several smaller services",
+      "To move it to a region closer to its users"
+    ],
+    "explanation": {
+      "en": "Vertical scaling makes the same instance larger. It is simple, but it stops at the size of the largest machine.",
+      "pt": "Escalar verticalmente torna maior a mesma instância. É simples, mas tem como limite o tamanho da maior máquina."
+    },
+    "whyNot": {
+      "To run more instances of it side by side": {
+        "en": "That is horizontal scaling.",
+        "pt": "Isso é escalar horizontalmente."
+      }
+    },
+    "source": "https://glossary.cncf.io/vertical-scaling/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-59",
+    "set": "mock4",
+    "topic": "community-and-collaboration",
+    "question": "What is the usual role of a maintainer in an open source project?",
+    "correct": "To review changes and guide the project",
+    "wrong": [
+      "To sell licenses of the project to companies",
+      "To write all of the code without outside help",
+      "To answer for the bugs of everyone who uses it"
+    ],
+    "explanation": {
+      "en": "Maintainers decide what is merged, help contributors and set the direction. In CNCF projects, they often come from several companies.",
+      "pt": "Os maintainers decidem o que é integrado, ajudam quem contribui e definem a direção. Nos projetos da CNCF, vêm muitas vezes de várias empresas."
+    },
+    "source": "https://contribute.cncf.io/maintainers/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-60",
+    "set": "mock4",
+    "topic": "community-and-collaboration",
+    "question": "How often does Kubernetes usually publish a new minor version, such as 1.34?",
+    "correct": "About three times a year",
+    "wrong": [
+      "Once every week",
+      "About once every two years",
+      "Only when a company asks for it"
+    ],
+    "explanation": {
+      "en": "There is a new minor version about every four months, prepared by a release team of volunteers. Patch versions, with fixes, come out more often.",
+      "pt": "Há uma versão minor nova mais ou menos de quatro em quatro meses, preparada por uma equipa de voluntários. As versões patch, com correções, saem com mais frequência."
+    },
+    "source": "https://kubernetes.io/releases/release/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-54",
+    "set": "mock5",
+    "topic": "observability",
+    "question": "In distributed tracing, what is a span?",
+    "correct": "One operation in a trace, with its start and duration",
+    "wrong": [
+      "The full path of one request through all of the services it calls",
+      "The time that a metric is kept in storage",
+      "The group of services that belong to one team"
+    ],
+    "explanation": {
+      "en": "A trace is made of spans. Each span is one piece of work, such as a database call, and points to the span that started it. Together they show where the time went.",
+      "pt": "Um trace é feito de spans. Cada span é uma parte do trabalho, como uma chamada à base de dados, e aponta para o span que a iniciou. Juntos mostram onde se gastou o tempo."
+    },
+    "whyNot": {
+      "The full path of one request through all of the services it calls": {
+        "en": "That is the trace, which is made of spans.",
+        "pt": "Isso é o trace, que é feito de spans."
+      }
+    },
+    "source": "https://opentelemetry.io/docs/concepts/signals/traces/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-55",
+    "set": "mock5",
+    "topic": "observability",
+    "question": "Why should a Prometheus metric not have a label such as user_id?",
+    "correct": "Each value creates a new time series",
+    "wrong": [
+      "Labels can only contain numbers",
+      "Prometheus cannot read labels from apps",
+      "Labels are deleted after one hour"
+    ],
+    "explanation": {
+      "en": "Every new label value is a separate series that Prometheus stores. With one series per user, memory use grows without limit. Use labels with few possible values.",
+      "pt": "Cada valor novo de uma label é uma série separada que o Prometheus guarda. Com uma série por utilizador, o uso de memória cresce sem limite. Usa labels com poucos valores possíveis."
+    },
+    "source": "https://prometheus.io/docs/practices/naming/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-56",
+    "set": "mock5",
+    "topic": "observability",
+    "question": "The p99 latency of a service is 800 ms. What does it mean?",
+    "correct": "99% of requests took 800 ms or less",
+    "wrong": [
+      "The average request took 800 ms",
+      "99 requests took exactly 800 ms",
+      "Only 1% of requests took 800 ms or less"
+    ],
+    "explanation": {
+      "en": "A percentile shows the experience of the slowest requests, which an average hides. Here, 1 request in 100 took longer than 800 ms.",
+      "pt": "Um percentil mostra a experiência dos pedidos mais lentos, que a média esconde. Aqui, 1 pedido em cada 100 demorou mais de 800 ms."
+    },
+    "source": "https://prometheus.io/docs/practices/histograms/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-57",
+    "set": "mock5",
+    "topic": "ecosystem-and-principles",
+    "question": "Where should a cloud native app keep settings that change between environments?",
+    "correct": "Outside the code, for example in environment variables",
+    "wrong": [
+      "Inside the code, with one version for each environment",
+      "Inside the image, in a file for each environment",
+      "In the comments of the Dockerfile"
+    ],
+    "explanation": {
+      "en": "The same build can then run in test and in production with different settings. In Kubernetes, they usually come from ConfigMaps and Secrets.",
+      "pt": "A mesma build pode então correr em teste e em produção com definições diferentes. No Kubernetes, vêm normalmente de ConfigMaps e Secrets."
+    },
+    "source": "https://12factor.net/config",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-58",
+    "set": "mock5",
+    "topic": "ecosystem-and-principles",
+    "question": "What does the circuit breaker pattern do?",
+    "correct": "It stops calls to a failing service for a while",
+    "wrong": [
+      "It restarts a service each time a call fails",
+      "It moves a failing service to another cluster",
+      "It cuts the power of a node that fails"
+    ],
+    "explanation": {
+      "en": "After many failures, calls fail at once instead of waiting, so the problem does not spread to the callers. After a pause, a few calls test whether the service is back.",
+      "pt": "Depois de muitas falhas, as chamadas falham logo em vez de ficarem à espera, por isso o problema não passa para quem chama. Depois de uma pausa, algumas chamadas testam se o serviço voltou."
+    },
+    "source": "https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-59",
+    "set": "mock5",
+    "topic": "community-and-collaboration",
+    "question": "Under which license is Kubernetes published?",
+    "correct": "Apache License 2.0",
+    "wrong": [
+      "GNU GPL 3.0",
+      "A commercial license of the CNCF",
+      "Public domain, with no license"
+    ],
+    "explanation": {
+      "en": "The Apache 2.0 license lets anyone use, change and share the code, also in commercial products. It also includes a patent grant.",
+      "pt": "A licença Apache 2.0 permite a qualquer pessoa usar, alterar e partilhar o código, também em produtos comerciais. Inclui ainda uma concessão de patentes."
+    },
+    "source": "https://github.com/kubernetes/kubernetes/blob/master/LICENSE",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-60",
+    "set": "mock5",
+    "topic": "community-and-collaboration",
+    "question": "What is the Kubernetes Steering Committee responsible for?",
+    "correct": "The governance of the whole project",
+    "wrong": [
+      "Writing the code of the API server",
+      "Approving each pull request",
+      "Choosing the cloud providers that may use it"
+    ],
+    "explanation": {
+      "en": "It is elected by the contributors and decides on policies, such as how SIGs are created. The technical work itself is done in the SIGs.",
+      "pt": "É eleito pelos contribuidores e decide sobre regras, como a forma de criar SIGs. O trabalho técnico em si é feito nos SIGs."
+    },
+    "source": "https://github.com/kubernetes/steering",
+    "reviewedBy": []
   }
 ]

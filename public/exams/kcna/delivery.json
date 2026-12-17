@@ -823,16 +823,22 @@
     "id": "mock3-49",
     "set": "mock3",
     "topic": "application-delivery",
-    "question": "What is Harbor?",
-    "correct": "A registry with scanning and access control",
+    "question": "Why would a team run a private registry for its container images?",
+    "correct": "To control who can push and pull the images",
     "wrong": [
-      "A GitOps agent that syncs Helm charts",
-      "A service mesh based on sidecar proxies",
-      "A tool that creates Kubernetes clusters"
+      "To run the images without a container runtime",
+      "To let the images start without any Pod",
+      "To make the images work on every CPU type"
     ],
     "explanation": {
-      "en": "It stores images like any registry, and adds security functions on top. Harbor is a Graduated CNCF project. It can also sign and replicate images.",
-      "pt": "Guarda imagens como qualquer registo e acrescenta funções de segurança. O Harbor é um projeto CNCF Graduated. Também pode assinar e replicar imagens."
+      "en": "A private registry asks for credentials, so the team decides who can publish and download its images. Many registries can also scan images for known vulnerabilities. Harbor, a Graduated CNCF project, is one example.",
+      "pt": "Um registo privado pede credenciais, por isso a equipa decide quem pode publicar e descarregar as suas imagens. Muitos registos também analisam as imagens à procura de vulnerabilidades conhecidas. O Harbor, um projeto CNCF Graduated, é um exemplo."
+    },
+    "whyNot": {
+      "To make the images work on every CPU type": {
+        "en": "That depends on how the image is built: it needs one version per platform. The registry only stores them.",
+        "pt": "Isso depende de como a imagem é construída: precisa de uma versão por plataforma. O registo só as guarda."
+      }
     },
     "source": "https://github.com/goharbor/harbor",
     "reviewedBy": []
@@ -907,6 +913,378 @@
       "pt": "O -o yaml mostra o objeto completo tal como está no API server, com spec e status. Inclui os valores por omissão e as alterações feitas por admission webhooks."
     },
     "source": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-44",
+    "set": "mock4",
+    "topic": "application-delivery",
+    "question": "How can you install the same Helm chart in test and in production with different settings?",
+    "correct": "Use a different values file for each environment",
+    "wrong": [
+      "Keep a separate copy of the chart for each environment",
+      "Change the templates by hand before each installation",
+      "Install a different version of Helm in each cluster"
+    ],
+    "explanation": {
+      "en": "The templates stay the same and the values fill in what changes, such as the number of replicas. You choose the file with -f when you install or upgrade.",
+      "pt": "Os templates ficam iguais e os valores preenchem o que muda, como o número de réplicas. Escolhes o ficheiro com -f quando instalas ou atualizas."
+    },
+    "source": "https://helm.sh/docs/chart_template_guide/values_files/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-45",
+    "set": "mock4",
+    "topic": "application-delivery",
+    "question": "During a rolling update, the new Pods never become ready. What happens with the default settings?",
+    "correct": "The update stops and most old Pods keep running",
+    "wrong": [
+      "All old Pods are removed and the app goes offline",
+      "The Deployment is deleted after several attempts",
+      "The previous version is restored automatically"
+    ],
+    "explanation": {
+      "en": "A rolling update removes old Pods only as new ones become ready, so the app keeps working. Kubernetes does not go back by itself: you fix the problem or run a rollback.",
+      "pt": "Uma rolling update só remove Pods antigos à medida que os novos ficam prontos, por isso a aplicação continua a funcionar. O Kubernetes não volta atrás sozinho: corriges o problema ou fazes rollback."
+    },
+    "whyNot": {
+      "The previous version is restored automatically": {
+        "en": "A Deployment reports that the update is not progressing, but the rollback is up to you or another tool.",
+        "pt": "Um Deployment assinala que a atualização não avança, mas o rollback fica a teu cargo ou de outra ferramenta."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-46",
+    "set": "mock4",
+    "topic": "application-delivery",
+    "question": "Which change to a Deployment starts a new rollout?",
+    "correct": "A new environment variable in its Pod template",
+    "wrong": [
+      "A higher number of replicas",
+      "A new annotation on the Deployment itself",
+      "A lower value of revisionHistoryLimit"
+    ],
+    "explanation": {
+      "en": "Only changes to the Pod template create a new ReplicaSet and replace the Pods. Scaling adds or removes Pods of the version that is already running.",
+      "pt": "Só as alterações ao template do Pod criam um novo ReplicaSet e substituem os Pods. Escalar acrescenta ou remove Pods da versão que já está a correr."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-47",
+    "set": "mock4",
+    "topic": "application-delivery",
+    "question": "A release changed the app and its database schema. What does kubectl rollout undo bring back?",
+    "correct": "The earlier Pod template, but not the database",
+    "wrong": [
+      "Both the earlier Pod template and the database",
+      "The database, but not the earlier Pod template",
+      "Every object in the namespace, as it was before"
+    ],
+    "explanation": {
+      "en": "The command only restores the Pod template of the Deployment. Data is not part of it, so schema changes should also work with the previous version of the app.",
+      "pt": "O comando só repõe o template do Pod do Deployment. Os dados não fazem parte dele, por isso as alterações ao schema devem funcionar também com a versão anterior da aplicação."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-48",
+    "set": "mock4",
+    "topic": "application-delivery",
+    "question": "A GitOps agent corrects drift automatically. Someone changes a Deployment with kubectl edit. What happens?",
+    "correct": "The agent restores what is declared in Git",
+    "wrong": [
+      "The agent saves the manual change in Git",
+      "The agent stops until the change is approved",
+      "The agent deletes the cluster and creates it again"
+    ],
+    "explanation": {
+      "en": "Git is the source of truth, so the agent sees a difference and removes it. To keep a change, make it in Git.",
+      "pt": "O Git é a fonte de verdade, por isso o agente vê uma diferença e remove-a. Para manter uma alteração, faz essa alteração no Git."
+    },
+    "source": "https://opengitops.dev/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-49",
+    "set": "mock4",
+    "topic": "application-delivery",
+    "question": "What does a team gain by keeping its Kubernetes manifests in version control?",
+    "correct": "A history of changes that it can review and revert",
+    "wrong": [
+      "Manifests that no longer need to be applied to the cluster",
+      "A backup of the data that the applications store",
+      "Pods that use less memory while they are running"
+    ],
+    "explanation": {
+      "en": "Each change has an author, a date and a reason, and others can review it first. If something goes wrong, you can return to an earlier version of the files.",
+      "pt": "Cada alteração tem um autor, uma data e um motivo, e outras pessoas podem revê-la primeiro. Se algo correr mal, podes voltar a uma versão anterior dos ficheiros."
+    },
+    "source": "https://kubernetes.io/docs/concepts/configuration/overview/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-50",
+    "set": "mock4",
+    "topic": "debugging",
+    "question": "Which command shows how many times the containers of a Pod have restarted?",
+    "correct": "kubectl get pod web",
+    "wrong": [
+      "kubectl logs web",
+      "kubectl top pod web",
+      "kubectl port-forward web 8080"
+    ],
+    "explanation": {
+      "en": "The RESTARTS column shows the number. If it is growing, continue with kubectl describe and with the logs of the previous container.",
+      "pt": "A coluna RESTARTS mostra o número. Se estiver a aumentar, continua com kubectl describe e com os logs do contentor anterior."
+    },
+    "source": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-51",
+    "set": "mock4",
+    "topic": "debugging",
+    "question": "kubectl apply answers \"deployment.apps/web unchanged\". What does this mean?",
+    "correct": "The manifest has no changes to apply",
+    "wrong": [
+      "The manifest has an error and was ignored",
+      "The Deployment is paused and cannot change",
+      "You do not have permission to change the Deployment"
+    ],
+    "explanation": {
+      "en": "kubectl compared the file with the object in the cluster and found nothing to update. If you expected a change, check that you saved the file and are using the right one.",
+      "pt": "O kubectl comparou o ficheiro com o objeto no cluster e não encontrou nada para atualizar. Se esperavas uma alteração, confirma que gravaste o ficheiro e que estás a usar o certo."
+    },
+    "source": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-52",
+    "set": "mock4",
+    "topic": "debugging",
+    "question": "Which command shows only the logs that a Pod wrote in the last hour?",
+    "correct": "kubectl logs web --since=1h",
+    "wrong": [
+      "kubectl logs web --tail=1h",
+      "kubectl logs web --previous=1h",
+      "kubectl logs web --follow=1h"
+    ],
+    "explanation": {
+      "en": "--since takes a length of time, such as 10m or 1h, and hides anything older. It helps when you know roughly when the problem started.",
+      "pt": "--since recebe uma duração, como 10m ou 1h, e esconde o que for mais antigo. Ajuda quando sabes mais ou menos quando o problema começou."
+    },
+    "whyNot": {
+      "kubectl logs web --tail=1h": {
+        "en": "--tail takes a number of lines, not a length of time.",
+        "pt": "--tail recebe um número de linhas, não uma duração."
+      }
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock4-53",
+    "set": "mock4",
+    "topic": "debugging",
+    "question": "You push a new image with the same tag, but new Pods still run the old code. What is a likely cause?",
+    "correct": "The node reuses the image it already has",
+    "wrong": [
+      "The registry only accepts one image per day",
+      "The Service still points to the old image",
+      "The scheduler keeps a copy of the old code"
+    ],
+    "explanation": {
+      "en": "With imagePullPolicy: IfNotPresent, a node that has an image with that tag does not download it again. Use a new tag for each version, so this cannot happen.",
+      "pt": "Com imagePullPolicy: IfNotPresent, um nó que já tem uma imagem com essa tag não a descarrega outra vez. Usa uma tag nova para cada versão, para que isto não possa acontecer."
+    },
+    "source": "https://kubernetes.io/docs/concepts/containers/images/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-44",
+    "set": "mock5",
+    "topic": "application-delivery",
+    "question": "What does helm rollback web 3 do?",
+    "correct": "It returns the release web to its revision 3",
+    "wrong": [
+      "It deletes the last three revisions of web",
+      "It installs version 3 of the chart named web",
+      "It runs the third test of the chart"
+    ],
+    "explanation": {
+      "en": "Helm keeps a history of each release. A rollback applies an earlier revision again and records it as a new one, so you can see it in helm history.",
+      "pt": "O Helm guarda o histórico de cada release. Um rollback aplica outra vez uma revisão anterior e regista-a como nova, por isso aparece no helm history."
+    },
+    "source": "https://helm.sh/docs/helm/helm_rollback/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-45",
+    "set": "mock5",
+    "topic": "application-delivery",
+    "question": "Which file of a Helm chart holds its name and version?",
+    "correct": "Chart.yaml",
+    "wrong": [
+      "values.yaml",
+      "templates/NOTES.txt",
+      "requirements.lock"
+    ],
+    "explanation": {
+      "en": "Chart.yaml holds the metadata of the chart, such as name, version, appVersion and dependencies. values.yaml holds the settings that users can change.",
+      "pt": "O Chart.yaml guarda os metadados do chart, como o nome, a versão, a appVersion e as dependências. O values.yaml guarda as definições que os utilizadores podem mudar."
+    },
+    "source": "https://helm.sh/docs/topics/charts/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-46",
+    "set": "mock5",
+    "topic": "application-delivery",
+    "question": "Why do readiness probes matter during a rolling update?",
+    "correct": "New Pods get traffic only when they can answer",
+    "wrong": [
+      "The old Pods are deleted before new ones start",
+      "The image is checked for vulnerabilities first",
+      "The rollout is undone if a probe fails once"
+    ],
+    "explanation": {
+      "en": "The rollout counts a new Pod as available only when it is ready. Without a probe, a Pod is ready as soon as it starts, and users can hit an app that is still loading.",
+      "pt": "O rollout só conta um Pod novo como disponível quando está pronto. Sem probe, o Pod fica pronto assim que arranca, e os utilizadores podem chegar a uma aplicação que ainda está a carregar."
+    },
+    "source": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-47",
+    "set": "mock5",
+    "topic": "application-delivery",
+    "question": "What is progressive delivery?",
+    "correct": "Releasing step by step and stopping if the metrics get worse",
+    "wrong": [
+      "Releasing every change to all of the users at once, with no checks",
+      "Writing the code of a feature step by step",
+      "Moving an app to a bigger cluster over time"
+    ],
+    "explanation": {
+      "en": "Tools such as Argo Rollouts and Flagger move traffic to the new version in steps, such as a canary, and check the metrics at each step. If they get worse, the release goes back.",
+      "pt": "Ferramentas como o Argo Rollouts e o Flagger passam o tráfego para a nova versão por etapas, como num canary, e verificam as métricas em cada uma. Se pioram, a versão volta atrás."
+    },
+    "source": "https://argoproj.github.io/argo-rollouts/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-48",
+    "set": "mock5",
+    "topic": "application-delivery",
+    "question": "Why should Secrets not be stored as plain manifests in a GitOps repository?",
+    "correct": "Anyone who can read the repository can read them",
+    "wrong": [
+      "Git cannot store files that contain base64",
+      "The GitOps agent is not allowed to apply Secret objects from Git",
+      "The cluster rejects Secrets that come from Git"
+    ],
+    "explanation": {
+      "en": "A Secret manifest only has base64, which anyone can decode. Encrypt the values before you commit them, or keep them in an external secret store that the cluster reads.",
+      "pt": "Um manifesto de Secret só tem base64, que qualquer pessoa consegue descodificar. Cifra os valores antes do commit, ou guarda-os num cofre externo que o cluster lê."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-49",
+    "set": "mock5",
+    "topic": "application-delivery",
+    "question": "What does kubectl apply -k overlays/prod do?",
+    "correct": "It builds the manifests with Kustomize and applies them",
+    "wrong": [
+      "It applies only the files that have changed",
+      "It checks the manifests in the folder without applying any of them",
+      "It installs a Helm chart from that folder"
+    ],
+    "explanation": {
+      "en": "The -k option reads the kustomization.yaml in the folder, combines the base with the overlay, and applies the result. Kustomize is built into kubectl.",
+      "pt": "A opção -k lê o kustomization.yaml da pasta, junta a base com o overlay e aplica o resultado. O Kustomize vem incluído no kubectl."
+    },
+    "source": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-50",
+    "set": "mock5",
+    "topic": "debugging",
+    "question": "Which command lists the Pods together with all their labels?",
+    "correct": "kubectl get pods --show-labels",
+    "wrong": [
+      "kubectl get pods -o labels",
+      "kubectl describe labels pods",
+      "kubectl label pods --list"
+    ],
+    "explanation": {
+      "en": "--show-labels adds a column with the labels of each Pod. It helps when a Service or a Deployment does not select the Pods you expect.",
+      "pt": "--show-labels acrescenta uma coluna com as labels de cada Pod. Ajuda quando um Service ou um Deployment não escolhe os Pods que esperavas."
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-51",
+    "set": "mock5",
+    "topic": "debugging",
+    "question": "How do you check which Pod addresses the Service web is sending traffic to right now?",
+    "correct": "kubectl get endpointslices -l kubernetes.io/service-name=web",
+    "wrong": [
+      "kubectl top service web",
+      "kubectl rollout status service/web",
+      "kubectl get service web --watch"
+    ],
+    "explanation": {
+      "en": "The EndpointSlices of a Service list the addresses of its Pods, and say which ones are ready. If the list is empty, check the selector and the readiness of the Pods.",
+      "pt": "Os EndpointSlices de um Service listam os endereços dos seus Pods e dizem quais estão prontos. Se a lista estiver vazia, verifica o seletor e a prontidão dos Pods."
+    },
+    "source": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-52",
+    "set": "mock5",
+    "topic": "debugging",
+    "question": "What does kubectl debug node/worker-1 -it --image=busybox give you?",
+    "correct": "A Pod on that node, with its filesystem under /host",
+    "wrong": [
+      "An SSH session with the root user of the node",
+      "A copy of the node running in a new virtual machine in the cluster",
+      "The logs of the kubelet of that node"
+    ],
+    "explanation": {
+      "en": "kubectl creates a Pod on that node that shares some of its namespaces, and mounts the root of the node at /host. It helps when you have no SSH access. Delete the Pod when you finish.",
+      "pt": "O kubectl cria um Pod nesse nó que partilha alguns dos seus namespaces, e monta a raiz do nó em /host. Ajuda quando não tens acesso por SSH. Apaga o Pod quando acabares."
+    },
+    "source": "https://kubernetes.io/docs/tasks/debug/debug-cluster/kubectl-node-debug/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock5-53",
+    "set": "mock5",
+    "topic": "debugging",
+    "question": "What does kubectl get pod web -o jsonpath='{.status.podIP}' print?",
+    "correct": "Only the IP address of the Pod",
+    "wrong": [
+      "The whole Pod definition, in JSON",
+      "The IP address of the node of the Pod",
+      "A table of the Pods and their IP addresses"
+    ],
+    "explanation": {
+      "en": "JSONPath picks one field of the object. It is useful in scripts, when you need a single value and not a whole table.",
+      "pt": "O JSONPath escolhe um campo do objeto. É útil em scripts, quando precisas de um valor e não de uma tabela inteira."
+    },
+    "source": "https://kubernetes.io/docs/reference/kubectl/jsonpath/",
     "reviewedBy": []
   }
 ]
