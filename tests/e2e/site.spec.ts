@@ -11,6 +11,22 @@ async function letter(page: Page, correct = true) {
   return 'abcd'[options.findIndex(o => (o === answer) === correct)];
 }
 
+/** Opens a page from the menu. On phones some pages are under "More", at the bottom. */
+async function openPage(page: Page, to: string) {
+  const link = page.locator(`#nav-main [data-p=${to}]`);
+  await page.locator('#nav-main').waitFor();
+  if (await link.isVisible()) return link.click();
+  await page.locator('#more-open').click();
+  await page.locator(`#more [data-p=${to}]`).click();
+}
+/** Changes the language. On phones, inside an exam, it is under "More". */
+async function setLang(page: Page, name: string) {
+  await page.locator('#nav-main').waitFor();
+  if (!(await page.locator('#lang').isVisible())) await page.locator('#more-open').click();
+  await page.getByRole('button', { name }).click();
+  if (await page.locator('#more').isVisible()) await page.keyboard.press('Escape');
+}
+
 test.beforeEach(({ page }) => { page.on('pageerror', e => { throw e; }); });
 
 test('a whole mock with the keyboard', async ({ page, isMobile }) => {
@@ -63,18 +79,18 @@ test('mistakes come back until they are right on two days', async ({ page }) => 
   await page.locator('#opts button').nth('abcd'.indexOf(await letter(page, false))).click();
   await expect(page.locator('.origin a')).toHaveAttribute('href', /^https:/);
   const review = async () => {
-    await page.locator('#nav-main [data-p=topics]').click();
+    await openPage(page, 'topics');
     await page.locator('[data-go=err]').click();
     await page.locator('#opts button').nth('abcd'.indexOf(await letter(page))).click();
     await page.locator('#leave').click();
-    await page.locator('#nav-main [data-p=topics]').click();
+    await openPage(page, 'topics');
   };
   await page.locator('#leave').click();
   await review();
   await expect(page.locator('#err')).toContainText('1 is right today and comes back another day.');
   await expect(page.locator('[data-go=err]')).toBeDisabled();
   await page.clock.setSystemTime(new Date(2026, 11, 17, 10));
-  await page.locator('#nav-main [data-p=home]').click();
+  await openPage(page, 'home');
   await review();
   await expect(page.locator('#err')).toContainText('No mistakes saved yet.');
 });
@@ -108,7 +124,7 @@ test('leaving a mock stops the clock and keeps the answers', async ({ page }) =>
 
 test('the browser Back button leaves a mock without losing it', async ({ page }) => {
   await page.goto('/kcna');
-  await page.locator('#nav-main [data-p=mocks]').click();
+  await openPage(page, 'mocks');
   await page.locator('[data-go=mock2]').click();
   await page.locator('#next').click();
   await page.goBack();
@@ -121,7 +137,7 @@ test('starting something else asks before it discards a paused mock', async ({ p
   await page.locator('[data-go=mock1]').click();
   await page.locator('#opts button').first().click();
   await page.locator('#leave').click();
-  await page.locator('#nav-main [data-p=topics]').click();
+  await openPage(page, 'topics');
   await page.locator('.topic[data-go=networking]').click();
   await expect(page.locator('#replace')).toContainText('You answered 1 of 60 questions');
   await page.getByRole('button', { name: 'Close' }).click();
@@ -131,7 +147,7 @@ test('starting something else asks before it discards a paused mock', async ({ p
   await page.getByRole('button', { name: 'Continue Mock 1' }).click();
   await expect(page.locator('#opts .sel')).toHaveCount(1);
   await page.locator('#leave').click();
-  await page.locator('#nav-main [data-p=topics]').click();
+  await openPage(page, 'topics');
   await page.locator('.topic[data-go=networking]').click();
   await page.getByRole('button', { name: 'Discard it and start Networking' }).click();
   await expect(page.locator('#quiz')).toBeVisible();
@@ -161,7 +177,7 @@ test('practice shows the answer and the report', async ({ page }) => {
 
 test('mocks stay in English when the site is in Portuguese', async ({ page }) => {
   await page.goto('/kcna-mocks');
-  await page.getByRole('button', { name: 'Português' }).click();
+  await setLang(page, 'Português');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt');
   await page.locator('[data-go=mock1]').click();
   await expect(page.locator('#next')).toHaveText('Next');
@@ -180,7 +196,7 @@ test('export, import and undo', async ({ page, browser }) => {
   await other.getByRole('button', { name: 'Replace my progress' }).click();
   await expect(other.locator('#stats')).toContainText('1/404');
   await other.getByRole('button', { name: 'Undo' }).click();
-  await expect(other.locator('#stats')).toContainText('0/404');
+  await expect(other.locator('#prog0')).toBeVisible();
 });
 
 test('works offline, with the PDF', async ({ page, context }) => {
@@ -234,7 +250,7 @@ test('the quick search opens with the keyboard and goes straight to an item', as
   await page.getByRole('combobox', { name: 'Quick search' }).press('Enter');
   await expect(page).toHaveURL(/\/kcna-notes$/);
   await expect(page.locator('#picker [data-go=scheduling]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.flash dt')).toHaveText('topologySpreadConstraints');
+  await expect(page.locator('.point.flash h3')).toHaveText('topologySpreadConstraints');
   await page.keyboard.press('ControlOrMeta+k');
   await page.keyboard.press('Escape');
   await expect(page.locator('#palette')).toHaveCount(0);
@@ -242,18 +258,20 @@ test('the quick search opens with the keyboard and goes straight to an item', as
 
 test('searches the quick reference', async ({ page }) => {
   await page.goto('/kcna');
-  await page.locator('#nav-main [data-p=reference]').click();
+  await openPage(page, 'reference');
   await expect(page.locator('#mixed')).toBeVisible();
-  await expect(page.locator('#shown .panel')).toHaveCount(1);
+  await expect(page.locator('#shown section')).toHaveCount(1);
   for (const id of ['failures', 'commands', 'numbers', 'labs']) {
     await page.locator(`.picker [data-go=${id}]`).click();
     await expect(page.locator('#' + id)).toBeVisible();
   }
+  await page.locator('.picker [data-go=commands]').click();
+  await expect(page.locator('#commands .group').first()).toBeVisible();
   await page.locator('.picker [data-go=numbers]').click();
   await page.getByRole('button', { name: 'Next: Half an hour on a cluster' }).click();
   await expect(page.locator('#labs')).toBeVisible();
   await page.getByLabel('Search', { exact: true }).fill('oomkilled');
-  await expect(page.locator('#failures .tiles > div')).toHaveCount(1);
+  await expect(page.locator('#failures [data-key]')).toHaveCount(1);
   await expect(page.locator('#commands')).toHaveCount(0);
   await page.getByLabel('Search', { exact: true }).fill('zzz');
   await expect(page.locator('#found')).toContainText('Nothing found');
@@ -261,11 +279,16 @@ test('searches the quick reference', async ({ page }) => {
 
 test('reads the notes of a topic, searches them and practices from them', async ({ page }) => {
   await page.goto('/kcna');
-  await page.locator('#nav-main [data-p=notes]').click();
+  await openPage(page, 'notes');
   await expect(page).toHaveURL(/\/kcna-notes$/);
   await expect(page).toHaveTitle('KCNA: Notes by topic · Sea Trials');
   await expect(page.locator('#notes .note')).toHaveCount(1);
   await expect(page.locator('#note-core-concepts')).toBeVisible();
+  await expect(page.locator('#notes .forexam')).toBeVisible();
+  await expect(page.locator('#notes .point')).toHaveCount(0);
+  await page.locator('[data-part=concepts]').click();
+  await expect(page.locator('#notes .forexam')).toHaveCount(0);
+  await expect(page.locator('#notes .point h3').first()).toHaveText('Pod');
   await page.getByRole('button', { name: 'Next: Administration' }).click();
   await expect(page.locator('#note-administration')).toBeVisible();
   await page.getByLabel('Search', { exact: true }).fill('kubelet');
@@ -280,14 +303,19 @@ test('reads the notes of a topic, searches them and practices from them', async 
   await expect(page.locator('#pos')).toHaveText('1 of 8');
 });
 
-test('the menu fits on small phones', async ({ page }) => {
+test('the menu fits on small phones, and More opens the other pages', async ({ page }) => {
   for (const width of [320, 360, 412, 479, 760]) for (const lang of ['en', 'pt']) {
     await page.setViewportSize({ width, height: 700 });
     await page.goto('/kcna-reference');
-    await page.locator(`[data-l=${lang}]`).click();
-    const cut = await page.locator('#nav-main a').evaluateAll(links => links.filter(a => a.scrollWidth > a.clientWidth || a.getBoundingClientRect().right > innerWidth).map(a => a.textContent));
+    await setLang(page, lang === 'en' ? 'English' : 'Português');
+    const cut = await page.locator('#head a, #head button, #nav-main span').evaluateAll(all => all.filter(a => a.checkVisibility() && (a.scrollWidth > a.clientWidth || a.getBoundingClientRect().right > innerWidth)).map(a => a.textContent));
     expect(cut, `${width} ${lang}`).toEqual([]);
   }
+  await page.setViewportSize({ width: 360, height: 700 });
+  await openPage(page, 'exam');
+  await expect(page).toHaveURL(/\/kcna-exam$/);
+  await expect(page.locator('#more')).toBeHidden();
+  await expect(page.locator('#more-open')).toHaveClass(/here/);
 });
 
 test('each page has its own address, title and shared image', async ({ page, request }) => {
@@ -301,7 +329,7 @@ test('each page has its own address, title and shared image', async ({ page, req
   await page.evaluate(() => { (window as unknown as { same: boolean }).same = true; });
   await page.locator('a.examcard').first().click();
   await expect(page).toHaveURL(/\/kcna$/);
-  await page.locator('#nav-main [data-p=reference]').click();
+  await openPage(page, 'reference');
   await expect(page).toHaveURL(/\/kcna-reference$/);
   await expect(page).toHaveTitle('KCNA: Quick reference · Sea Trials');
   await page.goBack();

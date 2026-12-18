@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import Explanation from '../components/Explanation.svelte';
   import { app } from '../lib/app.svelte';
   import type { Run } from '../lib/types';
@@ -31,7 +31,9 @@
   const next = () => (!run.exam && end ? app.finish() : app.moveTo(run.at + 1));
   function choose(option: number, event: MouseEvent) {
     app.answer(option);
-    if (!event.detail && !run.exam) nextButton.focus(); // chosen with the keyboard: the options are now disabled
+    if (run.exam) return;
+    if (!event.detail) nextButton.focus(); // chosen with the keyboard: the options are now disabled
+    else tick().then(() => { const why = document.getElementById('why'); if (why && why.getBoundingClientRect().bottom > innerHeight) why.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
   }
   function leave() { app.go('home'); }
 
@@ -54,7 +56,7 @@
 <svelte:window onkeydown={key} />
 
 <section id="quiz" class="wrap narrow" lang={run.exam ? 'en' : app.settings.lang}>
-  <div id="top"><button id="leave" onclick={leave}>{t.leave}</button><span id="pos">{t.pos(run.at + 1, run.ids.length)}</span><span id="clock" class:low={timed && seconds < 600}>{timed ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : ''}</span></div>
+  <div id="top"><button id="leave" onclick={leave}>{t.leave}</button><span class="where"><small>{app.nameOf(run.kind)}</small><span id="pos">{t.pos(run.at + 1, run.ids.length)}</span></span><span id="clock" class:low={timed && seconds < 600}>{timed ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : ''}</span></div>
   <div id="bar"><i style:width="{pct(run.ids.length - blank, run.ids.length)}%"></i></div>
   <div id="q" lang="en" tabindex="-1" role="heading" aria-level="1" bind:this={heading}>{question.question}</div>
   <div id="opts" lang="en">
@@ -64,7 +66,10 @@
   </div>
   <div aria-live="polite">
     {#if open}
-      <div id="why"><b>{picked === 0 ? t.ok : t.no(LETTERS[order.indexOf(0)])}</b> <Explanation {question} {picked} /></div>
+      <div id="why" class={picked === 0 ? 'right' : 'wrong'}>
+        <p class="verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={picked === 0 ? 'm5 12.5 4.5 4.5L19 7.5' : 'M6.5 6.5l11 11M17.5 6.5l-11 11'} /></svg><b>{picked === 0 ? t.ok : t.no(LETTERS[order.indexOf(0)])}</b></p>
+        <Explanation {question} {picked} />
+      </div>
     {/if}
   </div>
   <div id="nav" class="row">
@@ -79,7 +84,9 @@
   <p id="keys">{t.keys}</p>
   <div id="map">
     {#each run.ids as id, i (id)}
-      <button data-j={i} aria-label="{t.qn(i + 1)}{run.picked[i] !== null ? `, ${t.answered}` : ''}{run.flags[i] ? `, ${t.flagged}` : ''}" aria-current={i === run.at ? 'step' : undefined} class={{ a: run.picked[i] !== null, f: run.flags[i], c: i === run.at }} onclick={() => app.moveTo(i)}>{i + 1}</button>
+      {@const done = run.picked[i] !== null}
+      {@const shown = done && !run.exam}
+      <button data-j={i} aria-label="{t.qn(i + 1)}{done ? `, ${shown ? (run.picked[i] === 0 ? t.isok : t.isno) : t.answered}` : ''}{run.flags[i] ? `, ${t.flagged}` : ''}" aria-current={i === run.at ? 'step' : undefined} class={{ a: done && !shown, r: shown && run.picked[i] === 0, w: shown && run.picked[i] !== 0, f: run.flags[i], c: i === run.at }} onclick={() => app.moveTo(i)}>{i + 1}</button>
     {/each}
   </div>
 </section>
