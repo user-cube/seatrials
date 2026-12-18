@@ -1,7 +1,7 @@
 import type { InterfaceText, TEXT } from './text';
 
 export type Lang = keyof typeof TEXT;
-export type Page = 'exams' | 'home' | 'mocks' | 'topics' | 'reference' | 'exam';
+export type Page = 'exams' | 'home' | 'mocks' | 'topics' | 'notes' | 'reference' | 'exam';
 
 /** One line of public/exams/index.json. "soon" exams only show a card. */
 export interface ExamEntry { id: string; name: string; title: string; soon?: boolean }
@@ -29,10 +29,10 @@ export interface Exam {
 }
 
 export type ByLang = { en: string } & Record<string, string>;
+/** public/exams/<id>/notes.json: topic -> a short summary, the base concepts and what helps most in the exam. */
+export type Notes = Record<string, { summary: ByLang; concepts: { term: ByLang; text: ByLang }[]; exam: ByLang[] }>;
 /** public/exams/<id>/reference.json: the short version of the subject, to look things up while reviewing. */
 export interface Reference {
-  /** topic -> the points to remember */
-  points: Record<string, ByLang[]>;
   failures: { sign: string; run: string; text: ByLang }[];
   commands: { title: ByLang; items: { run: string; text: ByLang }[] }[];
   numbers: { value: string; text: ByLang }[];

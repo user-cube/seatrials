@@ -10,7 +10,7 @@ for (const entry of index) {
   // "soon" exams only show a card, so they have no files yet.
   if (entry.soon) { if (!text(entry.name) || !text(entry.title)) errors.push(`${entry.id}: needs a name and a title`); continue; }
   const exam = read(`exams/${entry.id}/exam.json`), fail = m => errors.push(`${entry.id}: ${m}`);
-  if (!/^[a-z0-9]+$/.test(entry.id) || ['exams', 'home', 'mocks', 'topics', 'reference', 'exam'].includes(entry.id)) fail('id must be lowercase letters and digits, and not a page name');
+  if (!/^[a-z0-9]+$/.test(entry.id) || ['exams', 'home', 'mocks', 'topics', 'notes', 'reference', 'exam'].includes(entry.id)) fail('id must be lowercase letters and digits, and not a page name');
   for (const k of ['id', 'name', 'title']) if (exam[k] !== entry[k]) fail(`"${k}" differs between index.json and exam.json`);
   const mocks = Object.keys(exam.text.en.mocks).filter(m => m !== 'mix' && m !== 'all');
   if (exam.domains.reduce((n, d) => n + d.weight, 0) !== 100) fail('domain weights must add up to 100');
@@ -24,8 +24,15 @@ for (const entry of index) {
   for (const topic of exam.domains.flatMap(d => d.topics)) if (!exam.study?.[topic]?.length || exam.study[topic].some(([title, url]) => !text(title) || !/^https:/.test(url))) fail(`study.${topic} needs at least one official page, with a title and an https address`);
   if (!existsSync(new URL(`og-${entry.id}.png`, site))) fail(`needs an image for shared links: public/og-${entry.id}.png, 1200 by 630`);
   const ref = read(`exams/${entry.id}/reference.json`), both = (o, where) => { for (const l of LANGS) if (!text(o?.[l])) fail(`reference.json: ${where} is missing in "${l}"`); };
-  for (const topic of exam.domains.flatMap(d => d.topics)) { if (!ref.points[topic]?.length) fail(`reference.json: no points for ${topic}`); else ref.points[topic].forEach((p, i) => both(p, `${topic}, point ${i + 1}`)); }
-  for (const topic of Object.keys(ref.points)) if (!exam.domains.some(d => d.topics.includes(topic))) fail(`reference.json: unknown topic "${topic}"`);
+  const notes = read(`exams/${entry.id}/notes.json`), say = (o, where) => { for (const l of LANGS) if (!text(o?.[l])) fail(`notes.json: ${where} is missing in "${l}"`); };
+  for (const topic of exam.domains.flatMap(d => d.topics)) {
+    const n = notes[topic];
+    if (!n?.concepts?.length || !n.exam?.length) { fail(`notes.json: ${topic} needs a summary, concepts and exam points`); continue; }
+    say(n.summary, `${topic}, summary`);
+    n.concepts.forEach((c, i) => { say(c.term, `${topic}, the name of concept ${i + 1}`); say(c.text, `${topic}, ${c.term?.en}`); });
+    n.exam.forEach((p, i) => say(p, `${topic}, exam point ${i + 1}`));
+  }
+  for (const topic of Object.keys(notes)) if (!exam.domains.some(d => d.topics.includes(topic))) fail(`notes.json: unknown topic "${topic}"`);
   for (const f of ref.failures) { if (!text(f.sign) || !text(f.run)) fail('reference.json: each failure needs "sign" and "run"'); both(f.text, f.sign); }
   for (const g of ref.commands) { both(g.title, 'the title of a group of commands'); for (const c of g.items) { if (!text(c.run)) fail('reference.json: a command has no "run"'); both(c.text, c.run); } }
   for (const n of ref.numbers) { if (!text(n.value)) fail('reference.json: a number has no "value"'); both(n.text, n.value); }

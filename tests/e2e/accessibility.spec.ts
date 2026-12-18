@@ -13,7 +13,7 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
   test.use({ colorScheme });
 
   test('pages', async ({ page }) => {
-    for (const address of ['', 'kcna', 'kcna-mocks', 'kcna-topics', 'kcna-reference', 'kcna-exam', '404.html']) {
+    for (const address of ['', 'kcna', 'kcna-mocks', 'kcna-topics', 'kcna-notes', 'kcna-reference', 'kcna-exam', '404.html']) {
       await page.goto('/' + address);
       await expect(page.locator('h1:visible')).toBeVisible();
       await check(page);
@@ -74,6 +74,10 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
     await page.getByRole('button', { name: 'Close' }).click();
     await page.goto('/kcna-topics');
     await page.getByRole('button', { name: 'Questions as PDF' }).click();
+    await check(page);
+    await page.getByRole('button', { name: 'Close' }).click();
+    await page.locator('#find-open').click();
+    await page.getByRole('combobox', { name: 'Quick search' }).fill('service');
     await check(page);
   });
 });

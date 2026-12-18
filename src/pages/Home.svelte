@@ -19,7 +19,7 @@
   const next = $derived(stepsOf(exam).find(step => !app.progress.steps[step] && step !== 'last' && !(isReview(step) && !app.mistakes.due.length)) ?? 'mix');
   const toStage = () => document.getElementById('stage')?.scrollIntoView();
   function choose(stage: StageName) { app.setStage(stage); toStage(); }
-  function readConfusions() { app.go('reference'); setTimeout(() => document.getElementById('mixed')?.scrollIntoView(), 50); }
+  const readConfusions = () => app.open({ page: 'reference', part: 'mixed' });
 </script>
 
 <div id="home">
