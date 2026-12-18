@@ -3,11 +3,12 @@ import * as engine from './engine';
 import { stageOf } from './plan';
 import { emptyProgress, load, loadProgress, loadSettings, put } from './storage';
 import { TEXT } from './text';
+import type { Target } from './palette';
 import { readRun, type Saved } from './transfer';
-import type { Bank, ByLang, Exam, ExamEntry, Lang, Page, Progress, Question, QuestionFile, Reference, Run, Stage, Text } from './types';
+import type { Bank, ByLang, Exam, ExamEntry, Lang, Notes, Page, Progress, Question, QuestionFile, Reference, Run, Stage, Text } from './types';
 import { isoDay, topicName } from './util';
 
-const PAGES: Page[] = ['home', 'mocks', 'topics', 'reference', 'exam'];
+const PAGES: Page[] = ['home', 'mocks', 'topics', 'notes', 'reference', 'exam'];
 /** Each page has its own address. The "hash" mode (vite build --mode hash) is for places that only serve index.html. */
 const PATHS = import.meta.env.MODE !== 'hash';
 const COLOURS = 6; // --p0 to --p5 in app.css
@@ -27,12 +28,16 @@ class App {
   // The open exam, its questions and the progress in it.
   exam = $state.raw<Exam | null>(null);
   bank = $state.raw<Bank>({});
+  notes = $state.raw<Notes | null>(null);
   reference = $state.raw<Reference | null>(null);
   progress = $state<Progress>(emptyProgress());
   run = $state<Run | null>(null);
   result = $state.raw<Run | null>(null);
   reporting = $state.raw<Question | null>(null);
   pdfOpen = $state(false);
+  /** The quick search, and the part and item of a page it asked to show. The Notes and Reference pages take it and set it back to null. */
+  searching = $state(false);
+  want = $state<{ page: Page; part?: string; item?: string } | null>(null);
   /** What the person asked to start while a mock with answers is paused, until they confirm. */
   replacing = $state<string | null>(null);
 
@@ -69,6 +74,14 @@ class App {
     return this.current.domains.find(d => d.id === kind)?.name ?? topicName(kind);
   }
 
+  /** Opens what the quick search found. */
+  open(to: Target) {
+    this.searching = false;
+    if ('begin' in to) { if (this.run?.kind === to.begin) this.resume(); else this.begin(to.begin); return; }
+    this.want = to.part ? to : null;
+    this.go(to.page);
+  }
+
   // --- Saving
   saveProgress() { put('cm.state.' + this.current.id, this.progress); }
   saveRun() { put('cm.run.' + this.current.id, this.run); }
@@ -78,7 +91,7 @@ class App {
   setStudied(topic: string, done: boolean) { this.progress.studied[topic] = done; this.saveProgress(); }
   setStep(step: string, done: boolean) { this.progress.steps[step] = done; this.saveProgress(); }
 
-  // --- Addresses: ./ to choose an exam, then /kcna, /kcna-mocks, /kcna-topics, /kcna-reference and /kcna-exam
+  // --- Addresses: ./ to choose an exam, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam
   /** The address of a page, of the open exam unless you name another. */
   address(page: Page, exam = this.exam?.id) {
     const name = page === 'exams' ? '' : `${exam}${page === 'home' ? '' : '-' + page}`;
@@ -118,10 +131,10 @@ class App {
   #show(view: typeof this.view) { this.day = isoDay(new Date()); this.replacing = null; this.view = view; scrollTo(0, 0); }
   async #open(id: string) {
     const exam = await json<Exam>(`exams/${id}/exam.json`);
-    const [reference, ...lists] = await Promise.all([json<Reference>(`exams/${id}/reference.json`), ...exam.domains.map(d => json<QuestionFile[]>(`exams/${id}/${d.file}.json`))]);
+    const [notes, reference, ...lists] = await Promise.all([json<Notes>(`exams/${id}/notes.json`), json<Reference>(`exams/${id}/reference.json`), ...exam.domains.map(d => json<QuestionFile[]>(`exams/${id}/${d.file}.json`))]);
     const bank: Bank = {};
     exam.domains.forEach((d, i) => { for (const q of lists[i]) bank[q.id] = { ...q, domain: d.id, options: [q.correct, ...q.wrong] }; });
-    this.exam = exam; this.bank = bank; this.reference = reference; this.result = null;
+    this.exam = exam; this.bank = bank; this.notes = notes; this.reference = reference; this.result = null;
     this.progress = loadProgress(id); this.run = readRun(exam, bank, load('cm.run.' + id));
   }
 

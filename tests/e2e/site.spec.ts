@@ -217,16 +217,65 @@ test('explains the wrong answer that was chosen', async ({ page }) => {
   }
 });
 
-test('searches the quick reference and practices from it', async ({ page }) => {
+test('the quick search opens with the keyboard and goes straight to an item', async ({ page }) => {
+  await page.goto('/kcna');
+  await expect(page.locator('#find-open')).toBeVisible();
+  await page.keyboard.press('ControlOrMeta+k');
+  const box = page.getByRole('combobox', { name: 'Quick search' });
+  await expect(box).toBeFocused();
+  await box.fill('oomkilled');
+  await expect(page.locator('#pal-0')).toHaveAttribute('aria-selected', 'true');
+  await box.press('Enter');
+  await expect(page).toHaveURL(/\/kcna-reference$/);
+  await expect(page.locator('#palette')).toHaveCount(0);
+  await expect(page.locator('#failures [data-key].flash')).toBeFocused();
+  await page.locator('#find-open').click();
+  await page.getByRole('combobox', { name: 'Quick search' }).fill('topologySpreadConstraints');
+  await page.getByRole('combobox', { name: 'Quick search' }).press('Enter');
+  await expect(page).toHaveURL(/\/kcna-notes$/);
+  await expect(page.locator('#picker [data-go=scheduling]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.flash dt')).toHaveText('topologySpreadConstraints');
+  await page.keyboard.press('ControlOrMeta+k');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#palette')).toHaveCount(0);
+});
+
+test('searches the quick reference', async ({ page }) => {
   await page.goto('/kcna');
   await page.locator('#nav-main [data-p=reference]').click();
-  for (const id of ['points', 'mixed', 'failures', 'commands', 'numbers', 'labs']) await expect(page.locator('#' + id)).toBeVisible();
-  await page.getByLabel('Search').fill('oomkilled');
-  await expect(page.locator('#failures .lines > div')).toHaveCount(1);
+  await expect(page.locator('#mixed')).toBeVisible();
+  await expect(page.locator('#shown .panel')).toHaveCount(1);
+  for (const id of ['failures', 'commands', 'numbers', 'labs']) {
+    await page.locator(`.picker [data-go=${id}]`).click();
+    await expect(page.locator('#' + id)).toBeVisible();
+  }
+  await page.locator('.picker [data-go=numbers]').click();
+  await page.getByRole('button', { name: 'Next: Half an hour on a cluster' }).click();
+  await expect(page.locator('#labs')).toBeVisible();
+  await page.getByLabel('Search', { exact: true }).fill('oomkilled');
+  await expect(page.locator('#failures .tiles > div')).toHaveCount(1);
   await expect(page.locator('#commands')).toHaveCount(0);
-  await page.getByLabel('Search').fill('zzz');
+  await page.getByLabel('Search', { exact: true }).fill('zzz');
   await expect(page.locator('#found')).toContainText('Nothing found');
-  await page.getByLabel('Search').fill('');
+});
+
+test('reads the notes of a topic, searches them and practices from them', async ({ page }) => {
+  await page.goto('/kcna');
+  await page.locator('#nav-main [data-p=notes]').click();
+  await expect(page).toHaveURL(/\/kcna-notes$/);
+  await expect(page).toHaveTitle('KCNA: Notes by topic · Sea Trials');
+  await expect(page.locator('#notes .note')).toHaveCount(1);
+  await expect(page.locator('#note-core-concepts')).toBeVisible();
+  await page.getByRole('button', { name: 'Next: Administration' }).click();
+  await expect(page.locator('#note-administration')).toBeVisible();
+  await page.getByLabel('Search', { exact: true }).fill('kubelet');
+  await expect(page.locator('#notes .note').nth(1)).toBeVisible();
+  await page.getByLabel('Search', { exact: true }).fill('volumeClaimTemplates');
+  await expect(page.locator('#found')).toHaveText('1 topic');
+  await expect(page.locator('#notes .note h2')).toHaveText('Storage');
+  await page.getByLabel('Search', { exact: true }).fill('');
+  await page.locator('#picker [data-go=storage]').click();
+  await expect(page.locator('#picker [data-go=storage]')).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Practice: Storage' }).click();
   await expect(page.locator('#pos')).toHaveText('1 of 8');
 });

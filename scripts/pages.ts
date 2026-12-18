@@ -47,7 +47,7 @@ export function pages(): Plugin {
         write('', own(/<title>(.*)<\/title>/), own(/<meta name="description" content="(.*)">/), 'og.png');
         for (const { id, soon } of read<ExamEntry[]>('index.json')) if (!soon) {
           const exam = read<Exam>(`${id}/exam.json`), text = exam.text.en;
-          const about: Record<Exclude<Page, 'exams'>, string> = { home: text.intro, mocks: text.mockp, topics: text.topicp, reference: t.refp, exam: t.examp(exam.name) };
+          const about: Record<Exclude<Page, 'exams'>, string> = { home: text.intro, mocks: text.mockp, topics: text.topicp, notes: t.notesp, reference: t.refp, exam: t.examp(exam.name) };
           for (const [page, description] of Object.entries(about)) write(page === 'home' ? id : `${id}-${page}`, titleOf(page as Page, t, exam.name), description, `og-${id}.png`);
         }
         writeFileSync(join(out, '404.html'), notFound(base));

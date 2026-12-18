@@ -7,7 +7,7 @@ Thank you for helping. Choose what you want to do:
 | [Report a problem](#report-a-problem) | No |
 | [Review a question](#review-a-question), the most useful help right now | No |
 | [Add or fix a question](#add-or-fix-a-question) | Only JSON |
-| [Update the exam information](#update-the-exam-information) or the [quick reference](#update-the-quick-reference) | Only JSON |
+| [Update the exam information](#update-the-exam-information), the [notes or the quick reference](#update-the-notes-and-the-quick-reference) | Only JSON |
 | [Add an exam](#add-an-exam) or [a language](#add-a-language) | A little |
 | [Change the site](#change-the-site) | Yes |
 
@@ -88,9 +88,9 @@ Only use your own name, and only for questions you have checked yourself. Changi
 
 Rules and prices are in `facts`, `rules` and `checked`, under `text` in `public/exams/<exam>/exam.json`. Use only Linux Foundation or CNCF pages as the source, and change the date in `checked` when you verify them.
 
-## Update the quick reference
+## Update the notes and the quick reference
 
-It is in `public/exams/<exam>/reference.json`, except "Easy to mix up" (`conf`) and the exercises (`labs`), which are in `exam.json`. Keep it short: one idea per point, in both languages. Choose points from the public curriculum, never from what someone saw in the exam. Every fact must be in the official pages of its topic (`study` in `exam.json`) or of its part (`sources`).
+The notes are in `public/exams/<exam>/notes.json`: for each topic, a `summary`, the base `concepts` (a `term` and a `text`) and the `exam` points. The quick reference is in `public/exams/<exam>/reference.json`, except "Easy to mix up" (`conf`) and the exercises (`labs`), which are in `exam.json`. Keep it short: one idea per point, in both languages. Choose points from the public curriculum, never from what someone saw in the exam. Every fact must be in the official pages of its topic (`study` in `exam.json`) or of its part (`sources`).
 
 ## Add an exam
 
@@ -101,7 +101,7 @@ This works for multiple-choice exams, such as the KCSA. Hands-on exams like the 
    - `domains`: name, weight, topics and file of each domain. `perMock` is how many questions it has in a mock, and the total must equal `questions`.
    - `study`: at least one official page for each topic.
    - `text`: everything written about the exam, in every language.
-3. Write `reference.json` and the question files. Each mock needs the exact number in `perMock`, and all the questions must be new.
+3. Write `notes.json`, `reference.json` and the question files. Each mock needs the exact number in `perMock`, and all the questions must be new.
 4. Add the exam to `public/exams/index.json` (if it is already there with `"soon": true`, remove that line).
 5. Add `public/og-<exam>.png`, 1200 by 630 pixels: the picture of shared links.
 6. Run `npm run questions`. It tells you what is missing.

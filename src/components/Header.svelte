@@ -5,7 +5,8 @@
   import type { Lang, Page } from '../lib/types';
 
   const langs = Object.keys(TEXT) as Lang[];
-  const links: [Page, 'nhome' | 'nmocks' | 'ntopics' | 'nreference' | 'nexam'][] = [['home', 'nhome'], ['mocks', 'nmocks'], ['topics', 'ntopics'], ['reference', 'nreference'], ['exam', 'nexam']];
+  const keys = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
+  const links: [Page, 'nhome' | 'nmocks' | 'ntopics' | 'nnotes' | 'nreference' | 'nexam'][] = [['home', 'nhome'], ['mocks', 'nmocks'], ['topics', 'ntopics'], ['notes', 'nnotes'], ['reference', 'nreference'], ['exam', 'nexam']];
 
   function switchTheme() {
     const root = document.documentElement, now = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -23,6 +24,7 @@
         <button data-l={l} lang={l} aria-pressed={l === app.settings.lang} aria-label="{l.toUpperCase()}, {TEXT[l].name}" title={TEXT[l].name} onclick={() => app.setLang(l)}>{l.toUpperCase()}</button>
       {/each}
     </div>
+    {#if app.exam}<button id="find-open" title="{app.t.palh} ({keys})" aria-haspopup="dialog" onclick={() => (app.searching = true)}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg><span class="vh">{app.t.palh}</span><kbd>{keys}</kbd></button>{/if}
     <button id="theme" aria-label={app.t.themel} title={app.t.themel} onclick={switchTheme}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg></button>
   </div>
   {#if app.exam}

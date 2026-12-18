@@ -44,7 +44,8 @@ The KCNA questions follow the domains in force since November 2025: Kubernetes F
 
 **Look up**
 
-- A quick reference with search: the essentials, what is easy to mix up, what to check when something fails, commands and default values
+- Notes for each of the 13 topics: a short summary, the base concepts and what helps most in the exam
+- A quick reference with search: what is easy to mix up, what to check when something fails, commands and default values
 - The exam rules and what you need on the day
 
 **Use it your way**

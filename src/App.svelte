@@ -1,6 +1,7 @@
 <script lang="ts">
   import Footer from './components/Footer.svelte';
   import Header from './components/Header.svelte';
+  import Palette from './components/Palette.svelte';
   import PdfDialog from './components/PdfDialog.svelte';
   import ReplaceDialog from './components/ReplaceDialog.svelte';
   import ReportDialog from './components/ReportDialog.svelte';
@@ -11,15 +12,22 @@
   import Failed from './pages/Failed.svelte';
   import Home from './pages/Home.svelte';
   import Mocks from './pages/Mocks.svelte';
+  import Notes from './pages/Notes.svelte';
   import Quiz from './pages/Quiz.svelte';
   import Reference from './pages/Reference.svelte';
   import Result from './pages/Result.svelte';
   import Topics from './pages/Topics.svelte';
 
-  const pages = { exams: Exams, home: Home, mocks: Mocks, topics: Topics, reference: Reference, exam: ExamInfo };
+  const pages = { exams: Exams, home: Home, mocks: Mocks, topics: Topics, notes: Notes, reference: Reference, exam: ExamInfo };
   $effect(() => { document.documentElement.lang = app.settings.lang; });
+  // ⌘K or Ctrl+K opens the quick search, except during a mock or practice.
+  function key(e: KeyboardEvent) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && app.exam && app.view !== 'quiz' && app.view !== 'loading') { e.preventDefault(); app.searching = !app.searching; }
+  }
   $effect(() => { const page = app.view in pages ? (app.view as keyof typeof pages) : null; if (page) document.title = titleOf(page, app.t, app.exam?.name); else if (app.view === 'failed') document.title = `${app.t.loadh} · Sea Trials`; });
 </script>
+
+<svelte:window onkeydown={key} />
 
 <div style:--pass="{app.exam?.pass ?? 75}%">
   {#if app.view === 'quiz'}
@@ -39,4 +47,5 @@
   {#if app.reporting}<ReportDialog question={app.reporting} />{/if}
   {#if app.replacing && app.run}<ReplaceDialog run={app.run} kind={app.replacing} />{/if}
   {#if app.pdfOpen}<PdfDialog />{/if}
+  {#if app.searching && app.exam && app.notes && app.reference}<Palette />{/if}
 </div>
