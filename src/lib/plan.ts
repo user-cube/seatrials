@@ -1,10 +1,17 @@
-import type { Progress, Stage } from './types';
+import type { Exam, Progress, Stage } from './types';
 import { parseDay, today } from './util';
 
-/** The review steps, in order. The site tests and reviews: it gives no days, because how long studying takes depends on the person. */
-export const STEPS = ['mock1', 'review1', 'mock2', 'review2', 'mix', 'last'] as const;
-export type Step = (typeof STEPS)[number];
-export const isReview = (step: Step) => step === 'review1' || step === 'review2';
+/** Mocks that are not a step of the plan: the mixed one comes last, and "all" is extra. */
+export const EXTRA = ['mix', 'all'];
+/**
+ * The review steps, in order: each mock of the exam and a review after it, then the mixed mock and a last read.
+ * The site tests and reviews: it gives no days, because how long studying takes depends on the person.
+ */
+export const stepsOf = (exam: Exam) => [
+  ...Object.keys(exam.text.en.mocks).filter(m => !EXTRA.includes(m)).flatMap(m => [m, m.replace('mock', 'review')]),
+  'mix', 'last',
+];
+export const isReview = (step: string) => step.startsWith('review');
 
 /** People who already took a mock before the site asked are testing. */
 export const stageOf = (p: Progress): Stage | '' => p.stage || (p.tries.length ? 'test' : '');

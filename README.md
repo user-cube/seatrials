@@ -31,7 +31,7 @@ The KCNA questions follow the domains in force since November 2025: Kubernetes F
 
 **Test**
 
-- Three timed mock exams of 60 questions in 90 minutes, and a mixed one that starts with the questions you missed
+- Five timed mock exams of 60 questions in 90 minutes, a mixed one that starts with the questions you missed, and a final boss with every question and no clock
 - Practice by domain or by one of the 13 curriculum topics, with instant explanations
 - Keyboard shortcuts for answering
 

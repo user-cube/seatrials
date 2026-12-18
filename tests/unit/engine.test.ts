@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { applyResult, isNew, isStudied, lastNew, mistakes, newRun, pick, record, topicScore, weakTopics } from '../../src/lib/engine';
+import { applyResult, isNew, isTimed, isStudied, lastNew, mistakes, newRun, pick, record, topicScore, weakTopics } from '../../src/lib/engine';
 import { bank, emptyProgress, exam } from './data';
 
 const DAY = '2026-12-16';
@@ -80,4 +80,16 @@ test('a topic is studied once all its practice questions are answered, unless it
   expect(isStudied(bank, p, 'storage')).toBe(false);
   p.studied.security = true;
   expect(isStudied(bank, p, 'security')).toBe(true);
+});
+test('the final boss has every question and no clock', () => {
+  const run = newRun(exam, bank, emptyProgress(), 'all', DAY);
+  expect(run.ids).toHaveLength(Object.keys(bank).length);
+  expect(run.exam).toBe(true);
+  expect(run.ms).toBe(0);
+  expect([isTimed(exam, 'all'), isTimed(exam, 'mock1'), isTimed(exam, 'storage')]).toEqual([false, true, false]);
+});
+test('finishing any mock checks its step, even one added later', () => {
+  const run = newRun(exam, bank, emptyProgress(), 'mock4', DAY);
+  run.picked = run.ids.map(() => 0);
+  expect(applyResult(emptyProgress(), run, 1, DAY).steps.mock4).toBe(true);
 });

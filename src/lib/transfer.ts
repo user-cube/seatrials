@@ -1,6 +1,6 @@
 // Export and import of the progress in one exam.
 import { isMock, mockNames } from './engine';
-import { STEPS } from './plan';
+import { stepsOf } from './plan';
 import type { Bank, Exam, Progress, Run } from './types';
 import { complete } from './storage';
 import { parseDay } from './util';
@@ -33,8 +33,8 @@ export function importText(exam: Exam, bank: Bank, text: string): Import {
         stage: d.stage === 'study' || d.stage === 'test' ? d.stage : '',
         studied: Object.fromEntries(topics.filter(t => typeof studied[t] === 'boolean').map(t => [t, studied[t] as boolean])),
         answers: Object.fromEntries(Object.entries(d.answers).filter((e): e is [string, boolean] => Object.hasOwn(bank, e[0]) && typeof e[1] === 'boolean')),
-        steps: Object.fromEntries(STEPS.filter(s => steps[s] === true).map(s => [s, true])),
-        tries: d.tries.filter(t => isObject(t) && typeof t.kind === 'string' && isMock(exam, t.kind) && isInt(t.of, 1, 500) && isInt(t.right, 0, t.of) && isInt(t.at, 0, 8e15))
+        steps: Object.fromEntries(stepsOf(exam).filter(s => steps[s] === true).map(s => [s, true])),
+        tries: d.tries.filter(t => isObject(t) && typeof t.kind === 'string' && isMock(exam, t.kind) && isInt(t.of, 1, 2000) && isInt(t.right, 0, t.of) && isInt(t.at, 0, 8e15))
           .slice(-200).map(({ kind, right, of, at, fresh, freshRight }) => ({ kind, right, of, at, ...(isInt(fresh, 0, of) && isInt(freshRight, 0, fresh) ? { fresh, freshRight } : {}) })),
         ...(isObject(d.mistakes) ? { mistakes: Object.fromEntries(Object.entries(d.mistakes).filter((e): e is [string, string] => Object.hasOwn(bank, e[0]) && typeof e[1] === 'string' && /^(\d{4}-\d{2}-\d{2})?$/.test(e[1]))) } : {}),
         date: typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && !isNaN(parseDay(d.date).getTime()) ? d.date : '',
@@ -46,7 +46,7 @@ export function importText(exam: Exam, bank: Bank, text: string): Import {
 
 /** A saved run, or null when anything in it is not what we expect. Also used for what is in the browser's storage. */
 export function readRun(exam: Exam, bank: Bank, r: unknown): Run | null {
-  if (!isObject(r) || !Array.isArray(r.ids) || !r.ids.length || r.ids.length > 500) return null;
+  if (!isObject(r) || !Array.isArray(r.ids) || !r.ids.length || r.ids.length > 2000) return null;
   const n = r.ids.length, list = (x: unknown, ok: (item: unknown) => boolean): boolean => Array.isArray(x) && x.length === n && x.every(ok);
   const kinds = [...mockNames(exam), ...exam.domains.map(d => d.id), 'err', ...Object.values(bank).map(q => q.topic)];
   const ok = typeof r.kind === 'string' && kinds.includes(r.kind)

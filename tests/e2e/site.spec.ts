@@ -43,7 +43,8 @@ test('those still studying get sources before mocks', async ({ page }) => {
   await expect(page.locator('#study')).toContainText('13 of 13 topics studied');
   await page.reload();
   await page.getByRole('button', { name: 'All done, test what I know' }).click();
-  await expect(page.locator('#plan .item')).toHaveCount(6);
+  await expect(page.locator('#plan .item')).toHaveCount(12);
+  await expect(page.locator('#plan [data-go=mock5]')).toBeVisible();
 });
 
 test('a few days before the exam it advises review, not learning', async ({ page }) => {

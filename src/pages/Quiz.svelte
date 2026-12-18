@@ -3,6 +3,7 @@
   import Explanation from '../components/Explanation.svelte';
   import { app } from '../lib/app.svelte';
   import type { Run } from '../lib/types';
+  import { isTimed } from '../lib/engine';
   import { pct } from '../lib/util';
 
   let { run }: { run: Run } = $props();
@@ -12,7 +13,7 @@
   const open = $derived(!run.exam && picked !== null); // practice shows the answer at once
   const end = $derived(run.at === run.ids.length - 1);
   const blank = $derived(run.picked.filter(p => p === null).length);
-  const seconds = $derived(Math.ceil(run.ms / 1000));
+  const seconds = $derived(Math.ceil(run.ms / 1000)), timed = $derived(isTimed(app.current, run.kind));
 
   let asking = $state<'' | 'yes' | 'no'>(''); // the open question "Finish?", and the button that gets the focus
   let heading: HTMLElement, nextButton: HTMLButtonElement;
@@ -53,7 +54,7 @@
 <svelte:window onkeydown={key} />
 
 <section id="quiz" class="wrap narrow" lang={run.exam ? 'en' : app.settings.lang}>
-  <div id="top"><button id="leave" onclick={leave}>{t.leave}</button><span id="pos">{t.pos(run.at + 1, run.ids.length)}</span><span id="clock" class:low={run.exam && seconds < 600}>{run.exam ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : ''}</span></div>
+  <div id="top"><button id="leave" onclick={leave}>{t.leave}</button><span id="pos">{t.pos(run.at + 1, run.ids.length)}</span><span id="clock" class:low={timed && seconds < 600}>{timed ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : ''}</span></div>
   <div id="bar"><i style:width="{pct(run.ids.length - blank, run.ids.length)}%"></i></div>
   <div id="q" lang="en" tabindex="-1" role="heading" aria-level="1" bind:this={heading}>{question.question}</div>
   <div id="opts" lang="en">

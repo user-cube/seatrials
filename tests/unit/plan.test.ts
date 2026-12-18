@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
-import { adviceFor, daysLeft, stageOf } from '../../src/lib/plan';
+import { adviceFor, daysLeft, stageOf, stepsOf } from '../../src/lib/plan';
 import { isoDay } from '../../src/lib/util';
-import { emptyProgress } from './data';
+import { emptyProgress, exam } from './data';
 
 test('a few days are for review, never for learning the subject', () => {
   expect([0, 1, 2, 3, 13, 14].map(d => adviceFor('test', d))).toEqual(['today', 'light', 'light', 'first', 'first', 'early']);
@@ -21,4 +21,7 @@ test('someone with a finished mock is testing, unless they say they are studying
   expect(stageOf(emptyProgress())).toBe('');
   expect(stageOf({ ...emptyProgress(), tries })).toBe('test');
   expect(stageOf({ ...emptyProgress(), tries, stage: 'study' })).toBe('study');
+});
+test('the plan has every mock of the exam, each followed by a review', () => {
+  expect(stepsOf(exam)).toEqual(['mock1', 'review1', 'mock2', 'review2', 'mock3', 'review3', 'mock4', 'review4', 'mock5', 'review5', 'mix', 'last']);
 });

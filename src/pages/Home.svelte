@@ -7,7 +7,7 @@
   import WeakTopics from '../components/WeakTopics.svelte';
   import { app } from '../lib/app.svelte';
   import { weakTopics } from '../lib/engine';
-  import { isReview, STEPS } from '../lib/plan';
+  import { isReview, stepsOf } from '../lib/plan';
   import type { Stage as StageName } from '../lib/types';
   import { pct } from '../lib/util';
 
@@ -16,7 +16,7 @@
   const last = $derived(app.lastNew);
   const weak = $derived(weakTopics(exam, app.bank, seen.map(id => [app.bank[id], answers[id]])));
 
-  const next = $derived(STEPS.find(step => !app.progress.steps[step] && step !== 'last' && !(isReview(step) && !app.mistakes.due.length)) ?? 'mix');
+  const next = $derived(stepsOf(exam).find(step => !app.progress.steps[step] && step !== 'last' && !(isReview(step) && !app.mistakes.due.length)) ?? 'mix');
   const toStage = () => document.getElementById('stage')?.scrollIntoView();
   function choose(stage: StageName) { app.setStage(stage); toStage(); }
   function readConfusions() { app.go('reference'); setTimeout(() => document.getElementById('mixed')?.scrollIntoView(), 50); }

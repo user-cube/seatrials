@@ -12,7 +12,7 @@ for (const entry of index) {
   const exam = read(`exams/${entry.id}/exam.json`), fail = m => errors.push(`${entry.id}: ${m}`);
   if (!/^[a-z0-9]+$/.test(entry.id) || ['exams', 'home', 'mocks', 'topics', 'reference', 'exam'].includes(entry.id)) fail('id must be lowercase letters and digits, and not a page name');
   for (const k of ['id', 'name', 'title']) if (exam[k] !== entry[k]) fail(`"${k}" differs between index.json and exam.json`);
-  const mocks = Object.keys(exam.text.en.mocks).filter(m => m !== 'mix');
+  const mocks = Object.keys(exam.text.en.mocks).filter(m => m !== 'mix' && m !== 'all');
   if (exam.domains.reduce((n, d) => n + d.weight, 0) !== 100) fail('domain weights must add up to 100');
   if (exam.domains.reduce((n, d) => n + d.perMock, 0) !== exam.questions) fail(`"perMock" must add up to ${exam.questions}`);
   for (const m of ['mock1', 'mock2', 'mix']) if (!exam.text.en.mocks[m]) fail(`the review plan needs "${m}"`);

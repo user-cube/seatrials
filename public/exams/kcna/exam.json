@@ -95,6 +95,10 @@
         "mix": [
           "Final mock: mixed",
           "60 with the same weights, starting with the ones you missed"
+        ],
+        "all": [
+          "Final boss: every question",
+          "All the questions on the site, mocks and practice, with no clock. Save and continue whenever you want"
         ]
       },
       "conf": [
@@ -311,6 +315,10 @@
         "mix": [
           "Mock final: misto",
           "60 com os mesmos pesos, a começar pelas que erraste"
+        ],
+        "all": [
+          "Boss final: todas as perguntas",
+          "Todas as perguntas do site, mocks e treino, sem relógio. Guarda e continua quando quiseres"
         ]
       },
       "conf": [
