@@ -1,6 +1,5 @@
 // The rules of mocks and practice. Nothing here touches the page or the storage.
 import type { Bank, Exam, Progress, Question, Run, Try } from './types';
-import { STEPS } from './plan';
 import { shuffle } from './util';
 
 export const mockNames = (exam: Exam) => Object.keys(exam.text.en.mocks);
@@ -36,7 +35,7 @@ export const isNew = (t: Try) => (t.fresh ?? 0) >= t.of * 0.8;
 export function withFresh(tries: Try[]): Try[] {
   const seen = new Set<string>();
   return tries.map(t => {
-    const first = !seen.has(t.kind) && t.kind !== 'mix'; seen.add(t.kind);
+    const first = !seen.has(t.kind) && t.kind !== 'mix' && t.kind !== 'all'; seen.add(t.kind);
     return t.fresh !== undefined ? t : { ...t, fresh: first ? t.of : 0, freshRight: first ? t.right : 0 };
   });
 }
@@ -44,7 +43,7 @@ export function withFresh(tries: Try[]): Try[] {
 export const lastNew = (tries: Try[]) => withFresh(tries).filter(isNew).at(-1);
 
 
-/** The questions for a mock ("mock1", "mix"), the mistakes ("err"), a domain or a topic. */
+/** The questions for a mock ("mock1", "mix", "all"), the mistakes ("err"), a domain or a topic. */
 export function pick(exam: Exam, bank: Bank, progress: Progress, kind: string, day: string): string[] {
   const ids = Object.keys(bank);
   if (kind === 'mix') {
@@ -52,16 +51,20 @@ export function pick(exam: Exam, bank: Bank, progress: Progress, kind: string, d
     const rank = (id: string) => (id in progress.mistakes ? 0 : id in progress.answers ? 2 : bank[id].set === 'practice' ? 1 : 3);
     return exam.domains.flatMap(d => shuffle(ids.filter(id => bank[id].domain === d.id)).sort((a, b) => rank(a) - rank(b)).slice(0, d.perMock));
   }
+  if (kind === 'all') return ids;
   if (isMock(exam, kind)) return ids.filter(id => bank[id].set === kind);
   if (kind === 'err') return shuffle(mistakes(bank, progress, day).due).slice(0, 30);
   return ids.filter(id => bank[id].set === 'practice' && (bank[id].domain === kind || bank[id].topic === kind));
 }
 
+/** Every mock has the clock of the real exam, except "all", which has every question and no clock. */
+export const isTimed = (exam: Exam, kind: string) => isMock(exam, kind) && kind !== 'all';
+
 export function newRun(exam: Exam, bank: Bank, progress: Progress, kind: string, day: string): Run {
   const ids = shuffle(pick(exam, bank, progress, kind, day)), mock = isMock(exam, kind);
   return {
     kind, exam: mock, ids, order: ids.map(() => shuffle([0, 1, 2, 3])), picked: ids.map(() => null), flags: ids.map(() => false),
-    at: 0, ms: mock ? exam.minutes * 6e4 : 0, spent: mock ? ids.map(() => 0) : undefined,
+    at: 0, ms: isTimed(exam, kind) ? exam.minutes * 6e4 : 0, spent: mock ? ids.map(() => 0) : undefined,
   };
 }
 
@@ -73,7 +76,7 @@ export function applyResult(progress: Progress, run: Run, now: number, day: stri
     run.ids.forEach((id, i) => record(next, id, run.picked[i] === 0, day));
     next.tries.push({ kind: run.kind, right: run.picked.filter(p => p === 0).length, of: run.ids.length, at: now, fresh: fresh.length, freshRight: fresh.filter(p => p === 0).length });
   }
-  if (STEPS.some(s => s === run.kind) && run.picked.every(p => p !== null)) next.steps[run.kind] = true;
+  if (run.exam && run.picked.every(p => p !== null)) next.steps[run.kind] = true;
   return next;
 }
 

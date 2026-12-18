@@ -2,7 +2,7 @@
   // Asks where the person is. Those still studying get the sources and a list of topics; those ready to test get the review steps.
   import { app } from '../lib/app.svelte';
   import { isStudied, topicScore } from '../lib/engine';
-  import { adviceFor, daysLeft, isReview, STEPS, type Step } from '../lib/plan';
+  import { adviceFor, daysLeft, isReview, stepsOf } from '../lib/plan';
   import type { Stage } from '../lib/types';
   import { pct, topicName } from '../lib/util';
   import Sources from './Sources.svelte';
@@ -16,9 +16,12 @@
   const days = $derived(daysLeft(app.progress.date));
   const lastTry = $derived(app.lastNew), last = $derived(lastTry && pct(lastTry.right, lastTry.of));
   const advice = $derived(app.stage ? adviceFor(app.stage, days, last) : null);
-  const next = $derived(STEPS.find(s => !app.progress.steps[s]));
+  const steps = $derived(stepsOf(app.current));
+  const next = $derived(steps.find(s => !app.progress.steps[s]));
+  /** Mocks after the second and the reviews after them share the text of Mock 2 and its review. */
+  const label = (step: string): string[] => app.t.plan[step as keyof typeof app.t.plan] ?? (isReview(step) ? app.t.plan.review2 : [app.nameOf(step), app.t.plan.mock2[1]]);
   const running = $derived(app.run?.kind);
-  const start = (step: Step) => (step === 'last' ? onlast() : isReview(step) ? app.begin('err') : running === step ? app.resume() : app.begin(step));
+  const start = (step: string) => (step === 'last' ? onlast() : isReview(step) ? app.begin('err') : running === step ? app.resume() : app.begin(step));
 </script>
 
 <section id="stage">
@@ -54,9 +57,9 @@
   {:else if app.stage === 'test'}
     <h3>{app.t.planh}</h3>
     <div id="plan">
-      {#each STEPS as step (step)}
+      {#each steps as step (step)}
         <div class="item" class:now={step === next} class:done={app.progress.steps[step]}>
-          <label><input type="checkbox" id="step-{step}" checked={!!app.progress.steps[step]} onchange={e => app.setStep(step, e.currentTarget.checked)}><span><b>{app.t.plan[step][0]}</b>{app.t.plan[step][1]}</span></label>
+          <label><input type="checkbox" id="step-{step}" checked={!!app.progress.steps[step]} onchange={e => app.setStep(step, e.currentTarget.checked)}><span><b>{label(step)[0]}</b>{label(step)[1]}</span></label>
           <button class:go={step === next} data-go={isReview(step) ? 'err' : step} disabled={isReview(step) && !app.mistakes.due.length} onclick={() => start(step)}>{step === 'last' ? app.t.read : isReview(step) ? app.t.review : running === step ? app.t.cont : app.progress.tries.some(t => t.kind === step) ? app.t.again : app.t.start}</button>
         </div>
       {/each}

@@ -138,7 +138,9 @@ class App {
     const run = this.run, now = Date.now(), d = now - this.#last;
     this.#last = now;
     if (!run?.exam) return true;
-    run.ms -= d; if (run.spent) run.spent[run.at] += d;
+    if (run.spent) run.spent[run.at] += d;
+    if (!engine.isTimed(this.current, run.kind)) return true;
+    run.ms -= d;
     if (run.ms > 0) return true;
     this.finish(); return false;
   }
@@ -157,7 +159,8 @@ class App {
   flag() { const run = this.run; if (run) { run.flags[run.at] = !run.flags[run.at]; this.saveRun(); } }
   finish() {
     if (!this.run) return;
-    if (this.run.exam && this.run.ms > 0) { const d = Date.now() - this.#last; this.run.ms -= d; if (this.run.spent) this.run.spent[this.run.at] += d; }
+    const timed = engine.isTimed(this.current, this.run.kind);
+    if (this.run.exam && (this.run.ms > 0 || !timed)) { const d = Date.now() - this.#last; if (timed) this.run.ms -= d; if (this.run.spent) this.run.spent[this.run.at] += d; }
     const run = $state.snapshot(this.run);
     this.run = null; this.saveRun();
     this.progress = engine.applyResult($state.snapshot(this.progress), run, Date.now(), isoDay(new Date())); this.saveProgress();
