@@ -1,81 +1,84 @@
 <script lang="ts">
-  // The quick reference: one part at a time, so the page stays easy to read. A search shows every part with a match.
+  // The quick reference, in the same shape as the notes: an index of the parts, then one part at a time.
+  // Each point has its own subheading and the information under it. A search shows every point that matches.
   import { tick, untrack } from 'svelte';
   import Banner from '../components/Banner.svelte';
   import { app } from '../lib/app.svelte';
   import { finder } from '../lib/find';
   import type { Reference } from '../lib/types';
 
+  /** One thing to look up. The chip is the number of a step; the group splits the commands. */
+  type Item = { key: string; title: string; text: string; run?: string; group?: string; chip?: string; code?: boolean };
+
   let words = $state(''), chosen = $state('');
   const data = $derived(app.reference as Reference), found = $derived(finder(words)), searching = $derived(!!words.trim());
 
-  // Everything on the page goes through the search. A word in a title keeps all that is under it.
   // Each item keeps a key from its place in the file, so the quick search can point at it.
-  const conf = $derived(app.t.conf.map(([terms, text], i) => ({ key: `${i}`, terms, text })).filter(c => found(c.terms, c.text)));
-  const failures = $derived(data.failures.map((f, i) => ({ ...f, key: `${i}` })).filter(f => found(f.sign, app.say(f.text), f.run)));
-  const commands = $derived(data.commands.map((g, gi) => ({ title: app.say(g.title), items: g.items.map((c, i) => ({ ...c, key: `${gi}-${i}` })).filter(c => found(app.say(g.title), c.run, app.say(c.text))) })).filter(g => g.items.length));
-  const numbers = $derived(data.numbers.map((n, i) => ({ ...n, key: `${i}` })).filter(n => found(n.value, app.say(n.text))));
-  const labs = $derived(app.t.labs.map((text, i) => ({ text, run: app.current.labs[i], n: i + 1, key: `${i}` })).filter(l => found(l.text, l.run)));
-
-  const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
-  const all = $derived(([
-    ['mixed', app.t.confh, conf.length], ['failures', app.t.failh, failures.length],
-    ['commands', app.t.cmdh, sum(commands.map(g => g.items.length))], ['numbers', app.t.numh, numbers.length], ['labs', app.t.labh, labs.length],
-  ] as [id: string, title: string, count: number][]));
-  const parts = $derived(all.filter(([, , count]) => count));
+  const lists = $derived<Record<string, Item[]>>({
+    mixed: app.t.conf.map(([terms, text], i) => ({ key: `${i}`, title: terms, text })),
+    failures: data.failures.map((f, i) => ({ key: `${i}`, title: f.sign, text: app.say(f.text), run: f.run, code: true })),
+    commands: data.commands.flatMap((g, gi) => g.items.map((c, i) => ({ key: `${gi}-${i}`, title: c.run, text: app.say(c.text), group: app.say(g.title), code: true }))),
+    numbers: data.numbers.map((n, i) => ({ key: `${i}`, title: n.value, text: app.say(n.text) })),
+    labs: app.t.labs.map((text, i) => ({ key: `${i}`, title: text, text: '', run: app.current.labs[i], chip: `${i + 1}` })),
+  });
+  const all = $derived(([['mixed', app.t.confh, ''], ['failures', app.t.failh, app.t.failp], ['commands', app.t.cmdh, ''], ['numbers', app.t.numh, ''], ['labs', app.t.labh, app.t.labp]] as [string, string, string][])
+    .map(([id, title, lead]) => ({ id, title, lead, items: lists[id].filter(x => found(x.group ?? '', x.title, x.text, x.run ?? '')) })));
+  const parts = $derived(all.filter(p => p.items.length));
   const open = $derived(chosen || 'mixed');
-  const shown = $derived(searching ? parts.map(([id]) => id) : [open]);
-  const nextOf = (id: string) => all[all.findIndex(p => p[0] === id) + 1];
+  const shown = $derived(searching ? parts : all.filter(p => p.id === open));
+  const next = $derived(all[all.findIndex(p => p.id === open) + 1]);
+  const sources: Record<string, [string, string][] | undefined> = $derived({ failures: data.sources.failures, commands: data.sources.commands, numbers: data.sources.numbers });
 
   let top: HTMLElement;
   function choose(id: string) { chosen = id; words = ''; show(); }
-  // The quick search can ask for a part and an item: show it, scroll to it and make it blink once.
+  // The quick search can ask for a part and an item: show it and make it blink once.
   $effect(() => { const w = app.want; if (w?.page !== 'reference') return; untrack(() => { chosen = w.part ?? chosen; words = ''; app.want = null; }); show(w.item); });
-  async function show(item?: string) {
+  async function show(key?: string) {
     await tick();
-    const el = item ? top.querySelector<HTMLElement>(`[data-key="${item}"]`) : null;
-    if (!el) { top.scrollIntoView(); top.focus({ preventScroll: true }); return; }
+    const el = key ? top.querySelector<HTMLElement>(`[data-key="${key}"]`) : null;
+    if (!el) { if (top.getBoundingClientRect().top < 0) top.scrollIntoView(); top.focus({ preventScroll: true }); return; }
     el.tabIndex = -1; el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true });
     el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
   }
 </script>
 
-{#snippet links(list: [string, string][])}<p class="sources soft">{app.t.read}: {#each list as [title, url], i}{i ? ', ' : ''}<a href={url} target="_blank" rel="noopener">{title}</a>{/each}</p>{/snippet}
-{#snippet next(id: string)}{@const n = nextOf(id)}{#if !searching && n}<button data-next={n[0]} onclick={() => choose(n[0])}>{app.t.notesnext(n[1])}</button>{/if}{/snippet}
+{#snippet title(x: Item)}{#if x.code}<code lang="en">{x.title}</code>{:else}{x.title}{/if}{/snippet}
 
 <div id="reference"><Banner title={app.t.refh} text={app.t.refp} />
-  <div class="wrap page">
-    <section>
+  <div class="wrap sheet">
+    <aside id="index">
       <label id="find">{app.t.reffind}<input type="search" placeholder={app.t.refhint} autocomplete="off" autocapitalize="off" spellcheck="false" bind:value={words}></label>
-      <p id="found" role="status">{searching ? (parts.length ? app.t.refcount(sum(parts.map(p => p[2]))) : app.t.refnone) : ''}</p>
-      <nav class="picker row" aria-label={app.t.refgo}>{#each (searching ? parts : all) as [id, title, count] (id)}<button data-go={id} aria-pressed={!searching && id === open} onclick={() => choose(id)}>{title}{searching ? ` (${count})` : ''}</button>{/each}</nav>
-    </section>
+      <p id="found" role="status">{searching ? (parts.length ? app.t.refcount(parts.reduce((n, p) => n + p.items.length, 0)) : app.t.refnone) : ''}</p>
+      <nav id="picker" class="picker" aria-label={app.t.refgo}>
+        <div style:--c="var(--act)"><ul>
+          {#each (searching ? parts : all) as p (p.id)}<li><button data-go={p.id} aria-pressed={!searching && p.id === open} onclick={() => choose(p.id)}>{p.title}{searching ? ` (${p.items.length})` : ''}</button></li>{/each}
+        </ul></div>
+      </nav>
+    </aside>
 
     <div id="shown" tabindex="-1" bind:this={top}>
-      {#if shown.includes('mixed') && conf.length}
-        <section id="mixed" class="panel"><h2>{app.t.confh}</h2>
-          <div class="tiles">{#each conf as { key, terms, text } (key)}<div data-key={key}><b>{terms}</b><p>{text}</p></div>{/each}</div>
-          <div class="row">{@render next('mixed')}</div></section>
-      {/if}
-      {#if shown.includes('failures') && failures.length}
-        <section id="failures" class="panel"><h2>{app.t.failh}</h2><p class="lead">{app.t.failp}</p>
-          <div class="tiles wide">{#each failures as f (f.key)}<div data-key={f.key}><b lang="en">{f.sign}</b><p>{app.say(f.text)}</p><code lang="en">{f.run}</code></div>{/each}</div>
-          {@render links(data.sources.failures)}<div class="row">{@render next('failures')}</div></section>
-      {/if}
-      {#if shown.includes('commands') && commands.length}
-        <section id="commands" class="panel"><h2>{app.t.cmdh}</h2>
-          {#each commands as g (g.title)}<h3>{g.title}</h3><div class="tiles wide">{#each g.items as c (c.key)}<div data-key={c.key}><code lang="en">{c.run}</code><p>{app.say(c.text)}</p></div>{/each}</div>{/each}
-          {@render links(data.sources.commands)}<div class="row">{@render next('commands')}</div></section>
-      {/if}
-      {#if shown.includes('numbers') && numbers.length}
-        <section id="numbers" class="panel"><h2>{app.t.numh}</h2>
-          <div class="tiles">{#each numbers as n (n.key)}<div data-key={n.key}><b class="big">{n.value}</b><p>{app.say(n.text)}</p></div>{/each}</div>
-          {@render links(data.sources.numbers)}<div class="row">{@render next('numbers')}</div></section>
-      {/if}
-      {#if shown.includes('labs') && labs.length}
-        <section id="labs" class="panel"><h2>{app.t.labh}</h2><p class="lead">{app.t.labp}</p>
-          <ol class="tiles wide">{#each labs as l (l.n)}<li value={l.n} data-key={l.key}><p>{l.text}</p><code lang="en">{l.run}</code></li>{/each}</ol></section>
-      {/if}
+      {#each shown as p (p.id)}
+        <section id={p.id} class="note refpart" style:--c="var(--act)">
+          <header><h2>{p.title}</h2></header>
+          {#if p.lead}<p class="lead">{p.lead}</p>{/if}
+          <div class="points">
+            {#each p.items as x, i (x.key)}
+              {#if x.group && x.group !== p.items[i - 1]?.group}<h3 class="group">{x.group}</h3>{/if}
+              <div class="point" data-key={x.key}>
+                <h3>{#if x.chip}<span class="n">{x.chip}</span>{/if}{@render title(x)}</h3>
+                {#if x.text}<p>{x.text}</p>{/if}
+                {#if x.run}<code lang="en">{x.run}</code>{/if}
+              </div>
+            {/each}
+          </div>
+          {#if !searching}
+            <div class="foot">
+              {#if sources[p.id]}<p class="sources soft sources-line">{app.t.read}: {#each sources[p.id] ?? [] as [name, url], i}{i ? ', ' : ''}<a href={url} target="_blank" rel="noopener">{name}</a>{/each}</p>{:else}<span></span>{/if}
+              {#if next}<div class="row"><button data-next={next.id} onclick={() => choose(next.id)}>{app.t.notesnext(next.title)}</button></div>{/if}
+            </div>
+          {/if}
+        </section>
+      {/each}
     </div>
   </div>
 </div>

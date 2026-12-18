@@ -1,12 +1,22 @@
 <script lang="ts">
   import { app } from '../lib/app.svelte';
-  import { put } from '../lib/storage';
   import { TEXT } from '../lib/text';
   import type { Lang, Page } from '../lib/types';
 
+  type Link = [Page, 'nhome' | 'nmocks' | 'ntopics' | 'nnotes' | 'nreference' | 'nexam', string];
   const langs = Object.keys(TEXT) as Lang[];
   const keys = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
-  const links: [Page, 'nhome' | 'nmocks' | 'ntopics' | 'nnotes' | 'nreference' | 'nexam'][] = [['home', 'nhome'], ['mocks', 'nmocks'], ['topics', 'ntopics'], ['notes', 'nnotes'], ['reference', 'nreference'], ['exam', 'nexam']];
+  // On phones the menu is a bar at the bottom: the links with an icon, then "More" with the rest, the language and the theme.
+  const links: Link[] = [
+    ['home', 'nhome', 'M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5'],
+    ['mocks', 'nmocks', 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 9v4l2.5 2.5M9.5 2.5h5'],
+    ['topics', 'ntopics', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
+    ['notes', 'nnotes', 'M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z'],
+    ['reference', 'nreference', ''],
+    ['exam', 'nexam', ''],
+  ];
+  const extra = links.filter(l => !l[2]);
+  let more = $state<HTMLElement>();
 
   function switchTheme() {
     const root = document.documentElement, now = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -14,25 +24,42 @@
     // public/theme.js reads it as plain text, before the page is drawn
     try { localStorage.setItem('cm.theme', root.dataset.theme); } catch { /* not saved */ }
   }
+  const close = () => more?.hidePopover?.();
 </script>
 
-<header id="head"><div class="wrap">
-  <a class="logo" href={app.address('exams')}><svg viewBox="0 0 30 24" aria-hidden="true"><path class="c0" d="M0 13h14v11H0z" /><path class="c1" d="M16 13h14v11H16z" /><path class="c2" d="M8 0h14v11H8z" /></svg>Sea Trials</a>
+{#snippet langGroup(id: string)}
+  <div {id} class="lang" role="group" aria-label={app.t.langl}>
+    {#each langs as l (l)}
+      <button data-l={l} lang={l} aria-pressed={l === app.settings.lang} aria-label="{l.toUpperCase()}, {TEXT[l].name}" title={TEXT[l].name} onclick={() => app.setLang(l)}>{l.toUpperCase()}</button>
+    {/each}
+  </div>
+{/snippet}
+{#snippet themeButton(id: string)}
+  <button {id} class="theme" aria-label={app.t.themel} title={app.t.themel} onclick={switchTheme}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg></button>
+{/snippet}
+
+<header id="head" class:inexam={!!app.exam}><div class="wrap">
+  <a class="logo" href={app.address('exams')}><svg viewBox="0 0 30 24" aria-hidden="true"><path class="c0" d="M0 13h14v11H0z" /><path class="c1" d="M16 13h14v11H16z" /><path class="c2" d="M8 0h14v11H8z" /></svg><span>Sea Trials</span></a>
+  {#if app.exam}
+    <a id="switch" data-p="exams" href={app.address('exams')} aria-label={app.t.change(app.exam.name)} title={app.t.change(app.exam.name)} aria-current={app.view === 'exams' ? 'page' : undefined}>{app.exam.name}</a>
+  {/if}
   <div class="row">
-    <div id="lang" role="group" aria-label={app.t.langl}>
-      {#each langs as l (l)}
-        <button data-l={l} lang={l} aria-pressed={l === app.settings.lang} aria-label="{l.toUpperCase()}, {TEXT[l].name}" title={TEXT[l].name} onclick={() => app.setLang(l)}>{l.toUpperCase()}</button>
-      {/each}
-    </div>
+    {@render langGroup('lang')}
     {#if app.exam}<button id="find-open" title="{app.t.palh} ({keys})" aria-haspopup="dialog" onclick={() => (app.searching = true)}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg><span class="vh">{app.t.palh}</span><kbd>{keys}</kbd></button>{/if}
-    <button id="theme" aria-label={app.t.themel} title={app.t.themel} onclick={switchTheme}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg></button>
+    {@render themeButton('theme')}
   </div>
   {#if app.exam}
-    <nav id="nav-main">
-      <a id="switch" data-p="exams" href={app.address('exams')} aria-label={app.t.change(app.exam.name)} title={app.t.change(app.exam.name)} aria-current={app.view === 'exams' ? 'page' : undefined}>{app.exam.name}</a>
-      {#each links as [page, text] (page)}
-        <a data-p={page} href={app.address(page)} aria-current={app.view === page ? 'page' : undefined}>{app.t[text]}</a>
+    <nav id="nav-main" aria-label={app.t.navmain}>
+      {#each links as [page, text, icon] (page)}
+        <a data-p={page} class:extra={!icon} href={app.address(page)} aria-current={app.view === page ? 'page' : undefined}>{#if icon}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>{/if}<span>{app.t[text]}</span></a>
       {/each}
+      <button id="more-open" popovertarget="more" class:here={extra.some(l => l[0] === app.view)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" /></svg><span>{app.t.navmore}</span></button>
     </nav>
+    <div id="more" popover bind:this={more}>
+      {#each extra as [page, text] (page)}
+        <a data-p={page} href={app.address(page)} aria-current={app.view === page ? 'page' : undefined} onclick={close}>{app.t[text]}</a>
+      {/each}
+      <div class="row">{@render langGroup('lang-more')}{@render themeButton('theme-more')}</div>
+    </div>
   {/if}
 </div></header>

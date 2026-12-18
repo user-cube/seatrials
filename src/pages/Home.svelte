@@ -44,6 +44,9 @@
   <div class="wrap page">
     <Stage onlast={readConfusions} />
     <section><h2>{app.t.progh}</h2>
+      {#if !seen.length}
+        <div id="prog0" class="empty"><svg viewBox="0 0 30 24" aria-hidden="true"><path class="c0" d="M0 13h14v11H0z" opacity=".35" /><path class="c1" d="M16 13h14v11H16z" opacity=".35" /><path class="c2" d="M8 0h14v11H8z" opacity=".35" /></svg><div><p>{app.t.prog0(app.ids.length)}</p><button class="go" onclick={() => app.go('topics')}>{app.t.prog0btn}</button></div></div>
+      {:else}
       <div id="stats">
         <div><b>{seen.length}<small>/{app.ids.length}</small></b><span>{app.t.stats.seen}</span></div>
         <div><b>{seen.length ? `${pct(right.length, seen.length)}%` : '–'}</b><span>{app.t.stats.right}</span></div>
@@ -58,6 +61,7 @@
         {/each}
         <small class="line">{app.t.line}</small>
       </div>
+      {/if}
     </section>
 
     {#if weak.length}<section id="focus"><h2>{app.t.focush}</h2><p>{app.t.focusp}</p><div id="weak"><WeakTopics topics={weak} /></div></section>{/if}
