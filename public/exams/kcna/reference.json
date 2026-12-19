@@ -211,6 +211,20 @@
             "en": "Changes the image and starts a rollout",
             "pt": "Muda a imagem e inicia um rollout"
           }
+        },
+        {
+          "run": "kubectl edit deploy web",
+          "text": {
+            "en": "Opens the live object in an editor",
+            "pt": "Abre o objeto do cluster num editor"
+          }
+        },
+        {
+          "run": "kubectl patch deploy web -p '{\"spec\":{\"replicas\":3}}'",
+          "text": {
+            "en": "Changes only some fields, without an editor",
+            "pt": "Muda só alguns campos, sem editor"
+          }
         }
       ]
     },
@@ -253,6 +267,13 @@
           "text": {
             "en": "Returns to the previous release",
             "pt": "Volta à release anterior"
+          }
+        },
+        {
+          "run": "helm uninstall web",
+          "text": {
+            "en": "Removes the release and its resources",
+            "pt": "Remove a release e os seus recursos"
           }
         },
         {

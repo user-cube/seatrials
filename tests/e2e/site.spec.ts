@@ -194,7 +194,7 @@ test('export, import and undo', async ({ page, browser }) => {
   await other.getByRole('button', { name: 'Import progress' }).click();
   await other.locator('#impf').setInputFiles(await file.path());
   await other.getByRole('button', { name: 'Replace my progress' }).click();
-  await expect(other.locator('#stats')).toContainText('1/404');
+  await expect(other.locator('#stats')).toContainText('1/410');
   await other.getByRole('button', { name: 'Undo' }).click();
   await expect(other.locator('#prog0')).toBeVisible();
 });

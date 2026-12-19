@@ -17,6 +17,16 @@
       },
       {
         "term": {
+          "en": "Init container and sidecar",
+          "pt": "Init container e sidecar"
+        },
+        "text": {
+          "en": "An init container runs to the end before the app containers start. A sidecar runs beside the app in the same Pod, for example to send its logs.",
+          "pt": "Um init container corre até ao fim antes de os contentores da aplicação arrancarem. Um sidecar corre ao lado da aplicação, no mesmo Pod, por exemplo para enviar os logs."
+        }
+      },
+      {
+        "term": {
           "en": "Control plane",
           "pt": "Control plane"
         },
@@ -191,6 +201,26 @@
       },
       {
         "term": {
+          "en": "Static Pod",
+          "pt": "Static Pod"
+        },
+        "text": {
+          "en": "The kubelet runs it directly from a file on the node, without the API server or the scheduler. kubeadm starts the control plane this way.",
+          "pt": "O kubelet corre-o diretamente a partir de um ficheiro no nó, sem o API server nem o scheduler. O kubeadm arranca assim o control plane."
+        }
+      },
+      {
+        "term": {
+          "en": "PodDisruptionBudget",
+          "pt": "PodDisruptionBudget"
+        },
+        "text": {
+          "en": "Says how many Pods of an application must stay available while kubectl drain empties a node. It does not protect against a node that fails.",
+          "pt": "Diz quantos Pods de uma aplicação têm de ficar disponíveis enquanto o kubectl drain esvazia um nó. Não protege de um nó que avaria."
+        }
+      },
+      {
+        "term": {
           "en": "API versions",
           "pt": "Versões da API"
         },
@@ -287,6 +317,16 @@
         "text": {
           "en": "Pods with higher priority can push out Pods with lower priority when there is no room.",
           "pt": "Pods com mais prioridade podem tirar Pods com menos prioridade quando não há espaço."
+        }
+      },
+      {
+        "term": {
+          "en": "More than one scheduler",
+          "pt": "Mais do que um scheduler"
+        },
+        "text": {
+          "en": "A cluster can run other schedulers beside the default one. A Pod chooses one with the field schedulerName.",
+          "pt": "Um cluster pode ter outros schedulers além do normal. O Pod escolhe um com o campo schedulerName."
         }
       },
       {
@@ -499,8 +539,8 @@
           "pt": "NetworkPolicy"
         },
         "text": {
-          "en": "Rules about which Pods can talk to which, by labels, namespaces or IP blocks.",
-          "pt": "Regras sobre que Pods podem falar com quais, por labels, namespaces ou blocos de IP."
+          "en": "Rules about which Pods can talk to which, by labels, namespaces or IP blocks. If several select the same Pod, what they allow adds up.",
+          "pt": "Regras sobre que Pods podem falar com quais, por labels, namespaces ou blocos de IP. Se várias escolhem o mesmo Pod, o que permitem soma-se."
         }
       }
     ],
@@ -545,12 +585,22 @@
       },
       {
         "term": {
+          "en": "ServiceAccount token",
+          "pt": "Token da ServiceAccount"
+        },
+        "text": {
+          "en": "Kubernetes puts a token in each Pod so that it can use the API. If the Pod does not need it, set automountServiceAccountToken: false.",
+          "pt": "O Kubernetes põe um token em cada Pod para ele poder usar a API. Se o Pod não precisa, usa automountServiceAccountToken: false."
+        }
+      },
+      {
+        "term": {
           "en": "RBAC",
           "pt": "RBAC"
         },
         "text": {
-          "en": "A Role lists permissions in a namespace, and a RoleBinding gives them to someone. ClusterRole and ClusterRoleBinding do it for the whole cluster.",
-          "pt": "Uma Role lista permissões num namespace e uma RoleBinding dá-as a alguém. ClusterRole e ClusterRoleBinding fazem-no para o cluster todo."
+          "en": "A Role lists permissions in a namespace, and a RoleBinding gives them to someone. ClusterRole and ClusterRoleBinding do it for the whole cluster. There are no deny rules: permissions only add up.",
+          "pt": "Uma Role lista permissões num namespace e uma RoleBinding dá-as a alguém. ClusterRole e ClusterRoleBinding fazem-no para o cluster todo. Não há regras para negar: as permissões só se somam."
         }
       },
       {
@@ -835,6 +885,16 @@
       },
       {
         "term": {
+          "en": "Helm options",
+          "pt": "Opções do Helm"
+        },
+        "text": {
+          "en": "--values reads settings from a file and --set changes one on the command line. --atomic undoes an upgrade that fails (--rollback-on-failure in Helm 4). helm uninstall removes the release.",
+          "pt": "--values lê as definições de um ficheiro e --set muda uma na linha de comandos. --atomic desfaz um upgrade que falha (--rollback-on-failure no Helm 4). helm uninstall remove a release."
+        }
+      },
+      {
+        "term": {
           "en": "Kustomize",
           "pt": "Kustomize"
         },
@@ -981,6 +1041,16 @@
       },
       {
         "term": {
+          "en": "Exporters and Pushgateway",
+          "pt": "Exporters e Pushgateway"
+        },
+        "text": {
+          "en": "An exporter exposes the metrics of a system that does not do it itself, such as Node Exporter for a Linux machine. Pushgateway keeps the metrics of short jobs that end before they can be scraped.",
+          "pt": "Um exporter expõe as métricas de um sistema que não o faz sozinho, como o Node Exporter numa máquina Linux. O Pushgateway guarda as métricas de jobs curtos, que acabam antes de o Prometheus as recolher."
+        }
+      },
+      {
+        "term": {
           "en": "Alertmanager and Grafana",
           "pt": "Alertmanager e Grafana"
         },
@@ -1031,12 +1101,32 @@
       },
       {
         "term": {
+          "en": "PromQL functions",
+          "pt": "Funções PromQL"
+        },
+        "text": {
+          "en": "rate() gives the increase of a counter per second. increase() gives its total increase over the period. histogram_quantile(0.95, …) works out the p95 from the buckets of a histogram.",
+          "pt": "rate() dá o aumento de um counter por segundo. increase() dá o aumento total no período. histogram_quantile(0.95, …) calcula o p95 a partir dos buckets de um histograma."
+        }
+      },
+      {
+        "term": {
           "en": "SLI, SLO and SLA",
           "pt": "SLI, SLO e SLA"
         },
         "text": {
           "en": "SLI is what you measure, SLO is the goal for it and SLA is the promise to customers, with consequences.",
           "pt": "SLI é o que medes, SLO é o objetivo para isso e SLA é a promessa aos clientes, com consequências."
+        }
+      },
+      {
+        "term": {
+          "en": "Cost management",
+          "pt": "Gestão de custos"
+        },
+        "text": {
+          "en": "FinOps: engineering, finance and business teams share the responsibility for what the cloud costs. OpenCost shows the cost of each part of the cluster, such as a namespace. Requests far above the real use are wasted money.",
+          "pt": "FinOps: as equipas de engenharia, finanças e negócio partilham a responsabilidade pelo custo da cloud. O OpenCost mostra o custo de cada parte do cluster, como um namespace. Requests muito acima do uso real são dinheiro desperdiçado."
         }
       }
     ],
@@ -1121,6 +1211,16 @@
         "text": {
           "en": "Proxies next to each service add mTLS, traffic control and telemetry without changing the code. Istio and Linkerd are examples.",
           "pt": "Proxies junto de cada serviço acrescentam mTLS, controlo de tráfego e telemetria sem mudar o código. O Istio e o Linkerd são exemplos."
+        }
+      },
+      {
+        "term": {
+          "en": "Data plane and control plane of a mesh",
+          "pt": "Data plane e control plane de uma mesh"
+        },
+        "text": {
+          "en": "The data plane is the proxies that carry the traffic, often Envoy in a sidecar. The control plane configures those proxies.",
+          "pt": "O data plane são os proxies por onde passa o tráfego, muitas vezes o Envoy num sidecar. O control plane configura esses proxies."
         }
       },
       {
