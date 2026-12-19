@@ -1160,5 +1160,41 @@
     },
     "source": "https://github.com/kubernetes/steering",
     "reviewedBy": []
+  },
+  {
+    "id": "practice-107",
+    "set": "practice",
+    "topic": "observability",
+    "question": "What is FinOps?",
+    "correct": "A practice where teams share responsibility for cloud spending",
+    "wrong": [
+      "A Kubernetes controller that deletes the Pods that cost the most",
+      "A CNCF certification for people who work in finance departments",
+      "A discount that cloud providers give to open source projects"
+    ],
+    "explanation": {
+      "en": "FinOps brings engineering, finance and business teams together, so that decisions about the cloud take both cost and value into account. It is a way of working, not a tool.",
+      "pt": "O FinOps junta as equipas de engenharia, finanças e negócio, para que as decisões sobre a cloud tenham em conta o custo e o valor. É uma forma de trabalhar, não uma ferramenta."
+    },
+    "source": "https://www.finops.org/introduction/what-is-finops/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-108",
+    "set": "practice",
+    "topic": "observability",
+    "question": "A team wants to know how much each namespace of a cluster costs. Which open source project is made for this?",
+    "correct": "OpenCost",
+    "wrong": [
+      "Alertmanager",
+      "Fluent Bit",
+      "CoreDNS"
+    ],
+    "explanation": {
+      "en": "OpenCost measures the cost of cloud infrastructure and containers and divides it by parts of the cluster, such as namespaces. Alertmanager sends alerts, Fluent Bit forwards logs and CoreDNS resolves names.",
+      "pt": "O OpenCost mede o custo da infraestrutura e dos contentores e divide-o por partes do cluster, como os namespaces. O Alertmanager envia alertas, o Fluent Bit encaminha logs e o CoreDNS resolve nomes."
+    },
+    "source": "https://opencost.io/docs/",
+    "reviewedBy": []
   }
 ]

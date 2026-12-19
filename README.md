@@ -19,7 +19,7 @@ Sea trials are the tests a ship goes through after it is built and before it ent
 
 | Exam | Questions |
 | --- | --- |
-| [KCNA, Kubernetes and Cloud Native Associate](https://seatrials.ruicoelho.dev/kcna) | 404 |
+| [KCNA, Kubernetes and Cloud Native Associate](https://seatrials.ruicoelho.dev/kcna) | 410 |
 | KCSA, Kubernetes and Cloud Native Security Associate | Coming soon |
 
 The KCNA questions follow the domains in force since November 2025: Kubernetes Fundamentals 44%, Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12%.

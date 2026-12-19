@@ -168,7 +168,7 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--up);border:1p
 .forexam li{position:relative;padding-left:24px;line-height:1.45;margin:0}
 .forexam li::before{content:"";position:absolute;left:3px;top:.38em;width:6px;height:11px;border:solid var(--act);border-width:0 2.5px 2.5px 0;rotate:45deg}
 .seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--up);margin-bottom:14px;max-width:100%}
-.seg button{border:0;background:none;min-height:40px;padding:6px 14px;border-radius:9px;color:var(--soft);font-size:16px}.seg button small{font-weight:650;color:inherit;opacity:.75;margin-left:2px}
+.seg button{border:0;background:none;min-height:40px;padding:6px 14px;border-radius:9px;color:var(--soft);font-size:16px}.seg button small{font-weight:650;color:inherit;margin-left:2px}
 .seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0716292e}
 @media(max-width:599px){.note .lead{font-size:17px}.seg{display:flex}.seg button{flex:1;padding-inline:8px;font-size:15px}}
 .note .foot{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}.note .foot .sources-line{margin:0;flex:1 1 260px}
