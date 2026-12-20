@@ -4,7 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/user-cube/seatrials)](https://github.com/user-cube/seatrials/releases)
 [![License: MIT](https://img.shields.io/github/license/user-cube/seatrials)](LICENSE)
 
-Free, open source practice exams for cloud native certifications. No account, no tracking, works offline.
+Free, open source practice exams for cloud native certifications. No account, no cookies, anonymous visit counts, works offline.
 
 **[Open the site: seatrials.ruicoelho.dev](https://seatrials.ruicoelho.dev)**
 
