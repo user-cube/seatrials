@@ -20,9 +20,11 @@ Sea trials are the tests a ship goes through after it is built and before it ent
 | Exam | Questions |
 | --- | --- |
 | [KCNA, Kubernetes and Cloud Native Associate](https://seatrials.ruicoelho.dev/kcna) | 410 |
-| KCSA, Kubernetes and Cloud Native Security Associate | Coming soon |
+| [KCSA, Kubernetes and Cloud Native Security Associate](https://seatrials.ruicoelho.dev/kcsa) (beta) | 166 |
 
 The KCNA questions follow the domains in force since November 2025: Kubernetes Fundamentals 44%, Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12%.
+
+The KCSA is in beta: it has two mocks and a few questions for each topic, and is still growing. It follows the six domains of its curriculum: Overview of Cloud Native Security 14%, Kubernetes Cluster Component Security 22%, Kubernetes Security Fundamentals 22%, Kubernetes Threat Model 16%, Platform Security 16%, Compliance and Security Frameworks 10%.
 
 > [!IMPORTANT]
 > The questions were drafted with AI assistance. Each one links to an official page, but people still have to confirm them, and the site shows which ones were reviewed. You can help: [review a question](CONTRIBUTING.md#review-a-question).
@@ -31,8 +33,8 @@ The KCNA questions follow the domains in force since November 2025: Kubernetes F
 
 **Test**
 
-- Five timed mock exams of 60 questions in 90 minutes, a mixed one that starts with the questions you missed, and a final boss with every question and no clock
-- Practice by domain or by one of the 13 curriculum topics, with instant explanations
+- Timed mock exams of 60 questions in 90 minutes (five for the KCNA, two for the KCSA), a mixed one that starts with the questions you missed, and a final boss with every question and no clock
+- Practice by domain or by curriculum topic, with instant explanations
 - Keyboard shortcuts for answering
 
 **Review**
@@ -44,7 +46,7 @@ The KCNA questions follow the domains in force since November 2025: Kubernetes F
 
 **Look up**
 
-- Notes for each of the 13 topics: a short summary, the base concepts and what helps most in the exam
+- Notes for each topic: a short summary, the base concepts and what helps most in the exam
 - A quick reference with search: what is easy to mix up, what to check when something fails, commands and default values
 - The exam rules and what you need on the day
 

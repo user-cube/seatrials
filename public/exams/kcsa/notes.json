@@ -1,0 +1,1210 @@
+{
+  "cloud-and-infrastructure": {
+    "summary": {
+      "en": "A cluster is only as safe as what it runs on. The 4Cs put it in layers: Cloud, Cluster, Container and Code. Each one depends on the layer outside it.",
+      "pt": "Um cluster só é tão seguro como aquilo onde corre. Os 4Cs dividem isto em camadas: Cloud, Cluster, Container e Code. Cada uma depende da camada de fora."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "The 4Cs",
+          "pt": "Os 4Cs"
+        },
+        "text": {
+          "en": "From the outside in: Cloud, Cluster, Container, Code. A weak outer layer puts all the inner ones at risk.",
+          "pt": "De fora para dentro: Cloud, Cluster, Container, Code. Uma camada exterior fraca põe em risco todas as de dentro."
+        }
+      },
+      {
+        "term": {
+          "en": "Shared responsibility",
+          "pt": "Responsabilidade partilhada"
+        },
+        "text": {
+          "en": "The provider protects the infrastructure of the service. You protect what you put in it: RBAC, workloads and data.",
+          "pt": "O fornecedor protege a infraestrutura do serviço. Tu proteges o que lá pões: RBAC, aplicações e dados."
+        }
+      },
+      {
+        "term": {
+          "en": "Metadata service",
+          "pt": "Serviço de metadados"
+        },
+        "text": {
+          "en": "An address inside the cloud, 169.254.169.254, that can give the credentials of the node. Pods should not reach it unless they need it.",
+          "pt": "Um endereço dentro da cloud, 169.254.169.254, que pode dar as credenciais do nó. Os Pods não lhe devem chegar, a não ser que precisem."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Do not expose the API server or the nodes to the internet. If you must, allow only known addresses.",
+        "pt": "Não exponhas o API server nem os nós à internet. Se tiver de ser, permite só endereços conhecidos."
+      },
+      {
+        "en": "Encryption at rest protects data on disk. Encryption in transit protects data on the network.",
+        "pt": "A cifra em repouso protege os dados no disco. A cifra em trânsito protege os dados na rede."
+      }
+    ]
+  },
+  "controls-and-isolation": {
+    "summary": {
+      "en": "Security uses several controls together, so that one failure is not enough. Isolation limits how far an attacker can go after getting in.",
+      "pt": "A segurança junta vários controlos, para que uma só falha não chegue. O isolamento limita até onde vai um atacante depois de entrar."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Defense in depth",
+          "pt": "Defesa em profundidade"
+        },
+        "text": {
+          "en": "Several layers of protection. If one fails, the next still protects.",
+          "pt": "Várias camadas de proteção. Se uma falhar, a seguinte continua a proteger."
+        }
+      },
+      {
+        "term": {
+          "en": "Least privilege",
+          "pt": "Privilégio mínimo"
+        },
+        "text": {
+          "en": "Each person and workload gets only the access they need.",
+          "pt": "Cada pessoa e aplicação recebe só o acesso de que precisa."
+        }
+      },
+      {
+        "term": {
+          "en": "Zero trust",
+          "pt": "Zero trust"
+        },
+        "text": {
+          "en": "Being inside the network gives no trust. Every request is authenticated and authorized.",
+          "pt": "Estar dentro da rede não dá confiança. Cada pedido é autenticado e autorizado."
+        }
+      },
+      {
+        "term": {
+          "en": "Sandboxed runtimes",
+          "pt": "Runtimes com sandbox"
+        },
+        "text": {
+          "en": "gVisor puts its own kernel, in user space, in front of the real one. Kata Containers uses a lightweight virtual machine. You choose them with a RuntimeClass.",
+          "pt": "O gVisor põe um kernel próprio, em user space, à frente do real. O Kata Containers usa uma máquina virtual leve. Escolhem-se com uma RuntimeClass."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Normal containers share the kernel of the node. That is why a kernel flaw is so serious.",
+        "pt": "Os contentores normais partilham o kernel do nó. Por isso, uma falha no kernel é tão grave."
+      },
+      {
+        "en": "Preventive controls block, detective controls warn, and corrective controls repair.",
+        "pt": "Os controlos preventivos bloqueiam, os detetivos avisam e os corretivos reparam."
+      }
+    ]
+  },
+  "images-and-code": {
+    "summary": {
+      "en": "What you do not put in an image cannot be attacked. Use small images, know what is in them, and never put credentials inside.",
+      "pt": "O que não pões numa imagem não pode ser atacado. Usa imagens pequenas, sabe o que têm e nunca lhes ponhas credenciais."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Minimal image",
+          "pt": "Imagem mínima"
+        },
+        "text": {
+          "en": "Distroless or scratch: no shell and no package manager. Less to attack and less to update.",
+          "pt": "Distroless ou scratch: sem shell nem gestor de pacotes. Há menos para atacar e menos para atualizar."
+        }
+      },
+      {
+        "term": {
+          "en": "Multi-stage build",
+          "pt": "Build em várias fases"
+        },
+        "text": {
+          "en": "Builds in one stage and copies only the result. Compilers stay out of the final image.",
+          "pt": "Compila numa fase e copia só o resultado. Os compiladores ficam fora da imagem final."
+        }
+      },
+      {
+        "term": {
+          "en": "Digest",
+          "pt": "Digest"
+        },
+        "text": {
+          "en": "Identifies the exact content of an image. A tag can be moved to other content, a digest cannot.",
+          "pt": "Identifica o conteúdo exato de uma imagem. Uma tag pode passar para outro conteúdo, um digest não."
+        }
+      },
+      {
+        "term": {
+          "en": "Dependency scan",
+          "pt": "Análise de dependências"
+        },
+        "text": {
+          "en": "Also called software composition analysis. It looks for known vulnerabilities in the libraries you use.",
+          "pt": "Também se chama software composition analysis. Procura vulnerabilidades conhecidas nas bibliotecas que usas."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Deleting a file in a later layer does not remove it from the image. The earlier layer still has it.",
+        "pt": "Apagar um ficheiro numa camada posterior não o retira da imagem. A camada anterior ainda o tem."
+      },
+      {
+        "en": "Shift left means finding problems early, while the code is being written and built.",
+        "pt": "Shift left é encontrar os problemas cedo, enquanto se escreve e compila o código."
+      }
+    ]
+  },
+  "control-plane-and-clients": {
+    "summary": {
+      "en": "The API server is the way in to the cluster. Every request is authenticated, authorized and checked by admission before it reaches etcd.",
+      "pt": "O API server é a entrada do cluster. Cada pedido é autenticado, autorizado e verificado pelo admission antes de chegar ao etcd."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Path of a request",
+          "pt": "Caminho de um pedido"
+        },
+        "text": {
+          "en": "Authentication (who are you), authorization (can you) and admission control (is the object acceptable).",
+          "pt": "Autenticação (quem és), autorização (podes) e admission control (o objeto é aceitável)."
+        }
+      },
+      {
+        "term": {
+          "en": "Anonymous access",
+          "pt": "Acesso anónimo"
+        },
+        "text": {
+          "en": "A request without credentials gets the user system:anonymous. Turn it off, or give it no permissions.",
+          "pt": "Um pedido sem credenciais fica com o utilizador system:anonymous. Desliga-o, ou não lhe dês permissões."
+        }
+      },
+      {
+        "term": {
+          "en": "Controller manager",
+          "pt": "Controller manager"
+        },
+        "text": {
+          "en": "With --use-service-account-credentials, each controller has its own identity, with only what it needs.",
+          "pt": "Com --use-service-account-credentials, cada controller tem a sua identidade, só com o que precisa."
+        }
+      },
+      {
+        "term": {
+          "en": "kubeconfig",
+          "pt": "kubeconfig"
+        },
+        "text": {
+          "en": "Has the address of the cluster and your credentials. It can also run commands, so never use one from a stranger.",
+          "pt": "Tem o endereço do cluster e as tuas credenciais. Também pode correr comandos, por isso nunca uses um de um desconhecido."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "The group system:masters skips all the checks of permissions. Keep it for emergencies.",
+        "pt": "O grupo system:masters salta todas as verificações de permissões. Guarda-o para emergências."
+      },
+      {
+        "en": "Never use AlwaysAllow as the authorization mode. The usual choice is Node,RBAC.",
+        "pt": "Nunca uses AlwaysAllow como modo de autorização. A escolha habitual é Node,RBAC."
+      }
+    ]
+  },
+  "etcd-and-storage": {
+    "summary": {
+      "en": "etcd has the whole state of the cluster, Secrets included. Whoever can write to it controls the cluster.",
+      "pt": "O etcd tem todo o estado do cluster, incluindo os Secrets. Quem lhe puder escrever controla o cluster."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Access to etcd",
+          "pt": "Acesso ao etcd"
+        },
+        "text": {
+          "en": "Only the API server, with certificates on both sides. Port 2379 is for clients and 2380 for the members.",
+          "pt": "Só o API server, com certificados dos dois lados. A porta 2379 é para clientes e a 2380 para os membros."
+        }
+      },
+      {
+        "term": {
+          "en": "Backups",
+          "pt": "Cópias de segurança"
+        },
+        "text": {
+          "en": "A copy of etcd is as sensitive as etcd. Encrypt it and limit who can open it.",
+          "pt": "Uma cópia do etcd é tão sensível como o etcd. Cifra-a e limita quem a pode abrir."
+        }
+      },
+      {
+        "term": {
+          "en": "hostPath",
+          "pt": "hostPath"
+        },
+        "text": {
+          "en": "Mounts a folder of the node in a Pod. It can be a way out of the container, so forbid it for normal workloads.",
+          "pt": "Monta uma pasta do nó num Pod. Pode ser uma saída do contentor, por isso proíbe-o para aplicações normais."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Going directly to etcd goes around RBAC, admission and the audit log.",
+        "pt": "Ir diretamente ao etcd contorna o RBAC, o admission e o audit log."
+      },
+      {
+        "en": "Retain keeps the data of a volume after the claim is deleted. Delete removes it.",
+        "pt": "Retain mantém os dados de um volume depois de o claim ser apagado. Delete remove-os."
+      }
+    ]
+  },
+  "nodes-and-runtime": {
+    "summary": {
+      "en": "Whoever controls a node controls all that runs on it. Protect the kubelet, the runtime and the files of the node.",
+      "pt": "Quem controla um nó controla tudo o que lá corre. Protege o kubelet, o runtime e os ficheiros do nó."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Kubelet API",
+          "pt": "API do kubelet"
+        },
+        "text": {
+          "en": "Port 10250. Turn off anonymous access and use Webhook authorization. Keep the old read-only port, 10255, closed.",
+          "pt": "Porta 10250. Desliga o acesso anónimo e usa autorização Webhook. Mantém fechada a antiga porta só de leitura, 10255."
+        }
+      },
+      {
+        "term": {
+          "en": "Node authorizer and NodeRestriction",
+          "pt": "Node authorizer e NodeRestriction"
+        },
+        "text": {
+          "en": "The first limits what a kubelet can read. The second limits what it can change.",
+          "pt": "O primeiro limita o que um kubelet pode ler. O segundo limita o que pode alterar."
+        }
+      },
+      {
+        "term": {
+          "en": "Runtime socket",
+          "pt": "Socket do runtime"
+        },
+        "text": {
+          "en": "Whoever can use the socket of containerd can start any container on the node. Never mount it in a Pod.",
+          "pt": "Quem usar o socket do containerd pode arrancar qualquer contentor no nó. Nunca o montes num Pod."
+        }
+      },
+      {
+        "term": {
+          "en": "Static Pods",
+          "pt": "Static Pods"
+        },
+        "text": {
+          "en": "The kubelet starts them from a folder of the node, without asking the API server.",
+          "pt": "O kubelet arranca-os a partir de uma pasta do nó, sem perguntar ao API server."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "kube-proxy sets the network rules for Services. It does not encrypt, and it does not apply NetworkPolicies.",
+        "pt": "O kube-proxy define as regras de rede dos Services. Não cifra nem aplica NetworkPolicies."
+      },
+      {
+        "en": "A node that was compromised is replaced, not repaired. Change its credentials too.",
+        "pt": "Um nó comprometido substitui-se, não se repara. Troca também as suas credenciais."
+      }
+    ]
+  },
+  "pods-and-networking": {
+    "summary": {
+      "en": "The securityContext limits what a container can do. The network is open by default, and you close it with policies.",
+      "pt": "O securityContext limita o que um contentor pode fazer. A rede é aberta por omissão, e és tu que a fechas com policies."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "runAsNonRoot",
+          "pt": "runAsNonRoot"
+        },
+        "text": {
+          "en": "The container does not start if it would run as root.",
+          "pt": "O contentor não arranca se fosse correr como root."
+        }
+      },
+      {
+        "term": {
+          "en": "allowPrivilegeEscalation",
+          "pt": "allowPrivilegeEscalation"
+        },
+        "text": {
+          "en": "With false, a process cannot get more privileges than its parent.",
+          "pt": "Com false, um processo não consegue mais privilégios do que o processo pai."
+        }
+      },
+      {
+        "term": {
+          "en": "Capabilities",
+          "pt": "Capabilities"
+        },
+        "text": {
+          "en": "Parts of the power of root. Drop ALL and add only what is needed.",
+          "pt": "Partes do poder do root. Retira ALL e acrescenta só o necessário."
+        }
+      },
+      {
+        "term": {
+          "en": "privileged",
+          "pt": "privileged"
+        },
+        "text": {
+          "en": "Takes away almost all the isolation. Only for a few system Pods.",
+          "pt": "Retira quase todo o isolamento. Só para alguns Pods do sistema."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "hostNetwork, hostPID and hostIPC share parts of the node with the Pod. Normal applications do not need them.",
+        "pt": "hostNetwork, hostPID e hostIPC partilham partes do nó com o Pod. As aplicações normais não precisam deles."
+      },
+      {
+        "en": "NetworkPolicies only work if the network plugin supports them. If not, they are accepted and do nothing.",
+        "pt": "As NetworkPolicies só funcionam se o plugin de rede as suportar. Se não, são aceites e não fazem nada."
+      }
+    ]
+  },
+  "pod-security": {
+    "summary": {
+      "en": "The Pod Security Standards are three levels of rules for Pods. Pod Security Admission applies them to a namespace, with labels.",
+      "pt": "Os Pod Security Standards são três níveis de regras para Pods. O Pod Security Admission aplica-os a um namespace, com labels."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Levels",
+          "pt": "Níveis"
+        },
+        "text": {
+          "en": "Privileged (no limits), Baseline (blocks the known dangers) and Restricted (the strictest).",
+          "pt": "Privileged (sem limites), Baseline (bloqueia os perigos conhecidos) e Restricted (o mais exigente)."
+        }
+      },
+      {
+        "term": {
+          "en": "Modes",
+          "pt": "Modos"
+        },
+        "text": {
+          "en": "enforce rejects the Pod, audit writes in the audit log and warn tells the user.",
+          "pt": "enforce recusa o Pod, audit escreve no audit log e warn avisa o utilizador."
+        }
+      },
+      {
+        "term": {
+          "en": "seccomp and AppArmor",
+          "pt": "seccomp e AppArmor"
+        },
+        "text": {
+          "en": "seccomp limits the system calls. AppArmor limits files, network and capabilities. RuntimeDefault is a good start for both.",
+          "pt": "O seccomp limita as chamadas ao sistema. O AppArmor limita ficheiros, rede e capabilities. O RuntimeDefault é um bom começo para ambos."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Restricted asks for: not root, no privilege escalation, drop ALL and a seccomp profile.",
+        "pt": "O Restricted exige: sem root, sem ganhar privilégios, drop ALL e um perfil seccomp."
+      },
+      {
+        "en": "PodSecurityPolicy was removed in 1.25. If an answer uses it as something current, be suspicious.",
+        "pt": "A PodSecurityPolicy foi removida na 1.25. Se uma resposta a usa como algo atual, desconfia."
+      }
+    ]
+  },
+  "authentication-and-authorization": {
+    "summary": {
+      "en": "Authentication says who you are, and authorization says what you can do. In Kubernetes the second is normally RBAC, which only allows and never denies.",
+      "pt": "A autenticação diz quem és, e a autorização diz o que podes fazer. No Kubernetes, a segunda é normalmente o RBAC, que só permite e nunca nega."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "People and applications",
+          "pt": "Pessoas e aplicações"
+        },
+        "text": {
+          "en": "People come from outside, for example with OpenID Connect. Applications use ServiceAccounts, which are objects in the cluster.",
+          "pt": "As pessoas vêm de fora, por exemplo com OpenID Connect. As aplicações usam ServiceAccounts, que são objetos do cluster."
+        }
+      },
+      {
+        "term": {
+          "en": "Role and ClusterRole",
+          "pt": "Role e ClusterRole"
+        },
+        "text": {
+          "en": "What can be done. Role in one namespace, ClusterRole for the cluster or to reuse.",
+          "pt": "O que se pode fazer. Role num namespace, ClusterRole para o cluster ou para reutilizar."
+        }
+      },
+      {
+        "term": {
+          "en": "RoleBinding and ClusterRoleBinding",
+          "pt": "RoleBinding e ClusterRoleBinding"
+        },
+        "text": {
+          "en": "Who can do it, and where. A RoleBinding with a ClusterRole is valid only in its namespace.",
+          "pt": "Quem o pode fazer, e onde. Um RoleBinding com uma ClusterRole só vale no seu namespace."
+        }
+      },
+      {
+        "term": {
+          "en": "ServiceAccount token",
+          "pt": "Token da ServiceAccount"
+        },
+        "text": {
+          "en": "Lasts a short time and is renewed. If the Pod does not call the API, set automountServiceAccountToken: false.",
+          "pt": "Dura pouco tempo e é renovado. Se o Pod não chama a API, usa automountServiceAccountToken: false."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Be careful with escalate, bind and impersonate, and with the wildcard *. They can lead to full control.",
+        "pt": "Cuidado com escalate, bind e impersonate, e com o *. Podem levar ao controlo total."
+      },
+      {
+        "en": "A client certificate cannot be revoked. It works until it expires.",
+        "pt": "Um certificado de cliente não pode ser revogado. Funciona até expirar."
+      }
+    ]
+  },
+  "secrets": {
+    "summary": {
+      "en": "A Secret is written in base64, which is not encryption. By default it is stored in etcd without encryption, so you have to turn it on.",
+      "pt": "Um Secret é escrito em base64, que não é cifra. Por omissão fica no etcd sem cifra, por isso tens de a ligar."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Encryption at rest",
+          "pt": "Cifra em repouso"
+        },
+        "text": {
+          "en": "Set in an EncryptionConfiguration. The first provider is the one used to write.",
+          "pt": "Define-se numa EncryptionConfiguration. O primeiro provider é o usado para escrever."
+        }
+      },
+      {
+        "term": {
+          "en": "identity",
+          "pt": "identity"
+        },
+        "text": {
+          "en": "The provider that does not encrypt. If it is the first, the new Secrets are not encrypted.",
+          "pt": "O provider que não cifra. Se for o primeiro, os Secrets novos não ficam cifrados."
+        }
+      },
+      {
+        "term": {
+          "en": "KMS",
+          "pt": "KMS"
+        },
+        "text": {
+          "en": "The main key stays in an external service, not on the disk of the control plane.",
+          "pt": "A chave principal fica num serviço externo, e não no disco do control plane."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "get, list and watch all show the values of Secrets.",
+        "pt": "O get, o list e o watch mostram todos os valores dos Secrets."
+      },
+      {
+        "en": "Whoever can create Pods in a namespace can use its Secrets.",
+        "pt": "Quem puder criar Pods num namespace pode usar os seus Secrets."
+      },
+      {
+        "en": "After turning on encryption, write the existing Secrets again.",
+        "pt": "Depois de ligar a cifra, volta a escrever os Secrets que já existem."
+      }
+    ]
+  },
+  "segmentation-and-network-policy": {
+    "summary": {
+      "en": "Segmentation keeps workloads apart, so that a problem in one does not reach the others. Namespaces organize, and NetworkPolicies isolate the network.",
+      "pt": "A segmentação separa as aplicações, para que um problema numa não chegue às outras. Os namespaces organizam, e as NetworkPolicies isolam a rede."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Default",
+          "pt": "Por omissão"
+        },
+        "text": {
+          "en": "All Pods can talk to all Pods. A Pod is only isolated when a policy selects it.",
+          "pt": "Todos os Pods podem falar com todos. Um Pod só fica isolado quando uma policy o seleciona."
+        }
+      },
+      {
+        "term": {
+          "en": "Deny by default",
+          "pt": "Negar por omissão"
+        },
+        "text": {
+          "en": "An empty podSelector and no rules. Then add policies that allow what is needed.",
+          "pt": "Um podSelector vazio e sem regras. Depois junta policies que permitam o que é preciso."
+        }
+      },
+      {
+        "term": {
+          "en": "Multi-tenancy",
+          "pt": "Multi-tenancy"
+        },
+        "text": {
+          "en": "Teams that trust each other can share a cluster with namespaces, RBAC, quotas and policies. For the others, use separate clusters or virtual control planes.",
+          "pt": "Equipas que confiam umas nas outras podem partilhar um cluster com namespaces, RBAC, quotas e policies. Para as outras, usa clusters separados ou control planes virtuais."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Policies add up. There is no order and no rule to deny.",
+        "pt": "As policies somam-se. Não há ordem nem regras para negar."
+      },
+      {
+        "en": "If you block egress, remember to allow DNS.",
+        "pt": "Se bloqueares o egress, lembra-te de permitir o DNS."
+      }
+    ]
+  },
+  "audit-logging": {
+    "summary": {
+      "en": "The audit log records the requests to the API server: who, what, when and on which object. It helps to investigate and to prove.",
+      "pt": "O audit log regista os pedidos ao API server: quem, o quê, quando e sobre que objeto. Ajuda a investigar e a provar."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Audit policy",
+          "pt": "Audit policy"
+        },
+        "text": {
+          "en": "A list of rules that says what to record. The first that matches decides.",
+          "pt": "Uma lista de regras que diz o que registar. A primeira que corresponde decide."
+        }
+      },
+      {
+        "term": {
+          "en": "Levels",
+          "pt": "Níveis"
+        },
+        "text": {
+          "en": "None, Metadata (no body), Request (with the body of the request) and RequestResponse (with the answer too).",
+          "pt": "None, Metadata (sem corpo), Request (com o corpo do pedido) e RequestResponse (também com a resposta)."
+        }
+      },
+      {
+        "term": {
+          "en": "Where it goes",
+          "pt": "Para onde vai"
+        },
+        "text": {
+          "en": "To a file or to a webhook. Send a copy outside the cluster, so that nobody inside can delete it.",
+          "pt": "Para um ficheiro ou um webhook. Envia uma cópia para fora do cluster, para que ninguém lá dentro a possa apagar."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Use Metadata for Secrets. The other two levels would write the values to the log.",
+        "pt": "Usa Metadata para Secrets. Os outros dois níveis escreveriam os valores no log."
+      },
+      {
+        "en": "The audit log is not the log of the containers. It only sees requests to the API.",
+        "pt": "O audit log não é o log dos contentores. Só vê pedidos à API."
+      }
+    ]
+  },
+  "trust-boundaries-and-data": {
+    "summary": {
+      "en": "A threat model starts with how data moves and where the level of trust changes. Those places are the trust boundaries.",
+      "pt": "Um threat model começa por ver como passam os dados e onde muda o nível de confiança. Esses sítios são as fronteiras de confiança."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Trust boundary",
+          "pt": "Fronteira de confiança"
+        },
+        "text": {
+          "en": "For example: internet and cluster, user and API server, control plane and node, container and node.",
+          "pt": "Por exemplo: internet e cluster, utilizador e API server, control plane e nó, contentor e nó."
+        }
+      },
+      {
+        "term": {
+          "en": "Data flow",
+          "pt": "Fluxo de dados"
+        },
+        "text": {
+          "en": "A drawing of the users, processes and stores, and of what passes between them.",
+          "pt": "Um desenho dos utilizadores, processos e armazenamentos, e do que passa entre eles."
+        }
+      },
+      {
+        "term": {
+          "en": "Sensitive data",
+          "pt": "Dados sensíveis"
+        },
+        "text": {
+          "en": "In a cluster: Secrets, tokens, etcd and its copies, certificates and what is in the volumes.",
+          "pt": "Num cluster: Secrets, tokens, etcd e as suas cópias, certificados e o que está nos volumes."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Think of three actors: from outside, a compromised container, and a user with valid credentials.",
+        "pt": "Pensa em três atores: alguém de fora, um contentor comprometido e um utilizador com credenciais válidas."
+      },
+      {
+        "en": "A compromised node exposes the Secrets of the Pods that run on it.",
+        "pt": "Um nó comprometido expõe os Secrets dos Pods que lá correm."
+      }
+    ]
+  },
+  "persistence-and-privilege-escalation": {
+    "summary": {
+      "en": "After getting in, an attacker tries to stay (persistence) and to get more permissions (privilege escalation).",
+      "pt": "Depois de entrar, um atacante tenta ficar (persistência) e conseguir mais permissões (escalada de privilégios)."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Persistence",
+          "pt": "Persistência"
+        },
+        "text": {
+          "en": "A CronJob, a Static Pod, a changed image, a new account or a malicious webhook.",
+          "pt": "Um CronJob, um Static Pod, uma imagem alterada, uma conta nova ou um webhook malicioso."
+        }
+      },
+      {
+        "term": {
+          "en": "Container escape",
+          "pt": "Fuga do contentor"
+        },
+        "text": {
+          "en": "The process reaches the node. It is easier with privileged, hostPath, hostPID or a kernel flaw.",
+          "pt": "O processo chega ao nó. É mais fácil com privileged, hostPath, hostPID ou uma falha do kernel."
+        }
+      },
+      {
+        "term": {
+          "en": "Escalation with RBAC",
+          "pt": "Escalada com RBAC"
+        },
+        "text": {
+          "en": "Creating Pods, or the verbs bind, escalate and impersonate, can give more than they seem.",
+          "pt": "Criar Pods, ou os verbos bind, escalate e impersonate, pode dar mais do que parece."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Permission to create Pods is powerful: a Pod can use any ServiceAccount and Secret of the namespace.",
+        "pt": "A permissão para criar Pods é poderosa: um Pod pode usar qualquer ServiceAccount e Secret do namespace."
+      },
+      {
+        "en": "Deleting the Pod does not solve it if something else creates it again.",
+        "pt": "Apagar o Pod não resolve se outra coisa o voltar a criar."
+      }
+    ]
+  },
+  "denial-of-service": {
+    "summary": {
+      "en": "Denial of service is using up something until the others have none: CPU, memory, disk, PIDs or requests to the API.",
+      "pt": "Negação de serviço é gastar algo até os outros ficarem sem nada: CPU, memória, disco, PIDs ou pedidos à API."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Limits",
+          "pt": "Limits"
+        },
+        "text": {
+          "en": "Keep a container from using the whole node.",
+          "pt": "Impedem um contentor de gastar o nó todo."
+        }
+      },
+      {
+        "term": {
+          "en": "ResourceQuota and LimitRange",
+          "pt": "ResourceQuota e LimitRange"
+        },
+        "text": {
+          "en": "The first limits the total of a namespace. The second gives values to each container.",
+          "pt": "A primeira limita o total de um namespace. O segundo dá valores a cada contentor."
+        }
+      },
+      {
+        "term": {
+          "en": "API Priority and Fairness",
+          "pt": "API Priority and Fairness"
+        },
+        "text": {
+          "en": "Puts the requests to the API server in queues, so that one client does not stop the others.",
+          "pt": "Põe os pedidos ao API server em filas, para que um cliente não pare os outros."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "A limit of PIDs protects from a fork bomb. A limit of ephemeral-storage protects the disk of the node.",
+        "pt": "Um limite de PIDs protege de uma fork bomb. Um limite de ephemeral-storage protege o disco do nó."
+      },
+      {
+        "en": "Mining cryptocurrency also takes resources away from the others.",
+        "pt": "A mineração de criptomoedas também tira recursos aos outros."
+      }
+    ]
+  },
+  "compromised-containers-and-network": {
+    "summary": {
+      "en": "Assume that one day a container will be compromised. What matters is how little it can do and reach.",
+      "pt": "Assume que um dia um contentor vai ser comprometido. O que importa é que possa fazer e alcançar pouco."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Lateral movement",
+          "pt": "Movimento lateral"
+        },
+        "text": {
+          "en": "Going from one system to others. Limited by NetworkPolicies and by tokens with few permissions.",
+          "pt": "Passar de um sistema para outros. Limita-se com NetworkPolicies e com tokens de poucas permissões."
+        }
+      },
+      {
+        "term": {
+          "en": "Listening on the network",
+          "pt": "Escuta na rede"
+        },
+        "text": {
+          "en": "Traffic between Pods is not encrypted by default. Mutual TLS encrypts it and proves who is on each side.",
+          "pt": "O tráfego entre Pods não é cifrado por omissão. O TLS mútuo cifra-o e prova quem está de cada lado."
+        }
+      },
+      {
+        "term": {
+          "en": "Forged traffic",
+          "pt": "Tráfego forjado"
+        },
+        "text": {
+          "en": "With NET_RAW, a container can send false packets. Drop that capability.",
+          "pt": "Com NET_RAW, um contentor pode enviar pacotes falsos. Retira essa capability."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "A read-only filesystem and no shell make it hard to bring in tools.",
+        "pt": "Um sistema de ficheiros só de leitura e sem shell dificulta trazer ferramentas."
+      },
+      {
+        "en": "A NetworkPolicy decides who can connect. It does not encrypt.",
+        "pt": "Uma NetworkPolicy decide quem se pode ligar. Não cifra."
+      }
+    ]
+  },
+  "supply-chain-and-registries": {
+    "summary": {
+      "en": "The supply chain is everything between the source code and the running container. You want to know what is inside, who built it and that nobody changed it.",
+      "pt": "A supply chain é tudo o que há entre o código e o contentor a correr. Queres saber o que tem, quem o construiu e que ninguém o alterou."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "SBOM",
+          "pt": "SBOM"
+        },
+        "text": {
+          "en": "The list of components of a piece of software. The formats are SPDX and CycloneDX.",
+          "pt": "A lista de componentes de um software. Os formatos são SPDX e CycloneDX."
+        }
+      },
+      {
+        "term": {
+          "en": "Signature",
+          "pt": "Assinatura"
+        },
+        "text": {
+          "en": "Proves who signed the image and that it did not change. Cosign, from Sigstore, is the most common tool.",
+          "pt": "Prova quem assinou a imagem e que não mudou. O Cosign, do Sigstore, é a ferramenta mais comum."
+        }
+      },
+      {
+        "term": {
+          "en": "Provenance",
+          "pt": "Proveniência"
+        },
+        "text": {
+          "en": "Data that says how, where and from which source the software was built.",
+          "pt": "Dados que dizem como, onde e a partir de que código o software foi construído."
+        }
+      },
+      {
+        "term": {
+          "en": "Scan",
+          "pt": "Análise"
+        },
+        "text": {
+          "en": "Trivy and similar tools compare the packages with known vulnerabilities (CVEs).",
+          "pt": "O Trivy e ferramentas semelhantes comparam os pacotes com vulnerabilidades conhecidas (CVEs)."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Signed does not mean without vulnerabilities, and scanned does not mean signed.",
+        "pt": "Assinada não quer dizer sem vulnerabilidades, e analisada não quer dizer assinada."
+      },
+      {
+        "en": "Signing only helps if an admission policy checks the signature.",
+        "pt": "Assinar só ajuda se uma política de admission verificar a assinatura."
+      },
+      {
+        "en": "In Sigstore: Cosign signs, Fulcio gives certificates and Rekor keeps the public record.",
+        "pt": "No Sigstore: o Cosign assina, o Fulcio emite certificados e o Rekor mantém o registo público."
+      }
+    ]
+  },
+  "observability": {
+    "summary": {
+      "en": "You cannot answer to what you do not see. Metrics, logs, the audit log and runtime detection show when something is not normal.",
+      "pt": "Não se responde ao que não se vê. Métricas, logs, o audit log e a deteção em execução mostram quando algo não é normal."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Runtime detection",
+          "pt": "Deteção em execução"
+        },
+        "text": {
+          "en": "Falco watches system calls and warns, for example, when a shell opens in a container.",
+          "pt": "O Falco vigia as chamadas ao sistema e avisa, por exemplo, quando se abre uma shell num contentor."
+        }
+      },
+      {
+        "term": {
+          "en": "eBPF",
+          "pt": "eBPF"
+        },
+        "text": {
+          "en": "Small, checked programs that run in the kernel. Used by Cilium, Tetragon and Falco.",
+          "pt": "Pequenos programas verificados que correm no kernel. Usados pelo Cilium, Tetragon e Falco."
+        }
+      },
+      {
+        "term": {
+          "en": "Normal behavior",
+          "pt": "Comportamento normal"
+        },
+        "text": {
+          "en": "Know the usual connections, processes and use of CPU. What is different stands out.",
+          "pt": "Conhece as ligações, os processos e o uso de CPU habituais. O que é diferente nota-se."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Falco detects, it does not block by itself. Trivy looks at images, before they run.",
+        "pt": "O Falco deteta, não bloqueia por si só. O Trivy olha para as imagens, antes de correrem."
+      },
+      {
+        "en": "Never write tokens or passwords in logs.",
+        "pt": "Nunca escrevas tokens nem palavras-passe nos logs."
+      }
+    ]
+  },
+  "service-mesh-and-certificates": {
+    "summary": {
+      "en": "Certificates prove identity and allow encryption. A service mesh uses them to protect the traffic between services, without changing the applications.",
+      "pt": "Os certificados provam a identidade e permitem cifrar. Uma service mesh usa-os para proteger o tráfego entre serviços, sem mudar as aplicações."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "PKI of the cluster",
+          "pt": "PKI do cluster"
+        },
+        "text": {
+          "en": "A certificate authority signs the certificates of the components. Its private key is the most sensitive file.",
+          "pt": "Uma autoridade assina os certificados dos componentes. A sua chave privada é o ficheiro mais sensível."
+        }
+      },
+      {
+        "term": {
+          "en": "Mutual TLS",
+          "pt": "TLS mútuo"
+        },
+        "text": {
+          "en": "Both sides show a certificate. It gives encryption and identity.",
+          "pt": "Os dois lados mostram um certificado. Dá cifra e identidade."
+        }
+      },
+      {
+        "term": {
+          "en": "cert-manager",
+          "pt": "cert-manager"
+        },
+        "text": {
+          "en": "Asks for certificates, stores them in Secrets and renews them.",
+          "pt": "Pede certificados, guarda-os em Secrets e renova-os."
+        }
+      },
+      {
+        "term": {
+          "en": "SPIFFE and SPIRE",
+          "pt": "SPIFFE e SPIRE"
+        },
+        "text": {
+          "en": "SPIFFE is the standard for the identity of workloads. SPIRE is the project that puts it into practice.",
+          "pt": "O SPIFFE é a norma para a identidade das aplicações. O SPIRE é o projeto que a põe em prática."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "In Istio, STRICT accepts only mutual TLS, and PERMISSIVE also accepts traffic without it.",
+        "pt": "No Istio, STRICT só aceita TLS mútuo, e PERMISSIVE aceita também tráfego sem ele."
+      },
+      {
+        "en": "Short life and automatic renewal limit the damage of a stolen certificate.",
+        "pt": "Vida curta e renovação automática limitam os estragos de um certificado roubado."
+      }
+    ]
+  },
+  "admission-control": {
+    "summary": {
+      "en": "Admission control is the last check before an object is saved. It can change it or refuse it, and it is where policies are applied.",
+      "pt": "O admission control é a última verificação antes de um objeto ser guardado. Pode alterá-lo ou recusá-lo, e é onde se aplicam as políticas."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "Mutating and validating",
+          "pt": "Mutating e validating"
+        },
+        "text": {
+          "en": "First run the ones that change the object, then the ones that only accept or refuse.",
+          "pt": "Primeiro correm os que alteram o objeto, depois os que só aceitam ou recusam."
+        }
+      },
+      {
+        "term": {
+          "en": "failurePolicy",
+          "pt": "failurePolicy"
+        },
+        "text": {
+          "en": "If the webhook does not answer, Fail refuses the request and Ignore lets it through.",
+          "pt": "Se o webhook não responder, Fail recusa o pedido e Ignore deixa-o passar."
+        }
+      },
+      {
+        "term": {
+          "en": "Policy engines",
+          "pt": "Motores de políticas"
+        },
+        "text": {
+          "en": "Kyverno uses YAML resources. OPA Gatekeeper uses Rego.",
+          "pt": "O Kyverno usa recursos YAML. O OPA Gatekeeper usa Rego."
+        }
+      },
+      {
+        "term": {
+          "en": "ValidatingAdmissionPolicy",
+          "pt": "ValidatingAdmissionPolicy"
+        },
+        "text": {
+          "en": "Rules in CEL that run inside the API server, with no webhook.",
+          "pt": "Regras em CEL que correm dentro do API server, sem webhook."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Admission does not see get, list or watch. Reading is controlled with RBAC.",
+        "pt": "O admission não vê get, list nem watch. A leitura controla-se com RBAC."
+      },
+      {
+        "en": "A new policy does not remove what already exists. It is checked when the object is created or changed.",
+        "pt": "Uma política nova não remove o que já existe. É verificada quando o objeto é criado ou alterado."
+      }
+    ]
+  },
+  "compliance-frameworks": {
+    "summary": {
+      "en": "Compliance is showing that you follow a set of rules. Some are laws, others are standards or good practices. It is a base, not a guarantee.",
+      "pt": "Conformidade é mostrar que se segue um conjunto de regras. Umas são leis, outras são normas ou boas práticas. É uma base, não uma garantia."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "PCI DSS",
+          "pt": "PCI DSS"
+        },
+        "text": {
+          "en": "For who stores or processes data of payment cards.",
+          "pt": "Para quem guarda ou processa dados de cartões de pagamento."
+        }
+      },
+      {
+        "term": {
+          "en": "GDPR and HIPAA",
+          "pt": "RGPD e HIPAA"
+        },
+        "text": {
+          "en": "Laws: personal data in the EU, and health information in the United States.",
+          "pt": "Leis: dados pessoais na UE, e informação de saúde nos Estados Unidos."
+        }
+      },
+      {
+        "term": {
+          "en": "SOC 2",
+          "pt": "SOC 2"
+        },
+        "text": {
+          "en": "A report by an independent auditor about the controls of a company.",
+          "pt": "Um relatório de um auditor independente sobre os controlos de uma empresa."
+        }
+      },
+      {
+        "term": {
+          "en": "NIST and CIS",
+          "pt": "NIST e CIS"
+        },
+        "text": {
+          "en": "NIST SP 800-190 is about containers and SP 800-53 is a catalog of controls. The CIS Benchmark lists safe settings for Kubernetes.",
+          "pt": "O NIST SP 800-190 trata de contentores e o SP 800-53 é um catálogo de controlos. O CIS Benchmark lista definições seguras para o Kubernetes."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Link the name to its subject: cards is PCI DSS, health is HIPAA, personal data in the EU is GDPR.",
+        "pt": "Liga o nome ao assunto: cartões é PCI DSS, saúde é HIPAA, dados pessoais na UE é RGPD (GDPR)."
+      }
+    ]
+  },
+  "threat-modeling-frameworks": {
+    "summary": {
+      "en": "A threat modeling framework gives you a method to find what can go wrong, instead of depending on imagination.",
+      "pt": "Uma framework de threat modeling dá-te um método para encontrar o que pode correr mal, em vez de depender da imaginação."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "STRIDE",
+          "pt": "STRIDE"
+        },
+        "text": {
+          "en": "Six types of threat: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege.",
+          "pt": "Seis tipos de ameaça: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service e Elevation of privilege."
+        }
+      },
+      {
+        "term": {
+          "en": "MITRE ATT&CK",
+          "pt": "MITRE ATT&CK"
+        },
+        "text": {
+          "en": "What real attackers do. The tactic is the goal, and the technique is how. It has a matrix for containers.",
+          "pt": "O que os atacantes reais fazem. A tática é o objetivo, e a técnica é a forma. Tem uma matriz para contentores."
+        }
+      },
+      {
+        "term": {
+          "en": "When",
+          "pt": "Quando"
+        },
+        "text": {
+          "en": "From the design, and again when the system changes.",
+          "pt": "Desde o desenho, e outra vez quando o sistema muda."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "Each STRIDE letter has an answer: authentication for S, integrity for T, audit for R, encryption for I, limits for D and least privilege for E.",
+        "pt": "Cada letra do STRIDE tem uma resposta: autenticação para S, integridade para T, auditoria para R, cifra para I, limites para D e privilégio mínimo para E."
+      },
+      {
+        "en": "STRIDE classifies threats while you design. ATT&CK describes attacks that have been seen.",
+        "pt": "O STRIDE classifica ameaças enquanto desenhas. O ATT&CK descreve ataques já observados."
+      }
+    ]
+  },
+  "supply-chain-compliance-and-tooling": {
+    "summary": {
+      "en": "Rules checked by hand are forgotten. Automate them, from the build to the cluster, and keep the results as evidence.",
+      "pt": "As regras verificadas à mão acabam esquecidas. Automatiza-as, do build ao cluster, e guarda os resultados como prova."
+    },
+    "concepts": [
+      {
+        "term": {
+          "en": "SLSA",
+          "pt": "SLSA"
+        },
+        "text": {
+          "en": "Levels of trust in the build. 1: there is provenance. 2: a hosted platform that signs it. 3: a hardened platform.",
+          "pt": "Níveis de confiança no build. 1: há proveniência. 2: uma plataforma alojada que a assina. 3: uma plataforma reforçada."
+        }
+      },
+      {
+        "term": {
+          "en": "kube-bench",
+          "pt": "kube-bench"
+        },
+        "text": {
+          "en": "Checks a cluster against the CIS Kubernetes Benchmark.",
+          "pt": "Verifica um cluster face ao CIS Kubernetes Benchmark."
+        }
+      },
+      {
+        "term": {
+          "en": "Policy as code",
+          "pt": "Policy as code"
+        },
+        "text": {
+          "en": "The rules are files with versions and review, applied in the same way every time.",
+          "pt": "As regras são ficheiros com versões e revisão, sempre aplicadas da mesma forma."
+        }
+      }
+    ],
+    "exam": [
+      {
+        "en": "SPDX and CycloneDX are formats of SBOM. SLSA is about the build, not about the list of components.",
+        "pt": "O SPDX e o CycloneDX são formatos de SBOM. O SLSA trata do build, não da lista de componentes."
+      },
+      {
+        "en": "Scan in the pipeline to stop the problem early, and in the registry to find new vulnerabilities.",
+        "pt": "Analisa no pipeline para travar o problema cedo, e no registo para encontrar vulnerabilidades novas."
+      }
+    ]
+  }
+}

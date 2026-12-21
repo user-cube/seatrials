@@ -213,7 +213,7 @@ test('works offline, with the PDF', async ({ page, context }) => {
 
 test('nothing is wider than the screen', async ({ page }) => {
   await page.setViewportSize({ width: 340, height: 700 });
-  for (const address of ['kcna', 'kcna-mocks', 'kcna-topics', 'kcna-exam', '', '404.html']) {
+  for (const address of ['kcna', 'kcna-mocks', 'kcna-topics', 'kcna-exam', 'kcsa', 'kcsa-topics', 'kcsa-notes', 'kcsa-reference', '', '404.html']) {
     await page.goto('/' + address);
     await expect(page.locator('h1:visible')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(340);
@@ -337,6 +337,22 @@ test('each page has its own address, title and shared image', async ({ page, req
   expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true); // never loaded again
   await page.goto('/not-a-page');
   await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
+});
+
+test('an exam that is not complete says it is in beta', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('a.examcard', { hasText: 'KCSA' }).locator('.beta')).toHaveText('Beta');
+  await expect(page.locator('a.examcard', { hasText: 'KCNA' }).locator('.beta')).toHaveCount(0);
+  await page.locator('a.examcard', { hasText: 'KCSA' }).click();
+  await expect(page).toHaveURL(/\/kcsa$/);
+  await expect(page.locator('#switch .beta')).toBeVisible();
+  await expect(page.locator('#betanote')).toContainText('not complete');
+  await openPage(page, 'mocks');
+  await page.locator('[data-go=mock2]').click();
+  await expect(page.locator('#pos')).toHaveText('1 of 60');
+  await page.goto('/kcna');
+  await expect(page.locator('#stage')).toBeVisible();
+  await expect(page.locator('.beta')).toHaveCount(0);
 });
 
 // The preview server shows the app for unknown addresses. Cloudflare Pages and GitHub Pages show this file.

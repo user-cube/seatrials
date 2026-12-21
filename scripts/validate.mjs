@@ -9,6 +9,7 @@ for (const dir of readdirSync(new URL('exams/', site), { withFileTypes: true }))
 for (const entry of index) {
   // "soon" exams only show a card, so they have no files yet.
   if (entry.soon) { if (!text(entry.name) || !text(entry.title)) errors.push(`${entry.id}: needs a name and a title`); continue; }
+  if ('beta' in entry && entry.beta !== true) errors.push(`${entry.id}: "beta" must be true, or left out`);
   const exam = read(`exams/${entry.id}/exam.json`), fail = m => errors.push(`${entry.id}: ${m}`);
   if (!/^[a-z0-9]+$/.test(entry.id) || ['exams', 'home', 'mocks', 'topics', 'notes', 'reference', 'exam'].includes(entry.id)) fail('id must be lowercase letters and digits, and not a page name');
   for (const k of ['id', 'name', 'title']) if (exam[k] !== entry[k]) fail(`"${k}" differs between index.json and exam.json`);

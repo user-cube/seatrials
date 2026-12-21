@@ -3,8 +3,8 @@ import type { InterfaceText, TEXT } from './text';
 export type Lang = keyof typeof TEXT;
 export type Page = 'exams' | 'home' | 'mocks' | 'topics' | 'notes' | 'reference' | 'exam';
 
-/** One line of public/exams/index.json. "soon" exams only show a card. */
-export interface ExamEntry { id: string; name: string; title: string; soon?: boolean }
+/** One line of public/exams/index.json. "soon" exams only show a card. "beta" ones work, but are not complete. */
+export interface ExamEntry { id: string; name: string; title: string; soon?: boolean; beta?: boolean }
 
 export interface Domain { id: string; name: string; weight: number; perMock: number; file: string; topics: string[] }
 
@@ -16,6 +16,8 @@ export interface ExamText {
   conf: [string, string][]; facts: [string, string][]; links: [name: string, url: string][];
   rules: [title: string, items: string[]][];
   labs: string[];
+  /** Examples in the search boxes, when the ones of the site do not suit the exam. */
+  refhint?: string; noteshint?: string;
 }
 export type Text = InterfaceText & ExamText;
 

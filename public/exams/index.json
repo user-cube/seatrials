@@ -8,6 +8,6 @@
     "id": "kcsa",
     "name": "KCSA",
     "title": "Kubernetes and Cloud Native Security Associate",
-    "soon": true
+    "beta": true
   }
 ]

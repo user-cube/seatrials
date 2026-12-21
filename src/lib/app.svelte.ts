@@ -60,6 +60,8 @@ class App {
 
   /** The open exam, for components that are only shown when there is one. */
   get current(): Exam { if (!this.exam) throw new Error('No exam is open'); return this.exam; }
+  /** True while the open exam is not complete. */
+  get beta() { return !!this.exams.find(e => e.id === this.exam?.id)?.beta; }
   colourOf(domain: string) { return colour(this.current.domains.findIndex(d => d.id === domain)); }
   say(text: ByLang) { return text[this.settings.lang] ?? text.en; }
   explain(q: Question) { return this.say(q.explanation); }

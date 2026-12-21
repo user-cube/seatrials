@@ -42,6 +42,7 @@
   <div class="sea"><p class="wrap">{app.t.shipnote}</p></div>
 
   <div class="wrap page">
+    {#if app.beta}<p id="betanote"><span class="beta">{app.t.beta}</span> {app.t.betap}</p>{/if}
     <Stage onlast={readConfusions} />
     <section><h2>{app.t.progh}</h2>
       {#if !seen.length}
