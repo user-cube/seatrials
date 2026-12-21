@@ -9,8 +9,16 @@
       "weight": 20
     },
     {
+      "name": "Storage",
+      "weight": 10
+    },
+    {
       "name": "Troubleshooting",
       "weight": 30
+    },
+    {
+      "name": "Workloads and Scheduling",
+      "weight": 15
     }
   ],
   "tasks": [
@@ -161,6 +169,25 @@
       "solution": "<p>The Service <code>web</code> has two faults: its selector matches no Pod, and it sends traffic to a port where nothing listens.</p>\n<h3>1. Look at the endpoints</h3>\n<pre><code class=\"language-bash\">kubectl get endpointslices -n shop -l kubernetes.io/service-name=web\nkubectl describe service web -n shop\nkubectl get pods -n shop --show-labels\n</code></pre>\n<p>The Service has no endpoints. It looks for <code>app=website</code>, and the Pods have <code>app=web</code>.</p>\n<h3>2. Find the port of the container</h3>\n<pre><code class=\"language-bash\">kubectl get deployment web -n shop -o jsonpath='{.spec.template.spec.containers[0].ports}'\n</code></pre>\n<p>nginx listens on <code>8080</code>, in a port called <code>http</code>. The Service sends traffic to <code>80</code>.</p>\n<h3>3. Correct the Service</h3>\n<pre><code class=\"language-bash\">kubectl edit service web -n shop\n</code></pre>\n<pre><code class=\"language-yaml\">spec:\n  selector:\n    app: web\n  ports:\n    - port: 80\n      targetPort: http\n</code></pre>\n<p>A <code>targetPort</code> can be the name of the port in the container. Then the Service keeps working if the number changes.</p>\n<h3>4. Create the NodePort Service</h3>\n<p><code>kubectl expose</code> writes most of it:</p>\n<pre><code class=\"language-bash\">kubectl expose deployment web -n shop --name=web-public --type=NodePort --port=80 --target-port=http --dry-run=client -o yaml &gt; web-public.yaml\n</code></pre>\n<p>Add <code>nodePort: 30080</code> under the port, and apply it:</p>\n<pre><code class=\"language-yaml\">  ports:\n    - port: 80\n      targetPort: http\n      nodePort: 30080\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f web-public.yaml\n</code></pre>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl exec -n shop deploy/client -- wget -qO- -T 2 web\ncurl http://10.110.0.11:30080\ncurl http://10.110.0.12:30080\n</code></pre>\n<p>A NodePort answers on every node, also on a node without Pods of <code>web</code>.</p>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/service/\" target=\"_blank\" rel=\"noopener\">Service</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/\" target=\"_blank\" rel=\"noopener\">Debug Services</a></li>\n</ul>"
     },
     {
+      "id": "volume-claim",
+      "title": "Give a Pod a persistent volume",
+      "domain": "Storage",
+      "minutes": 12,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The claim site is Bound to site-pv",
+          "points": 4
+        },
+        {
+          "name": "The Pod site serves the page from the volume",
+          "points": 4
+        }
+      ],
+      "statement": "<p>The PersistentVolume <code>site-pv</code> keeps the files of a website, in the folder\n<code>/srv/site</code> of <code>cka-w1</code>. The PersistentVolumeClaim <code>site</code> in the\nnamespace <code>web</code> should use it, but it is <code>Pending</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The PersistentVolumeClaim <code>site</code> in <code>web</code> is <code>Bound</code> to <code>site-pv</code></li>\n<li>A Pod called <code>site</code> in <code>web</code>, with the image <code>nginx:alpine</code>, mounts the claim at <code>/usr/share/nginx/html</code></li>\n<li>The Pod <code>site</code> serves the page that is already in the volume</li>\n<li>Do not change <code>site-pv</code>, and do not delete the files in <code>/srv/site</code></li>\n</ul>\n<h3>Nodes</h3>\n<p>Open a shell on a node. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh cka-cp\n</code></pre>\n<pre><code class=\"language-bash\">seatrials ssh cka-w1\n</code></pre>\n<p>To use <code>kubectl</code> from your computer, run this first:</p>\n<pre><code class=\"language-bash\">eval &quot;$(seatrials env)&quot;\n</code></pre>",
+      "solution": "<p>A claim binds to a volume only if three things match: the class, the access modes and the size. The claim <code>site</code> gets all three wrong.</p>\n<h3>1. Compare the volume and the claim</h3>\n<pre><code class=\"language-bash\">kubectl get pv site-pv\nkubectl get pvc site -n web -o yaml\nkubectl describe pvc site -n web\n</code></pre>\n<table>\n<thead>\n<tr>\n<th></th>\n<th><code>site-pv</code></th>\n<th><code>site</code></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Class</td>\n<td><code>manual</code></td>\n<td><code>fast</code></td>\n</tr>\n<tr>\n<td>Access modes</td>\n<td><code>ReadWriteOnce</code></td>\n<td><code>ReadWriteMany</code></td>\n</tr>\n<tr>\n<td>Size</td>\n<td><code>1Gi</code></td>\n<td>asks for <code>2Gi</code></td>\n</tr>\n</tbody>\n</table>\n<p>There is no StorageClass <code>fast</code> either, so nothing creates a new volume.</p>\n<h3>2. Create the claim again</h3>\n<p>Most of the <code>spec</code> of a claim can not change, so delete it and create it again:</p>\n<pre><code class=\"language-bash\">kubectl delete pvc site -n web\n</code></pre>\n<pre><code class=\"language-yaml\">apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: site\n  namespace: web\nspec:\n  accessModes: [ReadWriteOnce]\n  storageClassName: manual\n  resources:\n    requests:\n      storage: 1Gi\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f site-pvc.yaml\nkubectl get pvc site -n web\n</code></pre>\n<p>The claim is <code>Bound</code> to <code>site-pv</code>. <code>volumeName: site-pv</code> in the <code>spec</code> would also ask for that volume by name.</p>\n<h3>3. Create the Pod</h3>\n<pre><code class=\"language-yaml\">apiVersion: v1\nkind: Pod\nmetadata:\n  name: site\n  namespace: web\nspec:\n  containers:\n    - name: nginx\n      image: nginx:alpine\n      volumeMounts:\n        - name: site\n          mountPath: /usr/share/nginx/html\n  volumes:\n    - name: site\n      persistentVolumeClaim:\n        claimName: site\n</code></pre>\n<p>The volume has a <code>nodeAffinity</code> for <code>cka-w1</code>, so the scheduler puts the Pod there by itself.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get pod site -n web -o wide\nkubectl exec -n web site -- wget -qO- localhost\n</code></pre>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/storage/persistent-volumes/\" target=\"_blank\" rel=\"noopener\">Persistent Volumes</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes\" target=\"_blank\" rel=\"noopener\">Persistent Volumes: access modes</a></li>\n</ul>"
+    },
+    {
       "id": "api-server-down",
       "title": "Repair a control plane that does not work",
       "domain": "Troubleshooting",
@@ -205,6 +232,67 @@
       ],
       "statement": "<p>The node <code>cka-w1</code> is <code>NotReady</code>, and the Deployment <code>web</code> in the namespace\n<code>shop</code> has no Pods ready: <code>kubectl get deployment web -n shop</code> shows <code>0/2</code>.</p>\n<p>Find the cause and repair the node.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>cka-w1</code> is <code>Ready</code></li>\n<li>The repair still works after <code>cka-w1</code> restarts</li>\n<li>The Deployment <code>web</code> has 2 Pods ready</li>\n<li>Do not remove the node from the cluster, and do not change the Deployment</li>\n</ul>\n<h3>Nodes</h3>\n<p>Open a shell on a node. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh cka-cp\n</code></pre>\n<pre><code class=\"language-bash\">seatrials ssh cka-w1\n</code></pre>\n<p>To use <code>kubectl</code> from your computer, run this first:</p>\n<pre><code class=\"language-bash\">eval &quot;$(seatrials env)&quot;\n</code></pre>",
       "solution": "<p>There are two problems on <code>cka-w1</code>: the kubelet service is disabled, and its configuration has a wrong path.</p>\n<h3>1. Look at the node</h3>\n<pre><code class=\"language-bash\">kubectl get nodes\nkubectl describe node cka-w1\n</code></pre>\n<p>The conditions say <code>Kubelet stopped posting node status</code>. The kubelet reports the state of the node, so it is the first thing to look at.</p>\n<p><code>kubectl get pods -n shop</code> can still show the Pods as <code>1/1 Running</code>. This is the last state that the node reported, not the current one. The control plane marks the Pods as not ready, so the Deployment shows <code>0/2</code>. After about 5 minutes, it also starts to replace them.</p>\n<h3>2. Look at the kubelet</h3>\n<p>Open a shell with <code>seatrials ssh cka-w1</code>, and then:</p>\n<pre><code class=\"language-bash\">systemctl status kubelet\n</code></pre>\n<p>The service is <code>inactive (dead)</code> and <code>disabled</code>. Enable it and start it:</p>\n<pre><code class=\"language-bash\">sudo systemctl enable --now kubelet\nsystemctl status kubelet\n</code></pre>\n<p>It is now enabled, but it stops again after each start.</p>\n<h3>3. Read the log</h3>\n<pre><code class=\"language-bash\">sudo journalctl -u kubelet --no-pager | tail -20\n</code></pre>\n<p>The log says that the kubelet can not load the client CA file <code>/etc/kubernetes/pki/ca-cert.crt</code>. Look at the files in that folder:</p>\n<pre><code class=\"language-bash\">ls /etc/kubernetes/pki\n</code></pre>\n<p>The file is called <code>ca.crt</code>.</p>\n<h3>4. Correct the configuration</h3>\n<p>Edit <code>/var/lib/kubelet/config.yaml</code> and set the right path:</p>\n<pre><code class=\"language-yaml\">authentication:\n  x509:\n    clientCAFile: /etc/kubernetes/pki/ca.crt\n</code></pre>\n<pre><code class=\"language-bash\">sudo systemctl restart kubelet\n</code></pre>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get nodes\nkubectl get pods -n shop\n</code></pre>\n<p>The node is <code>Ready</code> in a few seconds. <code>systemctl is-enabled kubelet</code> must say <code>enabled</code>, or the problem comes back after a restart.</p>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/debug/debug-cluster/\" target=\"_blank\" rel=\"noopener\">Troubleshooting clusters</a></li>\n<li><a href=\"https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/troubleshooting-kubeadm/\" target=\"_blank\" rel=\"noopener\">Troubleshooting kubeadm</a></li>\n</ul>"
+    },
+    {
+      "id": "app-config",
+      "title": "Give an application its configuration",
+      "domain": "Workloads and Scheduling",
+      "minutes": 10,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The Secret api-secret has the token",
+          "points": 2
+        },
+        {
+          "name": "The Pods have MODE from the ConfigMap",
+          "points": 3
+        },
+        {
+          "name": "The Pods have the token in /etc/api/token",
+          "points": 3
+        }
+      ],
+      "statement": "<p>The Deployment <code>api</code> in the namespace <code>shop</code> needs its configuration.\nThe ConfigMap <code>api-config</code> already exists.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Create the Secret <code>api-secret</code> in <code>shop</code>, with the key <code>token</code> and the value <code>s3a-trials-42</code></li>\n<li>The containers of <code>api</code> have the environment variable <code>MODE</code>, from the key <code>mode</code> of <code>api-config</code></li>\n<li>The containers of <code>api</code> have the file <code>/etc/api/token</code>, from the key <code>token</code> of <code>api-secret</code></li>\n<li><code>api</code> has 2 Pods ready</li>\n</ul>\n<h3>Nodes</h3>\n<p>Open a shell on a node. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh cka-cp\n</code></pre>\n<pre><code class=\"language-bash\">seatrials ssh cka-w1\n</code></pre>\n<p>To use <code>kubectl</code> from your computer, run this first:</p>\n<pre><code class=\"language-bash\">eval &quot;$(seatrials env)&quot;\n</code></pre>",
+      "solution": "<p>A ConfigMap or a Secret reaches a container in two ways: as environment variables, or as files in a volume.</p>\n<h3>1. Create the Secret</h3>\n<pre><code class=\"language-bash\">kubectl create secret generic api-secret -n shop --from-literal=token=s3a-trials-42\n</code></pre>\n<p><code>kubectl</code> writes the value in base64 for you. In YAML under <code>data</code>, you write it in base64 yourself. Under <code>stringData</code>, you write it as it is.</p>\n<h3>2. Change the Deployment</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment api -n shop\n</code></pre>\n<pre><code class=\"language-yaml\">spec:\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:alpine\n          env:\n            - name: MODE\n              valueFrom:\n                configMapKeyRef:\n                  name: api-config\n                  key: mode\n          volumeMounts:\n            - name: token\n              mountPath: /etc/api\n              readOnly: true\n      volumes:\n        - name: token\n          secret:\n            secretName: api-secret\n            items:\n              - key: token\n                path: token\n</code></pre>\n<p>Each key of the Secret becomes a file in <code>mountPath</code>. <code>items</code> chooses the keys and their file names. Without <code>items</code>, every key becomes a file.</p>\n<p><code>envFrom</code> would turn every key of the ConfigMap into a variable, also <code>region</code>. <code>valueFrom</code> takes only the key you name.</p>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl rollout status deployment/api -n shop\nkubectl exec -n shop deploy/api -- printenv MODE\nkubectl exec -n shop deploy/api -- cat /etc/api/token\n</code></pre>\n<p>A Pod that names a key or an object that does not exist stays in <code>CreateContainerConfigError</code>, or in <code>ContainerCreating</code> for a missing volume. <code>kubectl describe pod</code> says which.</p>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/configuration/configmap/\" target=\"_blank\" rel=\"noopener\">ConfigMaps</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/configuration/secret/\" target=\"_blank\" rel=\"noopener\">Secrets</a></li>\n</ul>"
+    },
+    {
+      "id": "pod-scheduling",
+      "title": "Schedule Pods on a dedicated node",
+      "domain": "Workloads and Scheduling",
+      "minutes": 10,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The Pods of report run on cka-w1, which keeps its taint",
+          "points": 5
+        },
+        {
+          "name": "The containers request 250m of CPU and 256Mi of memory",
+          "points": 3
+        }
+      ],
+      "statement": "<p>The Deployment <code>report</code> in the namespace <code>batch</code> has 2 Pods, and both are\n<code>Pending</code>. The node <code>cka-w1</code> is reserved for it.</p>\n<p>Make the Pods run.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Both Pods of <code>report</code> run on <code>cka-w1</code>, and nowhere else</li>\n<li>Each container requests <code>250m</code> of CPU and <code>256Mi</code> of memory, with a memory limit of <code>256Mi</code></li>\n<li>Keep the taint and the labels of <code>cka-w1</code></li>\n<li>Do not change the nodes in any other way</li>\n</ul>\n<h3>Nodes</h3>\n<p>Open a shell on a node. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh cka-cp\n</code></pre>\n<pre><code class=\"language-bash\">seatrials ssh cka-w1\n</code></pre>\n<p>To use <code>kubectl</code> from your computer, run this first:</p>\n<pre><code class=\"language-bash\">eval &quot;$(seatrials env)&quot;\n</code></pre>",
+      "solution": "<p>There are two problems: the Pods do not tolerate the taint of <code>cka-w1</code>, and each one asks for more CPU than a node has.</p>\n<h3>1. Read the events</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n batch\nkubectl describe pod -n batch -l app=report\n</code></pre>\n<p>The event <code>FailedScheduling</code> lists why each node was refused: <code>untolerated taint {dedicated: reports}</code>, <code>Insufficient cpu</code>, and the taint of the control plane.</p>\n<h3>2. Look at the node</h3>\n<pre><code class=\"language-bash\">kubectl describe node cka-w1 | grep -A3 -E 'Taints|Labels'\nkubectl get node cka-w1 -o jsonpath='{.status.allocatable.cpu}'\n</code></pre>\n<p><code>cka-w1</code> has the taint <code>dedicated=reports:NoSchedule</code> and the label <code>workload=reports</code>. It has 2 CPUs, and the Pods request 4.</p>\n<p>The <code>nodeSelector</code> already sends the Pods to <code>cka-w1</code>. A toleration only lets them in. Both are needed to keep them there and nowhere else.</p>\n<h3>3. Change the Deployment</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment report -n batch\n</code></pre>\n<pre><code class=\"language-yaml\">spec:\n  template:\n    spec:\n      nodeSelector:\n        workload: reports\n      tolerations:\n        - key: dedicated\n          operator: Equal\n          value: reports\n          effect: NoSchedule\n      containers:\n        - name: report\n          image: nginx:alpine\n          resources:\n            requests:\n              cpu: 250m\n              memory: 256Mi\n            limits:\n              memory: 256Mi\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n batch -o wide\n</code></pre>\n<p>Both Pods are <code>Running</code> on <code>cka-w1</code>.</p>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/\" target=\"_blank\" rel=\"noopener\">Taints and Tolerations</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/\" target=\"_blank\" rel=\"noopener\">Assigning Pods to Nodes</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/\" target=\"_blank\" rel=\"noopener\">Resource Management for Pods and Containers</a></li>\n</ul>"
+    },
+    {
+      "id": "rollout-rollback",
+      "title": "Roll back a broken update",
+      "domain": "Workloads and Scheduling",
+      "minutes": 8,
+      "points": 8,
+      "checks": [
+        {
+          "name": "web runs the previous image with 3 Pods up to date",
+          "points": 5
+        },
+        {
+          "name": "Updates keep 3 Pods ready",
+          "points": 3
+        }
+      ],
+      "statement": "<p>Someone updated the Deployment <code>web</code> in the namespace <code>shop</code>, and the\nupdate never finished: <code>kubectl rollout status deployment/web -n shop</code> waits forever.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>web</code> goes back to the image it had before the update, with 3 Pods ready and up to date</li>\n<li>From now on, an update never leaves fewer than 3 Pods ready: set <code>maxUnavailable</code> to <code>0</code> and <code>maxSurge</code> to <code>1</code></li>\n<li>Do not delete the Deployment</li>\n</ul>\n<h3>Nodes</h3>\n<p>Open a shell on a node. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh cka-cp\n</code></pre>\n<pre><code class=\"language-bash\">seatrials ssh cka-w1\n</code></pre>\n<p>To use <code>kubectl</code> from your computer, run this first:</p>\n<pre><code class=\"language-bash\">eval &quot;$(seatrials env)&quot;\n</code></pre>",
+      "solution": "<p>The update asked for an image that does not exist. The new Pod can not start, so the rollout stops, and the old Pods keep running.</p>\n<h3>1. Look at the rollout</h3>\n<pre><code class=\"language-bash\">kubectl rollout status deployment/web -n shop\nkubectl get pods -n shop\nkubectl rollout history deployment/web -n shop\n</code></pre>\n<p>One Pod is in <code>ImagePullBackOff</code>. The history has two revisions: the update is revision 2.</p>\n<pre><code class=\"language-bash\">kubectl rollout history deployment/web -n shop --revision=1\n</code></pre>\n<p>Revision 1 uses <code>nginx:stable-alpine</code>.</p>\n<h3>2. Roll back</h3>\n<pre><code class=\"language-bash\">kubectl rollout undo deployment/web -n shop\nkubectl rollout status deployment/web -n shop\n</code></pre>\n<p><code>undo</code> goes back one revision. <code>--to-revision=1</code> does the same here. The rollback becomes a new revision, 3.</p>\n<h3>3. Change the strategy</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment web -n shop\n</code></pre>\n<pre><code class=\"language-yaml\">spec:\n  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxUnavailable: 0\n      maxSurge: 1\n</code></pre>\n<p>With <code>maxUnavailable: 0</code>, an update removes an old Pod only when a new one is ready. <code>maxSurge: 1</code> lets it create one extra Pod at a time. A change to the strategy does not create a new revision: only changes to the Pod template do.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get deployment web -n shop\nkubectl get deployment web -n shop -o jsonpath='{.spec.template.spec.containers[0].image}'\n</code></pre>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment\" target=\"_blank\" rel=\"noopener\">Deployments: rolling back</a></li>\n</ul>"
     }
   ]
 }
