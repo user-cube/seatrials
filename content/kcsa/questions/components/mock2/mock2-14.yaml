@@ -1,0 +1,16 @@
+topic: etcd-and-storage
+question: Which reclaim policy deletes the storage behind a PersistentVolume when its claim is deleted?
+correct: Delete
+wrong:
+  - Retain
+  - Recreate
+  - Released
+explanation:
+  en: With Delete, the volume and the storage behind it go away with the claim. With Retain, the data stays, and you must protect or remove it.
+  pt: Com Delete, o volume e o armazenamento por trás desaparecem com o claim. Com Retain, os dados ficam, e tens de os proteger ou apagar.
+whyNot:
+  Retain:
+    en: It keeps the volume and its data until someone cleans it by hand.
+    pt: Mantém o volume e os dados até alguém os limpar à mão.
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

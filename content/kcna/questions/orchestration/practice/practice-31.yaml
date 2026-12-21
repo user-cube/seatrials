@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: A Pod is stuck in ContainerCreating and its events mention a missing ConfigMap. How do you fix it?
+correct: Create the ConfigMap in the same namespace as the Pod
+wrong:
+  - Increase the memory limit of the container in the Pod
+  - Delete the node on which the Pod has been scheduled
+  - Change the Service type of the Pod to LoadBalancer
+explanation:
+  en: The Pod is waiting for the ConfigMap, and starts by itself once it exists. ConfigMaps and Secrets must be in the same namespace as the Pod.
+  pt: O Pod está à espera do ConfigMap e arranca sozinho quando este existir. ConfigMaps e Secrets têm de estar no mesmo namespace do Pod.
+source: https://kubernetes.io/docs/concepts/configuration/configmap/
+reviewedBy: []

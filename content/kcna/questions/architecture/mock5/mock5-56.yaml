@@ -1,0 +1,12 @@
+topic: observability
+question: The p99 latency of a service is 800 ms. What does it mean?
+correct: 99% of requests took 800 ms or less
+wrong:
+  - The average request took 800 ms
+  - 99 requests took exactly 800 ms
+  - Only 1% of requests took 800 ms or less
+explanation:
+  en: A percentile shows the experience of the slowest requests, which an average hides. Here, 1 request in 100 took longer than 800 ms.
+  pt: Um percentil mostra a experiência dos pedidos mais lentos, que a média esconde. Aqui, 1 pedido em cada 100 demorou mais de 800 ms.
+source: https://prometheus.io/docs/practices/histograms/
+reviewedBy: []

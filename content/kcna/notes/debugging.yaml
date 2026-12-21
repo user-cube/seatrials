@@ -1,0 +1,45 @@
+summary:
+  en: "When an application in the cluster does not behave, follow the path of a request: Service, Pods, containers and configuration. Look inside the container when you need to."
+  pt: "Quando uma aplicação no cluster não se porta bem, segue o caminho de um pedido: Service, Pods, contentores e configuração. Olha para dentro do contentor quando for preciso."
+concepts:
+  - term:
+      en: kubectl logs
+      pt: kubectl logs
+    text:
+      en: What the container writes to stdout and stderr. -c chooses the container, -f follows and --previous shows the last run.
+      pt: O que o contentor escreve no stdout e stderr. -c escolhe o contentor, -f acompanha e --previous mostra a execução anterior.
+  - term:
+      en: kubectl exec
+      pt: kubectl exec
+    text:
+      en: Runs a command inside a running container, if the image has it.
+      pt: Corre um comando dentro de um contentor a correr, se a imagem o tiver.
+  - term:
+      en: kubectl debug
+      pt: kubectl debug
+    text:
+      en: Adds an ephemeral container with tools to a running Pod, or starts a Pod to inspect a node.
+      pt: Acrescenta um contentor efémero com ferramentas a um Pod a correr, ou arranca um Pod para inspecionar um nó.
+  - term:
+      en: kubectl port-forward
+      pt: kubectl port-forward
+    text:
+      en: Sends a local port to a Pod or Service, to test it without exposing it.
+      pt: Liga uma porta local a um Pod ou Service, para o testar sem o expor.
+  - term:
+      en: Probes
+      pt: Probes
+    text:
+      en: Liveness restarts a container that is stuck. Readiness takes a Pod out of the Service while it is not ready. Startup waits for a slow start.
+      pt: A liveness reinicia um contentor encravado. A readiness tira o Pod do Service enquanto não está pronto. A startup espera por um arranque lento.
+exam:
+  - en: "It works with port-forward to the Pod but not through the Service: look at the selector, readiness and targetPort."
+    pt: "Funciona com port-forward para o Pod mas não pelo Service: vê o selector, a readiness e o targetPort."
+  - en: A failing liveness probe causes restarts. A failing readiness probe only stops the traffic.
+    pt: Uma liveness probe a falhar causa reinícios. Uma readiness probe a falhar só corta o tráfego.
+  - en: Inside a Pod, localhost is the Pod itself. To reach another Pod, use a Service.
+    pt: Dentro de um Pod, localhost é o próprio Pod. Para chegar a outro Pod, usa um Service.
+  - en: Environment variables from a ConfigMap do not change until the container restarts. Mounted files do, after a while, except with subPath.
+    pt: As variáveis de ambiente de um ConfigMap não mudam até o contentor reiniciar. Os ficheiros montados mudam, passado um pouco, exceto com subPath.
+  - en: "No shell in the image: kubectl debug adds a temporary container with tools."
+    pt: "Sem shell na imagem: kubectl debug acrescenta um contentor temporário com ferramentas."

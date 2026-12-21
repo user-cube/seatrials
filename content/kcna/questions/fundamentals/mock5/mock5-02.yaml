@@ -1,0 +1,12 @@
+topic: core-concepts
+question: Which restartPolicy values can the Pods of a Job use?
+correct: Never or OnFailure
+wrong:
+  - Only Always
+  - Always or OnFailure
+  - Any value, including Always
+explanation:
+  en: A Job is for work that ends, so its Pods must be allowed to finish. Always would restart them forever, so it is not accepted.
+  pt: Um Job é para trabalho que termina, por isso os seus Pods têm de poder acabar. Always reiniciava-os para sempre, por isso não é aceite.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/job/
+reviewedBy: []

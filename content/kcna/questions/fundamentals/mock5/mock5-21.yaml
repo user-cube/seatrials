@@ -1,0 +1,12 @@
+topic: scheduling
+question: "In a Pod anti-affinity rule, what does topologyKey: topology.kubernetes.io/zone mean?"
+correct: Nodes in the same zone count as the same place
+wrong:
+  - The Pods must use a volume in the same zone
+  - The rule applies only to nodes with no zone label
+  - Each node must be in a zone of its own
+explanation:
+  en: The rule looks at the value of that label on each node. With zone, the replicas spread across zones and not only across nodes.
+  pt: A regra olha para o valor dessa label em cada nó. Com zone, as réplicas espalham-se por zonas e não apenas por nós.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+reviewedBy: []

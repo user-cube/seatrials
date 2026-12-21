@@ -1,0 +1,33 @@
+summary:
+  en: Security uses several controls together, so that one failure is not enough. Isolation limits how far an attacker can go after getting in.
+  pt: A segurança junta vários controlos, para que uma só falha não chegue. O isolamento limita até onde vai um atacante depois de entrar.
+concepts:
+  - term:
+      en: Defense in depth
+      pt: Defesa em profundidade
+    text:
+      en: Several layers of protection. If one fails, the next still protects.
+      pt: Várias camadas de proteção. Se uma falhar, a seguinte continua a proteger.
+  - term:
+      en: Least privilege
+      pt: Privilégio mínimo
+    text:
+      en: Each person and workload gets only the access they need.
+      pt: Cada pessoa e aplicação recebe só o acesso de que precisa.
+  - term:
+      en: Zero trust
+      pt: Zero trust
+    text:
+      en: Being inside the network gives no trust. Every request is authenticated and authorized.
+      pt: Estar dentro da rede não dá confiança. Cada pedido é autenticado e autorizado.
+  - term:
+      en: Sandboxed runtimes
+      pt: Runtimes com sandbox
+    text:
+      en: gVisor puts its own kernel, in user space, in front of the real one. Kata Containers uses a lightweight virtual machine. You choose them with a RuntimeClass.
+      pt: O gVisor põe um kernel próprio, em user space, à frente do real. O Kata Containers usa uma máquina virtual leve. Escolhem-se com uma RuntimeClass.
+exam:
+  - en: Normal containers share the kernel of the node. That is why a kernel flaw is so serious.
+    pt: Os contentores normais partilham o kernel do nó. Por isso, uma falha no kernel é tão grave.
+  - en: Preventive controls block, detective controls warn, and corrective controls repair.
+    pt: Os controlos preventivos bloqueiam, os detetivos avisam e os corretivos reparam.

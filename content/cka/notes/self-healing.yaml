@@ -1,0 +1,33 @@
+summary:
+  en: Controllers keep the number of Pods, and probes tell the kubelet when to restart a container or stop sending it traffic.
+  pt: Os controladores mantêm o número de Pods, e as probes dizem ao kubelet quando reiniciar um contentor ou deixar de lhe mandar tráfego.
+concepts:
+  - term:
+      en: Liveness probe
+      pt: Liveness probe
+    text:
+      en: When it fails, the kubelet restarts the container.
+      pt: Quando falha, o kubelet reinicia o contentor.
+  - term:
+      en: Readiness probe
+      pt: Readiness probe
+    text:
+      en: When it fails, the Pod leaves the endpoints of its Services. It is not restarted.
+      pt: Quando falha, o Pod sai dos endpoints dos seus Services. Não é reiniciado.
+  - term:
+      en: Startup probe
+      pt: Startup probe
+    text:
+      en: Holds the other probes until the application has started. For slow starts.
+      pt: Adia as outras probes até a aplicação arrancar. Para arranques lentos.
+  - term:
+      en: Controllers
+      pt: Controladores
+    text:
+      en: Deployment for most apps, StatefulSet for a stable name and disk, DaemonSet for one Pod on each node, Job for work that ends.
+      pt: Deployment para a maioria das apps, StatefulSet para nome e disco estáveis, DaemonSet para um Pod em cada nó, Job para trabalho que acaba.
+exam:
+  - en: "restartPolicy: Always for Deployments, OnFailure or Never for Jobs."
+    pt: "restartPolicy: Always para Deployments, OnFailure ou Never para Jobs."
+  - en: A PodDisruptionBudget limits how many Pods a drain can remove at once.
+    pt: Um PodDisruptionBudget limita quantos Pods um drain pode tirar de uma vez.

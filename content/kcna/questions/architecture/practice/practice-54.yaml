@@ -1,0 +1,12 @@
+topic: ecosystem-and-principles
+question: What does a microservices architecture allow teams to do?
+correct: Deploy and scale each service independently
+wrong:
+  - Avoid network calls between parts of the app
+  - Use one shared codebase with a single release
+  - Remove the need for monitoring the application
+explanation:
+  en: Each service is a separate application, so it can be released without waiting for the others. The price is more complexity in networking, observability and operations.
+  pt: Cada serviço é uma aplicação à parte, por isso pode ser lançado sem esperar pelos outros. O preço é mais complexidade de rede, observabilidade e operação.
+source: https://glossary.cncf.io/microservices-architecture/
+reviewedBy: []

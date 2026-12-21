@@ -1,0 +1,12 @@
+topic: trust-boundaries-and-data
+question: What does a data flow diagram show in a threat model?
+correct: How data moves between users, processes and stores
+wrong:
+  - How many engineers are needed to fix each threat
+  - How much each security tool will cost per year
+  - How long each request waits in a queue
+explanation:
+  en: Drawing where the data goes shows the boundaries it crosses, and those are the places to look for threats.
+  pt: Desenhar por onde passam os dados mostra as fronteiras que atravessam, e é nesses sítios que se procuram ameaças.
+source: https://community.owasp.org/Threat_Modeling_Process
+reviewedBy: []

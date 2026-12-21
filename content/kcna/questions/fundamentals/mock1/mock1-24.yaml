@@ -1,0 +1,12 @@
+topic: containerization
+question: What does the Container Runtime Interface (CRI) define?
+correct: How the kubelet communicates with container runtimes
+wrong:
+  - How containers attach to the Pod network on each node
+  - How container images are laid out inside a registry
+  - How storage vendors expose volumes to the cluster
+explanation:
+  en: The CRI is the API that the kubelet uses to ask any runtime to start and stop containers. CRI = runtime, CNI = networking, CSI = storage. The image format belongs to the OCI.
+  pt: A CRI é a API que o kubelet usa para pedir a qualquer runtime que arranque e pare containers. CRI = runtime, CNI = rede, CSI = storage. O formato das imagens é da OCI.
+source: https://kubernetes.io/docs/concepts/containers/cri/
+reviewedBy: []

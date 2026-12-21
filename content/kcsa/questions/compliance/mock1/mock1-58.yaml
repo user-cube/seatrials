@@ -1,0 +1,16 @@
+topic: threat-modeling-frameworks
+question: What is MITRE ATT&CK?
+correct: A knowledge base of tactics and techniques used by attackers
+wrong:
+  - A tool that attacks a cluster to find its weak points
+  - A certification for people who respond to incidents
+  - A list of safe settings for the nodes of a cluster
+explanation:
+  en: It describes what real attackers do, from getting in to causing damage. There is a matrix only for containers.
+  pt: Descreve o que os atacantes reais fazem, desde entrar até causar estragos. Há uma matriz só para contentores.
+whyNot:
+  A list of safe settings for the nodes of a cluster:
+    en: That is a benchmark, such as the one from CIS.
+    pt: Isso é um benchmark, como o do CIS.
+source: https://attack.mitre.org/
+reviewedBy: []

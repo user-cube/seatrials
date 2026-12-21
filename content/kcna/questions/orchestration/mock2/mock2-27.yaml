@@ -1,0 +1,12 @@
+topic: networking
+question: What is the default port range for NodePort Services?
+correct: 30000-32767
+wrong:
+  - 1024-49151
+  - 8000-9000
+  - 20000-25000
+explanation:
+  en: Kubernetes picks a free port from this range, unless you choose one yourself. The default range can be changed on the API server.
+  pt: O Kubernetes escolhe uma porta livre neste intervalo, a não ser que indiques uma. O intervalo por omissão pode ser alterado no API server.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

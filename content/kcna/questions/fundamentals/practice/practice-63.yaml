@@ -1,0 +1,12 @@
+topic: administration
+question: In what order should you upgrade a cluster?
+correct: Control plane first, then the worker nodes
+wrong:
+  - Worker nodes first, then the control plane
+  - All nodes at the same time, to avoid skew
+  - Only the nodes where the workloads are running
+explanation:
+  en: A kubelet must never be newer than the API server, so the control plane goes first.
+  pt: O kubelet nunca pode ser mais recente do que o API server, por isso o control plane vai primeiro.
+source: https://kubernetes.io/docs/tasks/administer-cluster/cluster-upgrade/
+reviewedBy: []

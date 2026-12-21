@@ -1,0 +1,12 @@
+topic: security
+question: By which lifecycle phases does the Kubernetes documentation organize cloud native security?
+correct: Develop, Distribute, Deploy, Runtime
+wrong:
+  - Plan, Build, Release, Retire
+  - Identify, Protect, Detect, Respond
+  - Sandbox, Incubating, Graduated, Archived
+explanation:
+  en: "The phases follow the life of an app, from writing the code to running it. Each phase has its own controls, such as image scanning in Distribute. Older material uses the 4Cs model: Cloud, Cluster, Container, Code."
+  pt: "As fases seguem a vida de uma aplicação, desde escrever o código até corrê-la. Cada fase tem os seus controlos, como a análise de imagens em Distribute. Material mais antigo usa o modelo 4Cs: Cloud, Cluster, Container, Code."
+source: https://kubernetes.io/docs/concepts/security/cloud-native-security/
+reviewedBy: []

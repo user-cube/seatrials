@@ -1,0 +1,12 @@
+topic: containerization
+question: What is a running container, from the point of view of its host?
+correct: A process that the operating system isolates and limits
+wrong:
+  - A virtual machine that boots its own operating system
+  - An image file that the host opens in read-only mode
+  - A user account that has its own home directory
+explanation:
+  en: The host runs it like any other process, with its own view of the system (namespaces) and limits on resources (cgroups). Its files come from the container image.
+  pt: O host corre-o como qualquer outro processo, com uma vista própria do sistema (namespaces) e limites de recursos (cgroups). Os ficheiros vêm da imagem do container.
+source: https://glossary.cncf.io/container/
+reviewedBy: []

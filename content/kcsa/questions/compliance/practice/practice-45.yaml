@@ -1,0 +1,16 @@
+topic: supply-chain-compliance-and-tooling
+question: In SLSA 1.x, what does Build Level 1 ask for?
+correct: Provenance that shows how the package was built
+wrong:
+  - A build system that is protected against tampering
+  - Two people who approve every change in the code
+  - A scan without any known vulnerabilities
+explanation:
+  en: Level 1 needs provenance. Level 2 adds a hosted build platform that signs it, and Level 3 a hardened one.
+  pt: O nível 1 exige proveniência. O nível 2 acrescenta uma plataforma de build alojada que a assina, e o nível 3 uma plataforma reforçada.
+whyNot:
+  A build system that is protected against tampering:
+    en: That is Build Level 3.
+    pt: Isso é o Build Level 3.
+source: https://slsa.dev/spec/v1.1/levels
+reviewedBy: []

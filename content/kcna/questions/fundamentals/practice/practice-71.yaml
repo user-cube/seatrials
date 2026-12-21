@@ -1,0 +1,12 @@
+topic: containerization
+question: What is a container registry?
+correct: A service that stores and distributes container images
+wrong:
+  - A list of the containers that are running on a node
+  - A database with the resource usage of each container
+  - A tool that converts virtual machines into containers
+explanation:
+  en: You push images to it after a build, and the nodes pull them from there. Docker Hub, GitHub Container Registry and Harbor are examples.
+  pt: Envias para lá as imagens depois do build, e os nós vão lá buscá-las. Docker Hub, GitHub Container Registry e Harbor são exemplos.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

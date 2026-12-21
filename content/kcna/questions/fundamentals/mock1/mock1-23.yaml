@@ -1,0 +1,12 @@
+topic: containerization
+question: Which Linux kernel feature limits the CPU and memory a container can use?
+correct: cgroups
+wrong:
+  - namespaces
+  - chroot
+  - iptables
+explanation:
+  en: cgroups (control groups) measure and limit the CPU and memory of a group of processes. namespaces isolate what the process can see (PIDs, network, mounts).
+  pt: Os cgroups (control groups) medem e limitam o CPU e a memória de um grupo de processos. Os namespaces isolam o que o processo vê (PIDs, rede, mounts).
+source: https://kubernetes.io/docs/concepts/architecture/cgroups/
+reviewedBy: []

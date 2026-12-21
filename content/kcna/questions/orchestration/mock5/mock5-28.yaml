@@ -1,0 +1,12 @@
+topic: networking
+question: "What does sessionAffinity: ClientIP do in a Service?"
+correct: It sends requests from one client to the same Pod
+wrong:
+  - It allows only one client IP address to connect
+  - It shows the IP address of the client to the user
+  - It gives each client its own Service address
+explanation:
+  en: The Service remembers which Pod each client IP address used and keeps sending it there, for three hours by default. It helps apps that keep sessions in memory.
+  pt: O Service lembra-se do Pod que cada endereço IP de cliente usou e continua a enviá-lo para lá, durante três horas por omissão. Ajuda aplicações que guardam sessões em memória.
+source: https://kubernetes.io/docs/reference/networking/virtual-ips/
+reviewedBy: []

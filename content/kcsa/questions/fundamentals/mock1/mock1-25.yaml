@@ -1,0 +1,16 @@
+topic: authentication-and-authorization
+question: What does a RoleBinding do?
+correct: Gives the permissions of a role to users, groups or ServiceAccounts
+wrong:
+  - Defines which actions are allowed on which resources
+  - Connects a ServiceAccount to an account in the cloud provider
+  - Denies the actions that a role does not list, for all users
+explanation:
+  en: The role says what can be done, and the binding says who can do it, inside one namespace.
+  pt: A role diz o que se pode fazer, e o binding diz quem o pode fazer, dentro de um namespace.
+whyNot:
+  Defines which actions are allowed on which resources:
+    en: That is the Role or ClusterRole.
+    pt: Isso é a Role ou ClusterRole.
+source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+reviewedBy: []

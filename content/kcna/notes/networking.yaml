@@ -1,0 +1,63 @@
+summary:
+  en: Each Pod gets its own IP address, and Pods reach each other directly. Services give a stable address to a changing group of Pods, and Ingress or Gateway API bring HTTP traffic in from outside.
+  pt: Cada Pod tem o seu endereço IP, e os Pods chegam uns aos outros diretamente. Os Services dão um endereço estável a um grupo de Pods que muda, e o Ingress ou a Gateway API trazem tráfego HTTP de fora.
+concepts:
+  - term:
+      en: CNI plugin
+      pt: CNI plugin
+    text:
+      en: "Gives Pods their IP addresses and connects them. Examples: Calico, Cilium, Flannel."
+      pt: "Dá os endereços IP aos Pods e liga-os. Exemplos: Calico, Cilium, Flannel."
+  - term:
+      en: Service types
+      pt: Tipos de Service
+    text:
+      en: ClusterIP (only inside), NodePort (a port on every node), LoadBalancer (a load balancer outside) and ExternalName (only a DNS name).
+      pt: ClusterIP (só dentro), NodePort (uma porta em cada nó), LoadBalancer (um load balancer de fora) e ExternalName (só um nome DNS).
+  - term:
+      en: EndpointSlices
+      pt: EndpointSlices
+    text:
+      en: The list of ready Pod addresses behind a Service, kept up to date by Kubernetes.
+      pt: A lista dos endereços dos Pods prontos atrás de um Service, mantida pelo Kubernetes.
+  - term:
+      en: kube-proxy
+      pt: kube-proxy
+    text:
+      en: Turns Services into rules on each node, so traffic to the Service IP reaches a Pod.
+      pt: Transforma os Services em regras em cada nó, para que o tráfego para o IP do Service chegue a um Pod.
+  - term:
+      en: CoreDNS
+      pt: CoreDNS
+    text:
+      en: The DNS of the cluster. It gives names to Services, and to Pods of headless Services.
+      pt: O DNS do cluster. Dá nomes aos Services, e aos Pods dos Services headless.
+  - term:
+      en: Headless Service
+      pt: Headless Service
+    text:
+      en: "A Service with clusterIP: None. DNS returns the Pod addresses directly. Used with StatefulSets."
+      pt: "Um Service com clusterIP: None. O DNS devolve diretamente os endereços dos Pods. Usado com StatefulSets."
+  - term:
+      en: Ingress and Gateway API
+      pt: Ingress e Gateway API
+    text:
+      en: Route HTTP by host and path to Services. Gateway API is the newer one, with separate roles for the platform and the application teams.
+      pt: Encaminham HTTP por host e caminho para Services. A Gateway API é a mais recente, com papéis separados para a equipa da plataforma e as das aplicações.
+  - term:
+      en: NetworkPolicy
+      pt: NetworkPolicy
+    text:
+      en: Rules about which Pods can talk to which, by labels, namespaces or IP blocks. If several select the same Pod, what they allow adds up.
+      pt: Regras sobre que Pods podem falar com quais, por labels, namespaces ou blocos de IP. Se várias escolhem o mesmo Pod, o que permitem soma-se.
+exam:
+  - en: Every Pod can reach every other Pod without NAT.
+    pt: Todos os Pods chegam a todos os outros sem NAT.
+  - en: "DNS name of a Service: name.namespace.svc.cluster.local. Inside the same namespace, the name is enough."
+    pt: "Nome DNS de um Service: nome.namespace.svc.cluster.local. Dentro do mesmo namespace, basta o nome."
+  - en: A Service chooses Pods by labels and only sends traffic to the ones that are ready.
+    pt: Um Service escolhe Pods pelas labels e só manda tráfego para os que estão prontos.
+  - en: Ingress and Gateway API do nothing without a controller.
+    pt: O Ingress e a Gateway API não fazem nada sem um controller.
+  - en: Without a NetworkPolicy everything is allowed. Once one selects a Pod, only what it allows gets through. The CNI plugin has to support it.
+    pt: Sem NetworkPolicy tudo é permitido. Quando uma seleciona um Pod, só passa o que ela permite. O plugin CNI tem de a suportar.

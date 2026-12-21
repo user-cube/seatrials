@@ -1,0 +1,16 @@
+topic: troubleshooting
+question: A Pod shows the status ImagePullBackOff. What should you check first?
+correct: The image name, tag and registry credentials
+wrong:
+  - The liveness probe path and its timeout
+  - The CPU limits that are set on the container
+  - The selector of the Service in front of it
+explanation:
+  en: "The kubelet cannot fetch the image: wrong name or tag, private image, or unreachable registry."
+  pt: "O kubelet não consegue obter a imagem: nome ou tag errados, imagem privada ou registo inacessível."
+whyNot:
+  The liveness probe path and its timeout:
+    en: Probes only run once the container has started, and here the image is still missing.
+    pt: As probes só correm depois de o container arrancar, e aqui ainda falta a imagem.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

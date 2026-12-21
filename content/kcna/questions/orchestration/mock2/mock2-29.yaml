@@ -1,0 +1,16 @@
+topic: networking
+question: Which API is the more expressive successor to Ingress, with resources such as HTTPRoute?
+correct: Gateway API
+wrong:
+  - Service Mesh Interface
+  - Container Network Interface
+  - EndpointSlice API
+explanation:
+  en: It has built in what Ingress only did through annotations, such as dividing traffic between versions. Gateway API separates roles with GatewayClass, Gateway and Route. The Ingress API is frozen.
+  pt: Já inclui o que o Ingress só fazia com annotations, como dividir o tráfego entre versões. A Gateway API separa papéis com GatewayClass, Gateway e Route. A API Ingress está congelada.
+whyNot:
+  Container Network Interface:
+    en: The CNI connects Pods to the network. It has no routes for HTTP.
+    pt: A CNI liga os Pods à rede. Não tem rotas HTTP.
+source: https://kubernetes.io/docs/concepts/services-networking/gateway/
+reviewedBy: []

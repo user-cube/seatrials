@@ -1,0 +1,16 @@
+topic: service-mesh-and-certificates
+question: How can all the traffic between nodes be encrypted without a service mesh?
+correct: With WireGuard or IPsec in the network plugin
+wrong:
+  - With a NetworkPolicy that denies by default
+  - With an Ingress that has a certificate
+  - With kube-proxy in the IPVS mode
+explanation:
+  en: Some network plugins, such as Cilium, encrypt what goes from one node to another, for all the Pods.
+  pt: Alguns plugins de rede, como o Cilium, cifram o que passa de um nó para outro, para todos os Pods.
+whyNot:
+  With a NetworkPolicy that denies by default:
+    en: It blocks connections, but does not encrypt the ones that are allowed.
+    pt: Bloqueia ligações, mas não cifra as que são permitidas.
+source: https://docs.cilium.io/en/stable/security/network/encryption/
+reviewedBy: []

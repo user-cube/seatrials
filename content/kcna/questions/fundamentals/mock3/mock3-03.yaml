@@ -1,0 +1,16 @@
+topic: core-concepts
+question: Which signal does Kubernetes send first when it stops a container?
+correct: SIGTERM, then SIGKILL after a grace period
+wrong:
+  - SIGKILL, then SIGTERM if it keeps running
+  - SIGHUP, so that it reloads its configuration
+  - SIGSTOP, so that it can be resumed later on
+explanation:
+  en: SIGTERM asks the app to stop cleanly. SIGKILL only comes if it is still running when the time is up. The default grace period is 30 seconds. The app should use it to finish its work.
+  pt: O SIGTERM pede à aplicação que termine de forma limpa. O SIGKILL só vem se ela ainda estiver a correr quando o tempo acaba. O período de graça por omissão é 30 segundos. A aplicação deve usá-lo para terminar o trabalho.
+whyNot:
+  SIGKILL, then SIGTERM if it keeps running:
+    en: SIGKILL cannot be handled by the app, so it is the last resort.
+    pt: A aplicação não consegue tratar o SIGKILL, por isso é o último recurso.
+source: https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/
+reviewedBy: []

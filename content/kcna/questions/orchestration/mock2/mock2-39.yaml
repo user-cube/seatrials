@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: Pods can reach each other by IP but not by Service name. Where is the problem most likely to be?
+correct: In the cluster DNS
+wrong:
+  - In the container runtime
+  - In the kube-scheduler
+  - In the storage driver
+explanation:
+  en: If IPs work and names do not, check the CoreDNS Pods in kube-system.
+  pt: Se por IP funciona e por nome não, verifica os Pods do CoreDNS em kube-system.
+source: https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/
+reviewedBy: []

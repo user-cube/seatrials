@@ -1,0 +1,12 @@
+topic: observability
+question: Which technology lets tools such as Tetragon and Cilium observe the kernel without changing it?
+correct: eBPF
+wrong:
+  - CRI
+  - OCI
+  - CSI
+explanation:
+  en: eBPF runs small, checked programs inside the kernel, which see system calls and network traffic with little cost.
+  pt: O eBPF corre pequenos programas verificados dentro do kernel, que veem as chamadas ao sistema e o tráfego de rede com pouco custo.
+source: https://ebpf.io/what-is-ebpf/
+reviewedBy: []

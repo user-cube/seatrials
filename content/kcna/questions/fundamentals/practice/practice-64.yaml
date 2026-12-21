@@ -1,0 +1,12 @@
+topic: administration
+question: What is a finalizer used for?
+correct: To run cleanup steps before an object is fully deleted
+wrong:
+  - To stop a container after it has reached its time limit
+  - To mark the last Pod that is created during a rollout
+  - To close idle connections to the API server each night
+explanation:
+  en: The object stays in Terminating until its controllers remove the finalizers.
+  pt: O objeto fica em Terminating até os controllers responsáveis removerem os finalizers.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: What you do not put in an image cannot be attacked. Use small images, know what is in them, and never put credentials inside.
+  pt: O que não pões numa imagem não pode ser atacado. Usa imagens pequenas, sabe o que têm e nunca lhes ponhas credenciais.
+concepts:
+  - term:
+      en: Minimal image
+      pt: Imagem mínima
+    text:
+      en: "Distroless or scratch: no shell and no package manager. Less to attack and less to update."
+      pt: "Distroless ou scratch: sem shell nem gestor de pacotes. Há menos para atacar e menos para atualizar."
+  - term:
+      en: Multi-stage build
+      pt: Build em várias fases
+    text:
+      en: Builds in one stage and copies only the result. Compilers stay out of the final image.
+      pt: Compila numa fase e copia só o resultado. Os compiladores ficam fora da imagem final.
+  - term:
+      en: Digest
+      pt: Digest
+    text:
+      en: Identifies the exact content of an image. A tag can be moved to other content, a digest cannot.
+      pt: Identifica o conteúdo exato de uma imagem. Uma tag pode passar para outro conteúdo, um digest não.
+  - term:
+      en: Dependency scan
+      pt: Análise de dependências
+    text:
+      en: Also called software composition analysis. It looks for known vulnerabilities in the libraries you use.
+      pt: Também se chama software composition analysis. Procura vulnerabilidades conhecidas nas bibliotecas que usas.
+exam:
+  - en: Deleting a file in a later layer does not remove it from the image. The earlier layer still has it.
+    pt: Apagar um ficheiro numa camada posterior não o retira da imagem. A camada anterior ainda o tem.
+  - en: Shift left means finding problems early, while the code is being written and built.
+    pt: Shift left é encontrar os problemas cedo, enquanto se escreve e compila o código.

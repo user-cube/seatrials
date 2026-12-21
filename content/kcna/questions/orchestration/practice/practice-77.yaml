@@ -1,0 +1,12 @@
+topic: security
+question: What is a software bill of materials (SBOM)?
+correct: A list of the components that make up a piece of software
+wrong:
+  - A price list of the cloud services that an application uses
+  - A report of the attacks blocked by a firewall in a month
+  - A signature that proves who has built a container image
+explanation:
+  en: It is like the list of ingredients of the software, with libraries and versions. It shows quickly whether you are affected by a newly found vulnerability.
+  pt: É como a lista de ingredientes do software, com bibliotecas e versões. Permite saber depressa se és afetado por uma vulnerabilidade nova.
+source: https://docs.docker.com/build/metadata/attestations/sbom/
+reviewedBy: []

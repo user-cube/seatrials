@@ -1,0 +1,12 @@
+topic: debugging
+question: What does an exit code of 137 usually mean for a container?
+correct: It was killed with SIGKILL, often for using too much memory
+wrong:
+  - It ended normally after it had completed all of its work
+  - It could not find the command that it was told to run
+  - It was stopped because its image failed a signature check
+explanation:
+  en: Codes above 128 usually mean that a signal ended the process. 137 = 128 + 9 (SIGKILL). 0 is success and 127 is command not found.
+  pt: Códigos acima de 128 indicam normalmente que um sinal terminou o processo. 137 = 128 + 9 (SIGKILL). 0 é sucesso e 127 é comando não encontrado.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/
+reviewedBy: []

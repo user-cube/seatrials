@@ -1,0 +1,33 @@
+summary:
+  en: Whoever controls a node controls all that runs on it. Protect the kubelet, the runtime and the files of the node.
+  pt: Quem controla um nó controla tudo o que lá corre. Protege o kubelet, o runtime e os ficheiros do nó.
+concepts:
+  - term:
+      en: Kubelet API
+      pt: API do kubelet
+    text:
+      en: Port 10250. Turn off anonymous access and use Webhook authorization. Keep the old read-only port, 10255, closed.
+      pt: Porta 10250. Desliga o acesso anónimo e usa autorização Webhook. Mantém fechada a antiga porta só de leitura, 10255.
+  - term:
+      en: Node authorizer and NodeRestriction
+      pt: Node authorizer e NodeRestriction
+    text:
+      en: The first limits what a kubelet can read. The second limits what it can change.
+      pt: O primeiro limita o que um kubelet pode ler. O segundo limita o que pode alterar.
+  - term:
+      en: Runtime socket
+      pt: Socket do runtime
+    text:
+      en: Whoever can use the socket of containerd can start any container on the node. Never mount it in a Pod.
+      pt: Quem usar o socket do containerd pode arrancar qualquer contentor no nó. Nunca o montes num Pod.
+  - term:
+      en: Static Pods
+      pt: Static Pods
+    text:
+      en: The kubelet starts them from a folder of the node, without asking the API server.
+      pt: O kubelet arranca-os a partir de uma pasta do nó, sem perguntar ao API server.
+exam:
+  - en: kube-proxy sets the network rules for Services. It does not encrypt, and it does not apply NetworkPolicies.
+    pt: O kube-proxy define as regras de rede dos Services. Não cifra nem aplica NetworkPolicies.
+  - en: A node that was compromised is replaced, not repaired. Change its credentials too.
+    pt: Um nó comprometido substitui-se, não se repara. Troca também as suas credenciais.

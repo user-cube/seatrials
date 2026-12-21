@@ -1,0 +1,16 @@
+topic: etcd-and-storage
+question: How should the API server and etcd authenticate each other?
+correct: With TLS certificates on both sides
+wrong:
+  - With a password in the kubeconfig
+  - With a ServiceAccount token
+  - With an RBAC RoleBinding
+explanation:
+  en: With mutual TLS, etcd only accepts clients that have a certificate signed by its own authority, and the traffic is encrypted.
+  pt: Com TLS mútuo, o etcd só aceita clientes com um certificado assinado pela sua autoridade, e o tráfego vai cifrado.
+whyNot:
+  With an RBAC RoleBinding:
+    en: RBAC is checked by the API server. etcd does not know about it.
+    pt: O RBAC é verificado pelo API server. O etcd não o conhece.
+source: https://etcd.io/docs/v3.6/op-guide/security/
+reviewedBy: []

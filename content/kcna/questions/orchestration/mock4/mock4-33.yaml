@@ -1,0 +1,12 @@
+topic: security
+question: You turn on encryption at rest for Secrets. What does it protect?
+correct: The copies of the Secrets stored in etcd
+wrong:
+  - The Secrets while they travel between two Pods
+  - The Secrets from users who can read them with RBAC
+  - The files in the containers that mount the Secrets
+explanation:
+  en: The API server encrypts the data before it writes it to etcd, so a stolen disk or backup is not enough to read it. Users with permission still get the normal value.
+  pt: O API server cifra os dados antes de os escrever no etcd, por isso um disco ou uma cópia de segurança roubados não chegam para os ler. Quem tem permissão continua a ver o valor normal.
+source: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+reviewedBy: []

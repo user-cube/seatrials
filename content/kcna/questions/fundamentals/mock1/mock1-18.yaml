@@ -1,0 +1,12 @@
+topic: scheduling
+question: A node has the taint dedicated=gpu:NoSchedule. What does a Pod need in order to be scheduled there?
+correct: A matching toleration
+wrong:
+  - A matching annotation
+  - A higher restartPolicy
+  - A ClusterRoleBinding
+explanation:
+  en: Taints repel Pods and tolerations permit them. A toleration allows the Pod onto the node but does not force it there.
+  pt: Taints repelem Pods e tolerations permitem. A toleration permite, mas não obriga o Pod a ir para esse nó.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+reviewedBy: []

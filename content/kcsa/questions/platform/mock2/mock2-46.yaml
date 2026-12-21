@@ -1,0 +1,12 @@
+topic: supply-chain-and-registries
+question: What is build provenance?
+correct: Verifiable data about how and where software was built
+wrong:
+  - The list of the countries where software can be used
+  - The order in which the layers of an image are pulled
+  - The history of the prices of a software license
+explanation:
+  en: It says which source, which process and which system produced the artifact, so you can check that it came from where it should.
+  pt: Diz que código, que processo e que sistema produziram o artefacto, para poderes confirmar que veio de onde devia.
+source: https://slsa.dev/spec/v1.1/levels
+reviewedBy: []

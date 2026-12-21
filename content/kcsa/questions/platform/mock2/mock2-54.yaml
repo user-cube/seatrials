@@ -1,0 +1,16 @@
+topic: admission-control
+question: Which requests do admission controllers NOT check?
+correct: Requests that only read objects
+wrong:
+  - Requests that create objects
+  - Requests that delete objects
+  - Requests that change objects
+explanation:
+  en: get, list and watch do not go through admission. To limit who can read, use RBAC.
+  pt: O get, o list e o watch não passam pelo admission. Para limitar quem pode ler, usa o RBAC.
+whyNot:
+  Requests that delete objects:
+    en: Admission controllers can act on delete too.
+    pt: Os admission controllers também podem atuar no delete.
+source: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+reviewedBy: []

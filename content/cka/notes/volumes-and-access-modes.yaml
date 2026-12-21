@@ -1,0 +1,33 @@
+summary:
+  en: Volumes give a Pod storage. Some live with the Pod, others outlive it.
+  pt: Os volumes dão armazenamento a um Pod. Uns vivem com o Pod, outros sobrevivem-lhe.
+concepts:
+  - term:
+      en: emptyDir
+      pt: emptyDir
+    text:
+      en: Empty when the Pod starts, and deleted with it. To share files between containers.
+      pt: Vazio quando o Pod arranca e apagado com ele. Para partilhar ficheiros entre contentores.
+  - term:
+      en: hostPath
+      pt: hostPath
+    text:
+      en: A folder of the node. The data stays on that node only.
+      pt: Uma pasta do nó. Os dados ficam só nesse nó.
+  - term:
+      en: Access modes
+      pt: Modos de acesso
+    text:
+      en: "ReadWriteOnce: one node writes. ReadOnlyMany: many nodes read. ReadWriteMany: many nodes write. ReadWriteOncePod: one Pod."
+      pt: "ReadWriteOnce: um nó escreve. ReadOnlyMany: vários nós leem. ReadWriteMany: vários nós escrevem. ReadWriteOncePod: um só Pod."
+  - term:
+      en: Reclaim policy
+      pt: Reclaim policy
+    text:
+      en: What happens to a PV after its PVC is deleted. Retain keeps the data, Delete removes the volume.
+      pt: O que acontece a um PV depois de o PVC ser apagado. Retain guarda os dados, Delete remove o volume.
+exam:
+  - en: A PVC and a PV bind only if the access modes, the size and the class match.
+    pt: Um PVC e um PV só se ligam se os modos de acesso, o tamanho e a classe baterem certo.
+  - en: A PV with Retain stays Released after its PVC goes. Remove its claimRef to use it again.
+    pt: Um PV com Retain fica Released depois de o PVC sair. Tira-lhe o claimRef para o voltar a usar.

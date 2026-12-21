@@ -1,0 +1,33 @@
+summary:
+  en: "A StorageClass creates volumes on demand: a PVC that names it gets a new PV, without an administrator."
+  pt: "Uma StorageClass cria volumes a pedido: um PVC que a indique recebe um PV novo, sem um administrador."
+concepts:
+  - term:
+      en: provisioner
+      pt: provisioner
+    text:
+      en: The driver that creates the volumes, usually a CSI driver.
+      pt: O driver que cria os volumes, normalmente um driver CSI.
+  - term:
+      en: Default class
+      pt: Classe por omissão
+    text:
+      en: 'The annotation storageclass.kubernetes.io/is-default-class: "true". A PVC without a class gets it.'
+      pt: 'A anotação storageclass.kubernetes.io/is-default-class: "true". Um PVC sem classe fica com ela.'
+  - term:
+      en: volumeBindingMode
+      pt: volumeBindingMode
+    text:
+      en: Immediate creates the volume at once. WaitForFirstConsumer waits for a Pod, to create it where the Pod runs.
+      pt: Immediate cria o volume logo. WaitForFirstConsumer espera por um Pod, para o criar onde o Pod corre.
+  - term:
+      en: allowVolumeExpansion
+      pt: allowVolumeExpansion
+    text:
+      en: When true, a PVC can ask for more space later.
+      pt: Quando é true, um PVC pode pedir mais espaço depois.
+exam:
+  - en: A PVC in Pending with WaitForFirstConsumer is normal until a Pod uses it.
+    pt: Um PVC em Pending com WaitForFirstConsumer é normal até um Pod o usar.
+  - en: The reclaimPolicy of the class goes to the PVs it creates. Delete is the default.
+    pt: A reclaimPolicy da classe passa para os PVs que ela cria. Delete é o valor por omissão.

@@ -1,0 +1,12 @@
+topic: storage
+question: "What does volumeBindingMode: WaitForFirstConsumer do?"
+correct: It waits for a Pod before creating the volume
+wrong:
+  - It creates the volume at once, in any zone
+  - It lets only one Pod ever use the volume
+  - It deletes the volume when the Pod ends
+explanation:
+  en: The volume is created after the Pod is scheduled, so it ends up in the same zone as the node. With Immediate, the volume could be in a zone that the Pod cannot use.
+  pt: O volume é criado depois de o Pod ser agendado, por isso fica na mesma zona do nó. Com Immediate, o volume podia ficar numa zona que o Pod não consegue usar.
+source: https://kubernetes.io/docs/concepts/storage/storage-classes/
+reviewedBy: []

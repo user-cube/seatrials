@@ -1,0 +1,117 @@
+intro: Exames de treino e perguntas por tema sobre segurança no Kubernetes. Primeiro estuda, depois testa-te aqui. As perguntas são sempre em inglês.
+mockp: 60 perguntas em 90 minutos, totalmente em inglês, como no exame real. Podes guardar e continuar depois.
+topicp: O currículo em 23 temas, com resposta imediata. Cada bloco é uma pergunta e ganha cor quando acertas. Não saem nos Mocks 1 e 2.
+mocks:
+  mock1:
+    - "Mock 1: diagnóstico"
+    - Para veres em que ponto estás, depois de estudares
+  mock2:
+    - "Mock 2: ensaio geral"
+    - Outras 60 novas. Guarda-o para os últimos dias
+  mix:
+    - "Mock final: misto"
+    - 60 com os mesmos pesos, a começar pelas que erraste
+  all:
+    - "Boss final: todas as perguntas"
+    - Todas as perguntas do site, mocks e treino, sem relógio. Guarda e continua quando quiseres
+conf:
+  - - Authentication / authorization / admission
+    - Quem és / o que podes fazer / se o objeto é aceitável.
+  - - Privileged / Baseline / Restricted
+    - Sem limites / bloqueia os perigos conhecidos / o mais exigente.
+  - - enforce / audit / warn
+    - Recusa o Pod / escreve no audit log / avisa o utilizador.
+  - - Role / RoleBinding
+    - O que se pode fazer / quem o pode fazer. O RBAC nunca nega.
+  - - Node authorizer / NodeRestriction
+    - O que um kubelet pode ler / o que pode alterar.
+  - - seccomp / AppArmor / capabilities
+    - Chamadas ao sistema / ficheiros, rede e capabilities por perfil / partes do poder do root.
+  - - base64 / encryption
+    - Qualquer pessoa o desfaz / precisa de uma chave.
+  - - Encryption at rest / in transit
+    - No disco / na rede.
+  - - NetworkPolicy / mutual TLS
+    - Quem se pode ligar / cifra e prova a identidade.
+  - - gVisor / Kata Containers
+    - Um kernel em user space / uma máquina virtual leve.
+  - - Trivy / Falco / kube-bench
+    - Vulnerabilidades nas imagens / comportamento em execução / definições do cluster.
+  - - Kyverno / OPA Gatekeeper / ValidatingAdmissionPolicy
+    - YAML / Rego / CEL, dentro do API server.
+  - - Cosign / Fulcio / Rekor
+    - Assina / emite certificados / mantém o registo público.
+  - - SBOM / signature / provenance
+    - O que tem / quem assinou / como foi construído.
+  - - STRIDE / MITRE ATT&CK
+    - Tipos de ameaça, para o desenho / o que os atacantes reais fazem.
+  - - PCI DSS / HIPAA / GDPR / SOC 2
+    - Cartões / saúde nos EUA / dados pessoais na UE / relatório de um auditor.
+labs:
+  - Cria um namespace que exige o nível Restricted.
+  - Tenta criar um Pod normal e lê que regras não cumpre.
+  - Muda para Baseline. O mesmo Pod já é aceite.
+  - Tenta um Pod privileged. O Baseline recusa-o.
+  - Cria um Secret e lê-o sem precisares de nenhuma chave.
+  - Vê que uma ServiceAccount nova não pode fazer nada.
+  - Dá-lhe uma permissão e volta a perguntar.
+  - Limpa tudo.
+facts:
+  - - "60"
+    - perguntas de escolha múltipla
+  - - 90 min
+    - online, com vigilante remoto
+  - - 75%
+    - para passar, ou 45 certas
+  - - 250 USD
+    - só o exame, com duas tentativas
+  - - 12 meses
+    - para marcar e fazer
+  - - 2 anos
+    - de validade
+rules:
+  - - Identificação
+    - - Documento original, físico, dentro da validade e emitido pelo Estado, como passaporte, cartão de identificação nacional ou carta de condução.
+      - Tem de mostrar nome, fotografia e assinatura. Documentos biométricos sem assinatura são aceites.
+      - Fotocópias, versões digitais e documentos provisórios não são aceites.
+      - O primeiro e o último nome têm de ser exatamente iguais aos da conta Linux Foundation. Não os podes mudar depois de começar o check-in.
+  - - Computador
+    - - Usa um computador pessoal. Os de trabalho são desaconselhados e as máquinas virtuais não são permitidas.
+      - Um só monitor ativo, microfone a funcionar e uma webcam que possas mover.
+      - Faz o teste de sistema da PSI alguns dias antes e reinicia o computador antes do exame.
+      - Fecha tudo o resto. Desliga a firewall e a análise do antivírus se puderes, e volta a ligá-las no fim.
+  - - Sala e secretária
+    - - Sala sossegada, privada e bem iluminada, com a porta fechada e mais ninguém lá dentro.
+      - Nada em cima nem por baixo da secretária, e sem papéis nas paredes.
+      - Sem janela ou luz forte atrás de ti.
+  - - Check-in
+    - - O botão "Take Exam" abre 30 minutos antes da hora marcada.
+      - Fotografas o documento, tiras uma selfie e mostras a sala com a webcam.
+      - Começa no máximo 30 minutos depois da hora marcada. A partir daí perdes a tentativa, sem reembolso.
+      - Só podes cancelar ou remarcar até 24 horas antes.
+  - - Durante o exame
+    - - Sem notas, sites, telemóvel, smartwatch ou segundo dispositivo.
+      - Não leias as perguntas em voz alta nem saias do alcance da webcam sem autorização.
+      - Sem comida nem pastilhas. Podes beber líquidos transparentes em garrafa ou copo transparente, sem rótulo.
+  - - Depois
+    - - O resultado chega por email em 24 horas.
+      - Nunca partilhes perguntas do exame, nem de memória. Podes perder as certificações.
+      - Para renovar, volta a passar no KCSA antes de expirar. Passar no CKS também o renova.
+links:
+  - - Página do exame KCSA
+    - https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/
+  - - Currículo (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Manual do candidato
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - Instruções para exames de escolha múltipla
+    - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
+  - - Teste de sistema da PSI
+    - https://syscheck.bridge.psiexams.com/
+checked: Verificado nas páginas oficiais a 21 de dezembro de 2026. As regras e os preços mudam, por isso confirma lá antes do exame.
+courses:
+  - - Introduction to Kubernetes (LFS158)
+    - https://training.linuxfoundation.org/training/introduction-to-kubernetes/
+    - Curso gratuito da Linux Foundation, em inglês. O KCSA assume que já sabes isto.
+refhint: RBAC, seccomp, Forbidden…
+noteshint: RBAC, STRIDE, SBOM…

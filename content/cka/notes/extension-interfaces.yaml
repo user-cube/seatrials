@@ -1,0 +1,33 @@
+summary:
+  en: Kubernetes leaves the network, the runtime and the storage to plugins, through three interfaces.
+  pt: O Kubernetes deixa a rede, o runtime e o armazenamento a plugins, através de três interfaces.
+concepts:
+  - term:
+      en: CNI
+      pt: CNI
+    text:
+      en: "Network plugins: give each Pod an address and connect the nodes. The config is in /etc/cni/net.d."
+      pt: "Plugins de rede: dão um endereço a cada Pod e ligam os nós. A configuração está em /etc/cni/net.d."
+  - term:
+      en: CRI
+      pt: CRI
+    text:
+      en: "How the kubelet runs containers: containerd or CRI-O. crictl talks to it directly."
+      pt: "Como o kubelet corre contentores: containerd ou CRI-O. O crictl fala diretamente com ele."
+  - term:
+      en: CSI
+      pt: CSI
+    text:
+      en: Storage drivers. A CSI driver creates and attaches volumes, and a StorageClass names it as provisioner.
+      pt: Drivers de armazenamento. Um driver CSI cria e liga volumes, e uma StorageClass indica-o como provisioner.
+  - term:
+      en: Out of the core
+      pt: Fora do núcleo
+    text:
+      en: The plugins are installed and upgraded apart from Kubernetes, often as DaemonSets.
+      pt: Os plugins instalam-se e atualizam-se à parte do Kubernetes, muitas vezes como DaemonSets.
+exam:
+  - en: A node is NotReady with "network plugin not initialized" until a CNI plugin is installed.
+    pt: Um nó fica NotReady com "network plugin not initialized" até haver um plugin CNI instalado.
+  - en: kubectl get csidrivers lists the CSI drivers of the cluster.
+    pt: O kubectl get csidrivers lista os drivers CSI do cluster.

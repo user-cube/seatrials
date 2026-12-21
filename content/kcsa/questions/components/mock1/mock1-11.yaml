@@ -1,0 +1,12 @@
+topic: control-plane-and-clients
+question: What does --use-service-account-credentials=true do in kube-controller-manager?
+correct: Runs each controller with its own ServiceAccount
+wrong:
+  - Gives every Pod a token of the controller manager
+  - Stores the tokens of all ServiceAccounts in a file
+  - Lets the scheduler reuse the same credentials
+explanation:
+  en: Each controller gets only the permissions it needs, instead of all of them sharing one identity with many permissions.
+  pt: Cada controller fica só com as permissões de que precisa, em vez de todos partilharem uma identidade com muitas permissões.
+source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+reviewedBy: []

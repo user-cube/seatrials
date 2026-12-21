@@ -1,0 +1,12 @@
+topic: persistence-and-privilege-escalation
+question: Which combination in a Pod gives the easiest way to take over its node?
+correct: "privileged: true and hostPID: true"
+wrong:
+  - "runAsNonRoot: true and hostPID: false"
+  - "drop: [ALL] and readOnlyRootFilesystem: true"
+  - "seccompProfile: RuntimeDefault and hostIPC: false"
+explanation:
+  en: The container sees the processes of the node and has almost no limits, so it can enter one of them.
+  pt: O contentor vê os processos do nó e quase não tem limites, por isso pode entrar num deles.
+source: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+reviewedBy: []

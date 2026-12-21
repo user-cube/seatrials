@@ -1,0 +1,16 @@
+topic: admission-control
+question: "A validating webhook with failurePolicy: Fail is not answering. What happens to the requests it should check?"
+correct: They are rejected
+wrong:
+  - They are accepted without the check
+  - They wait until the webhook answers
+  - They are sent to another webhook
+explanation:
+  en: Fail is the safe choice, but it can block the whole cluster. Run more than one replica, and leave out the system namespaces.
+  pt: O Fail é a escolha segura, mas pode bloquear todo o cluster. Corre mais do que uma réplica e deixa de fora os namespaces do sistema.
+whyNot:
+  They are accepted without the check:
+    en: "That is what failurePolicy: Ignore does."
+    pt: "Isso é o que faz o failurePolicy: Ignore."
+source: https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/
+reviewedBy: []

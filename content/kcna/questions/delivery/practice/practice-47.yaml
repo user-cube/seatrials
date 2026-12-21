@@ -1,0 +1,12 @@
+topic: debugging
+question: How should a containerized app write its logs so that kubectl logs can show them?
+correct: To standard output and standard error
+wrong:
+  - To a file inside the /var/log directory
+  - To a table in an external database
+  - To an annotation on its own Pod
+explanation:
+  en: The runtime captures stdout and stderr. Files inside the container do not show up.
+  pt: O runtime captura stdout e stderr. Ficheiros dentro do container não aparecem.
+source: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+reviewedBy: []

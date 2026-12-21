@@ -1,0 +1,12 @@
+topic: secrets
+question: How are the values of a Secret stored in etcd by default?
+correct: Without encryption
+wrong:
+  - Encrypted with the key of the API server
+  - As a hash that cannot be reversed
+  - Encrypted with a key of each namespace
+explanation:
+  en: Kubernetes does not encrypt Secrets in etcd unless you configure encryption at rest. The base64 in the YAML is only a format.
+  pt: O Kubernetes não cifra os Secrets no etcd, a não ser que configures a cifra em repouso. O base64 do YAML é só um formato.
+source: https://kubernetes.io/docs/concepts/configuration/secret/
+reviewedBy: []

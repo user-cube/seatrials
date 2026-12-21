@@ -1,0 +1,33 @@
+summary:
+  en: Several control plane nodes behind one address, so the cluster survives the loss of one.
+  pt: Vários nós de control plane atrás de um só endereço, para o cluster aguentar a perda de um.
+concepts:
+  - term:
+      en: Stacked etcd
+      pt: etcd empilhado
+    text:
+      en: Each control plane node also runs a member of etcd. Fewer machines, but losing a node loses both.
+      pt: Cada nó do control plane corre também um membro do etcd. Menos máquinas, mas perder um nó perde os dois.
+  - term:
+      en: External etcd
+      pt: etcd externo
+    text:
+      en: etcd runs on its own machines. More machines, and the failures are separate.
+      pt: O etcd corre em máquinas próprias. Mais máquinas, e as falhas ficam separadas.
+  - term:
+      en: Quorum
+      pt: Quórum
+    text:
+      en: etcd needs a majority of its members. With 3 it survives the loss of 1, and with 5 the loss of 2.
+      pt: O etcd precisa da maioria dos membros. Com 3 aguenta a perda de 1, e com 5 a perda de 2.
+  - term:
+      en: Endpoint of the control plane
+      pt: Endpoint do control plane
+    text:
+      en: "--control-plane-endpoint in kubeadm init: the address of the load balancer in front of the API servers."
+      pt: "--control-plane-endpoint no kubeadm init: o endereço do load balancer à frente dos API servers."
+exam:
+  - en: More control plane nodes join with kubeadm join --control-plane, and need the certificates. --upload-certs shares them.
+    pt: Os outros nós de control plane juntam-se com kubeadm join --control-plane e precisam dos certificados. O --upload-certs partilha-os.
+  - en: Use an odd number of etcd members. An even number adds no tolerance.
+    pt: Usa um número ímpar de membros do etcd. Um número par não aguenta mais falhas.

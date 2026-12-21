@@ -1,0 +1,12 @@
+topic: service-mesh-and-certificates
+question: What does cert-manager do in a cluster?
+correct: Gets and renews certificates automatically
+wrong:
+  - Checks the certificates of the users who log in
+  - Replaces the certificate authority of the kubelet
+  - Blocks Pods that do not have a certificate
+explanation:
+  en: You describe the certificate you want, and it asks an issuer for it, stores it in a Secret and renews it before it expires.
+  pt: Descreves o certificado que queres, e ele pede-o a um emissor, guarda-o num Secret e renova-o antes de expirar.
+source: https://cert-manager.io/docs/
+reviewedBy: []

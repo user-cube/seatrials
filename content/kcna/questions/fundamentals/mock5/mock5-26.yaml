@@ -1,0 +1,12 @@
+topic: containerization
+question: In the image name ghcr.io/team/app:1.2, what is ghcr.io?
+correct: The registry that stores the image
+wrong:
+  - The tag of the image
+  - The namespace of the Pod
+  - The base image it was built from
+explanation:
+  en: The first part, before the first slash, is the registry host. Then come the repository, team/app, and the tag, 1.2. Without a host, Docker Hub is assumed.
+  pt: A primeira parte, antes da primeira barra, é o servidor do registo. Depois vem o repositório, team/app, e a tag, 1.2. Sem servidor, assume-se o Docker Hub.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

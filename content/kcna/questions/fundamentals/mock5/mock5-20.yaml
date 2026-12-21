@@ -1,0 +1,16 @@
+topic: scheduling
+question: A node has 4 CPUs allocatable and nothing else running. Each Pod requests 1 CPU and has a limit of 2. How many fit?
+correct: "4"
+wrong:
+  - "2"
+  - "3"
+  - "8"
+explanation:
+  en: The scheduler adds up the requests, not the limits. Four requests of 1 CPU fill the 4 CPUs, even if the Pods may use more when there is spare time.
+  pt: O scheduler soma os pedidos, não os limites. Quatro pedidos de 1 CPU ocupam os 4 CPUs, mesmo que os Pods possam usar mais quando há tempo livre.
+whyNot:
+  "2":
+    en: That would use the limits. The scheduler uses the requests.
+    pt: Isso usaria os limites. O scheduler usa os pedidos.
+source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+reviewedBy: []

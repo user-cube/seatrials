@@ -1,0 +1,12 @@
+topic: containerization
+question: Why does a container usually start much faster than a virtual machine?
+correct: It does not have to boot an operating system
+wrong:
+  - It loads the whole image into memory in advance
+  - It always has more CPU than a virtual machine
+  - It runs without using the kernel of the host
+explanation:
+  en: A container is a process that uses the kernel that is already running on the host. A virtual machine first has to start its own operating system.
+  pt: Um contentor é um processo que usa o kernel que já está a correr no host. Uma máquina virtual tem primeiro de arrancar o seu próprio sistema operativo.
+source: https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/
+reviewedBy: []

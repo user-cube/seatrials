@@ -1,0 +1,33 @@
+summary:
+  en: In kubeadm clusters the control plane runs as static Pods. When the API server is down, look with crictl on the node.
+  pt: Nos clusters kubeadm o control plane corre como static Pods. Com o API server em baixo, olha com o crictl no nó.
+concepts:
+  - term:
+      en: Static Pods
+      pt: Static Pods
+    text:
+      en: The kubelet runs them from /etc/kubernetes/manifests. Change the file and the kubelet starts the Pod again.
+      pt: O kubelet corre-os a partir de /etc/kubernetes/manifests. Muda o ficheiro e o kubelet volta a arrancar o Pod.
+  - term:
+      en: crictl
+      pt: crictl
+    text:
+      en: crictl ps -a lists the containers, also the ones that ended. crictl logs <id> shows why.
+      pt: O crictl ps -a lista os contentores, também os que terminaram. O crictl logs <id> mostra porquê.
+  - term:
+      en: Logs on disk
+      pt: Logs no disco
+    text:
+      en: /var/log/pods and /var/log/containers keep the logs, also when kubectl does not answer.
+      pt: O /var/log/pods e o /var/log/containers guardam os logs, também quando o kubectl não responde.
+  - term:
+      en: Components
+      pt: Componentes
+    text:
+      en: kube-apiserver, etcd, kube-scheduler and kube-controller-manager. Without the scheduler, new Pods stay Pending with no events.
+      pt: kube-apiserver, etcd, kube-scheduler e kube-controller-manager. Sem o scheduler, os Pods novos ficam Pending sem eventos.
+exam:
+  - en: Keep a copy outside the folder before you edit a manifest. A file left in the folder also runs.
+    pt: Guarda uma cópia fora da pasta antes de editares um manifesto. Um ficheiro deixado na pasta também corre.
+  - en: A wrong path, port or certificate in a manifest is the usual cause. Compare it with the files that exist.
+    pt: Um caminho, porta ou certificado errado num manifesto é a causa habitual. Compara com os ficheiros que existem.

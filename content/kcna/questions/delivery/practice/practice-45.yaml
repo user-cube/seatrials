@@ -1,0 +1,16 @@
+topic: debugging
+question: Which command starts a temporary Pod to test connectivity and removes it afterwards?
+correct: kubectl run tmp --rm -it --image=busybox -- sh
+wrong:
+  - kubectl exec tmp --rm -it --image=busybox -- sh
+  - kubectl create tmp --rm -it --image=busybox -- sh
+  - kubectl attach tmp --rm -it --image=busybox -- sh
+explanation:
+  en: run creates the Pod, -it opens the shell in it, and --rm deletes it when you leave.
+  pt: O run cria o Pod, o -it abre a shell nele, e o --rm apaga-o quando sais.
+whyNot:
+  kubectl exec tmp --rm -it --image=busybox -- sh:
+    en: It runs a command in a Pod that already exists. It does not create one.
+    pt: Corre um comando num Pod que já existe. Não cria nenhum.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_run/
+reviewedBy: []

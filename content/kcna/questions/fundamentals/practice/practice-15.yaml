@@ -1,0 +1,12 @@
+topic: scheduling
+question: Why do ordinary Pods usually not run on control plane nodes of a kubeadm cluster?
+correct: Those nodes have a NoSchedule taint
+wrong:
+  - Those nodes do not run any kubelet
+  - Those nodes have no container runtime
+  - Those nodes are outside the Pod network
+explanation:
+  en: kubeadm adds the taint node-role.kubernetes.io/control-plane:NoSchedule, which keeps out Pods without a matching toleration.
+  pt: O kubeadm acrescenta a taint node-role.kubernetes.io/control-plane:NoSchedule, que impede a entrada de Pods sem a toleration correspondente.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+reviewedBy: []

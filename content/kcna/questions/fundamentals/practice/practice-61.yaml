@@ -1,0 +1,12 @@
+topic: core-concepts
+question: What does a Service use to keep track of the Pods it should send traffic to?
+correct: EndpointSlices built from its label selector
+wrong:
+  - A fixed list of Pod names in its manifest
+  - The owner references of each ReplicaSet
+  - The IP addresses stored in a ConfigMap
+explanation:
+  en: The selector says which Pods belong to the Service, and the EndpointSlices list their addresses. The control plane updates EndpointSlices as matching Pods come and go.
+  pt: O selector diz que Pods pertencem ao Service, e os EndpointSlices listam os endereços deles. O control plane atualiza os EndpointSlices à medida que os Pods correspondentes aparecem e desaparecem.
+source: https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/
+reviewedBy: []

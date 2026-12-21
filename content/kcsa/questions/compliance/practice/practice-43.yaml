@@ -1,0 +1,16 @@
+topic: threat-modeling-frameworks
+question: When is the best time to start a threat model?
+correct: While the system is being designed
+wrong:
+  - After the first security incident
+  - When the certification audit begins
+  - After the system is in production
+explanation:
+  en: Changing a drawing is cheap. Review the model again whenever the system changes.
+  pt: Mudar um desenho é barato. Revê o modelo sempre que o sistema mudar.
+whyNot:
+  After the system is in production:
+    en: It still helps then, but changing the design costs much more.
+    pt: Ainda ajuda nessa altura, mas mudar o desenho custa muito mais.
+source: https://community.owasp.org/Threat_Modeling_Process
+reviewedBy: []

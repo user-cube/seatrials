@@ -1,0 +1,16 @@
+topic: compromised-containers-and-network
+question: Someone answers in place of the DNS of the cluster and sends clients to a fake server. What would let the clients notice?
+correct: Checking the TLS certificate of the server
+wrong:
+  - Checking the IP address in the DNS answer
+  - Checking the number of replicas of the server
+  - Checking the labels of the client Pod
+explanation:
+  en: The attacker does not have a certificate signed by the right authority for that name, so the connection fails.
+  pt: O atacante não tem um certificado assinado pela autoridade certa para esse nome, por isso a ligação falha.
+whyNot:
+  Checking the IP address in the DNS answer:
+    en: The attacker chose that address, so it proves nothing.
+    pt: Foi o atacante que escolheu esse endereço, por isso não prova nada.
+source: https://istio.io/latest/docs/concepts/security/
+reviewedBy: []

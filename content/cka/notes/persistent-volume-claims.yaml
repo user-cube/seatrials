@@ -1,0 +1,33 @@
+summary:
+  en: A PVC asks for storage, a PV provides it, and a Pod uses the PVC by name.
+  pt: Um PVC pede armazenamento, um PV fornece-o, e um Pod usa o PVC pelo nome.
+concepts:
+  - term:
+      en: PersistentVolume
+      pt: PersistentVolume
+    text:
+      en: A piece of storage in the cluster, with a size, access modes and a class. It has no namespace.
+      pt: Um pedaço de armazenamento no cluster, com tamanho, modos de acesso e classe. Não tem namespace.
+  - term:
+      en: PersistentVolumeClaim
+      pt: PersistentVolumeClaim
+    text:
+      en: A request for storage in a namespace. It binds to one PV.
+      pt: Um pedido de armazenamento num namespace. Liga-se a um PV.
+  - term:
+      en: In the Pod
+      pt: No Pod
+    text:
+      en: volumes with persistentVolumeClaim.claimName, and volumeMounts with the path in the container.
+      pt: volumes com persistentVolumeClaim.claimName, e volumeMounts com o caminho no contentor.
+  - term:
+      en: 'storageClassName: ""'
+      pt: 'storageClassName: ""'
+    text:
+      en: "An empty class turns off dynamic provisioning: the PVC waits for a PV with no class."
+      pt: "Uma classe vazia desliga o provisionamento dinâmico: o PVC espera por um PV sem classe."
+exam:
+  - en: "kubectl get pv,pvc shows the status: Bound, Pending, Released."
+    pt: "O kubectl get pv,pvc mostra o estado: Bound, Pending, Released."
+  - en: A PVC in use is not deleted until its Pod goes. It stays Terminating.
+    pt: Um PVC em uso só é apagado quando o Pod sair. Fica em Terminating.

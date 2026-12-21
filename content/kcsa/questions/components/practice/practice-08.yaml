@@ -1,0 +1,16 @@
+topic: control-plane-and-clients
+question: Which component is the only one that should talk directly to etcd?
+correct: kube-apiserver
+wrong:
+  - kube-scheduler
+  - kube-controller-manager
+  - kubelet
+explanation:
+  en: All the others go through the API server, which checks who they are and what they can do before touching etcd.
+  pt: Todos os outros passam pelo API server, que verifica quem são e o que podem fazer antes de tocar no etcd.
+whyNot:
+  kube-scheduler:
+    en: It reads and writes through the API server, like the others.
+    pt: Lê e escreve através do API server, como os outros.
+source: https://kubernetes.io/docs/concepts/architecture/
+reviewedBy: []

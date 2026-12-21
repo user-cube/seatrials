@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: A node shows NotReady. Which command shows its conditions, such as memory or disk pressure?
+correct: kubectl describe node worker-1
+wrong:
+  - kubectl logs node/worker-1
+  - kubectl top pods -A
+  - kubectl get events -n default
+explanation:
+  en: The Conditions section shows Ready, MemoryPressure, DiskPressure and others, with the last message from the kubelet. The events at the end can also help.
+  pt: A secção Conditions mostra Ready, MemoryPressure, DiskPressure e outras, com a última mensagem do kubelet. Os eventos no fim também podem ajudar.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+reviewedBy: []

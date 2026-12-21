@@ -1,0 +1,16 @@
+topic: core-concepts
+question: Which statement about ConfigMaps is correct?
+correct: They hold non-confidential configuration as key-value pairs
+wrong:
+  - They encrypt their contents before saving them to etcd
+  - They can only be consumed as environment variables
+  - They must exist on every node as a local file
+explanation:
+  en: ConfigMaps are for non-sensitive configuration. They can be used as environment variables, arguments or volumes.
+  pt: ConfigMap serve para configuração não sensível. Pode ser consumido como variável de ambiente, argumento ou volume.
+whyNot:
+  They encrypt their contents before saving them to etcd:
+    en: Not even Secrets are encrypted by default. ConfigMaps are plain text.
+    pt: Nem os Secrets são encriptados por omissão. Os ConfigMaps são texto simples.
+source: https://kubernetes.io/docs/concepts/configuration/configmap/
+reviewedBy: []

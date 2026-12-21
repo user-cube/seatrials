@@ -1,0 +1,16 @@
+topic: control-plane-and-clients
+question: Who should be allowed to reach the ports of kube-scheduler and kube-controller-manager?
+correct: Only the control plane and monitoring that needs them
+wrong:
+  - Every node, because the kubelets report to them
+  - Every Pod, because they answer DNS requests
+  - Every developer who creates Deployments in the cluster
+explanation:
+  en: These components talk to the API server by themselves. Their ports only give health and metrics, so few clients need them.
+  pt: Estes componentes falam eles próprios com o API server. As suas portas só dão estado e métricas, por isso poucos clientes precisam delas.
+whyNot:
+  Every node, because the kubelets report to them:
+    en: The kubelets talk to the API server, not to these components.
+    pt: Os kubelets falam com o API server, não com estes componentes.
+source: https://kubernetes.io/docs/concepts/security/hardening-guide/scheduler/
+reviewedBy: []

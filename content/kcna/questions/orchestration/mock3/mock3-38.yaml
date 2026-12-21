@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: A healthy app is restarted every few minutes when it is under load. What should you check first?
+correct: The timeout and thresholds of the liveness probe
+wrong:
+  - The access mode of its persistent volume claim
+  - The default namespace of the kubectl context
+  - The number of revisions kept by the Deployment
+explanation:
+  en: Under load the app answers late, the probe times out and the kubelet restarts the container. A probe that is too strict kills slow but working containers and makes the load worse.
+  pt: Com carga, a aplicação responde tarde, a probe esgota o tempo e o kubelet reinicia o container. Uma probe demasiado exigente mata containers lentos mas funcionais e agrava a carga.
+source: https://kubernetes.io/docs/concepts/workloads/pods/probes/
+reviewedBy: []

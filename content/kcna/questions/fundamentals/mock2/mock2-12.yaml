@@ -1,0 +1,12 @@
+topic: administration
+question: Which command switches the cluster and user that kubectl is using?
+correct: kubectl config use-context prod
+wrong:
+  - kubectl cluster-info set prod
+  - kubectl config set-cluster prod
+  - kubectl apply --context-file prod
+explanation:
+  en: use-context changes the active context, which combines cluster, user and namespace. set-cluster only edits a kubeconfig entry.
+  pt: O use-context muda o contexto ativo, que junta cluster, utilizador e namespace. O set-cluster só edita uma entrada do kubeconfig.
+source: https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/
+reviewedBy: []

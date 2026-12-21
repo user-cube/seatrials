@@ -1,0 +1,12 @@
+topic: compliance-frameworks
+question: Is a cluster that passes all the checks of a benchmark safe from attacks?
+correct: No, it only shows that the configuration follows the list
+wrong:
+  - Yes, until the next version of the benchmark comes out
+  - Yes, if the check runs on all of the nodes
+  - No, because the benchmarks only look at the images
+explanation:
+  en: Compliance is a base. Flaws in the application, stolen credentials or new vulnerabilities are outside the list.
+  pt: A conformidade é uma base. Falhas na aplicação, credenciais roubadas ou vulnerabilidades novas ficam fora da lista.
+source: https://www.cisecurity.org/benchmark/kubernetes
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: application-delivery
+question: Which change to a Deployment starts a new rollout?
+correct: A new environment variable in its Pod template
+wrong:
+  - A higher number of replicas
+  - A new annotation on the Deployment itself
+  - A lower value of revisionHistoryLimit
+explanation:
+  en: Only changes to the Pod template create a new ReplicaSet and replace the Pods. Scaling adds or removes Pods of the version that is already running.
+  pt: Só as alterações ao template do Pod criam um novo ReplicaSet e substituem os Pods. Escalar acrescenta ou remove Pods da versão que já está a correr.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

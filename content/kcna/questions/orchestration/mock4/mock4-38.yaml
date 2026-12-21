@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: The container of a Deployment exits with code 0 each time, and the Pod shows CrashLoopBackOff. Why?
+correct: Its main process finishes instead of staying active
+wrong:
+  - Its image was removed from the registry after the first start
+  - Its node does not have enough memory to run the process
+  - Its Service does not send any requests to the container
+explanation:
+  en: Code 0 means the process ended without an error. A Deployment expects it to keep running, so the container is restarted every time. For work that ends, use a Job.
+  pt: O código 0 significa que o processo terminou sem erro. Um Deployment espera que ele continue a correr, por isso o contentor é reiniciado sempre. Para trabalho que termina, usa um Job.
+source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+reviewedBy: []

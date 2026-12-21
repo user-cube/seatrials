@@ -1,0 +1,60 @@
+sources:
+  - - Ports and Protocols
+    - https://kubernetes.io/docs/reference/networking/ports-and-protocols/
+  - - PKI certificates and requirements
+    - https://kubernetes.io/docs/setup/best-practices/certificates/
+  - - kubeadm init
+    - https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/
+items:
+  - value: "6443"
+    text:
+      en: API server port
+      pt: porta do API server
+  - value: 2379-2380
+    text:
+      en: "etcd ports: clients and peers"
+      pt: "portas do etcd: clientes e pares"
+  - value: "10250"
+    text:
+      en: kubelet port
+      pt: porta do kubelet
+  - value: 30000-32767
+    text:
+      en: NodePort range
+      pt: gama das NodePorts
+  - value: 10.96.0.0/12
+    text:
+      en: default Service range in kubeadm
+      pt: gama dos Services por omissão no kubeadm
+  - value: /etc/kubernetes/manifests
+    text:
+      en: static Pods of the control plane
+      pt: static Pods do control plane
+  - value: /etc/kubernetes/pki
+    text:
+      en: certificates of the cluster, and pki/etcd for etcd
+      pt: certificados do cluster, e pki/etcd para o etcd
+  - value: /etc/kubernetes/admin.conf
+    text:
+      en: kubeconfig of the administrator
+      pt: kubeconfig do administrador
+  - value: /var/lib/kubelet/config.yaml
+    text:
+      en: configuration of the kubelet
+      pt: configuração do kubelet
+  - value: /etc/cni/net.d
+    text:
+      en: configuration of the network plugin
+      pt: configuração do plugin de rede
+  - value: /var/lib/etcd
+    text:
+      en: data of etcd in kubeadm clusters
+      pt: dados do etcd nos clusters kubeadm
+  - value: 24 h
+    text:
+      en: default life of a kubeadm join token
+      pt: vida por omissão de um token do kubeadm join
+  - value: 1 year
+    text:
+      en: certificates made by kubeadm. The CA lasts 10
+      pt: certificados feitos pelo kubeadm. A CA dura 10

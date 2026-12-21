@@ -1,0 +1,16 @@
+topic: compliance-frameworks
+question: Which NIST publication is about the security of application containers?
+correct: SP 800-190
+wrong:
+  - SP 800-53
+  - SP 800-207
+  - SP 800-63
+explanation:
+  en: It covers the risks of images, registries, orchestrators, containers and the host system, and how to reduce them.
+  pt: Trata dos riscos das imagens, dos registos, dos orquestradores, dos contentores e do sistema anfitrião, e de como os reduzir.
+whyNot:
+  SP 800-53:
+    en: It is a general catalog of controls, not specific to containers.
+    pt: É um catálogo geral de controlos, não específico de contentores.
+source: https://csrc.nist.gov/pubs/sp/800/190/final
+reviewedBy: []

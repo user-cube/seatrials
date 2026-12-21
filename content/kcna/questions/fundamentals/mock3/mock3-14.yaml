@@ -1,0 +1,16 @@
+topic: administration
+question: What does v1beta1 in an apiVersion field tell you about that version of the API?
+correct: It is well tested, but details may still change
+wrong:
+  - It is experimental and is always switched off
+  - It is stable and will be supported for many years
+  - It is removed from the cluster in the next patch
+explanation:
+  en: Beta means that the feature is tested and safe to try, but the API can still change before it is stable. The path is alpha, beta, stable. Beta versions are deprecated over time.
+  pt: Beta quer dizer que a funcionalidade está testada e é seguro experimentá-la, mas a API ainda pode mudar até ser estável. O caminho é alpha, beta, stable. As versões beta vão sendo descontinuadas.
+whyNot:
+  It is experimental and is always switched off:
+    en: Experimental describes alpha. New beta APIs are also off by default, but an administrator can turn them on.
+    pt: Experimental descreve a fase alpha. As APIs beta novas também vêm desligadas por omissão, mas um administrador pode ligá-las.
+source: https://kubernetes.io/docs/reference/using-api/
+reviewedBy: []

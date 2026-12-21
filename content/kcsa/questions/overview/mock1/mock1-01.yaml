@@ -1,0 +1,12 @@
+topic: cloud-and-infrastructure
+question: In the 4Cs of cloud native security, which layer is the outermost, the one all the others depend on?
+correct: Cloud
+wrong:
+  - Cluster
+  - Container
+  - Code
+explanation:
+  en: The cloud, or the company data center, is the base of the other layers. If it is weak, the cluster, containers and code on top of it cannot be fully protected.
+  pt: A cloud, ou o centro de dados da empresa, é a base das outras camadas. Se for fraca, o cluster, os contentores e o código por cima não ficam bem protegidos.
+source: https://github.com/kubernetes/website/blob/release-1.28/content/en/docs/concepts/security/overview.md
+reviewedBy: []

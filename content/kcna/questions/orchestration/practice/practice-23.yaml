@@ -1,0 +1,12 @@
+topic: networking
+question: A NetworkPolicy selects a Pod and allows ingress only from Pods with app=web. What happens to other incoming traffic?
+correct: It is denied
+wrong:
+  - It is allowed and logged
+  - It is sent to another Pod
+  - It is slowed down
+explanation:
+  en: Once an ingress policy selects a Pod, everything that is not allowed is blocked.
+  pt: Quando uma policy de ingress seleciona um Pod, tudo o que não for permitido fica bloqueado.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

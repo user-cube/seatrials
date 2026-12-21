@@ -1,0 +1,49 @@
+summary:
+  en: Kubernetes and the other CNCF projects are open source and decided in the open. Knowing who decides and how to take part is part of the curriculum.
+  pt: O Kubernetes e os outros projetos da CNCF são open source e decididos em público. Saber quem decide e como participar faz parte do currículo.
+concepts:
+  - term:
+      en: CNCF
+      pt: CNCF
+    text:
+      en: The Cloud Native Computing Foundation, part of the Linux Foundation. It hosts Kubernetes and many other projects.
+      pt: A Cloud Native Computing Foundation, parte da Linux Foundation. Acolhe o Kubernetes e muitos outros projetos.
+  - term:
+      en: TOC and Governing Board
+      pt: TOC e Governing Board
+    text:
+      en: The Technical Oversight Committee decides on technical matters and project levels. The Governing Board decides on budget and business.
+      pt: O Technical Oversight Committee decide as questões técnicas e os níveis dos projetos. O Governing Board decide orçamento e negócio.
+  - term:
+      en: Maturity levels
+      pt: Níveis de maturidade
+    text:
+      en: Sandbox (early), Incubating (growing, used in production) and Graduated (mature and widely used).
+      pt: Sandbox (no início), Incubating (a crescer, usado em produção) e Graduated (maduro e muito usado).
+  - term:
+      en: SIGs, working groups and KEPs
+      pt: SIGs, working groups e KEPs
+    text:
+      en: A Special Interest Group is permanent and owns an area. A working group is temporary. A Kubernetes Enhancement Proposal describes a large change.
+      pt: Um Special Interest Group é permanente e é dono de uma área. Um working group é temporário. Uma Kubernetes Enhancement Proposal descreve uma alteração grande.
+  - term:
+      en: Releases
+      pt: Versões
+    text:
+      en: Kubernetes releases about three minor versions a year, and each one gets patches for about 14 months.
+      pt: O Kubernetes lança cerca de três versões minor por ano, e cada uma recebe correções durante cerca de 14 meses.
+  - term:
+      en: Code of conduct
+      pt: Código de conduta
+    text:
+      en: CNCF projects follow a code of conduct that applies to everyone who takes part.
+      pt: Os projetos da CNCF seguem um código de conduta que se aplica a todos os que participam.
+exam:
+  - en: Projects go from Sandbox to Incubating to Graduated.
+    pt: Os projetos passam de Sandbox a Incubating e a Graduated.
+  - en: SIG is permanent, working group is temporary, KEP is a proposal.
+    pt: SIG é permanente, working group é temporário, KEP é uma proposta.
+  - en: "You can contribute without code: documentation, translations, issues and events."
+    pt: "Podes contribuir sem código: documentação, traduções, issues e eventos."
+  - en: "Decisions happen in the open: public meetings, mailing lists, Slack and GitHub."
+    pt: "As decisões são tomadas em público: reuniões abertas, listas de email, Slack e GitHub."

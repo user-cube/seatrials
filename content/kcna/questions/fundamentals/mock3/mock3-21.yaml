@@ -1,0 +1,12 @@
+topic: scheduling
+question: What does a PriorityClass define?
+correct: How important a Pod is compared to others
+wrong:
+  - How much CPU a Pod can use at any moment
+  - How many times a Pod can be restarted
+  - How quickly an image is pulled to a node
+explanation:
+  en: It gives a name to a number, and a higher number means a more important Pod. Higher-priority Pods are scheduled first and can preempt lower ones.
+  pt: Dá um nome a um número, e um número maior significa um Pod mais importante. Os Pods com prioridade maior são agendados primeiro e podem despejar os de prioridade menor.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: cloud-and-infrastructure
+question: Under the shared responsibility model, who is responsible for the RBAC rules of applications in a managed Kubernetes service?
+correct: The customer
+wrong:
+  - The cloud provider
+  - The CNCF
+  - The registry operator
+explanation:
+  en: The customer decides who can do what inside the cluster. The provider takes care of the infrastructure that runs the service, such as data centers and hardware.
+  pt: É o cliente que decide quem pode fazer o quê dentro do cluster. O fornecedor trata da infraestrutura que corre o serviço, como os centros de dados e o hardware.
+whyNot:
+  The cloud provider:
+    en: It protects the infrastructure of the service, not the permissions you give inside the cluster.
+    pt: Protege a infraestrutura do serviço, não as permissões que dás dentro do cluster.
+source: https://aws.amazon.com/compliance/shared-responsibility-model/
+reviewedBy: []

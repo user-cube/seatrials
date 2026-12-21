@@ -1,0 +1,16 @@
+topic: cloud-and-infrastructure
+question: Which measure protects data on the disks of the nodes if a disk is stolen?
+correct: Encryption at rest
+wrong:
+  - Encryption in transit
+  - A network policy
+  - A private registry
+explanation:
+  en: Data encrypted at rest cannot be read without the key, even with the disk in hand.
+  pt: Os dados cifrados em repouso não se leem sem a chave, mesmo com o disco na mão.
+whyNot:
+  Encryption in transit:
+    en: It protects data while it moves through the network, not when it is stored.
+    pt: Protege os dados enquanto passam na rede, não quando estão guardados.
+source: https://kubernetes.io/docs/concepts/security/cloud-native-security/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: debugging
+question: You want to check which environment variables a running container really has. What do you run?
+correct: kubectl exec web -- env
+wrong:
+  - kubectl explain web.env
+  - kubectl get env web
+  - kubectl top web --env
+explanation:
+  en: env prints the variables, and exec runs it inside the container. This shows the final result, with values from ConfigMaps and Secrets included.
+  pt: O env mostra as variáveis, e o exec corre-o dentro do container. Mostra o resultado final, já com os valores de ConfigMaps e Secrets.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_exec/
+reviewedBy: []

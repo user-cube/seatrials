@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: What is the Kubernetes Steering Committee responsible for?
+correct: The governance of the whole project
+wrong:
+  - Writing the code of the API server
+  - Approving each pull request
+  - Choosing the cloud providers that may use it
+explanation:
+  en: It is elected by the contributors and decides on policies, such as how SIGs are created. The technical work itself is done in the SIGs.
+  pt: É eleito pelos contribuidores e decide sobre regras, como a forma de criar SIGs. O trabalho técnico em si é feito nos SIGs.
+source: https://github.com/kubernetes/steering
+reviewedBy: []

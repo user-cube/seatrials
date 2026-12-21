@@ -1,0 +1,16 @@
+topic: images-and-code
+question: What does a multi-stage build help to keep out of the final image?
+correct: Compilers and build tools
+wrong:
+  - The digest of the base image
+  - The user the process runs as
+  - Vulnerabilities in the application code
+explanation:
+  en: The application is built in one stage and only the result is copied to the last one. The tools stay behind, so there is less to attack.
+  pt: A aplicação é compilada numa fase e só o resultado é copiado para a última. As ferramentas ficam de fora, por isso há menos para atacar.
+whyNot:
+  Vulnerabilities in the application code:
+    en: The code is still copied to the final image, with any flaws it has.
+    pt: O código continua a ser copiado para a imagem final, com as falhas que tiver.
+source: https://docs.docker.com/build/building/multi-stage/
+reviewedBy: []

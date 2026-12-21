@@ -1,0 +1,12 @@
+topic: segmentation-and-network-policy
+question: Which of these is NOT isolated by a namespace alone?
+correct: Network traffic between Pods
+wrong:
+  - The names of the Deployments
+  - The permissions given by a Role
+  - The limits set by a ResourceQuota
+explanation:
+  en: Pods in different namespaces can talk to each other by default. The other three all work per namespace.
+  pt: Por omissão, os Pods de namespaces diferentes podem falar entre si. Os outros três funcionam por namespace.
+source: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+reviewedBy: []

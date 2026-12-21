@@ -1,0 +1,16 @@
+topic: pods-and-networking
+question: What happens to a NetworkPolicy if the network plugin of the cluster does not support it?
+correct: It is accepted, but has no effect
+wrong:
+  - It is rejected by the API server
+  - It is applied by kube-proxy instead
+  - It blocks all traffic in the namespace
+explanation:
+  en: The network plugin is what applies the policies. The object exists, but nothing enforces it, so always test them.
+  pt: Quem aplica as policies é o plugin de rede. O objeto existe, mas nada o faz cumprir, por isso testa-as sempre.
+whyNot:
+  It is rejected by the API server:
+    en: The API server accepts it, which is why this mistake is easy to miss.
+    pt: O API server aceita-a, e por isso este erro passa despercebido.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

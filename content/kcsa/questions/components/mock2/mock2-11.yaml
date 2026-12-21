@@ -1,0 +1,16 @@
+topic: control-plane-and-clients
+question: What identity does the API server give to a request that has no credentials, when anonymous access is on?
+correct: system:anonymous
+wrong:
+  - system:masters
+  - system:nodes
+  - system:serviceaccounts
+explanation:
+  en: The request gets the user system:anonymous and the group system:unauthenticated. RBAC then decides what that user can do.
+  pt: O pedido fica com o utilizador system:anonymous e o grupo system:unauthenticated. O RBAC decide depois o que esse utilizador pode fazer.
+whyNot:
+  system:masters:
+    en: That is the group with full access to the cluster.
+    pt: Esse é o grupo com acesso total ao cluster.
+source: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+reviewedBy: []

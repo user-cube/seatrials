@@ -1,0 +1,12 @@
+topic: debugging
+question: Which command shows whether a Deployment update has finished successfully?
+correct: kubectl rollout status deployment/web
+wrong:
+  - kubectl get status deployment/web
+  - kubectl explain deployment/web
+  - kubectl apply status deployment/web
+explanation:
+  en: It waits for the rollout and returns an error if progressDeadlineSeconds is exceeded.
+  pt: Espera pelo rollout e termina com erro se passar o progressDeadlineSeconds.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/
+reviewedBy: []

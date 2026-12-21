@@ -1,0 +1,16 @@
+topic: observability
+question: You want to see how the memory use of a service changed over the last week. Which type of data fits best?
+correct: Metrics
+wrong:
+  - Logs
+  - Traces
+  - Events
+explanation:
+  en: Metrics are numbers measured over time, so they are easy to store, compare and draw in a chart. Prometheus is often used to collect them, and Grafana to show them in dashboards.
+  pt: As métricas são números medidos ao longo do tempo, por isso são fáceis de guardar, comparar e mostrar num gráfico. O Prometheus é muito usado para as recolher, e o Grafana para as mostrar em dashboards.
+whyNot:
+  Traces:
+    en: A trace follows one request through the services. It does not show a trend over a week.
+    pt: Um trace segue um pedido pelos vários serviços. Não mostra a evolução ao longo de uma semana.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: containerization
+question: Which instruction in a Dockerfile sets the base image?
+correct: FROM
+wrong:
+  - RUN
+  - COPY
+  - CMD
+explanation:
+  en: A build starts from another image, and FROM says which one. RUN executes during the build. CMD sets the default command when the container starts.
+  pt: Um build parte de outra imagem, e o FROM diz qual. RUN executa durante o build. CMD define o comando por omissão quando o container arranca.
+source: https://docs.docker.com/reference/dockerfile/#from
+reviewedBy: []

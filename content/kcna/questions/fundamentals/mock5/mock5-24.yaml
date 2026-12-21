@@ -1,0 +1,12 @@
+topic: containerization
+question: On a Kubernetes node, which component downloads the images?
+correct: The container runtime, when the kubelet asks it
+wrong:
+  - The kube-scheduler, before it chooses the node
+  - The API server, which sends them to each node
+  - kube-proxy, as it handles the network traffic
+explanation:
+  en: The kubelet tells the runtime, such as containerd or CRI-O, which image the Pod needs. The runtime pulls it from the registry and keeps it on the node.
+  pt: O kubelet diz ao runtime, como o containerd ou o CRI-O, que imagem o Pod precisa. O runtime descarrega-a do registo e guarda-a no nó.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

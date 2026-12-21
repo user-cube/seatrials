@@ -1,0 +1,16 @@
+topic: service-mesh-and-certificates
+question: What is the most sensitive file in the PKI of a cluster?
+correct: The private key of the certificate authority
+wrong:
+  - The public certificate of the certificate authority
+  - The certificate of the API server
+  - The kubeconfig file of a developer
+explanation:
+  en: Whoever has it can create a certificate for any user, even an administrator, and the cluster will accept it.
+  pt: Quem a tiver pode criar um certificado para qualquer utilizador, até um administrador, e o cluster aceita-o.
+whyNot:
+  The public certificate of the certificate authority:
+    en: This one is meant to be shared, so that others can check signatures.
+    pt: Este é para partilhar, para que os outros possam verificar assinaturas.
+source: https://kubernetes.io/docs/setup/best-practices/certificates/
+reviewedBy: []

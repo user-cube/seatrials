@@ -1,0 +1,33 @@
+summary:
+  en: CoreDNS gives names to Services and Pods. Pods find it through the resolv.conf that the kubelet writes.
+  pt: O CoreDNS dá nomes aos Services e aos Pods. Os Pods encontram-no pelo resolv.conf que o kubelet escreve.
+concepts:
+  - term:
+      en: Name of a Service
+      pt: Nome de um Service
+    text:
+      en: <service>.<namespace>.svc.cluster.local. Inside the same namespace, the short name is enough.
+      pt: <service>.<namespace>.svc.cluster.local. No mesmo namespace, basta o nome curto.
+  - term:
+      en: Headless Service
+      pt: Service headless
+    text:
+      en: "clusterIP: None. The name returns the addresses of the Pods, not one address."
+      pt: "clusterIP: None. O nome devolve os endereços dos Pods, não um só endereço."
+  - term:
+      en: Corefile
+      pt: Corefile
+    text:
+      en: The configuration of CoreDNS, in the ConfigMap coredns of kube-system.
+      pt: A configuração do CoreDNS, no ConfigMap coredns do kube-system.
+  - term:
+      en: Service kube-dns
+      pt: Service kube-dns
+    text:
+      en: CoreDNS still answers behind a Service named kube-dns. Its address is in the resolv.conf of every Pod.
+      pt: O CoreDNS continua a responder atrás de um Service chamado kube-dns. O endereço dele está no resolv.conf de cada Pod.
+exam:
+  - en: "Test from a Pod: kubectl run tmp --rm -it --image=busybox -- nslookup <service>."
+    pt: "Testa a partir de um Pod: kubectl run tmp --rm -it --image=busybox -- nslookup <service>."
+  - en: If the address works and the name does not, look at the CoreDNS Pods and their logs.
+    pt: Se o endereço funciona e o nome não, olha para os Pods do CoreDNS e os seus logs.

@@ -1,0 +1,16 @@
+topic: debugging
+question: Which command shows only the logs that a Pod wrote in the last hour?
+correct: kubectl logs web --since=1h
+wrong:
+  - kubectl logs web --tail=1h
+  - kubectl logs web --previous=1h
+  - kubectl logs web --follow=1h
+explanation:
+  en: --since takes a length of time, such as 10m or 1h, and hides anything older. It helps when you know roughly when the problem started.
+  pt: --since recebe uma duração, como 10m ou 1h, e esconde o que for mais antigo. Ajuda quando sabes mais ou menos quando o problema começou.
+whyNot:
+  kubectl logs web --tail=1h:
+    en: --tail takes a number of lines, not a length of time.
+    pt: --tail recebe um número de linhas, não uma duração.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+reviewedBy: []

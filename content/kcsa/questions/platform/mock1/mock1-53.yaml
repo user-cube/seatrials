@@ -1,0 +1,16 @@
+topic: admission-control
+question: Which admission controllers run first?
+correct: The ones that change objects
+wrong:
+  - The ones that only validate objects
+  - The ones with the shortest name
+  - The ones that were created last
+explanation:
+  en: First the mutating ones, then the validating ones. This way nothing changes after the check.
+  pt: Primeiro os mutating, depois os validating. Assim, nada muda depois da verificação.
+whyNot:
+  The ones that only validate objects:
+    en: They run after, so that they see the final version of the object.
+    pt: Correm depois, para verem a versão final do objeto.
+source: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+reviewedBy: []

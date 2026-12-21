@@ -1,0 +1,12 @@
+topic: containerization
+question: Why did the removal of dockershim not break images built with Docker?
+correct: They follow the OCI format, which other runtimes can run
+wrong:
+  - They are converted into VM images by the kubelet at start
+  - They are rebuilt by containerd each time a Pod is created
+  - They contain a small Docker engine inside of the image
+explanation:
+  en: Docker builds standard images, so containerd and CRI-O run them without changes. Only the way the kubelet talks to the runtime changed.
+  pt: O Docker cria imagens normalizadas, por isso o containerd e o CRI-O correm-nas sem alterações. Só mudou a forma como o kubelet fala com o runtime.
+source: https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you/
+reviewedBy: []

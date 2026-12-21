@@ -1,0 +1,16 @@
+topic: compromised-containers-and-network
+question: An attacker controls one Pod and starts looking for other services in the cluster. What limits this best?
+correct: Network policies that deny by default
+wrong:
+  - More replicas of the compromised Pod
+  - A bigger memory limit for the Pod
+  - An Ingress with a TLS certificate
+explanation:
+  en: Moving from one system to others is called lateral movement. If only the needed connections are allowed, there is little to reach.
+  pt: Passar de um sistema para outros chama-se movimento lateral. Se só as ligações necessárias forem permitidas, há pouco onde chegar.
+whyNot:
+  An Ingress with a TLS certificate:
+    en: It protects the traffic that comes from outside, not the one between Pods.
+    pt: Protege o tráfego que vem de fora, não o que passa entre Pods.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

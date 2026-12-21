@@ -1,0 +1,16 @@
+topic: supply-chain-and-registries
+question: In Sigstore, which tool signs and verifies container images?
+correct: Cosign
+wrong:
+  - Rekor
+  - Fulcio
+  - Trivy
+explanation:
+  en: Cosign signs and verifies. Fulcio gives short-lived certificates, and Rekor keeps a public record.
+  pt: O Cosign assina e verifica. O Fulcio emite certificados de curta duração, e o Rekor mantém um registo público.
+whyNot:
+  Rekor:
+    en: It is the public log where the signatures are recorded.
+    pt: É o registo público onde ficam as assinaturas.
+source: https://docs.sigstore.dev/about/overview/
+reviewedBy: []

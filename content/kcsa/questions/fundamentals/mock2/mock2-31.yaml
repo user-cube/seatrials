@@ -1,0 +1,16 @@
+topic: segmentation-and-network-policy
+question: Several customers who do not trust each other need full control of their own cluster settings. What isolates them best?
+correct: A separate cluster, or virtual control plane, for each one
+wrong:
+  - One namespace for each one, with the default settings
+  - One label for each one, used in all of their Deployments
+  - One Ingress for each one, with a different host name in each
+explanation:
+  en: Separate control planes let each one install their own cluster objects without affecting the others.
+  pt: Com control planes separados, cada um instala os seus próprios objetos de cluster sem afetar os outros.
+whyNot:
+  One namespace for each one, with the default settings:
+    en: Namespaces share the API server, the nodes and all the objects of the cluster.
+    pt: Os namespaces partilham o API server, os nós e todos os objetos do cluster.
+source: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+reviewedBy: []

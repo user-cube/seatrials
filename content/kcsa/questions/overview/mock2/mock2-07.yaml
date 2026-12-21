@@ -1,0 +1,16 @@
+topic: images-and-code
+question: A password was added in one layer of an image and deleted in a later layer. Is it still exposed?
+correct: Yes, because the earlier layer still has it
+wrong:
+  - No, because layers are merged when the image is pushed
+  - No, because deleted files are removed from every layer
+  - Yes, but only while the container is running
+explanation:
+  en: Each layer is kept as it was created. Deleting a file later only hides it, and anyone with the image can open the earlier layer.
+  pt: Cada camada fica guardada tal como foi criada. Apagar o ficheiro depois só o esconde, e quem tiver a imagem pode abrir a camada anterior.
+whyNot:
+  Yes, but only while the container is running:
+    en: Anyone who can pull the image can read the layer, even without running it.
+    pt: Quem puder descarregar a imagem consegue ler a camada, mesmo sem a correr.
+source: https://docs.docker.com/build/building/best-practices/
+reviewedBy: []

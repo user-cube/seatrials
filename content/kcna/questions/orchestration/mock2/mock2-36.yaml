@@ -1,0 +1,12 @@
+topic: security
+question: What does following the principle of least privilege mean in RBAC?
+correct: Granting only the permissions that are needed for the task
+wrong:
+  - Granting cluster-admin to a small number of service accounts
+  - Granting every permission and then auditing how it is used
+  - Granting read access to everyone and write access to nobody
+explanation:
+  en: If an account is stolen, the attacker can only do what that account was allowed to do. Avoid wildcards and cluster-admin, and prefer Roles to ClusterRoles when they are enough.
+  pt: Se uma conta for roubada, o atacante só pode fazer o que essa conta podia. Evita wildcards e cluster-admin, e prefere Roles a ClusterRoles quando chega.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

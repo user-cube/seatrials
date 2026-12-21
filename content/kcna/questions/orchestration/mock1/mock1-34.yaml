@@ -1,0 +1,16 @@
+topic: security
+question: Which identity does a Pod use when it calls the Kubernetes API?
+correct: A ServiceAccount
+wrong:
+  - The kubelet certificate
+  - The user who created it
+  - The cluster-admin user
+explanation:
+  en: A ServiceAccount is an identity for programs, and the Pod receives a token that proves it. If you do not name one, the Pod uses the default ServiceAccount of its namespace.
+  pt: Um ServiceAccount é uma identidade para programas, e o Pod recebe um token que a prova. Se não indicares nenhum, o Pod usa o ServiceAccount default do namespace.
+whyNot:
+  The user who created it:
+    en: The permissions of the person who created the Pod are not passed on to it.
+    pt: As permissões de quem criou o Pod não passam para ele.
+source: https://kubernetes.io/docs/concepts/security/service-accounts/
+reviewedBy: []

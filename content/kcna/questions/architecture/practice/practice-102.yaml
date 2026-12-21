@@ -1,0 +1,16 @@
+topic: community-and-collaboration
+question: At which maturity level do early-stage, experimental projects usually enter the CNCF?
+correct: Sandbox
+wrong:
+  - Incubating
+  - Graduated
+  - Archived
+explanation:
+  en: Sandbox is the entry level, for new ideas that still have to prove themselves. Projects then move up as adoption and governance grow. Archived ones are no longer active.
+  pt: Sandbox é o nível de entrada, para ideias novas que ainda têm de dar provas. Depois sobem de nível com a adoção e a governação. Os Archived já não estão ativos.
+whyNot:
+  Incubating:
+    en: It is the next level, for projects with more adoption.
+    pt: É o nível seguinte, para projetos com mais adoção.
+source: https://github.com/cncf/toc/blob/HEAD/process/README.md
+reviewedBy: []

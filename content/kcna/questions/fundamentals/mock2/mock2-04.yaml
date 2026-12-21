@@ -1,0 +1,12 @@
+topic: core-concepts
+question: You delete a Pod that is managed by a ReplicaSet. What happens?
+correct: The ReplicaSet creates a new Pod to replace it
+wrong:
+  - The ReplicaSet is deleted together with the Pod
+  - The same Pod is restarted with the same IP address
+  - Nothing happens until the ReplicaSet is applied again
+explanation:
+  en: The controller sees fewer replicas than desired and creates another Pod, with a new name and IP.
+  pt: O controller vê menos réplicas do que o desejado e cria outro Pod, com outro nome e IP.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: segmentation-and-network-policy
+question: Which selector in a NetworkPolicy allows traffic from all the Pods of another namespace?
+correct: namespaceSelector
+wrong:
+  - podSelector alone
+  - nodeSelector
+  - serviceSelector
+explanation:
+  en: It chooses namespaces by their labels. Together with podSelector in the same item, it chooses only some Pods in them.
+  pt: Escolhe namespaces pelas labels. Junto com podSelector no mesmo item, escolhe só alguns Pods deles.
+whyNot:
+  podSelector alone:
+    en: Alone, it only looks for Pods in the namespace of the policy.
+    pt: Sozinho, só procura Pods no namespace da policy.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

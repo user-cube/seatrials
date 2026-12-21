@@ -1,0 +1,12 @@
+topic: administration
+question: Which command marks a node as unschedulable and evicts its Pods safely before maintenance?
+correct: kubectl drain
+wrong:
+  - kubectl cordon
+  - kubectl taint
+  - kubectl delete node
+explanation:
+  en: cordon only blocks new Pods. drain cordons the node and also evicts the existing ones.
+  pt: cordon só impede Pods novos. drain faz cordon e também despeja os existentes.
+source: https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/
+reviewedBy: []

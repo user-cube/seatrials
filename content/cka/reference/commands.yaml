@@ -1,0 +1,112 @@
+sources:
+  - - kubectl Quick Reference
+    - https://kubernetes.io/docs/reference/kubectl/quick-reference/
+  - - kubeadm
+    - https://kubernetes.io/docs/reference/setup-tools/kubeadm/
+  - - Operating etcd clusters for Kubernetes
+    - https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
+items:
+  - title:
+      en: Faster with kubectl
+      pt: Mais rápido com o kubectl
+    items:
+      - run: kubectl create deploy web --image=nginx --replicas=2 --dry-run=client -o yaml > web.yaml
+        text:
+          en: Writes the YAML to edit, without creating anything
+          pt: Escreve o YAML para editar, sem criar nada
+      - run: kubectl run tmp --rm -it --image=busybox -- sh
+        text:
+          en: A temporary Pod to test from inside the cluster
+          pt: Um Pod temporário para testar de dentro do cluster
+      - run: kubectl explain deploy.spec.strategy
+        text:
+          en: The fields of a type, from the cluster itself
+          pt: Os campos de um tipo, a partir do próprio cluster
+      - run: kubectl config set-context --current --namespace=dev
+        text:
+          en: Changes the namespace of the current context
+          pt: Muda o namespace do contexto atual
+      - run: kubectl get pods -A -o wide
+        text:
+          en: Every Pod, with its address and node
+          pt: Todos os Pods, com endereço e nó
+  - title:
+      en: Cluster and nodes
+      pt: Cluster e nós
+    items:
+      - run: sudo kubeadm init --apiserver-advertise-address=<ip> --pod-network-cidr=10.244.0.0/16
+        text:
+          en: Creates the control plane
+          pt: Cria o control plane
+      - run: kubeadm token create --print-join-command
+        text:
+          en: A new join command for the nodes
+          pt: Um comando de join novo para os nós
+      - run: sudo kubeadm upgrade plan
+        text:
+          en: The versions you can upgrade to
+          pt: As versões para que podes atualizar
+      - run: sudo kubeadm upgrade apply v1.38.1
+        text:
+          en: Upgrades the control plane
+          pt: Atualiza o control plane
+      - run: kubectl drain node1 --ignore-daemonsets
+        text:
+          en: Moves the Pods away before maintenance
+          pt: Tira os Pods antes da manutenção
+      - run: kubectl uncordon node1
+        text:
+          en: The node accepts Pods again
+          pt: O nó volta a aceitar Pods
+  - title:
+      en: etcd
+      pt: etcd
+    items:
+      - run: sudo ETCDCTL_API=3 etcdctl --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt --key=/etc/kubernetes/pki/etcd/server.key snapshot save /opt/backup.db
+        text:
+          en: Saves a snapshot
+          pt: Guarda um snapshot
+      - run: sudo etcdutl snapshot status /opt/backup.db -w table
+        text:
+          en: Checks a snapshot
+          pt: Verifica um snapshot
+      - run: sudo etcdutl snapshot restore /opt/backup.db --data-dir /var/lib/etcd-restored
+        text:
+          en: Restores it to a new folder
+          pt: Restaura-o para uma pasta nova
+  - title:
+      en: Access
+      pt: Acessos
+    items:
+      - run: kubectl create role reader --verb=get,list --resource=pods -n dev
+        text:
+          en: A Role without YAML
+          pt: Um Role sem YAML
+      - run: kubectl create rolebinding reader --role=reader --serviceaccount=dev:app -n dev
+        text:
+          en: Gives it to a ServiceAccount
+          pt: Dá-o a uma ServiceAccount
+      - run: kubectl auth can-i list pods -n dev --as=system:serviceaccount:dev:app
+        text:
+          en: Checks the result
+          pt: Verifica o resultado
+  - title:
+      en: Look on the node
+      pt: Ver no nó
+    items:
+      - run: sudo systemctl status kubelet
+        text:
+          en: Is the kubelet running?
+          pt: O kubelet está a correr?
+      - run: sudo journalctl -u kubelet --since "10 min ago"
+        text:
+          en: The recent log of the kubelet
+          pt: O log recente do kubelet
+      - run: sudo crictl ps -a
+        text:
+          en: Every container, also the ones that ended
+          pt: Todos os contentores, também os que terminaram
+      - run: sudo crictl logs <container-id>
+        text:
+          en: The log of a container, without the API server
+          pt: O log de um contentor, sem o API server

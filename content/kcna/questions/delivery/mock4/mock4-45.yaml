@@ -1,0 +1,16 @@
+topic: application-delivery
+question: During a rolling update, the new Pods never become ready. What happens with the default settings?
+correct: The update stops and most old Pods keep running
+wrong:
+  - All old Pods are removed and the app goes offline
+  - The Deployment is deleted after several attempts
+  - The previous version is restored automatically
+explanation:
+  en: "A rolling update removes old Pods only as new ones become ready, so the app keeps working. Kubernetes does not go back by itself: you fix the problem or run a rollback."
+  pt: "Uma rolling update só remove Pods antigos à medida que os novos ficam prontos, por isso a aplicação continua a funcionar. O Kubernetes não volta atrás sozinho: corriges o problema ou fazes rollback."
+whyNot:
+  The previous version is restored automatically:
+    en: A Deployment reports that the update is not progressing, but the rollback is up to you or another tool.
+    pt: Um Deployment assinala que a atualização não avança, mas o rollback fica a teu cargo ou de outra ferramenta.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: application-delivery
+question: What is a Helm release?
+correct: An instance of a chart installed in a cluster
+wrong:
+  - A new version of the Helm command line tool
+  - A YAML file that lists the default values
+  - A repository where the charts are published
+explanation:
+  en: You can install the same chart several times. Each installation is a release.
+  pt: Podes instalar o mesmo chart várias vezes. Cada instalação é uma release.
+whyNot:
+  A repository where the charts are published:
+    en: That is a chart repository.
+    pt: Isso é um repositório de charts.
+source: https://helm.sh/docs/intro/using_helm/
+reviewedBy: []

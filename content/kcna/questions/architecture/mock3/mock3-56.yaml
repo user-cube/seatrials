@@ -1,0 +1,12 @@
+topic: observability
+question: How do services keep one trace together across several requests?
+correct: They pass a trace ID in the request headers
+wrong:
+  - They write their logs to the same shared file
+  - They run on the same node with the same clock
+  - They use the same database for all their data
+explanation:
+  en: Each service receives the ID and passes it on, so the tool knows which parts belong together. This is called context propagation. W3C Trace Context is the common format.
+  pt: Cada serviço recebe o ID e passa-o ao seguinte, por isso a ferramenta sabe que partes pertencem ao mesmo pedido. Chama-se propagação de contexto. O formato comum é o W3C Trace Context.
+source: https://opentelemetry.io/docs/concepts/context-propagation/
+reviewedBy: []

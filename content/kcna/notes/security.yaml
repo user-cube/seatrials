@@ -1,0 +1,57 @@
+summary:
+  en: "Security comes in layers, the 4C: Cloud, Cluster, Container and Code. In the cluster: control who does what, limit what Pods may do, protect Secrets and limit the traffic between Pods."
+  pt: "A segurança faz-se por camadas, os 4C: Cloud, Cluster, Container e Code. No cluster: controlar quem faz o quê, limitar o que os Pods podem fazer, proteger os Secrets e limitar o tráfego entre Pods."
+concepts:
+  - term:
+      en: Users and ServiceAccounts
+      pt: Utilizadores e ServiceAccounts
+    text:
+      en: "Kubernetes has no object for people: they come from certificates or an identity provider. ServiceAccounts are the identity of Pods."
+      pt: "O Kubernetes não tem objetos para pessoas: vêm de certificados ou de um fornecedor de identidade. As ServiceAccounts são a identidade dos Pods."
+  - term:
+      en: ServiceAccount token
+      pt: Token da ServiceAccount
+    text:
+      en: "Kubernetes puts a token in each Pod so that it can use the API. If the Pod does not need it, set automountServiceAccountToken: false."
+      pt: "O Kubernetes põe um token em cada Pod para ele poder usar a API. Se o Pod não precisa, usa automountServiceAccountToken: false."
+  - term:
+      en: RBAC
+      pt: RBAC
+    text:
+      en: "A Role lists permissions in a namespace, and a RoleBinding gives them to someone. ClusterRole and ClusterRoleBinding do it for the whole cluster. There are no deny rules: permissions only add up."
+      pt: "Uma Role lista permissões num namespace e uma RoleBinding dá-as a alguém. ClusterRole e ClusterRoleBinding fazem-no para o cluster todo. Não há regras para negar: as permissões só se somam."
+  - term:
+      en: Secret
+      pt: Secret
+    text:
+      en: Holds passwords, tokens and keys. Values are base64, which is not encryption.
+      pt: Guarda passwords, tokens e chaves. Os valores estão em base64, que não é cifra.
+  - term:
+      en: Pod Security Standards
+      pt: Pod Security Standards
+    text:
+      en: Three levels, Privileged, Baseline and Restricted, applied per namespace by Pod Security Admission, with labels.
+      pt: Três níveis, Privileged, Baseline e Restricted, aplicados por namespace pela Pod Security Admission, com labels.
+  - term:
+      en: securityContext
+      pt: securityContext
+    text:
+      en: "Settings of a Pod or container: runAsNonRoot, readOnlyRootFilesystem, allowPrivilegeEscalation: false and dropping capabilities."
+      pt: "Definições de um Pod ou contentor: runAsNonRoot, readOnlyRootFilesystem, allowPrivilegeEscalation: false e retirar capabilities."
+  - term:
+      en: Supply chain
+      pt: Cadeia de fornecimento
+    text:
+      en: Scan images for known flaws, sign them and only run images you trust.
+      pt: Analisar imagens à procura de falhas conhecidas, assiná-las e só correr imagens em que confias.
+exam:
+  - en: "Least privilege: give each person and each Pod only what they need."
+    pt: "Mínimo privilégio: dá a cada pessoa e a cada Pod só o que precisam."
+  - en: "RBAC only allows. There is no rule that denies: what no rule allows is refused."
+    pt: "O RBAC só permite. Não há regras que neguem: o que nenhuma regra permite é recusado."
+  - en: Encryption of Secrets in etcd has to be turned on.
+    pt: A cifra dos Secrets no etcd tem de ser ligada.
+  - en: "Pod Security Admission has three modes: enforce (refuses), audit (records) and warn (warns the user)."
+    pt: "A Pod Security Admission tem três modos: enforce (recusa), audit (regista) e warn (avisa o utilizador)."
+  - en: Falco detects at run time, Trivy scans, OPA and Kyverno apply policies, and cert-manager looks after certificates.
+    pt: O Falco deteta durante a execução, o Trivy analisa, o OPA e o Kyverno aplicam políticas e o cert-manager trata dos certificados.

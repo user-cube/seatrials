@@ -1,0 +1,12 @@
+topic: secrets
+question: Why is a Secret safer in a volume than in an environment variable?
+correct: Variables often end up in logs and child processes
+wrong:
+  - Variables are stored in the image of the container
+  - Volumes encrypt the value inside the container
+  - Volumes hide the value from the user root
+explanation:
+  en: Many programs print all their variables when they fail, and every child process receives them. A file is read only by who opens it.
+  pt: Muitos programas imprimem todas as variáveis quando falham, e cada processo filho recebe-as. Um ficheiro só é lido por quem o abre.
+source: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+reviewedBy: []

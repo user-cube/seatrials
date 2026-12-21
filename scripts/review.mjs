@@ -1,35 +1,35 @@
 // A page on your own computer to review questions. Run: npm run review
-// It reads and writes the files in public/exams. Nothing here is published with the site.
-import { readFileSync, writeFileSync } from 'node:fs';
+// It reads and writes the questions in content/. Nothing here is published with the site.
+import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { pathToFileURL } from 'node:url';
+import { CONTENT, questionPath, readExam, readYaml, setOf, stored, tidy, writeYaml } from './content.mjs';
 import { isUser, LANGS, questionProblems } from './rules.mjs';
 
-const root = process.env.EXAMS_DIR ? pathToFileURL(process.env.EXAMS_DIR.replace(/\/?$/, '/')) : new URL('../public/exams/', import.meta.url);
+const root = process.env.CONTENT_DIR ? process.env.CONTENT_DIR.replace(/\/?$/, '/') : CONTENT;
 const port = Number(process.env.PORT ?? 4180);
-const read = path => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
-const exams = () => read('index.json').filter(e => !e.soon && !e.lab);
+const exams = () => readYaml(`${root}index.yaml`).filter(e => !e.soon && !e.lab);
 
 function all() {
   return exams().flatMap(({ id }) => {
-    const exam = read(`${id}/exam.json`);
-    return exam.domains.flatMap(d => read(`${id}/${d.file}.json`).map(q => ({ ...q, exam: exam.name, examId: id, domain: d.name })));
+    const { exam, questions } = readExam(root, id);
+    return exam.domains.flatMap(d => questions[d.file].map(q => ({ ...q, exam: exam.name, examId: id, domain: d.name })));
   });
 }
 
 // What a reviewer can change. Anything else in the request is ignored.
 const FIELDS = ['question', 'correct', 'wrong', 'explanation', 'whyNot', 'source'];
-const ORDER = ['id', 'set', 'topic', 'question', 'correct', 'wrong', 'explanation', 'whyNot', 'source', 'reviewedBy'];
 
 /** action: "save" keeps the changes, "verify" also adds the reviewer, "unverify" takes the reviewer out. */
 function save({ examId, id, action, user, changes }) {
   if (!exams().some(e => e.id === examId)) return { problems: ['unknown exam'] };
   if (!['save', 'verify', 'unverify'].includes(action)) return { problems: ['unknown action'] };
   if (action !== 'save' && !isUser(user ?? '')) return { problems: ['needs a GitHub user name'] };
-  for (const { file } of read(`${examId}/exam.json`).domains) {
-    const path = `${examId}/${file}.json`, list = read(path), at = list.findIndex(q => q.id === id);
-    if (at < 0) continue;
-    const before = list[at], next = { ...before };
+  const { exam, questions } = readExam(root, examId);
+  // Each question is one file, named after its id.
+  for (const { file } of exam.domains) {
+    const path = questionPath(root, examId, file, String(id));
+    if (!/^[a-z0-9]+-\d+$/.test(String(id)) || !existsSync(path)) continue;
+    const before = tidy({ ...readYaml(path), id, set: setOf(id) }), next = { ...before };
     for (const f of FIELDS) if (changes && f in changes) next[f] = changes[f];
     if (!Object.keys(next.whyNot ?? {}).length) delete next.whyNot;
     // A changed question is no longer the one that others verified.
@@ -38,11 +38,10 @@ function save({ examId, id, action, user, changes }) {
     if (action !== 'save') by = by.filter(u => u.toLowerCase() !== user.toLowerCase());
     next.reviewedBy = action === 'verify' ? [...by, user] : by;
     const problems = questionProblems(next);
-    if (list.some((q, i) => i !== at && q.question.toLowerCase() === String(next.question).toLowerCase())) problems.push('another question has the same text');
+    if (questions[file].some(q => q.id !== id && q.question.toLowerCase() === String(next.question).toLowerCase())) problems.push('another question has the same text');
     if (problems.length) return { problems };
-    list[at] = Object.fromEntries(ORDER.filter(k => k in next).map(k => [k, next[k]]));
-    writeFileSync(new URL(path, root), JSON.stringify(list, null, 2) + '\n');
-    return { question: list[at] };
+    writeYaml(path, stored(next));
+    return { question: tidy(next) };
   }
   return { problems: ['unknown question'] };
 }
@@ -65,4 +64,4 @@ const server = createServer(async (req, res) => {
   } catch (e) { json(500, { problems: [e.message] }); }
 });
 server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Port ${port} is in use. Try: PORT=4181 npm run review` : e.message); process.exit(1); });
-server.listen(port, '127.0.0.1', () => console.log(`Review the questions at http://localhost:${port}\nChanges go straight to the files in public/exams. Press Ctrl+C to stop.`));
+server.listen(port, '127.0.0.1', () => console.log(`Review the questions at http://localhost:${port}\nChanges go straight to the files in content. Press Ctrl+C to stop.`));

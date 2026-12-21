@@ -1,0 +1,16 @@
+topic: admission-control
+question: What does ValidatingAdmissionPolicy use to write its rules?
+correct: CEL expressions
+wrong:
+  - Rego files
+  - Shell scripts
+  - Regular Python code
+explanation:
+  en: The rules run inside the API server, with no webhook to maintain.
+  pt: As regras correm dentro do API server, sem um webhook para manter.
+whyNot:
+  Rego files:
+    en: Rego is the language of Open Policy Agent.
+    pt: O Rego é a linguagem do Open Policy Agent.
+source: https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
+reviewedBy: []

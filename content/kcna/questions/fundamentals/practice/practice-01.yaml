@@ -1,0 +1,16 @@
+topic: core-concepts
+question: Which object would you use to pass a database password to a Pod?
+correct: Secret
+wrong:
+  - ConfigMap
+  - Annotation
+  - Label
+explanation:
+  en: A Secret is made for sensitive data, so you can control separately who reads it. Remember that by default it is only base64-encoded.
+  pt: Um Secret é feito para dados sensíveis, por isso podes controlar à parte quem o lê. Lembra-te de que, por omissão, só está codificado em base64.
+whyNot:
+  ConfigMap:
+    en: It would work, but it is meant for data that is not sensitive.
+    pt: Funcionaria, mas destina-se a dados que não são sensíveis.
+source: https://kubernetes.io/docs/concepts/configuration/secret/
+reviewedBy: []

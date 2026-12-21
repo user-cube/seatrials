@@ -1,0 +1,35 @@
+summary:
+  en: The supply chain is everything between the source code and the running container. You want to know what is inside, who built it and that nobody changed it.
+  pt: A supply chain é tudo o que há entre o código e o contentor a correr. Queres saber o que tem, quem o construiu e que ninguém o alterou.
+concepts:
+  - term:
+      en: SBOM
+      pt: SBOM
+    text:
+      en: The list of components of a piece of software. The formats are SPDX and CycloneDX.
+      pt: A lista de componentes de um software. Os formatos são SPDX e CycloneDX.
+  - term:
+      en: Signature
+      pt: Assinatura
+    text:
+      en: Proves who signed the image and that it did not change. Cosign, from Sigstore, is the most common tool.
+      pt: Prova quem assinou a imagem e que não mudou. O Cosign, do Sigstore, é a ferramenta mais comum.
+  - term:
+      en: Provenance
+      pt: Proveniência
+    text:
+      en: Data that says how, where and from which source the software was built.
+      pt: Dados que dizem como, onde e a partir de que código o software foi construído.
+  - term:
+      en: Scan
+      pt: Análise
+    text:
+      en: Trivy and similar tools compare the packages with known vulnerabilities (CVEs).
+      pt: O Trivy e ferramentas semelhantes comparam os pacotes com vulnerabilidades conhecidas (CVEs).
+exam:
+  - en: Signed does not mean without vulnerabilities, and scanned does not mean signed.
+    pt: Assinada não quer dizer sem vulnerabilidades, e analisada não quer dizer assinada.
+  - en: Signing only helps if an admission policy checks the signature.
+    pt: Assinar só ajuda se uma política de admission verificar a assinatura.
+  - en: "In Sigstore: Cosign signs, Fulcio gives certificates and Rekor keeps the public record."
+    pt: "No Sigstore: o Cosign assina, o Fulcio emite certificados e o Rekor mantém o registo público."

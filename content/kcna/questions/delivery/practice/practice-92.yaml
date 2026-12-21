@@ -1,0 +1,12 @@
+topic: debugging
+question: Which command follows the logs of all Pods with the label app=web?
+correct: kubectl logs -f -l app=web
+wrong:
+  - kubectl logs -f --name app=web
+  - kubectl get logs -w app=web
+  - kubectl describe -f -l app=web
+explanation:
+  en: -l selects by label and -f keeps streaming new lines.
+  pt: -l escolhe por label e -f continua a mostrar as linhas novas.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+reviewedBy: []

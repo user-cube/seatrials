@@ -1,0 +1,16 @@
+topic: nodes-and-runtime
+question: Which kube-proxy statement is true?
+correct: It sets network rules on the node for Services
+wrong:
+  - It enforces the NetworkPolicies of each namespace
+  - It encrypts the traffic between Pods on different nodes
+  - It authenticates the requests that reach a Service
+explanation:
+  en: kube-proxy sends the traffic of a Service to its Pods. It does not encrypt or authenticate anything.
+  pt: O kube-proxy encaminha o tráfego de um Service para os seus Pods. Não cifra nem autentica nada.
+whyNot:
+  It enforces the NetworkPolicies of each namespace:
+    en: That is the job of the network plugin.
+    pt: Essa é a função do plugin de rede.
+source: https://kubernetes.io/docs/concepts/architecture/
+reviewedBy: []

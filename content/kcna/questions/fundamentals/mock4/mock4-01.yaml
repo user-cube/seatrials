@@ -1,0 +1,12 @@
+topic: core-concepts
+question: A Pod has three containers. Can Kubernetes place them on different nodes?
+correct: No, the containers of a Pod always share one node
+wrong:
+  - Yes, the scheduler places each container separately
+  - Yes, but only if each container has its own Service
+  - No, unless the Pod belongs to a DaemonSet
+explanation:
+  en: The Pod is the unit that gets scheduled, so all its containers go to the same node. That is how they can share the network and volumes. Parts that should run apart belong in different Pods.
+  pt: O Pod é a unidade que é agendada, por isso todos os seus contentores vão para o mesmo nó. É assim que podem partilhar a rede e os volumes. Partes que devem correr separadas ficam em Pods diferentes.
+source: https://kubernetes.io/docs/concepts/workloads/pods/
+reviewedBy: []

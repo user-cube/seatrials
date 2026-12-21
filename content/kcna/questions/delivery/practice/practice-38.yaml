@@ -1,0 +1,16 @@
+topic: application-delivery
+question: Which file in a Helm chart holds the default configuration values?
+correct: values.yaml
+wrong:
+  - Chart.yaml
+  - templates.yaml
+  - defaults.json
+explanation:
+  en: The templates take their values from this file when you do not give others. Chart.yaml holds the metadata. You can override values with -f or --set.
+  pt: Os templates usam os valores deste ficheiro quando não indicas outros. Chart.yaml tem os metadados. Podes substituir valores com -f ou --set.
+whyNot:
+  Chart.yaml:
+    en: "It describes the chart: name, version and dependencies."
+    pt: "Descreve o chart: nome, versão e dependências."
+source: https://helm.sh/docs/topics/charts/
+reviewedBy: []

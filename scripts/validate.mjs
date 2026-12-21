@@ -1,10 +1,10 @@
-// Checks every exam and its questions. Run: npm run questions
+// Checks every exam and its questions, in the files made from content/. Run: npm run questions
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { LANGS, questionProblems, text } from './rules.mjs';
 const errors = [], site = new URL('../public/', import.meta.url);
 const read = p => JSON.parse(readFileSync(new URL(p, site), 'utf8'));
 const index = read('exams/index.json');
-for (const dir of readdirSync(new URL('exams/', site), { withFileTypes: true })) if (dir.isDirectory() && !index.some(e => e.id === dir.name)) errors.push(`${dir.name}: not listed in exams/index.json`);
+for (const dir of readdirSync(new URL('../content/', import.meta.url), { withFileTypes: true })) if (dir.isDirectory() && !index.some(e => e.id === dir.name)) errors.push(`${dir.name}: not listed in content/index.yaml`);
 
 for (const entry of index) {
   // "soon" exams only show a card, so they have no files yet.
@@ -12,14 +12,14 @@ for (const entry of index) {
   if ('beta' in entry && entry.beta !== true) errors.push(`${entry.id}: "beta" must be true, or left out`);
   const exam = read(`exams/${entry.id}/exam.json`), fail = m => errors.push(`${entry.id}: ${m}`);
   if (!/^[a-z0-9]+$/.test(entry.id) || ['exams', 'home', 'mocks', 'topics', 'tasks', 'notes', 'reference', 'exam'].includes(entry.id)) fail('id must be lowercase letters and digits, and not a page name');
-  for (const k of ['id', 'name', 'title']) if (exam[k] !== entry[k]) fail(`"${k}" differs between index.json and exam.json`);
+  for (const k of ['id', 'name', 'title']) if (exam[k] !== entry[k]) fail(`"${k}" differs between index.yaml and exam.yaml`);
   const mocks = Object.keys(exam.text.en.mocks).filter(m => m !== 'mix' && m !== 'all');
   if (exam.domains.reduce((n, d) => n + d.weight, 0) !== 100) fail('domain weights must add up to 100');
   if (entry.lab) {
     // Hands-on exams: the tasks come from lab.json, which the seatrials tool exports. "practice" says which tasks go with each topic.
     const { tasks } = read(`exams/${entry.id}/lab.json`), names = exam.domains.map(d => d.name), topics = exam.domains.flatMap(d => d.topics);
     if (!tasks.length || new Set(tasks.map(t => t.id)).size !== tasks.length) fail('lab.json needs tasks with different ids');
-    for (const t of tasks) if (![t.id, t.title, t.statement, t.solution].every(text) || !names.includes(t.domain) || !(t.minutes > 0) || t.checks.reduce((n, c) => n + c.points, 0) !== t.points) fail(`the task "${t.id}" is not complete, or its domain is not in exam.json`);
+    for (const t of tasks) if (![t.id, t.title, t.statement, t.solution].every(text) || !names.includes(t.domain) || !(t.minutes > 0) || t.checks.reduce((n, c) => n + c.points, 0) !== t.points) fail(`the task "${t.id}" is not complete, or its domain is not in exam.yaml`);
     for (const [topic, ids] of Object.entries(exam.practice ?? {})) { if (!topics.includes(topic)) fail(`practice: unknown topic "${topic}"`); for (const id of ids) if (!tasks.some(t => t.id === id)) fail(`practice.${topic}: unknown task "${id}"`); }
     for (const t of tasks) if (!Object.values(exam.practice ?? {}).flat().includes(t.id)) fail(`practice: the task "${t.id}" goes with no topic`);
     if ('questions' in exam || exam.domains.some(d => 'perMock' in d || 'file' in d)) fail('a hands-on exam has no "questions", "perMock" or "file"');
@@ -34,21 +34,21 @@ for (const entry of index) {
   }
   for (const topic of exam.domains.flatMap(d => d.topics)) if (!exam.study?.[topic]?.length || exam.study[topic].some(([title, url]) => !text(title) || !/^https:/.test(url))) fail(`study.${topic} needs at least one official page, with a title and an https address`);
   if (!existsSync(new URL(`og-${entry.id}.png`, site))) fail(`needs an image for shared links: public/og-${entry.id}.png, 1200 by 630`);
-  const ref = read(`exams/${entry.id}/reference.json`), both = (o, where) => { for (const l of LANGS) if (!text(o?.[l])) fail(`reference.json: ${where} is missing in "${l}"`); };
-  const notes = read(`exams/${entry.id}/notes.json`), say = (o, where) => { for (const l of LANGS) if (!text(o?.[l])) fail(`notes.json: ${where} is missing in "${l}"`); };
+  const ref = read(`exams/${entry.id}/reference.json`), both = (o, where) => { for (const l of LANGS) if (!text(o?.[l])) fail(`reference: ${where} is missing in "${l}"`); };
+  const notes = read(`exams/${entry.id}/notes.json`), say = (o, where) => { for (const l of LANGS) if (!text(o?.[l])) fail(`notes: ${where} is missing in "${l}"`); };
   for (const topic of exam.domains.flatMap(d => d.topics)) {
     const n = notes[topic];
-    if (!n?.concepts?.length || !n.exam?.length) { fail(`notes.json: ${topic} needs a summary, concepts and exam points`); continue; }
+    if (!n?.concepts?.length || !n.exam?.length) { fail(`notes: ${topic} needs a summary, concepts and exam points`); continue; }
     say(n.summary, `${topic}, summary`);
     n.concepts.forEach((c, i) => { say(c.term, `${topic}, the name of concept ${i + 1}`); say(c.text, `${topic}, ${c.term?.en}`); });
     n.exam.forEach((p, i) => say(p, `${topic}, exam point ${i + 1}`));
   }
-  for (const topic of Object.keys(notes)) if (!exam.domains.some(d => d.topics.includes(topic))) fail(`notes.json: unknown topic "${topic}"`);
-  for (const f of ref.failures) { if (!text(f.sign) || !text(f.run)) fail('reference.json: each failure needs "sign" and "run"'); both(f.text, f.sign); }
-  for (const g of ref.commands) { both(g.title, 'the title of a group of commands'); for (const c of g.items) { if (!text(c.run)) fail('reference.json: a command has no "run"'); both(c.text, c.run); } }
-  for (const n of ref.numbers) { if (!text(n.value)) fail('reference.json: a number has no "value"'); both(n.text, n.value); }
-  for (const part of ['failures', 'commands', 'numbers']) if (!ref.sources?.[part]?.length || ref.sources[part].some(([title, url]) => !text(title) || !/^https:/.test(url))) fail(`reference.json: sources.${part} needs at least one official page`);
-  for (const [part, list] of [['failures', ref.failures.map(f => f.sign)], ['commands', ref.commands.flatMap(g => g.items.map(c => c.run))], ['numbers', ref.numbers.map(n => n.value)]]) if (new Set(list).size !== list.length) fail(`reference.json: ${part} has a repeated entry`);
+  for (const topic of Object.keys(notes)) if (!exam.domains.some(d => d.topics.includes(topic))) fail(`notes: unknown topic "${topic}"`);
+  for (const f of ref.failures) { if (!text(f.sign) || !text(f.run)) fail('reference/failures.yaml: each failure needs "sign" and "run"'); both(f.text, f.sign); }
+  for (const g of ref.commands) { both(g.title, 'the title of a group of commands'); for (const c of g.items) { if (!text(c.run)) fail('reference/commands.yaml: a command has no "run"'); both(c.text, c.run); } }
+  for (const n of ref.numbers) { if (!text(n.value)) fail('reference/numbers.yaml: a number has no "value"'); both(n.text, n.value); }
+  for (const part of ['failures', 'commands', 'numbers']) if (!ref.sources?.[part]?.length || ref.sources[part].some(([title, url]) => !text(title) || !/^https:/.test(url))) fail(`reference/${part}.yaml: sources needs at least one official page`);
+  for (const [part, list] of [['failures', ref.failures.map(f => f.sign)], ['commands', ref.commands.flatMap(g => g.items.map(c => c.run))], ['numbers', ref.numbers.map(n => n.value)]]) if (new Set(list).size !== list.length) fail(`reference/${part}.yaml has a repeated entry`);
   if (exam.labs.length !== exam.text.en.labs.length) fail('"labs" and text.en.labs must have the same length');
   if (entry.lab) { console.log(`${exam.name}: ${read(`exams/${entry.id}/lab.json`).tasks.length} tasks, ${Object.keys(notes).length} topics.`); continue; }
   const ids = new Set(), texts = new Set(); let total = 0, longest = 0, reviewed = 0;
@@ -58,7 +58,7 @@ for (const entry of index) {
     for (const q of read(`exams/${entry.id}/${d.file}.json`)) {
       const bad = m => fail(`${q.id}: ${m}`);
       total++; count[q.set] = (count[q.set] || 0) + 1;
-      if (![...mocks, 'practice'].includes(q.set) || !new RegExp(`^${q.set}-\\d+$`).test(q.id)) bad('id must be "<set>-<number>", with a known set');
+      if (![...mocks, 'practice'].includes(q.set) || !new RegExp(`^${q.set}-\\d+$`).test(q.id)) bad('the file name must be "<set>-<number>.yaml", with a known set');
       if (ids.has(q.id)) bad('duplicate id'); ids.add(q.id);
       if (text(q.question)) { if (texts.has(q.question.toLowerCase())) bad('duplicate question'); texts.add(q.question.toLowerCase()); }
       if (!d.topics.includes(q.topic)) bad(`unknown topic "${q.topic}"`);

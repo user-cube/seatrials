@@ -1,0 +1,12 @@
+topic: storage
+question: Which feature creates a point-in-time copy of a volume through the CSI driver?
+correct: VolumeSnapshot
+wrong:
+  - ReplicaSet
+  - StorageClass
+  - ConfigMap
+explanation:
+  en: It keeps the content of the volume as it was at that moment. The CSI driver must support snapshots. A snapshot can be used to create a new PVC.
+  pt: Guarda o conteúdo do volume tal como estava nesse momento. O driver CSI tem de suportar snapshots. A partir de um snapshot podes criar um PVC novo.
+source: https://kubernetes.io/docs/concepts/storage/volume-snapshots/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: containerization
+question: What is the main difference between a container and a virtual machine?
+correct: Containers share the host kernel, while VMs run their own
+wrong:
+  - Containers need a hypervisor, while VMs run without one
+  - Containers include a full guest OS, while VMs do not
+  - Containers are always more isolated than VMs are
+explanation:
+  en: Containers isolate processes with namespaces and cgroups on the same kernel. A VM has its own kernel.
+  pt: Containers isolam processos com namespaces e cgroups no mesmo kernel. Uma VM tem um kernel próprio.
+whyNot:
+  Containers are always more isolated than VMs are:
+    en: "It is the other way round: sharing the kernel gives weaker isolation than a VM."
+    pt: "É ao contrário: partilhar o kernel dá menos isolamento do que uma VM."
+source: https://kubernetes.io/docs/concepts/overview/
+reviewedBy: []

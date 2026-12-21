@@ -1,0 +1,16 @@
+topic: security
+question: What can runtime security tools find that scanning an image before deployment cannot?
+correct: Suspicious actions inside a container that is running
+wrong:
+  - Known vulnerabilities in the packages of an image
+  - Passwords that were left in one of the image layers
+  - Old versions of the base image used in the build
+explanation:
+  en: Some attacks only show while the app runs, such as someone opening a shell in a container. Runtime tools watch what containers do and send an alert. Falco, a CNCF project, is one example.
+  pt: Alguns ataques só se notam com a aplicação a correr, como alguém abrir uma shell num container. As ferramentas de runtime observam o que os containers fazem e enviam um alerta. O Falco, um projeto da CNCF, é um exemplo.
+whyNot:
+  Known vulnerabilities in the packages of an image:
+    en: Scanning the image already finds these, before anything runs.
+    pt: O scan da imagem já as encontra, antes de alguma coisa correr.
+source: https://github.com/falcosecurity/falco
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: core-concepts
+question: How can you extend the Kubernetes API with your own resource type?
+correct: By creating a CustomResourceDefinition
+wrong:
+  - By creating a ConfigMap with the schema
+  - By adding an annotation to a namespace
+  - By editing the kubelet configuration file
+explanation:
+  en: A CRD adds the type to the API. Together with its own controller it becomes an Operator.
+  pt: Uma CRD acrescenta o tipo à API. Com um controller próprio passa a ser um Operator.
+source: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+reviewedBy: []

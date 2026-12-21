@@ -1,0 +1,55 @@
+summary:
+  en: Cloud native is a way of building and running applications so they scale, recover from failures and change often. The CNCF projects cover each part of that work.
+  pt: Cloud native é uma forma de construir e correr aplicações para que escalem, recuperem de falhas e mudem com frequência. Os projetos da CNCF cobrem cada parte desse trabalho.
+concepts:
+  - term:
+      en: Microservices
+      pt: Microserviços
+    text:
+      en: Small services, each with one job, deployed and scaled on their own. A monolith is one application with everything inside.
+      pt: Serviços pequenos, cada um com uma função, lançados e escalados à parte. Um monólito é uma aplicação com tudo lá dentro.
+  - term:
+      en: Immutable infrastructure
+      pt: Infraestrutura imutável
+    text:
+      en: You replace servers and containers instead of changing them in place.
+      pt: Substituis servidores e contentores em vez de os alterar no sítio.
+  - term:
+      en: Autoscaling
+      pt: Autoscaling
+    text:
+      en: HPA changes the number of Pods, VPA their size, Cluster Autoscaler the number of nodes, and KEDA scales on events.
+      pt: O HPA muda o número de Pods, o VPA o tamanho deles, o Cluster Autoscaler o número de nós e o KEDA escala com eventos.
+  - term:
+      en: Serverless
+      pt: Serverless
+    text:
+      en: The platform runs the servers and scales the code, even to zero. Knative brings it to Kubernetes.
+      pt: A plataforma trata dos servidores e escala o código, até zero. O Knative traz isto para o Kubernetes.
+  - term:
+      en: Service mesh
+      pt: Service mesh
+    text:
+      en: Proxies next to each service add mTLS, traffic control and telemetry without changing the code. Istio and Linkerd are examples.
+      pt: Proxies junto de cada serviço acrescentam mTLS, controlo de tráfego e telemetria sem mudar o código. O Istio e o Linkerd são exemplos.
+  - term:
+      en: Data plane and control plane of a mesh
+      pt: Data plane e control plane de uma mesh
+    text:
+      en: The data plane is the proxies that carry the traffic, often Envoy in a sidecar. The control plane configures those proxies.
+      pt: O data plane são os proxies por onde passa o tráfego, muitas vezes o Envoy num sidecar. O control plane configura esses proxies.
+  - term:
+      en: Open standards
+      pt: Normas abertas
+    text:
+      en: OCI (images and runtimes), CRI (runtimes), CNI (networking) and CSI (storage) let you swap parts.
+      pt: OCI (imagens e runtimes), CRI (runtimes), CNI (rede) e CSI (armazenamento) deixam trocar peças.
+exam:
+  - en: "Cloud native: loosely coupled services, automation, resilience and observability."
+    pt: "Cloud native: serviços pouco acoplados, automação, resiliência e observabilidade."
+  - en: The HPA needs metrics, usually from the Metrics Server, and the Pods need requests for CPU-based scaling.
+    pt: O HPA precisa de métricas, normalmente do Metrics Server, e os Pods precisam de requests para escalar por CPU.
+  - en: Serverless still has servers, but the platform runs them.
+    pt: Serverless continua a ter servidores, mas é a plataforma que trata deles.
+  - en: "Treat servers as cattle, not pets: replaceable, not repaired by hand."
+    pt: "Trata os servidores como gado, não como animais de estimação: substituíveis, não reparados à mão."

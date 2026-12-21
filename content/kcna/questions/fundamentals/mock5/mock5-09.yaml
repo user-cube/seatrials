@@ -1,0 +1,12 @@
+topic: core-concepts
+question: What does the Pod phase Unknown usually mean?
+correct: The node of the Pod cannot be reached for its state
+wrong:
+  - The image of the Pod was not found in the container registry
+  - The Pod was created but has no labels yet
+  - The containers are running but are not ready
+explanation:
+  en: The control plane gets the state of a Pod from the kubelet of its node. When that node stops answering, the state cannot be known.
+  pt: O control plane recebe o estado de um Pod do kubelet do seu nó. Quando esse nó deixa de responder, não é possível saber o estado.
+source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+reviewedBy: []

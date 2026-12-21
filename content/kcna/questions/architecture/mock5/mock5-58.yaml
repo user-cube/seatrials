@@ -1,0 +1,12 @@
+topic: ecosystem-and-principles
+question: What does the circuit breaker pattern do?
+correct: It stops calls to a failing service for a while
+wrong:
+  - It restarts a service each time a call fails
+  - It moves a failing service to another cluster
+  - It cuts the power of a node that fails
+explanation:
+  en: After many failures, calls fail at once instead of waiting, so the problem does not spread to the callers. After a pause, a few calls test whether the service is back.
+  pt: Depois de muitas falhas, as chamadas falham logo em vez de ficarem à espera, por isso o problema não passa para quem chama. Depois de uma pausa, algumas chamadas testam se o serviço voltou.
+source: https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/
+reviewedBy: []

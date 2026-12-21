@@ -1,0 +1,16 @@
+topic: pods-and-networking
+question: "What does readOnlyRootFilesystem: true prevent?"
+correct: Writing files in the container image layer
+wrong:
+  - Reading the files of other containers
+  - Writing to any volume mounted in the Pod
+  - Reading the token of the ServiceAccount
+explanation:
+  en: An attacker cannot change the program or save tools in the root filesystem. Use a volume for what really must be written.
+  pt: Um atacante não consegue alterar o programa nem guardar ferramentas no sistema de ficheiros raiz. Usa um volume para o que tem mesmo de ser escrito.
+whyNot:
+  Writing to any volume mounted in the Pod:
+    en: Volumes such as emptyDir can still be writable.
+    pt: Os volumes, como emptyDir, podem continuar a aceitar escrita.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+reviewedBy: []

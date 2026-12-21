@@ -1,0 +1,16 @@
+topic: segmentation-and-network-policy
+question: Two policies select the same Pod. One allows traffic from app=a and the other from app=b. What is allowed?
+correct: Traffic from both a and b
+wrong:
+  - Only what both policies allow, so nothing
+  - Only the traffic in the newest policy
+  - Only the traffic in the first policy by name
+explanation:
+  en: NetworkPolicies add up, and there is no order between them. Traffic gets in if any of them allows it.
+  pt: As NetworkPolicies somam-se e não há ordem entre elas. O tráfego entra se alguma o permitir.
+whyNot:
+  Only what both policies allow, so nothing:
+    en: Policies are added together. One that allows is enough.
+    pt: As policies somam-se. Basta uma permitir.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

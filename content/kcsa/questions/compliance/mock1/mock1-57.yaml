@@ -1,0 +1,12 @@
+topic: threat-modeling-frameworks
+question: In STRIDE, what does the letter S stand for?
+correct: Spoofing
+wrong:
+  - Scanning
+  - Segmentation
+  - Supply chain
+explanation:
+  en: Spoofing is pretending to be someone else. The others are Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege.
+  pt: Spoofing é fazer-se passar por outra pessoa. As outras são Tampering, Repudiation, Information disclosure, Denial of service e Elevation of privilege.
+source: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+reviewedBy: []

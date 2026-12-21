@@ -1,0 +1,16 @@
+topic: scheduling
+question: Which field assigns a Pod directly to a node and skips the scheduler?
+correct: nodeName
+wrong:
+  - nodeSelector
+  - nodeAffinity
+  - schedulerName
+explanation:
+  en: With nodeName, that node's kubelet runs the Pod without going through the scheduler.
+  pt: Com nodeName o kubelet desse nó corre o Pod sem passar pelo scheduler.
+whyNot:
+  nodeSelector:
+    en: It limits the choice, but the scheduler still picks the node.
+    pt: Limita a escolha, mas continua a ser o scheduler a escolher o nó.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+reviewedBy: []

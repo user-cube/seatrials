@@ -1,0 +1,58 @@
+sources:
+  - - Ports and Protocols
+    - https://kubernetes.io/docs/reference/networking/ports-and-protocols/
+  - - Auditing
+    - https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  - - Pod Security Standards
+    - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  - - SLSA levels
+    - https://slsa.dev/spec/v1.1/levels
+items:
+  - value: "6443"
+    text:
+      en: API server port
+      pt: porta do API server
+  - value: "10250"
+    text:
+      en: kubelet port, with authentication
+      pt: porta do kubelet, com autenticação
+  - value: "10255"
+    text:
+      en: "old read-only kubelet port: keep it closed"
+      pt: "antiga porta só de leitura do kubelet: mantém-na fechada"
+  - value: 2379 / 2380
+    text:
+      en: "etcd: clients / between members"
+      pt: "etcd: clientes / entre membros"
+  - value: 10257 / 10259
+    text:
+      en: controller manager / scheduler
+      pt: controller manager / scheduler
+  - value: 169.254.169.254
+    text:
+      en: metadata service of the cloud providers
+      pt: serviço de metadados dos fornecedores de cloud
+  - value: 3 / 3
+    text:
+      en: levels of Pod Security (Privileged, Baseline, Restricted) / modes (enforce, audit, warn)
+      pt: níveis de Pod Security (Privileged, Baseline, Restricted) / modos (enforce, audit, warn)
+  - value: 4 / 4
+    text:
+      en: audit levels (None, Metadata, Request, RequestResponse) / stages (RequestReceived, ResponseStarted, ResponseComplete, Panic)
+      pt: níveis de audit (None, Metadata, Request, RequestResponse) / fases (RequestReceived, ResponseStarted, ResponseComplete, Panic)
+  - value: "1.25"
+    text:
+      en: version that removed PodSecurityPolicy
+      pt: versão que removeu a PodSecurityPolicy
+  - value: UID 0
+    text:
+      en: the user root
+      pt: o utilizador root
+  - value: SLSA 1 / 2 / 3
+    text:
+      en: provenance / hosted build platform / hardened build platform
+      pt: proveniência / plataforma de build alojada / plataforma de build reforçada
+  - value: SP 800-190 / 800-53 / 800-207
+    text:
+      en: "NIST: containers / catalog of controls / zero trust"
+      pt: "NIST: contentores / catálogo de controlos / zero trust"

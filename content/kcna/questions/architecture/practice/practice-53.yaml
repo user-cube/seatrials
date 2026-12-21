@@ -1,0 +1,12 @@
+topic: observability
+question: Which practice helps a team control cloud costs?
+correct: Comparing actual usage with requests and rightsizing
+wrong:
+  - Setting very high requests on each of the containers
+  - Keeping all of the test environments running all the time
+  - Removing the resource limits from each of the namespaces
+explanation:
+  en: If a Pod requests much more than it uses, you pay for capacity that nobody uses. OpenCost is a CNCF project that measures cost per workload.
+  pt: Se um Pod pedir muito mais do que usa, pagas capacidade que ninguém usa. O OpenCost é um projeto CNCF que mede custos por workload.
+source: https://github.com/opencost/opencost
+reviewedBy: []

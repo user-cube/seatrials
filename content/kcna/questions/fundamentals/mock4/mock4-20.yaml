@@ -1,0 +1,16 @@
+topic: scheduling
+question: Only the GPU nodes have a taint. A Pod tolerates it and has no other scheduling rule. Where can it run?
+correct: On any node with enough free resources
+wrong:
+  - Only on the GPU nodes, because of the toleration
+  - Only on the nodes that do not have a GPU
+  - On no node, until it also has a nodeSelector
+explanation:
+  en: A toleration lets the Pod onto the nodes with the taint, but does not send it there. To keep it on the GPU nodes, you also need a node label with a nodeSelector or node affinity.
+  pt: Uma toleration deixa o Pod entrar nos nós com o taint, mas não o envia para lá. Para o manter nos nós com GPU, precisas também de uma label no nó com nodeSelector ou node affinity.
+whyNot:
+  Only on the GPU nodes, because of the toleration:
+    en: A toleration gives permission, it does not attract the Pod.
+    pt: Uma toleration dá permissão, não atrai o Pod.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+reviewedBy: []

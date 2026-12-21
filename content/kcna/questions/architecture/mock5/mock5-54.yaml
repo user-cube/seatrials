@@ -1,0 +1,16 @@
+topic: observability
+question: In distributed tracing, what is a span?
+correct: One operation in a trace, with its start and duration
+wrong:
+  - The full path of one request through all of the services it calls
+  - The time that a metric is kept in storage
+  - The group of services that belong to one team
+explanation:
+  en: A trace is made of spans. Each span is one piece of work, such as a database call, and points to the span that started it. Together they show where the time went.
+  pt: Um trace é feito de spans. Cada span é uma parte do trabalho, como uma chamada à base de dados, e aponta para o span que a iniciou. Juntos mostram onde se gastou o tempo.
+whyNot:
+  The full path of one request through all of the services it calls:
+    en: That is the trace, which is made of spans.
+    pt: Isso é o trace, que é feito de spans.
+source: https://opentelemetry.io/docs/concepts/signals/traces/
+reviewedBy: []

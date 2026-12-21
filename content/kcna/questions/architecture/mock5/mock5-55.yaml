@@ -1,0 +1,12 @@
+topic: observability
+question: Why should a Prometheus metric not have a label such as user_id?
+correct: Each value creates a new time series
+wrong:
+  - Labels can only contain numbers
+  - Prometheus cannot read labels from apps
+  - Labels are deleted after one hour
+explanation:
+  en: Every new label value is a separate series that Prometheus stores. With one series per user, memory use grows without limit. Use labels with few possible values.
+  pt: Cada valor novo de uma label é uma série separada que o Prometheus guarda. Com uma série por utilizador, o uso de memória cresce sem limite. Usa labels com poucos valores possíveis.
+source: https://prometheus.io/docs/practices/naming/
+reviewedBy: []

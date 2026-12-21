@@ -1,0 +1,16 @@
+topic: denial-of-service
+question: Which object gives default limits to the containers that do not set any?
+correct: LimitRange
+wrong:
+  - ResourceQuota
+  - HorizontalPodAutoscaler
+  - PriorityClass
+explanation:
+  en: It can set default, minimum and maximum values for each container in a namespace.
+  pt: Pode definir valores por omissão, mínimos e máximos para cada contentor de um namespace.
+whyNot:
+  ResourceQuota:
+    en: It limits the total of the namespace, but does not fill in values.
+    pt: Limita o total do namespace, mas não preenche valores.
+source: https://kubernetes.io/docs/concepts/policy/limit-range/
+reviewedBy: []

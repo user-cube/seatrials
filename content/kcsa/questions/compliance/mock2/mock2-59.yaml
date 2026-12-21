@@ -1,0 +1,16 @@
+topic: supply-chain-compliance-and-tooling
+question: Which two are formats for an SBOM?
+correct: SPDX and CycloneDX
+wrong:
+  - STRIDE and DREAD
+  - Rego and CEL
+  - OCI and CRI
+explanation:
+  en: Both are open formats that tools can read and write, so an SBOM can pass from one tool to another.
+  pt: Ambos são formatos abertos que as ferramentas sabem ler e escrever, por isso um SBOM pode passar de uma para outra.
+whyNot:
+  STRIDE and DREAD:
+    en: "These are for threats: to find them and to rank them."
+    pt: "Estes são para ameaças: para as encontrar e para as ordenar."
+source: https://cyclonedx.org/
+reviewedBy: []

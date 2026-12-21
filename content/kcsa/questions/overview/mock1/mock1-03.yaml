@@ -1,0 +1,12 @@
+topic: cloud-and-infrastructure
+question: A compromised Pod asks 169.254.169.254 for data. What is the attacker most likely trying to get?
+correct: Cloud credentials of the node
+wrong:
+  - The list of cluster Services
+  - The kubelet configuration file
+  - A new address for the Pod
+explanation:
+  en: That is the address of the cloud metadata service, which can give out temporary credentials of the node. Block it for Pods that do not need it.
+  pt: É o endereço do serviço de metadados da cloud, que pode entregar credenciais temporárias do nó. Bloqueia-o para os Pods que não precisam dele.
+source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html
+reviewedBy: []

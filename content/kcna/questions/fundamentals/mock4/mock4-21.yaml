@@ -1,0 +1,12 @@
+topic: scheduling
+question: Why can a node offer less memory to Pods than it physically has?
+correct: Some is reserved for the system and the kubelet
+wrong:
+  - Some is used to store the images of the containers
+  - Each namespace keeps an equal part for itself
+  - The scheduler always keeps half of it free
+explanation:
+  en: The operating system and the Kubernetes components on the node also need memory. What is left for Pods is called allocatable, and it is what the scheduler uses.
+  pt: O sistema operativo e os componentes do Kubernetes no nó também precisam de memória. O que sobra para os Pods chama-se allocatable, e é o que o scheduler usa.
+source: https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/
+reviewedBy: []

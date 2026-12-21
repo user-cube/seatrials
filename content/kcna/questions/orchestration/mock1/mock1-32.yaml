@@ -1,0 +1,16 @@
+topic: security
+question: What is the default way Kubernetes stores Secret values in etcd, if nothing else is configured?
+correct: Unencrypted, with values only base64-encoded
+wrong:
+  - Encrypted with the private key of the API server
+  - Hashed, so that the values can never be recovered
+  - Encrypted with a key that is unique per namespace
+explanation:
+  en: base64 is an encoding, not encryption. Encryption at rest has to be configured.
+  pt: base64 é codificação, não é encriptação. A encryption at rest tem de ser configurada.
+whyNot:
+  Encrypted with the private key of the API server:
+    en: Encryption at rest exists, but you have to turn it on.
+    pt: A encriptação at rest existe, mas tens de a ativar.
+source: https://kubernetes.io/docs/concepts/configuration/secret/
+reviewedBy: []

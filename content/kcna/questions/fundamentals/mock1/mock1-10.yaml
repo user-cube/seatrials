@@ -1,0 +1,12 @@
+topic: administration
+question: Which command creates or updates resources declaratively from a manifest file?
+correct: kubectl apply -f app.yaml
+wrong:
+  - kubectl create -f app.yaml
+  - kubectl run -f app.yaml
+  - kubectl expose -f app.yaml
+explanation:
+  en: apply compares the file with the cluster and makes the changes needed, so the same command creates or updates. create fails if the object already exists.
+  pt: O apply compara o ficheiro com o cluster e faz as alterações necessárias, por isso o mesmo comando cria ou atualiza. O create falha se o objeto já existir.
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/
+reviewedBy: []

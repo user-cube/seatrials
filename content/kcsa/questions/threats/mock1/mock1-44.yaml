@@ -1,0 +1,12 @@
+topic: compromised-containers-and-network
+question: A web application lets an attacker run commands in its container. What is the best evidence that this is happening?
+correct: An unexpected shell process in the container
+wrong:
+  - A Pod with more than one label
+  - A Service with several endpoints
+  - An image with a tag and a digest
+explanation:
+  en: Most applications never open a shell in production. Tools that watch system calls, such as Falco, can alert when one starts.
+  pt: A maior parte das aplicações nunca abre uma shell em produção. Ferramentas que vigiam as chamadas ao sistema, como o Falco, podem avisar quando isso acontece.
+source: https://falco.org/docs/
+reviewedBy: []

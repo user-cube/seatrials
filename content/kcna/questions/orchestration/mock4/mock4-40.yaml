@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: A node lost its network connection, and its Pods stay in Terminating. Why are they not removed?
+correct: The kubelet cannot confirm that they have stopped
+wrong:
+  - The scheduler is waiting for a node with the same name
+  - The Pods are waiting for their logs to be downloaded
+  - The Pods must first be moved to another namespace
+explanation:
+  en: The API server keeps the Pods until the kubelet on that node says the containers are gone. They disappear when the node comes back, or when it is removed from the cluster.
+  pt: O API server mantém os Pods até o kubelet desse nó dizer que os contentores já não existem. Desaparecem quando o nó volta, ou quando é removido do cluster.
+source: https://kubernetes.io/docs/tasks/run-application/force-delete-stateful-set-pod/
+reviewedBy: []

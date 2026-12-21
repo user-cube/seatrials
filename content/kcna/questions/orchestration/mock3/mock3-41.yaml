@@ -1,0 +1,12 @@
+topic: storage
+question: A PVC does not name a StorageClass. Which one is used?
+correct: The one marked as default, if there is one
+wrong:
+  - The one that was created first in the cluster
+  - The one that has the largest free capacity
+  - None, because the field is always required
+explanation:
+  en: The default class exists for the claims that do not name one. If there is no default, the claim waits for a matching PV.
+  pt: A classe por omissão existe para os pedidos que não indicam nenhuma. Se não houver nenhuma predefinida, o PVC espera por um PV compatível.
+source: https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/
+reviewedBy: []

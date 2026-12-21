@@ -1,0 +1,16 @@
+topic: observability
+question: How does Prometheus normally collect metrics?
+correct: It scrapes HTTP endpoints at regular intervals
+wrong:
+  - It receives metrics pushed by every application
+  - It reads the metrics from container log files
+  - It queries etcd for the current usage of Pods
+explanation:
+  en: Each app publishes its metrics at an address, and Prometheus goes there to read them. Prometheus uses a pull model. The Pushgateway is only for special cases, such as short-lived jobs.
+  pt: Cada aplicação publica as métricas num endereço, e o Prometheus vai lá lê-las. O modelo é pull. O Pushgateway existe só para casos especiais, como jobs curtos.
+whyNot:
+  It receives metrics pushed by every application:
+    en: That is a push model. Prometheus pulls.
+    pt: Isso é um modelo push. O Prometheus vai buscar as métricas (pull).
+source: https://prometheus.io/docs/introduction/overview/
+reviewedBy: []

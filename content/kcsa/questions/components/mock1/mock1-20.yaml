@@ -1,0 +1,16 @@
+topic: pods-and-networking
+question: By default, which Pods can connect to a Pod that no NetworkPolicy selects?
+correct: All the Pods in the cluster
+wrong:
+  - Only the Pods in the same namespace
+  - Only the Pods on the same node
+  - Only the Pods with the same labels
+explanation:
+  en: Without a policy, a Pod accepts connections from anywhere. You need a NetworkPolicy to limit them.
+  pt: Sem uma policy, um Pod aceita ligações de qualquer lado. É preciso uma NetworkPolicy para as limitar.
+whyNot:
+  Only the Pods in the same namespace:
+    en: Namespaces do not isolate the network by themselves.
+    pt: Os namespaces não isolam a rede por si só.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

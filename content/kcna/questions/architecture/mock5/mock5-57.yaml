@@ -1,0 +1,12 @@
+topic: ecosystem-and-principles
+question: Where should a cloud native app keep settings that change between environments?
+correct: Outside the code, for example in environment variables
+wrong:
+  - Inside the code, with one version for each environment
+  - Inside the image, in a file for each environment
+  - In the comments of the Dockerfile
+explanation:
+  en: The same build can then run in test and in production with different settings. In Kubernetes, they usually come from ConfigMaps and Secrets.
+  pt: A mesma build pode então correr em teste e em produção com definições diferentes. No Kubernetes, vêm normalmente de ConfigMaps e Secrets.
+source: https://12factor.net/config
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: core-concepts
+question: Why would you use a startup probe?
+correct: To give a slow-starting app time before other probes begin
+wrong:
+  - To check that the node has enough memory for the app
+  - To run a script each time that the container is stopped
+  - To measure how long users wait for the first response
+explanation:
+  en: Without it, the liveness probe could restart a slow app before it finishes starting. Until the startup probe passes, liveness and readiness probes are held back.
+  pt: Sem ela, a liveness probe podia reiniciar uma aplicação lenta antes de esta acabar de arrancar. Enquanto a startup probe não passar, a liveness e a readiness ficam suspensas.
+source: https://kubernetes.io/docs/concepts/workloads/pods/probes/
+reviewedBy: []

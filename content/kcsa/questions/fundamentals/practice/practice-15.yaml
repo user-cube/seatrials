@@ -1,0 +1,16 @@
+topic: pod-security
+question: Which seccomp profile does the Restricted standard accept?
+correct: RuntimeDefault
+wrong:
+  - Unconfined
+  - Privileged
+  - Any profile, or none
+explanation:
+  en: Restricted asks for RuntimeDefault or Localhost, written in the Pod. Leaving it out is not enough.
+  pt: O Restricted exige RuntimeDefault ou Localhost, escrito no Pod. Não basta omiti-lo.
+whyNot:
+  Unconfined:
+    en: It turns the filter off, so even Baseline refuses it.
+    pt: Desliga o filtro, e por isso até o Baseline o recusa.
+source: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+reviewedBy: []

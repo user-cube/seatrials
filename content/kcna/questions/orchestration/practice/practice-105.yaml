@@ -1,0 +1,12 @@
+topic: networking
+question: In a service mesh such as Istio, what does the data plane consist of?
+correct: Proxies that carry the traffic between services
+wrong:
+  - The etcd members that store the rules of the mesh
+  - The dashboards that show the traffic of each service
+  - The API server and the scheduler of the cluster
+explanation:
+  en: The proxies, such as Envoy, handle the requests between services. A separate control plane tells them how to route and secure that traffic.
+  pt: Os proxies, como o Envoy, tratam dos pedidos entre serviços. Um control plane à parte diz-lhes como encaminhar e proteger esse tráfego.
+source: https://istio.io/latest/docs/ops/deployment/architecture/
+reviewedBy: []

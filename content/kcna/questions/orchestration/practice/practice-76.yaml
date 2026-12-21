@@ -1,0 +1,16 @@
+topic: security
+question: Which container setting prevents a process from writing to the image's filesystem?
+correct: "readOnlyRootFilesystem: true"
+wrong:
+  - "runAsNonRoot: true"
+  - "allowPrivilegeEscalation: false"
+  - "hostPID: false"
+explanation:
+  en: It makes the root filesystem of the container read-only, so writing to it fails. If the app needs to write somewhere, mount an emptyDir at that path.
+  pt: Torna o sistema de ficheiros raiz do container só de leitura, por isso escrever nele falha. Se a aplicação precisar de escrever, monta um emptyDir nesse caminho.
+whyNot:
+  "runAsNonRoot: true":
+    en: It limits which user runs the process. That user may still be able to write.
+    pt: Limita o utilizador que corre o processo. Esse utilizador pode na mesma escrever.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+reviewedBy: []

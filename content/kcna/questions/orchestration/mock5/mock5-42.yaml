@@ -1,0 +1,12 @@
+topic: storage
+question: A PersistentVolume has the reclaim policy Delete. What happens when its claim is deleted?
+correct: The volume and the storage behind it are deleted
+wrong:
+  - The volume is kept, and its data is erased
+  - The volume is kept for another claim to use after it is cleaned
+  - Nothing until an administrator approves it
+explanation:
+  en: Delete is the default for volumes that a StorageClass creates. It saves space, but the data is gone. Use Retain for data you must keep.
+  pt: Delete é o padrão para os volumes que uma StorageClass cria. Poupa espaço, mas os dados desaparecem. Usa Retain para dados que tens de guardar.
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

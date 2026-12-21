@@ -1,0 +1,12 @@
+topic: service-mesh-and-certificates
+question: What should happen to certificates in a cluster to limit the damage if one is stolen?
+correct: Short life and automatic renewal
+wrong:
+  - Long life and a copy on each node
+  - The same one shared by all the services
+  - Storage in the image of each service
+explanation:
+  en: A stolen certificate stops working soon, and with automatic renewal nobody has to remember to do it.
+  pt: Um certificado roubado deixa depressa de funcionar e, com renovação automática, ninguém tem de se lembrar de a fazer.
+source: https://kubernetes.io/docs/tasks/tls/certificate-rotation/
+reviewedBy: []

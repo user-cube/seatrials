@@ -1,0 +1,12 @@
+topic: core-concepts
+question: Which controller notices that a node has stopped responding?
+correct: Node controller
+wrong:
+  - Job controller
+  - EndpointSlice controller
+  - ServiceAccount controller
+explanation:
+  en: The node controller watches the signals that each node sends and reacts when they stop. It runs inside the kube-controller-manager, like the other controllers in this list.
+  pt: O node controller vigia os sinais que cada nó envia e reage quando eles param. Corre dentro do kube-controller-manager, tal como os outros controladores desta lista.
+source: https://kubernetes.io/docs/concepts/architecture/
+reviewedBy: []

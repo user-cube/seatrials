@@ -1,0 +1,12 @@
+topic: etcd-and-storage
+question: Why must access to etcd be limited to the API server?
+correct: Whoever can write to etcd controls the whole cluster
+wrong:
+  - etcd accepts only one connection at a time
+  - etcd stores the images that the nodes run
+  - Whoever reads etcd slows down the scheduler
+explanation:
+  en: etcd has all the state of the cluster. Writing to it goes around authentication, RBAC and admission control.
+  pt: O etcd tem todo o estado do cluster. Escrever nele contorna a autenticação, o RBAC e o admission control.
+source: https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/
+reviewedBy: []

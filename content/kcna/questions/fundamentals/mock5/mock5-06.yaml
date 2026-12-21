@@ -1,0 +1,12 @@
+topic: core-concepts
+question: How do you declare a sidecar that starts before the app container and keeps running beside it?
+correct: "As an init container with restartPolicy: Always"
+wrong:
+  - As a second Pod with the same labels as the app
+  - "As an init container with restartPolicy: Never"
+  - As a container in a DaemonSet on the same node
+explanation:
+  en: "An init container with restartPolicy: Always starts first and is not waited on to finish. It keeps running and is stopped after the app containers."
+  pt: "Um init container com restartPolicy: Always arranca primeiro e ninguém espera que termine. Continua a correr e só é parado depois dos contentores da aplicação."
+source: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+reviewedBy: []

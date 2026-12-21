@@ -1,0 +1,16 @@
+topic: application-delivery
+question: What does Kustomize use to customize manifests for different environments?
+correct: Bases and overlays, without templates
+wrong:
+  - Go templates with a values file
+  - A proprietary scripting language
+  - Container images with baked-in config
+explanation:
+  en: The base has the common manifests, and each overlay has only what changes in one environment. Kustomize applies patches to plain YAML. Templates with values are the Helm model.
+  pt: A base tem os manifestos comuns, e cada overlay tem só o que muda num ambiente. O Kustomize aplica patches sobre YAML normal. Templates com values é o modelo do Helm.
+whyNot:
+  Go templates with a values file:
+    en: That is how Helm works.
+    pt: É assim que funciona o Helm.
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+reviewedBy: []

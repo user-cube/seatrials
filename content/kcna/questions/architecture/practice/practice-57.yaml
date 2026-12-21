@@ -1,0 +1,16 @@
+topic: ecosystem-and-principles
+question: Which autoscaler adds nodes when Pods cannot be scheduled because of missing capacity?
+correct: Cluster Autoscaler
+wrong:
+  - HorizontalPodAutoscaler
+  - VerticalPodAutoscaler
+  - KEDA
+explanation:
+  en: When a Pod does not fit on any node, it asks the provider for another node. The signal is Pending Pods. Karpenter is another option.
+  pt: Quando um Pod não cabe em nenhum nó, pede outro nó ao fornecedor. O sinal são Pods Pending. O Karpenter é outra opção.
+whyNot:
+  HorizontalPodAutoscaler:
+    en: It adds Pods. If there is no room for them, they stay Pending.
+    pt: Acrescenta Pods. Se não houver espaço para eles, ficam em Pending.
+source: https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/
+reviewedBy: []

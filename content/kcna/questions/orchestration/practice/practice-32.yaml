@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: Which command needs the Metrics Server in order to work?
+correct: kubectl top nodes
+wrong:
+  - kubectl get nodes
+  - kubectl describe nodes
+  - kubectl logs --all-containers
+explanation:
+  en: top shows the current use of CPU and memory, and those numbers come from the Metrics Server. HPA based on CPU or memory also depends on the Metrics Server.
+  pt: O top mostra o uso atual de CPU e memória, e esses números vêm do Metrics Server. O HPA por CPU ou memória também depende do Metrics Server.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: core-concepts
+question: What does the status field of a Kubernetes object contain?
+correct: The current state, as the system last saw it
+wrong:
+  - The state you want, as written in the manifest
+  - The list of users who can change the object
+  - The history of all the changes to the object
+explanation:
+  en: Kubernetes fills in status with what is really happening. Controllers compare it with spec, which holds what you asked for, and act when they are different.
+  pt: O Kubernetes preenche o status com o que está realmente a acontecer. Os controladores comparam-no com o spec, que tem o que pediste, e agem quando são diferentes.
+whyNot:
+  The state you want, as written in the manifest:
+    en: That is the spec field, which you write.
+    pt: Isso é o campo spec, que és tu que escreves.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+reviewedBy: []

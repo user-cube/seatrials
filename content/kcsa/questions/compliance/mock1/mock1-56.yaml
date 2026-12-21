@@ -1,0 +1,16 @@
+topic: compliance-frameworks
+question: What does the CIS Kubernetes Benchmark contain?
+correct: Recommendations for a secure cluster configuration
+wrong:
+  - Speed tests that compare different clusters
+  - Laws that all the clusters in Europe must follow
+  - A list of the known attacks against Kubernetes
+explanation:
+  en: It is a list of settings to check, for the control plane, the nodes and the policies, with how to correct each one.
+  pt: É uma lista de definições a verificar, para o control plane, os nós e as políticas, e como corrigir cada uma.
+whyNot:
+  A list of the known attacks against Kubernetes:
+    en: That is closer to MITRE ATT&CK.
+    pt: Isso é mais parecido com o MITRE ATT&CK.
+source: https://www.cisecurity.org/benchmark/kubernetes
+reviewedBy: []

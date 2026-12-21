@@ -1,0 +1,12 @@
+topic: administration
+question: Which command sets the default namespace for your current kubectl context?
+correct: kubectl config set-context --current --namespace=dev
+wrong:
+  - kubectl config use-namespace dev --current-context
+  - kubectl set namespace dev --context=current-context
+  - kubectl get namespace dev --set-default=current
+explanation:
+  en: --current picks the active context, and --namespace sets its default namespace. After this, commands without -n use the namespace dev.
+  pt: O --current escolhe o contexto ativo, e o --namespace define o namespace por omissão desse contexto. A partir daí, os comandos sem -n usam o namespace dev.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+reviewedBy: []

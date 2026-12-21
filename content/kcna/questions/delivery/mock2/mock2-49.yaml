@@ -1,0 +1,16 @@
+topic: application-delivery
+question: Which Deployment strategy causes downtime because all old Pods are terminated before new ones start?
+correct: Recreate
+wrong:
+  - RollingUpdate
+  - Canary
+  - Blue/green
+explanation:
+  en: It removes the old Pods first, so nothing answers until the new ones are ready. Useful when two versions cannot run together. Deployments natively support only RollingUpdate and Recreate.
+  pt: Remove primeiro os Pods antigos, por isso nada responde até os novos estarem prontos. Útil quando duas versões não podem correr ao mesmo tempo. O Deployment só suporta RollingUpdate e Recreate nativamente.
+whyNot:
+  RollingUpdate:
+    en: It replaces Pods little by little, so some keep answering.
+    pt: Substitui os Pods aos poucos, por isso há sempre alguns a responder.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

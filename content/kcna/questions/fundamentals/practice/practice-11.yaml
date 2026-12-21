@@ -1,0 +1,12 @@
+topic: administration
+question: Which resource protects an application from losing too many Pods during a node drain?
+correct: PodDisruptionBudget
+wrong:
+  - ResourceQuota
+  - LimitRange
+  - NetworkPolicy
+explanation:
+  en: It says how many Pods must stay available, and drain waits if evicting one more would break that. A PDB limits voluntary disruptions. It does not protect against a node failure.
+  pt: Define quantos Pods têm de continuar disponíveis, e o drain espera se retirar mais um quebrar esse limite. O PDB limita disrupções voluntárias. Não protege contra a avaria de um nó.
+source: https://kubernetes.io/docs/concepts/workloads/pods/disruptions/
+reviewedBy: []

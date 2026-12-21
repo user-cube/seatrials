@@ -1,0 +1,27 @@
+summary:
+  en: "Denial of service is using up something until the others have none: CPU, memory, disk, PIDs or requests to the API."
+  pt: "Negação de serviço é gastar algo até os outros ficarem sem nada: CPU, memória, disco, PIDs ou pedidos à API."
+concepts:
+  - term:
+      en: Limits
+      pt: Limits
+    text:
+      en: Keep a container from using the whole node.
+      pt: Impedem um contentor de gastar o nó todo.
+  - term:
+      en: ResourceQuota and LimitRange
+      pt: ResourceQuota e LimitRange
+    text:
+      en: The first limits the total of a namespace. The second gives values to each container.
+      pt: A primeira limita o total de um namespace. O segundo dá valores a cada contentor.
+  - term:
+      en: API Priority and Fairness
+      pt: API Priority and Fairness
+    text:
+      en: Puts the requests to the API server in queues, so that one client does not stop the others.
+      pt: Põe os pedidos ao API server em filas, para que um cliente não pare os outros.
+exam:
+  - en: A limit of PIDs protects from a fork bomb. A limit of ephemeral-storage protects the disk of the node.
+    pt: Um limite de PIDs protege de uma fork bomb. Um limite de ephemeral-storage protege o disco do nó.
+  - en: Mining cryptocurrency also takes resources away from the others.
+    pt: A mineração de criptomoedas também tira recursos aos outros.

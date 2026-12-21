@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: What is KubeCon + CloudNativeCon?
+correct: The main conference organized by the CNCF
+wrong:
+  - The certification exam for cluster administrators
+  - The release meeting of the Kubernetes maintainers
+  - The private summit of the CNCF Platinum members
+explanation:
+  en: It brings users, maintainers and vendors together in several regions each year.
+  pt: Reúne utilizadores, maintainers e empresas em várias regiões todos os anos.
+source: https://www.cncf.io/kubecon-cloudnativecon-events/
+reviewedBy: []

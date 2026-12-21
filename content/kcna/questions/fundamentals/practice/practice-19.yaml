@@ -1,0 +1,19 @@
+topic: containerization
+question: "What does imagePullPolicy: IfNotPresent do?"
+correct: It pulls the image only if it is not already on the node
+wrong:
+  - It pulls the image every time that a container starts
+  - It never pulls and fails if the image is not on the node
+  - It pulls the image only when the tag is set to latest
+explanation:
+  en: If the image is already on the node, it is used. If not, it is pulled. With the latest tag, or no tag, the default is Always.
+  pt: Se a imagem já estiver no nó, é usada. Se não estiver, é descarregada. Com a tag latest, ou sem tag, o valor por omissão é Always.
+whyNot:
+  It pulls the image every time that a container starts:
+    en: That is the Always policy, which checks the registry each time.
+    pt: Isso é a política Always, que consulta o registo de cada vez.
+  It never pulls and fails if the image is not on the node:
+    en: That is the Never policy.
+    pt: Isso é a política Never.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

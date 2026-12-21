@@ -1,0 +1,12 @@
+topic: storage
+question: Which access mode allows a volume to be mounted read-write by many nodes at the same time?
+correct: ReadWriteMany
+wrong:
+  - ReadWriteOnce
+  - ReadOnlyMany
+  - ReadWriteOncePod
+explanation:
+  en: "The name says it: read and write, from many nodes. RWO = one node. ReadWriteOncePod = a single Pod. RWX depends on the driver, NFS for example."
+  pt: "O nome di-lo: ler e escrever, a partir de muitos nós. RWO = um nó. ReadWriteOncePod = um só Pod. RWX depende do driver, por exemplo NFS."
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

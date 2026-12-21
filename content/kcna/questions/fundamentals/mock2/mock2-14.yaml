@@ -1,0 +1,12 @@
+topic: administration
+question: Which part of the control plane should you back up to be able to restore the cluster state?
+correct: etcd
+wrong:
+  - kube-proxy
+  - CoreDNS
+  - kube-scheduler
+explanation:
+  en: All API state is in etcd. The other components do not keep state.
+  pt: Todo o estado da API está no etcd. Os outros componentes não guardam estado.
+source: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
+reviewedBy: []

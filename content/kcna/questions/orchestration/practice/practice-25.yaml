@@ -1,0 +1,12 @@
+topic: networking
+question: You create a NetworkPolicy, but it does not block any traffic. What is the most likely cause?
+correct: The network plugin does not support NetworkPolicy
+wrong:
+  - The cluster has no Ingress controller installed
+  - The Pods have no ServiceAccount of their own
+  - The cluster DNS has not loaded the new policy
+explanation:
+  en: Kubernetes only stores the policy. The network plugin applies it, so with a plugin that does not support policies nothing happens, and you get no error. Calico and Cilium support them.
+  pt: O Kubernetes só guarda a policy. Quem a aplica é o plugin de rede, por isso com um plugin que não suporta policies nada acontece, e não recebes nenhum erro. O Calico e o Cilium suportam-nas.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: networking
+question: Which Service type exposes an application only inside the cluster?
+correct: ClusterIP
+wrong:
+  - NodePort
+  - LoadBalancer
+  - ExternalName
+explanation:
+  en: It gives the Service an IP address that only works inside the cluster. It is also the default type.
+  pt: Dá ao Service um endereço IP que só funciona dentro do cluster. É também o tipo por omissão.
+whyNot:
+  NodePort:
+    en: It also opens a port on every node, so it can be reached from outside.
+    pt: Abre também uma porta em todos os nós, por isso é acessível de fora.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

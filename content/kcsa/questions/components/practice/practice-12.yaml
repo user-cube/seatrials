@@ -1,0 +1,12 @@
+topic: nodes-and-runtime
+question: What should you do with a node that you believe was compromised?
+correct: Isolate it, keep the evidence and replace it
+wrong:
+  - Restart its kubelet and keep using it
+  - Delete its Pods and leave the node running
+  - Change its name and add it to the cluster again
+explanation:
+  en: Nothing on that node can be trusted. Take it out, keep what helps the investigation and start a clean one. Change its credentials too.
+  pt: Nada nesse nó é de confiança. Retira-o, guarda o que ajuda a investigação e arranca um limpo. Troca também as credenciais.
+source: https://csrc.nist.gov/pubs/sp/800/190/final
+reviewedBy: []

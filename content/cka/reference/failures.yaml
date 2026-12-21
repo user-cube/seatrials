@@ -1,0 +1,66 @@
+sources:
+  - - Troubleshooting Clusters
+    - https://kubernetes.io/docs/tasks/debug/debug-cluster/
+  - - Troubleshooting Applications
+    - https://kubernetes.io/docs/tasks/debug/debug-application/
+items:
+  - sign: Node NotReady
+    run: kubectl describe node <node>
+    text:
+      en: "The kubelet is down, cannot reach the API server, or there is no network plugin. Then look on the node: systemctl status kubelet."
+      pt: "O kubelet está em baixo, não chega ao API server ou não há plugin de rede. Depois olha no nó: systemctl status kubelet."
+  - sign: The connection to the server was refused
+    run: sudo crictl ps -a
+    text:
+      en: The API server is down. Look at its container and its log on the control plane node.
+      pt: O API server está em baixo. Olha para o contentor e o log dele no nó do control plane.
+  - sign: Pending, no events
+    run: kubectl -n kube-system get pods
+    text:
+      en: No scheduler looked at the Pod. Check kube-scheduler.
+      pt: Nenhum scheduler olhou para o Pod. Verifica o kube-scheduler.
+  - sign: Pending, FailedScheduling
+    run: kubectl describe pod <pod>
+    text:
+      en: "No node fits: requests too big, a taint, a selector or affinity, or a PVC that is not bound."
+      pt: "Nenhum nó serve: requests demasiado grandes, uma taint, um selector ou affinity, ou um PVC por ligar."
+  - sign: CrashLoopBackOff
+    run: kubectl logs <pod> --previous
+    text:
+      en: The container starts and ends again and again. The log of the last run says why.
+      pt: O contentor arranca e termina vezes sem conta. O log da última execução diz porquê.
+  - sign: ImagePullBackOff
+    run: kubectl describe pod <pod>
+    text:
+      en: Wrong image name or tag, or no access to the registry.
+      pt: Nome ou tag da imagem errados, ou sem acesso ao registo.
+  - sign: OOMKilled
+    run: kubectl describe pod <pod>
+    text:
+      en: The container used more memory than its limit. Exit code 137.
+      pt: O contentor usou mais memória do que o limit. Código de saída 137.
+  - sign: "Service: no answer"
+    run: kubectl get endpointslices -l kubernetes.io/service-name=<service>
+    text:
+      en: "No endpoints: the selector matches no ready Pod. With endpoints: check targetPort."
+      pt: "Sem endpoints: o selector não corresponde a nenhum Pod pronto. Com endpoints: verifica o targetPort."
+  - sign: Name not found
+    run: kubectl -n kube-system get pods -l k8s-app=kube-dns
+    text:
+      en: "The address works and the name does not: the problem is CoreDNS."
+      pt: "O endereço funciona e o nome não: o problema é o CoreDNS."
+  - sign: PVC Pending
+    run: kubectl describe pvc <pvc>
+    text:
+      en: No PV matches and no StorageClass creates one. With WaitForFirstConsumer it waits for a Pod.
+      pt: Nenhum PV serve e nenhuma StorageClass cria um. Com WaitForFirstConsumer espera por um Pod.
+  - sign: Forbidden
+    run: kubectl auth can-i <verb> <resource> --as=<user>
+    text:
+      en: RBAC does not allow it. Look for the missing Role or binding.
+      pt: O RBAC não o permite. Procura o Role ou o binding em falta.
+  - sign: "x509: certificate has expired"
+    run: sudo kubeadm certs check-expiration
+    text:
+      en: The certificates of the control plane expired. kubeadm certs renew all, then restart the components.
+      pt: Os certificados do control plane expiraram. kubeadm certs renew all, e depois reinicia os componentes.

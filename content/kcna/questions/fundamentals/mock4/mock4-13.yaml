@@ -1,0 +1,12 @@
+topic: administration
+question: How does Kubernetes handle the accounts of people who use the cluster?
+correct: They are managed outside Kubernetes, for example with certificates
+wrong:
+  - Each person is a User object, created with kubectl create user
+  - Each person gets a ServiceAccount in the kube-system namespace
+  - They are stored in a ConfigMap that the API server reads at startup
+explanation:
+  en: Kubernetes has no object for normal users. It trusts an outside source, such as a certificate authority or an identity provider. Only service accounts, which are meant for programs, are objects in the API.
+  pt: O Kubernetes não tem um objeto para utilizadores normais. Confia numa fonte externa, como uma autoridade de certificação ou um fornecedor de identidade. Só as service accounts, que são para programas, são objetos na API.
+source: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+reviewedBy: []

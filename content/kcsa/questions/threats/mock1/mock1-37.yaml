@@ -1,0 +1,12 @@
+topic: trust-boundaries-and-data
+question: Which data in a cluster is usually the most valuable to an attacker who wants to reach other systems?
+correct: Secrets and ServiceAccount tokens
+wrong:
+  - The labels of the running Pods
+  - The number of replicas of each Deployment
+  - The version of the pause image
+explanation:
+  en: They are credentials, and open the door to the API, databases and cloud accounts.
+  pt: São credenciais, e abrem a porta à API, às bases de dados e às contas da cloud.
+source: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+reviewedBy: []

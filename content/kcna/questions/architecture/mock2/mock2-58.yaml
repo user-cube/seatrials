@@ -1,0 +1,12 @@
+topic: ecosystem-and-principles
+question: Which resource changes the number of Pod replicas automatically, based on metrics such as CPU?
+correct: HorizontalPodAutoscaler
+wrong:
+  - VerticalPodAutoscaler
+  - Cluster Autoscaler
+  - PodDisruptionBudget
+explanation:
+  en: It compares the metric with your target, and adds or removes replicas to get close to it. HPA = number of Pods. VPA = the Pod's requests. Cluster Autoscaler = number of nodes.
+  pt: Compara a métrica com o teu objetivo e acrescenta ou retira réplicas para se aproximar dele. HPA = número de Pods. VPA = requests do Pod. Cluster Autoscaler = número de nós.
+source: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+reviewedBy: []

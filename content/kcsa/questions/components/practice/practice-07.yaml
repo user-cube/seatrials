@@ -1,0 +1,12 @@
+topic: control-plane-and-clients
+question: Why is it a bad idea to use the group system:masters for daily work?
+correct: Its members skip all the permission checks
+wrong:
+  - Its members can only read, not change, objects
+  - Its members lose access when a node restarts
+  - Its members are visible to every user
+explanation:
+  en: The API server always allows system:masters, and removing RBAC rules does not change that. Keep it for emergencies.
+  pt: O API server permite sempre o system:masters, e retirar regras RBAC não muda isso. Guarda-o para emergências.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

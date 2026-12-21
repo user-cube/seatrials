@@ -1,0 +1,19 @@
+topic: administration
+question: Which command lists only the Pods with the label env=prod?
+correct: kubectl get pods -l env=prod
+wrong:
+  - kubectl get pods -n env=prod
+  - kubectl get pods -o env=prod
+  - kubectl get pods --context env=prod
+explanation:
+  en: The -l option, short for --selector, filters objects by their labels. It works with most kubectl commands, such as delete and logs.
+  pt: A opção -l, abreviatura de --selector, filtra os objetos pelas suas labels. Funciona com a maioria dos comandos do kubectl, como delete e logs.
+whyNot:
+  kubectl get pods -n env=prod:
+    en: -n chooses a namespace, not a label.
+    pt: -n escolhe um namespace, não uma label.
+  kubectl get pods -o env=prod:
+    en: -o chooses the output format, such as yaml or wide.
+    pt: -o escolhe o formato do resultado, como yaml ou wide.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+reviewedBy: []

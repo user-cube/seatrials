@@ -1,0 +1,16 @@
+topic: scheduling
+question: You want a web Pod to run on the same node as its cache Pod. Which feature fits best?
+correct: Pod affinity
+wrong:
+  - Pod anti-affinity
+  - Node taints
+  - ResourceQuota
+explanation:
+  en: Affinity attracts Pods to others by label, within a topology such as a node or zone.
+  pt: A affinity aproxima Pods de outros por label, numa topologia como o nó ou a zona.
+whyNot:
+  Pod anti-affinity:
+    en: "It does the opposite: it keeps Pods apart."
+    pt: "Faz o contrário: afasta os Pods."
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+reviewedBy: []

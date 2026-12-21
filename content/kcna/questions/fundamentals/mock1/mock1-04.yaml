@@ -1,0 +1,16 @@
+topic: core-concepts
+question: Which workload resource is best suited for a database that needs stable network identities and its own persistent volume per replica?
+correct: StatefulSet
+wrong:
+  - Deployment
+  - DaemonSet
+  - ReplicaSet
+explanation:
+  en: A StatefulSet gives stable names (db-0, db-1) and one PVC per replica through volumeClaimTemplates.
+  pt: O StatefulSet dá nomes estáveis (db-0, db-1) e um PVC por réplica através de volumeClaimTemplates.
+whyNot:
+  Deployment:
+    en: "Its Pods are interchangeable: random names, and no volume of their own per replica."
+    pt: "Os seus Pods são iguais entre si: nomes aleatórios e sem um volume próprio por réplica."
+source: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+reviewedBy: []

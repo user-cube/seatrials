@@ -1,0 +1,12 @@
+topic: observability
+question: What is FinOps?
+correct: A practice where teams share responsibility for cloud spending
+wrong:
+  - A Kubernetes controller that deletes the Pods that cost the most
+  - A CNCF certification for people who work in finance departments
+  - A discount that cloud providers give to open source projects
+explanation:
+  en: FinOps brings engineering, finance and business teams together, so that decisions about the cloud take both cost and value into account. It is a way of working, not a tool.
+  pt: O FinOps junta as equipas de engenharia, finanças e negócio, para que as decisões sobre a cloud tenham em conta o custo e o valor. É uma forma de trabalhar, não uma ferramenta.
+source: https://www.finops.org/introduction/what-is-finops/
+reviewedBy: []

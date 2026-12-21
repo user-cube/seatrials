@@ -1,0 +1,12 @@
+topic: security
+question: What does a policy engine such as Kyverno or OPA Gatekeeper do in a cluster?
+correct: It checks API requests and can reject those that break a rule
+wrong:
+  - It scans running containers and stops those that look infected
+  - It encrypts the traffic between the Pods of different namespaces
+  - It creates user accounts and stores the passwords of each one
+explanation:
+  en: "It works as an admission webhook: the API server asks it about each request before saving the object. This way you can require, for example, that every image comes from your own registry."
+  pt: "Funciona como um admission webhook: o API server consulta-o sobre cada pedido antes de guardar o objeto. Assim podes exigir, por exemplo, que todas as imagens venham do teu próprio registo."
+source: https://kubernetes.io/docs/concepts/policy/
+reviewedBy: []

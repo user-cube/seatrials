@@ -1,0 +1,12 @@
+topic: ecosystem-and-principles
+question: What is the CNCF Landscape?
+correct: A map of projects and products in the cloud native ecosystem
+wrong:
+  - A map of the data centers that are running Kubernetes today
+  - A ranking of the cloud providers according to their prices
+  - A template for the network design of a production cluster
+explanation:
+  en: It groups tools by category, such as runtime, observability and provisioning.
+  pt: Agrupa ferramentas por categoria, como runtime, observabilidade e provisioning.
+source: https://github.com/cncf/landscape
+reviewedBy: []

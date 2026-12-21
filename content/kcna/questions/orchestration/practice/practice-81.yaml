@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: Pods on one node are being evicted with the reason DiskPressure. What does it mean?
+correct: The node is running low on disk space
+wrong:
+  - The Pods reached their CPU limit
+  - The PersistentVolume is read-only
+  - The image registry is out of storage
+explanation:
+  en: A node reports DiskPressure when its disk is almost full. The kubelet evicts Pods to protect the node when disk, memory or PIDs run low.
+  pt: Um nó indica DiskPressure quando o disco está quase cheio. O kubelet despeja Pods para proteger o nó quando faltam disco, memória ou PIDs.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+reviewedBy: []

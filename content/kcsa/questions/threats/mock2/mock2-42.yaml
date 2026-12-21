@@ -1,0 +1,12 @@
+topic: compromised-containers-and-network
+question: What makes it hard for an attacker to download and keep tools in a compromised container?
+correct: A read-only root filesystem and limited egress
+wrong:
+  - A bigger image that has many system tools
+  - A Service of type ClusterIP and two replicas
+  - A liveness probe that checks the main page
+explanation:
+  en: Without permission to write or to reach the internet, bringing new tools in is much harder.
+  pt: Sem poder escrever nem chegar à internet, é muito mais difícil trazer ferramentas novas.
+source: https://kubernetes.io/docs/concepts/security/application-security-checklist/
+reviewedBy: []

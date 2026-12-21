@@ -1,0 +1,16 @@
+topic: core-concepts
+question: Two containers run in the same Pod. How can they reach each other over the network?
+correct: Through localhost, since they share a network namespace
+wrong:
+  - Through a ClusterIP Service, which is created for every Pod
+  - Through the node IP, using a hostPort on each container
+  - Through an Ingress rule that routes between the containers
+explanation:
+  en: Containers in a Pod share the same IP and port space, so they use localhost.
+  pt: Os containers de um Pod partilham o mesmo IP e o mesmo espaço de portas, por isso usam localhost.
+whyNot:
+  Through a ClusterIP Service, which is created for every Pod:
+    en: Services are not created automatically, and they are for reaching other Pods.
+    pt: Os Services não são criados automaticamente e servem para chegar a outros Pods.
+source: https://kubernetes.io/docs/concepts/workloads/pods/
+reviewedBy: []

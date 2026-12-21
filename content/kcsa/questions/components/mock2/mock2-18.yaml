@@ -1,0 +1,16 @@
+topic: nodes-and-runtime
+question: Why are Static Pods a risk if an attacker can write to the manifest folder of a node?
+correct: The kubelet runs them without asking the API server
+wrong:
+  - The scheduler copies them to all the other nodes
+  - They cannot be seen with any kubectl command
+  - They always run with the permissions of the cluster administrator
+explanation:
+  en: The kubelet starts any manifest in that folder. Admission control does not stop it, so protect the folder and watch it for changes.
+  pt: O kubelet arranca qualquer manifesto que esteja nessa pasta. O admission control não o impede, por isso protege a pasta e vigia as alterações.
+whyNot:
+  They cannot be seen with any kubectl command:
+    en: The kubelet usually creates a mirror Pod in the API, so they can be seen, but not controlled from there.
+    pt: O kubelet costuma criar um mirror Pod na API, por isso veem-se, mas não se controlam a partir daí.
+source: https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: control-plane-and-clients
+question: What can someone do if they are able to create Pods with the nodeName field already filled in?
+correct: Go around the scheduler and its rules
+wrong:
+  - Go around the RBAC rules of the namespace
+  - Change the labels of the chosen node
+  - Read the certificate of the chosen node
+explanation:
+  en: A Pod with nodeName goes straight to that node, and the scheduler does not decide anything. An admission policy can control the field.
+  pt: Um Pod com nodeName vai diretamente para esse nó, e o scheduler não decide nada. Uma política de admission pode controlar o campo.
+whyNot:
+  Go around the RBAC rules of the namespace:
+    en: They still need permission to create Pods. Only the scheduling step is skipped.
+    pt: Continua a ser preciso ter permissão para criar Pods. Só se salta o passo do scheduler.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+reviewedBy: []

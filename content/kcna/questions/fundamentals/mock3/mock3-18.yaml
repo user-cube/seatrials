@@ -1,0 +1,16 @@
+topic: scheduling
+question: A container sets a memory limit but no memory request. What does Kubernetes use as the request?
+correct: The same value as the limit
+wrong:
+  - Half of the value of the limit
+  - Zero, so it becomes BestEffort
+  - The free memory of the node
+explanation:
+  en: The request is copied from the limit unless a LimitRange sets another default.
+  pt: O request é copiado do limit, a não ser que um LimitRange defina outro valor.
+whyNot:
+  Zero, so it becomes BestEffort:
+    en: It would be BestEffort only with no limit either.
+    pt: Só seria BestEffort se também não houvesse limit.
+source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+reviewedBy: []

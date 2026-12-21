@@ -1,0 +1,16 @@
+topic: supply-chain-and-registries
+question: What is an SBOM?
+correct: A list of the components in a piece of software
+wrong:
+  - A report of the attacks against an application
+  - A signature that proves who built an image
+  - A policy that blocks images with known flaws
+explanation:
+  en: It is a software bill of materials. When a new vulnerability appears, it tells you quickly if you use the affected component.
+  pt: É uma lista de materiais do software. Quando surge uma vulnerabilidade nova, diz-te depressa se usas o componente afetado.
+whyNot:
+  A signature that proves who built an image:
+    en: It can be signed, but by itself it is only the list.
+    pt: Pode ser assinado, mas por si só é apenas a lista.
+source: https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom
+reviewedBy: []

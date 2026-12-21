@@ -1,0 +1,12 @@
+topic: core-concepts
+question: A ConfigMap is mounted as a volume, without subPath. You change one of its values. What does the running container see?
+correct: The file changes after a short delay
+wrong:
+  - Nothing until the Pod is created again
+  - The container restarts with the new value
+  - An error, because a mounted ConfigMap cannot change
+explanation:
+  en: The kubelet updates the mounted files on its next sync, usually within a minute. The app must read the file again to use the new value. Environment variables and subPath mounts are not updated.
+  pt: O kubelet atualiza os ficheiros montados na sincronização seguinte, normalmente em menos de um minuto. A aplicação tem de voltar a ler o ficheiro para usar o valor novo. Variáveis de ambiente e montagens com subPath não são atualizadas.
+source: https://kubernetes.io/docs/concepts/configuration/configmap/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: compromised-containers-and-network
+question: What protects traffic between two Pods from someone who can listen on the network?
+correct: Mutual TLS
+wrong:
+  - A NetworkPolicy
+  - A headless Service
+  - A readiness probe
+explanation:
+  en: It encrypts the data and also confirms the identity of both sides, so nobody can read it or pretend to be one of them.
+  pt: Cifra os dados e confirma também a identidade dos dois lados, por isso ninguém os pode ler nem fazer-se passar por um deles.
+whyNot:
+  A NetworkPolicy:
+    en: It decides who can connect, but does not encrypt what is sent.
+    pt: Decide quem se pode ligar, mas não cifra o que é enviado.
+source: https://istio.io/latest/docs/concepts/security/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: containerization
+question: A Dockerfile copies a password file, and a later instruction deletes it. Why is this still unsafe?
+correct: The file is still in an earlier layer of the image
+wrong:
+  - The file comes back each time the container starts
+  - The file is sent to every node of the cluster as a Secret
+  - The file is only deleted when the registry is restarted
+explanation:
+  en: Each instruction adds a layer and does not change the ones before it. Anyone who can download the image can read the earlier layer. Use build secrets, or give the password to the container when it runs.
+  pt: Cada instrução acrescenta uma camada e não altera as anteriores. Quem puder descarregar a imagem consegue ler a camada anterior. Usa segredos de build, ou entrega a password ao contentor quando ele corre.
+source: https://docs.docker.com/build/building/secrets/
+reviewedBy: []

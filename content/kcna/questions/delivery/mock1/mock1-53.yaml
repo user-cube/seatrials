@@ -1,0 +1,12 @@
+topic: debugging
+question: How can you reach a Pod's port 8080 from your laptop without creating a Service?
+correct: kubectl port-forward pod/web 8080:8080
+wrong:
+  - kubectl expose pod web --port=8080
+  - kubectl proxy pod/web --port=8080
+  - kubectl attach pod/web 8080:8080
+explanation:
+  en: port-forward opens a tunnel through the API server. expose creates a Service.
+  pt: port-forward abre um túnel através do API server. expose cria um Service.
+source: https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/
+reviewedBy: []

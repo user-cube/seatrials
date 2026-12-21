@@ -1,0 +1,12 @@
+topic: authentication-and-authorization
+question: How can RBAC deny one action to a user who already has it from another role?
+correct: It cannot, because it only has rules that allow
+wrong:
+  - With a Role that uses the verb deny
+  - With a ClusterRole, which wins over a Role
+  - With a RoleBinding that has a higher priority
+explanation:
+  en: Permissions only add up. To take one away, change or remove the role or binding that gives it.
+  pt: As permissões só se somam. Para retirar uma, altera ou remove a role ou o binding que a dá.
+source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+reviewedBy: []

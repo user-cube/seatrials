@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: What does it mean when a CNCF project reaches the Graduated level?
+correct: It is considered stable, widely adopted and well governed
+wrong:
+  - It has been merged into the core Kubernetes repository
+  - It is no longer maintained and should be replaced soon
+  - It has become a commercial product sold by the CNCF
+explanation:
+  en: It is the highest level, for projects that have already proved themselves. It requires production adoption and a security audit, among other things.
+  pt: É o nível mais alto, para projetos que já deram provas. Exige, entre outras coisas, adoção em produção e uma auditoria de segurança.
+source: https://github.com/cncf/toc/blob/HEAD/process/README.md
+reviewedBy: []

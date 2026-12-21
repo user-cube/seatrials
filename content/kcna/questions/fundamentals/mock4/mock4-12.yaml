@@ -1,0 +1,12 @@
+topic: administration
+question: What happens to the Pods and Services in a namespace when you delete the namespace?
+correct: They are deleted with it
+wrong:
+  - They move to the default namespace
+  - They keep running without a namespace
+  - They block it until you remove them by hand
+explanation:
+  en: Deleting a namespace deletes everything inside it, so check what it contains before you do it. The deletion runs in the background, and the namespace shows Terminating until it ends.
+  pt: Apagar um namespace apaga tudo o que está lá dentro, por isso confirma o conteúdo antes de o fazeres. A remoção corre em segundo plano, e o namespace mostra Terminating até acabar.
+source: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+reviewedBy: []

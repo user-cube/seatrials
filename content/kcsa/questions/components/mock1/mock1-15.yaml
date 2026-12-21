@@ -1,0 +1,12 @@
+topic: etcd-and-storage
+question: An etcd backup is copied to shared storage. Encryption at rest was never configured. What is the risk?
+correct: The Secrets in the backup can be read
+wrong:
+  - The backup cannot be restored
+  - The backup changes the running cluster
+  - The Secrets stop working in the cluster
+explanation:
+  en: Without encryption at rest, etcd keeps the Secrets without encrypting them, and so does the backup. Encrypt it and limit who can open it.
+  pt: Sem cifra em repouso, o etcd guarda os Secrets sem os cifrar, e a cópia também. Cifra-a e limita quem a pode abrir.
+source: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+reviewedBy: []

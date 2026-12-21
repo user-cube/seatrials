@@ -1,0 +1,16 @@
+topic: troubleshooting
+question: A Pod shows CreateContainerConfigError. What is the most likely cause?
+correct: It refers to a ConfigMap or Secret that does not exist
+wrong:
+  - Its application exits with an error shortly after start
+  - Its node does not have enough CPU for the request made
+  - Its liveness probe points to the wrong port number
+explanation:
+  en: The kubelet needs those values to create the container, and cannot find them. describe shows the name of the missing object in the events.
+  pt: O kubelet precisa desses valores para criar o container e não os encontra. O describe mostra nos eventos o nome do objeto em falta.
+whyNot:
+  Its application exits with an error shortly after start:
+    en: That is CrashLoopBackOff. Here the container could not even be created.
+    pt: Isso é CrashLoopBackOff. Aqui o container nem chegou a ser criado.
+source: https://kubernetes.io/docs/concepts/configuration/configmap/
+reviewedBy: []

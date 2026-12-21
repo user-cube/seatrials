@@ -1,0 +1,264 @@
+id: cka
+name: CKA
+title: Certified Kubernetes Administrator
+minutes: 120
+pass: 66
+domains:
+  - id: A
+    name: Cluster Architecture, Installation and Configuration
+    weight: 25
+    topics:
+      - access-control
+      - prepare-the-nodes
+      - clusters-with-kubeadm
+      - cluster-upgrades
+      - backup-and-restore
+      - high-availability
+      - helm-and-kustomize
+      - extension-interfaces
+      - custom-resources-and-operators
+  - id: W
+    name: Workloads and Scheduling
+    weight: 15
+    topics:
+      - rollouts-and-rollbacks
+      - app-configuration
+      - autoscaling
+      - self-healing
+      - pod-scheduling
+  - id: N
+    name: Services and Networking
+    weight: 20
+    topics:
+      - pod-networking
+      - network-policies
+      - services
+      - gateways-and-ingress
+      - name-resolution
+  - id: S
+    name: Storage
+    weight: 10
+    topics:
+      - storage-classes
+      - volumes-and-access-modes
+      - persistent-volume-claims
+  - id: T
+    name: Troubleshooting
+    weight: 30
+    topics:
+      - node-problems
+      - control-plane-problems
+      - resource-usage
+      - container-logs
+      - network-problems
+labs:
+  - |-
+    kubectl create ns cka && kubectl -n cka create deploy web --image=nginx:1.29 --replicas=2
+    kubectl -n cka scale deploy web --replicas=3
+    kubectl -n cka set image deploy/web nginx=nginx:1.30 && kubectl -n cka rollout status deploy/web
+  - |-
+    kubectl -n cka rollout history deploy/web
+    kubectl -n cka rollout undo deploy/web
+  - |-
+    kubectl -n cka expose deploy web --port=80
+    kubectl -n cka run tmp --rm -it --image=busybox -- wget -qO- web
+  - |-
+    kubectl -n cka apply -f - <<'EOF'
+    apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata: {name: deny-in}
+    spec: {podSelector: {}, policyTypes: [Ingress]}
+    EOF
+    kubectl -n cka run tmp --rm -it --image=busybox -- wget -qO- -T 3 web
+  - |-
+    kubectl -n cka create sa app
+    kubectl -n cka create role reader --verb=get,list --resource=pods
+    kubectl -n cka create rolebinding reader --role=reader --serviceaccount=cka:app
+    kubectl auth can-i list pods -n cka --as=system:serviceaccount:cka:app
+  - |-
+    kubectl -n cka apply -f - <<'EOF'
+    apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata: {name: data}
+    spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 1Gi}}}
+    EOF
+    kubectl -n cka get pvc data
+  - |-
+    kubectl taint nodes <node> lab=yes:NoSchedule
+    kubectl -n cka scale deploy web --replicas=6 && kubectl -n cka get pods -o wide
+    kubectl taint nodes <node> lab=yes:NoSchedule-
+  - kubectl delete ns cka
+study:
+  access-control:
+    - - Using RBAC Authorization
+      - https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+    - - Service Accounts
+      - https://kubernetes.io/docs/concepts/security/service-accounts/
+  prepare-the-nodes:
+    - - Installing kubeadm
+      - https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    - - Container Runtimes
+      - https://kubernetes.io/docs/setup/production-environment/container-runtimes/
+  clusters-with-kubeadm:
+    - - Creating a cluster with kubeadm
+      - https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
+    - - kubeadm join
+      - https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/
+  cluster-upgrades:
+    - - Upgrading kubeadm clusters
+      - https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/
+    - - Safely Drain a Node
+      - https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/
+  backup-and-restore:
+    - - Operating etcd clusters for Kubernetes
+      - https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
+    - - Certificate Management with kubeadm
+      - https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/
+  high-availability:
+    - - Options for Highly Available Topology
+      - https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/
+    - - Creating Highly Available Clusters with kubeadm
+      - https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
+  helm-and-kustomize:
+    - - "Helm: Using Helm"
+      - https://helm.sh/docs/intro/using_helm/
+    - - Declarative Management Using Kustomize
+      - https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+  extension-interfaces:
+    - - Network Plugins
+      - https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/
+    - - Container Runtime Interface
+      - https://kubernetes.io/docs/concepts/containers/cri/
+    - - "Volumes: CSI"
+      - https://kubernetes.io/docs/concepts/storage/volumes/#csi
+  custom-resources-and-operators:
+    - - Custom Resources
+      - https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+    - - Operator pattern
+      - https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+  rollouts-and-rollbacks:
+    - - Deployments
+      - https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  app-configuration:
+    - - ConfigMaps
+      - https://kubernetes.io/docs/concepts/configuration/configmap/
+    - - Secrets
+      - https://kubernetes.io/docs/concepts/configuration/secret/
+  autoscaling:
+    - - Horizontal Pod Autoscaling
+      - https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+    - - Resize CPU and Memory Resources assigned to Containers
+      - https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/
+  self-healing:
+    - - Configure Liveness, Readiness and Startup Probes
+      - https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+    - - Pod Lifecycle
+      - https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+    - - DaemonSet
+      - https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+  pod-scheduling:
+    - - Assigning Pods to Nodes
+      - https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+    - - Taints and Tolerations
+      - https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+    - - Resource Management for Pods and Containers
+      - https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+    - - Limit Ranges
+      - https://kubernetes.io/docs/concepts/policy/limit-range/
+  pod-networking:
+    - - Cluster Networking
+      - https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    - - The Kubernetes network model
+      - https://kubernetes.io/docs/concepts/services-networking/
+  network-policies:
+    - - Network Policies
+      - https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  services:
+    - - Service
+      - https://kubernetes.io/docs/concepts/services-networking/service/
+    - - EndpointSlices
+      - https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/
+  gateways-and-ingress:
+    - - Gateway API
+      - https://kubernetes.io/docs/concepts/services-networking/gateway/
+    - - Ingress
+      - https://kubernetes.io/docs/concepts/services-networking/ingress/
+    - - Gateway API documentation
+      - https://gateway-api.sigs.k8s.io/
+  name-resolution:
+    - - DNS for Services and Pods
+      - https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/
+    - - Debugging DNS Resolution
+      - https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/
+  storage-classes:
+    - - Storage Classes
+      - https://kubernetes.io/docs/concepts/storage/storage-classes/
+    - - Dynamic Volume Provisioning
+      - https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/
+  volumes-and-access-modes:
+    - - Volumes
+      - https://kubernetes.io/docs/concepts/storage/volumes/
+    - - "Persistent Volumes: access modes"
+      - https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes
+  persistent-volume-claims:
+    - - Persistent Volumes
+      - https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    - - "Persistent Volumes: claims as volumes"
+      - https://kubernetes.io/docs/concepts/storage/persistent-volumes/#claims-as-volumes
+  node-problems:
+    - - Troubleshooting Clusters
+      - https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    - - Debugging Kubernetes nodes with crictl
+      - https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/
+  control-plane-problems:
+    - - Troubleshooting kubeadm
+      - https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/troubleshooting-kubeadm/
+    - - Create static Pods
+      - https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/
+  resource-usage:
+    - - Resource metrics pipeline
+      - https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+    - - Node-pressure Eviction
+      - https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+  container-logs:
+    - - Logging Architecture
+      - https://kubernetes.io/docs/concepts/cluster-administration/logging/
+    - - Debug Running Pods
+      - https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+  network-problems:
+    - - Debug Services
+      - https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+    - - Debugging DNS Resolution
+      - https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/
+practice:
+  prepare-the-nodes:
+    - kubeadm-install
+  clusters-with-kubeadm:
+    - kubeadm-install
+  cluster-upgrades:
+    - cluster-upgrade
+  backup-and-restore:
+    - etcd-restore
+  control-plane-problems:
+    - api-server-down
+  node-problems:
+    - node-not-ready
+  network-policies:
+    - network-policy
+  services:
+    - service-exposure
+  name-resolution:
+    - dns-repair
+  network-problems:
+    - service-exposure
+    - dns-repair
+  rollouts-and-rollbacks:
+    - rollout-rollback
+  pod-scheduling:
+    - pod-scheduling
+  app-configuration:
+    - app-config
+  persistent-volume-claims:
+    - volume-claim
+  volumes-and-access-modes:
+    - volume-claim

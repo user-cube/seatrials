@@ -1,0 +1,12 @@
+topic: application-delivery
+question: Why do readiness probes matter during a rolling update?
+correct: New Pods get traffic only when they can answer
+wrong:
+  - The old Pods are deleted before new ones start
+  - The image is checked for vulnerabilities first
+  - The rollout is undone if a probe fails once
+explanation:
+  en: The rollout counts a new Pod as available only when it is ready. Without a probe, a Pod is ready as soon as it starts, and users can hit an app that is still loading.
+  pt: O rollout só conta um Pod novo como disponível quando está pronto. Sem probe, o Pod fica pronto assim que arranca, e os utilizadores podem chegar a uma aplicação que ainda está a carregar.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

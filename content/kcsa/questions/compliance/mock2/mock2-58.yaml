@@ -1,0 +1,12 @@
+topic: threat-modeling-frameworks
+question: In MITRE ATT&CK, what is the difference between a tactic and a technique?
+correct: A tactic is the goal, and a technique is how to reach it
+wrong:
+  - A tactic is for defenders, and a technique is for attackers
+  - A tactic is automatic, and a technique is done by hand
+  - A tactic is a group of attackers, and a technique is a tool
+explanation:
+  en: For example, Privilege Escalation is a tactic, and Escape to Host is one of the techniques to do it.
+  pt: Por exemplo, Privilege Escalation é uma tática, e Escape to Host é uma das técnicas para o conseguir.
+source: https://attack.mitre.org/matrices/enterprise/containers/
+reviewedBy: []

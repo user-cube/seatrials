@@ -1,0 +1,12 @@
+topic: storage
+question: How does a StatefulSet request a separate volume for each replica?
+correct: With volumeClaimTemplates
+wrong:
+  - With a shared hostPath
+  - With one PVC for all replicas
+  - With an emptyDir per node
+explanation:
+  en: "It is the model for the claims: the StatefulSet creates one for each replica. Each replica gets its own PVC and keeps it when it is recreated."
+  pt: "É o modelo dos pedidos: o StatefulSet cria um para cada réplica. Cada réplica tem o seu PVC e mantém-no quando é recriada."
+source: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+reviewedBy: []

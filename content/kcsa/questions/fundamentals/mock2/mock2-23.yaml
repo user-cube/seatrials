@@ -1,0 +1,16 @@
+topic: pod-security
+question: Which mode of Pod Security Admission rejects Pods that break the policy?
+correct: enforce
+wrong:
+  - audit
+  - warn
+  - deny
+explanation:
+  en: Only enforce blocks. The modes audit and warn let the Pod in and leave a record or a message.
+  pt: Só o enforce bloqueia. Os modos audit e warn deixam entrar o Pod e deixam um registo ou uma mensagem.
+whyNot:
+  audit:
+    en: It adds a note to the audit log and lets the Pod be created.
+    pt: Acrescenta uma nota ao audit log e deixa criar o Pod.
+source: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+reviewedBy: []

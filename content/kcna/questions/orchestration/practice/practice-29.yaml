@@ -1,0 +1,12 @@
+topic: security
+question: "Why should you avoid running containers with privileged: true?"
+correct: The container gets almost full access to the host
+wrong:
+  - The container can no longer write to its volumes
+  - The container is not able to use cluster DNS
+  - The container is always scheduled on one node
+explanation:
+  en: It removes most of the barriers between the container and the node. A flaw in a privileged container can compromise the whole node.
+  pt: Retira a maior parte das barreiras entre o container e o nó. Uma falha num container privileged pode comprometer o nó inteiro.
+source: https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/
+reviewedBy: []

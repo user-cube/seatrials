@@ -1,0 +1,16 @@
+topic: compliance-frameworks
+question: Which regulation protects the personal data of people in the European Union?
+correct: GDPR
+wrong:
+  - HIPAA
+  - SOC 2
+  - PCI DSS
+explanation:
+  en: It says how personal data can be collected, used and kept, and applies also to companies outside the EU that offer services there.
+  pt: Diz como os dados pessoais podem ser recolhidos, usados e guardados, e aplica-se também a empresas fora da UE que lá oferecem serviços.
+whyNot:
+  SOC 2:
+    en: It is a report about the controls of a company, not a law about personal data.
+    pt: É um relatório sobre os controlos de uma empresa, não uma lei sobre dados pessoais.
+source: https://commission.europa.eu/law/law-topic/data-protection_en
+reviewedBy: []

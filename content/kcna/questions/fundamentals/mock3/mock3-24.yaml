@@ -1,0 +1,12 @@
+topic: containerization
+question: Which Dockerfile instruction sets the user that the container runs as?
+correct: USER
+wrong:
+  - RUN
+  - ENV
+  - EXPOSE
+explanation:
+  en: USER sets the account for the instructions after it and for the process of the container. EXPOSE only documents a port. It does not open it.
+  pt: O USER define a conta para as instruções seguintes e para o processo do container. EXPOSE só documenta uma porta. Não a abre.
+source: https://docs.docker.com/reference/dockerfile/#user
+reviewedBy: []

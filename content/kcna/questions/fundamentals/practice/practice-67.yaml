@@ -1,0 +1,16 @@
+topic: scheduling
+question: A Pod has a CPU request in one container but no memory settings at all. Which QoS class does it get?
+correct: Burstable
+wrong:
+  - Guaranteed
+  - BestEffort
+  - Critical
+explanation:
+  en: It has at least one request, but does not meet the rules for Guaranteed.
+  pt: Tem pelo menos um request, mas não cumpre as regras de Guaranteed.
+whyNot:
+  BestEffort:
+    en: That needs no requests or limits at all. One request is enough to leave it.
+    pt: Exige não haver requests nem limits. Basta um request para deixar de o ser.
+source: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: The HorizontalPodAutoscaler changes the number of replicas with the load. It needs metrics and requests.
+  pt: O HorizontalPodAutoscaler muda o número de réplicas com a carga. Precisa de métricas e de requests.
+concepts:
+  - term:
+      en: HorizontalPodAutoscaler
+      pt: HorizontalPodAutoscaler
+    text:
+      en: Compares the use of CPU or memory with a target, and changes the replicas between a minimum and a maximum.
+      pt: Compara o uso de CPU ou memória com um alvo e muda as réplicas entre um mínimo e um máximo.
+  - term:
+      en: Metrics Server
+      pt: Metrics Server
+    text:
+      en: Collects the use of CPU and memory from the kubelets. Without it, the HPA shows <unknown>.
+      pt: Recolhe o uso de CPU e memória dos kubelets. Sem ele, o HPA mostra <unknown>.
+  - term:
+      en: Requests
+      pt: Requests
+    text:
+      en: A target in percent is a share of the request. Without requests the HPA cannot calculate.
+      pt: Um alvo em percentagem é uma parte do request. Sem requests o HPA não consegue calcular.
+  - term:
+      en: Vertical scaling
+      pt: Escala vertical
+    text:
+      en: Changes the requests and limits of a Pod in place of the number of Pods. A Pod can also be resized while it runs.
+      pt: Muda os requests e limits de um Pod em vez do número de Pods. Um Pod também pode mudar de tamanho enquanto corre.
+exam:
+  - en: kubectl autoscale deploy <name> --cpu-percent=50 --min=1 --max=5 creates an HPA.
+    pt: kubectl autoscale deploy <nome> --cpu-percent=50 --min=1 --max=5 cria um HPA.
+  - en: The HPA waits a few minutes before it scales down, so the number does not jump.
+    pt: O HPA espera uns minutos antes de reduzir, para o número não saltar.

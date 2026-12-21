@@ -1,0 +1,12 @@
+topic: security
+question: What is the aim of the Baseline Pod Security Standard?
+correct: Blocking known privilege escalations, while most apps still run
+wrong:
+  - Allowing every setting, for trusted system workloads
+  - Following every hardening practice, even if many common apps break
+  - Checking images for vulnerabilities before they run
+explanation:
+  en: Baseline blocks settings such as privileged containers and host namespaces, but accepts a typical Pod as it is. Restricted goes further, and Privileged allows everything.
+  pt: O Baseline bloqueia opções como contentores privilegiados e namespaces do host, mas aceita um Pod típico tal como está. O Restricted vai mais longe, e o Privileged permite tudo.
+source: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+reviewedBy: []

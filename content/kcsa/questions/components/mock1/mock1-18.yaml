@@ -1,0 +1,12 @@
+topic: nodes-and-runtime
+question: Why is it dangerous to mount the containerd socket in a Pod?
+correct: The Pod can create containers with full control of the node
+wrong:
+  - The Pod can no longer be moved to another node
+  - The Pod loses its network connection to the cluster
+  - The Pod can read the logs of the API server
+explanation:
+  en: Whoever talks to the runtime can start any container, even a privileged one, without going through the API server and its checks.
+  pt: Quem fala com o runtime pode arrancar qualquer contentor, até um privilegiado, sem passar pelo API server e pelas suas verificações.
+source: https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/
+reviewedBy: []

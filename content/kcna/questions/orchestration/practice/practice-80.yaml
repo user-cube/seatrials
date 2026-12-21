@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: Which first step makes sense when a Pod is in CrashLoopBackOff?
+correct: Read the logs of the previous container run
+wrong:
+  - Delete the namespace and then deploy again
+  - Add more worker nodes to the same cluster
+  - Open the Service to traffic from outside
+explanation:
+  en: The application starts and exits, so its own output usually tells you why.
+  pt: A aplicação arranca e termina, por isso o que ela escreveu costuma dizer porquê.
+source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+reviewedBy: []

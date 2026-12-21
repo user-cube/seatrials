@@ -1,0 +1,16 @@
+topic: troubleshooting
+question: A Service returns no response, and its EndpointSlices are empty. What is the most likely cause?
+correct: The selector does not match the labels of any Pod
+wrong:
+  - The Service has been created without an external IP
+  - The cluster has run out of NodePort numbers to assign
+  - The Deployment has more replicas than the Service allows
+explanation:
+  en: Kubernetes fills the EndpointSlices with the Pods that match the selector, so an empty list usually means that none does. Compare the selector of the Service with the labels of the Pods.
+  pt: O Kubernetes preenche os EndpointSlices com os Pods que correspondem ao selector, por isso uma lista vazia significa normalmente que nenhum corresponde. Compara o selector do Service com as labels dos Pods.
+whyNot:
+  The Service has been created without an external IP:
+    en: An external IP is only for outside access. Endpoints do not depend on it.
+    pt: O IP externo serve só para acesso de fora. Os endpoints não dependem dele.
+source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+reviewedBy: []

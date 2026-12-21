@@ -1,0 +1,12 @@
+topic: containerization
+question: Which Linux kernel feature gives a container its own view of processes and network interfaces?
+correct: Namespaces
+wrong:
+  - cgroups
+  - SELinux
+  - systemd
+explanation:
+  en: Each type of namespace isolates one thing, such as process IDs or network interfaces. namespaces = what the process sees. cgroups = how much it can use.
+  pt: Cada tipo de namespace isola uma coisa, como os IDs dos processos ou as interfaces de rede. namespaces = o que o processo vê. cgroups = quanto pode usar.
+source: https://kubernetes.io/docs/concepts/workloads/pods/
+reviewedBy: []

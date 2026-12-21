@@ -1,0 +1,12 @@
+topic: etcd-and-storage
+question: Which volume type is kept in memory and is used to give Secrets to a Pod?
+correct: tmpfs
+wrong:
+  - hostPath
+  - NFS
+  - A PersistentVolume from a cloud disk
+explanation:
+  en: The kubelet puts the Secrets of a Pod in tmpfs, so they are not written to the disk of the node.
+  pt: O kubelet põe os Secrets de um Pod em tmpfs, por isso não são escritos no disco do nó.
+source: https://kubernetes.io/docs/concepts/configuration/secret/
+reviewedBy: []

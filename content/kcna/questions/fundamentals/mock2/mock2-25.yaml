@@ -1,0 +1,12 @@
+topic: containerization
+question: What happens to changes written to a container's filesystem, outside any volume, when the container is recreated?
+correct: They are lost, because the writable layer is ephemeral
+wrong:
+  - They are kept, because the image is updated on exit
+  - They are kept, because the kubelet saves each layer
+  - They are lost, unless the container runs as root
+explanation:
+  en: Image layers are read-only. The writable layer disappears with the container.
+  pt: As layers da imagem são só de leitura. A camada de escrita desaparece com o container.
+source: https://kubernetes.io/docs/concepts/storage/volumes/
+reviewedBy: []

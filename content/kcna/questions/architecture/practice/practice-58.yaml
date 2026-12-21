@@ -1,0 +1,16 @@
+topic: community-and-collaboration
+question: Which organization hosts the Kubernetes project?
+correct: Cloud Native Computing Foundation
+wrong:
+  - Apache Software Foundation
+  - Open Container Initiative
+  - Google Cloud Platform
+explanation:
+  en: Google created Kubernetes and donated it to the CNCF, as its first project. The CNCF is part of the Linux Foundation.
+  pt: A Google criou o Kubernetes e doou-o à CNCF, como primeiro projeto. A CNCF faz parte da Linux Foundation.
+whyNot:
+  Open Container Initiative:
+    en: The OCI maintains container standards. It does not host Kubernetes.
+    pt: A OCI mantém normas de containers. Não acolhe o Kubernetes.
+source: https://github.com/cncf/foundation/blob/HEAD/charter.md
+reviewedBy: []

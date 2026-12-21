@@ -1,0 +1,65 @@
+summary:
+  en: The scheduler chooses a node for each new Pod, from what the Pod asks for and the rules on nodes and Pods. After that, the kubelet of that node runs it.
+  pt: O scheduler escolhe um nó para cada Pod novo, a partir do que o Pod pede e das regras em nós e Pods. Depois disso, o kubelet desse nó corre-o.
+concepts:
+  - term:
+      en: Requests and limits
+      pt: Requests e limits
+    text:
+      en: "Requests are what the scheduler reserves. Limits are the maximum at run time: too much CPU is slowed down, too much memory is OOMKilled."
+      pt: "Os requests são o que o scheduler reserva. Os limits são o máximo durante a execução: CPU a mais é travado, memória a mais dá OOMKilled."
+  - term:
+      en: nodeSelector and node affinity
+      pt: nodeSelector e node affinity
+    text:
+      en: Send a Pod to nodes with certain labels. Affinity can be required or only preferred.
+      pt: Mandam um Pod para nós com certas labels. A affinity pode ser obrigatória ou só preferida.
+  - term:
+      en: Taints and tolerations
+      pt: Taints e tolerations
+    text:
+      en: A taint on a node keeps Pods away. A toleration on a Pod lets it onto that node.
+      pt: Uma taint num nó afasta os Pods. Uma toleration num Pod deixa-o entrar nesse nó.
+  - term:
+      en: Pod affinity and anti-affinity
+      pt: Pod affinity e anti-affinity
+    text:
+      en: Place a Pod near, or away from, other Pods with certain labels.
+      pt: Colocam um Pod perto, ou longe, de outros Pods com certas labels.
+  - term:
+      en: topologySpreadConstraints
+      pt: topologySpreadConstraints
+    text:
+      en: Spread replicas evenly across nodes, zones or other topology domains.
+      pt: Espalham as réplicas por nós, zonas ou outros domínios de topologia.
+  - term:
+      en: PriorityClass and preemption
+      pt: PriorityClass e preemption
+    text:
+      en: Pods with higher priority can push out Pods with lower priority when there is no room.
+      pt: Pods com mais prioridade podem tirar Pods com menos prioridade quando não há espaço.
+  - term:
+      en: More than one scheduler
+      pt: Mais do que um scheduler
+    text:
+      en: A cluster can run other schedulers beside the default one. A Pod chooses one with the field schedulerName.
+      pt: Um cluster pode ter outros schedulers além do normal. O Pod escolhe um com o campo schedulerName.
+  - term:
+      en: QoS classes
+      pt: Classes de QoS
+    text:
+      en: "Kubernetes gives each Pod a class from its requests and limits. Guaranteed: every container has CPU and memory requests equal to its limits. BestEffort: no container has any request or limit. Burstable: everything else, for example one container with only a CPU request."
+      pt: "O Kubernetes dá a cada Pod uma classe a partir dos requests e limits. Guaranteed: todos os contentores têm requests de CPU e memória iguais aos limits. BestEffort: nenhum contentor tem requests nem limits. Burstable: todos os outros casos, por exemplo um contentor só com request de CPU."
+exam:
+  - en: The scheduler filters out the nodes that do not fit, scores the rest and chooses the best.
+    pt: O scheduler exclui os nós que não servem, pontua os restantes e escolhe o melhor.
+  - en: "Taint effects: NoSchedule (no new Pods), PreferNoSchedule (avoids them), NoExecute (also evicts the ones running)."
+    pt: "Efeitos de taint: NoSchedule (sem Pods novos), PreferNoSchedule (evita-os), NoExecute (também expulsa os que estão a correr)."
+  - en: A toleration lets a Pod onto a node, but does not send it there. For that, use nodeSelector or node affinity.
+    pt: Uma toleration deixa um Pod entrar num nó, mas não o manda para lá. Para isso, usa nodeSelector ou node affinity.
+  - en: When a node runs short of memory, BestEffort Pods are evicted first, then Burstable Pods that use more than they requested, and Guaranteed Pods last.
+    pt: Quando falta memória num nó, os Pods BestEffort são expulsos primeiro, depois os Burstable que usam mais do que pediram, e os Guaranteed por último.
+  - en: "A limit without a request: Kubernetes uses the limit as the request. So a Pod with only CPU and memory limits, in every container, is Guaranteed."
+    pt: "Um limit sem request: o Kubernetes usa o limit como request. Por isso, um Pod só com limits, de CPU e memória em todos os contentores, fica Guaranteed."
+  - en: A Pod stuck in Pending with "Insufficient cpu" asks for more than any node has free. The scheduler does not move Pods that are already running.
+    pt: Um Pod parado em Pending com "Insufficient cpu" pede mais do que qualquer nó tem livre. O scheduler não move Pods que já estão a correr.

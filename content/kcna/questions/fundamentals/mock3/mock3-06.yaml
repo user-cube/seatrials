@@ -1,0 +1,12 @@
+topic: core-concepts
+question: Which resource fits a one-time database migration best?
+correct: Job
+wrong:
+  - Deployment
+  - DaemonSet
+  - StatefulSet
+explanation:
+  en: A Job runs Pods until they complete successfully, and then stops.
+  pt: Um Job corre Pods até terminarem com sucesso e depois para.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/job/
+reviewedBy: []

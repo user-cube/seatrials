@@ -1,0 +1,12 @@
+topic: application-delivery
+question: Which two CNCF projects are GitOps tools for Kubernetes?
+correct: Argo CD and Flux
+wrong:
+  - Helm and Harbor
+  - Jaeger and Fluentd
+  - Istio and Linkerd
+explanation:
+  en: Argo and Flux are both Graduated projects. Both pull the desired state from Git.
+  pt: Argo e Flux são ambos projetos Graduated. Os dois puxam o estado a partir do Git.
+source: https://github.com/argoproj/argo-cd
+reviewedBy: []

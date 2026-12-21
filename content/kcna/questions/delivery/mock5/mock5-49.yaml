@@ -1,0 +1,12 @@
+topic: application-delivery
+question: What does kubectl apply -k overlays/prod do?
+correct: It builds the manifests with Kustomize and applies them
+wrong:
+  - It applies only the files that have changed
+  - It checks the manifests in the folder without applying any of them
+  - It installs a Helm chart from that folder
+explanation:
+  en: The -k option reads the kustomization.yaml in the folder, combines the base with the overlay, and applies the result. Kustomize is built into kubectl.
+  pt: A opção -k lê o kustomization.yaml da pasta, junta a base com o overlay e aplica o resultado. O Kustomize vem incluído no kubectl.
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+reviewedBy: []

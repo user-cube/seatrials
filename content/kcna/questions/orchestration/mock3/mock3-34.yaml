@@ -1,0 +1,16 @@
+topic: security
+question: What happens when a RoleBinding refers to a ClusterRole?
+correct: The permissions apply only in the namespace of the binding
+wrong:
+  - The permissions apply in all of the namespaces right away
+  - The binding is rejected, because the types do not match
+  - The ClusterRole is converted and becomes a normal Role
+explanation:
+  en: The binding decides where the permissions apply, and a RoleBinding belongs to one namespace. It lets you define a role once and reuse it in several namespaces.
+  pt: É a associação que decide onde as permissões se aplicam, e um RoleBinding pertence a um namespace. Permite definir o papel uma vez e reutilizá-lo em vários namespaces.
+whyNot:
+  The permissions apply in all of the namespaces right away:
+    en: For that you need a ClusterRoleBinding.
+    pt: Para isso é preciso um ClusterRoleBinding.
+source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+reviewedBy: []

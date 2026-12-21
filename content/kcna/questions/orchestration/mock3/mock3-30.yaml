@@ -1,0 +1,12 @@
+topic: networking
+question: What does TLS termination at an Ingress mean?
+correct: Encrypted traffic is decrypted at the Ingress controller
+wrong:
+  - Connections are closed after they reach a time limit
+  - Unencrypted requests are rejected by each of the Pods
+  - Certificates are deleted from the cluster on expiry
+explanation:
+  en: TLS ends at the controller, which has the certificate and can read the request. The certificate is in a Secret. Traffic to the Pods is plain unless you encrypt it as well.
+  pt: O TLS termina no controller, que tem o certificado e consegue ler o pedido. O certificado está num Secret. O tráfego até aos Pods segue em claro, a não ser que também o cifres.
+source: https://kubernetes.io/docs/concepts/services-networking/ingress/
+reviewedBy: []

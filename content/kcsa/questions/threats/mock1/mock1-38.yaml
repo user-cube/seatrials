@@ -1,0 +1,16 @@
+topic: persistence-and-privilege-escalation
+question: An attacker creates a CronJob that starts their container every hour. What are they trying to get?
+correct: Persistence
+wrong:
+  - Denial of service
+  - Encryption at rest
+  - Lateral movement
+explanation:
+  en: Persistence is keeping access after a restart or a cleanup. The CronJob brings the container back even if someone deletes the Pod.
+  pt: Persistência é manter o acesso depois de um reinício ou de uma limpeza. O CronJob traz o contentor de volta mesmo que alguém apague o Pod.
+whyNot:
+  Denial of service:
+    en: That would try to stop the service. Here they want to come back.
+    pt: Isso procuraria parar o serviço. Aqui querem voltar a entrar.
+source: https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Kubernetes%20CronJob/
+reviewedBy: []

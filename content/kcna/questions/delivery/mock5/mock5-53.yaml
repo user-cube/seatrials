@@ -1,0 +1,12 @@
+topic: debugging
+question: What does kubectl get pod web -o jsonpath='{.status.podIP}' print?
+correct: Only the IP address of the Pod
+wrong:
+  - The whole Pod definition, in JSON
+  - The IP address of the node of the Pod
+  - A table of the Pods and their IP addresses
+explanation:
+  en: JSONPath picks one field of the object. It is useful in scripts, when you need a single value and not a whole table.
+  pt: O JSONPath escolhe um campo do objeto. É útil em scripts, quando precisas de um valor e não de uma tabela inteira.
+source: https://kubernetes.io/docs/reference/kubectl/jsonpath/
+reviewedBy: []

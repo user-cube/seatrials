@@ -1,0 +1,16 @@
+topic: administration
+question: What does kubectl apply --dry-run=server do?
+correct: The API server checks the request but saves nothing
+wrong:
+  - kubectl checks the file on your computer only
+  - The change is saved, but no Pods are created until you confirm it
+  - The change is saved and undone a minute later
+explanation:
+  en: The request goes through validation and admission as usual, so you see the errors the cluster would give. Nothing is stored. With --dry-run=client, nothing is sent to the server.
+  pt: O pedido passa pela validação e pela admissão como sempre, por isso vês os erros que o cluster daria. Nada é guardado. Com --dry-run=client, nada é enviado ao servidor.
+whyNot:
+  kubectl checks the file on your computer only:
+    en: That is --dry-run=client.
+    pt: Isso é o --dry-run=client.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/
+reviewedBy: []

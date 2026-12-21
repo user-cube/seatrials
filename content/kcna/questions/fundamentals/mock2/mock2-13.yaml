@@ -1,0 +1,16 @@
+topic: administration
+question: What is the purpose of a namespace?
+correct: To divide one cluster into separate scopes for names and policies
+wrong:
+  - To isolate workloads so strongly that no network traffic can pass
+  - To group several clusters under one shared control plane endpoint
+  - To assign a set of dedicated nodes to each of the teams
+explanation:
+  en: A namespace separates names, quotas and RBAC. On its own it does not isolate the network.
+  pt: Um namespace separa nomes, quotas e RBAC. Só por si não isola a rede.
+whyNot:
+  To isolate workloads so strongly that no network traffic can pass:
+    en: Network isolation needs a NetworkPolicy. Namespaces alone do not block traffic.
+    pt: O isolamento de rede precisa de uma NetworkPolicy. Os namespaces só por si não bloqueiam tráfego.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+reviewedBy: []

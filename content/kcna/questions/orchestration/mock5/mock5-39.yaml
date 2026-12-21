@@ -1,0 +1,16 @@
+topic: troubleshooting
+question: A Deployment wants 3 replicas, shows 0 available, and has no Pods at all. Where do you look first?
+correct: At the events of its ReplicaSet
+wrong:
+  - At the logs of the containers
+  - At the logs of kube-proxy
+  - At the DNS records of the Service
+explanation:
+  en: If no Pod exists, the ReplicaSet could not create one, for example because of a quota or a Pod Security rule. Its events show the FailedCreate reason.
+  pt: Se não existe nenhum Pod, o ReplicaSet não conseguiu criá-lo, por exemplo por causa de uma quota ou de uma regra de Pod Security. Os seus eventos mostram o motivo FailedCreate.
+whyNot:
+  At the logs of the containers:
+    en: There are no containers yet, because no Pod was created.
+    pt: Ainda não há contentores, porque nenhum Pod foi criado.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

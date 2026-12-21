@@ -1,0 +1,12 @@
+topic: trust-boundaries-and-data
+question: What is a trust boundary in a threat model?
+correct: A place where data passes between parts with different levels of trust
+wrong:
+  - A list of the people who can approve changes to the system
+  - The maximum number of users that a system can serve safely
+  - A contract that says who pays when there is a security incident
+explanation:
+  en: Where the level of trust changes, data must be checked. An example is a request from a user to the API server.
+  pt: Onde o nível de confiança muda, os dados têm de ser verificados. Um exemplo é um pedido de um utilizador ao API server.
+source: https://community.owasp.org/Threat_Modeling_Process
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: administration
+question: Which namespaces does a new Kubernetes cluster have?
+correct: default, kube-system, kube-public and kube-node-lease
+wrong:
+  - default and kube-system only
+  - default, kube-system, kube-dns, kube-proxy and kube-scheduler
+  - One namespace for each node, plus default
+explanation:
+  en: Objects without a namespace go to default, and system components run in kube-system. kube-public can be read by everyone, and kube-node-lease holds the heartbeats of the nodes.
+  pt: Os objetos sem namespace vão para o default, e os componentes do sistema correm no kube-system. O kube-public pode ser lido por todos, e o kube-node-lease guarda os sinais de vida dos nós.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: observability
+question: Which CNCF projects are commonly used to collect and forward logs?
+correct: Fluentd and Fluent Bit
+wrong:
+  - Envoy and Linkerd
+  - Harbor and Dragonfly
+  - Rook and Longhorn
+explanation:
+  en: They read the logs of each node and send them to where you store them. They usually run as a DaemonSet, one instance per node.
+  pt: Leem os logs de cada nó e enviam-nos para onde os guardas. Costumam correr como DaemonSet, uma instância por nó.
+source: https://github.com/fluent/fluent-bit
+reviewedBy: []

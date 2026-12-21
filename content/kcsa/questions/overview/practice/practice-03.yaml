@@ -1,0 +1,16 @@
+topic: controls-and-isolation
+question: How does a cluster let some Pods use a more isolated container runtime than others?
+correct: With a RuntimeClass
+wrong:
+  - With a PriorityClass
+  - With a StorageClass
+  - With an IngressClass
+explanation:
+  en: A RuntimeClass names a runtime configured on the nodes, such as gVisor or Kata Containers. The Pod chooses it in runtimeClassName.
+  pt: Uma RuntimeClass dá nome a um runtime configurado nos nós, como o gVisor ou o Kata Containers. O Pod escolhe-a em runtimeClassName.
+whyNot:
+  With a PriorityClass:
+    en: It decides which Pods are scheduled first, not how they run.
+    pt: Decide que Pods são colocados primeiro, não como correm.
+source: https://kubernetes.io/docs/concepts/containers/runtime-class/
+reviewedBy: []

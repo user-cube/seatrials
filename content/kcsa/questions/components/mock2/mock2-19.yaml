@@ -1,0 +1,12 @@
+topic: pods-and-networking
+question: "What does privileged: true give to a container?"
+correct: Almost the same access to the node as a process outside it
+wrong:
+  - Priority over the other containers when memory runs out
+  - Permission to create other Pods through the API server
+  - Access to the Secrets of every namespace in the cluster
+explanation:
+  en: A privileged container has all the capabilities and access to the devices of the node. From there, taking over the node is easy.
+  pt: Um contentor privilegiado tem todas as capabilities e acesso aos dispositivos do nó. A partir daí, controlar o nó é fácil.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+reviewedBy: []

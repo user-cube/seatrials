@@ -1,0 +1,12 @@
+topic: containerization
+question: What is the relationship between an image and a container?
+correct: A container is a running instance of an image
+wrong:
+  - An image is a container that has stopped
+  - A container is a compressed copy of an image
+  - An image can only be used by one container
+explanation:
+  en: The image is the read-only template. Each container adds a writable layer on top of it and runs its own process, so many containers can use the same image.
+  pt: A imagem é o modelo, só de leitura. Cada contentor acrescenta uma camada de escrita por cima e corre o seu próprio processo, por isso muitos contentores podem usar a mesma imagem.
+source: https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/
+reviewedBy: []

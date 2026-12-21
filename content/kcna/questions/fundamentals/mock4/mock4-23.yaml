@@ -1,0 +1,16 @@
+topic: containerization
+question: What does the instruction EXPOSE 8080 do in a Dockerfile?
+correct: It documents the port the app listens on
+wrong:
+  - It opens the port to clients outside the host
+  - It makes the app listen on that port
+  - It blocks all the other ports of the container
+explanation:
+  en: EXPOSE is information for whoever runs the image. It does not publish the port, and the app itself decides where it listens. Publishing happens when you run the container.
+  pt: O EXPOSE é informação para quem corre a imagem. Não publica a porta, e é a própria aplicação que decide onde escuta. A publicação acontece quando corres o contentor.
+whyNot:
+  It opens the port to clients outside the host:
+    en: That needs a published port, such as docker run -p, or a Service in Kubernetes.
+    pt: Para isso é preciso publicar a porta, por exemplo com docker run -p, ou um Service no Kubernetes.
+source: https://docs.docker.com/reference/dockerfile/
+reviewedBy: []

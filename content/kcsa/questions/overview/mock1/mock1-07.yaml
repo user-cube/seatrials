@@ -1,0 +1,12 @@
+topic: images-and-code
+question: What is the main security benefit of a distroless base image?
+correct: It has fewer packages and no shell, which leaves less to attack
+wrong:
+  - It is signed by default, so nobody can replace it in the registry
+  - It updates its packages by itself whenever a fix is published
+  - It runs in a separate virtual machine, away from the other containers
+explanation:
+  en: Whatever is not in the image cannot have a vulnerability or be used by an attacker. Without a shell or package manager, it is harder to continue an attack.
+  pt: O que não está na imagem não pode ter vulnerabilidades nem ser usado por um atacante. Sem shell nem gestor de pacotes, é mais difícil continuar um ataque.
+source: https://docs.docker.com/build/building/best-practices/
+reviewedBy: []

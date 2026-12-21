@@ -1,0 +1,16 @@
+topic: controls-and-isolation
+question: How does gVisor isolate a container from the kernel of the node?
+correct: It answers the system calls in its own kernel, in user space
+wrong:
+  - It starts a full virtual machine with a guest operating system
+  - It removes the network interface from the container at startup
+  - It rewrites the image so that it makes no system calls
+explanation:
+  en: gVisor puts an application kernel between the container and the node, so the container has much less direct contact with the real kernel.
+  pt: O gVisor põe um kernel de aplicação entre o contentor e o nó, por isso o contentor tem muito menos contacto direto com o kernel real.
+whyNot:
+  It starts a full virtual machine with a guest operating system:
+    en: That is closer to Kata Containers. gVisor does not need a full virtual machine.
+    pt: Isso é mais parecido com o Kata Containers. O gVisor não precisa de uma máquina virtual completa.
+source: https://gvisor.dev/docs/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: Under which license is Kubernetes published?
+correct: Apache License 2.0
+wrong:
+  - GNU GPL 3.0
+  - A commercial license of the CNCF
+  - Public domain, with no license
+explanation:
+  en: The Apache 2.0 license lets anyone use, change and share the code, also in commercial products. It also includes a patent grant.
+  pt: A licença Apache 2.0 permite a qualquer pessoa usar, alterar e partilhar o código, também em produtos comerciais. Inclui ainda uma concessão de patentes.
+source: https://github.com/kubernetes/kubernetes/blob/master/LICENSE
+reviewedBy: []

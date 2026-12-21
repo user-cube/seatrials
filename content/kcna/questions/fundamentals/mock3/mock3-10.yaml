@@ -1,0 +1,16 @@
+topic: administration
+question: In which namespace do cluster components such as CoreDNS usually run?
+correct: kube-system
+wrong:
+  - default
+  - kube-public
+  - kube-node-lease
+explanation:
+  en: Kubernetes creates kube-system for its own components, apart from your workloads. kube-node-lease holds the node heartbeats. kube-public is readable by everyone.
+  pt: O Kubernetes cria o kube-system para os seus próprios componentes, à parte das tuas aplicações. O kube-node-lease guarda os heartbeats dos nós. O kube-public pode ser lido por todos.
+whyNot:
+  default:
+    en: It is for your own objects when you do not name a namespace.
+    pt: É para os teus objetos, quando não indicas um namespace.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+reviewedBy: []

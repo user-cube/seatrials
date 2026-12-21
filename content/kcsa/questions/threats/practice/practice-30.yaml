@@ -1,0 +1,12 @@
+topic: denial-of-service
+question: What can happen if someone fills the disk of a node with files from a container?
+correct: The node evicts Pods because of disk pressure
+wrong:
+  - The API server deletes the oldest objects
+  - The registry refuses to send new images
+  - The network plugin removes the Pod address
+explanation:
+  en: When space runs low, the kubelet evicts Pods to recover it. A limit of ephemeral-storage avoids that one Pod affects the rest.
+  pt: Quando falta espaço, o kubelet despeja Pods para o recuperar. Um limite de ephemeral-storage evita que um Pod afete os outros.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: application-delivery
+question: Which file of a Helm chart holds its name and version?
+correct: Chart.yaml
+wrong:
+  - values.yaml
+  - templates/NOTES.txt
+  - requirements.lock
+explanation:
+  en: Chart.yaml holds the metadata of the chart, such as name, version, appVersion and dependencies. values.yaml holds the settings that users can change.
+  pt: O Chart.yaml guarda os metadados do chart, como o nome, a versão, a appVersion e as dependências. O values.yaml guarda as definições que os utilizadores podem mudar.
+source: https://helm.sh/docs/topics/charts/
+reviewedBy: []

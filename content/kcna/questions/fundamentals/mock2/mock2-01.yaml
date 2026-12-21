@@ -1,0 +1,16 @@
+topic: core-concepts
+question: Which control plane component runs the loops that move the cluster from its current state to the desired state?
+correct: kube-controller-manager
+wrong:
+  - kube-apiserver
+  - kube-scheduler
+  - cloud load balancer
+explanation:
+  en: A controller is a loop that compares the current state with the desired one and corrects the difference. kube-controller-manager runs the Node, Job, ReplicaSet and other controllers.
+  pt: Um controller é um ciclo que compara o estado atual com o desejado e corrige a diferença. O kube-controller-manager corre os controllers de Node, Job, ReplicaSet e outros.
+whyNot:
+  kube-apiserver:
+    en: It receives and stores the desired state, but does not act on it.
+    pt: Recebe e guarda o estado desejado, mas não atua sobre ele.
+source: https://kubernetes.io/docs/concepts/architecture/
+reviewedBy: []

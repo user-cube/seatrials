@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: What does the CNCF Technical Oversight Committee (TOC) do?
+correct: It defines the technical vision and approves new projects
+wrong:
+  - It writes the code for every one of the CNCF projects
+  - It sells commercial support for the graduated projects
+  - It manages the cloud accounts of the member companies
+explanation:
+  en: It is the technical leadership of the CNCF, so it decides which projects enter and move up. The Governing Board handles budget and marketing. The TOC handles technical matters.
+  pt: É a liderança técnica da CNCF, por isso decide que projetos entram e sobem de nível. O Governing Board trata do orçamento e do marketing. O TOC trata da parte técnica.
+source: https://github.com/cncf/foundation/blob/HEAD/charter.md
+reviewedBy: []

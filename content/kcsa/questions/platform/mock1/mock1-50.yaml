@@ -1,0 +1,12 @@
+topic: service-mesh-and-certificates
+question: What can a service mesh add to the traffic between services without changes to the application?
+correct: Mutual TLS and rules about who can call whom
+wrong:
+  - Protection from SQL injection in the database
+  - Encryption of the files that each service stores
+  - Correction of flaws in the libraries of the service
+explanation:
+  en: The proxies of the mesh encrypt the traffic and confirm the identity of each service. The application does not notice.
+  pt: Os proxies da mesh cifram o tráfego e confirmam a identidade de cada serviço. A aplicação não dá por isso.
+source: https://istio.io/latest/docs/concepts/security/
+reviewedBy: []

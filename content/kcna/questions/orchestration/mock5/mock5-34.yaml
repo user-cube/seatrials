@@ -1,0 +1,12 @@
+topic: security
+question: What is imagePullSecrets used for?
+correct: Giving the credentials of a private registry
+wrong:
+  - Encrypting the image before it is stored
+  - Checking that the image was signed
+  - Passing Secrets to the app inside the image
+explanation:
+  en: The node needs to sign in to the registry to download a private image. The Secret named in imagePullSecrets holds those credentials. It can also be set on the ServiceAccount.
+  pt: O nó precisa de entrar no registo para descarregar uma imagem privada. O Secret indicado em imagePullSecrets guarda essas credenciais. Também pode ser definido na ServiceAccount.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

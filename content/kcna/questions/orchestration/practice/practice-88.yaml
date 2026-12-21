@@ -1,0 +1,12 @@
+topic: storage
+question: A PVC asks for 5 GiB, and the only matching PersistentVolume has 10 GiB. What happens?
+correct: The PVC binds to it and gets the whole volume
+wrong:
+  - The PVC stays Pending until a 5 GiB volume exists
+  - The volume is split, and 5 GiB stay free for others
+  - The volume is reduced to 5 GiB before it is bound
+explanation:
+  en: A claim gets at least what it asked for, and the volume may be larger. One volume binds to one claim only, so no other claim can use the space that is left.
+  pt: Um pedido recebe pelo menos o que pediu, e o volume pode ser maior. Cada volume liga-se a um só pedido, por isso nenhum outro pode usar o espaço que sobra.
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

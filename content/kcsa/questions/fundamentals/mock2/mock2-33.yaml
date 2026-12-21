@@ -1,0 +1,12 @@
+topic: audit-logging
+question: Why should audit logs be sent to a system outside the cluster?
+correct: So that an attacker in the cluster cannot delete them
+wrong:
+  - So that the API server stops storing objects in etcd
+  - So that users can read them with the kubectl command
+  - So that the logs use a different level for each user
+explanation:
+  en: Whoever controls the control plane can change what is stored there. A copy elsewhere keeps the evidence.
+  pt: Quem controlar o control plane pode alterar o que lá está guardado. Uma cópia noutro sítio preserva as provas.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

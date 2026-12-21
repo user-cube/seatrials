@@ -1,0 +1,16 @@
+topic: audit-logging
+question: Which audit level is a poor choice for Secrets, because it writes their values to the log?
+correct: RequestResponse
+wrong:
+  - Metadata
+  - None
+  - The default level of the API server
+explanation:
+  en: It records the body of the request and of the answer, and both can have the values. Use Metadata for Secrets.
+  pt: Regista o corpo do pedido e o da resposta, e ambos podem ter os valores. Usa Metadata para Secrets.
+whyNot:
+  Metadata:
+    en: It records only who, when and what object, without the contents.
+    pt: Regista só quem, quando e que objeto, sem o conteúdo.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

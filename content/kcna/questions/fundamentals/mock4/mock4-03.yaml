@@ -1,0 +1,12 @@
+topic: core-concepts
+question: Why would you mark a ConfigMap as immutable?
+correct: To prevent changes to its data by accident
+wrong:
+  - To encrypt its data before it is stored in etcd
+  - To share its data with every namespace
+  - To keep its data after the cluster is deleted
+explanation:
+  en: The data of an immutable ConfigMap cannot be changed, so a mistake cannot break the apps that use it. To change a value, you create a new ConfigMap. It also reduces the load on the API server.
+  pt: Os dados de um ConfigMap imutável não podem ser alterados, por isso um engano não estraga as aplicações que o usam. Para mudar um valor, crias um ConfigMap novo. Também reduz a carga no API server.
+source: https://kubernetes.io/docs/concepts/configuration/configmap/
+reviewedBy: []

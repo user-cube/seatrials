@@ -1,0 +1,12 @@
+topic: observability
+question: Which of these should never appear in the logs of an application?
+correct: Access tokens
+wrong:
+  - The time of each request
+  - The status code of each answer
+  - The name of the service
+explanation:
+  en: Many people and systems can read logs, and they are kept for a long time. A token there can be used by any of them.
+  pt: Muitas pessoas e sistemas podem ler os logs, e estes ficam guardados muito tempo. Um token lá escrito pode ser usado por qualquer um deles.
+source: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+reviewedBy: []

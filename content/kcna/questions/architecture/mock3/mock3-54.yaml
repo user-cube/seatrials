@@ -1,0 +1,16 @@
+topic: observability
+question: On which HTTP path do applications usually expose metrics for Prometheus?
+correct: /metrics
+wrong:
+  - /healthz
+  - /logs
+  - /status
+explanation:
+  en: Prometheus looks there when you do not set another path. The path is a convention and can be changed in the scrape configuration.
+  pt: O Prometheus procura aí quando não indicas outro caminho. O caminho é uma convenção e pode ser alterado na configuração de scrape.
+whyNot:
+  /healthz:
+    en: It is a usual path for health checks, not for metrics.
+    pt: É um caminho habitual para verificar a saúde da aplicação, não para métricas.
+source: https://github.com/prometheus/prometheus
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: storage
+question: What does the access mode ReadOnlyMany allow?
+correct: Many nodes can mount the volume, only to read
+wrong:
+  - Many nodes can mount the volume, and one can write
+  - One node can mount the volume, and many Pods can write
+  - Many volumes can be mounted by one Pod, only to read
+explanation:
+  en: ReadOnlyMany (ROX) lets many nodes use the same data at once without changing it. It suits shared content, such as reference files.
+  pt: O ReadOnlyMany (ROX) permite que muitos nós usem os mesmos dados ao mesmo tempo, sem os alterar. Serve para conteúdo partilhado, como ficheiros de referência.
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

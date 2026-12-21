@@ -1,0 +1,16 @@
+topic: supply-chain-compliance-and-tooling
+question: Which tool checks a cluster against the CIS Kubernetes Benchmark?
+correct: kube-bench
+wrong:
+  - Cosign
+  - Helm
+  - Jaeger
+explanation:
+  en: It runs the checks of the benchmark on each node and says which ones pass, which fail and how to correct them.
+  pt: Corre as verificações do benchmark em cada nó e diz quais passam, quais falham e como as corrigir.
+whyNot:
+  Cosign:
+    en: It signs and verifies images.
+    pt: Assina e verifica imagens.
+source: https://github.com/aquasecurity/kube-bench
+reviewedBy: []

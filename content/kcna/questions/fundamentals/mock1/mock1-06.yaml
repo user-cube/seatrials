@@ -1,0 +1,12 @@
+topic: core-concepts
+question: What does a Deployment manage directly in order to keep the desired number of Pods running?
+correct: ReplicaSets
+wrong:
+  - StatefulSets
+  - Endpoints
+  - Nodes
+explanation:
+  en: A Deployment does not create Pods itself. It creates a ReplicaSet, and that one keeps the number of Pods. Every change to the Pod template creates a new ReplicaSet.
+  pt: Um Deployment não cria Pods diretamente. Cria um ReplicaSet, e é esse que mantém o número de Pods. Cada alteração ao template do Pod cria um ReplicaSet novo.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: administration
+question: In the middle of an upgrade, the kubelets are one minor version behind the API server. Is this supported?
+correct: Yes, a kubelet can be older than the API server
+wrong:
+  - No, both must always have exactly the same version
+  - No, the kubelet must be newer than the API server
+  - Yes, but the Pods stop until the versions match
+explanation:
+  en: A kubelet can be a few minor versions older than the API server, but never newer. This is why you can upgrade the control plane first and the nodes after it, one at a time.
+  pt: Um kubelet pode estar algumas versões minor atrás do API server, mas nunca à frente. É por isso que podes atualizar primeiro o control plane e depois os nós, um de cada vez.
+source: https://kubernetes.io/releases/version-skew-policy/
+reviewedBy: []

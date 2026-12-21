@@ -1,0 +1,12 @@
+topic: containerization
+question: Why use FROM node:22.4 instead of FROM node in a Dockerfile?
+correct: Builds stay the same until you choose to update
+wrong:
+  - The image becomes smaller than with node
+  - The container starts faster than with node
+  - The base image no longer needs a registry
+explanation:
+  en: Without a tag, the base image is latest, which changes when a new version is published. A fixed version avoids surprises. A digest is even more exact.
+  pt: Sem tag, a imagem base é a latest, que muda quando sai uma nova versão. Uma versão fixa evita surpresas. Um digest é ainda mais exato.
+source: https://docs.docker.com/build/building/best-practices/
+reviewedBy: []

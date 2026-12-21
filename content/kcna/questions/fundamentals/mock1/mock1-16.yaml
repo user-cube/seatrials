@@ -1,0 +1,12 @@
+topic: administration
+question: How are the control plane Pods usually started in a cluster created with kubeadm?
+correct: As static Pods that the kubelet reads from a local directory
+wrong:
+  - As a Deployment that the scheduler places on workers
+  - As a DaemonSet that is managed by the cloud provider
+  - As systemd services that kube-proxy starts at boot
+explanation:
+  en: The control plane cannot use itself to start, so the kubelet does it. The kubelet reads the manifests in /etc/kubernetes/manifests and starts them without needing the API server.
+  pt: O control plane não se pode usar a si próprio para arrancar, por isso é o kubelet que o faz. O kubelet lê os manifestos em /etc/kubernetes/manifests e arranca-os sem precisar do API server.
+source: https://kubernetes.io/docs/concepts/workloads/pods/static-pods/
+reviewedBy: []

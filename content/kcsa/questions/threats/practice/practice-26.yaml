@@ -1,0 +1,16 @@
+topic: trust-boundaries-and-data
+question: Which connection crosses from the control plane to a node?
+correct: The API server calling the kubelet for kubectl exec
+wrong:
+  - The scheduler reading the list of Pods from the API
+  - The controller manager updating a Deployment
+  - The API server saving an object in etcd
+explanation:
+  en: For exec, logs and port-forward, the API server connects to the kubelet. Set the authority it uses to check the certificate of the kubelet.
+  pt: Para exec, logs e port-forward, o API server liga-se ao kubelet. Define a autoridade com que verifica o certificado do kubelet.
+whyNot:
+  The scheduler reading the list of Pods from the API:
+    en: Both are in the control plane. The scheduler does not call the nodes.
+    pt: Ambos estão no control plane. O scheduler não contacta os nós.
+source: https://kubernetes.io/docs/concepts/architecture/control-plane-node-communication/
+reviewedBy: []

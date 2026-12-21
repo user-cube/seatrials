@@ -1,0 +1,33 @@
+summary:
+  en: Certificates prove identity and allow encryption. A service mesh uses them to protect the traffic between services, without changing the applications.
+  pt: Os certificados provam a identidade e permitem cifrar. Uma service mesh usa-os para proteger o tráfego entre serviços, sem mudar as aplicações.
+concepts:
+  - term:
+      en: PKI of the cluster
+      pt: PKI do cluster
+    text:
+      en: A certificate authority signs the certificates of the components. Its private key is the most sensitive file.
+      pt: Uma autoridade assina os certificados dos componentes. A sua chave privada é o ficheiro mais sensível.
+  - term:
+      en: Mutual TLS
+      pt: TLS mútuo
+    text:
+      en: Both sides show a certificate. It gives encryption and identity.
+      pt: Os dois lados mostram um certificado. Dá cifra e identidade.
+  - term:
+      en: cert-manager
+      pt: cert-manager
+    text:
+      en: Asks for certificates, stores them in Secrets and renews them.
+      pt: Pede certificados, guarda-os em Secrets e renova-os.
+  - term:
+      en: SPIFFE and SPIRE
+      pt: SPIFFE e SPIRE
+    text:
+      en: SPIFFE is the standard for the identity of workloads. SPIRE is the project that puts it into practice.
+      pt: O SPIFFE é a norma para a identidade das aplicações. O SPIRE é o projeto que a põe em prática.
+exam:
+  - en: In Istio, STRICT accepts only mutual TLS, and PERMISSIVE also accepts traffic without it.
+    pt: No Istio, STRICT só aceita TLS mútuo, e PERMISSIVE aceita também tráfego sem ele.
+  - en: Short life and automatic renewal limit the damage of a stolen certificate.
+    pt: Vida curta e renovação automática limitam os estragos de um certificado roubado.

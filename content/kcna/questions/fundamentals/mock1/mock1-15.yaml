@@ -1,0 +1,19 @@
+topic: administration
+question: Every request to the Kubernetes API goes through three stages before an object is persisted. In which order?
+correct: Authentication, authorization, admission control
+wrong:
+  - Authorization, authentication, admission control
+  - Admission control, authentication, authorization
+  - Authentication, admission control, authorization
+explanation:
+  en: Permissions depend on who you are, so identity comes first (authn), then what you may do (authz). Only allowed requests are then checked or changed (admission).
+  pt: As permissões dependem de quem és, por isso primeiro vem a identidade (authn) e depois o que podes fazer (authz). Só os pedidos autorizados são verificados ou alterados (admission).
+whyNot:
+  Authorization, authentication, admission control:
+    en: The API server must know who you are before it can decide what you may do.
+    pt: O API server tem de saber quem és antes de decidir o que podes fazer.
+  Authentication, admission control, authorization:
+    en: Admission comes last. It only sees requests that are already authorized.
+    pt: O admission vem no fim. Só vê pedidos que já foram autorizados.
+source: https://kubernetes.io/docs/concepts/security/controlling-access/
+reviewedBy: []

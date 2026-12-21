@@ -1,0 +1,12 @@
+topic: debugging
+question: Which command copies a file from a running container to your computer?
+correct: kubectl cp web:/tmp/dump.txt ./dump.txt
+wrong:
+  - kubectl get web:/tmp/dump.txt ./dump.txt
+  - kubectl logs web:/tmp/dump.txt ./dump.txt
+  - kubectl apply web:/tmp/dump.txt ./dump.txt
+explanation:
+  en: cp copies files to or from a container, and web:/tmp/dump.txt is the path inside the Pod web. It needs the tar program inside the container, so it fails on many minimal images.
+  pt: O cp copia ficheiros de ou para um container, e web:/tmp/dump.txt é o caminho dentro do Pod web. Precisa do programa tar dentro do container, por isso falha em muitas imagens mínimas.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_cp/
+reviewedBy: []

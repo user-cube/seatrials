@@ -1,0 +1,12 @@
+topic: debugging
+question: Which command shows the manifests that a Helm chart would produce, without installing it?
+correct: helm template
+wrong:
+  - helm history
+  - helm rollback
+  - helm repo list
+explanation:
+  en: helm template renders the manifests locally. It is good for finding mistakes in values.
+  pt: helm template gera os manifestos localmente. É bom para encontrar erros nos values.
+source: https://helm.sh/docs/helm/helm_template/
+reviewedBy: []

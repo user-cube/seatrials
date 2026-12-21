@@ -1,0 +1,12 @@
+topic: administration
+question: Which object limits the total amount of CPU and memory that all Pods in a namespace can request?
+correct: ResourceQuota
+wrong:
+  - LimitRange
+  - PriorityClass
+  - HorizontalPodAutoscaler
+explanation:
+  en: ResourceQuota limits the namespace total. LimitRange sets defaults and limits per Pod or container.
+  pt: ResourceQuota limita o total do namespace. LimitRange define defaults e limites por Pod ou container.
+source: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+reviewedBy: []

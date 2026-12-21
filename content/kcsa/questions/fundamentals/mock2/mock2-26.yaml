@@ -1,0 +1,16 @@
+topic: authentication-and-authorization
+question: What is a weakness of client certificates for authenticating people?
+correct: They cannot be revoked one by one before they expire
+wrong:
+  - They only work for users in the kube-system namespace
+  - They must be sent to the API server without encryption
+  - They cannot include the groups that the user is part of
+explanation:
+  en: Kubernetes does not check revocation lists. If one leaks, it works until it expires, so OpenID Connect is a better choice for people.
+  pt: O Kubernetes não consulta listas de revogação. Se um for exposto, funciona até expirar, por isso o OpenID Connect é melhor para pessoas.
+whyNot:
+  They cannot include the groups that the user is part of:
+    en: "They can: the groups go in the Organization field."
+    pt: "Podem: os grupos vão no campo Organization."
+source: https://kubernetes.io/docs/concepts/security/hardening-guide/authentication-mechanisms/
+reviewedBy: []

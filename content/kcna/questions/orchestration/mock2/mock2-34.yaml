@@ -1,0 +1,16 @@
+topic: security
+question: Which securityContext setting reduces risk by stopping a container from running as UID 0?
+correct: "runAsNonRoot: true"
+wrong:
+  - "privileged: true"
+  - "hostNetwork: true"
+  - "allowPrivilegeEscalation: true"
+explanation:
+  en: UID 0 is the root user. With runAsNonRoot, the kubelet refuses to start a container that would run as root.
+  pt: O UID 0 é o utilizador root. Com runAsNonRoot o kubelet recusa arrancar um container que correria como root.
+whyNot:
+  "allowPrivilegeEscalation: true":
+    en: Setting it to true increases the risk. The safe value is false.
+    pt: Com o valor true aumenta o risco. O valor seguro é false.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+reviewedBy: []

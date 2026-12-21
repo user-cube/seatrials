@@ -1,0 +1,16 @@
+topic: persistence-and-privilege-escalation
+question: Which RBAC verb lets someone give a role that has more permissions than their own?
+correct: bind
+wrong:
+  - watch
+  - patch
+  - impersonate
+explanation:
+  en: Normally you cannot give what you do not have. The verb bind on roles removes that protection, so give it to very few people.
+  pt: Normalmente não podes dar o que não tens. O verbo bind sobre roles retira essa proteção, por isso dá-o a muito poucas pessoas.
+whyNot:
+  impersonate:
+    en: It lets them act as another user, but does not create a binding by itself.
+    pt: Permite agir como outro utilizador, mas por si só não cria um binding.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

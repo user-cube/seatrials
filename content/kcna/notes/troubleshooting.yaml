@@ -1,0 +1,45 @@
+summary:
+  en: "When something fails in the cluster, start with what Kubernetes already tells you: the status, the events and the logs. Most problems show up in one of these three."
+  pt: "Quando algo falha no cluster, começa pelo que o Kubernetes já te diz: o estado, os eventos e os logs. A maior parte dos problemas aparece num destes três."
+concepts:
+  - term:
+      en: Pod phases
+      pt: Fases de um Pod
+    text:
+      en: Pending, Running, Succeeded, Failed and Unknown.
+      pt: Pending, Running, Succeeded, Failed e Unknown.
+  - term:
+      en: Common reasons
+      pt: Razões comuns
+    text:
+      en: ImagePullBackOff (cannot get the image), CrashLoopBackOff (starts and fails again), OOMKilled (out of memory), CreateContainerConfigError (a ConfigMap or Secret is missing).
+      pt: ImagePullBackOff (não consegue obter a imagem), CrashLoopBackOff (arranca e volta a falhar), OOMKilled (sem memória), CreateContainerConfigError (falta um ConfigMap ou Secret).
+  - term:
+      en: Events
+      pt: Eventos
+    text:
+      en: Short records of what happened to an object, shown by kubectl describe and kubectl get events. They are kept for a short time, an hour by default.
+      pt: Registos curtos do que aconteceu a um objeto, mostrados pelo kubectl describe e pelo kubectl get events. Ficam pouco tempo, uma hora por omissão.
+  - term:
+      en: Node conditions
+      pt: Condições dos nós
+    text:
+      en: Ready, MemoryPressure, DiskPressure and PIDPressure. A NotReady node usually means a kubelet or network problem.
+      pt: Ready, MemoryPressure, DiskPressure e PIDPressure. Um nó NotReady costuma querer dizer um problema no kubelet ou na rede.
+  - term:
+      en: Control plane logs
+      pt: Logs do control plane
+    text:
+      en: In clusters made with kubeadm, the control plane runs as Pods in kube-system. The kubelet is a service on the node, so its logs are there.
+      pt: Nos clusters criados com kubeadm, o control plane corre como Pods no kube-system. O kubelet é um serviço do nó, por isso os logs dele estão lá.
+exam:
+  - en: "Order that usually works: get, to see the status; describe, for the events; logs, for what the application says."
+    pt: "Ordem que costuma resultar: get, para ver o estado; describe, para os eventos; logs, para o que a aplicação diz."
+  - en: If the container never started, it has no logs. The reason is in the events.
+    pt: Se o contentor nunca arrancou, não tem logs. A razão está nos eventos.
+  - en: For a container that keeps restarting, kubectl logs --previous shows the logs of the last attempt.
+    pt: Para um contentor que está sempre a reiniciar, kubectl logs --previous mostra os logs da tentativa anterior.
+  - en: Running does not mean ready. Only ready Pods receive traffic from a Service.
+    pt: Running não quer dizer pronto. Só os Pods prontos recebem tráfego de um Service.
+  - en: "401 Unauthorized: it does not know who you are. 403 Forbidden: it knows, but does not let you."
+    pt: "401 Unauthorized: não sabe quem és. 403 Forbidden: sabe, mas não te deixa."

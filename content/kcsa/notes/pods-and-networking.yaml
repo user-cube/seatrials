@@ -1,0 +1,33 @@
+summary:
+  en: The securityContext limits what a container can do. The network is open by default, and you close it with policies.
+  pt: O securityContext limita o que um contentor pode fazer. A rede é aberta por omissão, e és tu que a fechas com policies.
+concepts:
+  - term:
+      en: runAsNonRoot
+      pt: runAsNonRoot
+    text:
+      en: The container does not start if it would run as root.
+      pt: O contentor não arranca se fosse correr como root.
+  - term:
+      en: allowPrivilegeEscalation
+      pt: allowPrivilegeEscalation
+    text:
+      en: With false, a process cannot get more privileges than its parent.
+      pt: Com false, um processo não consegue mais privilégios do que o processo pai.
+  - term:
+      en: Capabilities
+      pt: Capabilities
+    text:
+      en: Parts of the power of root. Drop ALL and add only what is needed.
+      pt: Partes do poder do root. Retira ALL e acrescenta só o necessário.
+  - term:
+      en: privileged
+      pt: privileged
+    text:
+      en: Takes away almost all the isolation. Only for a few system Pods.
+      pt: Retira quase todo o isolamento. Só para alguns Pods do sistema.
+exam:
+  - en: hostNetwork, hostPID and hostIPC share parts of the node with the Pod. Normal applications do not need them.
+    pt: hostNetwork, hostPID e hostIPC partilham partes do nó com o Pod. As aplicações normais não precisam deles.
+  - en: NetworkPolicies only work if the network plugin supports them. If not, they are accepted and do nothing.
+    pt: As NetworkPolicies só funcionam se o plugin de rede as suportar. Se não, são aceites e não fazem nada.

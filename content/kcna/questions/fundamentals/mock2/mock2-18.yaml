@@ -1,0 +1,16 @@
+topic: scheduling
+question: You want the replicas of a Deployment to run on different nodes. Which feature fits best?
+correct: Pod anti-affinity
+wrong:
+  - Node affinity
+  - nodeName
+  - Pod priority
+explanation:
+  en: The rule makes each replica avoid nodes that already have one. Anti-affinity keeps Pods away from each other. topologySpreadConstraints is another option.
+  pt: A regra faz cada réplica evitar os nós que já têm uma. A anti-affinity afasta Pods uns dos outros. topologySpreadConstraints é outra opção.
+whyNot:
+  Node affinity:
+    en: It chooses nodes by their labels. It does not look at where the other replicas are.
+    pt: Escolhe nós pelas labels. Não olha para onde estão as outras réplicas.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+reviewedBy: []

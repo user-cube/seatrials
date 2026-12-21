@@ -1,0 +1,12 @@
+topic: application-delivery
+question: What is progressive delivery?
+correct: Releasing step by step and stopping if the metrics get worse
+wrong:
+  - Releasing every change to all of the users at once, with no checks
+  - Writing the code of a feature step by step
+  - Moving an app to a bigger cluster over time
+explanation:
+  en: Tools such as Argo Rollouts and Flagger move traffic to the new version in steps, such as a canary, and check the metrics at each step. If they get worse, the release goes back.
+  pt: Ferramentas como o Argo Rollouts e o Flagger passam o tráfego para a nova versão por etapas, como num canary, e verificam as métricas em cada uma. Se pioram, a versão volta atrás.
+source: https://argoproj.github.io/argo-rollouts/
+reviewedBy: []

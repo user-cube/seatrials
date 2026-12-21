@@ -1,0 +1,12 @@
+topic: administration
+question: Which command shows the documentation for the fields of a resource directly in the terminal?
+correct: kubectl explain pod.spec
+wrong:
+  - kubectl describe pod.spec
+  - kubectl get pod.spec
+  - kubectl api-versions pod.spec
+explanation:
+  en: explain reads the API schema and prints the description and type of each field. describe shows the state of an object that already exists.
+  pt: O explain lê o esquema da API e mostra a descrição e o tipo de cada campo. O describe mostra o estado de um objeto que já existe.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_explain/
+reviewedBy: []

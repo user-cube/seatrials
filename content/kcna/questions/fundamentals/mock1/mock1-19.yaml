@@ -1,0 +1,19 @@
+topic: scheduling
+question: Which value does the scheduler use to decide whether a Pod fits on a node?
+correct: The resource requests of the Pod
+wrong:
+  - The resource limits of the Pod
+  - The current CPU usage of the Pod
+  - The image size of the Pod
+explanation:
+  en: A request is the amount reserved for the Pod, so the node must have that much free. The scheduler adds up requests. Limits are enforced at runtime by the kubelet and the kernel.
+  pt: Um request é a quantidade reservada para o Pod, por isso o nó tem de a ter livre. O scheduler soma requests. Os limits são aplicados em runtime pelo kubelet e pelo kernel.
+whyNot:
+  The resource limits of the Pod:
+    en: Limits apply while the container runs. The scheduler does not look at them.
+    pt: Os limits aplicam-se enquanto o container corre. O scheduler não olha para eles.
+  The current CPU usage of the Pod:
+    en: Scheduling uses what was requested, even if the node is idle.
+    pt: O agendamento usa o que foi pedido, mesmo que o nó esteja parado.
+source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+reviewedBy: []

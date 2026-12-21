@@ -1,0 +1,16 @@
+topic: containerization
+question: What is the difference between ENTRYPOINT and CMD in a Dockerfile?
+correct: ENTRYPOINT sets the executable, CMD gives default arguments
+wrong:
+  - ENTRYPOINT runs during the build, CMD runs at container start
+  - ENTRYPOINT is for Linux images, CMD is for Windows images
+  - ENTRYPOINT sets the user, CMD sets the working directory
+explanation:
+  en: "They work together: the container runs the ENTRYPOINT followed by the arguments in CMD, which are easy to replace. In a Pod, command replaces ENTRYPOINT and args replaces CMD."
+  pt: "Funcionam em conjunto: o container corre o ENTRYPOINT seguido dos argumentos do CMD, que são fáceis de substituir. Num Pod, command substitui o ENTRYPOINT e args substitui o CMD."
+whyNot:
+  ENTRYPOINT runs during the build, CMD runs at container start:
+    en: Both apply when the container starts. The instruction that runs during the build is RUN.
+    pt: Ambos se aplicam quando o container arranca. A instrução que corre durante o build é RUN.
+source: https://docs.docker.com/reference/dockerfile/#understand-how-cmd-and-entrypoint-interact
+reviewedBy: []

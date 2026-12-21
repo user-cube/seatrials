@@ -1,0 +1,33 @@
+summary:
+  en: Every Pod has its own address, and can reach every other Pod without NAT. The network plugin does that.
+  pt: Cada Pod tem o seu endereço e chega a qualquer outro Pod sem NAT. É o plugin de rede que faz isso.
+concepts:
+  - term:
+      en: Pod network
+      pt: Rede dos Pods
+    text:
+      en: A range for all the Pods, split into one smaller range per node.
+      pt: Uma gama para todos os Pods, dividida numa gama mais pequena por nó.
+  - term:
+      en: Containers in a Pod
+      pt: Contentores num Pod
+    text:
+      en: They share the address and talk to each other on localhost.
+      pt: Partilham o endereço e falam entre si por localhost.
+  - term:
+      en: Service network
+      pt: Rede dos Services
+    text:
+      en: Another range, only for the virtual addresses of Services. kube-proxy or the plugin turns them into Pod addresses.
+      pt: Outra gama, só para os endereços virtuais dos Services. O kube-proxy ou o plugin traduzem-nos para endereços de Pods.
+  - term:
+      en: hostNetwork
+      pt: hostNetwork
+    text:
+      en: The Pod uses the network of the node, as the static Pods of the control plane do.
+      pt: O Pod usa a rede do nó, como fazem os static Pods do control plane.
+exam:
+  - en: kubectl get pods -o wide shows the address and the node of each Pod.
+    pt: O kubectl get pods -o wide mostra o endereço e o nó de cada Pod.
+  - en: A Pod range that overlaps with the network of the nodes breaks the routing.
+    pt: Uma gama de Pods que se sobreponha à rede dos nós estraga o encaminhamento.

@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# Made from content/ by scripts/content.mjs
+public/exams/
 test-results/
 playwright-report/
 *.local

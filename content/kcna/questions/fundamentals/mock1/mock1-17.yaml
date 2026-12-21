@@ -1,0 +1,16 @@
+topic: scheduling
+question: What does the kube-scheduler do?
+correct: It picks a suitable node for Pods that have no node assigned
+wrong:
+  - It starts the containers of a Pod on the node it has chosen
+  - It restarts containers that fail their liveness probes
+  - It creates new nodes when the cluster runs out of capacity
+explanation:
+  en: It looks for Pods without a node, rules out the nodes that do not fit and chooses the best of the rest. The scheduler only picks the node. The kubelet starts and restarts containers.
+  pt: Procura Pods sem nó, exclui os nós que não servem e escolhe o melhor dos restantes. O scheduler só decide o nó. Quem arranca e reinicia containers é o kubelet.
+whyNot:
+  It creates new nodes when the cluster runs out of capacity:
+    en: That is the Cluster Autoscaler.
+    pt: Isso é o Cluster Autoscaler.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+reviewedBy: []

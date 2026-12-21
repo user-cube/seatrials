@@ -1,0 +1,16 @@
+topic: troubleshooting
+question: Which command shows the events related to a Pod, such as scheduling and image pull failures?
+correct: kubectl describe pod web
+wrong:
+  - kubectl logs pod/web
+  - kubectl explain pod web
+  - kubectl top pod web
+explanation:
+  en: describe shows the state of the Pod together with its recent events. Events appear at the end of describe. Logs only show what the application wrote.
+  pt: O describe mostra o estado do Pod juntamente com os eventos recentes. Os Events aparecem no fim do describe. Os logs mostram só o que a aplicação escreveu.
+whyNot:
+  kubectl logs pod/web:
+    en: Logs come from the application. If the image was not pulled, there are none.
+    pt: Os logs vêm da aplicação. Se a imagem não foi descarregada, não existem.
+source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+reviewedBy: []

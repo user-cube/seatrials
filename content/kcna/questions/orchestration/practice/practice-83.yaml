@@ -1,0 +1,16 @@
+topic: troubleshooting
+question: kubectl returns "Forbidden" when you list Pods. What does it tell you?
+correct: You are authenticated, but RBAC does not allow the action
+wrong:
+  - The API server is down and cannot answer to any request
+  - Your kubeconfig file points to a cluster that was deleted
+  - The Pods exist but they are not ready to accept traffic
+explanation:
+  en: The server knows who you are, and then refuses the action. Forbidden (403) is authorization. Unauthorized (401) is authentication.
+  pt: O servidor sabe quem és e depois recusa a ação. Forbidden (403) é autorização. Unauthorized (401) é autenticação.
+whyNot:
+  The API server is down and cannot answer to any request:
+    en: Then there would be no answer, or a connection error. Forbidden is an answer.
+    pt: Nesse caso não haveria resposta, ou haveria um erro de ligação. Forbidden é uma resposta.
+source: https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+reviewedBy: []

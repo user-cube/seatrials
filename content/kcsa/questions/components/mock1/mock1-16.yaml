@@ -1,0 +1,16 @@
+topic: nodes-and-runtime
+question: Which two settings protect the kubelet API from requests without credentials or permissions?
+correct: Anonymous access off and Webhook authorization
+wrong:
+  - Read-only port open and Webhook authorization
+  - Anonymous access on and AlwaysAllow authorization
+  - Anonymous access off and AlwaysAllow authorization
+explanation:
+  en: Without anonymous access, every request needs an identity. With Webhook, the kubelet asks the API server if that identity is allowed.
+  pt: Sem acesso anónimo, cada pedido precisa de uma identidade. Com Webhook, o kubelet pergunta ao API server se essa identidade tem permissão.
+whyNot:
+  Anonymous access off and AlwaysAllow authorization:
+    en: Any authenticated user could then do everything on the node.
+    pt: Assim, qualquer utilizador autenticado podia fazer tudo no nó.
+source: https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: images-and-code
+question: Which practice looks for vulnerabilities in the libraries that an application imports?
+correct: Software composition analysis
+wrong:
+  - Dynamic testing of the running application
+  - Load testing in a staging environment
+  - Code review by a second developer
+explanation:
+  en: It compares the dependencies and their versions with lists of known vulnerabilities. Most of the code in an application comes from libraries, so this matters.
+  pt: Compara as dependências e as suas versões com listas de vulnerabilidades conhecidas. A maior parte do código de uma aplicação vem de bibliotecas, por isso é importante.
+whyNot:
+  Dynamic testing of the running application:
+    en: It sends requests to the application from outside. It does not read the list of dependencies.
+    pt: Envia pedidos à aplicação a partir de fora. Não lê a lista de dependências.
+source: https://community.owasp.org/Component_Analysis
+reviewedBy: []

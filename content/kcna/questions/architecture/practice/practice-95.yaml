@@ -1,0 +1,12 @@
+topic: observability
+question: What is the Metrics Server used for in Kubernetes?
+correct: Current CPU and memory usage for autoscaling and kubectl top
+wrong:
+  - Long-term storage of the metrics for monthly capacity reports
+  - Tracing the requests that pass through many different services
+  - Collecting the logs of all the containers in a central place
+explanation:
+  en: It collects the current use from the kubelet of each node and offers it in the Metrics API. It only keeps recent values. For history and alerts, use Prometheus.
+  pt: Recolhe o uso atual no kubelet de cada nó e disponibiliza-o na Metrics API. Só guarda valores recentes. Para histórico e alertas usa-se o Prometheus.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+reviewedBy: []

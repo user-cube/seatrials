@@ -1,0 +1,12 @@
+topic: containerization
+question: What does a .dockerignore file do?
+correct: It leaves files out of the build context
+wrong:
+  - It hides files from users of the container
+  - It removes files from the image after the build
+  - It lists files that the container cannot open
+explanation:
+  en: Files listed there are never sent to the builder, so COPY cannot add them by mistake. This keeps secrets and large folders out, and the build is faster.
+  pt: Os ficheiros indicados nunca são enviados para o builder, por isso o COPY não os pode acrescentar por engano. Isto deixa de fora segredos e pastas grandes, e o build fica mais rápido.
+source: https://docs.docker.com/build/concepts/context/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: A NetworkPolicy chooses Pods and lists the traffic they accept. The network plugin must support it.
+  pt: Uma NetworkPolicy escolhe Pods e lista o tráfego que eles aceitam. O plugin de rede tem de a suportar.
+concepts:
+  - term:
+      en: podSelector
+      pt: podSelector
+    text:
+      en: Which Pods the policy is about. Empty means every Pod in the namespace.
+      pt: De que Pods trata a política. Vazio quer dizer todos os Pods do namespace.
+  - term:
+      en: Isolated Pods
+      pt: Pods isolados
+    text:
+      en: A Pod chosen by a policy for ingress or egress accepts only what some policy allows in that direction.
+      pt: Um Pod escolhido por uma política de ingress ou egress só aceita o que alguma política permite nessa direção.
+  - term:
+      en: from and to
+      pt: from e to
+    text:
+      en: podSelector, namespaceSelector and ipBlock. In one item they must all match. In separate items, any one.
+      pt: podSelector, namespaceSelector e ipBlock. Num mesmo item têm de bater todos. Em itens separados, basta um.
+  - term:
+      en: Additive
+      pt: Somam-se
+    text:
+      en: Policies only allow. Two policies on the same Pod add up.
+      pt: As políticas só permitem. Duas políticas no mesmo Pod somam-se.
+exam:
+  - en: "With an egress policy, remember DNS: allow UDP and TCP on port 53 to CoreDNS."
+    pt: "Com uma política de egress, lembra-te do DNS: permite UDP e TCP na porta 53 para o CoreDNS."
+  - en: Each namespace has the label kubernetes.io/metadata.name with its name. Use it in namespaceSelector.
+    pt: Cada namespace tem a label kubernetes.io/metadata.name com o nome dele. Usa-a no namespaceSelector.

@@ -1,0 +1,12 @@
+topic: security
+question: A namespace enforces the Restricted Pod Security Standard. What happens when someone creates a privileged Pod there?
+correct: The API server refuses to create the Pod
+wrong:
+  - The Pod runs, but without access to the network
+  - The Pod starts with the privileged setting removed
+  - The Pod stays Pending until an admin approves it
+explanation:
+  en: In enforce mode, a Pod that breaks the rules is rejected before it exists. The built-in controller never changes the Pod. The audit and warn modes only report it.
+  pt: No modo enforce, um Pod que não cumpre as regras é rejeitado antes de existir. O controlador incluído nunca altera o Pod. Os modos audit e warn só o assinalam.
+source: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+reviewedBy: []

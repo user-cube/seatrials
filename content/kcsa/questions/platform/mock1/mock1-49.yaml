@@ -1,0 +1,12 @@
+topic: observability
+question: Which signal would best show that a container is being used to mine cryptocurrency?
+correct: CPU use that goes up and stays high
+wrong:
+  - A Deployment with a new annotation
+  - A readiness probe that keeps passing
+  - A Service that has a new port name
+explanation:
+  en: Mining uses all the CPU it gets. Comparing with the normal use of the application makes it stand out.
+  pt: A mineração usa todo o CPU que consegue. Comparar com o uso normal da aplicação torna-a visível.
+source: https://kubernetes.io/docs/concepts/cluster-administration/observability/
+reviewedBy: []

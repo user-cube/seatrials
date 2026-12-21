@@ -1,0 +1,16 @@
+topic: application-delivery
+question: Why would a team run a private registry for its container images?
+correct: To control who can push and pull the images
+wrong:
+  - To run the images without a container runtime
+  - To let the images start without any Pod
+  - To make the images work on every CPU type
+explanation:
+  en: A private registry asks for credentials, so the team decides who can publish and download its images. Many registries can also scan images for known vulnerabilities. Harbor, a Graduated CNCF project, is one example.
+  pt: Um registo privado pede credenciais, por isso a equipa decide quem pode publicar e descarregar as suas imagens. Muitos registos também analisam as imagens à procura de vulnerabilidades conhecidas. O Harbor, um projeto CNCF Graduated, é um exemplo.
+whyNot:
+  To make the images work on every CPU type:
+    en: "That depends on how the image is built: it needs one version per platform. The registry only stores them."
+    pt: "Isso depende de como a imagem é construída: precisa de uma versão por plataforma. O registo só as guarda."
+source: https://github.com/goharbor/harbor
+reviewedBy: []

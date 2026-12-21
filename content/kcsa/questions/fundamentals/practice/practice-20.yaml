@@ -1,0 +1,16 @@
+topic: secrets
+question: Someone cannot read Secrets, but can create Pods in the same namespace. Can they get the values?
+correct: Yes, with a Pod that mounts the Secrets
+wrong:
+  - No, because the Pod needs permission to read them
+  - No, because the values are hidden in volumes
+  - Yes, but only the Secrets they created
+explanation:
+  en: A Pod can use any Secret of its namespace. That is why permission to create Pods also gives access to them.
+  pt: Um Pod pode usar qualquer Secret do seu namespace. Por isso, a permissão para criar Pods dá também acesso a eles.
+whyNot:
+  No, because the Pod needs permission to read them:
+    en: Nobody checks if the person who creates the Pod can read the Secret.
+    pt: Ninguém verifica se quem cria o Pod pode ler o Secret.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

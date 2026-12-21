@@ -1,0 +1,16 @@
+topic: networking
+question: A NetworkPolicy should control the connections that Pods open to other systems. Which policy type do you use?
+correct: Egress
+wrong:
+  - Ingress
+  - Forward
+  - Outbound
+explanation:
+  en: Egress is the traffic that leaves the Pod. Remember to allow DNS too, or names stop resolving.
+  pt: Egress é o tráfego que sai do Pod. Lembra-te de permitir também o DNS, senão os nomes deixam de resolver.
+whyNot:
+  Ingress:
+    en: In a NetworkPolicy, ingress means traffic coming into the Pod.
+    pt: Numa NetworkPolicy, ingress é o tráfego que entra no Pod.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

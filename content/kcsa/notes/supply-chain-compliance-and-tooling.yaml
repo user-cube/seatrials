@@ -1,0 +1,27 @@
+summary:
+  en: Rules checked by hand are forgotten. Automate them, from the build to the cluster, and keep the results as evidence.
+  pt: As regras verificadas à mão acabam esquecidas. Automatiza-as, do build ao cluster, e guarda os resultados como prova.
+concepts:
+  - term:
+      en: SLSA
+      pt: SLSA
+    text:
+      en: "Levels of trust in the build. 1: there is provenance. 2: a hosted platform that signs it. 3: a hardened platform."
+      pt: "Níveis de confiança no build. 1: há proveniência. 2: uma plataforma alojada que a assina. 3: uma plataforma reforçada."
+  - term:
+      en: kube-bench
+      pt: kube-bench
+    text:
+      en: Checks a cluster against the CIS Kubernetes Benchmark.
+      pt: Verifica um cluster face ao CIS Kubernetes Benchmark.
+  - term:
+      en: Policy as code
+      pt: Policy as code
+    text:
+      en: The rules are files with versions and review, applied in the same way every time.
+      pt: As regras são ficheiros com versões e revisão, sempre aplicadas da mesma forma.
+exam:
+  - en: SPDX and CycloneDX are formats of SBOM. SLSA is about the build, not about the list of components.
+    pt: O SPDX e o CycloneDX são formatos de SBOM. O SLSA trata do build, não da lista de componentes.
+  - en: Scan in the pipeline to stop the problem early, and in the registry to find new vulnerabilities.
+    pt: Analisa no pipeline para travar o problema cedo, e no registo para encontrar vulnerabilidades novas.

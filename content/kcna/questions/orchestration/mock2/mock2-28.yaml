@@ -1,0 +1,16 @@
+topic: networking
+question: What does kube-proxy do?
+correct: It maintains network rules on nodes that implement Services
+wrong:
+  - It assigns an IP address to each Pod when the Pod is created
+  - It terminates TLS connections for all of the Ingress resources
+  - It proxies the kubectl commands from users to the API server
+explanation:
+  en: When you connect to a Service, these rules send the traffic to one of its Pods. kube-proxy programs iptables, IPVS or nftables. Pod IPs come from the CNI plugin.
+  pt: Quando te ligas a um Service, estas regras enviam o tráfego para um dos seus Pods. O kube-proxy programa iptables, IPVS ou nftables. Quem dá IPs aos Pods é o plugin CNI.
+whyNot:
+  It terminates TLS connections for all of the Ingress resources:
+    en: The Ingress controller does that.
+    pt: Isso é feito pelo Ingress controller.
+source: https://kubernetes.io/docs/reference/networking/virtual-ips/
+reviewedBy: []

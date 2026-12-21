@@ -1,0 +1,12 @@
+topic: security
+question: Which project issues and renews TLS certificates automatically inside Kubernetes?
+correct: cert-manager
+wrong:
+  - Falco
+  - Kyverno
+  - Trivy
+explanation:
+  en: You describe the certificate as a resource. cert-manager requests it and renews it before it expires. It works with issuers such as Let's Encrypt and stores certificates in Secrets.
+  pt: Descreves o certificado como um recurso. O cert-manager pede-o e renova-o antes de expirar. Trabalha com emissores como o Let's Encrypt e guarda os certificados em Secrets.
+source: https://github.com/cert-manager/cert-manager
+reviewedBy: []

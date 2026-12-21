@@ -1,0 +1,12 @@
+topic: administration
+question: Which object sets default CPU and memory requests for containers that do not define them?
+correct: LimitRange
+wrong:
+  - ResourceQuota
+  - PriorityClass
+  - PodDisruptionBudget
+explanation:
+  en: When a container does not set a request, the LimitRange of the namespace fills it in. LimitRange works per container or Pod. ResourceQuota limits the namespace total.
+  pt: Quando um container não define um request, o LimitRange do namespace preenche-o. O LimitRange atua por container ou Pod. O ResourceQuota limita o total do namespace.
+source: https://kubernetes.io/docs/concepts/policy/limit-range/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: pod-security
+question: Which Pod does the Restricted standard reject but Baseline accept?
+correct: One that may run as root
+wrong:
+  - One with a hostPath volume
+  - One that uses the network of the node
+  - One with a privileged container
+explanation:
+  en: "Restricted asks for runAsNonRoot: true. Baseline only blocks the most dangerous settings, like the other three here."
+  pt: "O Restricted exige runAsNonRoot: true. O Baseline só bloqueia as opções mais perigosas, como as outras três daqui."
+whyNot:
+  One with a hostPath volume:
+    en: Baseline already forbids hostPath.
+    pt: O Baseline já proíbe o hostPath.
+source: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+reviewedBy: []
