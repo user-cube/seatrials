@@ -1,0 +1,722 @@
+[
+  {
+    "id": "mock1-09",
+    "set": "mock1",
+    "topic": "control-plane-and-clients",
+    "question": "In which order does the API server process a request to create an object?",
+    "correct": "Authentication, authorization, admission control",
+    "wrong": [
+      "Authorization, authentication, admission control",
+      "Admission control, authentication, authorization",
+      "Authentication, admission control, authorization"
+    ],
+    "explanation": {
+      "en": "First it finds out who is asking, then if they are allowed, and only then the admission controllers check or change the object.",
+      "pt": "Primeiro descobre quem está a pedir, depois se tem permissão, e só então os admission controllers verificam ou alteram o objeto."
+    },
+    "whyNot": {
+      "Authentication, admission control, authorization": {
+        "en": "Admission control only runs for requests that are already authorized.",
+        "pt": "O admission control só corre para pedidos que já foram autorizados."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/controlling-access/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-10",
+    "set": "mock1",
+    "topic": "control-plane-and-clients",
+    "question": "Which setting of the API server should you avoid in --authorization-mode, because it lets every request through?",
+    "correct": "AlwaysAllow",
+    "wrong": [
+      "Webhook",
+      "Node",
+      "RBAC"
+    ],
+    "explanation": {
+      "en": "AlwaysAllow does no check at all. Node and RBAC together are the usual choice.",
+      "pt": "O AlwaysAllow não faz qualquer verificação. A escolha habitual é Node e RBAC juntos."
+    },
+    "whyNot": {
+      "Webhook": {
+        "en": "It asks an external service for a decision, so requests can still be refused.",
+        "pt": "Pergunta a decisão a um serviço externo, por isso os pedidos podem ser recusados."
+      }
+    },
+    "source": "https://kubernetes.io/docs/reference/access-authn-authz/authorization/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-11",
+    "set": "mock1",
+    "topic": "control-plane-and-clients",
+    "question": "What does --use-service-account-credentials=true do in kube-controller-manager?",
+    "correct": "Runs each controller with its own ServiceAccount",
+    "wrong": [
+      "Gives every Pod a token of the controller manager",
+      "Stores the tokens of all ServiceAccounts in a file",
+      "Lets the scheduler reuse the same credentials"
+    ],
+    "explanation": {
+      "en": "Each controller gets only the permissions it needs, instead of all of them sharing one identity with many permissions.",
+      "pt": "Cada controller fica só com as permissões de que precisa, em vez de todos partilharem uma identidade com muitas permissões."
+    },
+    "source": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-12",
+    "set": "mock1",
+    "topic": "control-plane-and-clients",
+    "question": "Why should you never use a kubeconfig file from someone you do not trust?",
+    "correct": "It can make kubectl run a command on your computer",
+    "wrong": [
+      "It can change the version of the cluster it connects to",
+      "It can only be read once and then stops working",
+      "It can replace the certificate authority of the cluster"
+    ],
+    "explanation": {
+      "en": "A kubeconfig can define commands to get credentials, and kubectl runs them with your user. Read it like you would read a script.",
+      "pt": "Um kubeconfig pode definir comandos para obter credenciais, e o kubectl corre-os com o teu utilizador. Lê-o como lerias um script."
+    },
+    "source": "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-13",
+    "set": "mock1",
+    "topic": "etcd-and-storage",
+    "question": "Why must access to etcd be limited to the API server?",
+    "correct": "Whoever can write to etcd controls the whole cluster",
+    "wrong": [
+      "etcd accepts only one connection at a time",
+      "etcd stores the images that the nodes run",
+      "Whoever reads etcd slows down the scheduler"
+    ],
+    "explanation": {
+      "en": "etcd has all the state of the cluster. Writing to it goes around authentication, RBAC and admission control.",
+      "pt": "O etcd tem todo o estado do cluster. Escrever nele contorna a autenticação, o RBAC e o admission control."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-14",
+    "set": "mock1",
+    "topic": "etcd-and-storage",
+    "question": "How should the API server and etcd authenticate each other?",
+    "correct": "With TLS certificates on both sides",
+    "wrong": [
+      "With a password in the kubeconfig",
+      "With a ServiceAccount token",
+      "With an RBAC RoleBinding"
+    ],
+    "explanation": {
+      "en": "With mutual TLS, etcd only accepts clients that have a certificate signed by its own authority, and the traffic is encrypted.",
+      "pt": "Com TLS mútuo, o etcd só aceita clientes com um certificado assinado pela sua autoridade, e o tráfego vai cifrado."
+    },
+    "whyNot": {
+      "With an RBAC RoleBinding": {
+        "en": "RBAC is checked by the API server. etcd does not know about it.",
+        "pt": "O RBAC é verificado pelo API server. O etcd não o conhece."
+      }
+    },
+    "source": "https://etcd.io/docs/v3.6/op-guide/security/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-15",
+    "set": "mock1",
+    "topic": "etcd-and-storage",
+    "question": "An etcd backup is copied to shared storage. Encryption at rest was never configured. What is the risk?",
+    "correct": "The Secrets in the backup can be read",
+    "wrong": [
+      "The backup cannot be restored",
+      "The backup changes the running cluster",
+      "The Secrets stop working in the cluster"
+    ],
+    "explanation": {
+      "en": "Without encryption at rest, etcd keeps the Secrets without encrypting them, and so does the backup. Encrypt it and limit who can open it.",
+      "pt": "Sem cifra em repouso, o etcd guarda os Secrets sem os cifrar, e a cópia também. Cifra-a e limita quem a pode abrir."
+    },
+    "source": "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-16",
+    "set": "mock1",
+    "topic": "nodes-and-runtime",
+    "question": "Which two settings protect the kubelet API from requests without credentials or permissions?",
+    "correct": "Anonymous access off and Webhook authorization",
+    "wrong": [
+      "Read-only port open and Webhook authorization",
+      "Anonymous access on and AlwaysAllow authorization",
+      "Anonymous access off and AlwaysAllow authorization"
+    ],
+    "explanation": {
+      "en": "Without anonymous access, every request needs an identity. With Webhook, the kubelet asks the API server if that identity is allowed.",
+      "pt": "Sem acesso anónimo, cada pedido precisa de uma identidade. Com Webhook, o kubelet pergunta ao API server se essa identidade tem permissão."
+    },
+    "whyNot": {
+      "Anonymous access off and AlwaysAllow authorization": {
+        "en": "Any authenticated user could then do everything on the node.",
+        "pt": "Assim, qualquer utilizador autenticado podia fazer tudo no nó."
+      }
+    },
+    "source": "https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-17",
+    "set": "mock1",
+    "topic": "nodes-and-runtime",
+    "question": "What does the NodeRestriction admission plugin limit?",
+    "correct": "What a kubelet can change through the API",
+    "wrong": [
+      "How many Pods a node can run at once",
+      "Which users can log in to the nodes",
+      "Which images a node is able to pull"
+    ],
+    "explanation": {
+      "en": "A kubelet can only change its own Node object and the Pods bound to it. A compromised node cannot easily act on the others.",
+      "pt": "Um kubelet só pode alterar o seu próprio objeto Node e os Pods que lhe foram atribuídos. Um nó comprometido não consegue atuar facilmente sobre os outros."
+    },
+    "source": "https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-18",
+    "set": "mock1",
+    "topic": "nodes-and-runtime",
+    "question": "Why is it dangerous to mount the containerd socket in a Pod?",
+    "correct": "The Pod can create containers with full control of the node",
+    "wrong": [
+      "The Pod can no longer be moved to another node",
+      "The Pod loses its network connection to the cluster",
+      "The Pod can read the logs of the API server"
+    ],
+    "explanation": {
+      "en": "Whoever talks to the runtime can start any container, even a privileged one, without going through the API server and its checks.",
+      "pt": "Quem fala com o runtime pode arrancar qualquer contentor, até um privilegiado, sem passar pelo API server e pelas suas verificações."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-19",
+    "set": "mock1",
+    "topic": "pods-and-networking",
+    "question": "Which securityContext setting makes the kubelet refuse to start a container that would run as root?",
+    "correct": "runAsNonRoot: true",
+    "wrong": [
+      "privileged: false",
+      "readOnlyRootFilesystem: true",
+      "allowPrivilegeEscalation: false"
+    ],
+    "explanation": {
+      "en": "The kubelet checks the user before starting the container. If it is UID 0, the container does not start.",
+      "pt": "O kubelet verifica o utilizador antes de arrancar o contentor. Se for o UID 0, o contentor não arranca."
+    },
+    "whyNot": {
+      "privileged: false": {
+        "en": "It avoids extra powers on the node, but the process can still be root in the container.",
+        "pt": "Evita poderes extra sobre o nó, mas o processo pode na mesma ser root no contentor."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/application-security-checklist/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-20",
+    "set": "mock1",
+    "topic": "pods-and-networking",
+    "question": "By default, which Pods can connect to a Pod that no NetworkPolicy selects?",
+    "correct": "All the Pods in the cluster",
+    "wrong": [
+      "Only the Pods in the same namespace",
+      "Only the Pods on the same node",
+      "Only the Pods with the same labels"
+    ],
+    "explanation": {
+      "en": "Without a policy, a Pod accepts connections from anywhere. You need a NetworkPolicy to limit them.",
+      "pt": "Sem uma policy, um Pod aceita ligações de qualquer lado. É preciso uma NetworkPolicy para as limitar."
+    },
+    "whyNot": {
+      "Only the Pods in the same namespace": {
+        "en": "Namespaces do not isolate the network by themselves.",
+        "pt": "Os namespaces não isolam a rede por si só."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-21",
+    "set": "mock1",
+    "topic": "pods-and-networking",
+    "question": "What happens to a NetworkPolicy if the network plugin of the cluster does not support it?",
+    "correct": "It is accepted, but has no effect",
+    "wrong": [
+      "It is rejected by the API server",
+      "It is applied by kube-proxy instead",
+      "It blocks all traffic in the namespace"
+    ],
+    "explanation": {
+      "en": "The network plugin is what applies the policies. The object exists, but nothing enforces it, so always test them.",
+      "pt": "Quem aplica as policies é o plugin de rede. O objeto existe, mas nada o faz cumprir, por isso testa-as sempre."
+    },
+    "whyNot": {
+      "It is rejected by the API server": {
+        "en": "The API server accepts it, which is why this mistake is easy to miss.",
+        "pt": "O API server aceita-a, e por isso este erro passa despercebido."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-09",
+    "set": "mock2",
+    "topic": "control-plane-and-clients",
+    "question": "Who should be allowed to reach the ports of kube-scheduler and kube-controller-manager?",
+    "correct": "Only the control plane and monitoring that needs them",
+    "wrong": [
+      "Every node, because the kubelets report to them",
+      "Every Pod, because they answer DNS requests",
+      "Every developer who creates Deployments in the cluster"
+    ],
+    "explanation": {
+      "en": "These components talk to the API server by themselves. Their ports only give health and metrics, so few clients need them.",
+      "pt": "Estes componentes falam eles próprios com o API server. As suas portas só dão estado e métricas, por isso poucos clientes precisam delas."
+    },
+    "whyNot": {
+      "Every node, because the kubelets report to them": {
+        "en": "The kubelets talk to the API server, not to these components.",
+        "pt": "Os kubelets falam com o API server, não com estes componentes."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/hardening-guide/scheduler/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-10",
+    "set": "mock2",
+    "topic": "control-plane-and-clients",
+    "question": "What can someone do if they are able to create Pods with the nodeName field already filled in?",
+    "correct": "Go around the scheduler and its rules",
+    "wrong": [
+      "Go around the RBAC rules of the namespace",
+      "Change the labels of the chosen node",
+      "Read the certificate of the chosen node"
+    ],
+    "explanation": {
+      "en": "A Pod with nodeName goes straight to that node, and the scheduler does not decide anything. An admission policy can control the field.",
+      "pt": "Um Pod com nodeName vai diretamente para esse nó, e o scheduler não decide nada. Uma política de admission pode controlar o campo."
+    },
+    "whyNot": {
+      "Go around the RBAC rules of the namespace": {
+        "en": "They still need permission to create Pods. Only the scheduling step is skipped.",
+        "pt": "Continua a ser preciso ter permissão para criar Pods. Só se salta o passo do scheduler."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-11",
+    "set": "mock2",
+    "topic": "control-plane-and-clients",
+    "question": "What identity does the API server give to a request that has no credentials, when anonymous access is on?",
+    "correct": "system:anonymous",
+    "wrong": [
+      "system:masters",
+      "system:nodes",
+      "system:serviceaccounts"
+    ],
+    "explanation": {
+      "en": "The request gets the user system:anonymous and the group system:unauthenticated. RBAC then decides what that user can do.",
+      "pt": "O pedido fica com o utilizador system:anonymous e o grupo system:unauthenticated. O RBAC decide depois o que esse utilizador pode fazer."
+    },
+    "whyNot": {
+      "system:masters": {
+        "en": "That is the group with full access to the cluster.",
+        "pt": "Esse é o grupo com acesso total ao cluster."
+      }
+    },
+    "source": "https://kubernetes.io/docs/reference/access-authn-authz/authentication/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-12",
+    "set": "mock2",
+    "topic": "etcd-and-storage",
+    "question": "Which port do clients such as the API server use to talk to etcd by default?",
+    "correct": "2379",
+    "wrong": [
+      "2380",
+      "6443",
+      "10250"
+    ],
+    "explanation": {
+      "en": "Clients use 2379. Only the API servers should reach it, and only the etcd members should reach 2380.",
+      "pt": "Os clientes usam a 2379. Só os API servers a devem alcançar, e só os membros do etcd devem alcançar a 2380."
+    },
+    "whyNot": {
+      "2380": {
+        "en": "That one is for the etcd members to talk to each other.",
+        "pt": "Essa é para os membros do etcd falarem entre si."
+      }
+    },
+    "source": "https://kubernetes.io/docs/reference/networking/ports-and-protocols/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-13",
+    "set": "mock2",
+    "topic": "etcd-and-storage",
+    "question": "Why does the Baseline policy forbid hostPath volumes?",
+    "correct": "They can give a Pod access to files of the node",
+    "wrong": [
+      "They delete their data when the Pod is removed",
+      "They are slower than volumes from the network",
+      "They can only be used by one Pod at a time"
+    ],
+    "explanation": {
+      "en": "With hostPath, a container can read or change files of the node, such as credentials or the runtime socket, and leave its isolation.",
+      "pt": "Com hostPath, um contentor pode ler ou alterar ficheiros do nó, como credenciais ou o socket do runtime, e sair do seu isolamento."
+    },
+    "source": "https://kubernetes.io/docs/concepts/storage/volumes/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-14",
+    "set": "mock2",
+    "topic": "etcd-and-storage",
+    "question": "Which reclaim policy deletes the storage behind a PersistentVolume when its claim is deleted?",
+    "correct": "Delete",
+    "wrong": [
+      "Retain",
+      "Recreate",
+      "Released"
+    ],
+    "explanation": {
+      "en": "With Delete, the volume and the storage behind it go away with the claim. With Retain, the data stays, and you must protect or remove it.",
+      "pt": "Com Delete, o volume e o armazenamento por trás desaparecem com o claim. Com Retain, os dados ficam, e tens de os proteger ou apagar."
+    },
+    "whyNot": {
+      "Retain": {
+        "en": "It keeps the volume and its data until someone cleans it by hand.",
+        "pt": "Mantém o volume e os dados até alguém os limpar à mão."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-15",
+    "set": "mock2",
+    "topic": "nodes-and-runtime",
+    "question": "On which port does the kubelet serve its authenticated API by default?",
+    "correct": "10250",
+    "wrong": [
+      "10255",
+      "10257",
+      "2379"
+    ],
+    "explanation": {
+      "en": "10250 is the HTTPS port used to read logs and run commands in containers. Limit who can reach it.",
+      "pt": "A 10250 é a porta HTTPS usada para ler logs e correr comandos nos contentores. Limita quem lhe chega."
+    },
+    "whyNot": {
+      "10255": {
+        "en": "That is the old read-only port, which has no authentication and should be closed.",
+        "pt": "Essa é a antiga porta só de leitura, sem autenticação, que deve estar fechada."
+      }
+    },
+    "source": "https://kubernetes.io/docs/reference/networking/ports-and-protocols/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-16",
+    "set": "mock2",
+    "topic": "nodes-and-runtime",
+    "question": "What is the job of the Node authorizer?",
+    "correct": "To authorize the API requests that kubelets make",
+    "wrong": [
+      "To authorize users who log in to nodes with SSH",
+      "To approve new nodes before they get any Pods",
+      "To check the images before a node can run them"
+    ],
+    "explanation": {
+      "en": "It lets each kubelet read only what its own Pods need, such as their Secrets, and not those of the whole cluster.",
+      "pt": "Deixa cada kubelet ler só o que os seus próprios Pods precisam, como os respetivos Secrets, e não os de todo o cluster."
+    },
+    "source": "https://kubernetes.io/docs/reference/access-authn-authz/node/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-17",
+    "set": "mock2",
+    "topic": "nodes-and-runtime",
+    "question": "Which kube-proxy statement is true?",
+    "correct": "It sets network rules on the node for Services",
+    "wrong": [
+      "It enforces the NetworkPolicies of each namespace",
+      "It encrypts the traffic between Pods on different nodes",
+      "It authenticates the requests that reach a Service"
+    ],
+    "explanation": {
+      "en": "kube-proxy sends the traffic of a Service to its Pods. It does not encrypt or authenticate anything.",
+      "pt": "O kube-proxy encaminha o tráfego de um Service para os seus Pods. Não cifra nem autentica nada."
+    },
+    "whyNot": {
+      "It enforces the NetworkPolicies of each namespace": {
+        "en": "That is the job of the network plugin.",
+        "pt": "Essa é a função do plugin de rede."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/architecture/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-18",
+    "set": "mock2",
+    "topic": "nodes-and-runtime",
+    "question": "Why are Static Pods a risk if an attacker can write to the manifest folder of a node?",
+    "correct": "The kubelet runs them without asking the API server",
+    "wrong": [
+      "The scheduler copies them to all the other nodes",
+      "They cannot be seen with any kubectl command",
+      "They always run with the permissions of the cluster administrator"
+    ],
+    "explanation": {
+      "en": "The kubelet starts any manifest in that folder. Admission control does not stop it, so protect the folder and watch it for changes.",
+      "pt": "O kubelet arranca qualquer manifesto que esteja nessa pasta. O admission control não o impede, por isso protege a pasta e vigia as alterações."
+    },
+    "whyNot": {
+      "They cannot be seen with any kubectl command": {
+        "en": "The kubelet usually creates a mirror Pod in the API, so they can be seen, but not controlled from there.",
+        "pt": "O kubelet costuma criar um mirror Pod na API, por isso veem-se, mas não se controlam a partir daí."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-19",
+    "set": "mock2",
+    "topic": "pods-and-networking",
+    "question": "What does privileged: true give to a container?",
+    "correct": "Almost the same access to the node as a process outside it",
+    "wrong": [
+      "Priority over the other containers when memory runs out",
+      "Permission to create other Pods through the API server",
+      "Access to the Secrets of every namespace in the cluster"
+    ],
+    "explanation": {
+      "en": "A privileged container has all the capabilities and access to the devices of the node. From there, taking over the node is easy.",
+      "pt": "Um contentor privilegiado tem todas as capabilities e acesso aos dispositivos do nó. A partir daí, controlar o nó é fácil."
+    },
+    "source": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-20",
+    "set": "mock2",
+    "topic": "pods-and-networking",
+    "question": "What does hostNetwork: true do to a Pod?",
+    "correct": "It uses the network of the node directly",
+    "wrong": [
+      "It gets a public address from the cloud",
+      "It can only talk to Pods on the same node",
+      "It gets a copy of every packet in the cluster"
+    ],
+    "explanation": {
+      "en": "The Pod shares the network interfaces of the node, so it can reach services that listen only on localhost. NetworkPolicies often do not apply to it.",
+      "pt": "O Pod partilha as interfaces de rede do nó, por isso chega a serviços que só escutam em localhost. Muitas vezes, as NetworkPolicies não se lhe aplicam."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-21",
+    "set": "mock2",
+    "topic": "pods-and-networking",
+    "question": "Which change stops a process in a container from getting more privileges than its parent, for example through a setuid file?",
+    "correct": "allowPrivilegeEscalation: false",
+    "wrong": [
+      "readOnlyRootFilesystem: true",
+      "automountServiceAccountToken: false",
+      "hostPID: false"
+    ],
+    "explanation": {
+      "en": "It sets no_new_privs in Linux, so a program started by the process cannot gain more privileges.",
+      "pt": "Ativa o no_new_privs do Linux, por isso um programa iniciado pelo processo não pode ganhar mais privilégios."
+    },
+    "source": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-07",
+    "set": "practice",
+    "topic": "control-plane-and-clients",
+    "question": "Why is it a bad idea to use the group system:masters for daily work?",
+    "correct": "Its members skip all the permission checks",
+    "wrong": [
+      "Its members can only read, not change, objects",
+      "Its members lose access when a node restarts",
+      "Its members are visible to every user"
+    ],
+    "explanation": {
+      "en": "The API server always allows system:masters, and removing RBAC rules does not change that. Keep it for emergencies.",
+      "pt": "O API server permite sempre o system:masters, e retirar regras RBAC não muda isso. Guarda-o para emergências."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-08",
+    "set": "practice",
+    "topic": "control-plane-and-clients",
+    "question": "Which component is the only one that should talk directly to etcd?",
+    "correct": "kube-apiserver",
+    "wrong": [
+      "kube-scheduler",
+      "kube-controller-manager",
+      "kubelet"
+    ],
+    "explanation": {
+      "en": "All the others go through the API server, which checks who they are and what they can do before touching etcd.",
+      "pt": "Todos os outros passam pelo API server, que verifica quem são e o que podem fazer antes de tocar no etcd."
+    },
+    "whyNot": {
+      "kube-scheduler": {
+        "en": "It reads and writes through the API server, like the others.",
+        "pt": "Lê e escreve através do API server, como os outros."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/architecture/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-09",
+    "set": "practice",
+    "topic": "etcd-and-storage",
+    "question": "What is needed to read the Secrets in etcd when they are encrypted with a KMS provider?",
+    "correct": "Access to the key service, besides the data",
+    "wrong": [
+      "Only a copy of the etcd files from the disk",
+      "Only a certificate accepted by etcd",
+      "A ServiceAccount in the kube-system namespace"
+    ],
+    "explanation": {
+      "en": "The key that protects the data keys stays in an external service. A copy of etcd alone is not enough.",
+      "pt": "A chave que protege as chaves dos dados fica num serviço externo. Uma cópia do etcd, por si só, não chega."
+    },
+    "source": "https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-10",
+    "set": "practice",
+    "topic": "etcd-and-storage",
+    "question": "Which volume type is kept in memory and is used to give Secrets to a Pod?",
+    "correct": "tmpfs",
+    "wrong": [
+      "hostPath",
+      "NFS",
+      "A PersistentVolume from a cloud disk"
+    ],
+    "explanation": {
+      "en": "The kubelet puts the Secrets of a Pod in tmpfs, so they are not written to the disk of the node.",
+      "pt": "O kubelet põe os Secrets de um Pod em tmpfs, por isso não são escritos no disco do nó."
+    },
+    "source": "https://kubernetes.io/docs/concepts/configuration/secret/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-11",
+    "set": "practice",
+    "topic": "nodes-and-runtime",
+    "question": "What does TLS bootstrapping give to a new kubelet?",
+    "correct": "A way to get its client certificate from the cluster",
+    "wrong": [
+      "A copy of the private key of the certificate authority",
+      "Permission to join without any credential",
+      "A token that works for every node forever"
+    ],
+    "explanation": {
+      "en": "The kubelet starts with a short-lived token, asks for a certificate and uses it from then on.",
+      "pt": "O kubelet começa com um token de curta duração, pede um certificado e passa a usá-lo daí em diante."
+    },
+    "whyNot": {
+      "A copy of the private key of the certificate authority": {
+        "en": "That key must never leave the control plane.",
+        "pt": "Essa chave nunca deve sair do control plane."
+      }
+    },
+    "source": "https://kubernetes.io/docs/tasks/tls/certificate-rotation/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-12",
+    "set": "practice",
+    "topic": "nodes-and-runtime",
+    "question": "What should you do with a node that you believe was compromised?",
+    "correct": "Isolate it, keep the evidence and replace it",
+    "wrong": [
+      "Restart its kubelet and keep using it",
+      "Delete its Pods and leave the node running",
+      "Change its name and add it to the cluster again"
+    ],
+    "explanation": {
+      "en": "Nothing on that node can be trusted. Take it out, keep what helps the investigation and start a clean one. Change its credentials too.",
+      "pt": "Nada nesse nó é de confiança. Retira-o, guarda o que ajuda a investigação e arranca um limpo. Troca também as credenciais."
+    },
+    "source": "https://csrc.nist.gov/pubs/sp/800/190/final",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-13",
+    "set": "practice",
+    "topic": "pods-and-networking",
+    "question": "Which is the safest way to handle Linux capabilities in a container?",
+    "correct": "Drop all of them and add only the ones needed",
+    "wrong": [
+      "Keep the defaults and add NET_ADMIN for the network",
+      "Add all of them and run the process as non-root",
+      "Drop only SYS_ADMIN and keep all of the others"
+    ],
+    "explanation": {
+      "en": "Capabilities split the power of root into parts. Starting from none leaves an attacker with as little as possible.",
+      "pt": "As capabilities dividem o poder do root em partes. Começar do zero deixa o mínimo possível a um atacante."
+    },
+    "source": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-14",
+    "set": "practice",
+    "topic": "pods-and-networking",
+    "question": "What does readOnlyRootFilesystem: true prevent?",
+    "correct": "Writing files in the container image layer",
+    "wrong": [
+      "Reading the files of other containers",
+      "Writing to any volume mounted in the Pod",
+      "Reading the token of the ServiceAccount"
+    ],
+    "explanation": {
+      "en": "An attacker cannot change the program or save tools in the root filesystem. Use a volume for what really must be written.",
+      "pt": "Um atacante não consegue alterar o programa nem guardar ferramentas no sistema de ficheiros raiz. Usa um volume para o que tem mesmo de ser escrito."
+    },
+    "whyNot": {
+      "Writing to any volume mounted in the Pod": {
+        "en": "Volumes such as emptyDir can still be writable.",
+        "pt": "Os volumes, como emptyDir, podem continuar a aceitar escrita."
+      }
+    },
+    "source": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+    "reviewedBy": []
+  }
+]

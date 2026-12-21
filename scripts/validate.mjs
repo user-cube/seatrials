@@ -9,6 +9,14 @@ for (const dir of readdirSync(new URL('exams/', site), { withFileTypes: true }))
 for (const entry of index) {
   // "soon" exams only show a card, so they have no files yet.
   if (entry.soon) { if (!text(entry.name) || !text(entry.title)) errors.push(`${entry.id}: needs a name and a title`); continue; }
+  if ('beta' in entry && entry.beta !== true) errors.push(`${entry.id}: "beta" must be true, or left out`);
+  if (entry.lab) {
+    const { domains, tasks } = read(`exams/${entry.id}/lab.json`), names = domains.map(d => d.name);
+    if (!tasks.length || new Set(tasks.map(t => t.id)).size !== tasks.length) errors.push(`${entry.id}: lab.json needs tasks with different ids`);
+    for (const t of tasks) if (![t.id, t.title, t.statement, t.solution].every(text) || !names.includes(t.domain) || !(t.minutes > 0) || t.checks.reduce((n, c) => n + c.points, 0) !== t.points) errors.push(`${entry.id}: the task "${t.id}" is not complete`);
+    console.log(`${entry.name}: ${tasks.length} tasks`);
+    continue;
+  }
   const exam = read(`exams/${entry.id}/exam.json`), fail = m => errors.push(`${entry.id}: ${m}`);
   if (!/^[a-z0-9]+$/.test(entry.id) || ['exams', 'home', 'mocks', 'topics', 'notes', 'reference', 'exam'].includes(entry.id)) fail('id must be lowercase letters and digits, and not a page name');
   for (const k of ['id', 'name', 'title']) if (exam[k] !== entry[k]) fail(`"${k}" differs between index.json and exam.json`);

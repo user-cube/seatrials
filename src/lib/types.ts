@@ -1,10 +1,17 @@
 import type { InterfaceText, TEXT } from './text';
 
 export type Lang = keyof typeof TEXT;
-export type Page = 'exams' | 'home' | 'mocks' | 'topics' | 'notes' | 'reference' | 'exam';
+export type Page = 'exams' | 'home' | 'mocks' | 'topics' | 'notes' | 'reference' | 'exam' | 'lab';
 
-/** One line of public/exams/index.json. "soon" exams only show a card. */
-export interface ExamEntry { id: string; name: string; title: string; soon?: boolean }
+/** One line of public/exams/index.json. "soon" exams only show a card. "beta" ones work, but are not complete.
+ * "lab" exams are hands-on: they have lab.json in place of questions. */
+export interface ExamEntry { id: string; name: string; title: string; soon?: boolean; beta?: boolean; lab?: boolean }
+
+/** public/exams/<id>/lab.json, written by "seatrials export" in the lab repository. The statement and the solution are HTML. */
+export interface Lab {
+  domains: { name: string; weight: number }[];
+  tasks: { id: string; title: string; domain: string; minutes: number; points: number; checks: { name: string; points: number }[]; statement: string; solution: string }[];
+}
 
 export interface Domain { id: string; name: string; weight: number; perMock: number; file: string; topics: string[] }
 
@@ -16,6 +23,8 @@ export interface ExamText {
   conf: [string, string][]; facts: [string, string][]; links: [name: string, url: string][];
   rules: [title: string, items: string[]][];
   labs: string[];
+  /** Examples in the search boxes, when the ones of the site do not suit the exam. */
+  refhint?: string; noteshint?: string;
 }
 export type Text = InterfaceText & ExamText;
 

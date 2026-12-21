@@ -41,7 +41,7 @@
 <header id="head" class:inexam={!!app.exam}><div class="wrap">
   <a class="logo" href={app.address('exams')}><svg viewBox="0 0 30 24" aria-hidden="true"><path class="c0" d="M0 13h14v11H0z" /><path class="c1" d="M16 13h14v11H16z" /><path class="c2" d="M8 0h14v11H8z" /></svg><span>Sea Trials</span></a>
   {#if app.exam}
-    <a id="switch" data-p="exams" href={app.address('exams')} aria-label={app.t.change(app.exam.name)} title={app.t.change(app.exam.name)} aria-current={app.view === 'exams' ? 'page' : undefined}>{app.exam.name}</a>
+    <a id="switch" data-p="exams" href={app.address('exams')} aria-label={app.t.change(app.beta ? `${app.exam.name} ${app.t.beta}` : app.exam.name)} title={app.t.change(app.exam.name)} aria-current={app.view === 'exams' ? 'page' : undefined}>{app.exam.name}{#if app.beta}{' '}<span class="beta">{app.t.beta}</span>{/if}</a>
   {/if}
   <div class="row">
     {@render langGroup('lang')}

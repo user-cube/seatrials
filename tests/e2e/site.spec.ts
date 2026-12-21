@@ -213,7 +213,7 @@ test('works offline, with the PDF', async ({ page, context }) => {
 
 test('nothing is wider than the screen', async ({ page }) => {
   await page.setViewportSize({ width: 340, height: 700 });
-  for (const address of ['kcna', 'kcna-mocks', 'kcna-topics', 'kcna-exam', '', '404.html']) {
+  for (const address of ['kcna', 'kcna-mocks', 'kcna-topics', 'kcna-exam', 'kcsa', 'kcsa-topics', 'kcsa-notes', 'kcsa-reference', '', '404.html']) {
     await page.goto('/' + address);
     await expect(page.locator('h1:visible')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(340);
@@ -267,6 +267,7 @@ test('searches the quick reference', async ({ page }) => {
   }
   await page.locator('.picker [data-go=commands]').click();
   await expect(page.locator('#commands .group').first()).toBeVisible();
+  await expect(page.locator('#commands .point').first().getByRole('button', { name: 'Copy' })).toBeVisible();
   await page.locator('.picker [data-go=numbers]').click();
   await page.getByRole('button', { name: 'Next: Half an hour on a cluster' }).click();
   await expect(page.locator('#labs')).toBeVisible();
@@ -337,6 +338,53 @@ test('each page has its own address, title and shared image', async ({ page, req
   expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true); // never loaded again
   await page.goto('/not-a-page');
   await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
+});
+
+test('an exam that is not complete says it is in beta', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('a.examcard', { hasText: 'KCSA' }).locator('.beta')).toHaveText('Beta');
+  await expect(page.locator('a.examcard', { hasText: 'KCNA' }).locator('.beta')).toHaveCount(0);
+  await page.locator('a.examcard', { hasText: 'KCSA' }).click();
+  await expect(page).toHaveURL(/\/kcsa$/);
+  await expect(page.locator('#switch .beta')).toBeVisible();
+  await expect(page.locator('#betanote')).toContainText('not complete');
+  await openPage(page, 'mocks');
+  await page.locator('[data-go=mock2]').click();
+  await expect(page.locator('#pos')).toHaveText('1 of 60');
+  await page.goto('/kcna');
+  await expect(page.locator('#stage')).toBeVisible();
+  await expect(page.locator('.beta')).toHaveCount(0);
+});
+
+test('a hands-on exam shows its tasks, and the solution only when asked', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/kcna');
+  await page.locator('#switch').click();
+  await page.locator('a.examcard', { hasText: 'CKA' }).click();
+  await expect(page).toHaveURL(/\/cka$/);
+  await expect(page).toHaveTitle('CKA: Hands-on lab · Sea Trials');
+  await expect(page.locator('#nav-main')).toHaveCount(0);
+  await page.locator('[data-t=node-not-ready]').click();
+  await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
+  await expect(page.locator('.task .checks li').first()).toBeVisible();
+  await expect(page.locator('.task details .text')).toBeHidden();
+  await page.locator('.task .cmd button').first().click();
+  await expect(page.locator('.task .cmd button').first()).toHaveAccessibleName('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('seatrials start node-not-ready');
+  await page.locator('.task summary').click();
+  await expect(page.locator('.task details .text')).toBeVisible();
+  // The code blocks inside the texts have the button too.
+  await expect(page.locator('.task pre')).toHaveCount(await page.locator('.task .cmd').count());
+  const block = page.locator('.task details .cmd').first();
+  await block.getByRole('button', { name: 'Copy' }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await block.locator('code').textContent());
+  // Another task starts with its solution closed.
+  await page.locator('[data-t=etcd-restore]').click();
+  await expect(page.locator('.task details .text')).toBeHidden();
+  await page.goBack();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/kcna$/);
+  await expect(page.locator('#nav-main')).toBeVisible();
 });
 
 // The preview server shows the app for unknown addresses. Cloudflare Pages and GitHub Pages show this file.

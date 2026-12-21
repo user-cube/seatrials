@@ -17,7 +17,7 @@ Every pull request needs a title in [this format](#titles-and-releases). By taki
 
 Everyone who sits the exam accepts the Linux Foundation's certification and confidentiality agreement. Do not submit questions you saw in the exam, reworded versions of them, or hints about what came up. Do not copy from paid courses or other question banks either. We remove any such content.
 
-Write from public sources: the [KCNA curriculum](https://github.com/cncf/curriculum), the [Kubernetes documentation](https://kubernetes.io/docs/) and the documentation of CNCF projects.
+Write from public sources: the [curriculum of the exam](https://github.com/cncf/curriculum), the [Kubernetes documentation](https://kubernetes.io/docs/) and the documentation of CNCF projects.
 
 ## Report a problem
 
@@ -94,7 +94,7 @@ The notes are in `public/exams/<exam>/notes.json`: for each topic, a `summary`, 
 
 ## Add an exam
 
-This works for multiple-choice exams, such as the KCSA. Hands-on exams like the CKA need a different format.
+This works for multiple-choice exams, such as the KCNA and the KCSA. Hands-on exams like the CKA have `lab.json` instead, with the tasks of [seatrials-lab](https://github.com/user-cube/seatrials-lab). Do not edit that file by hand: change the task there and export it again.
 
 1. Copy `public/exams/kcna/` to a folder named after the exam, with lowercase letters and digits only.
 2. Edit its `exam.json`:
@@ -102,7 +102,7 @@ This works for multiple-choice exams, such as the KCSA. Hands-on exams like the 
    - `study`: at least one official page for each topic.
    - `text`: everything written about the exam, in every language.
 3. Write `notes.json`, `reference.json` and the question files. Each mock needs the exact number in `perMock`, and all the questions must be new.
-4. Add the exam to `public/exams/index.json` (if it is already there with `"soon": true`, remove that line).
+4. Add the exam to `public/exams/index.json` (if it is already there with `"soon": true`, remove that line). While it is not complete, add `"beta": true`: the site shows a label and a note.
 5. Add `public/og-<exam>.png`, 1200 by 630 pixels: the picture of shared links.
 6. Run `npm run questions`. It tells you what is missing.
 

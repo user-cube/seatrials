@@ -1,0 +1,578 @@
+[
+  {
+    "id": "mock1-35",
+    "set": "mock1",
+    "topic": "trust-boundaries-and-data",
+    "question": "What is a trust boundary in a threat model?",
+    "correct": "A place where data passes between parts with different levels of trust",
+    "wrong": [
+      "A list of the people who can approve changes to the system",
+      "The maximum number of users that a system can serve safely",
+      "A contract that says who pays when there is a security incident"
+    ],
+    "explanation": {
+      "en": "Where the level of trust changes, data must be checked. An example is a request from a user to the API server.",
+      "pt": "Onde o nível de confiança muda, os dados têm de ser verificados. Um exemplo é um pedido de um utilizador ao API server."
+    },
+    "source": "https://community.owasp.org/Threat_Modeling_Process",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-36",
+    "set": "mock1",
+    "topic": "trust-boundaries-and-data",
+    "question": "Which of these crosses the boundary between a container and its node?",
+    "correct": "A system call to the kernel",
+    "wrong": [
+      "A request to another container over localhost",
+      "A write to a file in the root filesystem of the container",
+      "A read of an environment variable by the application"
+    ],
+    "explanation": {
+      "en": "The kernel is shared by the node and all its containers. A flaw in it can let a process out of the container.",
+      "pt": "O kernel é partilhado pelo nó e por todos os seus contentores. Uma falha nele pode deixar um processo sair do contentor."
+    },
+    "whyNot": {
+      "A request to another container over localhost": {
+        "en": "Both containers are in the same Pod, on the same side of the boundary.",
+        "pt": "Os dois contentores estão no mesmo Pod, do mesmo lado da fronteira."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-37",
+    "set": "mock1",
+    "topic": "trust-boundaries-and-data",
+    "question": "Which data in a cluster is usually the most valuable to an attacker who wants to reach other systems?",
+    "correct": "Secrets and ServiceAccount tokens",
+    "wrong": [
+      "The labels of the running Pods",
+      "The number of replicas of each Deployment",
+      "The version of the pause image"
+    ],
+    "explanation": {
+      "en": "They are credentials, and open the door to the API, databases and cloud accounts.",
+      "pt": "São credenciais, e abrem a porta à API, às bases de dados e às contas da cloud."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-38",
+    "set": "mock1",
+    "topic": "persistence-and-privilege-escalation",
+    "question": "An attacker creates a CronJob that starts their container every hour. What are they trying to get?",
+    "correct": "Persistence",
+    "wrong": [
+      "Denial of service",
+      "Encryption at rest",
+      "Lateral movement"
+    ],
+    "explanation": {
+      "en": "Persistence is keeping access after a restart or a cleanup. The CronJob brings the container back even if someone deletes the Pod.",
+      "pt": "Persistência é manter o acesso depois de um reinício ou de uma limpeza. O CronJob traz o contentor de volta mesmo que alguém apague o Pod."
+    },
+    "whyNot": {
+      "Denial of service": {
+        "en": "That would try to stop the service. Here they want to come back.",
+        "pt": "Isso procuraria parar o serviço. Aqui querem voltar a entrar."
+      }
+    },
+    "source": "https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Kubernetes%20CronJob/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-39",
+    "set": "mock1",
+    "topic": "persistence-and-privilege-escalation",
+    "question": "Which RBAC verb lets someone give a role that has more permissions than their own?",
+    "correct": "bind",
+    "wrong": [
+      "watch",
+      "patch",
+      "impersonate"
+    ],
+    "explanation": {
+      "en": "Normally you cannot give what you do not have. The verb bind on roles removes that protection, so give it to very few people.",
+      "pt": "Normalmente não podes dar o que não tens. O verbo bind sobre roles retira essa proteção, por isso dá-o a muito poucas pessoas."
+    },
+    "whyNot": {
+      "impersonate": {
+        "en": "It lets them act as another user, but does not create a binding by itself.",
+        "pt": "Permite agir como outro utilizador, mas por si só não cria um binding."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-40",
+    "set": "mock1",
+    "topic": "denial-of-service",
+    "question": "Which object stops one team from using all the CPU and memory of a shared cluster?",
+    "correct": "A ResourceQuota in the namespace of the team",
+    "wrong": [
+      "A PodDisruptionBudget for each Deployment",
+      "A PriorityClass with a very low value",
+      "A LimitRange with only default requests"
+    ],
+    "explanation": {
+      "en": "It sets the total that a namespace can ask for. Beyond that, the API server refuses new Pods.",
+      "pt": "Define o total que um namespace pode pedir. A partir daí, o API server recusa Pods novos."
+    },
+    "whyNot": {
+      "A LimitRange with only default requests": {
+        "en": "It sets values for each container, but not a total for the team.",
+        "pt": "Define valores para cada contentor, mas não um total para a equipa."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/policy/resource-quotas/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-41",
+    "set": "mock1",
+    "topic": "denial-of-service",
+    "question": "A process in a container creates new processes without end, and the node stops answering. Which limit would have helped?",
+    "correct": "A limit of PIDs per Pod",
+    "wrong": [
+      "A limit of open ports per Service",
+      "A limit of replicas per Deployment",
+      "A limit of images per node"
+    ],
+    "explanation": {
+      "en": "This is a fork bomb. The number of process IDs on a node is finite, and the kubelet can limit how many each Pod uses.",
+      "pt": "É uma fork bomb. O número de identificadores de processo de um nó é finito, e o kubelet pode limitar quantos cada Pod usa."
+    },
+    "source": "https://kubernetes.io/docs/concepts/policy/pid-limiting/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-42",
+    "set": "mock1",
+    "topic": "compromised-containers-and-network",
+    "question": "An attacker controls one Pod and starts looking for other services in the cluster. What limits this best?",
+    "correct": "Network policies that deny by default",
+    "wrong": [
+      "More replicas of the compromised Pod",
+      "A bigger memory limit for the Pod",
+      "An Ingress with a TLS certificate"
+    ],
+    "explanation": {
+      "en": "Moving from one system to others is called lateral movement. If only the needed connections are allowed, there is little to reach.",
+      "pt": "Passar de um sistema para outros chama-se movimento lateral. Se só as ligações necessárias forem permitidas, há pouco onde chegar."
+    },
+    "whyNot": {
+      "An Ingress with a TLS certificate": {
+        "en": "It protects the traffic that comes from outside, not the one between Pods.",
+        "pt": "Protege o tráfego que vem de fora, não o que passa entre Pods."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-43",
+    "set": "mock1",
+    "topic": "compromised-containers-and-network",
+    "question": "What protects traffic between two Pods from someone who can listen on the network?",
+    "correct": "Mutual TLS",
+    "wrong": [
+      "A NetworkPolicy",
+      "A headless Service",
+      "A readiness probe"
+    ],
+    "explanation": {
+      "en": "It encrypts the data and also confirms the identity of both sides, so nobody can read it or pretend to be one of them.",
+      "pt": "Cifra os dados e confirma também a identidade dos dois lados, por isso ninguém os pode ler nem fazer-se passar por um deles."
+    },
+    "whyNot": {
+      "A NetworkPolicy": {
+        "en": "It decides who can connect, but does not encrypt what is sent.",
+        "pt": "Decide quem se pode ligar, mas não cifra o que é enviado."
+      }
+    },
+    "source": "https://istio.io/latest/docs/concepts/security/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock1-44",
+    "set": "mock1",
+    "topic": "compromised-containers-and-network",
+    "question": "A web application lets an attacker run commands in its container. What is the best evidence that this is happening?",
+    "correct": "An unexpected shell process in the container",
+    "wrong": [
+      "A Pod with more than one label",
+      "A Service with several endpoints",
+      "An image with a tag and a digest"
+    ],
+    "explanation": {
+      "en": "Most applications never open a shell in production. Tools that watch system calls, such as Falco, can alert when one starts.",
+      "pt": "A maior parte das aplicações nunca abre uma shell em produção. Ferramentas que vigiam as chamadas ao sistema, como o Falco, podem avisar quando isso acontece."
+    },
+    "source": "https://falco.org/docs/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-35",
+    "set": "mock2",
+    "topic": "trust-boundaries-and-data",
+    "question": "What does a data flow diagram show in a threat model?",
+    "correct": "How data moves between users, processes and stores",
+    "wrong": [
+      "How many engineers are needed to fix each threat",
+      "How much each security tool will cost per year",
+      "How long each request waits in a queue"
+    ],
+    "explanation": {
+      "en": "Drawing where the data goes shows the boundaries it crosses, and those are the places to look for threats.",
+      "pt": "Desenhar por onde passam os dados mostra as fronteiras que atravessam, e é nesses sítios que se procuram ameaças."
+    },
+    "source": "https://community.owasp.org/Threat_Modeling_Process",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-36",
+    "set": "mock2",
+    "topic": "trust-boundaries-and-data",
+    "question": "What can an attacker do with the credentials of the kubelet of one node?",
+    "correct": "Read the Secrets used by the Pods on that node",
+    "wrong": [
+      "Read all the Secrets of the cluster, on any node",
+      "Change the RBAC rules of the kube-system namespace",
+      "Sign new certificates with the authority of the cluster"
+    ],
+    "explanation": {
+      "en": "A kubelet needs those Secrets to start its Pods. That is why a compromised node also exposes everything that runs on it.",
+      "pt": "Um kubelet precisa desses Secrets para arrancar os seus Pods. Por isso, um nó comprometido expõe também tudo o que lá corre."
+    },
+    "whyNot": {
+      "Read all the Secrets of the cluster, on any node": {
+        "en": "The Node authorizer limits each kubelet to what its own Pods need.",
+        "pt": "O Node authorizer limita cada kubelet ao que os seus próprios Pods precisam."
+      }
+    },
+    "source": "https://kubernetes.io/docs/reference/access-authn-authz/node/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-37",
+    "set": "mock2",
+    "topic": "persistence-and-privilege-escalation",
+    "question": "Which permission is close to full control of a namespace, even with no other?",
+    "correct": "Creating Pods",
+    "wrong": [
+      "Reading ConfigMaps",
+      "Listing Services",
+      "Watching events"
+    ],
+    "explanation": {
+      "en": "A new Pod can use any ServiceAccount and any Secret of the namespace, and without Pod security it can even reach the node.",
+      "pt": "Um Pod novo pode usar qualquer ServiceAccount e qualquer Secret do namespace e, sem segurança de Pods, pode até chegar ao nó."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-38",
+    "set": "mock2",
+    "topic": "persistence-and-privilege-escalation",
+    "question": "What is a container escape?",
+    "correct": "A process in a container gets access to the node",
+    "wrong": [
+      "A container restarts more often than expected",
+      "A container sends its logs to an outside service",
+      "A Pod moves to another node after a failure"
+    ],
+    "explanation": {
+      "en": "The process gets out of the isolation of the container. A privileged container, hostPath or a kernel flaw can make it possible.",
+      "pt": "O processo sai do isolamento do contentor. Um contentor privilegiado, um hostPath ou uma falha do kernel podem torná-lo possível."
+    },
+    "source": "https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Privileged%20container/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-39",
+    "set": "mock2",
+    "topic": "persistence-and-privilege-escalation",
+    "question": "How can a malicious admission webhook help an attacker stay in a cluster?",
+    "correct": "It can add a container to every new Pod",
+    "wrong": [
+      "It can change the kernel of every node",
+      "It can stop the audit log from being read",
+      "It can renew certificates that have expired"
+    ],
+    "explanation": {
+      "en": "A mutating webhook sees and changes the objects before they are saved. Limit who can create webhook configurations and watch for changes.",
+      "pt": "Um mutating webhook vê e altera os objetos antes de serem guardados. Limita quem pode criar configurações de webhooks e vigia as alterações."
+    },
+    "source": "https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Malicious%20admission%20controller/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-40",
+    "set": "mock2",
+    "topic": "denial-of-service",
+    "question": "A Pod has no memory limit and its application leaks memory. What is the risk?",
+    "correct": "Other Pods on the node can be evicted or killed",
+    "wrong": [
+      "The API server refuses all new requests",
+      "The Pod loses access to its Secrets",
+      "The scheduler removes the node from the cluster"
+    ],
+    "explanation": {
+      "en": "Without a limit, one container can use the memory of the node, and the others suffer. A limit keeps the damage in that container.",
+      "pt": "Sem limite, um contentor pode gastar a memória do nó, e os outros sofrem. Um limite mantém o estrago nesse contentor."
+    },
+    "source": "https://kubernetes.io/docs/concepts/policy/limit-range/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-41",
+    "set": "mock2",
+    "topic": "denial-of-service",
+    "question": "What does API Priority and Fairness protect the API server from?",
+    "correct": "One client that sends too many requests",
+    "wrong": [
+      "Users who have a weak password",
+      "Objects that break a security policy",
+      "Nodes that run an old version"
+    ],
+    "explanation": {
+      "en": "It sorts the requests into queues, so a noisy client does not stop the others, or the control plane itself, from being served.",
+      "pt": "Distribui os pedidos por filas, para que um cliente que faz muitos não impeça os outros, ou o próprio control plane, de serem atendidos."
+    },
+    "whyNot": {
+      "Objects that break a security policy": {
+        "en": "That is the job of admission control.",
+        "pt": "Essa é a função do admission control."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/cluster-administration/flow-control/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-42",
+    "set": "mock2",
+    "topic": "compromised-containers-and-network",
+    "question": "What makes it hard for an attacker to download and keep tools in a compromised container?",
+    "correct": "A read-only root filesystem and limited egress",
+    "wrong": [
+      "A bigger image that has many system tools",
+      "A Service of type ClusterIP and two replicas",
+      "A liveness probe that checks the main page"
+    ],
+    "explanation": {
+      "en": "Without permission to write or to reach the internet, bringing new tools in is much harder.",
+      "pt": "Sem poder escrever nem chegar à internet, é muito mais difícil trazer ferramentas novas."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/application-security-checklist/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-43",
+    "set": "mock2",
+    "topic": "compromised-containers-and-network",
+    "question": "Why do attackers like clusters with an exposed dashboard and no authentication?",
+    "correct": "They can start their own workloads, such as miners",
+    "wrong": [
+      "They can change the source code of Kubernetes",
+      "They can lower the price of the cloud provider",
+      "They can read the passwords of other companies"
+    ],
+    "explanation": {
+      "en": "Free computing power is a common goal. Never expose an administration interface without authentication.",
+      "pt": "Capacidade de computação gratuita é um objetivo comum. Nunca exponhas uma interface de administração sem autenticação."
+    },
+    "source": "https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Exposed%20sensitive%20interfaces/",
+    "reviewedBy": []
+  },
+  {
+    "id": "mock2-44",
+    "set": "mock2",
+    "topic": "compromised-containers-and-network",
+    "question": "Someone answers in place of the DNS of the cluster and sends clients to a fake server. What would let the clients notice?",
+    "correct": "Checking the TLS certificate of the server",
+    "wrong": [
+      "Checking the IP address in the DNS answer",
+      "Checking the number of replicas of the server",
+      "Checking the labels of the client Pod"
+    ],
+    "explanation": {
+      "en": "The attacker does not have a certificate signed by the right authority for that name, so the connection fails.",
+      "pt": "O atacante não tem um certificado assinado pela autoridade certa para esse nome, por isso a ligação falha."
+    },
+    "whyNot": {
+      "Checking the IP address in the DNS answer": {
+        "en": "The attacker chose that address, so it proves nothing.",
+        "pt": "Foi o atacante que escolheu esse endereço, por isso não prova nada."
+      }
+    },
+    "source": "https://istio.io/latest/docs/concepts/security/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-25",
+    "set": "practice",
+    "topic": "trust-boundaries-and-data",
+    "question": "Which actor should a Kubernetes threat model include besides external attackers?",
+    "correct": "A user of the cluster with valid credentials",
+    "wrong": [
+      "Only people who have never used the system",
+      "Only the employees of the cloud provider",
+      "Only programs that run outside the cluster"
+    ],
+    "explanation": {
+      "en": "Threats also come from inside: a stolen account, a compromised container or a person with too many permissions.",
+      "pt": "As ameaças também vêm de dentro: uma conta roubada, um contentor comprometido ou uma pessoa com permissões a mais."
+    },
+    "source": "https://github.com/cncf/financial-user-group/tree/main/projects/k8s-threat-model",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-26",
+    "set": "practice",
+    "topic": "trust-boundaries-and-data",
+    "question": "Which connection crosses from the control plane to a node?",
+    "correct": "The API server calling the kubelet for kubectl exec",
+    "wrong": [
+      "The scheduler reading the list of Pods from the API",
+      "The controller manager updating a Deployment",
+      "The API server saving an object in etcd"
+    ],
+    "explanation": {
+      "en": "For exec, logs and port-forward, the API server connects to the kubelet. Set the authority it uses to check the certificate of the kubelet.",
+      "pt": "Para exec, logs e port-forward, o API server liga-se ao kubelet. Define a autoridade com que verifica o certificado do kubelet."
+    },
+    "whyNot": {
+      "The scheduler reading the list of Pods from the API": {
+        "en": "Both are in the control plane. The scheduler does not call the nodes.",
+        "pt": "Ambos estão no control plane. O scheduler não contacta os nós."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/architecture/control-plane-node-communication/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-27",
+    "set": "practice",
+    "topic": "persistence-and-privilege-escalation",
+    "question": "Which combination in a Pod gives the easiest way to take over its node?",
+    "correct": "privileged: true and hostPID: true",
+    "wrong": [
+      "runAsNonRoot: true and hostPID: false",
+      "drop: [ALL] and readOnlyRootFilesystem: true",
+      "seccompProfile: RuntimeDefault and hostIPC: false"
+    ],
+    "explanation": {
+      "en": "The container sees the processes of the node and has almost no limits, so it can enter one of them.",
+      "pt": "O contentor vê os processos do nó e quase não tem limites, por isso pode entrar num deles."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-28",
+    "set": "practice",
+    "topic": "persistence-and-privilege-escalation",
+    "question": "What does the RBAC verb impersonate allow?",
+    "correct": "Acting as another user or group",
+    "wrong": [
+      "Copying a role to another namespace",
+      "Reading the private key of a user",
+      "Creating a user with the same name"
+    ],
+    "explanation": {
+      "en": "The requests are checked with the permissions of the other identity. With no limits, it is the same as being an administrator.",
+      "pt": "Os pedidos são verificados com as permissões da outra identidade. Sem limites, é o mesmo que ser administrador."
+    },
+    "source": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-29",
+    "set": "practice",
+    "topic": "denial-of-service",
+    "question": "Which object gives default limits to the containers that do not set any?",
+    "correct": "LimitRange",
+    "wrong": [
+      "ResourceQuota",
+      "HorizontalPodAutoscaler",
+      "PriorityClass"
+    ],
+    "explanation": {
+      "en": "It can set default, minimum and maximum values for each container in a namespace.",
+      "pt": "Pode definir valores por omissão, mínimos e máximos para cada contentor de um namespace."
+    },
+    "whyNot": {
+      "ResourceQuota": {
+        "en": "It limits the total of the namespace, but does not fill in values.",
+        "pt": "Limita o total do namespace, mas não preenche valores."
+      }
+    },
+    "source": "https://kubernetes.io/docs/concepts/policy/limit-range/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-30",
+    "set": "practice",
+    "topic": "denial-of-service",
+    "question": "What can happen if someone fills the disk of a node with files from a container?",
+    "correct": "The node evicts Pods because of disk pressure",
+    "wrong": [
+      "The API server deletes the oldest objects",
+      "The registry refuses to send new images",
+      "The network plugin removes the Pod address"
+    ],
+    "explanation": {
+      "en": "When space runs low, the kubelet evicts Pods to recover it. A limit of ephemeral-storage avoids that one Pod affects the rest.",
+      "pt": "Quando falta espaço, o kubelet despeja Pods para o recuperar. Um limite de ephemeral-storage evita que um Pod afete os outros."
+    },
+    "source": "https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-31",
+    "set": "practice",
+    "topic": "compromised-containers-and-network",
+    "question": "What does MITRE call the stage where an attacker moves from one Pod to other systems?",
+    "correct": "Lateral movement",
+    "wrong": [
+      "Initial access",
+      "Impact",
+      "Discovery"
+    ],
+    "explanation": {
+      "en": "In lateral movement, the attacker uses what they already control to reach other systems.",
+      "pt": "No movimento lateral, o atacante usa o que já controla para chegar a outros sistemas."
+    },
+    "whyNot": {
+      "Initial access": {
+        "en": "That is how they first get in.",
+        "pt": "Isso é a forma como entram pela primeira vez."
+      }
+    },
+    "source": "https://attack.mitre.org/matrices/enterprise/containers/",
+    "reviewedBy": []
+  },
+  {
+    "id": "practice-32",
+    "set": "practice",
+    "topic": "compromised-containers-and-network",
+    "question": "Which capability lets a container send forged packets, and is worth dropping for that reason?",
+    "correct": "NET_RAW",
+    "wrong": [
+      "CHOWN",
+      "KILL",
+      "SETFCAP"
+    ],
+    "explanation": {
+      "en": "With NET_RAW, a process can build packets by hand and pretend to be another machine. Most applications do not need it.",
+      "pt": "Com NET_RAW, um processo pode construir pacotes à mão e fazer-se passar por outra máquina. A maior parte das aplicações não precisa dela."
+    },
+    "source": "https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/ARP%20poisoning%20and%20IP%20spoofing/",
+    "reviewedBy": []
+  }
+]

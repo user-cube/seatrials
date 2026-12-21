@@ -79,6 +79,7 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--up);border:1p
 .paper{background:var(--up);border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}.paper>div{flex:1 1 300px}.paper h2{margin-bottom:6px}.paper p{margin:0}.paper button{background:var(--bg)}
 #examlist{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.examcard{display:flex;flex-direction:column;gap:8px;background:var(--up);color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;padding-bottom:18px}.examcard.soon{background:none;border-style:dashed}.soon .lid{background:repeating-linear-gradient(90deg,#0b1d3c1c 0 3px,transparent 3px 16px),color-mix(in srgb,var(--c) 35%,var(--bg));color:var(--ink)}.examcard.soon .tag{align-self:start;color:var(--ink);font-weight:650;background:var(--up);border-radius:8px;padding:4px 12px;margin-top:auto}a.examcard:hover{border-color:var(--act)}
 .examcard .lid{height:130px;font-size:52px;letter-spacing:-.02em}.examcard>:not(.lid){margin-inline:18px}.examcard b{font-size:20px;line-height:1.25;margin-top:8px}.examcard>span:not(.lid):not(.act){color:var(--soft)}.examcard .act{color:var(--act);font-weight:650;margin-top:auto}
+.beta,.examcard>.beta:not(.lid):not(.act){display:inline-block;align-self:start;font-size:13px;line-height:1.5;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--act);color:var(--onact);border-radius:999px;padding:1px 9px}#switch .beta{margin-left:8px;font-size:12px;align-self:center}#betanote{max-width:none;background:var(--up);border:1px solid var(--line);border-radius:14px;padding:14px 18px}#betanote .beta{margin-right:6px}
 .weak{border-left:8px solid var(--c);padding-left:14px;border-top:0;margin-bottom:12px;background:var(--up);padding-right:14px}#focus p,#resfocus p{margin-bottom:16px}
 #pacestats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(45%,180px),1fr));gap:18px 24px}#pacestats b{display:block;font-size:clamp(32px,6vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.1}#pacestats span{color:var(--soft)}#pace h3{font-size:19px;margin:28px 0 4px}
 .slow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}.slow .track{grid-column:1/-1;height:8px}
@@ -180,4 +181,16 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--up);border:1p
 #reference .point h3 code,.point h3 code{font:700 15.5px/1.4 ui-monospace,Menlo,monospace}
 .point .n{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--act);color:var(--onact);font-size:14px;font-weight:800;translate:0 -2px}
 .point p{margin:0;line-height:1.55;color:var(--ink)}
-.point>code{display:block;white-space:pre-line;font:14px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--up);border-radius:8px;padding:8px 10px;margin-top:8px}
+/* A code block: long lines scroll, and stop before the button. */
+.cmd{position:relative;background:var(--up);border:1px solid var(--line);border-radius:10px;margin:0 0 16px}.cmd pre{margin:0 46px 0 0;padding:12px 0 12px 14px;overflow-x:auto}.cmd code{font:13.5px/1.6 ui-monospace,Menlo,monospace}
+.cmd button{position:absolute;top:5px;right:5px;display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;background:var(--bg);color:var(--soft);border-radius:8px}.cmd button:hover{color:var(--ink)}.cmd .copied{color:var(--goodline);border-color:var(--goodline)}
+.point .cmd{margin:10px 0 2px}
+
+/* Lab: the tasks of a hands-on exam, in the same sheet as the notes. */
+#lab .page{padding-bottom:0}#lab .steps{display:grid;gap:18px 40px;padding:0;margin:0 0 18px;list-style:none;counter-reset:step}@media(min-width:900px){#lab .steps{grid-template-columns:1fr 1.3fr 1fr}}
+#lab .steps li{counter-increment:step;border-top:8px solid var(--act);padding-top:12px;margin:0}#lab .steps b::before{content:counter(step) ". "}#lab .steps b{display:block;font-size:19px;margin-bottom:6px}
+#lab .text :not(pre)>code{font:14px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--up);border-radius:5px;padding:1px 5px}
+#lab .text ul{margin-bottom:16px}#lab .text table{border-collapse:collapse;margin:0 0 16px}#lab .text :is(th,td){text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+#lab .checks{margin-bottom:24px}#lab details{border:1px solid var(--line);border-radius:12px;padding:0 18px}#lab summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;margin-inline:-18px;padding-inline:18px}#lab summary::before{content:"+";width:1.2em;color:var(--act)}#lab details[open] summary::before{content:"−"}
+#lab details h3{font-size:19px;text-transform:none;letter-spacing:0;color:var(--ink)}
+#lab #betanote{margin-bottom:32px}

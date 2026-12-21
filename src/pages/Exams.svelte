@@ -21,8 +21,8 @@
             <div class="examcard soon" style:--c={colour}><span class="lid">{exam.name}</span><b>{exam.title}</b><span class="tag">{app.t.soon}</span></div>
           {:else}
             <a class="examcard" href={app.address('home', exam.id)} style:--c={colour}>
-              <span class="lid">{exam.name}</span><b>{exam.title}</b>
-              <span>{answered ? app.t.examline(answered, right) : app.t.notyet}{#if last}<br>{app.t.lastmock(pct(last.right, last.of))}{/if}</span>
+              <span class="lid">{exam.name}</span><b>{exam.title}</b>{#if exam.beta}<span class="beta">{app.t.beta}</span>{/if}
+              <span>{#if exam.lab}{app.t.labcard}{:else}{answered ? app.t.examline(answered, right) : app.t.notyet}{#if last}<br>{app.t.lastmock(pct(last.right, last.of))}{/if}{/if}</span>
               <span class="act">{app.t.openexam}</span>
             </a>
           {/if}

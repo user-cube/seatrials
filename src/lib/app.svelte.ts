@@ -5,7 +5,7 @@ import { emptyProgress, load, loadProgress, loadSettings, put } from './storage'
 import { TEXT } from './text';
 import type { Target } from './palette';
 import { readRun, type Saved } from './transfer';
-import type { Bank, ByLang, Exam, ExamEntry, Lang, Notes, Page, Progress, Question, QuestionFile, Reference, Run, Stage, Text } from './types';
+import type { Bank, ByLang, Exam, ExamEntry, Lab, Lang, Notes, Page, Progress, Question, QuestionFile, Reference, Run, Stage, Text } from './types';
 import { isoDay, topicName } from './util';
 
 const PAGES: Page[] = ['home', 'mocks', 'topics', 'notes', 'reference', 'exam'];
@@ -30,6 +30,8 @@ class App {
   bank = $state.raw<Bank>({});
   notes = $state.raw<Notes | null>(null);
   reference = $state.raw<Reference | null>(null);
+  /** The tasks of the open hands-on exam. It takes the place of "exam". */
+  lab = $state.raw<Lab | null>(null);
   progress = $state<Progress>(emptyProgress());
   run = $state<Run | null>(null);
   result = $state.raw<Run | null>(null);
@@ -60,6 +62,8 @@ class App {
 
   /** The open exam, for components that are only shown when there is one. */
   get current(): Exam { if (!this.exam) throw new Error('No exam is open'); return this.exam; }
+  /** True while the open exam is not complete. */
+  get beta() { return !!this.exams.find(e => e.id === this.exam?.id)?.beta; }
   colourOf(domain: string) { return colour(this.current.domains.findIndex(d => d.id === domain)); }
   say(text: ByLang) { return text[this.settings.lang] ?? text.en; }
   explain(q: Question) { return this.say(q.explanation); }
@@ -99,6 +103,7 @@ class App {
   }
   #where(): { page: Page; exam?: string } {
     const name = PATHS ? location.pathname.split('/').pop()!.replace(/\.html$/, '') : location.hash.slice(1), [id, page = 'home'] = name.split('-');
+    if (this.exams.some(e => e.id === id && e.lab)) return { page: 'lab', exam: id };
     return this.exams.some(e => e.id === id && !e.soon) ? { exam: id, page: PAGES.includes(page as Page) ? (page as Page) : 'home' } : { page: 'exams' };
   }
   /** Links inside the site change the page without loading it again. */
@@ -119,6 +124,10 @@ class App {
   async route() {
     this.#pause();
     const to = this.#where();
+    if (to.page === 'lab') {
+      try { this.lab = await json<Lab>(`exams/${to.exam}/lab.json`); } catch { this.#show('failed'); return; }
+      this.exam = null; this.#show('lab'); return;
+    }
     if (to.exam && to.exam !== this.exam?.id) {
       try { await this.#open(to.exam); } catch { this.#show('failed'); return; }
     }
