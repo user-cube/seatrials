@@ -1,19 +1,18 @@
 import type { InterfaceText, TEXT } from './text';
 
 export type Lang = keyof typeof TEXT;
-export type Page = 'exams' | 'home' | 'mocks' | 'topics' | 'notes' | 'reference' | 'exam' | 'lab';
+export type Page = 'exams' | 'home' | 'mocks' | 'topics' | 'notes' | 'reference' | 'exam' | 'tasks';
 
 /** One line of public/exams/index.json. "soon" exams only show a card. "beta" ones work, but are not complete.
- * "lab" exams are hands-on: they have lab.json in place of questions. */
+ * "lab" exams are hands-on: they have tasks (lab.json) in place of questions. */
 export interface ExamEntry { id: string; name: string; title: string; soon?: boolean; beta?: boolean; lab?: boolean }
 
 /** public/exams/<id>/lab.json, written by "seatrials export" in the lab repository. The statement and the solution are HTML. */
-export interface Lab {
-  domains: { name: string; weight: number }[];
-  tasks: { id: string; title: string; domain: string; minutes: number; points: number; checks: { name: string; points: number }[]; statement: string; solution: string }[];
-}
+export interface Lab { domains: { name: string; weight: number }[]; tasks: Task[] }
+export interface Task { id: string; title: string; /** The name of the domain. */ domain: string; minutes: number; points: number; checks: { name: string; points: number }[]; statement: string; solution: string }
 
-export interface Domain { id: string; name: string; weight: number; perMock: number; file: string; topics: string[] }
+/** Hands-on exams have no questions, so their domains have no "perMock" or "file". */
+export interface Domain { id: string; name: string; weight: number; perMock?: number; file?: string; topics: string[] }
 
 /** Text about one exam, in one language. */
 export interface ExamText {
@@ -28,12 +27,14 @@ export interface ExamText {
 }
 export type Text = InterfaceText & ExamText;
 
-/** public/exams/<id>/exam.json */
+/** public/exams/<id>/exam.json. Hands-on exams have no "questions", "perMock" or "file". */
 export interface Exam {
-  id: string; name: string; title: string; questions: number; minutes: number; pass: number;
+  id: string; name: string; title: string; questions?: number; minutes: number; pass: number;
   domains: Domain[]; labs: string[];
   /** Official pages to study each topic from. */
   study: Record<string, [title: string, url: string][]>;
+  /** Hands-on exams only: the tasks, from lab.json, and the ones that practice each topic. */
+  tasks?: Task[]; practice?: Record<string, string[]>;
   text: { en: ExamText } & Record<string, ExamText>;
 }
 
@@ -70,7 +71,7 @@ export interface Progress {
   studied: Record<string, boolean>;
   /** Questions to fix -> '' until answered right, then the day (YYYY-MM-DD) of the first right answer. A second one on another day clears it. */
   mistakes: Record<string, string>;
-  /** review step -> done */
+  /** review step, or task of a hands-on exam -> done */
   steps: Record<string, boolean>;
   /** finished mocks, oldest first */
   tries: Try[];

@@ -49,7 +49,7 @@ export function pick(exam: Exam, bank: Bank, progress: Progress, kind: string, d
   if (kind === 'mix') {
     // Missed, then unseen practice, then known. Questions from a mock not taken yet come last, so they are not spoiled.
     const rank = (id: string) => (id in progress.mistakes ? 0 : id in progress.answers ? 2 : bank[id].set === 'practice' ? 1 : 3);
-    return exam.domains.flatMap(d => shuffle(ids.filter(id => bank[id].domain === d.id)).sort((a, b) => rank(a) - rank(b)).slice(0, d.perMock));
+    return exam.domains.flatMap(d => shuffle(ids.filter(id => bank[id].domain === d.id)).sort((a, b) => rank(a) - rank(b)).slice(0, d.perMock!));
   }
   if (kind === 'all') return ids;
   if (isMock(exam, kind)) return ids.filter(id => bank[id].set === kind);

@@ -186,11 +186,11 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--up);border:1p
 .cmd button{position:absolute;top:5px;right:5px;display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;background:var(--bg);color:var(--soft);border-radius:8px}.cmd button:hover{color:var(--ink)}.cmd .copied{color:var(--goodline);border-color:var(--goodline)}
 .point .cmd{margin:10px 0 2px}
 
-/* Lab: the tasks of a hands-on exam, in the same sheet as the notes. */
-#lab .page{padding-bottom:0}#lab .steps{display:grid;gap:18px 40px;padding:0;margin:0 0 18px;list-style:none;counter-reset:step}@media(min-width:900px){#lab .steps{grid-template-columns:1fr 1.3fr 1fr}}
-#lab .steps li{counter-increment:step;border-top:8px solid var(--act);padding-top:12px;margin:0}#lab .steps b::before{content:counter(step) ". "}#lab .steps b{display:block;font-size:19px;margin-bottom:6px}
-#lab .text :not(pre)>code{font:14px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--up);border-radius:5px;padding:1px 5px}
-#lab .text ul{margin-bottom:16px}#lab .text table{border-collapse:collapse;margin:0 0 16px}#lab .text :is(th,td){text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
-#lab .checks{margin-bottom:24px}#lab details{border:1px solid var(--line);border-radius:12px;padding:0 18px}#lab summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;margin-inline:-18px;padding-inline:18px}#lab summary::before{content:"+";width:1.2em;color:var(--act)}#lab details[open] summary::before{content:"−"}
-#lab details h3{font-size:19px;text-transform:none;letter-spacing:0;color:var(--ink)}
-#lab #betanote{margin-bottom:32px}
+/* The tasks of a hands-on exam, in the same sheet as the notes. */
+#picker .none{font-size:15px;margin:0;padding:4px 12px}.tick{display:inline-block;width:6px;height:11px;border:solid var(--goodline);border-width:0 2.5px 2.5px 0;rotate:45deg;margin-left:10px}
+.task .text :not(pre)>code{font:14px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--up);border-radius:5px;padding:1px 5px}
+.task .text ul{margin-bottom:16px}.task .text table{border-collapse:collapse;margin:0 0 16px}.task .text :is(th,td){text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+.task .checks{margin-bottom:24px}.task details{border:1px solid var(--line);border-radius:12px;padding:0 18px}.task summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;margin-inline:-18px;padding-inline:18px}.task summary::before{content:"+";width:1.2em;color:var(--act)}.task details[open] summary::before{content:"−"}
+.task details h3{font-size:19px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.solved{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.solved input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--act)}
+@media(max-width:899px){#picker .none{display:none}}

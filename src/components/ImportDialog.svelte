@@ -11,7 +11,7 @@
   const text = $derived(file ?? pasted);
   const result = $derived(text.trim() ? importText(app.current, app.bank, text) : null);
 
-  const line = ({ answers, tries }: Progress) => { const a = Object.values(answers); return app.t.impline(a.length, pct(a.filter(Boolean).length, a.length), tries.length); };
+  const line = ({ answers, tries, steps }: Progress) => { if (app.current.tasks) return app.t.labline(app.tasks.filter(t => steps[t.id]).length); const a = Object.values(answers); return app.t.impline(a.length, pct(a.filter(Boolean).length, a.length), tries.length); };
   async function read() {
     const f = input.files?.[0];
     pasted = '';

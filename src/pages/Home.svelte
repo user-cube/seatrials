@@ -1,4 +1,5 @@
 <script lang="ts">
+  import LabProgress from '../components/LabProgress.svelte';
   import Ship from '../components/Ship.svelte';
   import Stage from '../components/Stage.svelte';
   import Track from '../components/Track.svelte';
@@ -17,6 +18,8 @@
   const weak = $derived(weakTopics(exam, app.bank, seen.map(id => [app.bank[id], answers[id]])));
 
   const next = $derived(stepsOf(exam).find(step => !app.progress.steps[step] && step !== 'last' && !(isReview(step) && !app.mistakes.due.length)) ?? 'mix');
+  /** The first task not solved yet, in a hands-on exam. */
+  const task = $derived(app.plan.find(t => !app.progress.steps[t.id]) ?? app.plan[0]);
   const toStage = () => document.getElementById('stage')?.scrollIntoView();
   function choose(stage: StageName) { app.setStage(stage); toStage(); }
   const readConfusions = () => app.open({ page: 'reference', part: 'mixed' });
@@ -28,6 +31,8 @@
       <div class="row" id="cta">
         {#if app.run}
           <button class="go" data-go="resume" onclick={() => app.resume()}>{app.t.cont} {app.nameOf(app.run.kind)}</button><span>{app.t.stopped(app.run.at + 1, app.run.ids.length)}</span>
+        {:else if app.stage === 'test' && task}
+          <button class="go" data-go={task.id} onclick={() => app.open({ page: 'tasks', part: task.id })}>{app.t.start}: {task.title}</button>
         {:else if app.stage === 'test'}
           <button class="go" data-go={isReview(next) ? 'err' : next} onclick={() => app.begin(isReview(next) ? 'err' : next)}>{isReview(next) ? app.t.err : `${app.t.start} ${app.nameOf(next)}`}</button>
         {:else if app.stage === 'study'}
@@ -44,6 +49,7 @@
   <div class="wrap page">
     {#if app.beta}<p id="betanote"><span class="beta">{app.t.beta}</span> {app.t.betap}</p>{/if}
     <Stage onlast={readConfusions} />
+    {#if exam.tasks}<LabProgress />{:else}
     <section><h2>{app.t.progh}</h2>
       {#if !seen.length}
         <div id="prog0" class="empty"><svg viewBox="0 0 30 24" aria-hidden="true"><path class="c0" d="M0 13h14v11H0z" opacity=".35" /><path class="c1" d="M16 13h14v11H16z" opacity=".35" /><path class="c2" d="M8 0h14v11H8z" opacity=".35" /></svg><div><p>{app.t.prog0(app.ids.length)}</p><button class="go" onclick={() => app.go('topics')}>{app.t.prog0btn}</button></div></div>
@@ -64,6 +70,7 @@
       </div>
       {/if}
     </section>
+    {/if}
 
     {#if weak.length}<section id="focus"><h2>{app.t.focush}</h2><p>{app.t.focusp}</p><div id="weak"><WeakTopics topics={weak} /></div></section>{/if}
 
