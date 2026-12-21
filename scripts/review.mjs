@@ -8,7 +8,7 @@ import { isUser, LANGS, questionProblems } from './rules.mjs';
 const root = process.env.EXAMS_DIR ? pathToFileURL(process.env.EXAMS_DIR.replace(/\/?$/, '/')) : new URL('../public/exams/', import.meta.url);
 const port = Number(process.env.PORT ?? 4180);
 const read = path => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
-const exams = () => read('index.json').filter(e => !e.soon);
+const exams = () => read('index.json').filter(e => !e.soon && !e.lab);
 
 function all() {
   return exams().flatMap(({ id }) => {

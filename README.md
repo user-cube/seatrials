@@ -17,14 +17,17 @@ Sea trials are the tests a ship goes through after it is built and before it ent
 
 ## Exams
 
-| Exam | Questions |
+| Exam | Content |
 | --- | --- |
-| [KCNA, Kubernetes and Cloud Native Associate](https://seatrials.ruicoelho.dev/kcna) | 410 |
-| [KCSA, Kubernetes and Cloud Native Security Associate](https://seatrials.ruicoelho.dev/kcsa) (beta) | 166 |
+| [KCNA, Kubernetes and Cloud Native Associate](https://seatrials.ruicoelho.dev/kcna) | 410 questions |
+| [KCSA, Kubernetes and Cloud Native Security Associate](https://seatrials.ruicoelho.dev/kcsa) (beta) | 166 questions |
+| [CKA, Certified Kubernetes Administrator](https://seatrials.ruicoelho.dev/cka) (beta) | 5 hands-on tasks |
 
 The KCNA questions follow the domains in force since November 2025: Kubernetes Fundamentals 44%, Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12%.
 
 The KCSA is in beta: it has two mocks and a few questions for each topic, and is still growing. It follows the six domains of its curriculum: Overview of Cloud Native Security 14%, Kubernetes Cluster Component Security 22%, Kubernetes Security Fundamentals 22%, Kubernetes Threat Model 16%, Platform Security 16%, Compliance and Security Frameworks 10%.
+
+The CKA is a hands-on exam, so it has tasks on a real cluster in place of questions. The site shows the tasks, and the `seatrials` tool runs them in virtual machines on your computer and checks the result: see [seatrials-lab](https://github.com/user-cube/seatrials-lab).
 
 > [!IMPORTANT]
 > The questions were drafted with AI assistance. Each one links to an official page, but people still have to confirm them, and the site shows which ones were reviewed. You can help: [review a question](CONTRIBUTING.md#review-a-question).

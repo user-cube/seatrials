@@ -355,6 +355,31 @@ test('an exam that is not complete says it is in beta', async ({ page }) => {
   await expect(page.locator('.beta')).toHaveCount(0);
 });
 
+test('a hands-on exam shows its tasks, and the solution only when asked', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/kcna');
+  await page.locator('#switch').click();
+  await page.locator('a.examcard', { hasText: 'CKA' }).click();
+  await expect(page).toHaveURL(/\/cka$/);
+  await expect(page).toHaveTitle('CKA: Hands-on lab · Sea Trials');
+  await expect(page.locator('#nav-main')).toHaveCount(0);
+  await page.locator('[data-t=node-not-ready]').click();
+  await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
+  await expect(page.locator('.task .checks li').first()).toBeVisible();
+  await expect(page.locator('.task details .text')).toBeHidden();
+  await page.locator('.task .cmd button').click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('seatrials start node-not-ready');
+  await page.locator('.task summary').click();
+  await expect(page.locator('.task details .text')).toBeVisible();
+  // Another task starts with its solution closed.
+  await page.locator('[data-t=etcd-restore]').click();
+  await expect(page.locator('.task details .text')).toBeHidden();
+  await page.goBack();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/kcna$/);
+  await expect(page.locator('#nav-main')).toBeVisible();
+});
+
 // The preview server shows the app for unknown addresses. Cloudflare Pages and GitHub Pages show this file.
 test.describe('the page for addresses that do not exist', () => {
   test.use({ serviceWorkers: 'block' });

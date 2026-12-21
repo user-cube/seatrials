@@ -9,5 +9,12 @@
     "name": "KCSA",
     "title": "Kubernetes and Cloud Native Security Associate",
     "beta": true
+  },
+  {
+    "id": "cka",
+    "name": "CKA",
+    "title": "Certified Kubernetes Administrator",
+    "lab": true,
+    "beta": true
   }
 ]
