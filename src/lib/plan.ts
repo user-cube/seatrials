@@ -4,8 +4,8 @@ import { parseDay, today } from './util';
 /** The pages of an exam, in the order of the menu. */
 export const pagesOf = (handsOn: boolean): Page[] => (handsOn ? ['home', 'tasks', 'notes', 'reference', 'exam'] : ['home', 'mocks', 'topics', 'notes', 'reference', 'exam']);
 
-/** The tasks of a hands-on exam as a plan: the short ones first. */
-export const planOf = (tasks: Task[]) => [...tasks].sort((a, b) => a.minutes - b.minutes || a.points - b.points);
+/** The tasks of a hands-on exam as a plan, in the order of the Tasks page: by domain, as the exam lists them. */
+export const planOf = (exam: Exam): Task[] => exam.domains.flatMap(d => (exam.tasks ?? []).filter(t => t.domain === d.name));
 
 /** Mocks that are not a step of the plan: the mixed one comes last, and "all" is extra. */
 export const EXTRA = ['mix', 'all'];
@@ -14,7 +14,7 @@ export const EXTRA = ['mix', 'all'];
  * In a hands-on exam, each task and then the last read.
  * The site tests and reviews: it gives no days, because how long studying takes depends on the person.
  */
-export const stepsOf = (exam: Exam) => exam.tasks ? [...planOf(exam.tasks).map(t => t.id), 'last'] : [
+export const stepsOf = (exam: Exam) => exam.tasks ? [...planOf(exam).map(t => t.id), 'last'] : [
   ...Object.keys(exam.text.en.mocks).filter(m => !EXTRA.includes(m)).flatMap(m => [m, m.replace('mock', 'review')]),
   'mix', 'last',
 ];

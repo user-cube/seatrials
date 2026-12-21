@@ -371,6 +371,13 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await expect(page).toHaveURL(/\/cka-tasks$/);
   await expect(page).toHaveTitle('CKA: Hands-on lab · Sea Trials');
   await expect(page.locator('#shown .note h2')).toHaveText('How to start');
+  // It suggests the first task of the index that is not solved yet.
+  await expect(page.locator('#shown [data-next]')).toHaveAttribute('data-next', 'cluster-upgrade');
+  await page.locator('[data-t=cluster-upgrade]').click();
+  await page.getByLabel('I solved this task').check();
+  await page.locator('[data-t=start]').click();
+  await expect(page.locator('#shown [data-next]')).toHaveAttribute('data-next', 'etcd-restore');
+  await expect(page.locator('#shown .cmd code').nth(2)).toHaveText('seatrials start etcd-restore');
   await page.locator('[data-t=node-not-ready]').click();
   await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
   await expect(page.locator('.task .checks li').first()).toBeVisible();
@@ -395,9 +402,9 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await page.locator('#shown [data-go=node-not-ready]').click();
   await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
   await openPage(page, 'home');
-  await expect(page.locator('#stats b').first()).toContainText('1/12');
+  await expect(page.locator('#stats b').first()).toContainText('2/12');
   await page.goto('/');
-  await expect(page.locator('a.examcard', { hasText: 'CKA' })).toContainText('1 task solved');
+  await expect(page.locator('a.examcard', { hasText: 'CKA' })).toContainText('2 tasks solved');
 });
 
 // The preview server shows the app for unknown addresses. Cloudflare Pages and GitHub Pages show this file.

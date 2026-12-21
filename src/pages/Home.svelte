@@ -18,8 +18,7 @@
   const weak = $derived(weakTopics(exam, app.bank, seen.map(id => [app.bank[id], answers[id]])));
 
   const next = $derived(stepsOf(exam).find(step => !app.progress.steps[step] && step !== 'last' && !(isReview(step) && !app.mistakes.due.length)) ?? 'mix');
-  /** The first task not solved yet, in a hands-on exam. */
-  const task = $derived(app.plan.find(t => !app.progress.steps[t.id]) ?? app.plan[0]);
+  const task = $derived(app.nextTask);
   const toStage = () => document.getElementById('stage')?.scrollIntoView();
   function choose(stage: StageName) { app.setStage(stage); toStage(); }
   const readConfusions = () => app.open({ page: 'reference', part: 'mixed' });
