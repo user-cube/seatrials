@@ -380,6 +380,19 @@
     ],
     "node-problems": [
       "node-not-ready"
+    ],
+    "network-policies": [
+      "network-policy"
+    ],
+    "services": [
+      "service-exposure"
+    ],
+    "name-resolution": [
+      "dns-repair"
+    ],
+    "network-problems": [
+      "service-exposure",
+      "dns-repair"
     ]
   },
   "text": {

@@ -395,7 +395,7 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await page.locator('#shown [data-go=node-not-ready]').click();
   await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
   await openPage(page, 'home');
-  await expect(page.locator('#stats b').first()).toContainText('1/5');
+  await expect(page.locator('#stats b').first()).toContainText('1/8');
   await page.goto('/');
   await expect(page.locator('a.examcard', { hasText: 'CKA' })).toContainText('1 task solved');
 });
