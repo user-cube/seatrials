@@ -28,7 +28,7 @@ const en = {
   lab: {
     stages: { study: ['Still studying', 'Start with the subject. Read the notes and the sources of each topic, and mark the ones you know.'], test: ['I have studied', 'Solve the tasks on a real cluster, against the clock.'] },
     stagebtn: { study: 'I am still studying', test: 'Solve the tasks' }, alldone: 'All done, solve the tasks', start: 'Start',
-    planh: 'The tasks, from short to long',
+    planh: 'The tasks, in the order of the Tasks page',
     betap: 'This exam is new and not complete. It has only a few tasks for now, and nobody has reviewed the notes yet.',
     prog0: (n: number) => `Nothing here yet. Mark the topics you study and the tasks you solve, and here you see how many of the ${n} tasks are done and how you do in each domain.`, prog0btn: 'See the tasks',
     shipnote: 'One container for each topic and each task, coloured by domain. The ship fills up as you study and solve.',
@@ -117,7 +117,7 @@ const pt: InterfaceText = {
   lab: {
     stages: { study: ['Ainda estou a estudar', 'Começa pela matéria. Lê as notas e as fontes de cada tema e marca os que já sabes.'], test: ['Já estudei a matéria', 'Resolve as tarefas num cluster real, contra o relógio.'] },
     stagebtn: { study: 'Ainda estou a estudar', test: 'Resolver as tarefas' }, alldone: 'Já está tudo, quero resolver as tarefas', start: 'Começar',
-    planh: 'As tarefas, da mais curta à mais longa',
+    planh: 'As tarefas, pela ordem da página Tarefas',
     betap: 'Este exame é novo e ainda não está completo. Por agora tem poucas tarefas, e ainda ninguém reviu as notas.',
     prog0: (n: number) => `Ainda não há nada aqui. Marca os temas que estudas e as tarefas que resolves, e vês aqui quantas das ${n} tarefas já fizeste e como estás em cada domínio.`, prog0btn: 'Ver as tarefas',
     shipnote: 'Um contentor por cada tema e por cada tarefa, com a cor do domínio. O navio enche-se à medida que estudas e resolves.',

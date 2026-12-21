@@ -61,7 +61,9 @@ class App {
   get current(): Exam { if (!this.exam) throw new Error('No exam is open'); return this.exam; }
   /** The tasks of a hands-on exam, and the same as a plan. */
   tasks = $derived(this.exam?.tasks ?? []);
-  plan = $derived(planOf(this.tasks));
+  plan = $derived(this.exam ? planOf(this.exam) : []);
+  /** The first task not solved yet, or the first one when all are. */
+  nextTask = $derived(this.plan.find(t => !this.progress.steps[t.id]) ?? this.plan[0]);
   tasksOf(topic: string) { return this.tasks.filter(t => this.exam?.practice?.[topic]?.includes(t.id)); }
   topicsOf(task: string) { return Object.entries(this.exam?.practice ?? {}).filter(([, ids]) => ids.includes(task)).map(([topic]) => topic); }
   /** True while the open exam is not complete. */
