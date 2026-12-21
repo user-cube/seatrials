@@ -3,6 +3,7 @@
   // Each point has its own subheading and the information under it. A search shows every point that matches.
   import { tick, untrack } from 'svelte';
   import Banner from '../components/Banner.svelte';
+  import CodeBlock from '../components/CodeBlock.svelte';
   import { app } from '../lib/app.svelte';
   import { finder } from '../lib/find';
   import type { Reference } from '../lib/types';
@@ -17,7 +18,7 @@
   const lists = $derived<Record<string, Item[]>>({
     mixed: app.t.conf.map(([terms, text], i) => ({ key: `${i}`, title: terms, text })),
     failures: data.failures.map((f, i) => ({ key: `${i}`, title: f.sign, text: app.say(f.text), run: f.run, code: true })),
-    commands: data.commands.flatMap((g, gi) => g.items.map((c, i) => ({ key: `${gi}-${i}`, title: c.run, text: app.say(c.text), group: app.say(g.title), code: true }))),
+    commands: data.commands.flatMap((g, gi) => g.items.map((c, i) => ({ key: `${gi}-${i}`, title: '', text: app.say(c.text), run: c.run, group: app.say(g.title) }))),
     numbers: data.numbers.map((n, i) => ({ key: `${i}`, title: n.value, text: app.say(n.text) })),
     labs: app.t.labs.map((text, i) => ({ key: `${i}`, title: text, text: '', run: app.current.labs[i], chip: `${i + 1}` })),
   });
@@ -65,9 +66,9 @@
             {#each p.items as x, i (x.key)}
               {#if x.group && x.group !== p.items[i - 1]?.group}<h3 class="group">{x.group}</h3>{/if}
               <div class="point" data-key={x.key}>
-                <h3>{#if x.chip}<span class="n">{x.chip}</span>{/if}{@render title(x)}</h3>
+                {#if x.title}<h3>{#if x.chip}<span class="n">{x.chip}</span>{/if}{@render title(x)}</h3>{/if}
                 {#if x.text}<p>{x.text}</p>{/if}
-                {#if x.run}<code lang="en">{x.run}</code>{/if}
+                {#if x.run}<CodeBlock text={x.run} />{/if}
               </div>
             {/each}
           </div>

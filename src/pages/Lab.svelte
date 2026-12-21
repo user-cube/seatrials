@@ -1,12 +1,14 @@
 <script lang="ts">
   // A hands-on exam: the tasks that the seatrials tool runs on real virtual machines. This page is for reading. The tool prepares and checks the work.
+  import { mount, unmount } from 'svelte';
   import Banner from '../components/Banner.svelte';
+  import CodeBlock from '../components/CodeBlock.svelte';
   import { LAB } from '../config';
   import { app, colour } from '../lib/app.svelte';
   import type { Lab } from '../lib/types';
 
   const lab = $derived(app.lab as Lab), entry = $derived(app.exams.find(e => e.lab)!);
-  let chosen = $state(''), copied = $state('');
+  let chosen = $state('');
   const task = $derived(lab.tasks.find(t => t.id === chosen) ?? lab.tasks[0]);
   const colourOf = (domain: string) => colour(lab.domains.findIndex(d => d.name === domain));
   const install = 'brew install user-cube/tap/seatrials';
@@ -16,14 +18,16 @@
     chosen = id;
     if (matchMedia('(max-width:899px)').matches) sheet.scrollIntoView();
   }
-  async function copy(command: string) {
-    try { await navigator.clipboard.writeText(command); copied = command; } catch { /* the command is on screen to copy by hand */ }
+  /** The task texts are HTML: each code block in them gets the button to copy. */
+  function blocks(text: HTMLElement) {
+    const made = [...text.querySelectorAll('pre')].map(pre => {
+      const block = mount(CodeBlock, { target: pre.parentElement!, anchor: pre, props: { text: pre.textContent.trimEnd() } });
+      pre.remove();
+      return block;
+    });
+    return () => { for (const block of made) unmount(block); };
   }
 </script>
-
-{#snippet command(text: string)}
-  <div class="cmd"><code>{text}</code><button onclick={() => copy(text)}>{copied === text ? app.t.cmdcopied : app.t.cmdcopy}<span class="vh">: {text}</span></button></div>
-{/snippet}
 
 <div id="lab"><Banner title="{entry.name}: {app.t.handsh}" text={app.t.handsp} />
   <div class="wrap page">
@@ -32,7 +36,7 @@
       <h2>{app.t.labstart}</h2>
       <ol class="steps">
         <li><b>{app.t.labneed}</b><p>{app.t.labneedp} <a href="https://brew.sh" target="_blank" rel="noopener">Homebrew</a>.</p></li>
-        <li><b>{app.t.labinstall}</b>{@render command(install)}<p>{app.t.labinstallp}</p></li>
+        <li><b>{app.t.labinstall}</b><CodeBlock text={install} /><p>{app.t.labinstallp}</p></li>
         <li><b>{app.t.labrun}</b><p>{app.t.labrunp}</p></li>
       </ol>
       <p><a href={LAB}>{app.t.labrepo}</a></p>
@@ -54,12 +58,12 @@
       {#key task.id}
         <article class="note task" style:--c={colourOf(task.domain)}>
           <header><span class="domain">{task.domain}</span><h2>{task.title}</h2><small>{app.t.labmeta(task.minutes, task.points)}</small></header>
-          {@render command(`seatrials start ${task.id}`)}
+          <CodeBlock text={`seatrials start ${task.id}`} />
           <!-- The texts come from the lab repository, and its export drops raw HTML. -->
-          <div class="text" lang="en">{@html task.statement}</div>
+          <div class="text" lang="en" {@attach blocks}>{@html task.statement}</div>
           <h3>{app.t.labchecks}</h3>
           <ul class="checks" lang="en">{#each task.checks as c (c.name)}<li>{c.name} <small>{app.t.labpoints(c.points)}</small></li>{/each}</ul>
-          <details><summary>{app.t.labsolution}</summary><div class="text" lang="en">{@html task.solution}</div></details>
+          <details><summary>{app.t.labsolution}</summary><div class="text" lang="en" {@attach blocks}>{@html task.solution}</div></details>
         </article>
       {/key}
     </div>
