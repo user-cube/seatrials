@@ -1,0 +1,12 @@
+topic: debugging
+question: What does kubectl debug node/worker-1 -it --image=busybox give you?
+correct: A Pod on that node, with its filesystem under /host
+wrong:
+  - An SSH session with the root user of the node
+  - A copy of the node running in a new virtual machine in the cluster
+  - The logs of the kubelet of that node
+explanation:
+  en: kubectl creates a Pod on that node that shares some of its namespaces, and mounts the root of the node at /host. It helps when you have no SSH access. Delete the Pod when you finish.
+  pt: O kubectl cria um Pod nesse nó que partilha alguns dos seus namespaces, e monta a raiz do nó em /host. Ajuda quando não tens acesso por SSH. Apaga o Pod quando acabares.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/kubectl-node-debug/
+reviewedBy: []

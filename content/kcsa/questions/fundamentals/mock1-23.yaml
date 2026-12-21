@@ -1,0 +1,16 @@
+topic: pod-security
+question: How do you turn on Pod Security Admission for one namespace?
+correct: With labels on the namespace
+wrong:
+  - With a PodSecurityPolicy object
+  - With annotations on each Pod
+  - With a RoleBinding in the namespace
+explanation:
+  en: "Labels such as pod-security.kubernetes.io/enforce: baseline choose the mode and the level for that namespace."
+  pt: "Labels como pod-security.kubernetes.io/enforce: baseline escolhem o modo e o nível para esse namespace."
+whyNot:
+  With a PodSecurityPolicy object:
+    en: PodSecurityPolicy was removed in Kubernetes 1.25.
+    pt: A PodSecurityPolicy foi removida no Kubernetes 1.25.
+source: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+reviewedBy: []

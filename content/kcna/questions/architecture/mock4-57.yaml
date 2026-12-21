@@ -1,0 +1,12 @@
+topic: ecosystem-and-principles
+question: A HorizontalPodAutoscaler targets 70% CPU utilization, but the Pods have no CPU request. What happens?
+correct: It cannot calculate the percentage, so it does not scale
+wrong:
+  - It uses 70% of the CPU of the whole node as the target
+  - It adds Pods until it reaches the maximum number
+  - It sets a CPU request of 70% in each of the Pods
+explanation:
+  en: The percentage is a share of the CPU request, so without a request there is nothing to compare with. Set CPU requests before you scale by utilization.
+  pt: A percentagem é uma parte do pedido de CPU, por isso sem esse pedido não há com que comparar. Define os pedidos de CPU antes de escalar por utilização.
+source: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
+reviewedBy: []

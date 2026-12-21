@@ -1,0 +1,12 @@
+topic: networking
+question: How does a container learn the address of the cluster DNS server?
+correct: The kubelet writes it to /etc/resolv.conf in the container
+wrong:
+  - The app must find it by itself when it starts
+  - It is written into the image when it is built
+  - kube-proxy sends it in the first network packet the app receives
+explanation:
+  en: With the default dnsPolicy, ClusterFirst, the kubelet points the container to the cluster DNS and adds search domains. That is why short names such as api work.
+  pt: Com o dnsPolicy por omissão, ClusterFirst, o kubelet aponta o contentor para o DNS do cluster e acrescenta domínios de pesquisa. É por isso que nomes curtos como api funcionam.
+source: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/
+reviewedBy: []

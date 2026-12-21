@@ -1,0 +1,16 @@
+topic: compromised-containers-and-network
+question: What does MITRE call the stage where an attacker moves from one Pod to other systems?
+correct: Lateral movement
+wrong:
+  - Initial access
+  - Impact
+  - Discovery
+explanation:
+  en: In lateral movement, the attacker uses what they already control to reach other systems.
+  pt: No movimento lateral, o atacante usa o que já controla para chegar a outros sistemas.
+whyNot:
+  Initial access:
+    en: That is how they first get in.
+    pt: Isso é a forma como entram pela primeira vez.
+source: https://attack.mitre.org/matrices/enterprise/containers/
+reviewedBy: []

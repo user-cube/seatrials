@@ -1,0 +1,12 @@
+topic: core-concepts
+question: Which objects does the label selector app=web,tier=front match?
+correct: Those that have both labels
+wrong:
+  - Those that have at least one of the labels
+  - Those that have these labels and no others
+  - Those that have web or front in their name
+explanation:
+  en: The comma means AND, so an object must meet every condition. It can also have other labels, which the selector ignores.
+  pt: A vírgula significa E, por isso um objeto tem de cumprir todas as condições. Também pode ter outras labels, que o seletor ignora.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+reviewedBy: []

@@ -1,0 +1,124 @@
+intro: Exames de treino e perguntas por tema, para confirmares o que já sabes e veres o que falta rever. Primeiro estuda, depois testa-te aqui. As perguntas são sempre em inglês.
+mockp: 60 perguntas em 90 minutos, totalmente em inglês, como no exame real. Podes guardar e continuar depois.
+topicp: Os 13 temas do currículo, com resposta imediata. Cada bloco é uma pergunta e ganha cor quando acertas. Não saem nos Mocks 1 a 5.
+mocks:
+  mock1:
+    - "Mock 1: diagnóstico"
+    - Para veres em que ponto estás, depois de estudares
+  mock2:
+    - "Mock 2: ensaio geral"
+    - Outras 60 novas. Guarda-o para os últimos dias
+  mock3:
+    - "Mock 3: extra"
+    - Mais 60, para quando tens mais tempo ou queres outra tentativa
+  mock4:
+    - "Mock 4: mais um"
+    - Mais 60, todas diferentes das dos outros mocks
+  mock5:
+    - "Mock 5: o último"
+    - Mais 60. Depois deste, revê os teus erros
+  mix:
+    - "Mock final: misto"
+    - 60 com os mesmos pesos, a começar pelas que erraste
+  all:
+    - "Boss final: todas as perguntas"
+    - Todas as perguntas do site, mocks e treino, sem relógio. Guarda e continua quando quiseres
+conf:
+  - - Requests / limits
+    - "O scheduler usa requests. Os limits aplicam-se em execução: memória a mais mata, CPU a mais abranda."
+  - - Liveness / readiness / startup
+    - Reinicia o container / tira-o do Service / suspende as outras duas até a app arrancar.
+  - - CRI / CNI / CSI / OCI
+    - Runtime / rede / storage / formato de imagens e runtimes.
+  - - Taint / affinity
+    - A taint está no nó e repele. A affinity está no Pod e atrai.
+  - - cordon / drain
+    - Só impede Pods novos / também despeja os que lá estão.
+  - - Role / RoleBinding
+    - O que se pode fazer / quem o pode fazer. O RBAC nunca nega, só permite.
+  - - namespaces / cgroups (Linux)
+    - O que o processo vê / quanto pode usar.
+  - - HPA / VPA / Cluster Autoscaler
+    - Mais Pods / Pods maiores / mais nós.
+  - - ResourceQuota / LimitRange
+    - Total do namespace / valores por Pod ou container.
+  - - PV / PVC / StorageClass
+    - O armazenamento / o pedido / como criá-lo automaticamente.
+  - - Canary / blue-green / rolling
+    - Poucos utilizadores primeiro / dois ambientes e troca / Pods aos poucos.
+  - - Delivery / deployment contínuos
+    - Com aprovação manual para produção / totalmente automático.
+  - - SLI / SLO / SLA
+    - Medição / objetivo / contrato.
+  - - Métricas / logs / traces
+    - Prometheus / Fluentd e Fluent Bit / Jaeger. O OpenTelemetry instrumenta os três.
+  - - Helm / Kustomize
+    - Templates e values / bases e overlays sem templates.
+  - - Sandbox / Incubating / Graduated
+    - Níveis dos projetos CNCF. Alpha, Beta e Stable são das funcionalidades do Kubernetes.
+labs:
+  - Cria um Deployment e segue Deployment → ReplicaSet → Pods.
+  - Expõe-o e compara os IPs dos endpoints com os dos Pods.
+  - Apaga os Pods e vê o ReplicaSet a substituí-los.
+  - Provoca um ImagePullBackOff e encontra a causa nos eventos.
+  - Volta atrás e confirma o rollout.
+  - Testa o DNS a partir de outro Pod.
+  - Vê o que o ServiceAccount default pode fazer.
+  - Limpa tudo.
+facts:
+  - - "60"
+    - perguntas de escolha múltipla
+  - - 90 min
+    - online, com vigilante remoto
+  - - 75%
+    - para passar, ou 45 certas
+  - - 250 USD
+    - só o exame, com duas tentativas
+  - - 12 meses
+    - para marcar e fazer
+  - - 2 anos
+    - de validade
+rules:
+  - - Identificação
+    - - Documento original, físico, dentro da validade e emitido pelo Estado, como passaporte, cartão de identificação nacional ou carta de condução.
+      - Tem de mostrar nome, fotografia e assinatura. Documentos biométricos sem assinatura são aceites.
+      - Fotocópias, versões digitais e documentos provisórios não são aceites.
+      - O primeiro e o último nome têm de ser exatamente iguais aos da conta Linux Foundation. Não os podes mudar depois de começar o check-in.
+  - - Computador
+    - - Usa um computador pessoal. Os de trabalho são desaconselhados e as máquinas virtuais não são permitidas.
+      - Um só monitor ativo, microfone a funcionar e uma webcam que possas mover.
+      - Faz o teste de sistema da PSI alguns dias antes e reinicia o computador antes do exame.
+      - Fecha tudo o resto. Desliga a firewall e a análise do antivírus se puderes, e volta a ligá-las no fim.
+  - - Sala e secretária
+    - - Sala sossegada, privada e bem iluminada, com a porta fechada e mais ninguém lá dentro.
+      - Nada em cima nem por baixo da secretária, e sem papéis nas paredes.
+      - Sem janela ou luz forte atrás de ti.
+  - - Check-in
+    - - O botão "Take Exam" abre 30 minutos antes da hora marcada.
+      - Fotografas o documento, tiras uma selfie e mostras a sala com a webcam.
+      - Começa no máximo 30 minutos depois da hora marcada. A partir daí perdes a tentativa, sem reembolso.
+      - Só podes cancelar ou remarcar até 24 horas antes.
+  - - Durante o exame
+    - - Sem notas, sites, telemóvel, smartwatch ou segundo dispositivo.
+      - Não leias as perguntas em voz alta nem saias do alcance da webcam sem autorização.
+      - Sem comida nem pastilhas. Podes beber líquidos transparentes em garrafa ou copo transparente, sem rótulo.
+  - - Depois
+    - - O resultado chega por email em 24 horas.
+      - Nunca partilhes perguntas do exame, nem de memória. Podes perder as certificações.
+      - Para renovar, volta a passar no KCNA antes de expirar. Passar no CKA ou no CKAD também o renova.
+links:
+  - - Página do exame KCNA
+    - https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/
+  - - Currículo (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Manual do candidato
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - Instruções para exames de escolha múltipla
+    - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
+  - - Teste de sistema da PSI
+    - https://syscheck.bridge.psiexams.com/
+checked: Verificado nas páginas oficiais a 16 de dezembro de 2026. As regras e os preços mudam, por isso confirma lá antes do exame.
+courses:
+  - - Introduction to Kubernetes (LFS158)
+    - https://training.linuxfoundation.org/training/introduction-to-kubernetes/
+    - Curso gratuito da Linux Foundation, em inglês. Um bom começo se o Kubernetes é novo para ti.

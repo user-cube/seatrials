@@ -1,0 +1,16 @@
+topic: core-concepts
+question: A StatefulSet named db has three replicas. What are its Pods called?
+correct: db-0, db-1 and db-2
+wrong:
+  - db-a, db-b and db-c
+  - db, db-copy-1 and db-copy-2
+  - db, each with a random suffix
+explanation:
+  en: A StatefulSet gives each Pod a fixed number, starting at 0. A Pod that is replaced keeps the same name, so the others can always find it.
+  pt: Um StatefulSet dá a cada Pod um número fixo, a começar em 0. Um Pod que é substituído mantém o mesmo nome, por isso os outros encontram-no sempre.
+whyNot:
+  db, each with a random suffix:
+    en: Random suffixes are typical of the Pods of a Deployment.
+    pt: Os sufixos aleatórios são típicos dos Pods de um Deployment.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+reviewedBy: []

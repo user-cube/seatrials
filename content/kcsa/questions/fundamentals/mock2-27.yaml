@@ -1,0 +1,16 @@
+topic: authentication-and-authorization
+question: Which statement about the tokens that Pods get today is true?
+correct: They expire, and the kubelet renews them
+wrong:
+  - They never expire, unless you delete the Pod
+  - They work only from the node where they were created
+  - They are the same for all the Pods in the cluster
+explanation:
+  en: They come from the TokenRequest API, last a short time and are tied to the Pod. A stolen one is useful for less time.
+  pt: Vêm da API TokenRequest, duram pouco tempo e estão ligados ao Pod. Um token roubado serve durante menos tempo.
+whyNot:
+  They never expire, unless you delete the Pod:
+    en: That was how the old tokens kept in Secrets worked.
+    pt: Era assim que funcionavam os antigos tokens guardados em Secrets.
+source: https://kubernetes.io/docs/concepts/security/service-accounts/
+reviewedBy: []

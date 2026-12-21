@@ -1,0 +1,12 @@
+topic: storage
+question: Is a PersistentVolume tied to the life of the Pod that uses it?
+correct: No, it exists independently of any Pod
+wrong:
+  - Yes, it is deleted along with the Pod
+  - Yes, but only when it uses a StorageClass
+  - No, unless the Pod runs in kube-system
+explanation:
+  en: "A PV is an object of the cluster with its own life cycle. That is the point of persistent volumes: data outlives the Pods that use it."
+  pt: "Um PV é um objeto do cluster com um ciclo de vida próprio. É essa a ideia dos volumes persistentes: os dados sobrevivem aos Pods que os usam."
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

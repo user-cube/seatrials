@@ -1,0 +1,12 @@
+topic: security
+question: What does mutual TLS (mTLS) provide between two services?
+correct: Encryption, and both sides prove their identity
+wrong:
+  - Encryption, but only the server proves its identity
+  - Compression, so requests use less bandwidth
+  - Authorization rules for each HTTP path and method
+explanation:
+  en: Mutual means that each side shows a certificate and checks the other one. In ordinary TLS only the server authenticates. mTLS does not decide what each side may do.
+  pt: Mútuo quer dizer que cada lado mostra um certificado e verifica o do outro. No TLS normal só o servidor se autentica. mTLS não decide o que cada um pode fazer.
+source: https://glossary.cncf.io/mutual-transport-layer-security/
+reviewedBy: []

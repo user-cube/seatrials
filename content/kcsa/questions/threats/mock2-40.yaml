@@ -1,0 +1,12 @@
+topic: denial-of-service
+question: A Pod has no memory limit and its application leaks memory. What is the risk?
+correct: Other Pods on the node can be evicted or killed
+wrong:
+  - The API server refuses all new requests
+  - The Pod loses access to its Secrets
+  - The scheduler removes the node from the cluster
+explanation:
+  en: Without a limit, one container can use the memory of the node, and the others suffer. A limit keeps the damage in that container.
+  pt: Sem limite, um contentor pode gastar a memória do nó, e os outros sofrem. Um limite mantém o estrago nesse contentor.
+source: https://kubernetes.io/docs/concepts/policy/limit-range/
+reviewedBy: []

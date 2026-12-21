@@ -1,0 +1,16 @@
+topic: images-and-code
+question: What does shifting security left mean?
+correct: Checking for security problems early in development
+wrong:
+  - Moving security work to an external company
+  - Running the security tests only in production
+  - Giving the security team the last approval
+explanation:
+  en: '"Left" is the start of the process. A problem found while writing the code is easier and cheaper to fix than one found in production.'
+  pt: '"Left" é o início do processo. Um problema encontrado enquanto se escreve o código é mais fácil e barato de corrigir do que um encontrado em produção.'
+whyNot:
+  Giving the security team the last approval:
+    en: "A check at the end is what shifting left tries to avoid: problems found late cost more to fix."
+    pt: "Uma verificação no fim é o que esta ideia quer evitar: os problemas encontrados tarde custam mais a corrigir."
+source: https://glossary.cncf.io/shift-left/
+reviewedBy: []

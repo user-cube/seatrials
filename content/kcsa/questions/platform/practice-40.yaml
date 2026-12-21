@@ -1,0 +1,12 @@
+topic: admission-control
+question: Which project brings Open Policy Agent to Kubernetes as an admission controller?
+correct: Gatekeeper
+wrong:
+  - cert-manager
+  - Linkerd
+  - Kubescape
+explanation:
+  en: Gatekeeper applies policies written in Rego when objects are created or changed, and can also check the ones that already exist.
+  pt: O Gatekeeper aplica políticas escritas em Rego quando os objetos são criados ou alterados, e também pode verificar os que já existem.
+source: https://open-policy-agent.github.io/gatekeeper/website/docs/
+reviewedBy: []

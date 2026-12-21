@@ -1,0 +1,16 @@
+topic: core-concepts
+question: Which field of a Kubernetes object describes the desired state?
+correct: spec
+wrong:
+  - status
+  - metadata
+  - kind
+explanation:
+  en: You write the spec. Kubernetes fills in the status with what it observes.
+  pt: Tu escreves o spec. O Kubernetes preenche o status com o estado observado.
+whyNot:
+  status:
+    en: It is the observed state, written by Kubernetes.
+    pt: É o estado observado, escrito pelo Kubernetes.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+reviewedBy: []

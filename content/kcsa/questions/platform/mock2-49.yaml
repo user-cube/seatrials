@@ -1,0 +1,12 @@
+topic: observability
+question: Why does a security team need to know the normal behavior of a workload?
+correct: To notice when something is different
+wrong:
+  - To remove the need for access control
+  - To avoid keeping logs for a long time
+  - To choose the name of the namespace
+explanation:
+  en: An unusual connection, process or file only stands out when you know what is usual.
+  pt: Uma ligação, um processo ou um ficheiro invulgar só se nota quando se sabe o que é habitual.
+source: https://csrc.nist.gov/pubs/sp/800/190/final
+reviewedBy: []

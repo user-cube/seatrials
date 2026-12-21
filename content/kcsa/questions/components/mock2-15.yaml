@@ -1,0 +1,16 @@
+topic: nodes-and-runtime
+question: On which port does the kubelet serve its authenticated API by default?
+correct: "10250"
+wrong:
+  - "10255"
+  - "10257"
+  - "2379"
+explanation:
+  en: 10250 is the HTTPS port used to read logs and run commands in containers. Limit who can reach it.
+  pt: A 10250 é a porta HTTPS usada para ler logs e correr comandos nos contentores. Limita quem lhe chega.
+whyNot:
+  "10255":
+    en: That is the old read-only port, which has no authentication and should be closed.
+    pt: Essa é a antiga porta só de leitura, sem autenticação, que deve estar fechada.
+source: https://kubernetes.io/docs/reference/networking/ports-and-protocols/
+reviewedBy: []

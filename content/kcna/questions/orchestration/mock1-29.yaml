@@ -1,0 +1,16 @@
+topic: networking
+question: A Service named api is in the namespace shop. Which DNS name resolves to it from any namespace?
+correct: api.shop.svc.cluster.local
+wrong:
+  - shop.api.svc.cluster.local
+  - api.svc.shop.cluster.local
+  - svc.api.shop.cluster.local
+explanation:
+  en: The format is service.namespace.svc.cluster.local, assuming the default cluster domain.
+  pt: O formato é service.namespace.svc.cluster.local, assumindo o domínio por omissão.
+whyNot:
+  shop.api.svc.cluster.local:
+    en: The Service name comes first, then the namespace.
+    pt: Primeiro vem o nome do Service e só depois o namespace.
+source: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/
+reviewedBy: []

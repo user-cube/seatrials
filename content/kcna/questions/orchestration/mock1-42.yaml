@@ -1,0 +1,12 @@
+topic: storage
+question: What does a StorageClass make possible?
+correct: Dynamic provisioning of volumes when a claim is created
+wrong:
+  - Encryption of every Secret that is stored in etcd
+  - Sharing of an emptyDir volume across several Pods
+  - Replication of container images between the nodes
+explanation:
+  en: With a StorageClass, the PV is created automatically from the PVC.
+  pt: Com uma StorageClass o PV é criado automaticamente a partir do PVC.
+source: https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/
+reviewedBy: []

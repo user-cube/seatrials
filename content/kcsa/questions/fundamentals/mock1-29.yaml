@@ -1,0 +1,16 @@
+topic: secrets
+question: Besides get, which verb on Secrets also lets someone read their contents?
+correct: list
+wrong:
+  - create
+  - delete
+  - patch
+explanation:
+  en: The answer to list includes the full objects, with their values. The same is true for watch.
+  pt: A resposta ao list inclui os objetos completos, com os valores. O mesmo acontece com o watch.
+whyNot:
+  create:
+    en: It lets them write new Secrets, but the answer does not show the others.
+    pt: Permite escrever Secrets novos, mas não mostra os outros.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

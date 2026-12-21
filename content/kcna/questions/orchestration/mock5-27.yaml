@@ -1,0 +1,12 @@
+topic: networking
+question: A StatefulSet named db uses the headless Service db in the namespace data. Which DNS name reaches its first Pod?
+correct: db-0.db.data.svc.cluster.local
+wrong:
+  - db.db-0.data.svc.cluster.local
+  - db-0.data.pod.cluster.local
+  - data.db-0.svc.cluster.local
+explanation:
+  en: "Each Pod of a StatefulSet gets a stable name: the Pod, then the Service, the namespace and svc. Clients can reach one specific replica, such as the primary database."
+  pt: "Cada Pod de um StatefulSet tem um nome estável: o Pod, depois o Service, o namespace e svc. Os clientes podem chegar a uma réplica concreta, como a base de dados principal."
+source: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+reviewedBy: []

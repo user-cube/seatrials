@@ -1,0 +1,12 @@
+topic: segmentation-and-network-policy
+question: Which feature stops a normal Pod from being placed on nodes kept for sensitive workloads?
+correct: A taint on those nodes
+wrong:
+  - A label on the Pods
+  - A higher limit of memory
+  - A Service without an address
+explanation:
+  en: Pods without the matching toleration are not placed there. Control also who can add that toleration.
+  pt: Os Pods sem a toleration correspondente não são colocados lá. Controla também quem pode acrescentar essa toleration.
+source: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+reviewedBy: []

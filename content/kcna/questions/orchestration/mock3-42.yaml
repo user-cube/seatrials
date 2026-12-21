@@ -1,0 +1,12 @@
+topic: storage
+question: Which volume type gives a container the keys of a ConfigMap as files?
+correct: configMap
+wrong:
+  - emptyDir
+  - hostPath
+  - nfs
+explanation:
+  en: This type of volume reads a ConfigMap and puts its content in a folder of the container. Each key becomes a file. Secrets can be mounted in the same way.
+  pt: Este tipo de volume lê um ConfigMap e coloca o conteúdo numa pasta do container. Cada chave torna-se um ficheiro. Os Secrets podem ser montados da mesma forma.
+source: https://kubernetes.io/docs/concepts/configuration/configmap/
+reviewedBy: []

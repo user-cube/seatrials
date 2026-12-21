@@ -1,0 +1,12 @@
+topic: controls-and-isolation
+question: What does the principle of least privilege ask for?
+correct: Giving each user and workload only the access they need
+wrong:
+  - Giving new users full access for a short trial period
+  - Sharing one account so that there are fewer to protect
+  - Giving access only to people, never to applications
+explanation:
+  en: With only the access it needs, an account that is stolen does less damage. It applies to people and to workloads.
+  pt: Com apenas o acesso de que precisa, uma conta roubada causa menos estragos. Aplica-se a pessoas e a aplicações.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: networking
+question: Which Service type maps a Service to an external DNS name?
+correct: ExternalName
+wrong:
+  - ClusterIP
+  - NodePort
+  - LoadBalancer
+explanation:
+  en: The cluster DNS answers with a CNAME record that points to the external name. The Service does not forward traffic.
+  pt: O DNS do cluster responde com um registo CNAME que aponta para o nome externo. O Service não encaminha tráfego.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

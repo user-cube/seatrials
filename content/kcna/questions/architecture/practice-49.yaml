@@ -1,0 +1,16 @@
+topic: observability
+question: What is the query language of Prometheus?
+correct: PromQL
+wrong:
+  - SQL
+  - GraphQL
+  - LogQL
+explanation:
+  en: PromQL was made for Prometheus, to select and calculate with time series. LogQL belongs to Grafana Loki.
+  pt: O PromQL foi feito para o Prometheus, para selecionar e calcular com séries temporais. O LogQL é do Grafana Loki.
+whyNot:
+  LogQL:
+    en: It is similar, but it queries logs in Grafana Loki.
+    pt: É parecida, mas consulta logs no Grafana Loki.
+source: https://prometheus.io/docs/prometheus/latest/querying/basics/
+reviewedBy: []

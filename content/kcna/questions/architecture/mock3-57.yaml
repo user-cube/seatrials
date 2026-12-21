@@ -1,0 +1,19 @@
+topic: ecosystem-and-principles
+question: What does the VerticalPodAutoscaler adjust?
+correct: The CPU and memory requests of Pods
+wrong:
+  - The number of replicas of a Deployment
+  - The number of worker nodes in a cluster
+  - The size of the persistent volumes
+explanation:
+  en: It watches how much the Pods really use and adjusts how much they request. It is installed separately and helps when you do not know the right requests.
+  pt: Observa quanto os Pods usam realmente e ajusta quanto pedem. É instalado à parte e ajuda quando não sabes quais são os requests certos.
+whyNot:
+  The number of replicas of a Deployment:
+    en: That is the HorizontalPodAutoscaler.
+    pt: Isso é o HorizontalPodAutoscaler.
+  The number of worker nodes in a cluster:
+    en: That is the Cluster Autoscaler.
+    pt: Isso é o Cluster Autoscaler.
+source: https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/
+reviewedBy: []

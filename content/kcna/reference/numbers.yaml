@@ -1,0 +1,80 @@
+sources:
+  - - Ports and Protocols
+    - https://kubernetes.io/docs/reference/networking/ports-and-protocols/
+  - - Version Skew Policy
+    - https://kubernetes.io/releases/version-skew-policy/
+  - - Deployments
+    - https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+items:
+  - value: "6443"
+    text:
+      en: API server port
+      pt: porta do API server
+  - value: 2379-2380
+    text:
+      en: etcd ports
+      pt: portas do etcd
+  - value: "10250"
+    text:
+      en: kubelet port
+      pt: porta do kubelet
+  - value: 30000-32767
+    text:
+      en: ports for NodePort Services
+      pt: portas dos Services NodePort
+  - value: 30 s
+    text:
+      en: between SIGTERM and SIGKILL
+      pt: entre o SIGTERM e o SIGKILL
+  - value: 5 min
+    text:
+      en: before Pods are evicted from a node that stopped answering
+      pt: até os Pods serem despejados de um nó que deixou de responder
+  - value: 25%
+    text:
+      en: maxSurge and maxUnavailable
+      pt: maxSurge e maxUnavailable
+  - value: "10"
+    text:
+      en: old revisions that a Deployment keeps
+      pt: revisões antigas que um Deployment guarda
+  - value: 1 MiB
+    text:
+      en: maximum size of a ConfigMap or Secret
+      pt: tamanho máximo de um ConfigMap ou Secret
+  - value: 1000m
+    text:
+      en: is 1 CPU, so 250m is a quarter
+      pt: é 1 CPU, por isso 250m é um quarto
+  - value: "3"
+    text:
+      en: minor versions of Kubernetes maintained at the same time
+      pt: versões minor do Kubernetes mantidas em simultâneo
+  - value: ±1
+    text:
+      en: minor version between kubectl and the API server
+      pt: versão minor entre o kubectl e o API server
+  - value: "-3"
+    text:
+      en: "minor versions: how far the kubelet can be behind the API server"
+      pt: "versões minor: quanto o kubelet pode estar atrás do API server"
+  - value: 3 → 1, 5 → 2
+    text:
+      en: etcd members, and how many can fail
+      pt: membros do etcd, e quantos podem falhar
+  - value: "137"
+    text:
+      en: "exit code: ended by SIGKILL, often for lack of memory"
+      pt: "código de saída: terminado por SIGKILL, muitas vezes por falta de memória"
+  - value: "127"
+    text:
+      en: "exit code: command not found"
+      pt: "código de saída: comando não encontrado"
+  - value: ~/.kube/config
+    text:
+      en: kubeconfig file
+      pt: ficheiro kubeconfig
+  - value: /etc/kubernetes/manifests
+    text:
+      en: static Pods, in a kubeadm cluster
+      pt: static Pods, num cluster kubeadm

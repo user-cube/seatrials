@@ -1,0 +1,12 @@
+topic: networking
+question: "A ClusterIP Service has port: 80 and targetPort: 8080. Which port do clients in the cluster use?"
+correct: 80, on the address of the Service
+wrong:
+  - 8080, on the address of the Service
+  - 80, on the address of the node
+  - 8080, on the address of the node
+explanation:
+  en: port is where the Service receives traffic, and targetPort is where the container listens. The client uses 80, and the Service sends the traffic to 8080 in the Pod.
+  pt: port é onde o Service recebe o tráfego, e targetPort é onde o contentor escuta. O cliente usa 80, e o Service envia o tráfego para a 8080 no Pod.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

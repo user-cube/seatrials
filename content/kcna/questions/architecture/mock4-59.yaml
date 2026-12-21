@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: What is the usual role of a maintainer in an open source project?
+correct: To review changes and guide the project
+wrong:
+  - To sell licenses of the project to companies
+  - To write all of the code without outside help
+  - To answer for the bugs of everyone who uses it
+explanation:
+  en: Maintainers decide what is merged, help contributors and set the direction. In CNCF projects, they often come from several companies.
+  pt: Os maintainers decidem o que é integrado, ajudam quem contribui e definem a direção. Nos projetos da CNCF, vêm muitas vezes de várias empresas.
+source: https://contribute.cncf.io/maintainers/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: ecosystem-and-principles
+question: What is the main benefit of horizontal scaling?
+correct: It adds more instances to handle more load
+wrong:
+  - It gives one instance more CPU and memory
+  - It reduces the number of nodes in a cluster
+  - It moves the workload to a newer CPU type
+explanation:
+  en: The load is shared by more replicas, and if one fails the others go on. Horizontal = more replicas. Vertical = more resources for the same replica.
+  pt: A carga é dividida por mais réplicas, e se uma falhar as outras continuam. Horizontal = mais réplicas. Vertical = mais recursos para a mesma réplica.
+source: https://glossary.cncf.io/horizontal-scaling/
+reviewedBy: []

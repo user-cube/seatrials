@@ -1,0 +1,16 @@
+topic: administration
+question: Which command lists the Pods in every namespace?
+correct: kubectl get pods -A
+wrong:
+  - kubectl get pods -n all
+  - kubectl get pods --global
+  - kubectl get all pods
+explanation:
+  en: -A is the short form of --all-namespaces.
+  pt: -A é a forma curta de --all-namespaces.
+whyNot:
+  kubectl get pods -n all:
+    en: It looks for a namespace that is called "all".
+    pt: Procura um namespace chamado "all".
+source: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+reviewedBy: []

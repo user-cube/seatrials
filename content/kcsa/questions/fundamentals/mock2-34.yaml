@@ -1,0 +1,12 @@
+topic: audit-logging
+question: What do you need for the API server to start writing audit events to a file?
+correct: An audit policy and a path for the log
+wrong:
+  - A sidecar container in every Pod
+  - A ClusterRole with the verb audit
+  - The profile RuntimeDefault on every node
+explanation:
+  en: --audit-policy-file says what to record, and --audit-log-path says where. Without a policy, nothing is recorded.
+  pt: O --audit-policy-file diz o que registar, e o --audit-log-path diz onde. Sem uma policy, nada é registado.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: debugging
+question: kubectl apply answers "deployment.apps/web unchanged". What does this mean?
+correct: The manifest has no changes to apply
+wrong:
+  - The manifest has an error and was ignored
+  - The Deployment is paused and cannot change
+  - You do not have permission to change the Deployment
+explanation:
+  en: kubectl compared the file with the object in the cluster and found nothing to update. If you expected a change, check that you saved the file and are using the right one.
+  pt: O kubectl comparou o ficheiro com o objeto no cluster e não encontrou nada para atualizar. Se esperavas uma alteração, confirma que gravaste o ficheiro e que estás a usar o certo.
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/
+reviewedBy: []

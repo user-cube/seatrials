@@ -1,0 +1,12 @@
+topic: storage
+question: Two Pods on the same node use the same ReadWriteOnce volume. Can both write to it?
+correct: Yes, because the limit is one node and not one Pod
+wrong:
+  - No, the second Pod stays Pending until the first one ends
+  - No, the second Pod can only read from the volume
+  - Yes, and Pods on any other node can write to it too
+explanation:
+  en: ReadWriteOnce lets a single node mount the volume for reading and writing, and every Pod on that node can use it. To allow only one Pod in the whole cluster, use ReadWriteOncePod.
+  pt: ReadWriteOnce deixa um único nó montar o volume para ler e escrever, e todos os Pods nesse nó o podem usar. Para permitir um só Pod em todo o cluster, usa ReadWriteOncePod.
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

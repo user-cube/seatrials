@@ -1,0 +1,12 @@
+topic: security
+question: Why should a Role avoid the wildcard * in its resources and verbs?
+correct: It also covers resources that are added later
+wrong:
+  - It makes the Role valid in every namespace
+  - It is not accepted by the API server
+  - It makes RBAC much slower for the cluster
+explanation:
+  en: A wildcard grants access to every type that exists now and in the future, such as new custom resources. Listing what is needed keeps the Role to least privilege.
+  pt: Um wildcard dá acesso a todos os tipos que existem agora e no futuro, como novos recursos personalizados. Indicar o que é preciso mantém a Role no mínimo privilégio.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: storage
+question: What does a PersistentVolumeClaim represent?
+correct: A request for storage made by a user
+wrong:
+  - A physical disk that is attached to a node
+  - A backup copy of a persistent volume
+  - A driver that provides storage to the cluster
+explanation:
+  en: The PVC is the request, and the PV is the storage that satisfies it.
+  pt: O PVC é o pedido e o PV é o armazenamento que satisfaz esse pedido.
+whyNot:
+  A driver that provides storage to the cluster:
+    en: The driver behind a volume is the CSI driver.
+    pt: O driver por trás de um volume é o driver CSI.
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

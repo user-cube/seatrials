@@ -1,0 +1,16 @@
+topic: pod-security
+question: Which are the three Pod Security Standards, from the most open to the strictest?
+correct: Privileged, Baseline, Restricted
+wrong:
+  - Restricted, Baseline, Privileged
+  - Enforce, Audit, Warn
+  - Baseline, Hardened, Restricted
+explanation:
+  en: Privileged has no limits, Baseline blocks known ways to escalate privileges, and Restricted follows the current hardening practices.
+  pt: Privileged não tem limites, Baseline bloqueia formas conhecidas de ganhar privilégios, e Restricted segue as práticas atuais de proteção.
+whyNot:
+  Restricted, Baseline, Privileged:
+    en: These are the right names, but in the opposite order.
+    pt: Os nomes estão certos, mas na ordem contrária.
+source: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+reviewedBy: []

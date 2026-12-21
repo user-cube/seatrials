@@ -1,0 +1,12 @@
+topic: core-concepts
+question: All the containers of a Pod ended with exit code 0, and its restartPolicy is Never. Which phase does the Pod show?
+correct: Succeeded
+wrong:
+  - Failed
+  - Running
+  - Unknown
+explanation:
+  en: Succeeded means every container ended without an error and none will be restarted. kubectl shows this as the status Completed.
+  pt: Succeeded quer dizer que todos os contentores terminaram sem erro e nenhum vai ser reiniciado. O kubectl mostra isto com o estado Completed.
+source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+reviewedBy: []

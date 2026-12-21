@@ -1,0 +1,12 @@
+topic: networking
+question: Which component provides cluster DNS in most Kubernetes clusters?
+correct: CoreDNS
+wrong:
+  - kube-proxy
+  - Envoy
+  - etcd
+explanation:
+  en: CoreDNS resolves Service and Pod names. kube-proxy forwards Service traffic.
+  pt: O CoreDNS resolve os nomes de Services e Pods. O kube-proxy encaminha o tráfego dos Services.
+source: https://kubernetes.io/docs/tasks/administer-cluster/coredns/
+reviewedBy: []

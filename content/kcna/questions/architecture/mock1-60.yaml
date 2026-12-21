@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: What is a Special Interest Group (SIG) in the Kubernetes community?
+correct: A group that is responsible for a specific area of the project
+wrong:
+  - A paid support team for companies that use Kubernetes
+  - A closed committee that approves every pull request made
+  - A certification body that writes the Kubernetes exams
+explanation:
+  en: "Kubernetes is too large for a single team, so each SIG looks after one area. Examples: SIG Network, SIG Node, SIG Docs. Meetings are open to everyone."
+  pt: "O Kubernetes é demasiado grande para uma só equipa, por isso cada SIG cuida de uma área. Exemplos: SIG Network, SIG Node, SIG Docs. As reuniões são abertas a todos."
+source: https://github.com/kubernetes/community/blob/HEAD/governance.md
+reviewedBy: []

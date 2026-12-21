@@ -1,0 +1,12 @@
+topic: pods-and-networking
+question: Which is the safest way to handle Linux capabilities in a container?
+correct: Drop all of them and add only the ones needed
+wrong:
+  - Keep the defaults and add NET_ADMIN for the network
+  - Add all of them and run the process as non-root
+  - Drop only SYS_ADMIN and keep all of the others
+explanation:
+  en: Capabilities split the power of root into parts. Starting from none leaves an attacker with as little as possible.
+  pt: As capabilities dividem o poder do root em partes. Começar do zero deixa o mínimo possível a um atacante.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+reviewedBy: []

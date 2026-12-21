@@ -1,0 +1,12 @@
+topic: persistence-and-privilege-escalation
+question: Which permission is close to full control of a namespace, even with no other?
+correct: Creating Pods
+wrong:
+  - Reading ConfigMaps
+  - Listing Services
+  - Watching events
+explanation:
+  en: A new Pod can use any ServiceAccount and any Secret of the namespace, and without Pod security it can even reach the node.
+  pt: Um Pod novo pode usar qualquer ServiceAccount e qualquer Secret do namespace e, sem segurança de Pods, pode até chegar ao nó.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

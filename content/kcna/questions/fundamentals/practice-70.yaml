@@ -1,0 +1,12 @@
+topic: containerization
+question: Why are image layers useful?
+correct: Unchanged layers are cached and shared between images
+wrong:
+  - Each layer runs in its own isolated container at runtime
+  - Layers encrypt the files of the application on the disk
+  - Layers allow an image to run without a container runtime
+explanation:
+  en: Only changed layers are rebuilt, pushed and pulled.
+  pt: Só as layers alteradas são reconstruídas, enviadas e descarregadas.
+source: https://docs.docker.com/build/cache/
+reviewedBy: []

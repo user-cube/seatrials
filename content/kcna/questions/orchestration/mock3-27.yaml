@@ -1,0 +1,16 @@
+topic: networking
+question: Which address can a client outside the cluster use to reach a NodePort Service?
+correct: The IP of any node, with the node port
+wrong:
+  - The cluster IP of the Service, with its port
+  - The IP of a Pod, with the container port
+  - The DNS name service.namespace.svc only
+explanation:
+  en: A NodePort opens the same port on all the nodes. Every node accepts the traffic, even one that runs no Pod of the Service.
+  pt: Um NodePort abre a mesma porta em todos os nós. Todos os nós aceitam o tráfego, mesmo os que não têm Pods desse Service.
+whyNot:
+  The cluster IP of the Service, with its port:
+    en: It only works from inside the cluster.
+    pt: Só funciona de dentro do cluster.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

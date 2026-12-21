@@ -1,0 +1,16 @@
+topic: pod-security
+question: What does a seccomp profile limit?
+correct: The system calls a process can make
+wrong:
+  - The files a process can open by path
+  - The memory a process can use
+  - The addresses a process can reach
+explanation:
+  en: seccomp filters the calls from the process to the kernel. The profile RuntimeDefault blocks many that applications rarely need.
+  pt: O seccomp filtra as chamadas do processo ao kernel. O perfil RuntimeDefault bloqueia muitas de que as aplicações raramente precisam.
+whyNot:
+  The files a process can open by path:
+    en: That is closer to AppArmor, which works with paths and capabilities.
+    pt: Isso é mais parecido com o AppArmor, que trabalha com caminhos e capabilities.
+source: https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/
+reviewedBy: []

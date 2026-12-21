@@ -1,0 +1,16 @@
+topic: storage
+question: Two containers of the same Pod need to share temporary files. What is the simplest solution?
+correct: An emptyDir volume mounted in both
+wrong:
+  - A PersistentVolume for each container
+  - A Service between the two containers
+  - A ConfigMap that both can write to
+explanation:
+  en: Both containers see the same directory. It is created and deleted with the Pod, which suits temporary files.
+  pt: Os dois containers veem a mesma pasta. É criada e apagada com o Pod, o que serve bem para ficheiros temporários.
+whyNot:
+  A PersistentVolume for each container:
+    en: It would keep the files, but they are temporary and one volume per container is not shared.
+    pt: Guardaria os ficheiros, mas são temporários, e um volume por container não é partilhado.
+source: https://kubernetes.io/docs/concepts/storage/volumes/
+reviewedBy: []

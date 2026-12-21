@@ -1,0 +1,12 @@
+topic: supply-chain-and-registries
+question: Which feature of a registry such as Harbor stops someone from replacing the image behind a tag?
+correct: Immutable tags
+wrong:
+  - Replication between registries
+  - A quota for each project
+  - Garbage collection
+explanation:
+  en: Once a tag is pushed, it cannot be moved to other content. What you tested is what you deploy.
+  pt: Depois de publicada, a tag não pode passar para outro conteúdo. O que testaste é o que vais instalar.
+source: https://goharbor.io/docs/main/working-with-projects/working-with-images/create-tag-immutability-rules/
+reviewedBy: []

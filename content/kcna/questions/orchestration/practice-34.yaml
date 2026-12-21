@@ -1,0 +1,12 @@
+topic: storage
+question: A PVC stays Pending. Which cause is plausible?
+correct: No PV matches it and no provisioner can create one
+wrong:
+  - The Pod that uses it has too many replicas running
+  - The Service in front of the Pod has no endpoints
+  - The container is using more memory than its limit
+explanation:
+  en: A claim stays Pending until there is a volume to bind to. With WaitForFirstConsumer, Pending is also normal until a Pod uses the PVC.
+  pt: Um pedido fica em Pending até haver um volume a que se ligar. Com WaitForFirstConsumer, Pending também é normal até existir um Pod que use o PVC.
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

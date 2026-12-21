@@ -1,0 +1,12 @@
+topic: debugging
+question: Which command lists the earlier revisions of a Deployment?
+correct: kubectl rollout history deployment/web
+wrong:
+  - kubectl get revisions deployment/web
+  - kubectl logs deployment/web --history
+  - kubectl describe history deployment/web
+explanation:
+  en: The Deployment keeps its earlier ReplicaSets, and history lists them as revisions. Add --revision=2 to see the details of one revision.
+  pt: O Deployment guarda os ReplicaSets anteriores, e o history lista-os como revisões. Com --revision=2 vês os detalhes de uma revisão.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_history/
+reviewedBy: []

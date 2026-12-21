@@ -1,0 +1,16 @@
+topic: secrets
+question: In an EncryptionConfiguration, identity is the first provider for Secrets. What happens to new Secrets?
+correct: They are written without encryption
+wrong:
+  - They are encrypted with the key of the user who writes them
+  - They are refused until another provider comes first
+  - They are encrypted with the second provider in the list
+explanation:
+  en: The first provider is the one used to write, and identity does not encrypt.
+  pt: O primeiro provider é o usado para escrever, e o identity não cifra.
+whyNot:
+  They are encrypted with the second provider in the list:
+    en: The others in the list are only used to read what is already stored.
+    pt: Os outros da lista só servem para ler o que já está guardado.
+source: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+reviewedBy: []

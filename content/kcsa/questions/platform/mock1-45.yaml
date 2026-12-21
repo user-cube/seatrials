@@ -1,0 +1,16 @@
+topic: supply-chain-and-registries
+question: What does signing a container image let you verify?
+correct: Who signed it, and that it has not changed since
+wrong:
+  - That it has no known vulnerabilities
+  - That it runs without the user root inside
+  - That it was built from the newest base image
+explanation:
+  en: The signature ties the digest to an identity or key. If the content changes, the signature is no longer valid.
+  pt: A assinatura liga o digest a uma identidade ou chave. Se o conteúdo mudar, a assinatura deixa de ser válida.
+whyNot:
+  That it has no known vulnerabilities:
+    en: A signed image can have vulnerabilities. That is what a scanner finds.
+    pt: Uma imagem assinada pode ter vulnerabilidades. Isso é o que um scanner encontra.
+source: https://docs.sigstore.dev/about/overview/
+reviewedBy: []

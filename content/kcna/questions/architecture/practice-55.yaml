@@ -1,0 +1,12 @@
+topic: ecosystem-and-principles
+question: Which CNCF project provides event-driven autoscaling based on sources such as queues?
+correct: KEDA
+wrong:
+  - Knative Build
+  - Keycloak
+  - Kubeflow
+explanation:
+  en: It reads the source, such as the length of a queue, and adjusts the replicas to the work waiting. KEDA works with the HPA and can scale to zero.
+  pt: Lê a origem, como o tamanho de uma fila, e ajusta as réplicas ao trabalho em espera. O KEDA trabalha com o HPA e permite escalar até zero.
+source: https://github.com/kedacore/keda
+reviewedBy: []

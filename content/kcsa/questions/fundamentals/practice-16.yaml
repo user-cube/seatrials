@@ -1,0 +1,16 @@
+topic: pod-security
+question: What replaced PodSecurityPolicy, which was removed in Kubernetes 1.25?
+correct: Pod Security Admission
+wrong:
+  - NetworkPolicy
+  - PodDisruptionBudget
+  - SecurityContextConstraints
+explanation:
+  en: It is built in and applies the Pod Security Standards. For rules of your own, use a policy engine or a ValidatingAdmissionPolicy.
+  pt: Vem incluído e aplica os Pod Security Standards. Para regras próprias, usa um motor de políticas ou uma ValidatingAdmissionPolicy.
+whyNot:
+  PodDisruptionBudget:
+    en: It is about how many Pods can be down at once, not about security.
+    pt: Trata de quantos Pods podem estar em baixo ao mesmo tempo, não de segurança.
+source: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+reviewedBy: []

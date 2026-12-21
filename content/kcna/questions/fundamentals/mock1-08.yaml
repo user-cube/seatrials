@@ -1,0 +1,16 @@
+topic: core-concepts
+question: What is the purpose of labels and selectors?
+correct: To identify and group objects so other resources can target them
+wrong:
+  - To store long free-text notes about who owns an object
+  - To limit how much CPU the objects in a group can use
+  - To define the order in which objects are created
+explanation:
+  en: Services, ReplicaSets and NetworkPolicies find Pods through labels. Free-form notes belong in annotations.
+  pt: Services, ReplicaSets e NetworkPolicies encontram os Pods através de labels. Notas livres são annotations.
+whyNot:
+  To store long free-text notes about who owns an object:
+    en: That is what annotations are for. Labels are short and used for selection.
+    pt: Para isso existem as annotations. As labels são curtas e servem para selecionar.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+reviewedBy: []

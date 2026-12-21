@@ -1,0 +1,16 @@
+topic: trust-boundaries-and-data
+question: Which of these crosses the boundary between a container and its node?
+correct: A system call to the kernel
+wrong:
+  - A request to another container over localhost
+  - A write to a file in the root filesystem of the container
+  - A read of an environment variable by the application
+explanation:
+  en: The kernel is shared by the node and all its containers. A flaw in it can let a process out of the container.
+  pt: O kernel é partilhado pelo nó e por todos os seus contentores. Uma falha nele pode deixar um processo sair do contentor.
+whyNot:
+  A request to another container over localhost:
+    en: Both containers are in the same Pod, on the same side of the boundary.
+    pt: Os dois contentores estão no mesmo Pod, do mesmo lado da fronteira.
+source: https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/
+reviewedBy: []

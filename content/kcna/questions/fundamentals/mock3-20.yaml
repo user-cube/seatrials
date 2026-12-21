@@ -1,0 +1,12 @@
+topic: scheduling
+question: What happens when a container tries to use more CPU than its limit?
+correct: It is throttled, but keeps running
+wrong:
+  - It is stopped with an OOMKilled error
+  - It is moved to a node with more CPU
+  - It gets a higher limit automatically
+explanation:
+  en: The kernel gives it less CPU time, so it only gets slower. Memory cannot be reduced like that, so going over the memory limit kills the container.
+  pt: O kernel dá-lhe menos tempo de CPU, por isso só fica mais lento. A memória não se pode reduzir assim, por isso ultrapassar o limite de memória termina o container.
+source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+reviewedBy: []

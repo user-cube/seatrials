@@ -1,0 +1,12 @@
+topic: application-delivery
+question: In a typical pipeline, when should the container image be scanned for vulnerabilities?
+correct: Before it is deployed, as a step of the pipeline
+wrong:
+  - Only after users have reported a security problem
+  - Only once a year, as a part of the external audit
+  - Never, because the base images are always secure
+explanation:
+  en: This way, an image with a serious flaw does not reach the cluster. Scan again later too, since new vulnerabilities are found in old images.
+  pt: Assim, uma imagem com uma falha grave não chega ao cluster. Convém repetir o scan mais tarde, porque surgem vulnerabilidades novas em imagens antigas.
+source: https://kubernetes.io/docs/concepts/security/cloud-native-security/
+reviewedBy: []

@@ -1,0 +1,58 @@
+sources:
+  - - Pod Security Standards
+    - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  - - Using RBAC Authorization
+    - https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  - - Admission Webhooks
+    - https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/
+items:
+  - sign: violates PodSecurity
+    run: kubectl get ns <namespace> --show-labels
+    text:
+      en: The Pod breaks the level set in the namespace. The message says which fields to change.
+      pt: O Pod não cumpre o nível definido no namespace. A mensagem diz que campos tens de mudar.
+  - sign: Error from server (Forbidden)
+    run: kubectl auth can-i --list -n <namespace>
+    text:
+      en: You are authenticated, but have no permission. A Role or a binding is missing.
+      pt: Estás autenticado, mas não tens permissão. Falta uma Role ou um binding.
+  - sign: You must be logged in to the server
+    run: kubectl auth whoami
+    text:
+      en: "Authentication failed: the credentials are wrong, missing or expired."
+      pt: "A autenticação falhou: as credenciais estão erradas, em falta ou expiradas."
+  - sign: container has runAsNonRoot and image will run as root
+    run: kubectl describe pod <pod>
+    text:
+      en: The image uses root. Set runAsUser, or change the user in the image.
+      pt: A imagem usa root. Define runAsUser, ou muda o utilizador na imagem.
+  - sign: Read-only file system
+    run: kubectl logs <pod>
+    text:
+      en: The application writes to the root filesystem. Mount an emptyDir in that folder.
+      pt: A aplicação escreve no sistema de ficheiros raiz. Monta um emptyDir nessa pasta.
+  - sign: failed calling webhook
+    run: kubectl get validatingwebhookconfigurations,mutatingwebhookconfigurations
+    text:
+      en: An admission webhook does not answer, and its failurePolicy is Fail.
+      pt: Um webhook de admission não responde, e a sua failurePolicy é Fail.
+  - sign: exceeded quota
+    run: kubectl describe resourcequota -n <namespace>
+    text:
+      en: The namespace reached its total. Ask for less, or raise the quota.
+      pt: O namespace chegou ao seu total. Pede menos, ou aumenta a quota.
+  - sign: "x509: certificate signed by unknown authority"
+    run: kubectl config view --minify
+    text:
+      en: "The client does not know the authority that signed the certificate. Do not turn off the check: use the right CA."
+      pt: "O cliente não conhece a autoridade que assinou o certificado. Não desligues a verificação: usa a CA certa."
+  - sign: "x509: certificate has expired"
+    run: kubeadm certs check-expiration
+    text:
+      en: Renew it. In kubeadm clusters, this command shows the dates of each one.
+      pt: Renova-o. Em clusters kubeadm, este comando mostra as datas de cada um.
+  - sign: Connection times out between Pods
+    run: kubectl get networkpolicy -A
+    text:
+      en: A NetworkPolicy may be blocking it. If only the names fail, DNS is missing in the egress rules.
+      pt: Uma NetworkPolicy pode estar a bloquear. Se só falham os nomes, falta o DNS nas regras de egress.

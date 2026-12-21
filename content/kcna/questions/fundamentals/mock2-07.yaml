@@ -1,0 +1,16 @@
+topic: core-concepts
+question: Which probe decides whether a Pod should receive traffic from a Service?
+correct: Readiness probe
+wrong:
+  - Liveness probe
+  - Startup probe
+  - Health probe
+explanation:
+  en: "Readiness fails: the Pod is removed from the endpoints. Liveness fails: the container is restarted."
+  pt: "Readiness falha: o Pod sai dos endpoints. Liveness falha: o container é reiniciado."
+whyNot:
+  Startup probe:
+    en: It runs first and only confirms that the app has started.
+    pt: Corre primeiro e só confirma que a aplicação arrancou.
+source: https://kubernetes.io/docs/concepts/workloads/pods/probes/
+reviewedBy: []

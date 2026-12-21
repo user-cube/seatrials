@@ -1,0 +1,12 @@
+topic: core-concepts
+question: Which component runs on each node and makes sure the containers described in PodSpecs are running and healthy?
+correct: kubelet
+wrong:
+  - kube-proxy
+  - kube-scheduler
+  - etcd
+explanation:
+  en: "The kubelet is the agent of each node: it receives the PodSpecs, asks the runtime to start the containers and restarts those that fail. kube-proxy handles Service networking."
+  pt: "O kubelet é o agente de cada nó: recebe os PodSpecs, pede ao runtime que arranque os containers e reinicia os que falham. O kube-proxy trata da rede dos Services."
+source: https://kubernetes.io/docs/concepts/architecture/
+reviewedBy: []

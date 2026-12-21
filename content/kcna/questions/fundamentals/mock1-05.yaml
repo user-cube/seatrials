@@ -1,0 +1,16 @@
+topic: core-concepts
+question: You need exactly one log collector Pod running on every node, including nodes added later. Which resource do you use?
+correct: DaemonSet
+wrong:
+  - Deployment with many replicas
+  - StatefulSet
+  - CronJob
+explanation:
+  en: A DaemonSet keeps one copy of the Pod on every eligible node, including new ones.
+  pt: O DaemonSet garante uma cópia do Pod em cada nó elegível, incluindo nós novos.
+whyNot:
+  Deployment with many replicas:
+    en: Replicas are not tied to nodes, so one node could get two and another none.
+    pt: "As réplicas não estão ligadas aos nós: um nó pode ficar com duas e outro com nenhuma."
+source: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+reviewedBy: []

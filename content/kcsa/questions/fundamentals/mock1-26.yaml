@@ -1,0 +1,16 @@
+topic: authentication-and-authorization
+question: How does Kubernetes manage the accounts of people?
+correct: It does not have user objects and relies on an external source
+wrong:
+  - It stores each person as a User object in the kube-system namespace
+  - It creates a ServiceAccount for each person who uses kubectl
+  - It reads the list of people from the operating system of the nodes
+explanation:
+  en: People come from outside, for example from certificates or an OpenID Connect provider. Only ServiceAccounts are objects in the API.
+  pt: As pessoas vêm de fora, por exemplo de certificados ou de um fornecedor OpenID Connect. Só as ServiceAccounts são objetos da API.
+whyNot:
+  It creates a ServiceAccount for each person who uses kubectl:
+    en: ServiceAccounts are for workloads, not for people.
+    pt: As ServiceAccounts são para aplicações, não para pessoas.
+source: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+reviewedBy: []

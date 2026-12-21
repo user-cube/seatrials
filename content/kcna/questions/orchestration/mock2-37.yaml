@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: A container was terminated with the reason OOMKilled. What happened?
+correct: It used more memory than its limit allowed
+wrong:
+  - It used more CPU than its limit allowed
+  - It ran out of space in its persistent volume
+  - It failed its readiness probe too many times
+explanation:
+  en: OOM stands for out of memory. Going over the memory limit kills the container. Going over the CPU limit only causes throttling.
+  pt: OOM significa out of memory (sem memória). Passar o limite de memória mata o container. Passar o de CPU só provoca throttling.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/
+reviewedBy: []

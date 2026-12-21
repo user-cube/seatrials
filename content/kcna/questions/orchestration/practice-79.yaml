@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: A Pod stays Pending with the event "node(s) had untolerated taint". What fixes it?
+correct: Adding a toleration, or removing the taint
+wrong:
+  - Increasing the memory limit of the Pod
+  - Changing the tag of the container image
+  - Restarting the CoreDNS Pods in the cluster
+explanation:
+  en: With a toleration the Pod accepts the taint, and without the taint it does not need one. The nodes have room, but their taints repel this Pod.
+  pt: Com uma toleration o Pod aceita a taint, e sem a taint não precisa dela. Os nós têm espaço, mas as taints deles repelem este Pod.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+reviewedBy: []

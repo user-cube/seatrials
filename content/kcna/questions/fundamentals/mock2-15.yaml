@@ -1,0 +1,12 @@
+topic: administration
+question: In which API group and version does the Deployment resource exist?
+correct: apps/v1
+wrong:
+  - v1
+  - batch/v1
+  - extensions/v1
+explanation:
+  en: Workload resources such as Deployment, StatefulSet and DaemonSet are in the apps group, in version v1. On its own, v1 means the core group (Pod, Service, ConfigMap). batch/v1 holds Job and CronJob.
+  pt: Os recursos de workload, como Deployment, StatefulSet e DaemonSet, estão no grupo apps, na versão v1. Sozinho, v1 é o grupo core (Pod, Service, ConfigMap). batch/v1 tem Job e CronJob.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: security
+question: A NetworkPolicy must allow traffic only from the Pods in the namespace monitoring. What do you use in its rule?
+correct: A namespaceSelector that matches that namespace
+wrong:
+  - A podSelector with the name monitoring
+  - An ipBlock with the IP range of the nodes
+  - A Service of type ClusterIP named monitoring
+explanation:
+  en: "A namespaceSelector chooses namespaces by their labels, such as kubernetes.io/metadata.name: monitoring. A podSelector alone only looks at Pods in the namespace of the policy."
+  pt: "Um namespaceSelector escolhe namespaces pelas suas labels, como kubernetes.io/metadata.name: monitoring. Um podSelector sozinho só olha para os Pods do namespace da policy."
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

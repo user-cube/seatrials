@@ -1,0 +1,33 @@
+summary:
+  en: Who can do what in the cluster. A Role lists what can be done, and a binding says who can do it.
+  pt: Quem pode fazer o quê no cluster. Um Role lista o que se pode fazer, e um binding diz quem o pode fazer.
+concepts:
+  - term:
+      en: Role and ClusterRole
+      pt: Role e ClusterRole
+    text:
+      en: A Role works in one namespace. A ClusterRole works in all of them, or on objects without a namespace, such as nodes.
+      pt: Um Role vale num namespace. Um ClusterRole vale em todos, ou em objetos sem namespace, como os nós.
+  - term:
+      en: RoleBinding and ClusterRoleBinding
+      pt: RoleBinding e ClusterRoleBinding
+    text:
+      en: A RoleBinding gives a Role or a ClusterRole in one namespace. A ClusterRoleBinding gives a ClusterRole in the whole cluster.
+      pt: Um RoleBinding dá um Role ou um ClusterRole num namespace. Um ClusterRoleBinding dá um ClusterRole no cluster inteiro.
+  - term:
+      en: Subjects
+      pt: Subjects
+    text:
+      en: A user, a group or a ServiceAccount. A ServiceAccount is written as system:serviceaccount:<namespace>:<name>.
+      pt: Um utilizador, um grupo ou uma ServiceAccount. Uma ServiceAccount escreve-se system:serviceaccount:<namespace>:<nome>.
+  - term:
+      en: Only allow
+      pt: Só permitir
+    text:
+      en: RBAC has no rules that deny. Whatever no rule allows is refused.
+      pt: O RBAC não tem regras que neguem. O que nenhuma regra permite é recusado.
+exam:
+  - en: kubectl create role, rolebinding, clusterrole and clusterrolebinding write the object for you. Faster than YAML.
+    pt: kubectl create role, rolebinding, clusterrole e clusterrolebinding escrevem o objeto por ti. Mais rápido do que YAML.
+  - en: Confirm the result with kubectl auth can-i <verb> <resource> --as=<subject>.
+    pt: Confirma o resultado com kubectl auth can-i <verbo> <recurso> --as=<subject>.

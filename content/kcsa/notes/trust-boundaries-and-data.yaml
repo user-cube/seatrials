@@ -1,0 +1,27 @@
+summary:
+  en: A threat model starts with how data moves and where the level of trust changes. Those places are the trust boundaries.
+  pt: Um threat model começa por ver como passam os dados e onde muda o nível de confiança. Esses sítios são as fronteiras de confiança.
+concepts:
+  - term:
+      en: Trust boundary
+      pt: Fronteira de confiança
+    text:
+      en: "For example: internet and cluster, user and API server, control plane and node, container and node."
+      pt: "Por exemplo: internet e cluster, utilizador e API server, control plane e nó, contentor e nó."
+  - term:
+      en: Data flow
+      pt: Fluxo de dados
+    text:
+      en: A drawing of the users, processes and stores, and of what passes between them.
+      pt: Um desenho dos utilizadores, processos e armazenamentos, e do que passa entre eles.
+  - term:
+      en: Sensitive data
+      pt: Dados sensíveis
+    text:
+      en: "In a cluster: Secrets, tokens, etcd and its copies, certificates and what is in the volumes."
+      pt: "Num cluster: Secrets, tokens, etcd e as suas cópias, certificados e o que está nos volumes."
+exam:
+  - en: "Think of three actors: from outside, a compromised container, and a user with valid credentials."
+    pt: "Pensa em três atores: alguém de fora, um contentor comprometido e um utilizador com credenciais válidas."
+  - en: A compromised node exposes the Secrets of the Pods that run on it.
+    pt: Um nó comprometido expõe os Secrets dos Pods que lá correm.

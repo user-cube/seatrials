@@ -1,0 +1,12 @@
+topic: observability
+question: An alert says that errors increased. Which type of data usually holds the exact error message?
+correct: Logs
+wrong:
+  - Metrics
+  - Dashboards
+  - Service level objectives
+explanation:
+  en: A log is a record of one event, with its time and details, so it can hold the full message. Metrics tell you that something changed and how much, but not the text of each error.
+  pt: Um log é o registo de um evento, com a hora e os detalhes, por isso pode ter a mensagem completa. As métricas dizem que algo mudou e quanto, mas não o texto de cada erro.
+source: https://opentelemetry.io/docs/concepts/signals/logs/
+reviewedBy: []

@@ -1,0 +1,27 @@
+summary:
+  en: A threat modeling framework gives you a method to find what can go wrong, instead of depending on imagination.
+  pt: Uma framework de threat modeling dá-te um método para encontrar o que pode correr mal, em vez de depender da imaginação.
+concepts:
+  - term:
+      en: STRIDE
+      pt: STRIDE
+    text:
+      en: "Six types of threat: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege."
+      pt: "Seis tipos de ameaça: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service e Elevation of privilege."
+  - term:
+      en: MITRE ATT&CK
+      pt: MITRE ATT&CK
+    text:
+      en: What real attackers do. The tactic is the goal, and the technique is how. It has a matrix for containers.
+      pt: O que os atacantes reais fazem. A tática é o objetivo, e a técnica é a forma. Tem uma matriz para contentores.
+  - term:
+      en: When
+      pt: Quando
+    text:
+      en: From the design, and again when the system changes.
+      pt: Desde o desenho, e outra vez quando o sistema muda.
+exam:
+  - en: "Each STRIDE letter has an answer: authentication for S, integrity for T, audit for R, encryption for I, limits for D and least privilege for E."
+    pt: "Cada letra do STRIDE tem uma resposta: autenticação para S, integridade para T, auditoria para R, cifra para I, limites para D e privilégio mínimo para E."
+  - en: STRIDE classifies threats while you design. ATT&CK describes attacks that have been seen.
+    pt: O STRIDE classifica ameaças enquanto desenhas. O ATT&CK descreve ataques já observados.

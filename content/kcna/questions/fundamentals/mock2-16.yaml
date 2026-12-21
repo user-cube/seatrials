@@ -1,0 +1,12 @@
+topic: administration
+question: What can a mutating admission webhook do that a validating one cannot?
+correct: Modify the object in the request
+wrong:
+  - Reject the request with an error
+  - Read the object in the request
+  - Run before the object is persisted
+explanation:
+  en: Both can reject. Only the mutating one changes the request, for example to inject a sidecar.
+  pt: Ambos podem rejeitar. Só o mutating altera o pedido, por exemplo para injetar um sidecar.
+source: https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/
+reviewedBy: []

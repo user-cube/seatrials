@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: kubectl logs answers that the container "is waiting to start". What does it mean?
+correct: The container has not started yet, so it has no logs
+wrong:
+  - The container started, but its logs were deleted when it stopped
+  - You do not have permission to read the logs
+  - The logs are too large to show at once
+explanation:
+  en: There are no logs before the process runs. Use kubectl describe pod to see why it is waiting, such as an image pull or a missing ConfigMap.
+  pt: Não há logs antes de o processo correr. Usa kubectl describe pod para ver porque está à espera, por exemplo uma imagem a descarregar ou um ConfigMap em falta.
+source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
+reviewedBy: []

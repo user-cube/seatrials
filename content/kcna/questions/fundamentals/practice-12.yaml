@@ -1,0 +1,12 @@
+topic: administration
+question: Why should a production etcd cluster have an odd number of members?
+correct: It gives the best failure tolerance for the members used
+wrong:
+  - It lets each member store a different part of the data
+  - It allows writes to continue without any quorum at all
+  - It is needed for the members to use different versions
+explanation:
+  en: etcd needs a majority of members to work, and one more member to reach an even number does not help. With 3 members you tolerate 1 failure. With 4 you still tolerate only 1.
+  pt: O etcd precisa da maioria dos membros para funcionar, e mais um membro para chegar a um número par não ajuda. Com 3 membros toleras 1 falha. Com 4 continuas a tolerar só 1.
+source: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
+reviewedBy: []

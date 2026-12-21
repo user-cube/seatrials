@@ -1,0 +1,27 @@
+summary:
+  en: Segmentation keeps workloads apart, so that a problem in one does not reach the others. Namespaces organize, and NetworkPolicies isolate the network.
+  pt: A segmentação separa as aplicações, para que um problema numa não chegue às outras. Os namespaces organizam, e as NetworkPolicies isolam a rede.
+concepts:
+  - term:
+      en: Default
+      pt: Por omissão
+    text:
+      en: All Pods can talk to all Pods. A Pod is only isolated when a policy selects it.
+      pt: Todos os Pods podem falar com todos. Um Pod só fica isolado quando uma policy o seleciona.
+  - term:
+      en: Deny by default
+      pt: Negar por omissão
+    text:
+      en: An empty podSelector and no rules. Then add policies that allow what is needed.
+      pt: Um podSelector vazio e sem regras. Depois junta policies que permitam o que é preciso.
+  - term:
+      en: Multi-tenancy
+      pt: Multi-tenancy
+    text:
+      en: Teams that trust each other can share a cluster with namespaces, RBAC, quotas and policies. For the others, use separate clusters or virtual control planes.
+      pt: Equipas que confiam umas nas outras podem partilhar um cluster com namespaces, RBAC, quotas e policies. Para as outras, usa clusters separados ou control planes virtuais.
+exam:
+  - en: Policies add up. There is no order and no rule to deny.
+    pt: As policies somam-se. Não há ordem nem regras para negar.
+  - en: If you block egress, remember to allow DNS.
+    pt: Se bloqueares o egress, lembra-te de permitir o DNS.

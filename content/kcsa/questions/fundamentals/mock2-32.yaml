@@ -1,0 +1,16 @@
+topic: audit-logging
+question: In an audit policy, which rule applies to a request?
+correct: The first one that matches
+wrong:
+  - The last one that matches
+  - The strictest one that matches
+  - All that match, added together
+explanation:
+  en: The rules are read in order and the first match decides the level. Put the specific rules before the general ones.
+  pt: As regras são lidas por ordem e a primeira que corresponde decide o nível. Põe as regras específicas antes das gerais.
+whyNot:
+  All that match, added together:
+    en: That is how RBAC and NetworkPolicies work, not the audit policy.
+    pt: É assim que funcionam o RBAC e as NetworkPolicies, não a audit policy.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

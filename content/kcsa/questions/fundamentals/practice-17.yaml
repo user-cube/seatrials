@@ -1,0 +1,12 @@
+topic: authentication-and-authorization
+question: Which command tells you if a ServiceAccount can list Secrets?
+correct: kubectl auth can-i list secrets --as=system:serviceaccount:dev:app
+wrong:
+  - kubectl get secrets --serviceaccount=dev:app --dry-run=server
+  - kubectl describe serviceaccount app --namespace=dev --permissions
+  - kubectl auth reconcile secrets --as=system:serviceaccount:dev:app
+explanation:
+  en: can-i asks the API server if an action is allowed, and --as asks it for another identity.
+  pt: O can-i pergunta ao API server se uma ação é permitida, e o --as pergunta em nome de outra identidade.
+source: https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+reviewedBy: []

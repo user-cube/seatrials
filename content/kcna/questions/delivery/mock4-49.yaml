@@ -1,0 +1,12 @@
+topic: application-delivery
+question: What does a team gain by keeping its Kubernetes manifests in version control?
+correct: A history of changes that it can review and revert
+wrong:
+  - Manifests that no longer need to be applied to the cluster
+  - A backup of the data that the applications store
+  - Pods that use less memory while they are running
+explanation:
+  en: Each change has an author, a date and a reason, and others can review it first. If something goes wrong, you can return to an earlier version of the files.
+  pt: Cada alteração tem um autor, uma data e um motivo, e outras pessoas podem revê-la primeiro. Se algo correr mal, podes voltar a uma versão anterior dos ficheiros.
+source: https://kubernetes.io/docs/concepts/configuration/overview/
+reviewedBy: []

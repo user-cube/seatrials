@@ -1,0 +1,12 @@
+topic: nodes-and-runtime
+question: What does the NodeRestriction admission plugin limit?
+correct: What a kubelet can change through the API
+wrong:
+  - How many Pods a node can run at once
+  - Which users can log in to the nodes
+  - Which images a node is able to pull
+explanation:
+  en: A kubelet can only change its own Node object and the Pods bound to it. A compromised node cannot easily act on the others.
+  pt: Um kubelet só pode alterar o seu próprio objeto Node e os Pods que lhe foram atribuídos. Um nó comprometido não consegue atuar facilmente sobre os outros.
+source: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+reviewedBy: []

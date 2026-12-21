@@ -1,0 +1,12 @@
+topic: networking
+question: Two Ingress controllers run in one cluster. How do you choose which one handles an Ingress?
+correct: With ingressClassName
+wrong:
+  - With a nodeSelector
+  - With a targetPort
+  - With an ExternalName
+explanation:
+  en: The field names the class of the Ingress, and each controller handles only its own class. An IngressClass names the controller. One of them can be marked as the default.
+  pt: O campo indica a classe do Ingress, e cada controller trata só da sua classe. Uma IngressClass indica o controller. Uma delas pode ser marcada como predefinida.
+source: https://kubernetes.io/docs/concepts/services-networking/ingress/
+reviewedBy: []

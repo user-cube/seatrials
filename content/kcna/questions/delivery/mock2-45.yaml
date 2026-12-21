@@ -1,0 +1,19 @@
+topic: application-delivery
+question: What happens in a blue/green deployment?
+correct: Two environments exist and traffic switches from one to the other
+wrong:
+  - Pods are replaced a few at a time within one single environment
+  - A small percentage of the users receives the new version first
+  - The old version is stopped completely before the new one starts
+explanation:
+  en: Blue is the current version and green is the new one. When green is ready, the traffic moves to it. It allows a fast rollback, at the cost of double the resources during the switch.
+  pt: Blue é a versão atual e green é a nova. Quando a green está pronta, o tráfego passa para ela. Permite voltar atrás depressa, à custa do dobro dos recursos durante a troca.
+whyNot:
+  Pods are replaced a few at a time within one single environment:
+    en: That is a rolling update.
+    pt: Isso é um rolling update.
+  A small percentage of the users receives the new version first:
+    en: That is a canary deployment.
+    pt: Isso é um deployment canary.
+source: https://glossary.cncf.io/blue-green-deployment/
+reviewedBy: []

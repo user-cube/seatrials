@@ -1,0 +1,16 @@
+topic: cloud-and-infrastructure
+question: How should access from the internet to the Kubernetes API server be handled?
+correct: Allow it only from the addresses that need it
+wrong:
+  - Open it, because the API server uses TLS
+  - Change the port to one that is hard to guess
+  - Allow it only for requests that read data
+explanation:
+  en: Fewer addresses that can reach the API server means fewer chances to attack it. The best is to not expose it to the internet at all.
+  pt: Quantos menos endereços chegarem ao API server, menos hipóteses há de o atacar. O melhor é nem o expor à internet.
+whyNot:
+  Open it, because the API server uses TLS:
+    en: TLS protects the traffic, but anyone could still try stolen credentials or attack a flaw.
+    pt: O TLS protege o tráfego, mas qualquer pessoa podia tentar credenciais roubadas ou atacar uma falha.
+source: https://kubernetes.io/docs/concepts/security/security-checklist/
+reviewedBy: []

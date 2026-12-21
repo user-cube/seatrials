@@ -1,0 +1,12 @@
+topic: application-delivery
+question: What does Infrastructure as Code mean?
+correct: Infrastructure is defined in versioned files and created by tools
+wrong:
+  - Infrastructure is documented in a wiki and created by hand
+  - Applications contain the drivers for the hardware they run on
+  - Servers are managed by scripts that nobody is allowed to change
+explanation:
+  en: "The files say what should exist, and the tool creates it the same way every time. Examples: Terraform, OpenTofu and Crossplane."
+  pt: "Os ficheiros dizem o que deve existir, e a ferramenta cria-o sempre da mesma forma. Exemplos: Terraform, OpenTofu e Crossplane."
+source: https://glossary.cncf.io/infrastructure-as-code/
+reviewedBy: []

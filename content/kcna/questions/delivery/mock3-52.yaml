@@ -1,0 +1,12 @@
+topic: debugging
+question: Your app works locally but fails in the cluster with "connection refused" to localhost:5432. Why?
+correct: The database is not in the same Pod as the app
+wrong:
+  - The image of the app was built without any layers
+  - The Deployment has too many revisions in history
+  - The cluster does not support TCP connections
+explanation:
+  en: Inside a Pod, localhost is the Pod itself. Use the name of the database Service.
+  pt: Dentro de um Pod, localhost é o próprio Pod. Usa o nome do Service da base de dados.
+source: https://kubernetes.io/docs/concepts/workloads/pods/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: storage
+question: What does the Container Storage Interface (CSI) provide?
+correct: A standard way for storage vendors to plug into Kubernetes
+wrong:
+  - A distributed file system that is built into every cluster
+  - A command line tool for copying files into container images
+  - A policy language that controls who can read from a volume
+explanation:
+  en: Kubernetes talks to every driver in the same way, so each vendor only has to write its own. With CSI, drivers evolve outside the Kubernetes code base.
+  pt: O Kubernetes fala com todos os drivers da mesma forma, por isso cada fabricante só tem de escrever o seu. Com a CSI os drivers evoluem fora do código do Kubernetes.
+source: https://kubernetes.io/docs/concepts/storage/volumes/
+reviewedBy: []

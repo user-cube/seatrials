@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: A Pod stays Pending with the event "pod has unbound immediate PersistentVolumeClaims". What do you check?
+correct: The claim, and whether a volume can be bound to it
+wrong:
+  - The image tag, and whether it exists in the registry
+  - The readiness probe, and its timeout
+  - The Service selector, and the Pod labels
+explanation:
+  en: "The Pod waits for its claim. Look at the claim with kubectl describe pvc: maybe no volume matches, or the StorageClass cannot create one."
+  pt: "O Pod espera pelo seu claim. Vê o claim com kubectl describe pvc: talvez nenhum volume sirva, ou a StorageClass não consiga criar um."
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

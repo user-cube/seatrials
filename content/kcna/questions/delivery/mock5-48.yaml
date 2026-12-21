@@ -1,0 +1,12 @@
+topic: application-delivery
+question: Why should Secrets not be stored as plain manifests in a GitOps repository?
+correct: Anyone who can read the repository can read them
+wrong:
+  - Git cannot store files that contain base64
+  - The GitOps agent is not allowed to apply Secret objects from Git
+  - The cluster rejects Secrets that come from Git
+explanation:
+  en: A Secret manifest only has base64, which anyone can decode. Encrypt the values before you commit them, or keep them in an external secret store that the cluster reads.
+  pt: Um manifesto de Secret só tem base64, que qualquer pessoa consegue descodificar. Cifra os valores antes do commit, ou guarda-os num cofre externo que o cluster lê.
+source: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+reviewedBy: []

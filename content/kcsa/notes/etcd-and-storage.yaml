@@ -1,0 +1,27 @@
+summary:
+  en: etcd has the whole state of the cluster, Secrets included. Whoever can write to it controls the cluster.
+  pt: O etcd tem todo o estado do cluster, incluindo os Secrets. Quem lhe puder escrever controla o cluster.
+concepts:
+  - term:
+      en: Access to etcd
+      pt: Acesso ao etcd
+    text:
+      en: Only the API server, with certificates on both sides. Port 2379 is for clients and 2380 for the members.
+      pt: Só o API server, com certificados dos dois lados. A porta 2379 é para clientes e a 2380 para os membros.
+  - term:
+      en: Backups
+      pt: Cópias de segurança
+    text:
+      en: A copy of etcd is as sensitive as etcd. Encrypt it and limit who can open it.
+      pt: Uma cópia do etcd é tão sensível como o etcd. Cifra-a e limita quem a pode abrir.
+  - term:
+      en: hostPath
+      pt: hostPath
+    text:
+      en: Mounts a folder of the node in a Pod. It can be a way out of the container, so forbid it for normal workloads.
+      pt: Monta uma pasta do nó num Pod. Pode ser uma saída do contentor, por isso proíbe-o para aplicações normais.
+exam:
+  - en: Going directly to etcd goes around RBAC, admission and the audit log.
+    pt: Ir diretamente ao etcd contorna o RBAC, o admission e o audit log.
+  - en: Retain keeps the data of a volume after the claim is deleted. Delete removes it.
+    pt: Retain mantém os dados de um volume depois de o claim ser apagado. Delete remove-os.

@@ -1,0 +1,12 @@
+topic: debugging
+question: You push a new image with the same tag, but new Pods still run the old code. What is a likely cause?
+correct: The node reuses the image it already has
+wrong:
+  - The registry only accepts one image per day
+  - The Service still points to the old image
+  - The scheduler keeps a copy of the old code
+explanation:
+  en: "With imagePullPolicy: IfNotPresent, a node that has an image with that tag does not download it again. Use a new tag for each version, so this cannot happen."
+  pt: "Com imagePullPolicy: IfNotPresent, um nó que já tem uma imagem com essa tag não a descarrega outra vez. Usa uma tag nova para cada versão, para que isto não possa acontecer."
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

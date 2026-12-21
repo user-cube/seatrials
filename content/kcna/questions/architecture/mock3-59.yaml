@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: What must new contributors usually sign before their code is merged into Kubernetes?
+correct: The CNCF Contributor License Agreement
+wrong:
+  - An employment contract with the CNCF
+  - A support agreement with a cloud vendor
+  - The exam agreement of the CKA program
+explanation:
+  en: With it you confirm that you have the right to contribute the code. It covers the rights to the contribution. A bot checks it on the pull request.
+  pt: Com ele confirmas que tens o direito de contribuir com o código. Trata dos direitos sobre a contribuição. Um bot verifica-o no pull request.
+source: https://github.com/kubernetes/community/blob/HEAD/CLA.md
+reviewedBy: []

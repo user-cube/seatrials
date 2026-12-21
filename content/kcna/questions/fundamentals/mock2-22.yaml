@@ -1,0 +1,16 @@
+topic: containerization
+question: Which of these is a container runtime that implements the CRI?
+correct: containerd
+wrong:
+  - Docker Compose
+  - Helm
+  - Podman Desktop
+explanation:
+  en: The kubelet sends its requests through the CRI, and containerd answers them and runs the containers. containerd and CRI-O are the most used. dockershim was removed in Kubernetes 1.24.
+  pt: O kubelet faz os pedidos através da CRI, e o containerd responde e corre os containers. containerd e CRI-O são os mais usados. O dockershim foi removido no Kubernetes 1.24.
+whyNot:
+  Docker Compose:
+    en: It starts several containers on one machine and does not implement the CRI.
+    pt: Arranca vários containers numa máquina e não implementa a CRI.
+source: https://kubernetes.io/docs/setup/production-environment/container-runtimes/
+reviewedBy: []

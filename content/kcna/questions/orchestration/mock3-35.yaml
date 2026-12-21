@@ -1,0 +1,12 @@
+topic: security
+question: What does a seccomp profile restrict?
+correct: The system calls a container can make
+wrong:
+  - The images that a node is able to pull
+  - The users who can log in to a cluster
+  - The Pods that can reach a given Service
+explanation:
+  en: seccomp is a feature of the Linux kernel that filters system calls. The RuntimeDefault profile blocks many rarely needed and risky calls.
+  pt: O seccomp é uma funcionalidade do kernel Linux que filtra chamadas ao sistema. O perfil RuntimeDefault bloqueia muitas chamadas arriscadas e raramente necessárias.
+source: https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/
+reviewedBy: []

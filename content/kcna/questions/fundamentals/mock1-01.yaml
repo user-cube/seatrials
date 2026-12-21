@@ -1,0 +1,16 @@
+topic: core-concepts
+question: Which control plane component is the only one that reads from and writes to etcd directly?
+correct: kube-apiserver
+wrong:
+  - kube-scheduler
+  - kube-controller-manager
+  - kubelet
+explanation:
+  en: The API server is the only way in to the cluster state, so it can check and authorize every change. All other components talk to the kube-apiserver and never to etcd directly.
+  pt: O API server é a única porta de entrada para o estado do cluster, por isso pode validar e autorizar cada alteração. Todos os outros componentes falam com o kube-apiserver, nunca com o etcd diretamente.
+whyNot:
+  kube-controller-manager:
+    en: It changes cluster state too, but always through the kube-apiserver.
+    pt: Também altera o estado do cluster, mas sempre através do kube-apiserver.
+source: https://kubernetes.io/docs/concepts/architecture/
+reviewedBy: []

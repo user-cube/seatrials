@@ -1,0 +1,12 @@
+topic: debugging
+question: Which command shows the full live definition of a Pod, including its status?
+correct: kubectl get pod web -o yaml
+wrong:
+  - kubectl explain pod web -o yaml
+  - kubectl logs pod/web -o yaml
+  - kubectl create pod web -o yaml
+explanation:
+  en: -o yaml prints the whole object as it is in the API server, with spec and status. It includes defaults and changes made by admission webhooks.
+  pt: O -o yaml mostra o objeto completo tal como está no API server, com spec e status. Inclui os valores por omissão e as alterações feitas por admission webhooks.
+source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+reviewedBy: []

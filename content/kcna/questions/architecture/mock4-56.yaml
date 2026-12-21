@@ -1,0 +1,16 @@
+topic: observability
+question: Which Prometheus metric type fits the number of requests in progress right now?
+correct: Gauge
+wrong:
+  - Counter
+  - Histogram
+  - Summary
+explanation:
+  en: A gauge is a value that can go up and down, like the requests in progress, the temperature or the memory in use.
+  pt: Um gauge é um valor que pode subir e descer, como os pedidos em curso, a temperatura ou a memória em uso.
+whyNot:
+  Counter:
+    en: A counter never goes down, except when it restarts at zero. It fits the total number of requests.
+    pt: Um counter nunca desce, exceto quando recomeça do zero. Serve para o número total de pedidos.
+source: https://prometheus.io/docs/concepts/metric_types/
+reviewedBy: []

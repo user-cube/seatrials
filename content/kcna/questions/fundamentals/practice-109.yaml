@@ -1,0 +1,12 @@
+topic: administration
+question: Which command changes one field of a live object straight from the command line, without opening an editor?
+correct: kubectl patch
+wrong:
+  - kubectl edit
+  - kubectl explain
+  - kubectl describe
+explanation:
+  en: kubectl patch sends only the fields you want to change, which also makes it useful in scripts. kubectl edit opens the whole object in an editor. The other two only show information.
+  pt: O kubectl patch envia só os campos que queres mudar, por isso também serve para scripts. O kubectl edit abre o objeto inteiro num editor. Os outros dois só mostram informação.
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch/
+reviewedBy: []

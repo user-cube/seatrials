@@ -1,0 +1,12 @@
+topic: observability
+question: What are commonly called the three pillars of observability?
+correct: Metrics, logs and traces
+wrong:
+  - CPU, memory and disk
+  - Alerts, dashboards and reports
+  - Build, test and deploy
+explanation:
+  en: Metrics tell you there is a problem, traces show where, and logs help explain why.
+  pt: Métricas dizem que há um problema, traces mostram onde e logs ajudam a perceber porquê.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

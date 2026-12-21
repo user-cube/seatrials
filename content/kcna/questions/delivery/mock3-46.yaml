@@ -1,0 +1,12 @@
+topic: application-delivery
+question: What do feature flags allow a team to do?
+correct: Turn a feature on or off without a new deployment
+wrong:
+  - Mark the nodes that support a certain CPU feature
+  - Block a merge until all of the tests have passed
+  - Choose the programming language of each service
+explanation:
+  en: The code is already in production, and a setting decides if the feature is active. They separate deploying code from releasing a feature to users.
+  pt: O código já está em produção, e uma definição decide se a funcionalidade está ativa. Separam a instalação do código do lançamento da funcionalidade aos utilizadores.
+source: https://github.com/open-feature/spec
+reviewedBy: []

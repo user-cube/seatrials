@@ -1,0 +1,12 @@
+topic: core-concepts
+question: Can two Deployments in the same cluster both be named web?
+correct: Yes, if they are in different namespaces
+wrong:
+  - Yes, if they use different container images
+  - No, names are unique in the whole cluster
+  - No, unless their labels are also the same
+explanation:
+  en: A name must be unique for each type of resource within one namespace. Two namespaces can each have a Deployment named web. Only cluster-scoped objects, such as nodes, need a unique name in the whole cluster.
+  pt: Um nome tem de ser único para cada tipo de recurso dentro de um namespace. Dois namespaces podem ter cada um o seu Deployment chamado web. Só os objetos do cluster, como os nós, precisam de um nome único em todo o cluster.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/
+reviewedBy: []

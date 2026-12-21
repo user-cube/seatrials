@@ -1,0 +1,16 @@
+topic: ecosystem-and-principles
+question: What does it mean to scale an application vertically?
+correct: To give each instance more CPU or memory
+wrong:
+  - To run more instances of it side by side
+  - To split it into several smaller services
+  - To move it to a region closer to its users
+explanation:
+  en: Vertical scaling makes the same instance larger. It is simple, but it stops at the size of the largest machine.
+  pt: Escalar verticalmente torna maior a mesma instância. É simples, mas tem como limite o tamanho da maior máquina.
+whyNot:
+  To run more instances of it side by side:
+    en: That is horizontal scaling.
+    pt: Isso é escalar horizontalmente.
+source: https://glossary.cncf.io/vertical-scaling/
+reviewedBy: []

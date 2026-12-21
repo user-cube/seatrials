@@ -1,0 +1,12 @@
+topic: application-delivery
+question: How can you install the same Helm chart in test and in production with different settings?
+correct: Use a different values file for each environment
+wrong:
+  - Keep a separate copy of the chart for each environment
+  - Change the templates by hand before each installation
+  - Install a different version of Helm in each cluster
+explanation:
+  en: The templates stay the same and the values fill in what changes, such as the number of replicas. You choose the file with -f when you install or upgrade.
+  pt: Os templates ficam iguais e os valores preenchem o que muda, como o número de réplicas. Escolhes o ficheiro com -f quando instalas ou atualizas.
+source: https://helm.sh/docs/chart_template_guide/values_files/
+reviewedBy: []

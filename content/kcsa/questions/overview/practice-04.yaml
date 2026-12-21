@@ -1,0 +1,16 @@
+topic: controls-and-isolation
+question: Which kind of control is an alert about a shell opened inside a container?
+correct: Detective
+wrong:
+  - Preventive
+  - Corrective
+  - Physical
+explanation:
+  en: It does not stop the action, but tells you that it happened. Preventive controls block, and corrective ones repair.
+  pt: Não impede a ação, mas avisa que aconteceu. Os controlos preventivos bloqueiam e os corretivos reparam.
+whyNot:
+  Preventive:
+    en: A preventive control would stop the shell from opening.
+    pt: Um controlo preventivo impediria a abertura da shell.
+source: https://falco.org/docs/
+reviewedBy: []

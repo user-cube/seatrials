@@ -1,0 +1,16 @@
+topic: debugging
+question: You need a shell inside a running container to inspect its files. Which command do you use?
+correct: kubectl exec -it web -- sh
+wrong:
+  - kubectl attach web --shell sh
+  - kubectl run web --shell sh
+  - kubectl port-forward web sh
+explanation:
+  en: sh is the shell, and -it lets you type in it. exec runs a command in an existing container. The -- separates kubectl options from the command.
+  pt: sh é a shell, e o -it permite-te escrever nela. exec corre um comando num container existente. O -- separa as opções do kubectl do comando.
+whyNot:
+  kubectl attach web --shell sh:
+    en: It connects to the process already running. It does not start a shell.
+    pt: Liga-se ao processo que já está a correr. Não inicia uma shell.
+source: https://kubernetes.io/docs/tasks/debug/debug-application/get-shell-running-container/
+reviewedBy: []

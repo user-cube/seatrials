@@ -1,0 +1,16 @@
+topic: observability
+question: What does Falco do?
+correct: Detects suspicious behavior while the cluster is running
+wrong:
+  - Scans images for vulnerabilities before they are deployed
+  - Encrypts the traffic between the Pods of the cluster
+  - Signs the images that come out of the build system
+explanation:
+  en: It watches the system calls and other events, compares them with rules and sends an alert, for example when a shell opens in a container.
+  pt: Vigia as chamadas ao sistema e outros eventos, compara-os com regras e envia um alerta, por exemplo quando se abre uma shell num contentor.
+whyNot:
+  Scans images for vulnerabilities before they are deployed:
+    en: That is what tools like Trivy do. Falco looks at what is running.
+    pt: Isso é o que fazem ferramentas como o Trivy. O Falco olha para o que está a correr.
+source: https://falco.org/docs/
+reviewedBy: []

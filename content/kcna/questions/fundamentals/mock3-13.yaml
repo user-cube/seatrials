@@ -1,0 +1,12 @@
+topic: administration
+question: How can you generate a Deployment manifest without creating anything in the cluster?
+correct: kubectl create deployment web --image=nginx --dry-run=client -o yaml
+wrong:
+  - kubectl create deployment web --image=nginx --export-only -o yaml
+  - kubectl explain deployment web --image=nginx --template -o yaml
+  - kubectl describe deployment web --image=nginx --manifest -o yaml
+explanation:
+  en: --dry-run=client stops before sending the object to the cluster, and -o yaml prints it. With --dry-run=server the API server also validates the object without saving it.
+  pt: O --dry-run=client para antes de enviar o objeto para o cluster, e o -o yaml mostra-o. Com --dry-run=server o API server também valida o objeto, sem o guardar.
+source: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: security
+question: Why is it useful to sign container images?
+correct: To verify who published the image and that it was not changed
+wrong:
+  - To make sure that the image contains no known vulnerabilities
+  - To keep the contents of the image secret from other users
+  - To let the image be pulled without using any credentials
+explanation:
+  en: The signature is valid only for that exact image and shows who signed it. Signing is not the same as scanning. Cosign, from Sigstore, is one example.
+  pt: A assinatura só é válida para aquela imagem exata e mostra quem a assinou. Assinar não é o mesmo que fazer scan. O Cosign, do Sigstore, é um exemplo.
+whyNot:
+  To make sure that the image contains no known vulnerabilities:
+    en: Scanning finds vulnerabilities. A signed image can still have them.
+    pt: Quem encontra vulnerabilidades é o scan. Uma imagem assinada pode tê-las.
+source: https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/
+reviewedBy: []

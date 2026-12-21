@@ -1,0 +1,12 @@
+topic: observability
+question: A service has an SLO of 99.9% successful requests. What is its error budget?
+correct: The 0.1% of requests that are allowed to fail
+wrong:
+  - The money reserved to repair the service
+  - The 99.9% of requests that must succeed
+  - The time the team has to answer an alert
+explanation:
+  en: The error budget is what is left between the target and 100%. While there is some left, the team can take risks such as new releases. When it runs out, reliability comes first.
+  pt: O error budget é o que sobra entre o objetivo e os 100%. Enquanto houver, a equipa pode arriscar, por exemplo com novas versões. Quando acaba, a fiabilidade passa à frente.
+source: https://sre.google/sre-book/embracing-risk/
+reviewedBy: []

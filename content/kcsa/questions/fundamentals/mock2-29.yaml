@@ -1,0 +1,12 @@
+topic: secrets
+question: You have just turned on encryption at rest for Secrets. What about the ones that already exist?
+correct: They stay as they were until they are written again
+wrong:
+  - They are encrypted when the API server restarts
+  - They are encrypted the next time a Pod reads them
+  - They are deleted and must be created again by hand
+explanation:
+  en: The encryption happens when an object is written. Replace all the Secrets once so that they are stored encrypted.
+  pt: A cifra acontece quando um objeto é escrito. Substitui todos os Secrets uma vez para ficarem guardados cifrados.
+source: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+reviewedBy: []

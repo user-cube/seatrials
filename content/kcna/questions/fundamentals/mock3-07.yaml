@@ -1,0 +1,16 @@
+topic: core-concepts
+question: Which feature passes information about the Pod itself, such as its name or labels, to its containers?
+correct: Downward API
+wrong:
+  - Metrics API
+  - Gateway API
+  - Aggregation API
+explanation:
+  en: It lets a container read fields of its own Pod. The values arrive as environment variables or files, without calling the API server.
+  pt: Permite a um container ler campos do seu próprio Pod. Os valores chegam como variáveis de ambiente ou ficheiros, sem chamar o API server.
+whyNot:
+  Metrics API:
+    en: It gives CPU and memory usage, not the name or labels of the Pod.
+    pt: Dá o uso de CPU e memória, não o nome nem as labels do Pod.
+source: https://kubernetes.io/docs/concepts/workloads/pods/downward-api/
+reviewedBy: []

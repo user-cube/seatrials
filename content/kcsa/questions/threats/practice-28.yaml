@@ -1,0 +1,12 @@
+topic: persistence-and-privilege-escalation
+question: What does the RBAC verb impersonate allow?
+correct: Acting as another user or group
+wrong:
+  - Copying a role to another namespace
+  - Reading the private key of a user
+  - Creating a user with the same name
+explanation:
+  en: The requests are checked with the permissions of the other identity. With no limits, it is the same as being an administrator.
+  pt: Os pedidos são verificados com as permissões da outra identidade. Sem limites, é o mesmo que ser administrador.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

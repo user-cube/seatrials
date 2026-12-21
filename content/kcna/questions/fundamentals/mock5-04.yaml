@@ -1,0 +1,12 @@
+topic: core-concepts
+question: When a Pod is deleted, how long does Kubernetes wait by default between SIGTERM and SIGKILL?
+correct: 30 seconds
+wrong:
+  - 5 seconds
+  - 2 minutes
+  - 10 minutes
+explanation:
+  en: The default terminationGracePeriodSeconds is 30. The app should use this time to finish its requests and close cleanly. You can change the value for each Pod.
+  pt: O terminationGracePeriodSeconds por omissão é 30. A aplicação deve usar este tempo para acabar os pedidos e fechar como deve ser. Podes mudar o valor em cada Pod.
+source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+reviewedBy: []

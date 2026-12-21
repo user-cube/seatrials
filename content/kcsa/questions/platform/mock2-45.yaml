@@ -1,0 +1,16 @@
+topic: supply-chain-and-registries
+question: How do you make sure that only signed images run in a cluster?
+correct: With an admission policy that checks the signature
+wrong:
+  - With a registry that needs a password to pull
+  - "With imagePullPolicy: Always in every Pod"
+  - With a scan of the images once per month
+explanation:
+  en: Signing is not enough if nobody checks. The admission policy refuses the Pods whose image does not have a valid signature.
+  pt: Assinar não chega se ninguém verificar. A política de admission recusa os Pods cuja imagem não tenha uma assinatura válida.
+whyNot:
+  With a registry that needs a password to pull:
+    en: It limits who can pull, but does not check who built the image.
+    pt: Limita quem pode descarregar, mas não verifica quem construiu a imagem.
+source: https://kyverno.io/docs/introduction/
+reviewedBy: []

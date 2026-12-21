@@ -1,0 +1,12 @@
+topic: containerization
+question: What does the OCI distribution specification standardize?
+correct: The API used to push and pull images
+wrong:
+  - The way in which Pods get IP addresses
+  - The syntax allowed inside a Dockerfile
+  - The license of the images in a registry
+explanation:
+  en: It defines the HTTP requests that clients and registries use to exchange images. This is why any compliant client works with any compliant registry.
+  pt: Define os pedidos HTTP que os clientes e os registos usam para trocar imagens. É por isso que qualquer cliente compatível funciona com qualquer registo compatível.
+source: https://github.com/opencontainers/distribution-spec
+reviewedBy: []

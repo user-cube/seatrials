@@ -1,0 +1,12 @@
+topic: scheduling
+question: Which taint effect also evicts Pods that are already running on the node?
+correct: NoExecute
+wrong:
+  - NoSchedule
+  - PreferNoSchedule
+  - NoEvict
+explanation:
+  en: NoSchedule only affects new Pods. NoExecute also evicts running Pods without a toleration.
+  pt: NoSchedule só afeta Pods novos. NoExecute também despeja os que não têm toleration.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+reviewedBy: []

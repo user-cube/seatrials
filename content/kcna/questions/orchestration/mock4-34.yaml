@@ -1,0 +1,12 @@
+topic: security
+question: What is the difference between authentication and authorization?
+correct: One checks who you are, the other what you may do
+wrong:
+  - One is for people only, the other is for programs only
+  - One happens in the cluster, the other only on your computer
+  - One protects the nodes, the other protects the network
+explanation:
+  en: Authentication confirms the identity, for example with a certificate or token. Authorization then decides if that identity may do the action, usually with RBAC.
+  pt: A autenticação confirma a identidade, por exemplo com um certificado ou token. A autorização decide depois se essa identidade pode fazer a ação, normalmente com RBAC.
+source: https://kubernetes.io/docs/concepts/security/controlling-access/
+reviewedBy: []

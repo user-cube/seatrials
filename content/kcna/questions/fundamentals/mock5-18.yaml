@@ -1,0 +1,12 @@
+topic: scheduling
+question: What does the taint effect PreferNoSchedule mean?
+correct: The scheduler tries to avoid the node, but may still use it
+wrong:
+  - No new Pod can be placed on the node, whatever its tolerations
+  - Pods already on the node are evicted at once
+  - Only Pods with high priority can use the node
+explanation:
+  en: It is the soft version of NoSchedule. A Pod without the toleration goes there only when no other node fits.
+  pt: É a versão suave do NoSchedule. Um Pod sem a toleration só vai para lá quando nenhum outro nó serve.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+reviewedBy: []

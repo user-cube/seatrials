@@ -1,0 +1,16 @@
+topic: storage
+question: What does the reclaim policy Retain do when a PersistentVolumeClaim is deleted?
+correct: It keeps the volume and its data for manual cleanup
+wrong:
+  - It deletes the volume and the storage behind it
+  - It binds the volume to the next claim right away
+  - It creates a snapshot and then deletes the data
+explanation:
+  en: "Retain means keep: Kubernetes leaves the data alone, and an administrator decides what to do with it. The PV becomes Released and is not reused automatically. The usual alternative is Delete."
+  pt: "Retain quer dizer manter: o Kubernetes não toca nos dados, e um administrador decide o que fazer com eles. O PV passa a Released e não é reutilizado automaticamente. A alternativa habitual é Delete."
+whyNot:
+  It deletes the volume and the storage behind it:
+    en: That is the Delete policy.
+    pt: Isso é a política Delete.
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

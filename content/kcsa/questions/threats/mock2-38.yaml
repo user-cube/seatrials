@@ -1,0 +1,12 @@
+topic: persistence-and-privilege-escalation
+question: What is a container escape?
+correct: A process in a container gets access to the node
+wrong:
+  - A container restarts more often than expected
+  - A container sends its logs to an outside service
+  - A Pod moves to another node after a failure
+explanation:
+  en: The process gets out of the isolation of the container. A privileged container, hostPath or a kernel flaw can make it possible.
+  pt: O processo sai do isolamento do contentor. Um contentor privilegiado, um hostPath ou uma falha do kernel podem torná-lo possível.
+source: https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Privileged%20container/
+reviewedBy: []

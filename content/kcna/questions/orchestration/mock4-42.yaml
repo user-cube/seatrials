@@ -1,0 +1,12 @@
+topic: storage
+question: You delete a PersistentVolumeClaim that a running Pod is using. What happens?
+correct: It is removed only after the Pod stops using it
+wrong:
+  - It is removed at once, and the Pod loses its data
+  - It is removed at once, and the Pod gets an emptyDir
+  - It is never removed, even after the Pod is deleted
+explanation:
+  en: Kubernetes protects claims that are in use, to avoid losing data. The claim shows Terminating until no Pod uses it.
+  pt: O Kubernetes protege os claims que estão em uso, para evitar perder dados. O claim mostra Terminating até nenhum Pod o usar.
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

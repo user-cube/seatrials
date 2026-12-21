@@ -1,0 +1,27 @@
+summary:
+  en: "The audit log records the requests to the API server: who, what, when and on which object. It helps to investigate and to prove."
+  pt: "O audit log regista os pedidos ao API server: quem, o quê, quando e sobre que objeto. Ajuda a investigar e a provar."
+concepts:
+  - term:
+      en: Audit policy
+      pt: Audit policy
+    text:
+      en: A list of rules that says what to record. The first that matches decides.
+      pt: Uma lista de regras que diz o que registar. A primeira que corresponde decide.
+  - term:
+      en: Levels
+      pt: Níveis
+    text:
+      en: None, Metadata (no body), Request (with the body of the request) and RequestResponse (with the answer too).
+      pt: None, Metadata (sem corpo), Request (com o corpo do pedido) e RequestResponse (também com a resposta).
+  - term:
+      en: Where it goes
+      pt: Para onde vai
+    text:
+      en: To a file or to a webhook. Send a copy outside the cluster, so that nobody inside can delete it.
+      pt: Para um ficheiro ou um webhook. Envia uma cópia para fora do cluster, para que ninguém lá dentro a possa apagar.
+exam:
+  - en: Use Metadata for Secrets. The other two levels would write the values to the log.
+    pt: Usa Metadata para Secrets. Os outros dois níveis escreveriam os valores no log.
+  - en: The audit log is not the log of the containers. It only sees requests to the API.
+    pt: O audit log não é o log dos contentores. Só vê pedidos à API.

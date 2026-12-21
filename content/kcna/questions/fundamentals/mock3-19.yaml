@@ -1,0 +1,12 @@
+topic: scheduling
+question: You want GPU nodes to run only GPU workloads, and those workloads to run only there. What do you combine?
+correct: Taints with tolerations, and node affinity
+wrong:
+  - Pod anti-affinity with a resource quota
+  - Two schedulers with the same scheduler name
+  - Node affinity with a PodDisruptionBudget
+explanation:
+  en: The taint keeps others out. The affinity keeps the GPU Pods in.
+  pt: A taint mantém os outros fora. A affinity mantém os Pods de GPU dentro.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+reviewedBy: []

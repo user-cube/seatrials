@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: A namespace is stuck in Terminating. What is a common cause?
+correct: Some resource in it has a finalizer that never completes
+wrong:
+  - The namespace holds more than one hundred running Pods
+  - The namespace has no ResourceQuota that applies to it
+  - Its name is also used as a label on one of the nodes
+explanation:
+  en: The namespace only goes away after everything in it is gone, and a finalizer can hold that back. Find what is left in the namespace and why its controller cannot clean it up.
+  pt: O namespace só desaparece depois de tudo o que tem dentro, e um finalizer pode travar isso. Descobre o que resta no namespace e porque é que o controller não o consegue limpar.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/
+reviewedBy: []

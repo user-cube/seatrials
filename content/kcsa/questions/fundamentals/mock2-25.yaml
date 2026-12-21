@@ -1,0 +1,16 @@
+topic: authentication-and-authorization
+question: A ClusterRole is given with a RoleBinding in the namespace dev. Where do its permissions apply?
+correct: Only in the namespace dev
+wrong:
+  - In every namespace
+  - Only in resources without a namespace
+  - Nowhere, because the kinds do not match
+explanation:
+  en: The binding decides the scope. This lets you write one ClusterRole and use it in several namespaces.
+  pt: É o binding que decide o alcance. Assim podes escrever uma ClusterRole e usá-la em vários namespaces.
+whyNot:
+  In every namespace:
+    en: That would need a ClusterRoleBinding.
+    pt: Para isso era preciso um ClusterRoleBinding.
+source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+reviewedBy: []

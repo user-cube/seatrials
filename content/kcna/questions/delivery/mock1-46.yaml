@@ -1,0 +1,12 @@
+topic: application-delivery
+question: In a Deployment, what does the RollingUpdate strategy do?
+correct: It replaces old Pods gradually with new ones
+wrong:
+  - It stops all old Pods before starting new ones
+  - It runs two full environments and then switches
+  - It sends new traffic to a copy for testing only
+explanation:
+  en: It starts some new Pods, waits until they are ready and removes old ones, until all are replaced. Stopping everything first is Recreate. Two full environments with a switch is blue/green.
+  pt: Arranca alguns Pods novos, espera que estejam prontos e remove antigos, até todos estarem substituídos. Parar tudo primeiro é Recreate. Dois ambientes completos com troca é blue/green.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

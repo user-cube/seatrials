@@ -1,0 +1,12 @@
+topic: compromised-containers-and-network
+question: Which capability lets a container send forged packets, and is worth dropping for that reason?
+correct: NET_RAW
+wrong:
+  - CHOWN
+  - KILL
+  - SETFCAP
+explanation:
+  en: With NET_RAW, a process can build packets by hand and pretend to be another machine. Most applications do not need it.
+  pt: Com NET_RAW, um processo pode construir pacotes à mão e fazer-se passar por outra máquina. A maior parte das aplicações não precisa dela.
+source: https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/ARP%20poisoning%20and%20IP%20spoofing/
+reviewedBy: []

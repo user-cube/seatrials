@@ -1,0 +1,16 @@
+topic: control-plane-and-clients
+question: Which setting of the API server should you avoid in --authorization-mode, because it lets every request through?
+correct: AlwaysAllow
+wrong:
+  - Webhook
+  - Node
+  - RBAC
+explanation:
+  en: AlwaysAllow does no check at all. Node and RBAC together are the usual choice.
+  pt: O AlwaysAllow não faz qualquer verificação. A escolha habitual é Node e RBAC juntos.
+whyNot:
+  Webhook:
+    en: It asks an external service for a decision, so requests can still be refused.
+    pt: Pergunta a decisão a um serviço externo, por isso os pedidos podem ser recusados.
+source: https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+reviewedBy: []

@@ -1,0 +1,156 @@
+sources:
+  - - kubectl Quick Reference
+    - https://kubernetes.io/docs/reference/kubectl/quick-reference/
+items:
+  - title:
+      en: See
+      pt: Ver
+    items:
+      - run: kubectl get pods -A -o wide
+        text:
+          en: Pods of all namespaces, with IP and node
+          pt: Pods de todos os namespaces, com IP e nó
+      - run: kubectl describe pod web
+        text:
+          en: Details and recent events
+          pt: Detalhes e eventos recentes
+      - run: kubectl get events --sort-by=.metadata.creationTimestamp
+        text:
+          en: Events in order
+          pt: Eventos por ordem
+      - run: kubectl get pod web -o yaml
+        text:
+          en: The whole object, with status
+          pt: O objeto completo, com status
+      - run: kubectl explain pod.spec
+        text:
+          en: Documentation of the fields
+          pt: Documentação dos campos
+      - run: kubectl api-resources
+        text:
+          en: All types, and which have a namespace
+          pt: Todos os tipos, e quais têm namespace
+  - title:
+      en: Create and change
+      pt: Criar e alterar
+    items:
+      - run: kubectl apply -f app.yaml
+        text:
+          en: Creates or updates (declarative)
+          pt: Cria ou atualiza (declarativo)
+      - run: kubectl diff -f app.yaml
+        text:
+          en: What apply would change
+          pt: O que o apply mudaria
+      - run: kubectl create deploy web --image=nginx --dry-run=client -o yaml
+        text:
+          en: Writes the manifest without creating anything
+          pt: Escreve o manifesto sem criar nada
+      - run: kubectl expose deploy web --port=80
+        text:
+          en: Creates a Service
+          pt: Cria um Service
+      - run: kubectl scale deploy web --replicas=5
+        text:
+          en: Changes the number of replicas
+          pt: Muda o número de réplicas
+      - run: kubectl set image deploy/web nginx=nginx:1.29
+        text:
+          en: Changes the image and starts a rollout
+          pt: Muda a imagem e inicia um rollout
+      - run: kubectl edit deploy web
+        text:
+          en: Opens the live object in an editor
+          pt: Abre o objeto do cluster num editor
+      - run: kubectl patch deploy web -p '{"spec":{"replicas":3}}'
+        text:
+          en: Changes only some fields, without an editor
+          pt: Muda só alguns campos, sem editor
+  - title:
+      en: Rollouts and Helm
+      pt: Rollouts e Helm
+    items:
+      - run: kubectl rollout status deploy/web
+        text:
+          en: Waits for the update to finish
+          pt: Espera que a atualização termine
+      - run: kubectl rollout undo deploy/web
+        text:
+          en: Goes back to the previous revision
+          pt: Volta à revisão anterior
+      - run: kubectl rollout restart deploy/web
+        text:
+          en: Replaces the Pods without changing the version
+          pt: Substitui os Pods sem mudar a versão
+      - run: helm upgrade --install web ./chart
+        text:
+          en: Installs or updates a release
+          pt: Instala ou atualiza uma release
+      - run: helm rollback web
+        text:
+          en: Returns to the previous release
+          pt: Volta à release anterior
+      - run: helm uninstall web
+        text:
+          en: Removes the release and its resources
+          pt: Remove a release e os seus recursos
+      - run: helm template ./chart
+        text:
+          en: Shows the manifests without installing
+          pt: Mostra os manifestos sem instalar
+  - title:
+      en: Find a problem
+      pt: Encontrar um problema
+    items:
+      - run: kubectl logs web -c app --previous
+        text:
+          en: Logs of the container that crashed
+          pt: Logs do container que falhou
+      - run: kubectl logs -f -l app=web
+        text:
+          en: Follows the logs of several Pods
+          pt: Segue os logs de vários Pods
+      - run: kubectl exec -it web -- sh
+        text:
+          en: Opens a shell in the container
+          pt: Abre uma shell no container
+      - run: kubectl debug -it web --image=busybox
+        text:
+          en: Adds a temporary container to the Pod
+          pt: Junta um container temporário ao Pod
+      - run: kubectl port-forward pod/web 8080:80
+        text:
+          en: Reaches the Pod from your computer
+          pt: Chega ao Pod a partir do teu computador
+      - run: kubectl top pods
+        text:
+          en: CPU and memory in use (needs the Metrics Server)
+          pt: CPU e memória em uso (precisa do Metrics Server)
+  - title:
+      en: Nodes, access and contexts
+      pt: Nós, acessos e contextos
+    items:
+      - run: kubectl cordon node1
+        text:
+          en: No new Pods on the node
+          pt: Sem Pods novos no nó
+      - run: kubectl drain node1 --ignore-daemonsets
+        text:
+          en: Also evicts the ones it has
+          pt: Também despeja os que lá estão
+      - run: kubectl uncordon node1
+        text:
+          en: The node accepts Pods again
+          pt: O nó volta a aceitar Pods
+      - run: kubectl taint nodes node1 key=value:NoSchedule
+        text:
+          en: Adds a taint. With a - at the end, removes it
+          pt: Acrescenta uma taint. Com um - no fim, retira-a
+      - run: kubectl auth can-i create deployments
+        text:
+          en: Asks whether you have permission
+          pt: Pergunta se tens permissão
+      - run: kubectl config use-context prod
+        text:
+          en: Changes cluster, user and namespace
+          pt: Muda de cluster, utilizador e namespace

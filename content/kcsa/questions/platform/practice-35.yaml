@@ -1,0 +1,16 @@
+topic: observability
+question: Which source tells you that a user ran kubectl exec in a Pod?
+correct: The audit log of the API server
+wrong:
+  - The metrics of the container
+  - The logs of the application
+  - The events of the Deployment
+explanation:
+  en: exec is a request to the API server, so it is recorded with the user and the Pod. What was typed is not there.
+  pt: O exec é um pedido ao API server, por isso fica registado com o utilizador e o Pod. O que foi escrito não aparece lá.
+whyNot:
+  The logs of the application:
+    en: The application does not know that someone entered its container.
+    pt: A aplicação não sabe que alguém entrou no contentor.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

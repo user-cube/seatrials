@@ -1,0 +1,12 @@
+topic: networking
+question: You create a Service without a selector, to point to a database outside the cluster. How does it know where to send the traffic?
+correct: From an EndpointSlice that you create yourself
+wrong:
+  - From the labels of the nodes in the cluster
+  - From the first Pod that is created after it
+  - From a list of databases that CoreDNS keeps
+explanation:
+  en: Without a selector, Kubernetes does not create the EndpointSlices for you. You add one with the address of the database, and the apps use the Service name as usual.
+  pt: Sem seletor, o Kubernetes não cria os EndpointSlices por ti. Acrescentas um com o endereço da base de dados, e as aplicações usam o nome do Service como sempre.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

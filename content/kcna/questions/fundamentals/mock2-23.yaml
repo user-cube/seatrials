@@ -1,0 +1,12 @@
+topic: containerization
+question: What is the role of runc?
+correct: It is a low-level runtime that creates containers from an OCI bundle
+wrong:
+  - It is a registry that stores and distributes container images
+  - It is a build tool that turns a Dockerfile into an image
+  - It is a network plugin that assigns IP addresses to containers
+explanation:
+  en: containerd and CRI-O manage images and lifecycle, and call runc to create the container.
+  pt: O containerd e o CRI-O gerem imagens e ciclo de vida, e chamam o runc para criar o container.
+source: https://github.com/opencontainers/runc
+reviewedBy: []

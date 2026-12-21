@@ -1,0 +1,12 @@
+topic: administration
+question: What does a context in a kubeconfig file combine?
+correct: A cluster, a user and a namespace
+wrong:
+  - A node, a Pod and a container
+  - A role, a token and a Secret
+  - A Service, a port and an address
+explanation:
+  en: A context groups the cluster to contact, the user to sign in as and the default namespace under one name. Changing the context changes all three at once.
+  pt: Um contexto junta, com um só nome, o cluster a contactar, o utilizador com que entras e o namespace por omissão. Mudar de contexto muda os três de uma vez.
+source: https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
+reviewedBy: []

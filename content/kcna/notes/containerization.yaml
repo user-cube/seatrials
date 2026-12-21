@@ -1,0 +1,51 @@
+summary:
+  en: "A container packs an application with what it needs and runs it as an isolated process on the host. Kubernetes does not build images: it asks a container runtime to run them."
+  pt: "Um contentor junta uma aplicação com o que ela precisa e corre-a como um processo isolado no host. O Kubernetes não constrói imagens: pede a um container runtime que as corra."
+concepts:
+  - term:
+      en: Image
+      pt: Imagem
+    text:
+      en: Read-only layers plus settings, kept in a registry. A container adds a thin writable layer on top.
+      pt: Camadas só de leitura mais configuração, guardadas num registry. Um contentor acrescenta por cima uma camada fina onde pode escrever.
+  - term:
+      en: Tag and digest
+      pt: Tag e digest
+    text:
+      en: A tag (such as :1.27) is a name that can later point to another image. A digest (sha256:…) always means the same image.
+      pt: Uma tag (como :1.27) é um nome que mais tarde pode apontar para outra imagem. Um digest (sha256:…) quer sempre dizer a mesma imagem.
+  - term:
+      en: Linux namespaces and cgroups
+      pt: Namespaces do Linux e cgroups
+    text:
+      en: Namespaces decide what a process can see. cgroups decide how much CPU and memory it can use.
+      pt: Os namespaces decidem o que um processo vê. Os cgroups decidem quanto CPU e memória pode usar.
+  - term:
+      en: OCI
+      pt: OCI
+    text:
+      en: Open standards for the image format, the runtime and the distribution of images through registries.
+      pt: Normas abertas para o formato das imagens, o runtime e a distribuição de imagens por registries.
+  - term:
+      en: CRI and runtimes
+      pt: CRI e runtimes
+    text:
+      en: The kubelet talks over the CRI to containerd or CRI-O, and these call a low-level runtime such as runc to create the container.
+      pt: O kubelet fala pelo CRI com o containerd ou o CRI-O, e estes chamam um runtime de baixo nível, como o runc, para criar o contentor.
+  - term:
+      en: Dockerfile
+      pt: Dockerfile
+    text:
+      en: FROM picks the base image, RUN and COPY build the layers, ENTRYPOINT and CMD say what starts.
+      pt: FROM escolhe a imagem base, RUN e COPY constroem as camadas, ENTRYPOINT e CMD dizem o que arranca.
+exam:
+  - en: A container shares the kernel of the host. A virtual machine has its own.
+    pt: Um contentor partilha o kernel do host. Uma máquina virtual tem o seu.
+  - en: RUN is executed during the build. ENTRYPOINT and CMD, when the container starts. In a Pod, command replaces ENTRYPOINT and args replaces CMD.
+    pt: RUN é executado no build. ENTRYPOINT e CMD, quando o contentor arranca. Num Pod, command substitui o ENTRYPOINT e args substitui o CMD.
+  - en: What a container writes outside a volume is lost with it.
+    pt: O que um contentor escreve fora de um volume perde-se com ele.
+  - en: "Images built with Docker run on containerd and CRI-O: they follow the same OCI format."
+    pt: "As imagens construídas com Docker correm no containerd e no CRI-O: seguem o mesmo formato OCI."
+  - en: Multi-stage builds and small base images give smaller images, with less to attack.
+    pt: Builds em várias etapas e imagens base pequenas dão imagens mais pequenas, com menos por onde atacar.

@@ -1,0 +1,12 @@
+topic: core-concepts
+question: What is the smallest deployable unit in Kubernetes?
+correct: Pod
+wrong:
+  - Container
+  - Deployment
+  - Node
+explanation:
+  en: A Pod groups one or more containers that share networking and volumes. Kubernetes never schedules a container on its own.
+  pt: Um Pod agrupa um ou mais containers que partilham rede e volumes. O Kubernetes nunca agenda um container isolado.
+source: https://kubernetes.io/docs/concepts/workloads/pods/
+reviewedBy: []

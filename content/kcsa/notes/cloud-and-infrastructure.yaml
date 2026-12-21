@@ -1,0 +1,27 @@
+summary:
+  en: "A cluster is only as safe as what it runs on. The 4Cs put it in layers: Cloud, Cluster, Container and Code. Each one depends on the layer outside it."
+  pt: "Um cluster só é tão seguro como aquilo onde corre. Os 4Cs dividem isto em camadas: Cloud, Cluster, Container e Code. Cada uma depende da camada de fora."
+concepts:
+  - term:
+      en: The 4Cs
+      pt: Os 4Cs
+    text:
+      en: "From the outside in: Cloud, Cluster, Container, Code. A weak outer layer puts all the inner ones at risk."
+      pt: "De fora para dentro: Cloud, Cluster, Container, Code. Uma camada exterior fraca põe em risco todas as de dentro."
+  - term:
+      en: Shared responsibility
+      pt: Responsabilidade partilhada
+    text:
+      en: "The provider protects the infrastructure of the service. You protect what you put in it: RBAC, workloads and data."
+      pt: "O fornecedor protege a infraestrutura do serviço. Tu proteges o que lá pões: RBAC, aplicações e dados."
+  - term:
+      en: Metadata service
+      pt: Serviço de metadados
+    text:
+      en: An address inside the cloud, 169.254.169.254, that can give the credentials of the node. Pods should not reach it unless they need it.
+      pt: Um endereço dentro da cloud, 169.254.169.254, que pode dar as credenciais do nó. Os Pods não lhe devem chegar, a não ser que precisem.
+exam:
+  - en: Do not expose the API server or the nodes to the internet. If you must, allow only known addresses.
+    pt: Não exponhas o API server nem os nós à internet. Se tiver de ser, permite só endereços conhecidos.
+  - en: Encryption at rest protects data on disk. Encryption in transit protects data on the network.
+    pt: A cifra em repouso protege os dados no disco. A cifra em trânsito protege os dados na rede.

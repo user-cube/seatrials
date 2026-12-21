@@ -1,0 +1,33 @@
+summary:
+  en: HTTP traffic from outside, by host name and path. Gateway API is the newer way, Ingress the older one. Both need a controller.
+  pt: Tráfego HTTP de fora, por nome e caminho. A Gateway API é a forma mais recente, o Ingress a mais antiga. Ambos precisam de um controlador.
+concepts:
+  - term:
+      en: GatewayClass and Gateway
+      pt: GatewayClass e Gateway
+    text:
+      en: "The GatewayClass names the controller. A Gateway is one entry point, with its listeners: port, protocol and host names."
+      pt: "A GatewayClass indica o controlador. Um Gateway é um ponto de entrada, com os seus listeners: porta, protocolo e nomes."
+  - term:
+      en: HTTPRoute
+      pt: HTTPRoute
+    text:
+      en: Attaches to a Gateway with parentRefs, and sends hosts and paths to Services with backendRefs.
+      pt: Liga-se a um Gateway com parentRefs e manda nomes e caminhos para Services com backendRefs.
+  - term:
+      en: Ingress
+      pt: Ingress
+    text:
+      en: Rules of host and path that point to Services, and ingressClassName to choose the controller.
+      pt: Regras de nome e caminho que apontam para Services, e ingressClassName para escolher o controlador.
+  - term:
+      en: TLS
+      pt: TLS
+    text:
+      en: The certificate is a Secret of type tls, named in the Gateway listener or in the Ingress.
+      pt: O certificado é um Secret do tipo tls, indicado no listener do Gateway ou no Ingress.
+exam:
+  - en: "An HTTPRoute that does not attach shows why in its status: kubectl describe httproute <name>."
+    pt: "Um HTTPRoute que não se liga mostra porquê no status: kubectl describe httproute <nome>."
+  - en: pathType Prefix matches /app and /app/x. Exact matches only /app.
+    pt: O pathType Prefix aceita /app e /app/x. O Exact só aceita /app.

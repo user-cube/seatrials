@@ -1,0 +1,16 @@
+topic: threat-modeling-frameworks
+question: Which STRIDE category does good audit logging help against the most?
+correct: Repudiation
+wrong:
+  - Denial of service
+  - Elevation of privilege
+  - Spoofing
+explanation:
+  en: Repudiation is denying an action. A reliable record of who did what makes that hard.
+  pt: Repudiation é negar uma ação. Um registo fiável de quem fez o quê torna isso difícil.
+whyNot:
+  Spoofing:
+    en: That is about proving identity, so authentication helps more.
+    pt: Isso é sobre provar a identidade, por isso ajuda mais a autenticação.
+source: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+reviewedBy: []

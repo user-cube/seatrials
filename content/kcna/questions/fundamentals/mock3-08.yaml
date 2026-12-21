@@ -1,0 +1,12 @@
+topic: core-concepts
+question: What is the relationship between a custom resource and an Operator?
+correct: An Operator is a controller that acts on custom resources
+wrong:
+  - An Operator is a person who approves the custom resources
+  - A custom resource is a backup that the Operator restores
+  - A custom resource is a plugin that replaces an Operator
+explanation:
+  en: The custom resource says what you want, and the Operator does the work to get there. Operators encode operational knowledge, such as backups and upgrades of a database.
+  pt: O custom resource diz o que queres, e o Operator faz o trabalho para lá chegar. Os Operators guardam conhecimento operacional, como backups e atualizações de uma base de dados.
+source: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+reviewedBy: []

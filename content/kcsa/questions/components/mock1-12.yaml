@@ -1,0 +1,12 @@
+topic: control-plane-and-clients
+question: Why should you never use a kubeconfig file from someone you do not trust?
+correct: It can make kubectl run a command on your computer
+wrong:
+  - It can change the version of the cluster it connects to
+  - It can only be read once and then stops working
+  - It can replace the certificate authority of the cluster
+explanation:
+  en: A kubeconfig can define commands to get credentials, and kubectl runs them with your user. Read it like you would read a script.
+  pt: Um kubeconfig pode definir comandos para obter credenciais, e o kubectl corre-os com o teu utilizador. Lê-o como lerias um script.
+source: https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
+reviewedBy: []

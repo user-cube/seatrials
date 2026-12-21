@@ -1,0 +1,12 @@
+topic: administration
+question: You created several objects with kubectl apply -f app.yaml. How do you remove all of them?
+correct: kubectl delete -f app.yaml
+wrong:
+  - kubectl apply --undo app.yaml
+  - kubectl drain -f app.yaml
+  - kubectl rollout undo -f app.yaml
+explanation:
+  en: kubectl delete accepts the same file and deletes each object described in it. This is safer than deleting the objects one by one, because you do not forget any.
+  pt: O kubectl delete aceita o mesmo ficheiro e apaga cada objeto descrito nele. É mais seguro do que apagar os objetos um a um, porque não te esqueces de nenhum.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_delete/
+reviewedBy: []

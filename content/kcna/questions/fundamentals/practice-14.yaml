@@ -1,0 +1,19 @@
+topic: scheduling
+question: What does requiredDuringSchedulingIgnoredDuringExecution mean for a node affinity rule?
+correct: The rule must be met to schedule, but running Pods are not evicted
+wrong:
+  - The rule is only a preference and the scheduler is free to ignore it
+  - The rule must be met to schedule, and running Pods are evicted later
+  - The rule is checked only after the Pod has started on some node
+explanation:
+  en: "The name has two parts: required when the Pod is scheduled, ignored while it runs. The preferred... variant is the one that works as a preference."
+  pt: "O nome tem duas partes: obrigatória no agendamento, ignorada durante a execução. A versão preferred... é a que funciona como preferência."
+whyNot:
+  The rule is only a preference and the scheduler is free to ignore it:
+    en: That is preferredDuringScheduling. Here the word is "required".
+    pt: Isso é o preferredDuringScheduling. Aqui a palavra é "required".
+  The rule must be met to schedule, and running Pods are evicted later:
+    en: '"IgnoredDuringExecution" means that running Pods are left alone.'
+    pt: '"IgnoredDuringExecution" quer dizer que não se mexe nos Pods que já correm.'
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+reviewedBy: []

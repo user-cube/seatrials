@@ -1,0 +1,16 @@
+topic: application-delivery
+question: "With maxUnavailable: 0 and maxSurge: 1, how does a rolling update behave?"
+correct: It adds one new Pod and removes an old one once it is ready
+wrong:
+  - It removes one old Pod and then it starts the new one
+  - It replaces all the Pods at once when the images are ready
+  - It never finishes, because no Pod may be unavailable
+explanation:
+  en: "maxUnavailable: 0 does not let it remove a Pod first, and maxSurge: 1 lets it add one. Capacity never drops, but the cluster needs room for one extra Pod."
+  pt: "O maxUnavailable: 0 não deixa remover primeiro um Pod, e o maxSurge: 1 deixa acrescentar um. A capacidade nunca baixa, mas o cluster precisa de espaço para mais um Pod."
+whyNot:
+  It removes one old Pod and then it starts the new one:
+    en: That would need maxUnavailable of at least 1.
+    pt: Para isso, maxUnavailable teria de ser pelo menos 1.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

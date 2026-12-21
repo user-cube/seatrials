@@ -1,0 +1,16 @@
+topic: supply-chain-compliance-and-tooling
+question: Where is the best place to run a scanner so that a vulnerable image is not published?
+correct: In the CI pipeline, before the push
+wrong:
+  - In the cluster, after the deployment
+  - On the computer of the final user
+  - In the audit log of the API server
+explanation:
+  en: If the scan fails, the pipeline stops and the image does not leave. Scan the registry again later, for new vulnerabilities.
+  pt: Se a análise falhar, o pipeline para e a imagem não sai. Volta a analisar o registo mais tarde, por causa de vulnerabilidades novas.
+whyNot:
+  In the cluster, after the deployment:
+    en: It is useful too, but by then the image is already published and running.
+    pt: Também é útil, mas nessa altura a imagem já está publicada e a correr.
+source: https://trivy.dev/
+reviewedBy: []

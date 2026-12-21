@@ -1,0 +1,12 @@
+topic: scheduling
+question: What are the two main phases the kube-scheduler goes through when placing a Pod?
+correct: Filtering and scoring
+wrong:
+  - Binding and draining
+  - Pulling and starting
+  - Watching and healing
+explanation:
+  en: It first filters the feasible nodes, then scores them and picks the best.
+  pt: Primeiro filtra os nós viáveis, depois pontua-os e escolhe o melhor.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+reviewedBy: []

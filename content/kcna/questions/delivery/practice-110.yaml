@@ -1,0 +1,12 @@
+topic: application-delivery
+question: In Helm 3, which option makes helm upgrade undo its changes by itself when the upgrade fails?
+correct: --atomic
+wrong:
+  - --install
+  - --dry-run
+  - --reuse-values
+explanation:
+  en: With --atomic, Helm waits for the resources to be ready and goes back to the previous release if something fails. Helm 4 calls this option --rollback-on-failure.
+  pt: Com --atomic, o Helm espera que os recursos fiquem prontos e volta à release anterior se algo falhar. No Helm 4 esta opção chama-se --rollback-on-failure.
+source: https://helm.sh/docs/v3/helm/helm_upgrade/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: admission-control
+question: Which tool lets you write Kubernetes policies as YAML resources, without learning another language?
+correct: Kyverno
+wrong:
+  - Open Policy Agent
+  - Falco
+  - kube-bench
+explanation:
+  en: Kyverno policies are Kubernetes resources. They can check, change or create objects, and verify signatures of images.
+  pt: As políticas do Kyverno são recursos do Kubernetes. Podem verificar, alterar ou criar objetos, e verificar assinaturas de imagens.
+whyNot:
+  Open Policy Agent:
+    en: Its policies are written in the Rego language.
+    pt: As suas políticas são escritas na linguagem Rego.
+source: https://kyverno.io/docs/introduction/
+reviewedBy: []

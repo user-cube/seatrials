@@ -1,0 +1,12 @@
+topic: scheduling
+question: You add an empty node to a busy cluster. What does the scheduler do with the Pods already running on other nodes?
+correct: Nothing, it only places Pods that have no node yet
+wrong:
+  - It moves Pods until every node has the same number
+  - It moves only the Pods with the lowest priority
+  - It restarts all Deployments to use the new node
+explanation:
+  en: The scheduler chooses a node once, when a Pod is new. Running Pods stay where they are. The new node gets Pods as they are created or replaced.
+  pt: O scheduler escolhe o nó uma vez, quando o Pod é novo. Os Pods em execução ficam onde estão. O nó novo recebe Pods à medida que são criados ou substituídos.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+reviewedBy: []

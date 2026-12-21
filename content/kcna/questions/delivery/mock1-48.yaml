@@ -1,0 +1,12 @@
+topic: application-delivery
+question: What is a canary deployment?
+correct: Releasing a new version to a small share of users first
+wrong:
+  - Releasing a new version to all the users at one time
+  - Keeping an old version running only as a cold backup
+  - Running a new version only in the developer's cluster
+explanation:
+  en: You start with a small share of traffic, observe, and only then widen the release.
+  pt: Começas com uma fração pequena do tráfego, observas e só depois alargas.
+source: https://glossary.cncf.io/canary-deployment/
+reviewedBy: []

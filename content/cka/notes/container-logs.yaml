@@ -1,0 +1,33 @@
+summary:
+  en: Containers write to stdout and stderr, and the kubelet keeps it on the node. kubectl logs reads it.
+  pt: Os contentores escrevem para stdout e stderr, e o kubelet guarda isso no nó. O kubectl logs lê-o.
+concepts:
+  - term:
+      en: kubectl logs
+      pt: kubectl logs
+    text:
+      en: -c for a container, -f to follow, --previous for the one that crashed, --tail and --since to cut.
+      pt: -c para um contentor, -f para seguir, --previous para o que falhou, --tail e --since para cortar.
+  - term:
+      en: Several Pods
+      pt: Vários Pods
+    text:
+      en: kubectl logs -l app=web, or deploy/web for one Pod of the Deployment.
+      pt: kubectl logs -l app=web, ou deploy/web para um Pod do Deployment.
+  - term:
+      en: Sidecar
+      pt: Sidecar
+    text:
+      en: A second container that reads a log file and writes it to its own stdout.
+      pt: Um segundo contentor que lê um ficheiro de log e o escreve no seu stdout.
+  - term:
+      en: Events
+      pt: Eventos
+    text:
+      en: kubectl get events and kubectl describe show what Kubernetes did, not what the app wrote.
+      pt: O kubectl get events e o kubectl describe mostram o que o Kubernetes fez, não o que a app escreveu.
+exam:
+  - en: kubectl logs <pod> > /path/file saves the output, as tasks often ask.
+    pt: kubectl logs <pod> > /caminho/ficheiro guarda o resultado, como as tarefas costumam pedir.
+  - en: "An empty log with CrashLoopBackOff: try --previous, then the events."
+    pt: "Um log vazio com CrashLoopBackOff: experimenta --previous, e depois os eventos."

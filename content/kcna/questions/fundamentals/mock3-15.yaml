@@ -1,0 +1,16 @@
+topic: administration
+question: In a cluster with several control plane nodes, how many kube-scheduler instances are active at once?
+correct: One, chosen through leader election
+wrong:
+  - All of them, sharing the Pods equally
+  - One for each namespace in the cluster
+  - One for each worker node in the cluster
+explanation:
+  en: The instances compete for a lock. The one that has it works, and the others wait to take its place. The controller manager works the same way. API servers can all be active together.
+  pt: As instâncias disputam um bloqueio. A que o tem trabalha, e as outras esperam para a substituir. O controller manager funciona da mesma forma. Os API servers podem estar todos ativos.
+whyNot:
+  All of them, sharing the Pods equally:
+    en: The API server works like that. Two active schedulers could work on the same Pod at the same time.
+    pt: O API server é que funciona assim. Dois schedulers ativos podiam tratar o mesmo Pod duas vezes.
+source: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-scheduler/
+reviewedBy: []

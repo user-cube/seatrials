@@ -1,0 +1,12 @@
+topic: networking
+question: Which field of a Service names the port where the container listens?
+correct: targetPort
+wrong:
+  - port
+  - nodePort
+  - hostPort
+explanation:
+  en: The Service sends the traffic to targetPort, so it must match the port of the container. port is the Service's own port, and nodePort is opened on every node.
+  pt: O Service envia o tráfego para o targetPort, por isso tem de coincidir com a porta do container. port é a porta do próprio Service e nodePort é aberta em todos os nós.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

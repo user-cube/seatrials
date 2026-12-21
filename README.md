@@ -90,7 +90,7 @@ To publish your own copy, see [Deploy](docs/deploy.md).
 
 | Folder | Contents |
 | --- | --- |
-| `public/exams/` | The exams: questions, sources and information, as JSON |
+| `content/` | The exams: questions, notes, sources and information, as YAML. The build turns them into the JSON in `public/exams/` |
 | `src/pages/`, `src/components/` | What is on screen |
 | `src/lib/` | The rules of mocks and practice, the saved progress, the PDF and the interface text |
 | `scripts/` | The build steps and the tools for the questions |

@@ -1,0 +1,19 @@
+topic: administration
+question: Which of these resources is cluster-scoped rather than namespaced?
+correct: PersistentVolume
+wrong:
+  - PersistentVolumeClaim
+  - ConfigMap
+  - Role
+explanation:
+  en: A PV is storage that a claim from any namespace can use, so it belongs to none. PVs, Nodes, Namespaces, StorageClasses and ClusterRoles belong to the cluster. A PVC lives in a namespace.
+  pt: Um PV é armazenamento que um pedido de qualquer namespace pode usar, por isso não pertence a nenhum. PVs, Nodes, Namespaces, StorageClasses e ClusterRoles são do cluster. O PVC vive num namespace.
+whyNot:
+  PersistentVolumeClaim:
+    en: The claim lives in the namespace of the Pod that uses it. Only the volume is cluster-wide.
+    pt: O pedido vive no namespace do Pod que o usa. Só o volume é do cluster.
+  Role:
+    en: A Role is namespaced. The cluster-wide version is the ClusterRole.
+    pt: Um Role pertence a um namespace. A versão para todo o cluster é o ClusterRole.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: application-delivery
+question: What is "configuration drift" in a GitOps setup?
+correct: The live state differs from the state declared in Git
+wrong:
+  - The Git repository has several open merge requests
+  - The container image is older than the base image
+  - The cluster runs on a newer version than kubectl
+explanation:
+  en: Something changed the cluster without changing Git, so the two no longer match. The agent detects drift and can correct it. In Argo CD the application shows as OutOfSync.
+  pt: Algo alterou o cluster sem alterar o Git, por isso os dois deixaram de coincidir. O agente deteta drift e pode corrigi-lo sozinho. No Argo CD a aplicação aparece OutOfSync.
+source: https://glossary.cncf.io/gitops/
+reviewedBy: []

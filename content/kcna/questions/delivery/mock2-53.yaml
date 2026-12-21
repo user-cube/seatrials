@@ -1,0 +1,12 @@
+topic: debugging
+question: Which command previews what would change in the cluster before you apply a manifest?
+correct: kubectl diff -f app.yaml
+wrong:
+  - kubectl get -f app.yaml
+  - kubectl patch -f app.yaml
+  - kubectl replace -f app.yaml
+explanation:
+  en: diff compares the object in the cluster with the result of the local manifest.
+  pt: O diff compara o objeto que está no cluster com o resultado do manifesto local.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/
+reviewedBy: []

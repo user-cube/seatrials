@@ -1,0 +1,12 @@
+topic: ecosystem-and-principles
+question: Which characteristic is typical of a cloud native application?
+correct: It is built from loosely coupled services that can scale independently
+wrong:
+  - It depends on one large server that is upgraded when load increases
+  - It needs manual changes on each server to release a new version
+  - It stores user sessions on the local disk of one specific machine
+explanation:
+  en: Each service can be changed, scaled and recovered without touching the others. Automation and resilience are also typical.
+  pt: Cada serviço pode ser alterado, escalado e recuperado sem mexer nos outros. A automação e a resiliência também são típicas.
+source: https://glossary.cncf.io/cloud-native-tech/
+reviewedBy: []

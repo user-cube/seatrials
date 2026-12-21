@@ -1,0 +1,12 @@
+topic: core-concepts
+question: What does the cloud-controller-manager do?
+correct: It links the cluster to the API of the cloud provider
+wrong:
+  - It stores the cluster state in the cloud provider's database
+  - It decides which cloud region each of the Pods should run in
+  - It bills each namespace for the cloud resources it consumes
+explanation:
+  en: It keeps the code of each provider apart from the rest of Kubernetes. It handles load balancers, routes and the node lifecycle in the cloud, for example.
+  pt: Mantém o código de cada fornecedor separado do resto do Kubernetes. Trata, por exemplo, de load balancers, rotas e do ciclo de vida dos nós na cloud.
+source: https://kubernetes.io/docs/concepts/architecture/cloud-controller/
+reviewedBy: []

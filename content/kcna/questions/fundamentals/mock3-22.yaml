@@ -1,0 +1,12 @@
+topic: containerization
+question: What is a benefit of using a distroless base image?
+correct: It has fewer packages, so there is less to attack
+wrong:
+  - It has a shell and a package manager for debugging
+  - It works only with applications written in Java
+  - It updates itself each time the container starts
+explanation:
+  en: It contains only the app and the libraries it needs, so there are fewer flaws to exploit. There is no shell, so debug with an ephemeral container instead.
+  pt: Contém só a aplicação e as bibliotecas de que precisa, por isso há menos falhas para explorar. Não tem shell, por isso faz-se debug com um container efémero.
+source: https://github.com/GoogleContainerTools/distroless
+reviewedBy: []

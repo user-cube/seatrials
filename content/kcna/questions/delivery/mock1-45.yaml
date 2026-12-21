@@ -1,0 +1,12 @@
+topic: application-delivery
+question: Which tool is a package manager for Kubernetes applications?
+correct: Helm
+wrong:
+  - Prometheus
+  - Fluentd
+  - containerd
+explanation:
+  en: It installs, upgrades and removes an application with all its resources, like apt does for Linux packages. Helm packages manifests into charts. An installed chart is called a release.
+  pt: Instala, atualiza e remove uma aplicação com todos os seus recursos, como o apt faz com os pacotes do Linux. O Helm empacota manifestos em charts. Uma instalação de um chart chama-se release.
+source: https://helm.sh/docs/intro/introduction/
+reviewedBy: []

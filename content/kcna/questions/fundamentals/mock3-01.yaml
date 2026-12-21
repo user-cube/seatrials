@@ -1,0 +1,16 @@
+topic: core-concepts
+question: What happens by default to the Pods of a Deployment when you delete the Deployment?
+correct: They are deleted too, through owner references
+wrong:
+  - They keep running until each node is restarted
+  - They are moved to a new Deployment by default
+  - They are paused until someone deletes them too
+explanation:
+  en: Each object records its owner, and deleting the owner also deletes what it owns. Garbage collection removes the ReplicaSet and the Pods. --cascade=orphan keeps them.
+  pt: Cada objeto regista o seu dono, e apagar o dono apaga também o que lhe pertence. O garbage collection remove o ReplicaSet e os Pods. Com --cascade=orphan eles ficam.
+whyNot:
+  They keep running until each node is restarted:
+    en: They only stay if you delete the Deployment with --cascade=orphan.
+    pt: Só ficam se apagares o Deployment com --cascade=orphan.
+source: https://kubernetes.io/docs/concepts/architecture/garbage-collection/
+reviewedBy: []

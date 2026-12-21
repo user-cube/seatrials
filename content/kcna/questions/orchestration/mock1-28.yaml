@@ -1,0 +1,16 @@
+topic: networking
+question: What does an Ingress resource need in order to have any effect?
+correct: An Ingress controller running in the cluster
+wrong:
+  - A LoadBalancer Service for every backend Pod
+  - A service mesh with sidecars in every Pod
+  - A NetworkPolicy that allows external traffic
+explanation:
+  en: The Ingress resource only describes HTTP(S) rules. The controller is what applies them.
+  pt: O recurso Ingress só descreve regras HTTP(S). É o controller que as aplica.
+whyNot:
+  A LoadBalancer Service for every backend Pod:
+    en: One is often used in front of the controller, but not one per Pod.
+    pt: É comum haver um à frente do controller, mas não um por Pod.
+source: https://kubernetes.io/docs/concepts/services-networking/ingress/
+reviewedBy: []

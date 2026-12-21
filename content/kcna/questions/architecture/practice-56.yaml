@@ -1,0 +1,12 @@
+topic: ecosystem-and-principles
+question: What is an important benefit of open standards such as OCI, CRI and CNI?
+correct: Components can be swapped without vendor lock-in
+wrong:
+  - Components must all come from the same vendor
+  - Clusters no longer need to be upgraded over time
+  - Applications run faster than native processes do
+explanation:
+  en: Any tool that follows the standard fits in the place of another. This is why you can change the runtime or network plugin without changing applications.
+  pt: Qualquer ferramenta que siga a norma encaixa no lugar de outra. Por isso podes trocar de runtime ou de plugin de rede sem mudar as aplicações.
+source: https://kubernetes.io/docs/concepts/containers/cri/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: administration
+question: Which command adds the label tier=front to an existing Pod named web?
+correct: kubectl label pod web tier=front
+wrong:
+  - kubectl annotate pod web tier=front
+  - kubectl set selector pod web tier=front
+  - kubectl tag pod web tier=front
+explanation:
+  en: kubectl label adds or changes labels on an object. To change a label that already exists, add --overwrite.
+  pt: O kubectl label acrescenta ou altera labels num objeto. Para mudar uma label que já existe, acrescenta --overwrite.
+whyNot:
+  kubectl annotate pod web tier=front:
+    en: That adds an annotation, which selectors do not use.
+    pt: Isso acrescenta uma anotação, que os seletores não usam.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_label/
+reviewedBy: []

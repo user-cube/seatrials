@@ -1,0 +1,12 @@
+topic: containerization
+question: How can one image tag work on both amd64 and arm64 nodes?
+correct: The tag points to an index with one image per platform
+wrong:
+  - The kubelet translates the binary when the Pod is started
+  - The registry compiles the image again after each request
+  - The image includes a virtual machine for each platform
+explanation:
+  en: The runtime picks the image that matches its node.
+  pt: O runtime escolhe a imagem que corresponde ao nó.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

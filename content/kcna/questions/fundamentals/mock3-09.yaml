@@ -1,0 +1,12 @@
+topic: core-concepts
+question: Which protocol style does the Kubernetes API use?
+correct: REST over HTTP
+wrong:
+  - SOAP over SMTP
+  - GraphQL over UDP
+  - FTP with YAML files
+explanation:
+  en: Each object has an address, and you act on it with HTTP verbs such as GET, POST and DELETE. kubectl turns your commands into HTTP requests. Add -v=8 to see them.
+  pt: Cada objeto tem um endereço, e atuas sobre ele com verbos HTTP como GET, POST e DELETE. O kubectl transforma os comandos em pedidos HTTP. Com -v=8 consegues vê-los.
+source: https://kubernetes.io/docs/concepts/overview/kubernetes-api/
+reviewedBy: []

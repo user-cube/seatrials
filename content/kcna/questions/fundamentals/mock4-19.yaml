@@ -1,0 +1,12 @@
+topic: scheduling
+question: What happens to a new Pod when no node meets its requirements?
+correct: It waits without a node until one is suitable
+wrong:
+  - It is deleted and its controller reports an error
+  - It runs on the node with the most free memory
+  - It gets lower requests until a node can take it
+explanation:
+  en: The Pod stays Pending, and the scheduler tries again when something changes, such as a new node or free capacity. Its events say which requirement was not met.
+  pt: O Pod fica em Pending, e o scheduler volta a tentar quando algo muda, como um nó novo ou capacidade livre. Os eventos dizem que requisito não foi cumprido.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: core-concepts
+question: What happens to the Pods of a Deployment when you change its container image?
+correct: A new ReplicaSet is created and Pods are replaced step by step
+wrong:
+  - The existing Pods are edited in place and keep their addresses
+  - All of the Pods are paused until an administrator approves it
+  - Only Pods created after the next scale-up use the new image
+explanation:
+  en: A change to the template starts a rollout with a new ReplicaSet.
+  pt: Uma alteração ao template inicia um rollout com um ReplicaSet novo.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

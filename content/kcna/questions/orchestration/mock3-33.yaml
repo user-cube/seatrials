@@ -1,0 +1,12 @@
+topic: security
+question: A Pod never calls the Kubernetes API. Which setting reduces its risk?
+correct: "automountServiceAccountToken: false"
+wrong:
+  - "shareProcessNamespace: true"
+  - "hostNetwork: true"
+  - "enableServiceLinks: true"
+explanation:
+  en: By default the Pod gets a token for the API, and this setting stops that. Without the token, an attacker in the container cannot use the ServiceAccount.
+  pt: Por omissão, o Pod recebe um token para a API, e esta definição evita isso. Sem o token, quem atacar o container não consegue usar o ServiceAccount.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+reviewedBy: []

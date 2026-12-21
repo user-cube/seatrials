@@ -1,0 +1,12 @@
+topic: containerization
+question: What is a container image?
+correct: A read-only package with the app and its dependencies
+wrong:
+  - A running process that is isolated from its host
+  - A snapshot of the memory of a running process
+  - A virtual disk that has its own kernel installed
+explanation:
+  en: It contains everything the app needs to run and does not change after it is built. The image is the template. The container is the running instance.
+  pt: Contém tudo o que a aplicação precisa para correr e não muda depois de criada. A imagem é o modelo. O container é a instância em execução.
+source: https://glossary.cncf.io/container-image/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: containerization
+question: Which Dockerfile instruction adds files from your project to the image?
+correct: COPY
+wrong:
+  - EXPOSE
+  - WORKDIR
+  - ENTRYPOINT
+explanation:
+  en: COPY takes files from the build context, usually the project folder, and puts them in a new layer of the image.
+  pt: O COPY leva ficheiros do contexto de build, normalmente a pasta do projeto, e coloca-os numa nova camada da imagem.
+source: https://docs.docker.com/reference/dockerfile/
+reviewedBy: []

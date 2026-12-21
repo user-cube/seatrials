@@ -4,19 +4,21 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { parse } from 'yaml';
 import type { QuestionFile } from '../../src/lib/types';
 
 // The review page, on a copy of the questions.
 const PORT = 4190, URL = `http://localhost:${PORT}/`;
 let folder: string, server: ChildProcess;
-const file = () => readFileSync(join(folder, 'kcna/fundamentals.json'), 'utf8');
-const question = (id: string) => (JSON.parse(file()) as QuestionFile[]).find(q => q.id === id)!;
+// Each question is one file, named after its id.
+const file = (id = 'mock1-01') => readFileSync(join(folder, `kcna/questions/fundamentals/${id}.yaml`), 'utf8');
+const question = (id: string) => ({ ...parse(file(id)), id }) as QuestionFile;
 
 test.beforeEach(async ({ isMobile }) => {
   test.skip(isMobile, 'runs once');
-  folder = mkdtempSync(join(tmpdir(), 'exams-'));
-  cpSync('public/exams', folder, { recursive: true });
-  server = spawn(process.execPath, ['scripts/review.mjs'], { env: { ...process.env, EXAMS_DIR: folder, PORT: String(PORT) } });
+  folder = mkdtempSync(join(tmpdir(), 'content-'));
+  cpSync('content', folder, { recursive: true });
+  server = spawn(process.execPath, ['scripts/review.mjs'], { env: { ...process.env, CONTENT_DIR: folder, PORT: String(PORT) } });
   await new Promise(ready => server.stdout!.once('data', ready));
 });
 test.afterEach(async ({ isMobile }) => { if (isMobile) return; const gone = new Promise(end => server.once('exit', end)); server.kill(); await gone; rmSync(folder, { recursive: true }); });

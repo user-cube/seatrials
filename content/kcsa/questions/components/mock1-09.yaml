@@ -1,0 +1,16 @@
+topic: control-plane-and-clients
+question: In which order does the API server process a request to create an object?
+correct: Authentication, authorization, admission control
+wrong:
+  - Authorization, authentication, admission control
+  - Admission control, authentication, authorization
+  - Authentication, admission control, authorization
+explanation:
+  en: First it finds out who is asking, then if they are allowed, and only then the admission controllers check or change the object.
+  pt: Primeiro descobre quem está a pedir, depois se tem permissão, e só então os admission controllers verificam ou alteram o objeto.
+whyNot:
+  Authentication, admission control, authorization:
+    en: Admission control only runs for requests that are already authorized.
+    pt: O admission control só corre para pedidos que já foram autorizados.
+source: https://kubernetes.io/docs/concepts/security/controlling-access/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: observability
+question: Which Prometheus metric type only goes up, or resets to zero on restart?
+correct: Counter
+wrong:
+  - Gauge
+  - Histogram
+  - Summary
+explanation:
+  en: It counts things that happened, and those only add up. Total requests is a counter. Memory in use is a gauge, because it goes up and down.
+  pt: Conta coisas que aconteceram, e essas só se acumulam. Total de pedidos é counter. Memória usada é gauge, porque sobe e desce.
+source: https://prometheus.io/docs/concepts/metric_types/
+reviewedBy: []

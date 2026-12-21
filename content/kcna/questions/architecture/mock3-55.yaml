@@ -1,0 +1,12 @@
+topic: observability
+question: What makes an alert useful for the person on call?
+correct: It points to a problem for users that needs action
+wrong:
+  - It is sent each time a metric changes its value
+  - It is sent for every Pod that has been restarted
+  - It contains the full logs of the whole cluster
+explanation:
+  en: If there is nothing to do, the alert is only an interruption. Too many alerts without action lead to alert fatigue.
+  pt: Se não houver nada a fazer, o alerta é só uma interrupção. Demasiados alertas sem ação levam a que as pessoas os ignorem.
+source: https://prometheus.io/docs/practices/alerting/
+reviewedBy: []

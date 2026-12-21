@@ -1,0 +1,12 @@
+topic: networking
+question: In the Gateway API, which resource is normally managed by application teams?
+correct: HTTPRoute
+wrong:
+  - GatewayClass
+  - Gateway
+  - IngressClass
+explanation:
+  en: HTTPRoute says which paths go to which Service, and the team of the app is the one that knows that. Infrastructure providers own GatewayClass, and cluster operators own Gateway.
+  pt: O HTTPRoute diz que caminhos vão para que Service, e quem sabe isso é a equipa da aplicação. O GatewayClass é do fornecedor de infraestrutura e o Gateway é dos operadores do cluster.
+source: https://kubernetes.io/docs/concepts/services-networking/gateway/
+reviewedBy: []

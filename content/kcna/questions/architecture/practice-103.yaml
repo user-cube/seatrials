@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: What is a working group (WG) in Kubernetes?
+correct: A temporary group for a topic that spans several SIGs
+wrong:
+  - A permanent group that owns one part of the source code
+  - A commercial team that gives support to large customers
+  - A group of users who meet in the same city every month
+explanation:
+  en: SIGs are permanent and own code. Working groups end when their goal is reached.
+  pt: Os SIGs são permanentes e donos de código. Os working groups terminam quando cumprem o objetivo.
+source: https://github.com/kubernetes/community/blob/HEAD/governance.md
+reviewedBy: []

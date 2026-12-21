@@ -1,0 +1,12 @@
+topic: networking
+question: What does a Service of type LoadBalancer do in a cloud environment?
+correct: It requests an external load balancer from the provider
+wrong:
+  - It balances Pods between nodes according to CPU usage
+  - It creates a DNS record that points to another domain
+  - It installs an Ingress controller on each worker node
+explanation:
+  en: The cloud creates the load balancer and points it at the Service. It builds on NodePort and ClusterIP. Without a cloud integration, the external IP stays pending.
+  pt: A cloud cria o load balancer e aponta-o para o Service. Assenta em NodePort e ClusterIP. Sem integração com uma cloud, o IP externo fica pending.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

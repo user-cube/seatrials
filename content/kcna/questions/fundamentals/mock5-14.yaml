@@ -1,0 +1,12 @@
+topic: administration
+question: What is kubeadm for?
+correct: Creating a cluster and joining nodes to it
+wrong:
+  - Running containers on each of the nodes
+  - Sending the logs of the cluster to storage
+  - Choosing a node for each new Pod
+explanation:
+  en: kubeadm init sets up a control plane, and kubeadm join adds nodes. It also helps with upgrades. It does not run Pods or install add-ons such as the network plugin.
+  pt: O kubeadm init prepara um control plane, e o kubeadm join acrescenta nós. Também ajuda nas atualizações. Não corre Pods nem instala extras como o plugin de rede.
+source: https://kubernetes.io/docs/reference/setup-tools/kubeadm/
+reviewedBy: []

@@ -1,0 +1,204 @@
+id: kcsa
+name: KCSA
+title: Kubernetes and Cloud Native Security Associate
+questions: 60
+minutes: 90
+pass: 75
+domains:
+  - id: O
+    name: Overview of Cloud Native Security
+    weight: 14
+    perMock: 8
+    file: overview
+    topics:
+      - cloud-and-infrastructure
+      - controls-and-isolation
+      - images-and-code
+  - id: C
+    name: Kubernetes Cluster Component Security
+    weight: 22
+    perMock: 13
+    file: components
+    topics:
+      - control-plane-and-clients
+      - etcd-and-storage
+      - nodes-and-runtime
+      - pods-and-networking
+  - id: F
+    name: Kubernetes Security Fundamentals
+    weight: 22
+    perMock: 13
+    file: fundamentals
+    topics:
+      - pod-security
+      - authentication-and-authorization
+      - secrets
+      - segmentation-and-network-policy
+      - audit-logging
+  - id: T
+    name: Kubernetes Threat Model
+    weight: 16
+    perMock: 10
+    file: threats
+    topics:
+      - trust-boundaries-and-data
+      - persistence-and-privilege-escalation
+      - denial-of-service
+      - compromised-containers-and-network
+  - id: P
+    name: Platform Security
+    weight: 16
+    perMock: 10
+    file: platform
+    topics:
+      - supply-chain-and-registries
+      - observability
+      - service-mesh-and-certificates
+      - admission-control
+  - id: L
+    name: Compliance and Security Frameworks
+    weight: 10
+    perMock: 6
+    file: compliance
+    topics:
+      - compliance-frameworks
+      - threat-modeling-frameworks
+      - supply-chain-compliance-and-tooling
+labs:
+  - kubectl create ns kcsa && kubectl label ns kcsa pod-security.kubernetes.io/enforce=restricted
+  - kubectl -n kcsa run web --image=nginx
+  - |-
+    kubectl label --overwrite ns kcsa pod-security.kubernetes.io/enforce=baseline
+    kubectl -n kcsa run web --image=nginx
+  - kubectl -n kcsa run root --image=busybox --privileged -- sleep 1d
+  - |-
+    kubectl -n kcsa create secret generic db --from-literal=password=example
+    kubectl -n kcsa get secret db -o jsonpath='{.data.password}' | base64 -d
+  - |-
+    kubectl -n kcsa create sa app
+    kubectl auth can-i list pods -n kcsa --as=system:serviceaccount:kcsa:app
+  - |-
+    kubectl -n kcsa create role reader --verb=get,list --resource=pods
+    kubectl -n kcsa create rolebinding reader --role=reader --serviceaccount=kcsa:app
+    kubectl auth can-i list pods -n kcsa --as=system:serviceaccount:kcsa:app
+  - kubectl delete ns kcsa
+study:
+  cloud-and-infrastructure:
+    - - Cloud Native Security
+      - https://kubernetes.io/docs/concepts/security/cloud-native-security/
+    - - Security Checklist
+      - https://kubernetes.io/docs/concepts/security/security-checklist/
+  controls-and-isolation:
+    - - Runtime Class
+      - https://kubernetes.io/docs/concepts/containers/runtime-class/
+    - - Zero trust, in short
+      - https://glossary.cncf.io/zero-trust-architecture/
+  images-and-code:
+    - - Images
+      - https://kubernetes.io/docs/concepts/containers/images/
+    - - Building best practices
+      - https://docs.docker.com/build/building/best-practices/
+  control-plane-and-clients:
+    - - Controlling Access to the API
+      - https://kubernetes.io/docs/concepts/security/controlling-access/
+    - - Kubeconfig files
+      - https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
+  etcd-and-storage:
+    - - API Server Bypass Risks
+      - https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/
+    - - etcd transport security
+      - https://etcd.io/docs/v3.6/op-guide/security/
+  nodes-and-runtime:
+    - - Kubelet authentication and authorization
+      - https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/
+    - - Using Node Authorization
+      - https://kubernetes.io/docs/reference/access-authn-authz/node/
+  pods-and-networking:
+    - - Configure a Security Context
+      - https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+    - - Application Security Checklist
+      - https://kubernetes.io/docs/concepts/security/application-security-checklist/
+  pod-security:
+    - - Pod Security Standards
+      - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+    - - Pod Security Admission
+      - https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  authentication-and-authorization:
+    - - Authenticating
+      - https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+    - - Using RBAC Authorization
+      - https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+    - - RBAC Good Practices
+      - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  secrets:
+    - - Secrets
+      - https://kubernetes.io/docs/concepts/configuration/secret/
+    - - Good practices for Secrets
+      - https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+    - - Encrypting Data at Rest
+      - https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+  segmentation-and-network-policy:
+    - - Network Policies
+      - https://kubernetes.io/docs/concepts/services-networking/network-policies/
+    - - Multi-tenancy
+      - https://kubernetes.io/docs/concepts/security/multi-tenancy/
+  audit-logging:
+    - - Auditing
+      - https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  trust-boundaries-and-data:
+    - - Kubernetes threat model (CNCF)
+      - https://github.com/cncf/financial-user-group/tree/main/projects/k8s-threat-model
+    - - Threat modeling process
+      - https://community.owasp.org/Threat_Modeling_Process
+  persistence-and-privilege-escalation:
+    - - RBAC Good Practices
+      - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+    - - Threat Matrix for Kubernetes
+      - https://microsoft.github.io/Threat-Matrix-for-Kubernetes/
+  denial-of-service:
+    - - Resource Quotas
+      - https://kubernetes.io/docs/concepts/policy/resource-quotas/
+    - - Limit Ranges
+      - https://kubernetes.io/docs/concepts/policy/limit-range/
+    - - API Priority and Fairness
+      - https://kubernetes.io/docs/concepts/cluster-administration/flow-control/
+  compromised-containers-and-network:
+    - - ATT&CK matrix for containers
+      - https://attack.mitre.org/matrices/enterprise/containers/
+    - - Network Policies
+      - https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  supply-chain-and-registries:
+    - - Sigstore overview
+      - https://docs.sigstore.dev/about/overview/
+    - - SBOM (CISA)
+      - https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom
+  observability:
+    - - Falco
+      - https://falco.org/docs/
+    - - Observability
+      - https://kubernetes.io/docs/concepts/cluster-administration/observability/
+  service-mesh-and-certificates:
+    - - Istio security
+      - https://istio.io/latest/docs/concepts/security/
+    - - PKI certificates and requirements
+      - https://kubernetes.io/docs/setup/best-practices/certificates/
+  admission-control:
+    - - Admission Controllers
+      - https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+    - - Validating Admission Policy
+      - https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
+  compliance-frameworks:
+    - - CIS Kubernetes Benchmark
+      - https://www.cisecurity.org/benchmark/kubernetes
+    - - NIST SP 800-190
+      - https://csrc.nist.gov/pubs/sp/800/190/final
+  threat-modeling-frameworks:
+    - - STRIDE
+      - https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+    - - MITRE ATT&CK
+      - https://attack.mitre.org/
+  supply-chain-compliance-and-tooling:
+    - - SLSA
+      - https://slsa.dev/
+    - - kube-bench
+      - https://github.com/aquasecurity/kube-bench

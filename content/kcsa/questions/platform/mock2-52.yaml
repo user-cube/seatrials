@@ -1,0 +1,16 @@
+topic: service-mesh-and-certificates
+question: In Istio, which mTLS mode accepts only encrypted traffic?
+correct: STRICT
+wrong:
+  - PERMISSIVE
+  - DISABLE
+  - SIMPLE
+explanation:
+  en: With STRICT, a connection without mutual TLS is refused. PERMISSIVE is for the time when some clients are not in the mesh yet.
+  pt: Com STRICT, uma ligação sem TLS mútuo é recusada. O PERMISSIVE é para quando alguns clientes ainda não estão na mesh.
+whyNot:
+  PERMISSIVE:
+    en: It accepts both, which helps while you migrate.
+    pt: Aceita os dois tipos, o que ajuda durante a migração.
+source: https://istio.io/latest/docs/concepts/security/
+reviewedBy: []

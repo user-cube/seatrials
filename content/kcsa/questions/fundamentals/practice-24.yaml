@@ -1,0 +1,12 @@
+topic: audit-logging
+question: Where would you look to find out who deleted a Deployment yesterday?
+correct: In the audit log of the API server
+wrong:
+  - In the logs of the deleted Pods
+  - In the metrics of the kubelet
+  - In the history of the image registry
+explanation:
+  en: The audit log has the user, the verb, the object and the time of each request, if the policy records it.
+  pt: O audit log tem o utilizador, o verbo, o objeto e a hora de cada pedido, se a policy o registar.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

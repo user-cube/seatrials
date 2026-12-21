@@ -1,0 +1,12 @@
+topic: application-delivery
+question: What is the difference between continuous delivery and continuous deployment?
+correct: Delivery keeps a manual approval before production, deployment does not
+wrong:
+  - Delivery is for containers only, while deployment is for virtual machines
+  - Delivery runs the tests of the application, while deployment skips them
+  - Delivery happens once per year, while deployment happens every month
+explanation:
+  en: In both, the code is always ready to ship. With deployment, every change that passes the tests goes to production.
+  pt: Nas duas o código está sempre pronto. Na deployment cada alteração aprovada nos testes vai para produção.
+source: https://glossary.cncf.io/continuous-deployment/
+reviewedBy: []

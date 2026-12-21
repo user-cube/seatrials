@@ -1,0 +1,12 @@
+topic: debugging
+question: Which command lists the Pods together with all their labels?
+correct: kubectl get pods --show-labels
+wrong:
+  - kubectl get pods -o labels
+  - kubectl describe labels pods
+  - kubectl label pods --list
+explanation:
+  en: --show-labels adds a column with the labels of each Pod. It helps when a Service or a Deployment does not select the Pods you expect.
+  pt: --show-labels acrescenta uma coluna com as labels de cada Pod. Ajuda quando um Service ou um Deployment não escolhe os Pods que esperavas.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/
+reviewedBy: []

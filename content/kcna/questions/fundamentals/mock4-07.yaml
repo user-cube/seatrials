@@ -1,0 +1,12 @@
+topic: core-concepts
+question: "A Job has completions: 5 and parallelism: 2. How does it run?"
+correct: Up to two Pods at a time, until five succeed
+wrong:
+  - Five Pods at the same time, each of them run twice
+  - Two Pods in total, with five containers in each
+  - Five Pods at a time, until two of them succeed
+explanation:
+  en: completions is how many Pods must finish successfully, and parallelism is how many can run at the same time. The Job starts new Pods as others finish, until it reaches five.
+  pt: completions é quantos Pods têm de terminar com sucesso, e parallelism é quantos podem correr ao mesmo tempo. O Job arranca novos Pods à medida que outros terminam, até chegar a cinco.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/job/
+reviewedBy: []

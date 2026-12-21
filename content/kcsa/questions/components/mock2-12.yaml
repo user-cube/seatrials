@@ -1,0 +1,16 @@
+topic: etcd-and-storage
+question: Which port do clients such as the API server use to talk to etcd by default?
+correct: "2379"
+wrong:
+  - "2380"
+  - "6443"
+  - "10250"
+explanation:
+  en: Clients use 2379. Only the API servers should reach it, and only the etcd members should reach 2380.
+  pt: Os clientes usam a 2379. Só os API servers a devem alcançar, e só os membros do etcd devem alcançar a 2380.
+whyNot:
+  "2380":
+    en: That one is for the etcd members to talk to each other.
+    pt: Essa é para os membros do etcd falarem entre si.
+source: https://kubernetes.io/docs/reference/networking/ports-and-protocols/
+reviewedBy: []

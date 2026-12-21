@@ -1,0 +1,12 @@
+topic: observability
+question: What does a Prometheus exporter do?
+correct: It exposes metrics of a system that has no native support
+wrong:
+  - It sends the alerts from Prometheus to the on-call team
+  - It moves old metrics from Prometheus to cheaper storage
+  - It draws the dashboards that are based on PromQL queries
+explanation:
+  en: It reads the state of the system and translates it into the format that Prometheus understands. node_exporter, for example, exposes the metrics of a Linux host.
+  pt: Lê o estado do sistema e traduz-o para o formato que o Prometheus entende. O node_exporter, por exemplo, expõe as métricas de uma máquina Linux.
+source: https://prometheus.io/docs/instrumenting/exporters/
+reviewedBy: []

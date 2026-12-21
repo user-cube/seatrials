@@ -1,0 +1,12 @@
+topic: debugging
+question: A Pod has two containers. How do you read the logs of the one called sidecar?
+correct: kubectl logs web -c sidecar
+wrong:
+  - kubectl logs sidecar -p web
+  - kubectl describe web -c sidecar
+  - kubectl logs web/sidecar --tail
+explanation:
+  en: -c selects the container. -p is the short form of --previous.
+  pt: -c escolhe o container. -p é a forma curta de --previous.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+reviewedBy: []

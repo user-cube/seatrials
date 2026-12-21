@@ -1,0 +1,16 @@
+topic: scheduling
+question: Which Pods are the first candidates for eviction when a node runs out of memory?
+correct: BestEffort Pods
+wrong:
+  - Guaranteed Pods
+  - DaemonSet Pods
+  - Static Pods
+explanation:
+  en: With no requests, any memory use exceeds the request. Guaranteed Pods are the most protected.
+  pt: Sem requests, qualquer uso de memória excede o pedido. Os Guaranteed são os mais protegidos.
+whyNot:
+  Guaranteed Pods:
+    en: They are among the last, as long as they stay within their requests.
+    pt: São dos últimos, desde que não passem dos seus requests.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+reviewedBy: []

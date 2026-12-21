@@ -1,0 +1,33 @@
+summary:
+  en: kubeadm init creates the control plane, and kubeadm join adds nodes. The network plugin comes after.
+  pt: O kubeadm init cria o control plane, e o kubeadm join junta nós. O plugin de rede vem depois.
+concepts:
+  - term:
+      en: kubeadm init
+      pt: kubeadm init
+    text:
+      en: Creates the certificates, the kubeconfig files and the static Pods of the control plane. Prints the join command at the end.
+      pt: Cria os certificados, os ficheiros kubeconfig e os static Pods do control plane. No fim mostra o comando de join.
+  - term:
+      en: Important options
+      pt: Opções importantes
+    text:
+      en: --apiserver-advertise-address for the address of the API server, and --pod-network-cidr for the range of the Pod network.
+      pt: --apiserver-advertise-address para o endereço do API server, e --pod-network-cidr para a gama da rede dos Pods.
+  - term:
+      en: kubeadm join
+      pt: kubeadm join
+    text:
+      en: Needs the address of the API server, a token and the hash of the CA. Tokens expire after 24 hours.
+      pt: Precisa do endereço do API server, de um token e do hash da CA. Os tokens expiram ao fim de 24 horas.
+  - term:
+      en: Network plugin
+      pt: Plugin de rede
+    text:
+      en: Without one, the nodes stay NotReady and CoreDNS stays Pending. Calico, Cilium and Flannel are examples.
+      pt: Sem ele, os nós ficam NotReady e o CoreDNS fica Pending. Calico, Cilium e Flannel são exemplos.
+exam:
+  - en: Lost the join command? kubeadm token create --print-join-command writes a new one.
+    pt: Perdeste o comando de join? kubeadm token create --print-join-command escreve um novo.
+  - en: After init, copy /etc/kubernetes/admin.conf to ~/.kube/config to use kubectl.
+    pt: Depois do init, copia /etc/kubernetes/admin.conf para ~/.kube/config para usares o kubectl.

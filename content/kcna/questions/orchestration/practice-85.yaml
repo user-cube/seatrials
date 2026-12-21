@@ -1,0 +1,16 @@
+topic: storage
+question: What is static provisioning of storage?
+correct: An administrator creates the PersistentVolumes in advance
+wrong:
+  - Kubernetes creates a volume each time a claim is made
+  - Each Pod gets a fixed amount of disk space on its node
+  - The data of a volume is made read-only after it is written
+explanation:
+  en: Static means that the volumes exist before anyone asks for them, and a claim is then matched to one that fits. With dynamic provisioning, a StorageClass creates the volume when the claim is made.
+  pt: Estático quer dizer que os volumes já existem antes de alguém os pedir, e cada pedido é depois ligado a um que sirva. No aprovisionamento dinâmico, uma StorageClass cria o volume quando o pedido é feito.
+whyNot:
+  Kubernetes creates a volume each time a claim is made:
+    en: That is dynamic provisioning, which uses a StorageClass.
+    pt: Isso é o aprovisionamento dinâmico, que usa uma StorageClass.
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

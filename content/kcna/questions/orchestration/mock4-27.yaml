@@ -1,0 +1,12 @@
+topic: networking
+question: Why do clients connect to a Service instead of directly to the IP address of a Pod?
+correct: The Service address stays the same when Pods are replaced
+wrong:
+  - The IP address of a Pod only works inside its own namespace
+  - The Service makes the app start again when it stops responding
+  - The Service stores the answers of the Pods to reply faster
+explanation:
+  en: Pods come and go, and a new one normally has another IP address. The Service gives one stable address and name, and sends traffic to the Pods that are ready at that moment.
+  pt: Os Pods vão e vêm, e um novo tem normalmente outro endereço IP. O Service dá um endereço e um nome estáveis, e envia o tráfego para os Pods que estão prontos nesse momento.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

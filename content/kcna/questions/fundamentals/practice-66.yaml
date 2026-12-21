@@ -1,0 +1,16 @@
+topic: scheduling
+question: What does kubectl cordon do to Pods that are already running on the node?
+correct: Nothing, because it only blocks new Pods
+wrong:
+  - It evicts them after a short grace period
+  - It restarts them with a lower priority
+  - It moves them to the control plane nodes
+explanation:
+  en: cordon marks the node as unschedulable. Use drain to move existing Pods away.
+  pt: O cordon marca o nó como não agendável. Para retirar os Pods existentes usa-se o drain.
+whyNot:
+  It evicts them after a short grace period:
+    en: That is what drain does.
+    pt: Isso é o que faz o drain.
+source: https://kubernetes.io/docs/concepts/architecture/nodes/
+reviewedBy: []

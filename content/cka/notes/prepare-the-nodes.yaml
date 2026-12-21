@@ -1,0 +1,33 @@
+summary:
+  en: Before kubeadm, each node needs a container runtime, the kubelet, kubeadm and a few kernel settings.
+  pt: Antes do kubeadm, cada nó precisa de um container runtime, do kubelet, do kubeadm e de algumas definições do kernel.
+concepts:
+  - term:
+      en: Container runtime
+      pt: Container runtime
+    text:
+      en: containerd or CRI-O. The kubelet talks to it through the CRI socket.
+      pt: containerd ou CRI-O. O kubelet fala com ele pelo socket do CRI.
+  - term:
+      en: cgroup driver
+      pt: Driver de cgroups
+    text:
+      en: The kubelet and the runtime must use the same one. With systemd, set SystemdCgroup = true in the containerd config.
+      pt: O kubelet e o runtime têm de usar o mesmo. Com systemd, define SystemdCgroup = true na configuração do containerd.
+  - term:
+      en: Kernel settings
+      pt: Definições do kernel
+    text:
+      en: IP forwarding on (net.ipv4.ip_forward = 1). Some plugins also need the br_netfilter module.
+      pt: IP forwarding ligado (net.ipv4.ip_forward = 1). Alguns plugins precisam também do módulo br_netfilter.
+  - term:
+      en: Package repository
+      pt: Repositório de pacotes
+    text:
+      en: pkgs.k8s.io has one repository for each minor version. kubeadm, kubelet and kubectl come from there, and are held at that version.
+      pt: O pkgs.k8s.io tem um repositório para cada versão minor. O kubeadm, o kubelet e o kubectl vêm daí e ficam presos nessa versão.
+exam:
+  - en: "Swap: the kubelet fails to start with swap on, unless its configuration allows it. Turning swap off is the simple way."
+    pt: "Swap: o kubelet não arranca com swap ligado, a não ser que a configuração o permita. Desligar o swap é o mais simples."
+  - en: The kubelet restarts in a loop until kubeadm init or join gives it a configuration. That is normal.
+    pt: O kubelet reinicia em ciclo até o kubeadm init ou join lhe dar uma configuração. É normal.

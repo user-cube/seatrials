@@ -1,0 +1,115 @@
+id: kcna
+name: KCNA
+title: Kubernetes and Cloud Native Associate
+questions: 60
+minutes: 90
+pass: 75
+domains:
+  - id: F
+    name: Kubernetes Fundamentals
+    weight: 44
+    perMock: 26
+    file: fundamentals
+    topics:
+      - core-concepts
+      - administration
+      - scheduling
+      - containerization
+  - id: O
+    name: Container Orchestration
+    weight: 28
+    perMock: 17
+    file: orchestration
+    topics:
+      - networking
+      - security
+      - troubleshooting
+      - storage
+  - id: D
+    name: Cloud Native Application Delivery
+    weight: 16
+    perMock: 10
+    file: delivery
+    topics:
+      - application-delivery
+      - debugging
+  - id: A
+    name: Cloud Native Architecture
+    weight: 12
+    perMock: 7
+    file: architecture
+    topics:
+      - observability
+      - ecosystem-and-principles
+      - community-and-collaboration
+labs:
+  - |-
+    kubectl create ns kcna && kubectl -n kcna create deploy web --image=nginx --replicas=2
+    kubectl -n kcna get deploy,rs,pods --show-labels
+  - |-
+    kubectl -n kcna expose deploy web --port=80
+    kubectl -n kcna get svc,endpointslices,pods -o wide
+  - kubectl -n kcna delete pod -l app=web && kubectl -n kcna get pods
+  - |-
+    kubectl -n kcna set image deploy/web nginx=nginx:does-not-exist
+    kubectl -n kcna describe pod -l app=web
+  - |-
+    kubectl -n kcna rollout undo deploy/web
+    kubectl -n kcna rollout status deploy/web
+  - kubectl -n kcna run tmp --rm -it --restart=Never --image=busybox -- wget -qO- http://web.kcna.svc.cluster.local
+  - kubectl auth can-i list pods -n kcna --as=system:serviceaccount:kcna:default
+  - kubectl delete ns kcna
+study:
+  core-concepts:
+    - - Overview
+      - https://kubernetes.io/docs/concepts/overview/
+    - - Workloads
+      - https://kubernetes.io/docs/concepts/workloads/
+  administration:
+    - - Cluster Architecture
+      - https://kubernetes.io/docs/concepts/architecture/
+    - - Cluster Administration
+      - https://kubernetes.io/docs/concepts/cluster-administration/
+  scheduling:
+    - - Scheduling, Preemption and Eviction
+      - https://kubernetes.io/docs/concepts/scheduling-eviction/
+  containerization:
+    - - Containers
+      - https://kubernetes.io/docs/concepts/containers/
+  networking:
+    - - Services, Load Balancing, and Networking
+      - https://kubernetes.io/docs/concepts/services-networking/
+  security:
+    - - Security
+      - https://kubernetes.io/docs/concepts/security/
+  troubleshooting:
+    - - Troubleshooting Clusters
+      - https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    - - Debug Pods
+      - https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
+  storage:
+    - - Storage
+      - https://kubernetes.io/docs/concepts/storage/
+  application-delivery:
+    - - GitOps principles
+      - https://opengitops.dev/
+    - - Workloads
+      - https://kubernetes.io/docs/concepts/workloads/
+  debugging:
+    - - Troubleshooting Applications
+      - https://kubernetes.io/docs/tasks/debug/debug-application/
+  observability:
+    - - Observability
+      - https://kubernetes.io/docs/concepts/cluster-administration/observability/
+    - - Observability, in short
+      - https://glossary.cncf.io/observability/
+  ecosystem-and-principles:
+    - - Cloud native technology
+      - https://glossary.cncf.io/cloud-native-tech/
+    - - Microservices
+      - https://glossary.cncf.io/microservices-architecture/
+  community-and-collaboration:
+    - - CNCF projects
+      - https://www.cncf.io/projects/
+    - - Kubernetes community
+      - https://kubernetes.io/community/

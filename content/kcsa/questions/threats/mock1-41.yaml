@@ -1,0 +1,12 @@
+topic: denial-of-service
+question: A process in a container creates new processes without end, and the node stops answering. Which limit would have helped?
+correct: A limit of PIDs per Pod
+wrong:
+  - A limit of open ports per Service
+  - A limit of replicas per Deployment
+  - A limit of images per node
+explanation:
+  en: This is a fork bomb. The number of process IDs on a node is finite, and the kubelet can limit how many each Pod uses.
+  pt: É uma fork bomb. O número de identificadores de processo de um nó é finito, e o kubelet pode limitar quantos cada Pod usa.
+source: https://kubernetes.io/docs/concepts/policy/pid-limiting/
+reviewedBy: []

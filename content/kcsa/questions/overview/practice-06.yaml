@@ -1,0 +1,16 @@
+topic: images-and-code
+question: Which imagePullPolicy makes the kubelet check the registry, with the credentials of the Pod, every time a container starts?
+correct: Always
+wrong:
+  - IfNotPresent
+  - Never
+  - OnFailure
+explanation:
+  en: With Always, the kubelet asks the registry for the digest each time, so a Pod without credentials cannot use an image left on the node by another.
+  pt: Com Always, o kubelet pergunta sempre o digest ao registo, por isso um Pod sem credenciais não usa uma imagem que outro deixou no nó.
+whyNot:
+  IfNotPresent:
+    en: It uses the copy on the node when there is one, without asking the registry.
+    pt: Usa a cópia que está no nó, se existir, sem perguntar ao registo.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

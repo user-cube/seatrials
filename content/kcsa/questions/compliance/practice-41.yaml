@@ -1,0 +1,12 @@
+topic: compliance-frameworks
+question: What does a SOC 2 report describe?
+correct: How well a company controls the security of its service
+wrong:
+  - Which vulnerabilities each version of a product has
+  - How many attacks a company had in the last year
+  - Which engineers of a company passed an exam
+explanation:
+  en: An independent auditor checks the controls for security and, if chosen, availability, integrity, confidentiality and privacy.
+  pt: Um auditor independente verifica os controlos de segurança e, se escolhidos, os de disponibilidade, integridade, confidencialidade e privacidade.
+source: https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services
+reviewedBy: []

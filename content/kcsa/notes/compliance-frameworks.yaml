@@ -1,0 +1,31 @@
+summary:
+  en: Compliance is showing that you follow a set of rules. Some are laws, others are standards or good practices. It is a base, not a guarantee.
+  pt: Conformidade é mostrar que se segue um conjunto de regras. Umas são leis, outras são normas ou boas práticas. É uma base, não uma garantia.
+concepts:
+  - term:
+      en: PCI DSS
+      pt: PCI DSS
+    text:
+      en: For who stores or processes data of payment cards.
+      pt: Para quem guarda ou processa dados de cartões de pagamento.
+  - term:
+      en: GDPR and HIPAA
+      pt: RGPD e HIPAA
+    text:
+      en: "Laws: personal data in the EU, and health information in the United States."
+      pt: "Leis: dados pessoais na UE, e informação de saúde nos Estados Unidos."
+  - term:
+      en: SOC 2
+      pt: SOC 2
+    text:
+      en: A report by an independent auditor about the controls of a company.
+      pt: Um relatório de um auditor independente sobre os controlos de uma empresa.
+  - term:
+      en: NIST and CIS
+      pt: NIST e CIS
+    text:
+      en: NIST SP 800-190 is about containers and SP 800-53 is a catalog of controls. The CIS Benchmark lists safe settings for Kubernetes.
+      pt: O NIST SP 800-190 trata de contentores e o SP 800-53 é um catálogo de controlos. O CIS Benchmark lista definições seguras para o Kubernetes.
+exam:
+  - en: "Link the name to its subject: cards is PCI DSS, health is HIPAA, personal data in the EU is GDPR."
+    pt: "Liga o nome ao assunto: cartões é PCI DSS, saúde é HIPAA, dados pessoais na UE é RGPD (GDPR)."

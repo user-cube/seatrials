@@ -1,0 +1,12 @@
+topic: debugging
+question: How do you check which Pod addresses the Service web is sending traffic to right now?
+correct: kubectl get endpointslices -l kubernetes.io/service-name=web
+wrong:
+  - kubectl top service web
+  - kubectl rollout status service/web
+  - kubectl get service web --watch
+explanation:
+  en: The EndpointSlices of a Service list the addresses of its Pods, and say which ones are ready. If the list is empty, check the selector and the readiness of the Pods.
+  pt: Os EndpointSlices de um Service listam os endereços dos seus Pods e dizem quais estão prontos. Se a lista estiver vazia, verifica o seletor e a prontidão dos Pods.
+source: https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/
+reviewedBy: []

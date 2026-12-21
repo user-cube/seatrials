@@ -1,0 +1,16 @@
+topic: nodes-and-runtime
+question: What does TLS bootstrapping give to a new kubelet?
+correct: A way to get its client certificate from the cluster
+wrong:
+  - A copy of the private key of the certificate authority
+  - Permission to join without any credential
+  - A token that works for every node forever
+explanation:
+  en: The kubelet starts with a short-lived token, asks for a certificate and uses it from then on.
+  pt: O kubelet começa com um token de curta duração, pede um certificado e passa a usá-lo daí em diante.
+whyNot:
+  A copy of the private key of the certificate authority:
+    en: That key must never leave the control plane.
+    pt: Essa chave nunca deve sair do control plane.
+source: https://kubernetes.io/docs/tasks/tls/certificate-rotation/
+reviewedBy: []

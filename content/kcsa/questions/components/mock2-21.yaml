@@ -1,0 +1,12 @@
+topic: pods-and-networking
+question: Which change stops a process in a container from getting more privileges than its parent, for example through a setuid file?
+correct: "allowPrivilegeEscalation: false"
+wrong:
+  - "readOnlyRootFilesystem: true"
+  - "automountServiceAccountToken: false"
+  - "hostPID: false"
+explanation:
+  en: It sets no_new_privs in Linux, so a program started by the process cannot gain more privileges.
+  pt: Ativa o no_new_privs do Linux, por isso um programa iniciado pelo processo não pode ganhar mais privilégios.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+reviewedBy: []

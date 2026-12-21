@@ -1,0 +1,16 @@
+topic: security
+question: Which securityContext setting stops a process from gaining more privileges than its parent process?
+correct: "allowPrivilegeEscalation: false"
+wrong:
+  - "readOnlyRootFilesystem: true"
+  - "runAsUser: 1000"
+  - "procMount: Default"
+explanation:
+  en: With this setting, a program in the container cannot raise its privileges, for example through a setuid file such as sudo. It is one of the rules of the Restricted level.
+  pt: Com esta opção, um programa no contentor não consegue aumentar os seus privilégios, por exemplo através de um ficheiro setuid como o sudo. É uma das regras do nível Restricted.
+whyNot:
+  "runAsUser: 1000":
+    en: It chooses the first user, but the process could still gain privileges afterwards.
+    pt: Escolhe o utilizador inicial, mas o processo ainda podia ganhar privilégios depois.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+reviewedBy: []

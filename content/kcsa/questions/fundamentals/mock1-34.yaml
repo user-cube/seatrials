@@ -1,0 +1,16 @@
+topic: audit-logging
+question: Which audit level records who made the request and on what, but not the body?
+correct: Metadata
+wrong:
+  - Request
+  - RequestResponse
+  - None
+explanation:
+  en: Metadata has the user, the time, the resource and the verb. It is a good choice for Secrets, whose values must not go to the log.
+  pt: O Metadata tem o utilizador, a hora, o recurso e o verbo. É uma boa escolha para Secrets, cujos valores não devem ir para o log.
+whyNot:
+  Request:
+    en: This level also records the body of the request.
+    pt: Este nível regista também o corpo do pedido.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

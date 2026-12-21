@@ -1,0 +1,12 @@
+topic: application-delivery
+question: In a GitOps workflow, what is the usual way to roll back a bad change?
+correct: Revert the commit in Git and let the agent sync
+wrong:
+  - Run kubectl rollout undo and leave Git unchanged
+  - Delete the cluster and create a new one from zero
+  - Edit the live objects until the application works
+explanation:
+  en: Git defines what runs, so going back in Git also takes the cluster back. If you only change the cluster, the agent may bring the bad version back.
+  pt: O Git define o que corre, por isso voltar atrás no Git também faz o cluster voltar atrás. Se mudares só o cluster, o agente pode voltar a aplicar a versão má.
+source: https://github.com/argoproj/argo-cd
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: core-concepts
+question: What are annotations typically used for?
+correct: Storing non-identifying metadata for tools and people
+wrong:
+  - Selecting the group of Pods behind a given Service
+  - Setting the order in which containers are started
+  - Limiting the number of objects inside a namespace
+explanation:
+  en: They hold information for others to read, such as a build number or the settings of an Ingress controller. You cannot select objects by annotation. Use labels for that.
+  pt: Guardam informação para outros lerem, como o número de um build ou as definições de um Ingress controller. Não podes selecionar objetos por annotation. Para isso servem as labels.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: scheduling
+question: What is the simplest way to restrict a Pod to nodes that carry a specific label?
+correct: nodeSelector
+wrong:
+  - podAntiAffinity
+  - toleration
+  - topologySpreadConstraints
+explanation:
+  en: You write the label in nodeSelector, and the Pod only runs on nodes that have it. nodeSelector is the simplest way. nodeAffinity does the same with more expressive rules.
+  pt: Escreves a label no nodeSelector e o Pod só corre em nós que a tenham. nodeSelector é a forma mais simples. nodeAffinity faz o mesmo com mais expressividade.
+whyNot:
+  toleration:
+    en: It lets a Pod onto a tainted node, but does not steer it to any node.
+    pt: Deixa um Pod entrar num nó com taint, mas não o encaminha para nenhum nó.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+reviewedBy: []

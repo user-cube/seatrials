@@ -1,0 +1,27 @@
+summary:
+  en: You cannot answer to what you do not see. Metrics, logs, the audit log and runtime detection show when something is not normal.
+  pt: Não se responde ao que não se vê. Métricas, logs, o audit log e a deteção em execução mostram quando algo não é normal.
+concepts:
+  - term:
+      en: Runtime detection
+      pt: Deteção em execução
+    text:
+      en: Falco watches system calls and warns, for example, when a shell opens in a container.
+      pt: O Falco vigia as chamadas ao sistema e avisa, por exemplo, quando se abre uma shell num contentor.
+  - term:
+      en: eBPF
+      pt: eBPF
+    text:
+      en: Small, checked programs that run in the kernel. Used by Cilium, Tetragon and Falco.
+      pt: Pequenos programas verificados que correm no kernel. Usados pelo Cilium, Tetragon e Falco.
+  - term:
+      en: Normal behavior
+      pt: Comportamento normal
+    text:
+      en: Know the usual connections, processes and use of CPU. What is different stands out.
+      pt: Conhece as ligações, os processos e o uso de CPU habituais. O que é diferente nota-se.
+exam:
+  - en: Falco detects, it does not block by itself. Trivy looks at images, before they run.
+    pt: O Falco deteta, não bloqueia por si só. O Trivy olha para as imagens, antes de correrem.
+  - en: Never write tokens or passwords in logs.
+    pt: Nunca escrevas tokens nem palavras-passe nos logs.

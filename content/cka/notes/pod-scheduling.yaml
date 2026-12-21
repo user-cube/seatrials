@@ -1,0 +1,33 @@
+summary:
+  en: "The scheduler chooses a node for each Pod: one with room for its requests and that matches its rules."
+  pt: "O scheduler escolhe um nó para cada Pod: um com espaço para os requests e que cumpra as regras dele."
+concepts:
+  - term:
+      en: nodeSelector and node affinity
+      pt: nodeSelector e node affinity
+    text:
+      en: The Pod asks for nodes with certain labels. Affinity can require or only prefer.
+      pt: O Pod pede nós com certas labels. A affinity pode exigir ou só preferir.
+  - term:
+      en: Taints and tolerations
+      pt: Taints e tolerations
+    text:
+      en: A taint keeps Pods away from a node, unless they tolerate it. NoSchedule, PreferNoSchedule, NoExecute.
+      pt: Uma taint afasta os Pods de um nó, a não ser que a tolerem. NoSchedule, PreferNoSchedule, NoExecute.
+  - term:
+      en: Requests and limits
+      pt: Requests e limits
+    text:
+      en: "The scheduler only looks at requests. Limits are applied on the node: memory over the limit is OOMKilled."
+      pt: "O scheduler só olha para os requests. Os limits aplicam-se no nó: memória acima do limit dá OOMKilled."
+  - term:
+      en: LimitRange and ResourceQuota
+      pt: LimitRange e ResourceQuota
+    text:
+      en: A LimitRange gives defaults and limits to each Pod in a namespace. A ResourceQuota limits the namespace as a whole.
+      pt: Um LimitRange dá valores por omissão e limites a cada Pod de um namespace. Uma ResourceQuota limita o namespace no todo.
+exam:
+  - en: "A Pod in Pending with \"didn't match Pod's node affinity/selector\" or \"untolerated taint\": read the events."
+    pt: "Um Pod em Pending com \"didn't match Pod's node affinity/selector\" ou \"untolerated taint\": lê os eventos."
+  - en: nodeName skips the scheduler and puts the Pod on that node directly.
+    pt: O nodeName salta o scheduler e põe o Pod diretamente nesse nó.

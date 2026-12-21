@@ -1,0 +1,27 @@
+summary:
+  en: Assume that one day a container will be compromised. What matters is how little it can do and reach.
+  pt: Assume que um dia um contentor vai ser comprometido. O que importa é que possa fazer e alcançar pouco.
+concepts:
+  - term:
+      en: Lateral movement
+      pt: Movimento lateral
+    text:
+      en: Going from one system to others. Limited by NetworkPolicies and by tokens with few permissions.
+      pt: Passar de um sistema para outros. Limita-se com NetworkPolicies e com tokens de poucas permissões.
+  - term:
+      en: Listening on the network
+      pt: Escuta na rede
+    text:
+      en: Traffic between Pods is not encrypted by default. Mutual TLS encrypts it and proves who is on each side.
+      pt: O tráfego entre Pods não é cifrado por omissão. O TLS mútuo cifra-o e prova quem está de cada lado.
+  - term:
+      en: Forged traffic
+      pt: Tráfego forjado
+    text:
+      en: With NET_RAW, a container can send false packets. Drop that capability.
+      pt: Com NET_RAW, um contentor pode enviar pacotes falsos. Retira essa capability.
+exam:
+  - en: A read-only filesystem and no shell make it hard to bring in tools.
+    pt: Um sistema de ficheiros só de leitura e sem shell dificulta trazer ferramentas.
+  - en: A NetworkPolicy decides who can connect. It does not encrypt.
+    pt: Uma NetworkPolicy decide quem se pode ligar. Não cifra.

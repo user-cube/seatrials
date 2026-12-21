@@ -1,0 +1,12 @@
+topic: scheduling
+question: "A container requests cpu: 500m. How much is that?"
+correct: Half of one CPU
+wrong:
+  - 500 CPUs
+  - 500 MHz of one CPU
+  - 5% of the CPUs of the node
+explanation:
+  en: The m means thousandths of a CPU, so 1000m is one whole CPU and 500m is half. The amount is the same on any node, whatever its size.
+  pt: O m significa milésimos de CPU, por isso 1000m é um CPU inteiro e 500m é metade. A quantidade é a mesma em qualquer nó, seja qual for o seu tamanho.
+source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+reviewedBy: []

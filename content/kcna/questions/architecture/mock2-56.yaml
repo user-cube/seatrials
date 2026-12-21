@@ -1,0 +1,12 @@
+topic: observability
+question: What is a service level objective (SLO)?
+correct: A target value for a measured level of service
+wrong:
+  - A contract with penalties for missing a target
+  - A raw measurement such as request latency
+  - A list of people who are on call this week
+explanation:
+  en: It is the goal you set, such as 99.9% of requests without errors. SLI = measurement, SLO = target, SLA = contract with consequences.
+  pt: É a meta que defines, como 99,9% dos pedidos sem erros. SLI = medição, SLO = objetivo, SLA = contrato com consequências.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: denial-of-service
+question: Which object stops one team from using all the CPU and memory of a shared cluster?
+correct: A ResourceQuota in the namespace of the team
+wrong:
+  - A PodDisruptionBudget for each Deployment
+  - A PriorityClass with a very low value
+  - A LimitRange with only default requests
+explanation:
+  en: It sets the total that a namespace can ask for. Beyond that, the API server refuses new Pods.
+  pt: Define o total que um namespace pode pedir. A partir daí, o API server recusa Pods novos.
+whyNot:
+  A LimitRange with only default requests:
+    en: It sets values for each container, but not a total for the team.
+    pt: Define valores para cada contentor, mas não um total para a equipa.
+source: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+reviewedBy: []

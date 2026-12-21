@@ -1,0 +1,16 @@
+topic: core-concepts
+question: Which Secret type is meant for a TLS certificate and its private key?
+correct: kubernetes.io/tls
+wrong:
+  - Opaque
+  - kubernetes.io/basic-auth
+  - kubernetes.io/dockerconfigjson
+explanation:
+  en: The tls type expects the keys tls.crt and tls.key, and the API server checks that both are there. An Ingress uses this type for HTTPS.
+  pt: O tipo tls espera as chaves tls.crt e tls.key, e o API server confirma que as duas existem. Um Ingress usa este tipo para HTTPS.
+whyNot:
+  Opaque:
+    en: Opaque accepts any data, but nothing checks that the certificate and key are there.
+    pt: Opaque aceita quaisquer dados, mas nada confirma que o certificado e a chave lá estão.
+source: https://kubernetes.io/docs/concepts/configuration/secret/
+reviewedBy: []

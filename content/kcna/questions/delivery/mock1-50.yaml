@@ -1,0 +1,16 @@
+topic: debugging
+question: Which command shows the logs of the previous, crashed instance of a container?
+correct: kubectl logs web --previous
+wrong:
+  - kubectl logs web --follow
+  - kubectl describe web --logs
+  - kubectl get logs web --last
+explanation:
+  en: --previous shows the earlier instance. It is essential for a CrashLoopBackOff.
+  pt: --previous mostra a instância anterior. É essencial num CrashLoopBackOff.
+whyNot:
+  kubectl logs web --follow:
+    en: It follows the current container, not the one that crashed.
+    pt: Acompanha o container atual, não o que falhou.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: scheduling
+question: Which feature spreads Pods evenly across zones or nodes?
+correct: topologySpreadConstraints
+wrong:
+  - nodeSelector
+  - PriorityClass
+  - tolerations
+explanation:
+  en: You choose the label that divides the cluster, such as the zone, and the scheduler balances the Pods between the groups. maxSkew sets how uneven the distribution may be.
+  pt: Escolhes a label que divide o cluster, como a zona, e o scheduler equilibra os Pods entre os grupos. O maxSkew define quão desigual pode ser a distribuição.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/
+reviewedBy: []

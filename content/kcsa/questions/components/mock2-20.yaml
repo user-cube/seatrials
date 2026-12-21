@@ -1,0 +1,12 @@
+topic: pods-and-networking
+question: "What does hostNetwork: true do to a Pod?"
+correct: It uses the network of the node directly
+wrong:
+  - It gets a public address from the cloud
+  - It can only talk to Pods on the same node
+  - It gets a copy of every packet in the cluster
+explanation:
+  en: The Pod shares the network interfaces of the node, so it can reach services that listen only on localhost. NetworkPolicies often do not apply to it.
+  pt: O Pod partilha as interfaces de rede do nó, por isso chega a serviços que só escutam em localhost. Muitas vezes, as NetworkPolicies não se lhe aplicam.
+source: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+reviewedBy: []

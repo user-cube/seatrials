@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: Which command shows the node and IP address of each Pod?
+correct: kubectl get pods -o wide
+wrong:
+  - kubectl get pods --labels
+  - kubectl top pods --nodes
+  - kubectl logs pods -o wide
+explanation:
+  en: wide adds columns to the list, including the IP and the node. It quickly shows whether all the failing Pods are on the same node.
+  pt: O wide acrescenta colunas à lista, incluindo o IP e o nó. Mostra depressa se os Pods com problemas estão todos no mesmo nó.
+source: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+reviewedBy: []

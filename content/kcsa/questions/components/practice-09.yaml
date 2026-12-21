@@ -1,0 +1,12 @@
+topic: etcd-and-storage
+question: What is needed to read the Secrets in etcd when they are encrypted with a KMS provider?
+correct: Access to the key service, besides the data
+wrong:
+  - Only a copy of the etcd files from the disk
+  - Only a certificate accepted by etcd
+  - A ServiceAccount in the kube-system namespace
+explanation:
+  en: The key that protects the data keys stays in an external service. A copy of etcd alone is not enough.
+  pt: A chave que protege as chaves dos dados fica num serviço externo. Uma cópia do etcd, por si só, não chega.
+source: https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/
+reviewedBy: []

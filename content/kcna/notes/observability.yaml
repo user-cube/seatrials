@@ -1,0 +1,83 @@
+summary:
+  en: "Observability is being able to understand what a system is doing from what it emits: metrics, logs and traces. In cloud native, Prometheus and OpenTelemetry are the usual pieces."
+  pt: "Observabilidade é conseguir perceber o que um sistema está a fazer a partir do que ele emite: métricas, logs e traces. Em cloud native, o Prometheus e o OpenTelemetry são as peças habituais."
+concepts:
+  - term:
+      en: Metrics, logs and traces
+      pt: Métricas, logs e traces
+    text:
+      en: Metrics are numbers over time. Logs are records of events. Traces follow one request across services.
+      pt: As métricas são números ao longo do tempo. Os logs são registos de eventos. Os traces seguem um pedido entre serviços.
+  - term:
+      en: Prometheus
+      pt: Prometheus
+    text:
+      en: Pulls (scrapes) metrics from /metrics endpoints, stores them as time series and is queried with PromQL.
+      pt: Vai buscar (scrape) métricas a endpoints /metrics, guarda-as como séries temporais e consulta-se com PromQL.
+  - term:
+      en: Exporters and Pushgateway
+      pt: Exporters e Pushgateway
+    text:
+      en: An exporter exposes the metrics of a system that does not do it itself, such as Node Exporter for a Linux machine. Pushgateway keeps the metrics of short jobs that end before they can be scraped.
+      pt: Um exporter expõe as métricas de um sistema que não o faz sozinho, como o Node Exporter numa máquina Linux. O Pushgateway guarda as métricas de jobs curtos, que acabam antes de o Prometheus as recolher.
+  - term:
+      en: Alertmanager and Grafana
+      pt: Alertmanager e Grafana
+    text:
+      en: Alertmanager groups alerts and sends them. Grafana draws dashboards from Prometheus and other sources.
+      pt: O Alertmanager agrupa os alertas e envia-os. O Grafana desenha dashboards a partir do Prometheus e de outras fontes.
+  - term:
+      en: OpenTelemetry
+      pt: OpenTelemetry
+    text:
+      en: Standard APIs, SDKs and a collector to produce, collect and export metrics, logs and traces.
+      pt: APIs, SDKs e um collector padrão para produzir, recolher e exportar métricas, logs e traces.
+  - term:
+      en: Logs in Kubernetes
+      pt: Logs no Kubernetes
+    text:
+      en: Applications write to stdout and stderr, and the node keeps those files. To keep them longer, an agent such as Fluent Bit, usually a DaemonSet, sends them elsewhere.
+      pt: As aplicações escrevem no stdout e stderr, e o nó guarda esses ficheiros. Para os guardar mais tempo, um agente como o Fluent Bit, normalmente um DaemonSet, envia-os para outro lado.
+  - term:
+      en: Metric types
+      pt: Metric types
+    text:
+      en: "Counter: only goes up, and resets to zero on restart, such as requests served. Gauge: goes up and down, such as requests in progress or memory in use. Histogram: counts observations in buckets, such as request durations, so percentiles can be worked out later. Summary: works out the quantiles in the application itself."
+      pt: "Counter: só sobe, e volta a zero quando reinicia, como pedidos servidos. Gauge: sobe e desce, como pedidos em curso ou memória em uso. Histogram: conta observações em buckets, como durações de pedidos, para depois calcular percentis. Summary: calcula os quantis na própria aplicação."
+  - term:
+      en: Percentiles
+      pt: Percentiles
+    text:
+      en: p99 of 800 ms means 99% of requests took 800 ms or less. p50 is the median. High percentiles show the slow requests that an average hides.
+      pt: Um p99 de 800 ms quer dizer que 99% dos pedidos demoraram 800 ms ou menos. O p50 é a mediana. Os percentis altos mostram os pedidos lentos que a média esconde.
+  - term:
+      en: PromQL functions
+      pt: Funções PromQL
+    text:
+      en: rate() gives the increase of a counter per second. increase() gives its total increase over the period. histogram_quantile(0.95, …) works out the p95 from the buckets of a histogram.
+      pt: rate() dá o aumento de um counter por segundo. increase() dá o aumento total no período. histogram_quantile(0.95, …) calcula o p95 a partir dos buckets de um histograma.
+  - term:
+      en: SLI, SLO and SLA
+      pt: SLI, SLO e SLA
+    text:
+      en: SLI is what you measure, SLO is the goal for it and SLA is the promise to customers, with consequences.
+      pt: SLI é o que medes, SLO é o objetivo para isso e SLA é a promessa aos clientes, com consequências.
+  - term:
+      en: Cost management
+      pt: Gestão de custos
+    text:
+      en: "FinOps: engineering, finance and business teams share the responsibility for what the cloud costs. OpenCost shows the cost of each part of the cluster, such as a namespace. Requests far above the real use are wasted money."
+      pt: "FinOps: as equipas de engenharia, finanças e negócio partilham a responsabilidade pelo custo da cloud. O OpenCost mostra o custo de cada parte do cluster, como um namespace. Requests muito acima do uso real são dinheiro desperdiçado."
+exam:
+  - en: Metrics say that something is wrong, traces show where and logs help explain why.
+    pt: As métricas dizem que algo está mal, os traces mostram onde e os logs ajudam a explicar porquê.
+  - en: "To pick a metric type, ask whether the value can go down. Never: counter. Yes: gauge. You need a distribution, such as latency: histogram."
+    pt: "Para escolher o tipo de métrica, pergunta se o valor pode descer. Nunca: counter. Sim: gauge. Precisas de uma distribuição, como a latência: histogram."
+  - en: "Rates come from counters: PromQL rate() turns requests served into requests per second."
+    pt: "As taxas vêm dos counters: o rate() do PromQL transforma pedidos servidos em pedidos por segundo."
+  - en: OpenTelemetry produces, collects and exports telemetry. It does not store it.
+    pt: O OpenTelemetry produz, recolhe e exporta telemetria. Não a guarda.
+  - en: The Metrics Server gives current values to the HPA and kubectl top. It keeps no history.
+    pt: O Metrics Server dá valores atuais ao HPA e ao kubectl top. Não guarda histórico.
+  - en: "Kubernetes does not keep logs for long: they go with the Pod or the node unless you send them elsewhere."
+    pt: "O Kubernetes não guarda logs por muito tempo: vão-se com o Pod ou o nó, a não ser que os envies para outro lado."

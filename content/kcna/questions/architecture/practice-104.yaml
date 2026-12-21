@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: Why does the CNCF give its projects a vendor-neutral home?
+correct: So that no single company controls the direction of a project
+wrong:
+  - So that the projects can be sold to the company that bids most
+  - So that only non-profit organizations may use the source code
+  - So that each project is maintained by exactly one large vendor
+explanation:
+  en: If one company owned the project, it could decide alone and shut out the others. Neutral governance builds trust, so competing companies can contribute to the same project.
+  pt: Se uma empresa fosse dona do projeto, podia decidir sozinha e excluir as outras. A governação neutra cria confiança e permite que empresas concorrentes contribuam para o mesmo projeto.
+source: https://github.com/cncf/foundation/blob/HEAD/charter.md
+reviewedBy: []

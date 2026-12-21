@@ -1,0 +1,16 @@
+topic: service-mesh-and-certificates
+question: What does SPIFFE define?
+correct: A standard identity for workloads
+wrong:
+  - A format for lists of components
+  - A language for admission policies
+  - A benchmark for secure nodes
+explanation:
+  en: Each workload gets an identity it can prove, without passwords written in the configuration. SPIRE is the project that puts it into practice.
+  pt: Cada aplicação recebe uma identidade que pode provar, sem palavras-passe na configuração. O SPIRE é o projeto que o põe em prática.
+whyNot:
+  A format for lists of components:
+    en: Those are SPDX and CycloneDX.
+    pt: Isso são o SPDX e o CycloneDX.
+source: https://spiffe.io/docs/latest/spiffe-about/overview/
+reviewedBy: []

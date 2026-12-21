@@ -1,0 +1,16 @@
+topic: networking
+question: What is the role of a CNI plugin?
+correct: It sets up networking for Pods, including their IP addresses
+wrong:
+  - It resolves the names of Services into their IP addresses
+  - It routes external HTTP requests to the right Service
+  - It stores the network rules of the cluster inside etcd
+explanation:
+  en: "Kubernetes leaves the Pod network to a plugin, which connects each new Pod and gives it an IP. Examples: Calico, Cilium and Flannel."
+  pt: "O Kubernetes deixa a rede dos Pods a cargo de um plugin, que liga cada Pod novo e lhe dá um IP. Exemplos: Calico, Cilium e Flannel."
+whyNot:
+  It resolves the names of Services into their IP addresses:
+    en: That is cluster DNS, usually CoreDNS.
+    pt: Isso é o DNS do cluster, normalmente o CoreDNS.
+source: https://kubernetes.io/docs/concepts/services-networking/
+reviewedBy: []

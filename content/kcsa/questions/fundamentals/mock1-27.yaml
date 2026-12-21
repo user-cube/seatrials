@@ -1,0 +1,12 @@
+topic: authentication-and-authorization
+question: Which setting stops a Pod that never calls the API from receiving a token?
+correct: "automountServiceAccountToken: false"
+wrong:
+  - "runAsNonRoot: true"
+  - "hostNetwork: false"
+  - "imagePullPolicy: Never"
+explanation:
+  en: Without the token in the container, an attacker who gets in cannot use it to talk to the API server.
+  pt: Sem o token no contentor, um atacante que lá entre não o pode usar para falar com o API server.
+source: https://kubernetes.io/docs/concepts/security/service-accounts/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: denial-of-service
+question: What does API Priority and Fairness protect the API server from?
+correct: One client that sends too many requests
+wrong:
+  - Users who have a weak password
+  - Objects that break a security policy
+  - Nodes that run an old version
+explanation:
+  en: It sorts the requests into queues, so a noisy client does not stop the others, or the control plane itself, from being served.
+  pt: Distribui os pedidos por filas, para que um cliente que faz muitos não impeça os outros, ou o próprio control plane, de serem atendidos.
+whyNot:
+  Objects that break a security policy:
+    en: That is the job of admission control.
+    pt: Essa é a função do admission control.
+source: https://kubernetes.io/docs/concepts/cluster-administration/flow-control/
+reviewedBy: []

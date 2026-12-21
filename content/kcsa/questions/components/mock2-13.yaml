@@ -1,0 +1,12 @@
+topic: etcd-and-storage
+question: Why does the Baseline policy forbid hostPath volumes?
+correct: They can give a Pod access to files of the node
+wrong:
+  - They delete their data when the Pod is removed
+  - They are slower than volumes from the network
+  - They can only be used by one Pod at a time
+explanation:
+  en: With hostPath, a container can read or change files of the node, such as credentials or the runtime socket, and leave its isolation.
+  pt: Com hostPath, um contentor pode ler ou alterar ficheiros do nó, como credenciais ou o socket do runtime, e sair do seu isolamento.
+source: https://kubernetes.io/docs/concepts/storage/volumes/
+reviewedBy: []

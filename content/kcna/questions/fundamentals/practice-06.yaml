@@ -1,0 +1,12 @@
+topic: core-concepts
+question: Which command scales a Deployment named web to five replicas?
+correct: kubectl scale deployment web --replicas=5
+wrong:
+  - kubectl resize deployment web --pods=5
+  - kubectl rollout deployment web --count=5
+  - kubectl expose deployment web --replicas=5
+explanation:
+  en: scale changes only the number of replicas, and the Deployment creates or removes Pods to match. In a GitOps cluster, change replicas in Git instead, or the agent may revert it.
+  pt: O scale altera só o número de réplicas, e o Deployment cria ou remove Pods para lá chegar. Num cluster com GitOps devias mudar replicas no Git, senão o agente pode reverter.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_scale/
+reviewedBy: []

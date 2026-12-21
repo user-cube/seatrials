@@ -1,0 +1,16 @@
+topic: application-delivery
+question: What is continuous integration (CI)?
+correct: Merging code often, with automated builds and tests each time
+wrong:
+  - Deploying to production automatically after each single commit
+  - Connecting several clusters so that they share their workloads
+  - Writing the documentation of the code in the same repository
+explanation:
+  en: Small changes that are merged and tested at once show problems early. CI ends with a tested artifact, such as an image in a registry.
+  pt: Alterações pequenas, integradas e testadas logo, mostram os problemas cedo. O CI termina com um artefacto testado, por exemplo uma imagem num registo.
+whyNot:
+  Deploying to production automatically after each single commit:
+    en: That is continuous deployment, which comes after CI.
+    pt: Isso é continuous deployment, que vem depois do CI.
+source: https://glossary.cncf.io/continuous-integration/
+reviewedBy: []

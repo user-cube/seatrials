@@ -1,0 +1,16 @@
+topic: pod-security
+question: "A namespace has only the label pod-security.kubernetes.io/warn: restricted. What happens to a Pod that breaks the policy?"
+correct: It is created, and the user sees a warning
+wrong:
+  - It is rejected, and the user sees an error
+  - It is created without the forbidden settings
+  - It is created, and later removed by a controller
+explanation:
+  en: The warn mode only tells the user. It is useful to see what would fail before turning on enforce.
+  pt: O modo warn só avisa o utilizador. É útil para ver o que falharia antes de ligar o enforce.
+whyNot:
+  It is rejected, and the user sees an error:
+    en: That is what the enforce mode does.
+    pt: Isso é o que faz o modo enforce.
+source: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+reviewedBy: []

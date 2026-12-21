@@ -1,0 +1,16 @@
+topic: compliance-frameworks
+question: Which standard applies to companies that store or process payment card data?
+correct: PCI DSS
+wrong:
+  - HIPAA
+  - GDPR
+  - SLSA
+explanation:
+  en: It is the security standard of the payment card industry, and it covers the systems where card data passes, including clusters.
+  pt: É a norma de segurança da indústria de cartões de pagamento, e abrange os sistemas por onde passam os dados dos cartões, incluindo clusters.
+whyNot:
+  HIPAA:
+    en: That one is about health information in the United States.
+    pt: Essa trata de informação de saúde nos Estados Unidos.
+source: https://www.pcisecuritystandards.org/standards/pci-dss/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: containerization
+question: Why might you run a Pod in a lightweight virtual machine instead of a standard container?
+correct: It gets its own kernel, so it is more isolated from the host
+wrong:
+  - It starts faster, because no kernel has to be loaded at all
+  - It uses less memory, because it shares the kernel of the host
+  - It can run without a container image or a container runtime
+explanation:
+  en: Standard containers share the kernel of the host, so a flaw in that kernel can affect all of them. A virtual machine gives the Pod a separate kernel, at the cost of some extra resources. Kata Containers is one example, and Kubernetes selects such a runtime through a RuntimeClass.
+  pt: Os containers normais partilham o kernel do host, por isso uma falha nesse kernel pode afetar todos. Uma máquina virtual dá ao Pod um kernel separado, à custa de mais alguns recursos. O Kata Containers é um exemplo, e o Kubernetes escolhe um runtime destes através de uma RuntimeClass.
+whyNot:
+  It uses less memory, because it shares the kernel of the host:
+    en: Sharing the kernel of the host is what standard containers do. A virtual machine loads its own, which uses more memory.
+    pt: Partilhar o kernel do host é o que fazem os containers normais. Uma máquina virtual carrega o seu, o que gasta mais memória.
+source: https://kubernetes.io/docs/concepts/containers/runtime-class/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: scheduling
+question: 'A Pod stays in Pending with the event "0/3 nodes are available: 3 Insufficient cpu". What is the most likely cause?'
+correct: Its CPU request is larger than the free capacity on any node
+wrong:
+  - Its CPU limit has been reached, so it is being throttled
+  - Its container image is too large to be pulled by the nodes
+  - Its liveness probe is failing because the CPU is too slow
+explanation:
+  en: Pending with Insufficient cpu means no node has enough free CPU for the request.
+  pt: Pending com Insufficient cpu significa que nenhum nó tem CPU livre suficiente para o request.
+whyNot:
+  Its CPU limit has been reached, so it is being throttled:
+    en: A Pending Pod is not running yet, so it cannot be throttled.
+    pt: Um Pod em Pending ainda não está a correr, por isso não pode ser abrandado.
+source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+reviewedBy: []

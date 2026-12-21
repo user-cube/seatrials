@@ -1,0 +1,12 @@
+topic: ecosystem-and-principles
+question: Which approach improves resilience in a distributed application?
+correct: Designing each service to handle the failure of others
+wrong:
+  - Running all services on one node to avoid the network
+  - Removing timeouts so that requests can always complete
+  - Keeping a single replica to avoid inconsistent answers
+explanation:
+  en: In a distributed system some part will fail, so the others must be able to go on. Timeouts, retries with backoff and multiple replicas are common techniques.
+  pt: Num sistema distribuído alguma parte vai falhar, por isso as outras têm de conseguir continuar. Timeouts, retries com backoff e várias réplicas são técnicas comuns.
+source: https://glossary.cncf.io/self-healing/
+reviewedBy: []

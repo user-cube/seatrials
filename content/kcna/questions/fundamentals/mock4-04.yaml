@@ -1,0 +1,12 @@
+topic: core-concepts
+question: The API server is down for a few minutes. What happens to the Pods that are already running?
+correct: They keep running on their nodes
+wrong:
+  - They are stopped until the API server is back
+  - They move to the control plane nodes
+  - They restart and lose their IP addresses
+explanation:
+  en: "The containers run on the nodes and do not need the API server to keep working. What stops is the management: you cannot create, change or schedule anything until it is back."
+  pt: "Os contentores correm nos nós e não precisam do API server para continuar a funcionar. O que para é a gestão: não podes criar, alterar nem agendar nada até ele voltar."
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+reviewedBy: []

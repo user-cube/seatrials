@@ -1,0 +1,19 @@
+topic: networking
+question: What is true of Pod networking in Kubernetes when no NetworkPolicy exists?
+correct: All Pods can communicate with all other Pods without NAT
+wrong:
+  - Pods can only reach Pods that are in the same namespace
+  - Pods can only reach Pods running on the same node
+  - All traffic between Pods is denied until it is allowed
+explanation:
+  en: In the Kubernetes network model, every Pod has its own IP and the others can reach it. The network is flat and open by default. NetworkPolicies are what add restrictions.
+  pt: No modelo de rede do Kubernetes, cada Pod tem o seu IP e os outros conseguem chegar-lhe. Por omissão a rede é plana e aberta. As NetworkPolicies é que passam a restringir.
+whyNot:
+  Pods can only reach Pods that are in the same namespace:
+    en: Namespaces do not isolate the network. Only a NetworkPolicy does.
+    pt: Os namespaces não isolam a rede. Só uma NetworkPolicy o faz.
+  All traffic between Pods is denied until it is allowed:
+    en: Once a policy selects a Pod, this becomes true for that Pod. Without any policy it is the opposite.
+    pt: Isso passa a ser verdade para um Pod quando uma policy o seleciona. Sem policies é o contrário.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: scheduling
+question: What does preemption allow the scheduler to do?
+correct: Evict lower-priority Pods to make room for a higher-priority one
+wrong:
+  - Add a new node when a higher-priority Pod does not fit anywhere
+  - Run higher-priority Pods first when a node has just started up
+  - Reduce the CPU limits of the lower-priority Pods on a node
+explanation:
+  en: When an important Pod does not fit anywhere, the scheduler can remove less important ones to make space. It works with PriorityClass. Adding nodes is the job of the Cluster Autoscaler.
+  pt: Quando um Pod importante não cabe em lado nenhum, o scheduler pode retirar outros menos importantes para abrir espaço. Funciona com PriorityClass. Adicionar nós é trabalho do Cluster Autoscaler.
+whyNot:
+  Add a new node when a higher-priority Pod does not fit anywhere:
+    en: That is the Cluster Autoscaler. Preemption only uses the nodes you have.
+    pt: Isso é o Cluster Autoscaler. A preemption usa só os nós que já tens.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/
+reviewedBy: []

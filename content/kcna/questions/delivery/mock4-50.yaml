@@ -1,0 +1,12 @@
+topic: debugging
+question: Which command shows how many times the containers of a Pod have restarted?
+correct: kubectl get pod web
+wrong:
+  - kubectl logs web
+  - kubectl top pod web
+  - kubectl port-forward web 8080
+explanation:
+  en: The RESTARTS column shows the number. If it is growing, continue with kubectl describe and with the logs of the previous container.
+  pt: A coluna RESTARTS mostra o número. Se estiver a aumentar, continua com kubectl describe e com os logs do contentor anterior.
+source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+reviewedBy: []

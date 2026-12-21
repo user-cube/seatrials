@@ -1,0 +1,16 @@
+topic: pods-and-networking
+question: Which securityContext setting makes the kubelet refuse to start a container that would run as root?
+correct: "runAsNonRoot: true"
+wrong:
+  - "privileged: false"
+  - "readOnlyRootFilesystem: true"
+  - "allowPrivilegeEscalation: false"
+explanation:
+  en: The kubelet checks the user before starting the container. If it is UID 0, the container does not start.
+  pt: O kubelet verifica o utilizador antes de arrancar o contentor. Se for o UID 0, o contentor não arranca.
+whyNot:
+  "privileged: false":
+    en: It avoids extra powers on the node, but the process can still be root in the container.
+    pt: Evita poderes extra sobre o nó, mas o processo pode na mesma ser root no contentor.
+source: https://kubernetes.io/docs/concepts/security/application-security-checklist/
+reviewedBy: []

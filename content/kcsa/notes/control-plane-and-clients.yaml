@@ -1,0 +1,33 @@
+summary:
+  en: The API server is the way in to the cluster. Every request is authenticated, authorized and checked by admission before it reaches etcd.
+  pt: O API server é a entrada do cluster. Cada pedido é autenticado, autorizado e verificado pelo admission antes de chegar ao etcd.
+concepts:
+  - term:
+      en: Path of a request
+      pt: Caminho de um pedido
+    text:
+      en: Authentication (who are you), authorization (can you) and admission control (is the object acceptable).
+      pt: Autenticação (quem és), autorização (podes) e admission control (o objeto é aceitável).
+  - term:
+      en: Anonymous access
+      pt: Acesso anónimo
+    text:
+      en: A request without credentials gets the user system:anonymous. Turn it off, or give it no permissions.
+      pt: Um pedido sem credenciais fica com o utilizador system:anonymous. Desliga-o, ou não lhe dês permissões.
+  - term:
+      en: Controller manager
+      pt: Controller manager
+    text:
+      en: With --use-service-account-credentials, each controller has its own identity, with only what it needs.
+      pt: Com --use-service-account-credentials, cada controller tem a sua identidade, só com o que precisa.
+  - term:
+      en: kubeconfig
+      pt: kubeconfig
+    text:
+      en: Has the address of the cluster and your credentials. It can also run commands, so never use one from a stranger.
+      pt: Tem o endereço do cluster e as tuas credenciais. Também pode correr comandos, por isso nunca uses um de um desconhecido.
+exam:
+  - en: The group system:masters skips all the checks of permissions. Keep it for emergencies.
+    pt: O grupo system:masters salta todas as verificações de permissões. Guarda-o para emergências.
+  - en: Never use AlwaysAllow as the authorization mode. The usual choice is Node,RBAC.
+    pt: Nunca uses AlwaysAllow como modo de autorização. A escolha habitual é Node,RBAC.

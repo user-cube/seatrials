@@ -1,0 +1,16 @@
+topic: segmentation-and-network-policy
+question: "A NetworkPolicy selects all the Pods, has policyTypes: [Ingress] and no rules. What does it do?"
+correct: Blocks all incoming traffic to those Pods
+wrong:
+  - Allows all incoming traffic to those Pods
+  - Blocks all outgoing traffic from those Pods
+  - Does nothing until a rule is added
+explanation:
+  en: Once a policy selects a Pod for ingress, only what a rule allows gets in. With no rules, nothing does.
+  pt: Assim que uma policy seleciona um Pod para ingress, só entra o que uma regra permitir. Sem regras, nada entra.
+whyNot:
+  Allows all incoming traffic to those Pods:
+    en: That needs a rule that is empty, written as "- {}". With no rules, nothing is allowed.
+    pt: Para isso é preciso uma regra vazia, escrita como "- {}". Sem regras, nada é permitido.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

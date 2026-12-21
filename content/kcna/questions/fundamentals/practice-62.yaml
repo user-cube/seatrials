@@ -1,0 +1,12 @@
+topic: administration
+question: Which command shows the versions of kubectl and of the API server?
+correct: kubectl version
+wrong:
+  - kubectl cluster-info
+  - kubectl api-versions
+  - kubectl config view
+explanation:
+  en: It prints the client and server versions, which helps you check version skew.
+  pt: Mostra as versões do cliente e do servidor, útil para verificar o desfasamento entre elas.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_version/
+reviewedBy: []

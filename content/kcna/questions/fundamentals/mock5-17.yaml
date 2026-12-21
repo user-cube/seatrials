@@ -1,0 +1,12 @@
+topic: scheduling
+question: A node affinity rule uses the operator NotIn with zone=a. What does it do?
+correct: Keeps the Pod off nodes in zone a
+wrong:
+  - Sends the Pod only to nodes in zone a
+  - Keeps the Pod off nodes without a zone label
+  - Moves Pods already in zone a to another zone
+explanation:
+  en: NotIn matches nodes whose label has none of the listed values, so those in zone a are excluded. It is a way to repel Pods with affinity instead of a taint.
+  pt: NotIn escolhe os nós cuja label não tem nenhum dos valores da lista, por isso os da zona a ficam de fora. É uma forma de afastar Pods com affinity em vez de um taint.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: ecosystem-and-principles
+question: What is a declarative approach to infrastructure?
+correct: You describe the desired result and the system works towards it
+wrong:
+  - You write each of the steps that the system must run in order
+  - You make changes by hand and write them down in a document
+  - You ask the cloud provider to make the changes on your behalf
+explanation:
+  en: You say what you want, not how to get there. Kubernetes manifests are declarative. A shell script with steps is imperative.
+  pt: Dizes o que queres, não como lá chegar. Os manifestos do Kubernetes são declarativos. Um script com passos é imperativo.
+source: https://kubernetes.io/docs/concepts/architecture/controller/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: "One minor version at a time: the control plane first, then each node, with kubeadm, the kubelet and kubectl."
+  pt: "Uma versão minor de cada vez: primeiro o control plane, depois cada nó, com o kubeadm, o kubelet e o kubectl."
+concepts:
+  - term:
+      en: Order on the control plane
+      pt: Ordem no control plane
+    text:
+      en: Upgrade the kubeadm package, run kubeadm upgrade plan and kubeadm upgrade apply, then upgrade the kubelet and restart it.
+      pt: Atualiza o pacote do kubeadm, corre kubeadm upgrade plan e kubeadm upgrade apply, e depois atualiza o kubelet e reinicia-o.
+  - term:
+      en: Order on the other nodes
+      pt: Ordem nos outros nós
+    text:
+      en: Upgrade kubeadm, run kubeadm upgrade node, drain the node, upgrade the kubelet, restart it and uncordon the node.
+      pt: Atualiza o kubeadm, corre kubeadm upgrade node, faz drain do nó, atualiza o kubelet, reinicia-o e faz uncordon do nó.
+  - term:
+      en: Drain and uncordon
+      pt: Drain e uncordon
+    text:
+      en: drain marks the node as unschedulable and moves its Pods away. uncordon lets it take Pods again.
+      pt: O drain marca o nó como indisponível e tira de lá os Pods. O uncordon deixa-o voltar a receber Pods.
+  - term:
+      en: Version skew
+      pt: Diferença de versões
+    text:
+      en: The kubelet can be older than the API server, never newer. That is why the control plane goes first.
+      pt: O kubelet pode ser mais antigo do que o API server, nunca mais recente. Por isso o control plane vai primeiro.
+exam:
+  - en: The package repository has one minor version. To upgrade, point it to the new one first.
+    pt: O repositório de pacotes tem uma só versão minor. Para atualizar, aponta-o primeiro para a nova.
+  - en: kubeadm upgrade apply takes the exact version, such as v1.38.1. kubeadm upgrade plan tells you which.
+    pt: O kubeadm upgrade apply leva a versão exata, como v1.38.1. O kubeadm upgrade plan diz-te qual.

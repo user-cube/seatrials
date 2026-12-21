@@ -1,0 +1,16 @@
+topic: security
+question: Which Kubernetes feature records who did what through the API?
+correct: Audit logging
+wrong:
+  - Distributed tracing
+  - Pod Security Admission
+  - Container logging
+explanation:
+  en: "It keeps a record of the requests to the API server: who, what, when and on which object. An audit policy decides which requests are recorded and in how much detail."
+  pt: "Guarda um registo dos pedidos ao API server: quem, o quê, quando e sobre que objeto. Uma audit policy decide que pedidos são registados e com que detalhe."
+whyNot:
+  Container logging:
+    en: It shows what applications write, not who used the API.
+    pt: Mostra o que as aplicações escrevem, não quem usou a API.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

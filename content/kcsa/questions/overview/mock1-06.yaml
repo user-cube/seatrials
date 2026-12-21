@@ -1,0 +1,16 @@
+topic: images-and-code
+question: Why is it safer to deploy an image by digest than by tag?
+correct: A digest always points to the same content
+wrong:
+  - A digest proves who built the image
+  - A digest makes the registry scan the image
+  - A digest encrypts the layers of the image
+explanation:
+  en: The digest is calculated from the content, so it cannot be moved to another image. A tag can be changed later to point to something else.
+  pt: O digest é calculado a partir do conteúdo, por isso não pode passar para outra imagem. Uma tag pode ser alterada mais tarde para apontar para outra coisa.
+whyNot:
+  A digest proves who built the image:
+    en: That is what a signature is for. A digest only identifies the content.
+    pt: Para isso serve a assinatura. O digest só identifica o conteúdo.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: "Go step by step: the Pod, the Service, its endpoints, DNS, and then the policies."
+  pt: "Vai passo a passo: o Pod, o Service, os endpoints, o DNS e depois as políticas."
+concepts:
+  - term:
+      en: Endpoints
+      pt: Endpoints
+    text:
+      en: "No endpoints: the selector matches no ready Pod. With endpoints and no answer: check targetPort."
+      pt: "Sem endpoints: o selector não corresponde a nenhum Pod pronto. Com endpoints e sem resposta: verifica o targetPort."
+  - term:
+      en: DNS
+      pt: DNS
+    text:
+      en: "The address works and the name does not: look at CoreDNS and at the resolv.conf of the Pod."
+      pt: "O endereço funciona e o nome não: olha para o CoreDNS e para o resolv.conf do Pod."
+  - term:
+      en: kube-proxy
+      pt: kube-proxy
+    text:
+      en: A DaemonSet that writes the rules for Services on each node. If it fails, Services stop on that node.
+      pt: Um DaemonSet que escreve as regras dos Services em cada nó. Se falhar, os Services param nesse nó.
+  - term:
+      en: NetworkPolicy
+      pt: NetworkPolicy
+    text:
+      en: "Traffic that stops without an error: look for a policy that isolates the Pod."
+      pt: "Tráfego que para sem erro: procura uma política que isole o Pod."
+exam:
+  - en: "A temporary Pod is the fastest test: kubectl run tmp --rm -it --image=busybox -- wget -qO- <service>:<port>."
+    pt: "Um Pod temporário é o teste mais rápido: kubectl run tmp --rm -it --image=busybox -- wget -qO- <service>:<porta>."
+  - en: "Connection refused: nothing listens on that port. Timeout: something blocks the way."
+    pt: "Connection refused: nada escuta nessa porta. Timeout: algo bloqueia o caminho."

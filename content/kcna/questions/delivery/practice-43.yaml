@@ -1,0 +1,12 @@
+topic: application-delivery
+question: Why are immutable artifacts important in a delivery pipeline?
+correct: The same tested build is promoted through each environment
+wrong:
+  - The build can be edited in production when a bug is found
+  - The build is made again from source for each environment
+  - The artifact uses less storage space inside the registry
+explanation:
+  en: What you tested is exactly what reaches production. Build once and promote. What changes between environments is the configuration.
+  pt: O que testaste é exatamente o que chega a produção. Constrói uma vez e promove. O que muda entre ambientes é a configuração.
+source: https://12factor.net/build-release-run
+reviewedBy: []

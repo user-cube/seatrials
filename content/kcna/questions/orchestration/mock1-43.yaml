@@ -1,0 +1,16 @@
+topic: storage
+question: What happens to the data in an emptyDir volume when its Pod is removed from the node?
+correct: It is deleted permanently
+wrong:
+  - It is moved to the replacement Pod
+  - It is kept on the node for later use
+  - It is copied to a PersistentVolume
+explanation:
+  en: An emptyDir lives as long as its Pod. It survives a container restart, but not the removal of the Pod.
+  pt: O emptyDir vive tanto quanto o Pod. Sobrevive a um restart do container, mas não à remoção do Pod.
+whyNot:
+  It is moved to the replacement Pod:
+    en: Only a persistent volume can follow a workload to a new Pod.
+    pt: Só um volume persistente pode acompanhar a aplicação para um Pod novo.
+source: https://kubernetes.io/docs/concepts/storage/volumes/
+reviewedBy: []

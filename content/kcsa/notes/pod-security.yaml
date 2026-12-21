@@ -1,0 +1,27 @@
+summary:
+  en: The Pod Security Standards are three levels of rules for Pods. Pod Security Admission applies them to a namespace, with labels.
+  pt: Os Pod Security Standards são três níveis de regras para Pods. O Pod Security Admission aplica-os a um namespace, com labels.
+concepts:
+  - term:
+      en: Levels
+      pt: Níveis
+    text:
+      en: Privileged (no limits), Baseline (blocks the known dangers) and Restricted (the strictest).
+      pt: Privileged (sem limites), Baseline (bloqueia os perigos conhecidos) e Restricted (o mais exigente).
+  - term:
+      en: Modes
+      pt: Modos
+    text:
+      en: enforce rejects the Pod, audit writes in the audit log and warn tells the user.
+      pt: enforce recusa o Pod, audit escreve no audit log e warn avisa o utilizador.
+  - term:
+      en: seccomp and AppArmor
+      pt: seccomp e AppArmor
+    text:
+      en: seccomp limits the system calls. AppArmor limits files, network and capabilities. RuntimeDefault is a good start for both.
+      pt: O seccomp limita as chamadas ao sistema. O AppArmor limita ficheiros, rede e capabilities. O RuntimeDefault é um bom começo para ambos.
+exam:
+  - en: "Restricted asks for: not root, no privilege escalation, drop ALL and a seccomp profile."
+    pt: "O Restricted exige: sem root, sem ganhar privilégios, drop ALL e um perfil seccomp."
+  - en: PodSecurityPolicy was removed in 1.25. If an answer uses it as something current, be suspicious.
+    pt: A PodSecurityPolicy foi removida na 1.25. Se uma resposta a usa como algo atual, desconfia.

@@ -1,0 +1,16 @@
+topic: controls-and-isolation
+question: Which option gives a Pod its own kernel, separate from the kernel of the node?
+correct: Kata Containers
+wrong:
+  - A Linux namespace
+  - A seccomp profile
+  - A ResourceQuota
+explanation:
+  en: Kata Containers runs containers inside lightweight virtual machines, each with its own kernel. An attack on that kernel does not reach the node directly.
+  pt: O Kata Containers corre os contentores em máquinas virtuais leves, cada uma com o seu kernel. Um ataque a esse kernel não chega diretamente ao nó.
+whyNot:
+  A Linux namespace:
+    en: It changes what the process sees, but the kernel is still the one of the node.
+    pt: Muda o que o processo vê, mas o kernel continua a ser o do nó.
+source: https://katacontainers.io/
+reviewedBy: []

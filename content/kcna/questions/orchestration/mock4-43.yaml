@@ -1,0 +1,12 @@
+topic: storage
+question: You want to ask for more space in an existing PersistentVolumeClaim. What must its StorageClass have?
+correct: "allowVolumeExpansion: true"
+wrong:
+  - "reclaimPolicy: Retain"
+  - "volumeBindingMode: Immediate"
+  - "provisioner: expandable"
+explanation:
+  en: With this field, you can raise the size in the claim and the storage driver expands the volume, if it supports it. You can make a volume larger, but not smaller.
+  pt: Com este campo, podes aumentar o tamanho no claim e o driver de armazenamento expande o volume, se o suportar. Podes aumentar um volume, mas não diminuí-lo.
+source: https://kubernetes.io/docs/concepts/storage/storage-classes/
+reviewedBy: []

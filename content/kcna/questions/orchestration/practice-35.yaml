@@ -1,0 +1,16 @@
+topic: storage
+question: Which volume type mounts a directory from the node's own filesystem into a Pod?
+correct: hostPath
+wrong:
+  - emptyDir
+  - configMap
+  - persistentVolumeClaim
+explanation:
+  en: "hostPath takes a path on the node and mounts it in the Pod. Avoid hostPath in general: it ties the Pod to the node and is a security risk."
+  pt: "O hostPath pega num caminho do nó e monta-o no Pod. Evita hostPath em geral: prende o Pod ao nó e é um risco de segurança."
+whyNot:
+  emptyDir:
+    en: It is a new, empty directory for the Pod, not one that already exists on the node.
+    pt: É uma pasta nova e vazia para o Pod, não uma que já existe no nó.
+source: https://kubernetes.io/docs/concepts/storage/volumes/
+reviewedBy: []

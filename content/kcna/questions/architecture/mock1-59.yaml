@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: What are the CNCF project maturity levels, from lowest to highest?
+correct: Sandbox, Incubating, Graduated
+wrong:
+  - Alpha, Beta, Stable
+  - Incubating, Sandbox, Graduated
+  - Draft, Candidate, Released
+explanation:
+  en: Projects enter as Sandbox, grow in Incubating and reach Graduated when they are mature. Alpha, Beta and Stable are the stages of Kubernetes features, not of CNCF projects.
+  pt: Os projetos entram como Sandbox, crescem em Incubating e chegam a Graduated quando estão maduros. Alpha, Beta e Stable são as fases das funcionalidades do Kubernetes, não dos projetos CNCF.
+source: https://github.com/cncf/toc/blob/HEAD/process/README.md
+reviewedBy: []

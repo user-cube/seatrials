@@ -1,0 +1,69 @@
+summary:
+  en: "Running a cluster: who can reach the API and what they can do, where the state is kept, how the cluster is upgraded and how the API can grow with new types."
+  pt: "Gerir um cluster: quem chega à API e o que pode fazer, onde fica o estado, como se atualiza o cluster e como a API pode crescer com tipos novos."
+concepts:
+  - term:
+      en: kubeconfig and context
+      pt: kubeconfig e contexto
+    text:
+      en: The kubeconfig file holds clusters, users and contexts. A context joins a cluster, a user and, if you want, a namespace.
+      pt: O ficheiro kubeconfig guarda clusters, utilizadores e contextos. Um contexto junta um cluster, um utilizador e, se quiseres, um namespace.
+  - term:
+      en: Authentication, authorization, admission
+      pt: Autenticação, autorização, admission
+    text:
+      en: Who you are, what you may do, and whether the request is accepted, maybe changed. Admission controllers can mutate and then validate.
+      pt: Quem és, o que podes fazer e se o pedido é aceite, talvez alterado. Os admission controllers podem alterar e depois validar.
+  - term:
+      en: Namespaced and cluster-wide
+      pt: Num namespace e no cluster todo
+    text:
+      en: Pods, Deployments, Services, ConfigMaps, Secrets, PVCs and Roles live in a namespace. Nodes, Namespaces, PVs, StorageClasses and ClusterRoles do not.
+      pt: Pods, Deployments, Services, ConfigMaps, Secrets, PVCs e Roles vivem num namespace. Nodes, Namespaces, PVs, StorageClasses e ClusterRoles não.
+  - term:
+      en: ResourceQuota and LimitRange
+      pt: ResourceQuota e LimitRange
+    text:
+      en: A ResourceQuota caps the total a namespace can use. A LimitRange sets defaults and limits for each Pod or container.
+      pt: Uma ResourceQuota limita o total que um namespace pode usar. Uma LimitRange define valores por omissão e limites para cada Pod ou contentor.
+  - term:
+      en: CRD and Operator
+      pt: CRD e Operator
+    text:
+      en: A CustomResourceDefinition adds a type to the API. An Operator is a controller that manages an application through those objects.
+      pt: Uma CustomResourceDefinition acrescenta um tipo à API. Um Operator é um controller que gere uma aplicação através desses objetos.
+  - term:
+      en: kubeadm
+      pt: kubeadm
+    text:
+      en: The official tool to create a cluster, join nodes and upgrade it.
+      pt: A ferramenta oficial para criar um cluster, juntar nós e atualizá-lo.
+  - term:
+      en: Static Pod
+      pt: Static Pod
+    text:
+      en: The kubelet runs it directly from a file on the node, without the API server or the scheduler. kubeadm starts the control plane this way.
+      pt: O kubelet corre-o diretamente a partir de um ficheiro no nó, sem o API server nem o scheduler. O kubeadm arranca assim o control plane.
+  - term:
+      en: PodDisruptionBudget
+      pt: PodDisruptionBudget
+    text:
+      en: Says how many Pods of an application must stay available while kubectl drain empties a node. It does not protect against a node that fails.
+      pt: Diz quantos Pods de uma aplicação têm de ficar disponíveis enquanto o kubectl drain esvazia um nó. Não protege de um nó que avaria.
+  - term:
+      en: API versions
+      pt: Versões da API
+    text:
+      en: alpha (may change or disappear, off by default), beta (well tested, may still change), and stable, such as v1.
+      pt: alpha (pode mudar ou desaparecer, desligada por omissão), beta (bem testada, ainda pode mudar) e estável, como v1.
+exam:
+  - en: A request to the API goes through authentication, authorization and admission, in this order.
+    pt: Um pedido à API passa por autenticação, autorização e admission, por esta ordem.
+  - en: Upgrade the control plane first and then the nodes. A kubelet may be older than the kube-apiserver, never newer.
+    pt: Atualiza primeiro o control plane e depois os nós. O kubelet pode ser mais antigo que o kube-apiserver, nunca mais recente.
+  - en: "Back up etcd: all the state of the cluster is there."
+    pt: "Faz backup do etcd: todo o estado do cluster está lá."
+  - en: "Before maintenance on a node: cordon stops new Pods, drain also moves the ones running. Uncordon when you finish."
+    pt: "Antes de manutenção num nó: cordon impede Pods novos, drain também tira os que estão a correr. No fim, uncordon."
+  - en: kubectl api-resources lists the types of the cluster and says which are namespaced.
+    pt: kubectl api-resources lista os tipos do cluster e diz quais vivem num namespace.

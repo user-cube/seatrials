@@ -1,0 +1,16 @@
+topic: observability
+question: Which project offers vendor-neutral APIs, SDKs and a collector for traces, metrics and logs?
+correct: OpenTelemetry
+wrong:
+  - Grafana
+  - Kubernetes Metrics Server
+  - Alertmanager
+explanation:
+  en: It is an open standard that many tools accept, so your code does not depend on one vendor. OpenTelemetry generates and exports telemetry. It is not a storage backend.
+  pt: É uma norma aberta que muitas ferramentas aceitam, por isso o teu código não depende de um fabricante. O OpenTelemetry gera e exporta telemetria. Não é um backend de armazenamento.
+whyNot:
+  Grafana:
+    en: Grafana displays data. It does not define how applications produce it.
+    pt: O Grafana mostra dados. Não define como as aplicações os produzem.
+source: https://opentelemetry.io/docs/what-is-opentelemetry/
+reviewedBy: []

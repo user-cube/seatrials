@@ -1,0 +1,33 @@
+summary:
+  en: Admission control is the last check before an object is saved. It can change it or refuse it, and it is where policies are applied.
+  pt: O admission control é a última verificação antes de um objeto ser guardado. Pode alterá-lo ou recusá-lo, e é onde se aplicam as políticas.
+concepts:
+  - term:
+      en: Mutating and validating
+      pt: Mutating e validating
+    text:
+      en: First run the ones that change the object, then the ones that only accept or refuse.
+      pt: Primeiro correm os que alteram o objeto, depois os que só aceitam ou recusam.
+  - term:
+      en: failurePolicy
+      pt: failurePolicy
+    text:
+      en: If the webhook does not answer, Fail refuses the request and Ignore lets it through.
+      pt: Se o webhook não responder, Fail recusa o pedido e Ignore deixa-o passar.
+  - term:
+      en: Policy engines
+      pt: Motores de políticas
+    text:
+      en: Kyverno uses YAML resources. OPA Gatekeeper uses Rego.
+      pt: O Kyverno usa recursos YAML. O OPA Gatekeeper usa Rego.
+  - term:
+      en: ValidatingAdmissionPolicy
+      pt: ValidatingAdmissionPolicy
+    text:
+      en: Rules in CEL that run inside the API server, with no webhook.
+      pt: Regras em CEL que correm dentro do API server, sem webhook.
+exam:
+  - en: Admission does not see get, list or watch. Reading is controlled with RBAC.
+    pt: O admission não vê get, list nem watch. A leitura controla-se com RBAC.
+  - en: A new policy does not remove what already exists. It is checked when the object is created or changed.
+    pt: Uma política nova não remove o que já existe. É verificada quando o objeto é criado ou alterado.

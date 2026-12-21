@@ -1,0 +1,12 @@
+topic: trust-boundaries-and-data
+question: Which actor should a Kubernetes threat model include besides external attackers?
+correct: A user of the cluster with valid credentials
+wrong:
+  - Only people who have never used the system
+  - Only the employees of the cloud provider
+  - Only programs that run outside the cluster
+explanation:
+  en: "Threats also come from inside: a stolen account, a compromised container or a person with too many permissions."
+  pt: "As ameaças também vêm de dentro: uma conta roubada, um contentor comprometido ou uma pessoa com permissões a mais."
+source: https://github.com/cncf/financial-user-group/tree/main/projects/k8s-threat-model
+reviewedBy: []

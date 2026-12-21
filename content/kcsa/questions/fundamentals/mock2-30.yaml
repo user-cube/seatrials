@@ -1,0 +1,12 @@
+topic: segmentation-and-network-policy
+question: After a policy blocks all outgoing traffic, the Pods cannot find any Service by name. What is most likely missing?
+correct: A rule that allows DNS
+wrong:
+  - A rule that allows port 443
+  - A Service of type NodePort
+  - A label on the namespace default
+explanation:
+  en: Names are resolved by the DNS of the cluster, usually on port 53. If egress is blocked, that traffic needs its own rule.
+  pt: Os nomes são resolvidos pelo DNS do cluster, normalmente na porta 53. Se o egress está bloqueado, esse tráfego precisa de uma regra própria.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

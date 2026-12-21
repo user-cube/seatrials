@@ -1,0 +1,12 @@
+topic: security
+question: Which are the three Pod Security Standards levels?
+correct: Privileged, Baseline, Restricted
+wrong:
+  - Low, Medium, High
+  - Open, Limited, Closed
+  - Public, Internal, Confidential
+explanation:
+  en: They go from most permissive to most restrictive. Pod Security Admission applies them per namespace.
+  pt: Vão do mais permissivo ao mais restritivo. O Pod Security Admission aplica-os por namespace.
+source: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+reviewedBy: []

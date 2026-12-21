@@ -1,0 +1,12 @@
+topic: networking
+question: At which layer does an Ingress mainly make its routing decisions?
+correct: Layer 7, using HTTP hosts and paths
+wrong:
+  - Layer 4, using TCP ports and IP addresses
+  - Layer 3, using only IP routing tables
+  - Layer 2, using the MAC address of nodes
+explanation:
+  en: It reads the host and the path of each HTTP request, and those only exist at layer 7. Services work at L4. Ingress and HTTPRoute work at L7.
+  pt: Lê o host e o caminho de cada pedido HTTP, e esses só existem na camada 7. Os Services trabalham em L4. Ingress e HTTPRoute trabalham em L7.
+source: https://kubernetes.io/docs/concepts/services-networking/ingress/
+reviewedBy: []

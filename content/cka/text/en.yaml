@@ -1,0 +1,107 @@
+intro: Hands-on tasks on a real cluster, and notes on each topic of the curriculum. Study first, then solve the tasks against the clock.
+mockp: The CKA has no multiple-choice questions.
+topicp: The CKA has no multiple-choice questions.
+checked: Checked against the official pages on 21 December 2026. Rules and prices change, so confirm them there before your exam.
+courses:
+  - - "Kubernetes documentation: Tasks"
+    - https://kubernetes.io/docs/tasks/
+    - The same pages you can use in the exam. Practice finding things there fast.
+  - - Introduction to Kubernetes (LFS158)
+    - https://training.linuxfoundation.org/training/introduction-to-kubernetes/
+    - Free course by the Linux Foundation, for the base concepts.
+mocks: {}
+conf:
+  - - Role / ClusterRole
+    - One namespace / the whole cluster, or objects without a namespace.
+  - - RoleBinding / ClusterRoleBinding
+    - Gives the role in one namespace / in the whole cluster.
+  - - kubeadm upgrade apply / upgrade node
+    - On the first control plane node / on every other node.
+  - - cordon / drain
+    - No new Pods / also moves the ones there.
+  - - etcdctl / etcdutl
+    - Talks to a running etcd, for snapshot save / works on files, for status and restore.
+  - - Liveness / readiness
+    - Restarts the container / takes it out of the Service.
+  - - Requests / limits
+    - What the scheduler reserves / the maximum on the node.
+  - - OOMKilled / Evicted
+    - The container over its limit / the node out of memory.
+  - - nodeSelector / affinity / taint
+    - The Pod asks for labels / the same, with more rules / the node keeps Pods away.
+  - - port / targetPort / nodePort
+    - Of the Service / of the container / on every node.
+  - - Gateway / HTTPRoute
+    - The entry point / the rules that send traffic to Services.
+  - - PV / PVC / StorageClass
+    - The storage / the request / what creates the storage on demand.
+  - - Retain / Delete
+    - Keeps the data after the PVC / removes the volume with it.
+  - - Helm / Kustomize
+    - Templates and values / a base and patches.
+facts:
+  - - 2 h
+    - to solve the tasks
+  - - 15-20
+    - tasks on the command line
+  - - 66%
+    - to pass
+  - - $445
+    - exam only, two attempts included
+  - - "2"
+    - exam simulator sessions, of 36 hours each
+  - - 2 years
+    - of validity
+links:
+  - - CKA exam page
+    - https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/
+  - - Curriculum (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Candidate handbook
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - "Important instructions: CKA and CKAD"
+    - https://docs.linuxfoundation.org/tc-docs/certification/tips-cka-and-ckad
+  - - Resources allowed during the exam
+    - https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed
+  - - Frequently asked questions
+    - https://docs.linuxfoundation.org/tc-docs/certification/faq-cka-ckad-cks
+  - - PSI system check
+    - https://syscheck.bridge.psiexams.com/
+rules:
+  - - Identification
+    - - Original, physical and unexpired document issued by a government, such as a passport, national ID card or driver's license.
+      - It must show your name, photo and signature.
+      - Photocopies, digital versions and temporary documents are not accepted.
+      - First and last name must match your Linux Foundation account exactly.
+  - - Computer
+    - - Use a personal computer. Virtual machines are not allowed.
+      - One active monitor only, 15 inches or more is recommended, with a microphone and a webcam you can move.
+      - Run the PSI system check some days before. Use a computer where you can install applications.
+      - Close everything else, and plug in the laptop.
+  - - Room and desk
+    - - A quiet, private and well-lit room, with nobody else in it.
+      - Nothing on or under the desk, and no papers on the walls.
+  - - The environment
+    - - A remote Linux desktop, with a terminal and Firefox. Copy with Ctrl+Shift+C and paste with Ctrl+Shift+V in the terminal.
+      - Each task says on which host to work. Enter it with ssh, and use sudo -i for root.
+      - kubectl, its bash completion, the alias k and yq are ready on each host.
+      - Do not reboot the base host. It does not restart the exam environment.
+  - - What you can open
+    - - The Kubernetes documentation and blog, the Helm documentation and the Gateway API documentation, in the browser of the remote desktop.
+      - The search of kubernetes.io is allowed. Do not open results from other sites.
+      - The links in the Quick Reference box of each task.
+  - - Afterwards
+    - - The result arrives by email within 24 hours.
+      - Never share exam tasks, not even from memory. You can lose your certifications.
+      - To renew, pass the exam again before it expires.
+labs:
+  - Create a Deployment, scale it and change its image.
+  - Go back to the previous version.
+  - Expose it and reach it by name from another Pod.
+  - Block all incoming traffic with a NetworkPolicy, and see the same test fail.
+  - Give a ServiceAccount the right to list Pods, and check it.
+  - Ask for storage with a PVC, and mount it in a Pod.
+  - Taint a node and see where new Pods go.
+  - Clean everything up.
+refhint: NotReady, etcd, drain…
+noteshint: etcd, Gateway, taint…

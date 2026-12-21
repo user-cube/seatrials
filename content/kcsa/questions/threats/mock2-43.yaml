@@ -1,0 +1,12 @@
+topic: compromised-containers-and-network
+question: Why do attackers like clusters with an exposed dashboard and no authentication?
+correct: They can start their own workloads, such as miners
+wrong:
+  - They can change the source code of Kubernetes
+  - They can lower the price of the cloud provider
+  - They can read the passwords of other companies
+explanation:
+  en: Free computing power is a common goal. Never expose an administration interface without authentication.
+  pt: Capacidade de computação gratuita é um objetivo comum. Nunca exponhas uma interface de administração sem autenticação.
+source: https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Exposed%20sensitive%20interfaces/
+reviewedBy: []

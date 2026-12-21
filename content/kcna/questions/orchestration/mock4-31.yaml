@@ -1,0 +1,12 @@
+topic: networking
+question: Two NetworkPolicies select the same Pod. One allows ingress from app=a, the other from app=b. What can reach the Pod?
+correct: Both app=a and app=b
+wrong:
+  - Only the app in the newest policy
+  - Nothing, because the policies conflict
+  - Only Pods that have both of the labels
+explanation:
+  en: NetworkPolicies add up. Traffic is allowed if at least one policy allows it, and the order does not matter. A policy cannot cancel what another one allows.
+  pt: As NetworkPolicies somam-se. O tráfego é permitido se pelo menos uma policy o permitir, e a ordem não interessa. Uma policy não pode anular o que outra permite.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

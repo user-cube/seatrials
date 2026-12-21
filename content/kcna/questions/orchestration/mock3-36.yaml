@@ -1,0 +1,12 @@
+topic: security
+question: Which practice best limits the damage if a container is compromised?
+correct: Running as non-root with dropped capabilities
+wrong:
+  - Giving each container its own LoadBalancer
+  - Using the latest tag for all of the images
+  - Storing passwords in the container image
+explanation:
+  en: The attacker is left with the few permissions of that process. Combine it with a read-only filesystem and NetworkPolicies.
+  pt: O atacante fica só com as poucas permissões desse processo. Combina-o com um sistema de ficheiros só de leitura e NetworkPolicies.
+source: https://kubernetes.io/docs/concepts/security/application-security-checklist/
+reviewedBy: []

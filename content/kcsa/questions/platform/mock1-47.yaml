@@ -1,0 +1,12 @@
+topic: supply-chain-and-registries
+question: An image had no known vulnerabilities when it was built. Why scan it again every day?
+correct: New vulnerabilities are found in old software
+wrong:
+  - Images change by themselves in the registry
+  - The signature expires after one day
+  - The scanner deletes the packages it finds
+explanation:
+  en: The image is the same, but the list of known vulnerabilities grows. A package that was fine yesterday may have a flaw published today.
+  pt: A imagem é a mesma, mas a lista de vulnerabilidades conhecidas cresce. Um pacote que ontem estava bem pode ter hoje uma falha publicada.
+source: https://trivy.dev/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: application-delivery
+question: What does the command helm upgrade --install do?
+correct: Upgrades the release, or installs it if it is missing
+wrong:
+  - Upgrades the Helm client before it installs the chart
+  - Installs a second copy of the chart next to the first
+  - Upgrades the cluster before it installs the release
+explanation:
+  en: upgrade alone fails if the release does not exist. With --install, it creates it. It is common in pipelines because the same command works every time.
+  pt: O upgrade sozinho falha se a release não existir. Com --install, cria-a. É comum em pipelines porque o mesmo comando funciona sempre.
+source: https://helm.sh/docs/helm/helm_upgrade/
+reviewedBy: []

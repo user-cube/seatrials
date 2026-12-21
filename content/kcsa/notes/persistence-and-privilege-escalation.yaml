@@ -1,0 +1,27 @@
+summary:
+  en: After getting in, an attacker tries to stay (persistence) and to get more permissions (privilege escalation).
+  pt: Depois de entrar, um atacante tenta ficar (persistência) e conseguir mais permissões (escalada de privilégios).
+concepts:
+  - term:
+      en: Persistence
+      pt: Persistência
+    text:
+      en: A CronJob, a Static Pod, a changed image, a new account or a malicious webhook.
+      pt: Um CronJob, um Static Pod, uma imagem alterada, uma conta nova ou um webhook malicioso.
+  - term:
+      en: Container escape
+      pt: Fuga do contentor
+    text:
+      en: The process reaches the node. It is easier with privileged, hostPath, hostPID or a kernel flaw.
+      pt: O processo chega ao nó. É mais fácil com privileged, hostPath, hostPID ou uma falha do kernel.
+  - term:
+      en: Escalation with RBAC
+      pt: Escalada com RBAC
+    text:
+      en: Creating Pods, or the verbs bind, escalate and impersonate, can give more than they seem.
+      pt: Criar Pods, ou os verbos bind, escalate e impersonate, pode dar mais do que parece.
+exam:
+  - en: "Permission to create Pods is powerful: a Pod can use any ServiceAccount and Secret of the namespace."
+    pt: "A permissão para criar Pods é poderosa: um Pod pode usar qualquer ServiceAccount e Secret do namespace."
+  - en: Deleting the Pod does not solve it if something else creates it again.
+    pt: Apagar o Pod não resolve se outra coisa o voltar a criar.

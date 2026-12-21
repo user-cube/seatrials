@@ -1,0 +1,12 @@
+topic: debugging
+question: Your app returns errors only through the Service, but works with port-forward to the Pod. What should you check?
+correct: The selector and targetPort of the Service
+wrong:
+  - The base image and the entrypoint of the container
+  - The resource requests and the limits of the Pod
+  - The Git history of the application's source code
+explanation:
+  en: "port-forward goes straight to the Pod and the app answers, so the app is fine. The problem is in the Service: which Pods it selects or to which port it sends."
+  pt: "O port-forward vai diretamente ao Pod e a aplicação responde, por isso a aplicação está bem. O problema está no Service: que Pods seleciona ou para que porta envia."
+source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+reviewedBy: []

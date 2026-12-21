@@ -1,0 +1,12 @@
+topic: supply-chain-compliance-and-tooling
+question: What does the SLSA framework help with?
+correct: Trusting how software was built, step by step
+wrong:
+  - Finding open ports in the nodes of a cluster
+  - Writing network rules for each namespace
+  - Measuring how fast an application answers
+explanation:
+  en: It has levels for the build process. Each one makes it harder to change the software between the source and the user.
+  pt: Tem níveis para o processo de build. Cada um torna mais difícil alterar o software entre o código e o utilizador.
+source: https://slsa.dev/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: Which command lists the recent events of a namespace in the order they were created?
+correct: kubectl get events --sort-by=.metadata.creationTimestamp
+wrong:
+  - kubectl logs events --sort-by=.metadata.creationTimestamp
+  - kubectl top events --sort-by=.metadata.creationTimestamp
+  - kubectl describe events --order=.metadata.creationTimestamp
+explanation:
+  en: --sort-by puts the events in order by the date they were created. Without --sort-by the order is not guaranteed. There is also a kubectl events command.
+  pt: O --sort-by ordena os eventos pela data em que foram criados. Sem --sort-by a ordem não é garantida. Também existe kubectl events.
+source: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+reviewedBy: []

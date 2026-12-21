@@ -1,0 +1,33 @@
+summary:
+  en: "Two ways to install a set of manifests: Helm with templates and values, Kustomize with a base and patches."
+  pt: "Duas formas de instalar um conjunto de manifestos: o Helm com templates e values, o Kustomize com uma base e patches."
+concepts:
+  - term:
+      en: Chart and release
+      pt: Chart e release
+    text:
+      en: A chart is the package. A release is one installation of it, with a name, in a namespace.
+      pt: Um chart é o pacote. Uma release é uma instalação dele, com um nome, num namespace.
+  - term:
+      en: Values
+      pt: Values
+    text:
+      en: The settings of a chart. helm show values lists them, and --set or -f values.yaml changes them.
+      pt: As definições de um chart. O helm show values lista-as, e o --set ou o -f values.yaml mudam-nas.
+  - term:
+      en: kustomization.yaml
+      pt: kustomization.yaml
+    text:
+      en: "Lists the resources and what to change in them: namespace, labels, images, patches."
+      pt: "Lista os recursos e o que mudar neles: namespace, labels, imagens, patches."
+  - term:
+      en: kubectl -k
+      pt: kubectl -k
+    text:
+      en: kubectl apply -k <folder> applies a kustomization. kubectl kustomize only shows the result.
+      pt: kubectl apply -k <pasta> aplica uma kustomization. kubectl kustomize só mostra o resultado.
+exam:
+  - en: helm repo add, helm repo update, then helm install <name> <repo>/<chart> -n <namespace> --create-namespace.
+    pt: helm repo add, helm repo update, e depois helm install <nome> <repo>/<chart> -n <namespace> --create-namespace.
+  - en: helm list -A shows every release, and helm template shows the manifests without installing.
+    pt: O helm list -A mostra todas as releases, e o helm template mostra os manifestos sem instalar.

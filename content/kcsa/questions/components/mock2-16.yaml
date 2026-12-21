@@ -1,0 +1,12 @@
+topic: nodes-and-runtime
+question: What is the job of the Node authorizer?
+correct: To authorize the API requests that kubelets make
+wrong:
+  - To authorize users who log in to nodes with SSH
+  - To approve new nodes before they get any Pods
+  - To check the images before a node can run them
+explanation:
+  en: It lets each kubelet read only what its own Pods need, such as their Secrets, and not those of the whole cluster.
+  pt: Deixa cada kubelet ler só o que os seus próprios Pods precisam, como os respetivos Secrets, e não os de todo o cluster.
+source: https://kubernetes.io/docs/reference/access-authn-authz/node/
+reviewedBy: []

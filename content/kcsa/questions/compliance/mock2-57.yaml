@@ -1,0 +1,16 @@
+topic: threat-modeling-frameworks
+question: An attacker changes an image in the registry. Which STRIDE category is this?
+correct: Tampering
+wrong:
+  - Repudiation
+  - Spoofing
+  - Information disclosure
+explanation:
+  en: Tampering is changing data or code without permission. Signatures let you notice it.
+  pt: Tampering é alterar dados ou código sem autorização. As assinaturas permitem dar por isso.
+whyNot:
+  Repudiation:
+    en: That is denying having done something, when there is no proof.
+    pt: Isso é negar ter feito algo, quando não há provas.
+source: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+reviewedBy: []

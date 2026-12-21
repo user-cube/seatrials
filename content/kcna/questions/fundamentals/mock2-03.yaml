@@ -1,0 +1,12 @@
+topic: core-concepts
+question: Which resource runs a Pod to completion on a repeating schedule?
+correct: CronJob
+wrong:
+  - Job
+  - DaemonSet
+  - Deployment
+explanation:
+  en: A CronJob creates Jobs on a cron schedule. A Job on its own runs once to completion.
+  pt: O CronJob cria Jobs segundo um horário cron. O Job sozinho corre uma vez até terminar.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/
+reviewedBy: []

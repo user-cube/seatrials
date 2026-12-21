@@ -1,0 +1,33 @@
+summary:
+  en: A CRD adds a new type to the API. An operator is a controller that manages objects of that type.
+  pt: Um CRD junta um tipo novo à API. Um operator é um controlador que gere objetos desse tipo.
+concepts:
+  - term:
+      en: CustomResourceDefinition
+      pt: CustomResourceDefinition
+    text:
+      en: Defines the group, the versions, the kind, the scope and the schema of the new type.
+      pt: Define o grupo, as versões, o kind, o âmbito e o esquema do tipo novo.
+  - term:
+      en: Custom resource
+      pt: Custom resource
+    text:
+      en: An object of the new type. It works with kubectl like any other.
+      pt: Um objeto do tipo novo. Funciona com o kubectl como qualquer outro.
+  - term:
+      en: Operator
+      pt: Operator
+    text:
+      en: "Watches the custom resources and does the work of a person: install, upgrade, back up."
+      pt: "Observa os custom resources e faz o trabalho de uma pessoa: instalar, atualizar, fazer backups."
+  - term:
+      en: Installing an operator
+      pt: Instalar um operator
+    text:
+      en: Usually its CRDs, a Deployment and RBAC, from a manifest or a Helm chart.
+      pt: Normalmente os CRDs, um Deployment e RBAC, a partir de um manifesto ou de um chart Helm.
+exam:
+  - en: kubectl get crd lists the types, and kubectl explain <kind>.spec shows their fields.
+    pt: O kubectl get crd lista os tipos, e o kubectl explain <kind>.spec mostra os campos.
+  - en: kubectl api-resources shows the short names and the group of each type.
+    pt: O kubectl api-resources mostra os nomes curtos e o grupo de cada tipo.

@@ -1,0 +1,12 @@
+topic: scheduling
+question: You want Pods to prefer nodes with SSD disks but still run elsewhere if none are free. What do you use?
+correct: Preferred node affinity
+wrong:
+  - Required node affinity
+  - A NoSchedule taint on SSD nodes
+  - nodeName with the SSD node
+explanation:
+  en: A preferred rule adds to the node's score. A required rule would leave the Pod Pending.
+  pt: Uma regra preferred só soma pontos ao nó. Uma regra required deixaria o Pod em Pending.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+reviewedBy: []

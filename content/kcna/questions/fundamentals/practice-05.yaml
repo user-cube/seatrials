@@ -1,0 +1,16 @@
+topic: core-concepts
+question: What is the sidecar pattern?
+correct: A helper container that runs beside the main app in the same Pod
+wrong:
+  - A second cluster that takes over when the first cluster fails
+  - A Pod that runs on each node to collect the metrics of the node
+  - A Service that forwards the traffic to an external database
+explanation:
+  en: "The helper shares the network and can share volumes with the app, so it adds functions without changing the app. Examples: service mesh proxies and log agents."
+  pt: "O auxiliar partilha a rede e pode partilhar volumes com a aplicação, por isso acrescenta funções sem a alterar. Exemplos: proxies de um service mesh e agentes de logs."
+whyNot:
+  A Pod that runs on each node to collect the metrics of the node:
+    en: That is a DaemonSet. A sidecar lives inside the same Pod as the app.
+    pt: Isso é um DaemonSet. Um sidecar vive no mesmo Pod que a aplicação.
+source: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+reviewedBy: []

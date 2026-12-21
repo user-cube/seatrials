@@ -1,0 +1,55 @@
+summary:
+  en: "How a change reaches the cluster: build and test it automatically, describe the desired state in files kept in Git, and roll out new versions without stopping the service."
+  pt: "Como uma alteração chega ao cluster: construí-la e testá-la automaticamente, descrever o estado desejado em ficheiros guardados no Git e lançar versões novas sem parar o serviço."
+concepts:
+  - term:
+      en: CI and CD
+      pt: CI e CD
+    text:
+      en: Continuous integration builds and tests each change. Continuous delivery keeps each change ready to release with one approval. Continuous deployment releases it with no person in between.
+      pt: A integração contínua constrói e testa cada alteração. A entrega contínua mantém cada alteração pronta a lançar com uma aprovação. O deployment contínuo lança-a sem ninguém pelo meio.
+  - term:
+      en: GitOps
+      pt: GitOps
+    text:
+      en: "Four principles: the desired state is declarative, versioned and immutable, pulled automatically and continuously reconciled."
+      pt: "Quatro princípios: o estado desejado é declarativo, versionado e imutável, obtido automaticamente e reconciliado continuamente."
+  - term:
+      en: Argo CD and Flux
+      pt: Argo CD e Flux
+    text:
+      en: GitOps agents that run in the cluster, read Git and apply what changed.
+      pt: Agentes de GitOps que correm no cluster, leem o Git e aplicam o que mudou.
+  - term:
+      en: Helm
+      pt: Helm
+    text:
+      en: A package manager. The chart is the package, values are the settings and the release is each installation.
+      pt: Um gestor de pacotes. O chart é o pacote, os values são as definições e a release é cada instalação.
+  - term:
+      en: Helm options
+      pt: Opções do Helm
+    text:
+      en: --values reads settings from a file and --set changes one on the command line. --atomic undoes an upgrade that fails (--rollback-on-failure in Helm 4). helm uninstall removes the release.
+      pt: --values lê as definições de um ficheiro e --set muda uma na linha de comandos. --atomic desfaz um upgrade que falha (--rollback-on-failure no Helm 4). helm uninstall remove a release.
+  - term:
+      en: Kustomize
+      pt: Kustomize
+    text:
+      en: Changes plain YAML with overlays and patches, with no templates. It is built into kubectl as kubectl apply -k.
+      pt: Altera YAML normal com overlays e patches, sem templates. Vem no kubectl como kubectl apply -k.
+  - term:
+      en: Rollout strategies
+      pt: Estratégias de rollout
+    text:
+      en: RollingUpdate (the default, controlled by maxSurge and maxUnavailable), Recreate, canary and blue/green.
+      pt: RollingUpdate (por omissão, controlado por maxSurge e maxUnavailable), Recreate, canary e blue/green.
+exam:
+  - en: "GitOps pulls: an agent in the cluster reads Git and corrects drift. A classic pipeline pushes to the cluster."
+    pt: "O GitOps puxa: um agente no cluster lê o Git e corrige desvios. Um pipeline clássico empurra para o cluster."
+  - en: A Deployment supports RollingUpdate and Recreate. Canary and blue/green need more than one Deployment or another tool.
+    pt: Um Deployment suporta RollingUpdate e Recreate. Canary e blue/green precisam de mais do que um Deployment ou de outra ferramenta.
+  - en: "To go back: kubectl rollout undo, helm rollback or, with GitOps, revert the commit."
+    pt: "Para voltar atrás: kubectl rollout undo, helm rollback ou, com GitOps, reverter o commit."
+  - en: Helm uses templates. Kustomize patches YAML and has no templates.
+    pt: O Helm usa templates. O Kustomize aplica patches ao YAML e não tem templates.

@@ -1,0 +1,12 @@
+topic: cloud-and-infrastructure
+question: Which permissions should the nodes of a cluster have in the cloud provider?
+correct: Only the ones the node needs to work
+wrong:
+  - The same ones as the cluster administrators
+  - Full access, limited to the same region
+  - None that can be used from inside a Pod network
+explanation:
+  en: Anyone who controls a node, or a Pod that reaches the metadata service, can use the permissions of that node. Fewer permissions mean less damage.
+  pt: Quem controlar um nó, ou um Pod que chegue ao serviço de metadados, pode usar as permissões desse nó. Menos permissões significam menos estragos.
+source: https://kubernetes.io/docs/concepts/security/security-checklist/
+reviewedBy: []

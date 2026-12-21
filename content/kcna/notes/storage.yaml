@@ -1,0 +1,51 @@
+summary:
+  en: Files written in a container are lost when it ends. Volumes give a Pod storage that outlives the container, and PersistentVolumes outlive the Pod.
+  pt: Os ficheiros escritos num contentor perdem-se quando ele termina. Os volumes dão a um Pod armazenamento que dura mais que o contentor, e os PersistentVolumes duram mais que o Pod.
+concepts:
+  - term:
+      en: Volume
+      pt: Volume
+    text:
+      en: "Storage mounted in the containers of a Pod. There are many kinds: emptyDir, configMap, secret, persistentVolumeClaim and others."
+      pt: "Armazenamento montado nos contentores de um Pod. Há muitos tipos: emptyDir, configMap, secret, persistentVolumeClaim e outros."
+  - term:
+      en: emptyDir
+      pt: emptyDir
+    text:
+      en: Starts empty with the Pod and is deleted with it. Useful to share files between containers of the same Pod.
+      pt: Começa vazio com o Pod e é apagado com ele. Útil para partilhar ficheiros entre contentores do mesmo Pod.
+  - term:
+      en: PersistentVolume (PV)
+      pt: PersistentVolume (PV)
+    text:
+      en: A piece of storage in the cluster, created by an admin or on demand.
+      pt: Um pedaço de armazenamento no cluster, criado por um admin ou a pedido.
+  - term:
+      en: PersistentVolumeClaim (PVC)
+      pt: PersistentVolumeClaim (PVC)
+    text:
+      en: "A request for storage by a Pod: size, access mode and, if you want, a StorageClass."
+      pt: "Um pedido de armazenamento de um Pod: tamanho, modo de acesso e, se quiseres, uma StorageClass."
+  - term:
+      en: StorageClass
+      pt: StorageClass
+    text:
+      en: Describes a kind of storage and creates PVs on demand when a PVC asks for it.
+      pt: Descreve um tipo de armazenamento e cria PVs a pedido quando um PVC o pede.
+  - term:
+      en: CSI
+      pt: CSI
+    text:
+      en: The standard interface for storage drivers, so vendors can add storage without changing Kubernetes.
+      pt: A interface padrão para drivers de armazenamento, para que os fabricantes acrescentem armazenamento sem mudar o Kubernetes.
+exam:
+  - en: The PVC asks, the PV provides and the StorageClass creates PVs on demand.
+    pt: O PVC pede, o PV fornece e a StorageClass cria PVs a pedido.
+  - en: "Access modes: ReadWriteOnce (one node), ReadOnlyMany, ReadWriteMany (many nodes), ReadWriteOncePod (one Pod)."
+    pt: "Modos de acesso: ReadWriteOnce (um nó), ReadOnlyMany, ReadWriteMany (vários nós), ReadWriteOncePod (um Pod)."
+  - en: When the PVC is deleted, Retain keeps the volume and Delete removes it.
+    pt: Quando o PVC é apagado, Retain mantém o volume e Delete remove-o.
+  - en: An emptyDir survives a restart of the container, but not the end of the Pod. A PV survives both.
+    pt: Um emptyDir sobrevive a um reinício do contentor, mas não ao fim do Pod. Um PV sobrevive aos dois.
+  - en: A StatefulSet gives each replica its own PVC through volumeClaimTemplates.
+    pt: Um StatefulSet dá a cada réplica o seu PVC através de volumeClaimTemplates.

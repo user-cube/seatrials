@@ -1,0 +1,16 @@
+topic: controls-and-isolation
+question: What does defense in depth mean?
+correct: Using several layers of protection, so that one failure is not enough
+wrong:
+  - Putting all the controls at the edge of the network, where traffic enters
+  - Encrypting the same data several times with different algorithms
+  - Keeping the design of the system secret so that attackers cannot study it
+explanation:
+  en: Each layer still protects when another fails. In Kubernetes that means, for example, RBAC, Pod security, network policies and encryption together.
+  pt: Cada camada continua a proteger quando outra falha. No Kubernetes, isso é, por exemplo, juntar RBAC, segurança dos Pods, network policies e cifra.
+whyNot:
+  Putting all the controls at the edge of the network, where traffic enters:
+    en: "That is a single layer: once an attacker is past it, nothing else stops them."
+    pt: "Isso é uma só camada: depois de a passar, nada mais trava o atacante."
+source: https://csrc.nist.gov/glossary/term/defense_in_depth
+reviewedBy: []

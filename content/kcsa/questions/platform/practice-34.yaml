@@ -1,0 +1,12 @@
+topic: supply-chain-and-registries
+question: Why keep copies of public images in your own registry?
+correct: To control and scan what the cluster uses
+wrong:
+  - To make the images smaller when they are pulled
+  - To remove the need for updating the images
+  - To let any user push new versions of them
+explanation:
+  en: You decide what gets in, you can scan it first, and a change or failure in the public registry does not affect you.
+  pt: Decides o que entra, podes analisá-lo antes, e uma alteração ou falha no registo público não te afeta.
+source: https://csrc.nist.gov/pubs/sp/800/190/final
+reviewedBy: []

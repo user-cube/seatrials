@@ -1,0 +1,12 @@
+topic: core-concepts
+question: What is a preStop hook used for?
+correct: To run an action right before a container is stopped
+wrong:
+  - To run an action before the image of the container is downloaded
+  - To stop a Pod before it is scheduled on a node
+  - To check that a container is ready for traffic
+explanation:
+  en: Kubernetes runs the hook before it sends SIGTERM, for example to let the app stop accepting new requests. The hook counts toward the grace period.
+  pt: O Kubernetes corre o hook antes de enviar o SIGTERM, por exemplo para a aplicação deixar de aceitar novos pedidos. O hook conta para o período de tolerância.
+source: https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/
+reviewedBy: []

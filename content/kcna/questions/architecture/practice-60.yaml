@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: How can someone without coding experience contribute to Kubernetes?
+correct: By improving documentation, translations or triaging issues
+wrong:
+  - By purchasing a Platinum membership of the foundation first
+  - By passing the CKA exam, which is a requirement to join in
+  - By asking the TOC for permission to open a pull request
+explanation:
+  en: The project needs more than code, and these tasks are open to everyone. SIG Docs welcomes documentation and localization work.
+  pt: O projeto precisa de mais do que código, e estas tarefas estão abertas a todos. O SIG Docs aceita documentação e localizações.
+source: https://github.com/kubernetes/community/blob/HEAD/contributors/guide/non-code-contributions.md
+reviewedBy: []

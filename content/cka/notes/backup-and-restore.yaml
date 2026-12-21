@@ -1,0 +1,33 @@
+summary:
+  en: etcd keeps the whole state of the cluster. A snapshot saves it, and a restore takes the cluster back to it.
+  pt: O etcd guarda o estado inteiro do cluster. Um snapshot guarda-o, e um restore leva o cluster de volta a ele.
+concepts:
+  - term:
+      en: Snapshot
+      pt: Snapshot
+    text:
+      en: "etcdctl snapshot save, with the address and the three certificate files of etcd: CA, certificate and key."
+      pt: "etcdctl snapshot save, com o endereço e os três ficheiros de certificados do etcd: CA, certificado e chave."
+  - term:
+      en: Where to find them
+      pt: Onde os encontrar
+    text:
+      en: "In the static Pod of etcd: /etc/kubernetes/manifests/etcd.yaml. The files are in /etc/kubernetes/pki/etcd."
+      pt: "No static Pod do etcd: /etc/kubernetes/manifests/etcd.yaml. Os ficheiros estão em /etc/kubernetes/pki/etcd."
+  - term:
+      en: Restore
+      pt: Restore
+    text:
+      en: etcdutl snapshot restore writes a new data folder. Then point the hostPath of etcd to it.
+      pt: O etcdutl snapshot restore escreve uma pasta de dados nova. Depois aponta para ela o hostPath do etcd.
+  - term:
+      en: Certificates
+      pt: Certificados
+    text:
+      en: kubeadm certs check-expiration shows when they expire. kubeadm renews them on each upgrade.
+      pt: O kubeadm certs check-expiration mostra quando expiram. O kubeadm renova-os em cada upgrade.
+exam:
+  - en: "Stop the API server and etcd before a restore: move their files out of /etc/kubernetes/manifests."
+    pt: "Para o API server e o etcd antes de um restore: tira os ficheiros deles de /etc/kubernetes/manifests."
+  - en: In the manifest of etcd, --data-dir is the path inside the container. Change the volume, not the option.
+    pt: No manifesto do etcd, --data-dir é o caminho dentro do contentor. Muda o volume, não a opção.

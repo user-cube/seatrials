@@ -1,0 +1,16 @@
+topic: application-delivery
+question: Which command returns a Deployment to its previous revision?
+correct: kubectl rollout undo deployment/web
+wrong:
+  - kubectl rollout restart deployment/web
+  - kubectl delete deployment/web --previous
+  - kubectl scale deployment/web --revision=1
+explanation:
+  en: undo goes back to the previous revision. restart only recreates the Pods with the same configuration.
+  pt: undo volta à revisão anterior. restart só recria os Pods com a mesma configuração.
+whyNot:
+  kubectl rollout restart deployment/web:
+    en: It recreates the Pods with the current version, so the problem stays.
+    pt: Recria os Pods com a versão atual, por isso o problema mantém-se.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/
+reviewedBy: []

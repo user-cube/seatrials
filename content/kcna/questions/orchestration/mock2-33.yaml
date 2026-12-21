@@ -1,0 +1,16 @@
+topic: security
+question: What is the difference between a Role and a ClusterRole?
+correct: A Role applies within one namespace, a ClusterRole is cluster-wide
+wrong:
+  - A Role is for users, while a ClusterRole is for service accounts only
+  - A Role can only allow access, while a ClusterRole can also deny it
+  - A Role is stored in etcd, while a ClusterRole is stored on nodes
+explanation:
+  en: "A Role lives in a namespace and only counts there, so resources without a namespace, such as nodes, need a ClusterRole. RBAC is purely additive: neither of them can contain deny rules."
+  pt: "Um Role vive num namespace e só conta aí, por isso os recursos sem namespace, como os nós, precisam de um ClusterRole. O RBAC é só aditivo: não existem regras de deny em nenhum dos dois."
+whyNot:
+  A Role is for users, while a ClusterRole is for service accounts only:
+    en: Both can be bound to users, groups and service accounts.
+    pt: Ambos podem ser associados a utilizadores, grupos e service accounts.
+source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+reviewedBy: []

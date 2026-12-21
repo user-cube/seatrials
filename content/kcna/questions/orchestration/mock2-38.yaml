@@ -1,0 +1,16 @@
+topic: troubleshooting
+question: A node shows the status NotReady. Which component on that node should you check first?
+correct: kubelet
+wrong:
+  - kube-scheduler
+  - CoreDNS
+  - etcd
+explanation:
+  en: The kubelet reports node status. If it stops or loses its connection, the node becomes NotReady.
+  pt: O kubelet reporta o estado do nó. Se parar ou perder ligação, o nó fica NotReady.
+whyNot:
+  kube-scheduler:
+    en: It runs on the control plane and does not report the health of nodes.
+    pt: Corre no control plane e não reporta o estado dos nós.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+reviewedBy: []

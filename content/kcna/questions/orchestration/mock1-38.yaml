@@ -1,0 +1,16 @@
+topic: troubleshooting
+question: A container keeps starting, crashing and being restarted with growing delays. Which status does the Pod show?
+correct: CrashLoopBackOff
+wrong:
+  - ImagePullBackOff
+  - Pending
+  - Evicted
+explanation:
+  en: "The name describes it: the container crashes in a loop, and the back-off is the growing wait between restarts. The container starts but always exits. Check the logs, including the previous run with --previous."
+  pt: "O nome descreve-o: o container falha em ciclo, e o back-off é a espera crescente entre reinícios. O container arranca mas termina sempre. Vê os logs, incluindo os da execução anterior com --previous."
+whyNot:
+  ImagePullBackOff:
+    en: There the container never starts, because the image cannot be downloaded.
+    pt: Nesse caso o container nunca chega a arrancar, porque a imagem não é descarregada.
+source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+reviewedBy: []

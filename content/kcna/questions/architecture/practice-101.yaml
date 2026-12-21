@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: Where is the development of Kubernetes mainly coordinated?
+correct: In public repositories on GitHub and in open meetings
+wrong:
+  - In a private repository that only Google employees can read
+  - In a paid portal for the companies that are CNCF members
+  - In a closed mailing list managed by the Linux Foundation
+explanation:
+  en: The code, the issues and the discussions are public. Slack and public mailing lists are also used, and anyone can take part.
+  pt: O código, os issues e as discussões são públicos. Também se usam o Slack e listas de email públicas, e qualquer pessoa pode participar.
+source: https://github.com/kubernetes/community
+reviewedBy: []

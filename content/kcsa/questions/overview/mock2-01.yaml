@@ -1,0 +1,12 @@
+topic: cloud-and-infrastructure
+question: Which list has the 4Cs of cloud native security in the right order, from the inside out?
+correct: Code, Container, Cluster, Cloud
+wrong:
+  - Container, Code, Cloud, Cluster
+  - Cluster, Cloud, Code, Container
+  - Code, Cluster, Container, Cloud
+explanation:
+  en: The code runs in a container, the container runs in a cluster, and the cluster runs in a cloud or data center.
+  pt: O código corre num contentor, o contentor corre num cluster, e o cluster corre numa cloud ou num centro de dados.
+source: https://github.com/kubernetes/website/blob/release-1.28/content/en/docs/concepts/security/overview.md
+reviewedBy: []

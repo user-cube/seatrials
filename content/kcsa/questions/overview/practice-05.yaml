@@ -1,0 +1,12 @@
+topic: images-and-code
+question: Where should the credentials of a private registry be kept so that a Pod can pull its image?
+correct: In a Secret named in imagePullSecrets
+wrong:
+  - In a ConfigMap mounted by the Pod
+  - In an environment variable of the container
+  - In an annotation of the Deployment
+explanation:
+  en: The kubelet uses the Secret in imagePullSecrets to authenticate to the registry. The container itself does not need to see it.
+  pt: O kubelet usa o Secret em imagePullSecrets para se autenticar no registo. O próprio contentor não precisa de o ver.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

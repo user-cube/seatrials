@@ -1,0 +1,16 @@
+topic: observability
+question: Which component of the Prometheus ecosystem groups alerts and sends the notifications?
+correct: Alertmanager
+wrong:
+  - Pushgateway
+  - node_exporter
+  - Grafana Loki
+explanation:
+  en: Prometheus evaluates the rules. Alertmanager groups, silences and sends.
+  pt: O Prometheus avalia as regras. O Alertmanager agrupa, silencia e envia.
+whyNot:
+  Pushgateway:
+    en: It receives metrics from short-lived jobs. It does not send alerts.
+    pt: Recebe métricas de jobs curtos. Não envia alertas.
+source: https://prometheus.io/docs/alerting/latest/overview/
+reviewedBy: []

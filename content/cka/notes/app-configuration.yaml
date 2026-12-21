@@ -1,0 +1,33 @@
+summary:
+  en: ConfigMaps keep settings and Secrets keep sensitive data. A Pod reads them as variables or as files.
+  pt: Os ConfigMaps guardam definições e os Secrets guardam dados sensíveis. Um Pod lê-os como variáveis ou como ficheiros.
+concepts:
+  - term:
+      en: As variables
+      pt: Como variáveis
+    text:
+      en: env with valueFrom for one key, or envFrom for all. They do not change while the Pod runs.
+      pt: env com valueFrom para uma chave, ou envFrom para todas. Não mudam enquanto o Pod corre.
+  - term:
+      en: As files
+      pt: Como ficheiros
+    text:
+      en: A volume with one file per key. The files are updated a while after the object changes, except with subPath.
+      pt: Um volume com um ficheiro por chave. Os ficheiros atualizam-se pouco depois de o objeto mudar, exceto com subPath.
+  - term:
+      en: base64
+      pt: base64
+    text:
+      en: The values of a Secret are in base64, which anyone can undo. It is not encryption.
+      pt: Os valores de um Secret estão em base64, que qualquer pessoa desfaz. Não é cifra.
+  - term:
+      en: Types of Secret
+      pt: Tipos de Secret
+    text:
+      en: generic for any data, tls for a certificate and its key, docker-registry for the access to a registry.
+      pt: generic para quaisquer dados, tls para um certificado e a chave, docker-registry para o acesso a um registo.
+exam:
+  - en: kubectl create configmap and kubectl create secret generic take --from-literal and --from-file.
+    pt: O kubectl create configmap e o kubectl create secret generic aceitam --from-literal e --from-file.
+  - en: A Pod that refers to a key that does not exist stays in CreateContainerConfigError.
+    pt: Um Pod que refere uma chave que não existe fica em CreateContainerConfigError.

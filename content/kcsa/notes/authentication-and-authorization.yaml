@@ -1,0 +1,33 @@
+summary:
+  en: Authentication says who you are, and authorization says what you can do. In Kubernetes the second is normally RBAC, which only allows and never denies.
+  pt: A autenticação diz quem és, e a autorização diz o que podes fazer. No Kubernetes, a segunda é normalmente o RBAC, que só permite e nunca nega.
+concepts:
+  - term:
+      en: People and applications
+      pt: Pessoas e aplicações
+    text:
+      en: People come from outside, for example with OpenID Connect. Applications use ServiceAccounts, which are objects in the cluster.
+      pt: As pessoas vêm de fora, por exemplo com OpenID Connect. As aplicações usam ServiceAccounts, que são objetos do cluster.
+  - term:
+      en: Role and ClusterRole
+      pt: Role e ClusterRole
+    text:
+      en: What can be done. Role in one namespace, ClusterRole for the cluster or to reuse.
+      pt: O que se pode fazer. Role num namespace, ClusterRole para o cluster ou para reutilizar.
+  - term:
+      en: RoleBinding and ClusterRoleBinding
+      pt: RoleBinding e ClusterRoleBinding
+    text:
+      en: Who can do it, and where. A RoleBinding with a ClusterRole is valid only in its namespace.
+      pt: Quem o pode fazer, e onde. Um RoleBinding com uma ClusterRole só vale no seu namespace.
+  - term:
+      en: ServiceAccount token
+      pt: Token da ServiceAccount
+    text:
+      en: "Lasts a short time and is renewed. If the Pod does not call the API, set automountServiceAccountToken: false."
+      pt: "Dura pouco tempo e é renovado. Se o Pod não chama a API, usa automountServiceAccountToken: false."
+exam:
+  - en: Be careful with escalate, bind and impersonate, and with the wildcard *. They can lead to full control.
+    pt: Cuidado com escalate, bind e impersonate, e com o *. Podem levar ao controlo total.
+  - en: A client certificate cannot be revoked. It works until it expires.
+    pt: Um certificado de cliente não pode ser revogado. Funciona até expirar.

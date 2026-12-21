@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: What is a Kubernetes Enhancement Proposal (KEP)?
+correct: A document that proposes and tracks a significant change to Kubernetes
+wrong:
+  - A paid request for a new feature made by a CNCF member company
+  - A report that describes a security vulnerability in a release
+  - A certification that is awarded to long-time Kubernetes contributors
+explanation:
+  en: It records why the change is needed, how it works and how far along it is. Large changes go through a KEP, sponsored by a SIG.
+  pt: Regista porque é que a alteração é necessária, como funciona e em que fase está. As alterações grandes passam por um KEP, patrocinado por um SIG.
+source: https://github.com/kubernetes/enhancements/blob/HEAD/keps/README.md
+reviewedBy: []

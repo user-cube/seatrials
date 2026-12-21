@@ -1,0 +1,16 @@
+topic: core-concepts
+question: What is the default restartPolicy of a Pod?
+correct: Always
+wrong:
+  - OnFailure
+  - Never
+  - Unless-stopped
+explanation:
+  en: Most Pods run services that should never stop, so by default the kubelet restarts them whenever they end. Jobs must use OnFailure or Never. Unless-stopped exists in Docker, not in Kubernetes.
+  pt: A maioria dos Pods corre serviços que não devem parar, por isso, por omissão, o kubelet reinicia-os sempre que terminam. Os Jobs têm de usar OnFailure ou Never. Unless-stopped existe no Docker, não no Kubernetes.
+whyNot:
+  OnFailure:
+    en: It is common in Jobs, but you have to set it.
+    pt: É comum em Jobs, mas tens de o definir.
+source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: networking
+question: In the Gateway API, which resource describes a type of load balancer, offered by an infrastructure provider?
+correct: GatewayClass
+wrong:
+  - HTTPRoute
+  - IngressClass
+  - ReferenceGrant
+explanation:
+  en: The infrastructure provider offers a GatewayClass, the cluster operator creates Gateways from it, and application teams attach routes. Each role has its own resource.
+  pt: O fornecedor da infraestrutura oferece uma GatewayClass, quem opera o cluster cria Gateways a partir dela, e as equipas das aplicações ligam rotas. Cada papel tem o seu recurso.
+whyNot:
+  IngressClass:
+    en: It plays a similar role, but for Ingress, not for the Gateway API.
+    pt: Tem um papel parecido, mas para o Ingress e não para a Gateway API.
+source: https://gateway-api.sigs.k8s.io/
+reviewedBy: []

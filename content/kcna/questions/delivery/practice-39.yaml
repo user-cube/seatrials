@@ -1,0 +1,12 @@
+topic: application-delivery
+question: Why is pull-based GitOps considered safer than push-based deployment?
+correct: The CI system does not need credentials to the cluster
+wrong:
+  - The cluster does not need any access to a Git repository
+  - The images are scanned before they reach the registry
+  - The manifests are encrypted before they are committed
+explanation:
+  en: The access stays inside the cluster, so an attack on the CI system does not open it. The agent inside the cluster is the one that fetches the changes.
+  pt: O acesso fica dentro do cluster, por isso um ataque ao sistema de CI não o abre. O agente dentro do cluster é que vai buscar as alterações.
+source: https://github.com/open-gitops/documents/blob/HEAD/PRINCIPLES.md
+reviewedBy: []

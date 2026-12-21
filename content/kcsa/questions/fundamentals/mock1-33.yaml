@@ -1,0 +1,16 @@
+topic: audit-logging
+question: What does Kubernetes audit logging record?
+correct: The requests made to the API server
+wrong:
+  - The output of the containers
+  - The packets sent between Pods
+  - The commands typed on the nodes
+explanation:
+  en: It answers who did what, when and on which object. It covers users, applications and the control plane itself.
+  pt: Responde a quem fez o quê, quando e sobre que objeto. Inclui utilizadores, aplicações e o próprio control plane.
+whyNot:
+  The output of the containers:
+    en: Those are the container logs, which you read with kubectl logs.
+    pt: Isso são os logs dos contentores, que lês com kubectl logs.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

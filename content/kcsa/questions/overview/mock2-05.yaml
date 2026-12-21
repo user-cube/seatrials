@@ -1,0 +1,12 @@
+topic: controls-and-isolation
+question: What does the zero trust approach assume about traffic inside the internal network?
+correct: It must be verified like any other
+wrong:
+  - It is safe once it passes the firewall
+  - It is safe if both sides share a namespace
+  - It must be blocked in every case
+explanation:
+  en: Zero trust gives no trust just for being inside. Every request is authenticated and authorized, wherever it comes from.
+  pt: O zero trust não dá confiança só por estar dentro da rede. Cada pedido é autenticado e autorizado, venha de onde vier.
+source: https://glossary.cncf.io/zero-trust-architecture/
+reviewedBy: []

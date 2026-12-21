@@ -1,0 +1,16 @@
+topic: debugging
+question: A ConfigMap used as environment variables was updated, but the app still shows old values. Why?
+correct: Environment variables are only read when the container starts
+wrong:
+  - ConfigMaps can never be changed after they have been created
+  - The Service in front of the app has cached the old response
+  - The kubelet updates the environment variables once per day
+explanation:
+  en: The process receives its variables when it starts, and they do not change while it runs. Restart the Pods with kubectl rollout restart. Mounted volumes do get updated after a while.
+  pt: O processo recebe as variáveis quando arranca, e elas não mudam enquanto corre. Reinicia os Pods com kubectl rollout restart. Já os volumes montados são atualizados passado algum tempo.
+whyNot:
+  ConfigMaps can never be changed after they have been created:
+    en: "Only those marked immutable: true cannot change."
+    pt: "Só os que têm immutable: true não podem mudar."
+source: https://kubernetes.io/docs/concepts/configuration/configmap/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: networking
+question: From a Pod, what does the short name "api" resolve to when you use it as a host name?
+correct: The Service named api in the Pod's own namespace
+wrong:
+  - The Service named api in the default namespace only
+  - The first Pod called api in any of the namespaces
+  - The node called api in the same availability zone
+explanation:
+  en: DNS search domains start with the Pod's namespace. For another one, use api.namespace.
+  pt: Os domínios de pesquisa DNS começam no namespace do Pod. Para outro, usa api.namespace.
+whyNot:
+  The Service named api in the default namespace only:
+    en: DNS starts with the namespace of the Pod that asks, not with default.
+    pt: O DNS começa pelo namespace do Pod que pergunta, não pelo default.
+source: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/
+reviewedBy: []

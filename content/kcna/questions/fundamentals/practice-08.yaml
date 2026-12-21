@@ -1,0 +1,16 @@
+topic: administration
+question: Which command lists all resource types that the cluster supports?
+correct: kubectl api-resources
+wrong:
+  - kubectl get all
+  - kubectl cluster-info
+  - kubectl describe api
+explanation:
+  en: "api-resources asks the API server for every type it knows, including those added by CRDs. get all does not show everything: it leaves out ConfigMaps, Secrets and CRDs, among others."
+  pt: "O api-resources pergunta ao API server todos os tipos que conhece, incluindo os acrescentados por CRDs. get all não mostra tudo: deixa de fora ConfigMaps, Secrets e CRDs, entre outros."
+whyNot:
+  kubectl get all:
+    en: Despite the name, it shows only some types, and the objects rather than the types.
+    pt: Apesar do nome, mostra só alguns tipos, e os objetos em vez dos tipos.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_api-resources/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: networking
+question: What is the role of the control plane in a service mesh?
+correct: It configures the proxies that handle the traffic
+wrong:
+  - It forwards every request between the services itself
+  - It builds the container images used by the services
+  - It replaces the CNI plugin that gives Pods an address
+explanation:
+  en: The control plane turns your rules into configuration for the proxies. The requests themselves pass only through the proxies, which are the data plane.
+  pt: O control plane transforma as tuas regras em configuração para os proxies. Os pedidos passam só pelos proxies, que são o data plane.
+source: https://istio.io/latest/docs/ops/deployment/architecture/
+reviewedBy: []

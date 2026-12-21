@@ -1,0 +1,12 @@
+topic: security
+question: How are Pod Security Standards enforced by the built-in admission controller?
+correct: With labels on the namespace
+wrong:
+  - With annotations on each node
+  - With a ConfigMap in kube-system
+  - With a toleration on each Pod
+explanation:
+  en: "The admission controller reads the labels of the namespace to know which level to apply. Example: pod-security.kubernetes.io/enforce: restricted. There are also audit and warn modes."
+  pt: "O admission controller lê as labels do namespace para saber que nível aplicar. Exemplo: pod-security.kubernetes.io/enforce: restricted. Há também os modos audit e warn."
+source: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+reviewedBy: []

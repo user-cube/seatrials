@@ -1,0 +1,12 @@
+topic: community-and-collaboration
+question: How often does Kubernetes usually publish a new minor version, such as 1.34?
+correct: About three times a year
+wrong:
+  - Once every week
+  - About once every two years
+  - Only when a company asks for it
+explanation:
+  en: There is a new minor version about every four months, prepared by a release team of volunteers. Patch versions, with fixes, come out more often.
+  pt: Há uma versão minor nova mais ou menos de quatro em quatro meses, preparada por uma equipa de voluntários. As versões patch, com correções, saem com mais frequência.
+source: https://kubernetes.io/releases/release/
+reviewedBy: []

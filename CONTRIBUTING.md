@@ -6,8 +6,8 @@ Thank you for helping. Choose what you want to do:
 | --- | --- |
 | [Report a problem](#report-a-problem) | No |
 | [Review a question](#review-a-question), the most useful help right now | No |
-| [Add or fix a question](#add-or-fix-a-question) | Only JSON |
-| [Update the exam information](#update-the-exam-information), the [notes or the quick reference](#update-the-notes-and-the-quick-reference) | Only JSON |
+| [Add or fix a question](#add-or-fix-a-question) | Only YAML |
+| [Update the exam information](#update-the-exam-information), the [notes or the quick reference](#update-the-notes-and-the-quick-reference) | Only YAML |
 | [Add an exam](#add-an-exam) or [a language](#add-a-language) | A little |
 | [Change the site](#change-the-site) | Yes |
 
@@ -25,33 +25,33 @@ Use "Report a problem" under any explanation in the site. It opens an issue with
 
 ## Add or fix a question
 
-Questions are in `public/exams/<exam>/`, one file per domain, such as `public/exams/kcna/orchestration.json`:
+The exams are written in `content/`, in YAML. The build turns them into the JSON files that the site reads, in `public/exams/`: never edit those. `npm run dev` does it again each time you save.
 
-```json
-{
-  "id": "practice-105",
-  "set": "practice",
-  "topic": "networking",
-  "question": "Which Service type exposes an application only inside the cluster?",
-  "correct": "ClusterIP",
-  "wrong": ["NodePort", "LoadBalancer", "ExternalName"],
-  "explanation": {
-    "en": "ClusterIP is the default type and is reachable only from inside the cluster.",
-    "pt": "ClusterIP é o tipo por omissão e só é acessível dentro do cluster."
-  },
-  "whyNot": {
-    "NodePort": {
-      "en": "It also opens a port on every node, so it can be reached from outside.",
-      "pt": "Abre também uma porta em todos os nós, por isso é acessível de fora."
-    }
-  },
-  "source": "https://kubernetes.io/docs/concepts/services-networking/service/",
-  "reviewedBy": []
-}
+Each question is one file, `content/<exam>/questions/<domain>/<id>.yaml`, such as `content/kcna/questions/orchestration/practice-105.yaml`:
+
+```yaml
+topic: networking
+question: Which Service type exposes an application only inside the cluster?
+correct: ClusterIP
+wrong:
+  - NodePort
+  - LoadBalancer
+  - ExternalName
+explanation:
+  en: ClusterIP is the default type and is reachable only from inside the cluster.
+  pt: ClusterIP é o tipo por omissão e só é acessível dentro do cluster.
+whyNot:
+  NodePort:
+    en: It also opens a port on every node, so it can be reached from outside.
+    pt: Abre também uma porta em todos os nós, por isso é acessível de fora.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []
 ```
 
-- Add new questions to the `practice` set with the next free number across all the files of that exam. The mocks have a fixed size.
-- Keep the `id` when you fix a question, because saved progress depends on it.
+The name of the file is the id of the question, and the part before the number is its set: `mock1`, `mock2`, …, or `practice`. The folder is its domain. A report from the site has the id in its title, such as `[kcna/mock1-03]`, so you find the file by its name.
+
+- Add a new question as a new file in the `practice` set, with the next free number in that exam. The mocks have a fixed size.
+- Keep the name of the file when you fix a question, because saved progress depends on its id.
 - Only one answer may be correct. Make the wrong ones plausible and about the same length as the correct one.
 - Do not promise results. The site tests and reviews. It does not teach the subject or say how many days someone needs.
 - `explanation` starts by saying why the correct answer is right, in words that someone who got it wrong can follow. Do not only repeat the answer or describe the other options. Add context after that, if it helps.
@@ -74,7 +74,7 @@ This is the most useful help right now. Most questions were drafted with AI assi
 npm run review
 ```
 
-It opens no window by itself: go to http://localhost:4180. The page runs only on your computer and writes to the files in `public/exams`. It needs Node.js and no install.
+It opens no window by itself: go to http://localhost:4180. The page runs only on your computer and writes to the files in `content/`. It needs Node.js and `npm install`.
 
 1. Write your GitHub user name at the top and choose where to start, such as one mock or one topic.
 2. Open the source and confirm that it supports the correct answer and the explanations. If another page is better, change it.
@@ -86,23 +86,23 @@ Only use your own name, and only for questions you have checked yourself. Changi
 
 ## Update the exam information
 
-Rules and prices are in `facts`, `rules` and `checked`, under `text` in `public/exams/<exam>/exam.json`. Use only Linux Foundation or CNCF pages as the source, and change the date in `checked` when you verify them.
+Rules and prices are in `facts`, `rules` and `checked`, in `content/<exam>/text/<language>.yaml`. Use only Linux Foundation or CNCF pages as the source, and change the date in `checked` when you verify them.
 
 ## Update the notes and the quick reference
 
-The notes are in `public/exams/<exam>/notes.json`: for each topic, a `summary`, the base `concepts` (a `term` and a `text`) and the `exam` points. The quick reference is in `public/exams/<exam>/reference.json`, except "Easy to mix up" (`conf`) and the exercises (`labs`), which are in `exam.json`. Keep it short: one idea per point, in both languages. Choose points from the public curriculum, never from what someone saw in the exam. Every fact must be in the official pages of its topic (`study` in `exam.json`) or of its part (`sources`).
+The notes are in `content/<exam>/notes/<topic>.yaml`: a `summary`, the base `concepts` (a `term` and a `text`) and the `exam` points. The quick reference is in `content/<exam>/reference/`: `failures.yaml`, `commands.yaml` and `numbers.yaml`, each with its `sources` and its `items`, except "Easy to mix up" (`conf`), which is in the text files, and the exercises (`labs` in `exam.yaml` and in the text files). Keep it short: one idea per point, in both languages. Choose points from the public curriculum, never from what someone saw in the exam. Every fact must be in the official pages of its topic (`study` in `exam.yaml`) or of its part (`sources`).
 
 ## Add an exam
 
-This works for multiple-choice exams, such as the KCNA and the KCSA. Hands-on exams like the CKA have `"lab": true` in `index.json`, and `lab.json` in place of question files, with the tasks of [seatrials-lab](https://github.com/user-cube/seatrials-lab). Do not edit that file by hand: change the task there and export it again. Their `exam.json` has no `questions`, `perMock` or `file`, and has `practice`, which lists the tasks that go with each topic. They still need `notes.json`, `reference.json` and the image.
+This works for multiple-choice exams, such as the KCNA and the KCSA. Hands-on exams like the CKA have `lab: true` in `index.yaml`, and `lab.json` in place of question files, with the tasks of [seatrials-lab](https://github.com/user-cube/seatrials-lab). Do not edit that file by hand: change the task there and export it again, to `content/cka/lab.json`. Their `exam.yaml` has no `questions`, `perMock` or `file`, and has `practice`, which lists the tasks that go with each topic. They still need notes, a quick reference and the image.
 
-1. Copy `public/exams/kcna/` to a folder named after the exam, with lowercase letters and digits only.
-2. Edit its `exam.json`:
+1. Copy `content/kcna/` to a folder named after the exam, with lowercase letters and digits only.
+2. Edit its `exam.yaml`:
    - `domains`: name, weight, topics and file of each domain. `perMock` is how many questions it has in a mock, and the total must equal `questions`.
    - `study`: at least one official page for each topic.
-   - `text`: everything written about the exam, in every language.
-3. Write `notes.json`, `reference.json` and the question files. Each mock needs the exact number in `perMock`, and all the questions must be new.
-4. Add the exam to `public/exams/index.json` (if it is already there with `"soon": true`, remove that line). While it is not complete, add `"beta": true`: the site shows a label and a note.
+   - `text/<language>.yaml`: everything written about the exam, one file for each language.
+3. Write the notes, the quick reference and the questions. Each mock needs the exact number in `perMock`, and all the questions must be new.
+4. Add the exam to `content/index.yaml` (if it is already there with `soon: true`, remove that line). While it is not complete, add `beta: true`: the site shows a label and a note.
 5. Add `public/og-<exam>.png`, 1200 by 630 pixels: the picture of shared links.
 6. Run `npm run questions`. It tells you what is missing.
 
@@ -110,7 +110,7 @@ Progress is saved separately for each exam, so nothing else needs to change. The
 
 ## Add a language
 
-Copy the `en` block in `src/lib/text.ts` and the one in `text` in each `exam.json`, translate them, add the same key to every `explanation` and `whyNot`, and add the code to `LANGS` in `scripts/rules.mjs`. The questions stay in English, like in the exam.
+Copy the `en` block in `src/lib/text.ts` and the file `text/en.yaml` of each exam, translate them, add the same key to every `explanation` and `whyNot`, and add the code to `LANGS` in `scripts/rules.mjs`. The questions stay in English, like in the exam.
 
 ## Change the site
 

@@ -1,0 +1,12 @@
+topic: supply-chain-compliance-and-tooling
+question: What is the main benefit of policy as code for compliance?
+correct: The rules are checked automatically and leave a record
+wrong:
+  - The auditors no longer need to see any evidence
+  - The rules cannot be changed after they are written
+  - The developers no longer need to follow the rules
+explanation:
+  en: The rules are in files, with versions and review, and are applied in the same way every time. The results serve as evidence.
+  pt: As regras estão em ficheiros, com versões e revisão, e são sempre aplicadas da mesma forma. Os resultados servem de prova.
+source: https://www.openpolicyagent.org/docs
+reviewedBy: []

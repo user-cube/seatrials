@@ -1,0 +1,12 @@
+topic: administration
+question: How many minor versions does the Kubernetes project maintain with patch releases at the same time?
+correct: The most recent three
+wrong:
+  - Only the latest one
+  - The most recent five
+  - Every version since 1.0
+explanation:
+  en: There are about three minor releases a year, and the project maintains the latest three.
+  pt: Há cerca de três minor releases por ano e o projeto mantém as três mais recentes.
+source: https://kubernetes.io/releases/version-skew-policy/
+reviewedBy: []

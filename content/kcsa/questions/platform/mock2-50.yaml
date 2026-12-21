@@ -1,0 +1,12 @@
+topic: service-mesh-and-certificates
+question: In mutual TLS, what is different from the TLS of a normal website?
+correct: The client also shows a certificate
+wrong:
+  - The data is encrypted two times
+  - The server does not need a certificate
+  - The connection does not use any keys
+explanation:
+  en: On a normal website only the server proves who it is. In mutual TLS both sides do.
+  pt: Num site normal, só o servidor prova quem é. No TLS mútuo, provam os dois lados.
+source: https://istio.io/latest/docs/concepts/security/
+reviewedBy: []

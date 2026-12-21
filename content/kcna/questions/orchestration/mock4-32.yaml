@@ -1,0 +1,12 @@
+topic: security
+question: A user can create Pods in a namespace but cannot read its Secrets. Why can the Secrets still be exposed?
+correct: The user can create a Pod that mounts them
+wrong:
+  - Secrets are copied to the logs of each new Pod
+  - Creating Pods also makes the user a cluster admin
+  - Every Pod receives all the Secrets automatically
+explanation:
+  en: A Pod can use any Secret in its namespace, so whoever creates the Pod can make it show the content. Treat permission to create Pods as access to the Secrets of that namespace.
+  pt: Um Pod pode usar qualquer Secret do seu namespace, por isso quem cria o Pod pode fazê-lo mostrar o conteúdo. Trata a permissão para criar Pods como acesso aos Secrets desse namespace.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

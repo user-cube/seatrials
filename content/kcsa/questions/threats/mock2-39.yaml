@@ -1,0 +1,12 @@
+topic: persistence-and-privilege-escalation
+question: How can a malicious admission webhook help an attacker stay in a cluster?
+correct: It can add a container to every new Pod
+wrong:
+  - It can change the kernel of every node
+  - It can stop the audit log from being read
+  - It can renew certificates that have expired
+explanation:
+  en: A mutating webhook sees and changes the objects before they are saved. Limit who can create webhook configurations and watch for changes.
+  pt: Um mutating webhook vê e altera os objetos antes de serem guardados. Limita quem pode criar configurações de webhooks e vigia as alterações.
+source: https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Malicious%20admission%20controller/
+reviewedBy: []

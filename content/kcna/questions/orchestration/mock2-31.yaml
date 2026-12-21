@@ -1,0 +1,12 @@
+topic: networking
+question: What does a service mesh typically add to a cluster?
+correct: mTLS, traffic control and telemetry between services
+wrong:
+  - Persistent storage that is shared between services
+  - Automatic creation of new nodes when load increases
+  - Build pipelines that are triggered by each commit
+explanation:
+  en: It puts proxies in the path of the traffic, so it can encrypt, direct and measure it. Istio and Linkerd are examples. They do this without changes to application code.
+  pt: Coloca proxies no caminho do tráfego, por isso pode encriptá-lo, encaminhá-lo e medi-lo. Istio e Linkerd são exemplos. Fazem isto sem mudar o código das aplicações.
+source: https://glossary.cncf.io/service-mesh/
+reviewedBy: []

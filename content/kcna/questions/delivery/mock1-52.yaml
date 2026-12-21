@@ -1,0 +1,12 @@
+topic: debugging
+question: A running container is built from a distroless image with no shell. How can you debug it in place?
+correct: Add an ephemeral container with kubectl debug
+wrong:
+  - Install bash in it by using kubectl exec
+  - Change its image to ubuntu with kubectl logs
+  - Open a shell in it by using kubectl attach
+explanation:
+  en: kubectl debug adds an ephemeral container, with your own tools, to the Pod that is already running.
+  pt: kubectl debug junta um container efémero, com as tuas ferramentas, ao Pod que já está a correr.
+source: https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/
+reviewedBy: []

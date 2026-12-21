@@ -1,0 +1,16 @@
+topic: networking
+question: "What is the purpose of a headless Service (clusterIP: None)?"
+correct: To let DNS return the addresses of the individual Pods
+wrong:
+  - To expose the Pods on a static port of every node
+  - To hide the Pods so that nothing can resolve them
+  - To balance HTTP requests by their path and host
+explanation:
+  en: With no virtual IP, DNS returns the Pods themselves. This is common with StatefulSets.
+  pt: Sem IP virtual, o DNS devolve os Pods. É comum com StatefulSets.
+whyNot:
+  To expose the Pods on a static port of every node:
+    en: That is a NodePort Service.
+    pt: Isso é um Service do tipo NodePort.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

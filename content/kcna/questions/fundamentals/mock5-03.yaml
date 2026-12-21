@@ -1,0 +1,16 @@
+topic: core-concepts
+question: With the default settings, how does a StatefulSet with three replicas create its Pods?
+correct: One at a time, from 0 to 2, each after the last is ready
+wrong:
+  - All three at the same time, in a random order
+  - One at a time, from 2 down to 0, without waiting for any
+  - All three at the same time, after the volumes exist
+explanation:
+  en: The default OrderedReady policy starts the Pods in order and waits for each one. This helps apps such as databases, where the first member must exist before the others join.
+  pt: A política por omissão, OrderedReady, arranca os Pods por ordem e espera por cada um. Isto ajuda aplicações como bases de dados, em que o primeiro membro tem de existir antes de os outros se juntarem.
+whyNot:
+  One at a time, from 2 down to 0, without waiting for any:
+    en: That reverse order is used when the StatefulSet is scaled down.
+    pt: Essa ordem inversa é a que se usa quando o StatefulSet é reduzido.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+reviewedBy: []

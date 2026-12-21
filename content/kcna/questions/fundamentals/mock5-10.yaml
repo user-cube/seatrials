@@ -1,0 +1,12 @@
+topic: administration
+question: What does kubectl get pods -w do?
+correct: It keeps watching and prints each change
+wrong:
+  - It shows the Pods together with their warnings
+  - It writes the list of Pods to a file
+  - It waits until every Pod is ready, then exits
+explanation:
+  en: -w, or --watch, keeps the command open after the first list. It helps you follow a rollout or a Pod that keeps restarting.
+  pt: -w, ou --watch, mantém o comando aberto depois da primeira lista. Ajuda a acompanhar um rollout ou um Pod que está sempre a reiniciar.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/
+reviewedBy: []

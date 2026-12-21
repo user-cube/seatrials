@@ -1,0 +1,16 @@
+topic: core-concepts
+question: What is an init container?
+correct: A container that must finish before the app containers start
+wrong:
+  - A container that is kept running beside the main container
+  - A container that is started when the main container crashes
+  - A container that builds the image for the main container
+explanation:
+  en: It prepares what the app needs, so the app waits for it to finish. They run in order and each must succeed. They are used for setup and for waiting on dependencies.
+  pt: Prepara aquilo de que a aplicação precisa, por isso a aplicação espera que ele termine. Correm por ordem e cada um tem de terminar com sucesso. Servem para preparação e esperas.
+whyNot:
+  A container that is kept running beside the main container:
+    en: That describes a sidecar.
+    pt: Isso descreve um sidecar.
+source: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: core-concepts
+question: Why is running a bare Pod usually not recommended for a production service?
+correct: Nothing recreates it if its node fails
+wrong:
+  - It cannot use any volumes or Secrets
+  - It cannot be reached through a Service
+  - It always runs with root permissions
+explanation:
+  en: A controller such as a Deployment replaces lost Pods. A bare Pod is simply gone.
+  pt: Um controller como o Deployment substitui os Pods perdidos. Um Pod isolado perde-se de vez.
+source: https://kubernetes.io/docs/concepts/workloads/pods/
+reviewedBy: []

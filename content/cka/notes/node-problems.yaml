@@ -1,0 +1,33 @@
+summary:
+  en: A node is NotReady when its kubelet stops reporting. Look at the kubelet first, on the node itself.
+  pt: Um nó fica NotReady quando o kubelet deixa de dar notícias. Olha primeiro para o kubelet, no próprio nó.
+concepts:
+  - term:
+      en: kubelet service
+      pt: Serviço do kubelet
+    text:
+      en: systemctl status kubelet shows if it runs. systemctl enable --now kubelet starts it, also after a reboot.
+      pt: O systemctl status kubelet mostra se corre. O systemctl enable --now kubelet arranca-o, também depois de reiniciar.
+  - term:
+      en: kubelet log
+      pt: Log do kubelet
+    text:
+      en: journalctl -u kubelet. The last lines usually name the file or the setting that is wrong.
+      pt: journalctl -u kubelet. As últimas linhas costumam indicar o ficheiro ou a definição errada.
+  - term:
+      en: kubelet files
+      pt: Ficheiros do kubelet
+    text:
+      en: The config is /var/lib/kubelet/config.yaml, and the options of the service are in its systemd drop-in.
+      pt: A configuração é /var/lib/kubelet/config.yaml, e as opções do serviço estão no drop-in do systemd.
+  - term:
+      en: Conditions
+      pt: Condições
+    text:
+      en: kubectl describe node shows Ready, MemoryPressure, DiskPressure and PIDPressure, with the reason.
+      pt: O kubectl describe node mostra Ready, MemoryPressure, DiskPressure e PIDPressure, com a razão.
+exam:
+  - en: "After a change in the config of the kubelet, restart it: systemctl daemon-reload and systemctl restart kubelet."
+    pt: "Depois de mudar a configuração do kubelet, reinicia-o: systemctl daemon-reload e systemctl restart kubelet."
+  - en: '"Kubelet stopped posting node status": the kubelet is down or cannot reach the API server.'
+    pt: '"Kubelet stopped posting node status": o kubelet está em baixo ou não chega ao API server.'

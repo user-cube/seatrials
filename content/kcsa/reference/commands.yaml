@@ -1,0 +1,100 @@
+sources:
+  - - Authorization
+    - https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+  - - Pod Security Admission
+    - https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  - - Trivy
+    - https://trivy.dev/
+  - - Sigstore
+    - https://docs.sigstore.dev/about/overview/
+  - - kube-bench
+    - https://github.com/aquasecurity/kube-bench
+items:
+  - title:
+      en: Permissions
+      pt: Permissões
+    items:
+      - run: kubectl auth whoami
+        text:
+          en: Who the API server thinks you are
+          pt: Quem o API server pensa que és
+      - run: kubectl auth can-i create pods -n dev
+        text:
+          en: If you can do something
+          pt: Se podes fazer algo
+      - run: kubectl auth can-i --list --as=system:serviceaccount:dev:app
+        text:
+          en: All that a ServiceAccount can do
+          pt: Tudo o que uma ServiceAccount pode fazer
+      - run: kubectl create role reader --verb=get,list --resource=pods -n dev
+        text:
+          en: Create a Role
+          pt: Criar uma Role
+      - run: kubectl create rolebinding reader --role=reader --serviceaccount=dev:app -n dev
+        text:
+          en: Give it to a ServiceAccount
+          pt: Dá-la a uma ServiceAccount
+  - title:
+      en: Pods and namespaces
+      pt: Pods e namespaces
+    items:
+      - run: kubectl label ns dev pod-security.kubernetes.io/enforce=restricted
+        text:
+          en: Reject Pods that break Restricted
+          pt: Recusar Pods que não cumprem o Restricted
+      - run: kubectl label --dry-run=server --overwrite ns --all pod-security.kubernetes.io/enforce=baseline
+        text:
+          en: See which Pods would fail, without changing anything
+          pt: Ver que Pods falhariam, sem mudar nada
+      - run: kubectl get networkpolicy -A
+        text:
+          en: Policies in all the namespaces
+          pt: Policies em todos os namespaces
+      - run: kubectl explain pod.spec.containers.securityContext
+        text:
+          en: Documentation of the security fields
+          pt: Documentação dos campos de segurança
+  - title:
+      en: Secrets and certificates
+      pt: Secrets e certificados
+    items:
+      - run: kubectl get secret db -o jsonpath='{.data.password}' | base64 -d
+        text:
+          en: "Read a value: base64 is not encryption"
+          pt: "Ler um valor: base64 não é cifra"
+      - run: kubectl create token app -n dev --duration=10m
+        text:
+          en: A short-lived token for a ServiceAccount
+          pt: Um token de curta duração para uma ServiceAccount
+      - run: kubectl get csr
+        text:
+          en: Requests for certificates
+          pt: Pedidos de certificados
+  - title:
+      en: Images
+      pt: Imagens
+    items:
+      - run: trivy image nginx:1.29
+        text:
+          en: Look for known vulnerabilities
+          pt: Procurar vulnerabilidades conhecidas
+      - run: trivy image --format cyclonedx --output sbom.json nginx:1.29
+        text:
+          en: Create an SBOM
+          pt: Criar um SBOM
+      - run: cosign verify --key cosign.pub registry.example.com/app:1.0
+        text:
+          en: Check a signature with a public key
+          pt: Verificar uma assinatura com uma chave pública
+  - title:
+      en: Cluster
+      pt: Cluster
+    items:
+      - run: kube-bench run --targets node
+        text:
+          en: Check a node against the CIS Benchmark
+          pt: Verificar um nó face ao CIS Benchmark
+      - run: kubectl get --raw /version
+        text:
+          en: Version of the API server, as plain JSON
+          pt: Versão do API server, em JSON simples

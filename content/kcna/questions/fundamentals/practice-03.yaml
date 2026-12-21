@@ -1,0 +1,16 @@
+topic: core-concepts
+question: Which statement about Pod IP addresses is correct?
+correct: A replacement Pod normally gets a different IP address
+wrong:
+  - A Pod keeps its IP address even after it is recreated
+  - Each container inside a Pod has its own IP address
+  - Pod IP addresses are always reachable from the internet
+explanation:
+  en: "The IP belongs to the Pod and goes away with it. The replacement is a new Pod, so it gets its own. This is why Services exist: they give a stable name and IP to Pods that keep changing."
+  pt: "O IP pertence ao Pod e desaparece com ele. O substituto é um Pod novo, por isso recebe o seu. Por isso existem os Services: dão um nome e um IP estáveis a Pods que vão mudando."
+whyNot:
+  Each container inside a Pod has its own IP address:
+    en: Containers in a Pod share one IP address.
+    pt: Os containers de um Pod partilham o mesmo IP.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

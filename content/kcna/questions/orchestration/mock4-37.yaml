@@ -1,0 +1,12 @@
+topic: troubleshooting
+question: Every kubectl command fails with "connection refused". Which component can kubectl not reach?
+correct: kube-apiserver
+wrong:
+  - kube-scheduler
+  - kube-proxy
+  - kube-controller-manager
+explanation:
+  en: kubectl only talks to the API server. Check the address in your kubeconfig, the network, and if the API server is running.
+  pt: O kubectl só fala com o API server. Verifica o endereço no teu kubeconfig, a rede, e se o API server está a correr.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/troubleshoot-kubectl/
+reviewedBy: []

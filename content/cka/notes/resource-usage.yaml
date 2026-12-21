@@ -1,0 +1,33 @@
+summary:
+  en: How much CPU and memory the nodes and Pods use, and what the kubelet does when a node runs out.
+  pt: Quanto CPU e memória usam os nós e os Pods, e o que o kubelet faz quando falta num nó.
+concepts:
+  - term:
+      en: kubectl top
+      pt: kubectl top
+    text:
+      en: kubectl top nodes and kubectl top pods. They need the Metrics Server.
+      pt: kubectl top nodes e kubectl top pods. Precisam do Metrics Server.
+  - term:
+      en: Allocated resources
+      pt: Recursos reservados
+    text:
+      en: kubectl describe node shows the sum of the requests and limits on the node.
+      pt: O kubectl describe node mostra a soma dos requests e limits no nó.
+  - term:
+      en: Eviction
+      pt: Eviction
+    text:
+      en: With little memory or disk left, the kubelet removes Pods. BestEffort Pods go first.
+      pt: Com pouca memória ou disco livre, o kubelet retira Pods. Os BestEffort saem primeiro.
+  - term:
+      en: QoS classes
+      pt: Classes de QoS
+    text:
+      en: "Guaranteed: requests equal limits. Burstable: some requests. BestEffort: none."
+      pt: "Guaranteed: requests iguais aos limits. Burstable: alguns requests. BestEffort: nenhum."
+exam:
+  - en: kubectl top pods -A --sort-by=memory finds the Pod that uses the most.
+    pt: O kubectl top pods -A --sort-by=memory encontra o Pod que usa mais.
+  - en: OOMKilled is the container over its memory limit. Evicted is the node out of memory.
+    pt: OOMKilled é o contentor acima do limit de memória. Evicted é o nó sem memória.

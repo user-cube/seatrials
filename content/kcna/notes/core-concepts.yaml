@@ -1,0 +1,77 @@
+summary:
+  en: Kubernetes runs containers on a group of machines and keeps them in the state you describe. You send objects to the API saying what you want, and controllers keep working until the cluster matches.
+  pt: O Kubernetes corre contentores num grupo de máquinas e mantém-nos no estado que descreves. Envias objetos à API a dizer o que queres, e os controllers trabalham até o cluster corresponder.
+concepts:
+  - term:
+      en: Pod
+      pt: Pod
+    text:
+      en: "The smallest thing you deploy: one or more containers that share the IP address and can share volumes."
+      pt: "A unidade mais pequena que se faz deploy: um ou mais contentores que partilham o endereço IP e podem partilhar volumes."
+  - term:
+      en: Init container and sidecar
+      pt: Init container e sidecar
+    text:
+      en: An init container runs to the end before the app containers start. A sidecar runs beside the app in the same Pod, for example to send its logs.
+      pt: Um init container corre até ao fim antes de os contentores da aplicação arrancarem. Um sidecar corre ao lado da aplicação, no mesmo Pod, por exemplo para enviar os logs.
+  - term:
+      en: Control plane
+      pt: Control plane
+    text:
+      en: kube-apiserver (the way in), etcd (the state), kube-scheduler (chooses nodes) and kube-controller-manager (corrects differences).
+      pt: kube-apiserver (a entrada), etcd (o estado), kube-scheduler (escolhe nós) e kube-controller-manager (corrige diferenças).
+  - term:
+      en: Node
+      pt: Nó
+    text:
+      en: "Runs the Pods. On each one: the kubelet (starts and watches the Pods), a container runtime and usually kube-proxy (the rules for Services)."
+      pt: "Corre os Pods. Em cada um: o kubelet (arranca e vigia os Pods), um container runtime e normalmente o kube-proxy (as regras dos Services)."
+  - term:
+      en: Deployment and ReplicaSet
+      pt: Deployment e ReplicaSet
+    text:
+      en: A Deployment manages ReplicaSets, and a ReplicaSet keeps a number of identical Pods running. You work with the Deployment.
+      pt: Um Deployment gere ReplicaSets, e um ReplicaSet mantém um número de Pods iguais a correr. Trabalhas com o Deployment.
+  - term:
+      en: StatefulSet
+      pt: StatefulSet
+    text:
+      en: Replicas with stable names, started in order, each with its own volume. For databases and other stateful applications.
+      pt: Réplicas com nomes estáveis, arrancadas por ordem, cada uma com o seu volume. Para bases de dados e outras aplicações com estado.
+  - term:
+      en: DaemonSet
+      pt: DaemonSet
+    text:
+      en: One Pod on every node, or on the nodes you choose. For agents of logs, monitoring or networking.
+      pt: Um Pod em cada nó, ou nos nós que escolheres. Para agentes de logs, monitorização ou rede.
+  - term:
+      en: Job and CronJob
+      pt: Job e CronJob
+    text:
+      en: A Job runs Pods until they finish successfully. A CronJob creates Jobs on a schedule.
+      pt: Um Job corre Pods até terminarem com sucesso. Um CronJob cria Jobs segundo um horário.
+  - term:
+      en: Service
+      pt: Service
+    text:
+      en: A stable name and IP address in front of a group of Pods, chosen by their labels.
+      pt: Um nome e um endereço IP estáveis à frente de um grupo de Pods, escolhidos pelas labels.
+  - term:
+      en: Namespace
+      pt: Namespace
+    text:
+      en: Separates names inside a cluster. Quotas and many permissions apply per namespace.
+      pt: Separa nomes dentro de um cluster. As quotas e muitas permissões aplicam-se por namespace.
+exam:
+  - en: "You write the spec, and Kubernetes fills in the status. Controllers work to make the second match the first: this loop is called reconciliation."
+    pt: "Escreves o spec e o Kubernetes preenche o status. Os controllers trabalham para que o segundo corresponda ao primeiro: a este ciclo chama-se reconciliação."
+  - en: Everything goes through the kube-apiserver. Only it talks to etcd.
+    pt: Tudo passa pelo kube-apiserver. Só ele fala com o etcd.
+  - en: The scheduler only chooses the node. It is the kubelet of that node that starts the containers.
+    pt: O scheduler só escolhe o nó. Quem arranca os contentores é o kubelet desse nó.
+  - en: "A Pod that dies is replaced, not repaired. You rarely create Pods directly: a Deployment, StatefulSet, DaemonSet or Job does it for you."
+    pt: "Um Pod que morre é substituído, não reparado. Raramente crias Pods diretamente: um Deployment, StatefulSet, DaemonSet ou Job fá-lo por ti."
+  - en: Labels are for selecting objects. Annotations only hold information.
+    pt: As labels servem para selecionar objetos. As annotations só guardam informação.
+  - en: Declarative (kubectl apply with a file) says what you want. Imperative (kubectl create, run, scale) says what to do now.
+    pt: Declarativo (kubectl apply com um ficheiro) diz o que queres. Imperativo (kubectl create, run, scale) diz o que fazer agora.

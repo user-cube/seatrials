@@ -1,0 +1,12 @@
+topic: application-delivery
+question: Which artifact can an OCI registry store besides container images?
+correct: Helm charts
+wrong:
+  - Running Pods
+  - etcd members
+  - Node taints
+explanation:
+  en: Helm can package a chart in the OCI format, and the registry stores it like an image. OCI registries also store signatures, SBOMs and other artifacts.
+  pt: O Helm consegue empacotar um chart no formato OCI, e o registo guarda-o como uma imagem. Os registos OCI guardam também assinaturas, SBOMs e outros artefactos.
+source: https://helm.sh/docs/topics/registries/
+reviewedBy: []

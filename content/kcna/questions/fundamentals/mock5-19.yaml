@@ -1,0 +1,12 @@
+topic: scheduling
+question: A cluster runs a second scheduler. How does a Pod ask to be placed by it?
+correct: With the field schedulerName in the Pod spec
+wrong:
+  - With a label on the node it wants to use
+  - With a toleration for the second scheduler
+  - With an annotation on its namespace
+explanation:
+  en: Each Pod names its scheduler, and the default one only handles Pods that ask for it. Pods without the field use default-scheduler.
+  pt: Cada Pod indica o seu scheduler, e o padrão só trata dos Pods que o pedem. Os Pods sem o campo usam o default-scheduler.
+source: https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: trust-boundaries-and-data
+question: What can an attacker do with the credentials of the kubelet of one node?
+correct: Read the Secrets used by the Pods on that node
+wrong:
+  - Read all the Secrets of the cluster, on any node
+  - Change the RBAC rules of the kube-system namespace
+  - Sign new certificates with the authority of the cluster
+explanation:
+  en: A kubelet needs those Secrets to start its Pods. That is why a compromised node also exposes everything that runs on it.
+  pt: Um kubelet precisa desses Secrets para arrancar os seus Pods. Por isso, um nó comprometido expõe também tudo o que lá corre.
+whyNot:
+  Read all the Secrets of the cluster, on any node:
+    en: The Node authorizer limits each kubelet to what its own Pods need.
+    pt: O Node authorizer limita cada kubelet ao que os seus próprios Pods precisam.
+source: https://kubernetes.io/docs/reference/access-authn-authz/node/
+reviewedBy: []

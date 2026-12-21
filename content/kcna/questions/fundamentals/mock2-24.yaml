@@ -1,0 +1,12 @@
+topic: containerization
+question: What is the main benefit of a multi-stage Dockerfile build?
+correct: The final image leaves out build tools and is smaller
+wrong:
+  - The final image can run several main processes at once
+  - The build no longer needs access to a base image
+  - The container gets a separate kernel for each stage
+explanation:
+  en: You compile in one stage and copy only the artifact into the final image.
+  pt: Compilas numa stage e copias só o artefacto para a imagem final.
+source: https://docs.docker.com/build/building/multi-stage/
+reviewedBy: []
