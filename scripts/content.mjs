@@ -7,8 +7,8 @@
 //   <exam>/text/<lang>.yaml         the texts of the exam pages, one file per language
 //   <exam>/notes/<topic>.yaml       the notes of one topic
 //   <exam>/reference/<part>.yaml    the quick reference: failures, commands and numbers, each with its sources
-//   <exam>/questions/<file>/<id>.yaml   one question. The folder is its domain, and the name its id,
-//                                   such as mock1-03 or practice-105: the part before the number is its set
+//   <exam>/questions/<file>/<set>/<id>.yaml   one question: its domain, its set (a mock or practice) and its id,
+//                                   such as questions/fundamentals/mock1/mock1-03.yaml
 //   <exam>/lab.json                 hands-on exams: exported by seatrials-lab, copied as it is
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -26,13 +26,18 @@ export const writeYaml = (path, data) => writeFileSync(path, stringify(data, { l
 const names = (dir, ext) => (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith(ext)).map(f => f.slice(0, -ext.length)).sort() : []);
 
 export const setOf = id => id.replace(/-\d+$/, '');
-export const questionPath = (root, examId, file, id) => `${root}${examId}/questions/${file}/${id}.yaml`;
+export const questionPath = (root, examId, file, id) => `${root}${examId}/questions/${file}/${setOf(id)}/${id}.yaml`;
 
 /** The ids of the questions of one domain: mocks in the order of the plan, practice last, and by number inside each. */
 export function questionIds(root, examId, file, exam) {
   const order = [...Object.keys(exam.text?.en?.mocks ?? {}), 'practice'];
   const rank = s => (order.includes(s) ? order.indexOf(s) : order.length), num = id => Number(id.match(/\d+$/)?.[0] ?? 0);
-  return names(`${root}${examId}/questions/${file}/`, '.yaml').sort((a, b) => rank(setOf(a)) - rank(setOf(b)) || setOf(a).localeCompare(setOf(b)) || num(a) - num(b));
+  const dir = `${root}${examId}/questions/${file}/`;
+  const sets = existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name) : [];
+  return sets.flatMap(s => names(`${dir}${s}/`, '.yaml').map(id => {
+    if (setOf(id) !== s) throw new Error(`${dir}${s}/${id}.yaml: the name says ${setOf(id)}, the folder says ${s}`);
+    return id;
+  })).sort((a, b) => rank(setOf(a)) - rank(setOf(b)) || setOf(a).localeCompare(setOf(b)) || num(a) - num(b));
 }
 
 /** The questions of one domain, with their id and set, as the site reads them. */

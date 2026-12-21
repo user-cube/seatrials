@@ -11,7 +11,7 @@ import type { QuestionFile } from '../../src/lib/types';
 const PORT = 4190, URL = `http://localhost:${PORT}/`;
 let folder: string, server: ChildProcess;
 // Each question is one file, named after its id.
-const file = (id = 'mock1-01') => readFileSync(join(folder, `kcna/questions/fundamentals/${id}.yaml`), 'utf8');
+const file = (id = 'mock1-01') => readFileSync(join(folder, `kcna/questions/fundamentals/${id.replace(/-\d+$/, '')}/${id}.yaml`), 'utf8');
 const question = (id: string) => ({ ...parse(file(id)), id }) as QuestionFile;
 
 test.beforeEach(async ({ isMobile }) => {

@@ -27,7 +27,7 @@ Use "Report a problem" under any explanation in the site. It opens an issue with
 
 The exams are written in `content/`, in YAML. The build turns them into the JSON files that the site reads, in `public/exams/`: never edit those. `npm run dev` does it again each time you save.
 
-Each question is one file, `content/<exam>/questions/<domain>/<id>.yaml`, such as `content/kcna/questions/orchestration/practice-105.yaml`:
+Each question is one file, `content/<exam>/questions/<domain>/<set>/<id>.yaml`, such as `content/kcna/questions/orchestration/practice/practice-105.yaml`:
 
 ```yaml
 topic: networking
@@ -48,9 +48,9 @@ source: https://kubernetes.io/docs/concepts/services-networking/service/
 reviewedBy: []
 ```
 
-The name of the file is the id of the question, and the part before the number is its set: `mock1`, `mock2`, …, or `practice`. The folder is its domain. A report from the site has the id in its title, such as `[kcna/mock1-03]`, so you find the file by its name.
+The name of the file is the id of the question. The folders are its domain and its set: `mock1`, `mock2`, …, or `practice`, which is also the part of the id before the number. A report from the site has the id in its title, such as `[kcna/mock1-03]`, so you find the file by its name.
 
-- Add a new question as a new file in the `practice` set, with the next free number in that exam. The mocks have a fixed size.
+- Add a new question as a new file in the `practice` folder of its domain, with the next free number in that exam. The mocks have a fixed size.
 - Keep the name of the file when you fix a question, because saved progress depends on its id.
 - Only one answer may be correct. Make the wrong ones plausible and about the same length as the correct one.
 - Do not promise results. The site tests and reviews. It does not teach the subject or say how many days someone needs.
