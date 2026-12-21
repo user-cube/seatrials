@@ -11,21 +11,21 @@
   import Exams from './pages/Exams.svelte';
   import Failed from './pages/Failed.svelte';
   import Home from './pages/Home.svelte';
-  import Lab from './pages/Lab.svelte';
   import Mocks from './pages/Mocks.svelte';
   import Notes from './pages/Notes.svelte';
   import Quiz from './pages/Quiz.svelte';
   import Reference from './pages/Reference.svelte';
   import Result from './pages/Result.svelte';
+  import Tasks from './pages/Tasks.svelte';
   import Topics from './pages/Topics.svelte';
 
-  const pages = { exams: Exams, home: Home, mocks: Mocks, topics: Topics, notes: Notes, reference: Reference, exam: ExamInfo, lab: Lab };
+  const pages = { exams: Exams, home: Home, mocks: Mocks, topics: Topics, notes: Notes, reference: Reference, exam: ExamInfo, tasks: Tasks };
   $effect(() => { document.documentElement.lang = app.settings.lang; });
   // ⌘K or Ctrl+K opens the quick search, except during a mock or practice.
   function key(e: KeyboardEvent) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && app.exam && app.view !== 'quiz' && app.view !== 'loading') { e.preventDefault(); app.searching = !app.searching; }
   }
-  $effect(() => { const page = app.view in pages ? (app.view as keyof typeof pages) : null; if (page) document.title = titleOf(page, app.t, page === 'lab' ? app.exams.find(e => e.lab)?.name : app.exam?.name); else if (app.view === 'failed') document.title = `${app.t.loadh} · Sea Trials`; });
+  $effect(() => { const page = app.view in pages ? (app.view as keyof typeof pages) : null; if (page) document.title = titleOf(page, app.t, app.exam?.name); else if (app.view === 'failed') document.title = `${app.t.loadh} · Sea Trials`; });
 </script>
 
 <svelte:window onkeydown={key} />

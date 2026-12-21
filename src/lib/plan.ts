@@ -1,13 +1,20 @@
-import type { Exam, Progress, Stage } from './types';
+import type { Exam, Page, Progress, Stage, Task } from './types';
 import { parseDay, today } from './util';
+
+/** The pages of an exam, in the order of the menu. */
+export const pagesOf = (handsOn: boolean): Page[] => (handsOn ? ['home', 'tasks', 'notes', 'reference', 'exam'] : ['home', 'mocks', 'topics', 'notes', 'reference', 'exam']);
+
+/** The tasks of a hands-on exam as a plan: the short ones first. */
+export const planOf = (tasks: Task[]) => [...tasks].sort((a, b) => a.minutes - b.minutes || a.points - b.points);
 
 /** Mocks that are not a step of the plan: the mixed one comes last, and "all" is extra. */
 export const EXTRA = ['mix', 'all'];
 /**
  * The review steps, in order: each mock of the exam and a review after it, then the mixed mock and a last read.
+ * In a hands-on exam, each task and then the last read.
  * The site tests and reviews: it gives no days, because how long studying takes depends on the person.
  */
-export const stepsOf = (exam: Exam) => [
+export const stepsOf = (exam: Exam) => exam.tasks ? [...planOf(exam.tasks).map(t => t.id), 'last'] : [
   ...Object.keys(exam.text.en.mocks).filter(m => !EXTRA.includes(m)).flatMap(m => [m, m.replace('mock', 'review')]),
   'mix', 'last',
 ];

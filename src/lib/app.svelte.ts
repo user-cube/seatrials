@@ -1,6 +1,6 @@
 // The state of the site and everything that changes it. Components read "app" and call its methods.
 import * as engine from './engine';
-import { stageOf } from './plan';
+import { pagesOf, planOf, stageOf } from './plan';
 import { emptyProgress, load, loadProgress, loadSettings, put } from './storage';
 import { TEXT } from './text';
 import type { Target } from './palette';
@@ -8,7 +8,6 @@ import { readRun, type Saved } from './transfer';
 import type { Bank, ByLang, Exam, ExamEntry, Lab, Lang, Notes, Page, Progress, Question, QuestionFile, Reference, Run, Stage, Text } from './types';
 import { isoDay, topicName } from './util';
 
-const PAGES: Page[] = ['home', 'mocks', 'topics', 'notes', 'reference', 'exam'];
 /** Each page has its own address. The "hash" mode (vite build --mode hash) is for places that only serve index.html. */
 const PATHS = import.meta.env.MODE !== 'hash';
 const COLOURS = 6; // --p0 to --p5 in app.css
@@ -30,8 +29,6 @@ class App {
   bank = $state.raw<Bank>({});
   notes = $state.raw<Notes | null>(null);
   reference = $state.raw<Reference | null>(null);
-  /** The tasks of the open hands-on exam. It takes the place of "exam". */
-  lab = $state.raw<Lab | null>(null);
   progress = $state<Progress>(emptyProgress());
   run = $state<Run | null>(null);
   result = $state.raw<Run | null>(null);
@@ -56,12 +53,17 @@ class App {
   lastNew = $derived(engine.lastNew(this.progress.tries));
 
   #texts(lang: Lang): Text {
-    const own = this.exam?.text;
-    return { ...(TEXT[lang] ?? TEXT.en), ...(own?.[lang] ?? own?.en) } as Text;
+    const own = this.exam?.text, all = TEXT[lang] ?? TEXT.en;
+    return { ...all, ...(this.exam?.tasks && all.lab), ...(own?.[lang] ?? own?.en) } as Text;
   }
 
   /** The open exam, for components that are only shown when there is one. */
   get current(): Exam { if (!this.exam) throw new Error('No exam is open'); return this.exam; }
+  /** The tasks of a hands-on exam, and the same as a plan. */
+  tasks = $derived(this.exam?.tasks ?? []);
+  plan = $derived(planOf(this.tasks));
+  tasksOf(topic: string) { return this.tasks.filter(t => this.exam?.practice?.[topic]?.includes(t.id)); }
+  topicsOf(task: string) { return Object.entries(this.exam?.practice ?? {}).filter(([, ids]) => ids.includes(task)).map(([topic]) => topic); }
   /** True while the open exam is not complete. */
   get beta() { return !!this.exams.find(e => e.id === this.exam?.id)?.beta; }
   colourOf(domain: string) { return colour(this.current.domains.findIndex(d => d.id === domain)); }
@@ -95,7 +97,7 @@ class App {
   setStudied(topic: string, done: boolean) { this.progress.studied[topic] = done; this.saveProgress(); }
   setStep(step: string, done: boolean) { this.progress.steps[step] = done; this.saveProgress(); }
 
-  // --- Addresses: ./ to choose an exam, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam
+  // --- Addresses: ./ to choose an exam, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam. Hands-on exams have /cka-tasks in place of mocks and topics
   /** The address of a page, of the open exam unless you name another. */
   address(page: Page, exam = this.exam?.id) {
     const name = page === 'exams' ? '' : `${exam}${page === 'home' ? '' : '-' + page}`;
@@ -103,8 +105,8 @@ class App {
   }
   #where(): { page: Page; exam?: string } {
     const name = PATHS ? location.pathname.split('/').pop()!.replace(/\.html$/, '') : location.hash.slice(1), [id, page = 'home'] = name.split('-');
-    if (this.exams.some(e => e.id === id && e.lab)) return { page: 'lab', exam: id };
-    return this.exams.some(e => e.id === id && !e.soon) ? { exam: id, page: PAGES.includes(page as Page) ? (page as Page) : 'home' } : { page: 'exams' };
+    const exam = this.exams.find(e => e.id === id && !e.soon);
+    return exam ? { exam: id, page: pagesOf(!!exam.lab).includes(page as Page) ? (page as Page) : 'home' } : { page: 'exams' };
   }
   /** Links inside the site change the page without loading it again. */
   #follow(e: MouseEvent) {
@@ -124,10 +126,6 @@ class App {
   async route() {
     this.#pause();
     const to = this.#where();
-    if (to.page === 'lab') {
-      try { this.lab = await json<Lab>(`exams/${to.exam}/lab.json`); } catch { this.#show('failed'); return; }
-      this.exam = null; this.#show('lab'); return;
-    }
     if (to.exam && to.exam !== this.exam?.id) {
       try { await this.#open(to.exam); } catch { this.#show('failed'); return; }
     }
@@ -140,9 +138,11 @@ class App {
   #show(view: typeof this.view) { this.day = isoDay(new Date()); this.replacing = null; this.view = view; scrollTo(0, 0); }
   async #open(id: string) {
     const exam = await json<Exam>(`exams/${id}/exam.json`);
-    const [notes, reference, ...lists] = await Promise.all([json<Notes>(`exams/${id}/notes.json`), json<Reference>(`exams/${id}/reference.json`), ...exam.domains.map(d => json<QuestionFile[]>(`exams/${id}/${d.file}.json`))]);
+    const handsOn = this.exams.find(e => e.id === id)?.lab;
+    if (handsOn) exam.tasks = (await json<Lab>(`exams/${id}/lab.json`)).tasks;
+    const [notes, reference, ...lists] = await Promise.all([json<Notes>(`exams/${id}/notes.json`), json<Reference>(`exams/${id}/reference.json`), ...(handsOn ? [] : exam.domains).map(d => json<QuestionFile[]>(`exams/${id}/${d.file}.json`))]);
     const bank: Bank = {};
-    exam.domains.forEach((d, i) => { for (const q of lists[i]) bank[q.id] = { ...q, domain: d.id, options: [q.correct, ...q.wrong] }; });
+    exam.domains.forEach((d, i) => { for (const q of lists[i] ?? []) bank[q.id] = { ...q, domain: d.id, options: [q.correct, ...q.wrong] }; });
     this.exam = exam; this.bank = bank; this.notes = notes; this.reference = reference; this.result = null;
     this.progress = loadProgress(id); this.run = readRun(exam, bank, load('cm.run.' + id));
   }

@@ -76,7 +76,9 @@
           <div class="foot">
             <p class="soft sources-line"><Sources {topic} /></p>
             <div class="row">
-              <button class="go" aria-label="{app.t.practice}: {name}" onclick={() => app.begin(topic)}>{app.t.practice}</button>
+              {#if app.current.tasks}
+                {#each app.tasksOf(topic) as t (t.id)}<button class="go" data-go={t.id} onclick={() => app.open({ page: 'tasks', part: t.id })}>{app.t.taskfor(t.title)}</button>{/each}
+              {:else}<button class="go" aria-label="{app.t.practice}: {name}" onclick={() => app.begin(topic)}>{app.t.practice}</button>{/if}
               {#if !searching && next}<button data-next={next} onclick={() => choose(next)}>{app.t.notesnext(topicName(next))}</button>{/if}
             </div>
           </div>

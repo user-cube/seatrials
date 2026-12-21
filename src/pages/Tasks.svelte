@@ -1,0 +1,94 @@
+<script lang="ts">
+  // The tasks of a hands-on exam, in the same sheet as the notes. This page is for reading: the seatrials tool prepares and checks the work.
+  import { mount, tick, unmount, untrack } from 'svelte';
+  import Banner from '../components/Banner.svelte';
+  import CodeBlock from '../components/CodeBlock.svelte';
+  import { LAB } from '../config';
+  import { app } from '../lib/app.svelte';
+  import { topicName } from '../lib/util';
+
+  const START = 'start', install = 'brew install user-cube/tap/seatrials';
+  const tasks = $derived(app.tasks), order = $derived(app.current.domains.flatMap(d => tasks.filter(t => t.domain === d.name)));
+  let chosen = $state(START);
+  const task = $derived(tasks.find(t => t.id === chosen));
+  const domain = $derived(app.current.domains.find(d => d.name === task?.domain));
+  const next = $derived(order[order.findIndex(t => t.id === chosen) + 1]);
+  const topics = $derived(app.topicsOf(chosen));
+
+  let top: HTMLElement, index: HTMLElement;
+  async function open(id: string) {
+    chosen = id;
+    await tick();
+    if (top.getBoundingClientRect().top < 0) top.scrollIntoView();
+    top.focus({ preventScroll: true });
+  }
+  // On phones the index is one row that scrolls sideways: keep the open task in view.
+  $effect(() => { chosen; tick().then(() => index?.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' })); });
+  // Other pages and the quick search can ask for a task.
+  $effect(() => { const w = app.want; if (w?.page !== 'tasks') return; untrack(() => { app.want = null; open(w.part ?? START); }); });
+
+  /** The task texts are HTML: each code block in them gets the button to copy. */
+  function blocks(text: HTMLElement) {
+    const made = [...text.querySelectorAll('pre')].map(pre => {
+      const block = mount(CodeBlock, { target: pre.parentElement!, anchor: pre, props: { text: pre.textContent.trimEnd() } });
+      pre.remove();
+      return block;
+    });
+    return () => { for (const block of made) unmount(block); };
+  }
+</script>
+
+<div id="tasks"><Banner title={app.t.handsh} text={app.t.handsp} />
+  <div class="wrap sheet">
+    <aside id="index">
+      <nav id="picker" aria-label={app.t.taskpick} bind:this={index}>
+        <div style:--c="var(--act)"><ul><li><button data-t={START} aria-pressed={!task} onclick={() => open(START)}>{app.t.labstart}</button></li></ul></div>
+        {#each app.current.domains as d (d.id)}
+          {@const mine = order.filter(t => t.domain === d.name)}
+          <div style:--c={app.colourOf(d.id)}><h2>{d.name} <small>{d.weight}%</small></h2>
+            {#if mine.length}<ul>{#each mine as t (t.id)}<li><button data-t={t.id} aria-pressed={t.id === chosen} onclick={() => open(t.id)}>{t.title}{#if app.progress.steps[t.id]}<span class="tick" aria-hidden="true"></span><span class="vh">, {app.t.solved}</span>{/if}</button></li>{/each}</ul>
+            {:else}<p class="soft none">{app.t.notasks}</p>{/if}
+          </div>
+        {/each}
+      </nav>
+    </aside>
+
+    <div id="shown" tabindex="-1" bind:this={top}>
+      {#if task && domain}
+        {#key task.id}
+          <article class="note task" style:--c={app.colourOf(domain.id)}>
+            <header><small class="domain">{domain.name}</small><h2>{task.title}</h2></header>
+            <p class="lead">{app.t.labmeta(task.minutes, task.points)}</p>
+            <CodeBlock text={`seatrials start ${task.id}`} />
+            <!-- The texts come from the lab repository, and its export drops raw HTML. -->
+            <div class="text" lang="en" {@attach blocks}>{@html task.statement}</div>
+            <h3>{app.t.labchecks}</h3>
+            <div class="forexam checks" lang="en"><ul>{#each task.checks as c (c.name)}<li>{c.name} <small>{app.t.labpoints(c.points)}</small></li>{/each}</ul></div>
+            <details><summary>{app.t.labsolution}</summary><div class="text" lang="en" {@attach blocks}>{@html task.solution}</div></details>
+            <div class="foot">
+              <label class="solved"><input type="checkbox" checked={!!app.progress.steps[task.id]} onchange={e => app.setStep(task.id, e.currentTarget.checked)}><b>{app.t.marksolved}</b></label>
+              <div class="row">
+                {#each topics as topic (topic)}<button onclick={() => app.open({ page: 'notes', part: topic })}>{app.t.nnotes}: {topicName(topic)}</button>{/each}
+                {#if next}<button data-next={next.id} onclick={() => open(next.id)}>{app.t.notesnext(next.title)}</button>{/if}
+              </div>
+            </div>
+          </article>
+        {/key}
+      {:else}
+        <article class="note" style:--c="var(--act)">
+          <header><h2>{app.t.labstart}</h2></header>
+          <div class="points">
+            <div class="point"><h3><span class="n">1</span>{app.t.labneed}</h3><p>{app.t.labneedp} <a href="https://brew.sh" target="_blank" rel="noopener">Homebrew</a>.</p></div>
+            <div class="point"><h3><span class="n">2</span>{app.t.labinstall}</h3><p>{app.t.labinstallp}</p><CodeBlock text={install} /></div>
+            <div class="point"><h3><span class="n">3</span>{app.t.labrun}</h3><p>{app.t.labrunp}</p><CodeBlock text={`seatrials start ${app.plan[0].id}`} /></div>
+            <div class="point"><h3><span class="n">4</span>{app.t.labwork}</h3><p>{app.t.labworkp}</p><CodeBlock text="seatrials ssh cka-cp" /></div>
+            <div class="point"><h3><span class="n">5</span>{app.t.labcheck}</h3><p>{app.t.labcheckp}</p></div>
+          </div>
+          <div class="foot"><p class="sources-line"><a href={LAB}>{app.t.labrepo}</a></p>
+            <div class="row"><button class="go" data-next={app.plan[0].id} onclick={() => open(app.plan[0].id)}>{app.t.notesnext(app.plan[0].title)}</button></div></div>
+        </article>
+      {/if}
+      <p class="soft base">{app.t.refbase}</p>
+    </div>
+  </div>
+</div>

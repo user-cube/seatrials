@@ -4,6 +4,7 @@ import type { Plugin } from 'vite';
 import { SITE } from '../src/config.ts';
 import { TEXT, type InterfaceText } from '../src/lib/text.ts';
 import { titleOf } from '../src/lib/title.ts';
+import { pagesOf } from '../src/lib/plan.ts';
 import type { Exam, ExamEntry, Page } from '../src/lib/types.ts';
 
 const safe = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -45,11 +46,10 @@ export function pages(): Plugin {
         };
         const own = (x: RegExp) => base.match(x)![1];
         write('', own(/<title>(.*)<\/title>/), own(/<meta name="description" content="(.*)">/), 'og.png');
-        for (const { id, name, soon, lab } of read<ExamEntry[]>('index.json')) if (lab) write(id, titleOf('lab', t, name), t.handsp, 'og.png');
-        else if (!soon) {
+        for (const { id, soon, lab } of read<ExamEntry[]>('index.json')) if (!soon) {
           const exam = read<Exam>(`${id}/exam.json`), text = exam.text.en;
-          const about: Record<Exclude<Page, 'exams' | 'lab'>, string> = { home: text.intro, mocks: text.mockp, topics: text.topicp, notes: t.notesp, reference: t.refp, exam: t.examp(exam.name) };
-          for (const [page, description] of Object.entries(about)) write(page === 'home' ? id : `${id}-${page}`, titleOf(page as Page, t, exam.name), description, `og-${id}.png`);
+          const about: Record<Exclude<Page, 'exams'>, string> = { home: text.intro, mocks: text.mockp, topics: text.topicp, tasks: t.handsp, notes: t.notesp, reference: t.refp, exam: t.examp(exam.name) };
+          for (const page of pagesOf(!!lab)) write(page === 'home' ? id : `${id}-${page}`, titleOf(page, t, exam.name), about[page as keyof typeof about], `og-${id}.png`);
         }
         writeFileSync(join(out, '404.html'), notFound(base));
         writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${addresses.map(a => `<url><loc>${a}</loc></url>`).join('\n')}\n</urlset>\n`);

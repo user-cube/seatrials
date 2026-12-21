@@ -1,21 +1,24 @@
 <script lang="ts">
   import { app } from '../lib/app.svelte';
   import { TEXT } from '../lib/text';
+  import { pagesOf } from '../lib/plan';
   import type { Lang, Page } from '../lib/types';
 
-  type Link = [Page, 'nhome' | 'nmocks' | 'ntopics' | 'nnotes' | 'nreference' | 'nexam', string];
+  type Link = [Page, 'nhome' | 'nmocks' | 'ntopics' | 'ntasks' | 'nnotes' | 'nreference' | 'nexam', string];
   const langs = Object.keys(TEXT) as Lang[];
   const keys = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
   // On phones the menu is a bar at the bottom: the links with an icon, then "More" with the rest, the language and the theme.
-  const links: Link[] = [
+  const every: Link[] = [
     ['home', 'nhome', 'M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5'],
     ['mocks', 'nmocks', 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 9v4l2.5 2.5M9.5 2.5h5'],
     ['topics', 'ntopics', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
+    ['tasks', 'ntasks', 'M3 5h18v14H3zM7 10l3 2.5L7 15M12.5 15H17'],
     ['notes', 'nnotes', 'M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z'],
     ['reference', 'nreference', ''],
     ['exam', 'nexam', ''],
   ];
-  const extra = links.filter(l => !l[2]);
+  const links = $derived(every.filter(l => pagesOf(!!app.exam?.tasks).includes(l[0])));
+  const extra = $derived(links.filter(l => !l[2]));
   let more = $state<HTMLElement>();
 
   function switchTheme() {

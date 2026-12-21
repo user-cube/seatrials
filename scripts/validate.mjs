@@ -10,20 +10,23 @@ for (const entry of index) {
   // "soon" exams only show a card, so they have no files yet.
   if (entry.soon) { if (!text(entry.name) || !text(entry.title)) errors.push(`${entry.id}: needs a name and a title`); continue; }
   if ('beta' in entry && entry.beta !== true) errors.push(`${entry.id}: "beta" must be true, or left out`);
-  if (entry.lab) {
-    const { domains, tasks } = read(`exams/${entry.id}/lab.json`), names = domains.map(d => d.name);
-    if (!tasks.length || new Set(tasks.map(t => t.id)).size !== tasks.length) errors.push(`${entry.id}: lab.json needs tasks with different ids`);
-    for (const t of tasks) if (![t.id, t.title, t.statement, t.solution].every(text) || !names.includes(t.domain) || !(t.minutes > 0) || t.checks.reduce((n, c) => n + c.points, 0) !== t.points) errors.push(`${entry.id}: the task "${t.id}" is not complete`);
-    console.log(`${entry.name}: ${tasks.length} tasks`);
-    continue;
-  }
   const exam = read(`exams/${entry.id}/exam.json`), fail = m => errors.push(`${entry.id}: ${m}`);
-  if (!/^[a-z0-9]+$/.test(entry.id) || ['exams', 'home', 'mocks', 'topics', 'notes', 'reference', 'exam'].includes(entry.id)) fail('id must be lowercase letters and digits, and not a page name');
+  if (!/^[a-z0-9]+$/.test(entry.id) || ['exams', 'home', 'mocks', 'topics', 'tasks', 'notes', 'reference', 'exam'].includes(entry.id)) fail('id must be lowercase letters and digits, and not a page name');
   for (const k of ['id', 'name', 'title']) if (exam[k] !== entry[k]) fail(`"${k}" differs between index.json and exam.json`);
   const mocks = Object.keys(exam.text.en.mocks).filter(m => m !== 'mix' && m !== 'all');
   if (exam.domains.reduce((n, d) => n + d.weight, 0) !== 100) fail('domain weights must add up to 100');
-  if (exam.domains.reduce((n, d) => n + d.perMock, 0) !== exam.questions) fail(`"perMock" must add up to ${exam.questions}`);
-  for (const m of ['mock1', 'mock2', 'mix']) if (!exam.text.en.mocks[m]) fail(`the review plan needs "${m}"`);
+  if (entry.lab) {
+    // Hands-on exams: the tasks come from lab.json, which the seatrials tool exports. "practice" says which tasks go with each topic.
+    const { tasks } = read(`exams/${entry.id}/lab.json`), names = exam.domains.map(d => d.name), topics = exam.domains.flatMap(d => d.topics);
+    if (!tasks.length || new Set(tasks.map(t => t.id)).size !== tasks.length) fail('lab.json needs tasks with different ids');
+    for (const t of tasks) if (![t.id, t.title, t.statement, t.solution].every(text) || !names.includes(t.domain) || !(t.minutes > 0) || t.checks.reduce((n, c) => n + c.points, 0) !== t.points) fail(`the task "${t.id}" is not complete, or its domain is not in exam.json`);
+    for (const [topic, ids] of Object.entries(exam.practice ?? {})) { if (!topics.includes(topic)) fail(`practice: unknown topic "${topic}"`); for (const id of ids) if (!tasks.some(t => t.id === id)) fail(`practice.${topic}: unknown task "${id}"`); }
+    for (const t of tasks) if (!Object.values(exam.practice ?? {}).flat().includes(t.id)) fail(`practice: the task "${t.id}" goes with no topic`);
+    if ('questions' in exam || exam.domains.some(d => 'perMock' in d || 'file' in d)) fail('a hands-on exam has no "questions", "perMock" or "file"');
+  } else {
+    if (exam.domains.reduce((n, d) => n + d.perMock, 0) !== exam.questions) fail(`"perMock" must add up to ${exam.questions}`);
+    for (const m of ['mock1', 'mock2', 'mix']) if (!exam.text.en.mocks[m]) fail(`the review plan needs "${m}"`);
+  }
   for (const l of LANGS) {
     const t = exam.text[l] || {};
     for (const [k, v] of Object.entries(exam.text.en)) if (!t[k] || (Array.isArray(v) && v.length !== t[k].length)) fail(`text.${l}.${k} is missing or has a different length`);
@@ -47,6 +50,7 @@ for (const entry of index) {
   for (const part of ['failures', 'commands', 'numbers']) if (!ref.sources?.[part]?.length || ref.sources[part].some(([title, url]) => !text(title) || !/^https:/.test(url))) fail(`reference.json: sources.${part} needs at least one official page`);
   for (const [part, list] of [['failures', ref.failures.map(f => f.sign)], ['commands', ref.commands.flatMap(g => g.items.map(c => c.run))], ['numbers', ref.numbers.map(n => n.value)]]) if (new Set(list).size !== list.length) fail(`reference.json: ${part} has a repeated entry`);
   if (exam.labs.length !== exam.text.en.labs.length) fail('"labs" and text.en.labs must have the same length');
+  if (entry.lab) { console.log(`${exam.name}: ${read(`exams/${entry.id}/lab.json`).tasks.length} tasks, ${Object.keys(notes).length} topics.`); continue; }
   const ids = new Set(), texts = new Set(); let total = 0, longest = 0, reviewed = 0;
   for (const d of exam.domains) {
     if (!/^[A-Za-z]+$/.test(d.id)) fail(`domain id "${d.id}" must use letters only`);

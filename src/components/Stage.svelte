@@ -16,12 +16,13 @@
   const days = $derived(daysLeft(app.progress.date));
   const lastTry = $derived(app.lastNew), last = $derived(lastTry && pct(lastTry.right, lastTry.of));
   const advice = $derived(app.stage ? adviceFor(app.stage, days, last) : null);
+  const task = (step: string) => app.tasks.find(t => t.id === step);
   const steps = $derived(stepsOf(app.current));
   const next = $derived(steps.find(s => !app.progress.steps[s]));
   /** Mocks after the second and the reviews after them share the text of Mock 2 and its review. */
-  const label = (step: string): string[] => app.t.plan[step as keyof typeof app.t.plan] ?? (isReview(step) ? app.t.plan.review2 : [app.nameOf(step), app.t.plan.mock2[1]]);
+  const label = (step: string): string[] => { const t = task(step); return t ? [t.title, `${t.domain}. ${app.t.labmeta(t.minutes, t.points)}.`] : app.t.plan[step as keyof typeof app.t.plan] ?? (isReview(step) ? app.t.plan.review2 : [app.nameOf(step), app.t.plan.mock2[1]]); };
   const running = $derived(app.run?.kind);
-  const start = (step: string) => (step === 'last' ? onlast() : isReview(step) ? app.begin('err') : running === step ? app.resume() : app.begin(step));
+  const start = (step: string) => (step === 'last' ? onlast() : task(step) ? app.open({ page: 'tasks', part: step }) : isReview(step) ? app.begin('err') : running === step ? app.resume() : app.begin(step));
 </script>
 
 <section id="stage">
@@ -46,8 +47,9 @@
         <div class="group" style:--c={app.colourOf(d.id)}><h3>{d.name} <small>{d.weight}%</small></h3>
           {#each d.topics as topic (topic)}
             <div class="item" class:done={done[topic]}>
-              <div><label><input type="checkbox" id="studied-{topic}" checked={done[topic]} onchange={e => app.setStudied(topic, e.currentTarget.checked)}><b>{topicName(topic)}</b></label><span class="score">{app.t.topicq(score[topic].answered, score[topic].total, score[topic].right)}</span><Sources {topic} /></div>
-              <button data-go={topic} onclick={() => app.begin(topic)}>{app.t.practice}</button>
+              <div><label><input type="checkbox" id="studied-{topic}" checked={done[topic]} onchange={e => app.setStudied(topic, e.currentTarget.checked)}><b>{topicName(topic)}</b></label>{#if app.current.tasks}{#each app.tasksOf(topic) as t (t.id)}<span class="score">{app.t.taskfor(t.title)}</span>{/each}{:else}<span class="score">{app.t.topicq(score[topic].answered, score[topic].total, score[topic].right)}</span>{/if}<Sources {topic} /></div>
+              {#if app.current.tasks}<button data-go={topic} aria-label="{app.t.nnotes}: {topicName(topic)}" onclick={() => app.open({ page: 'notes', part: topic })}>{app.t.nnotes}</button>
+              {:else}<button data-go={topic} onclick={() => app.begin(topic)}>{app.t.practice}</button>{/if}
             </div>
           {/each}
         </div>
@@ -60,7 +62,7 @@
       {#each steps as step (step)}
         <div class="item" class:now={step === next} class:done={app.progress.steps[step]}>
           <label><input type="checkbox" id="step-{step}" checked={!!app.progress.steps[step]} onchange={e => app.setStep(step, e.currentTarget.checked)}><span><b>{label(step)[0]}</b>{label(step)[1]}</span></label>
-          <button class:go={step === next} data-go={isReview(step) ? 'err' : step} disabled={isReview(step) && !app.mistakes.due.length} onclick={() => start(step)}>{step === 'last' ? app.t.read : isReview(step) ? app.t.review : running === step ? app.t.cont : app.progress.tries.some(t => t.kind === step) ? app.t.again : app.t.start}</button>
+          <button class:go={step === next} data-go={isReview(step) ? 'err' : step} disabled={isReview(step) && !app.mistakes.due.length} onclick={() => start(step)}>{step === 'last' ? app.t.read : task(step) ? app.t.openexam : isReview(step) ? app.t.review : running === step ? app.t.cont : app.progress.tries.some(t => t.kind === step) ? app.t.again : app.t.start}</button>
         </div>
       {/each}
     </div>

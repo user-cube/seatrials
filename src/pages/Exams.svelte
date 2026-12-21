@@ -7,8 +7,8 @@
   import { pct } from '../lib/util';
 
   const cards = app.exams.map((exam, i) => {
-    const { answers, tries } = loadProgress(exam.id), list = Object.values(answers);
-    return { exam, colour: colour(i), answered: list.length, right: pct(list.filter(Boolean).length, list.length), last: lastNew(tries) };
+    const { answers, tries, steps } = loadProgress(exam.id), list = Object.values(answers);
+    return { exam, colour: colour(i), answered: list.length, right: pct(list.filter(Boolean).length, list.length), last: lastNew(tries), solved: Object.entries(steps).filter(([step, done]) => done && step !== 'last').length };
   });
 </script>
 
@@ -16,13 +16,13 @@
   <div class="wrap page">
     <section>
       <div id="examlist">
-        {#each cards as { exam, colour, answered, right, last } (exam.id)}
+        {#each cards as { exam, colour, answered, right, last, solved } (exam.id)}
           {#if exam.soon}
             <div class="examcard soon" style:--c={colour}><span class="lid">{exam.name}</span><b>{exam.title}</b><span class="tag">{app.t.soon}</span></div>
           {:else}
             <a class="examcard" href={app.address('home', exam.id)} style:--c={colour}>
               <span class="lid">{exam.name}</span><b>{exam.title}</b>{#if exam.beta}<span class="beta">{app.t.beta}</span>{/if}
-              <span>{#if exam.lab}{app.t.labcard}{:else}{answered ? app.t.examline(answered, right) : app.t.notyet}{#if last}<br>{app.t.lastmock(pct(last.right, last.of))}{/if}{/if}</span>
+              <span>{#if exam.lab}{solved ? app.t.labline(solved) : app.t.labcard}{:else}{answered ? app.t.examline(answered, right) : app.t.notyet}{#if last}<br>{app.t.lastmock(pct(last.right, last.of))}{/if}{/if}</span>
               <span class="act">{app.t.openexam}</span>
             </a>
           {/if}

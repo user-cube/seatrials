@@ -356,14 +356,21 @@ test('an exam that is not complete says it is in beta', async ({ page }) => {
   await expect(page.locator('.beta')).toHaveCount(0);
 });
 
-test('a hands-on exam shows its tasks, and the solution only when asked', async ({ page, context }) => {
+test('a hands-on exam has the pages of the others, with tasks in place of questions', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/kcna');
   await page.locator('#switch').click();
   await page.locator('a.examcard', { hasText: 'CKA' }).click();
   await expect(page).toHaveURL(/\/cka$/);
+  await expect(page.locator('#stage')).toBeVisible();
+  await expect(page.locator('#ship')).toBeVisible();
+  await expect(page.locator('#nav-main a')).toHaveText(['Home', 'Tasks', 'Notes', 'Reference', 'Exam']);
+  await expect(page.locator('#prog0')).toBeVisible();
+  // The first entry says how to start, and each task is in the index.
+  await openPage(page, 'tasks');
+  await expect(page).toHaveURL(/\/cka-tasks$/);
   await expect(page).toHaveTitle('CKA: Hands-on lab · Sea Trials');
-  await expect(page.locator('#nav-main')).toHaveCount(0);
+  await expect(page.locator('#shown .note h2')).toHaveText('How to start');
   await page.locator('[data-t=node-not-ready]').click();
   await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
   await expect(page.locator('.task .checks li').first()).toBeVisible();
@@ -378,13 +385,19 @@ test('a hands-on exam shows its tasks, and the solution only when asked', async 
   const block = page.locator('.task details .cmd').first();
   await block.getByRole('button', { name: 'Copy' }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await block.locator('code').textContent());
-  // Another task starts with its solution closed.
-  await page.locator('[data-t=etcd-restore]').click();
-  await expect(page.locator('.task details .text')).toBeHidden();
-  await page.goBack();
-  await page.goBack();
-  await expect(page).toHaveURL(/\/kcna$/);
-  await expect(page.locator('#nav-main')).toBeVisible();
+  // A task marked as solved counts on the home page and on the card of the exam.
+  await page.getByLabel('I solved this task').check();
+  await expect(page.locator('[data-t=node-not-ready] .tick')).toBeAttached();
+  // The notes of a topic lead to its task, and the task back to the notes.
+  await page.locator('.task .foot').getByRole('button', { name: /^Notes:/ }).click();
+  await expect(page).toHaveURL(/\/cka-notes$/);
+  await expect(page.locator('#shown h2').first()).toHaveText('Node problems');
+  await page.locator('#shown [data-go=node-not-ready]').click();
+  await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
+  await openPage(page, 'home');
+  await expect(page.locator('#stats b').first()).toContainText('1/5');
+  await page.goto('/');
+  await expect(page.locator('a.examcard', { hasText: 'CKA' })).toContainText('1 task solved');
 });
 
 // The preview server shows the app for unknown addresses. Cloudflare Pages and GitHub Pages show this file.

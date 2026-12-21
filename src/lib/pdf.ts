@@ -36,7 +36,7 @@ export async function buildPdf(exam: Exam, bank: Bank, t: Text, lang: Lang, what
 
   // Cover
   doc.setFillColor(15, 85, 165); doc.rect(0, 0, W, 330, 'F');
-  const cargo = exam.domains.flatMap((d, i) => Array<number>(d.perMock).fill(i % COLOURS.length));
+  const cargo = exam.domains.flatMap((d, i) => Array<number>(d.perMock!).fill(i % COLOURS.length));
   cargo.forEach((k, i) => { doc.setFillColor(...COLOURS[k]); doc.rect(M + Math.floor(i / 4) * (WIDE / 15), 290 - i % 4 * 18, WIDE / 15 - 2, 16, 'F'); });
   doc.setFillColor(11, 35, 69); doc.rect(0, 308, W, 22, 'F');
   font(20, 'bold', WHITE); doc.text('Sea Trials', M, 84);

@@ -21,7 +21,7 @@
   const list = $derived(items.filter(x => all || x.picked !== 0));
 
   const domains = $derived(exam.domains.map(d => { const l = items.filter(x => x.q.domain === d.id); return { ...d, total: l.length, right: l.filter(x => x.picked === 0).length }; }).filter(d => d.total));
-  const fair = $derived((exam.minutes * 6e4) / exam.questions);
+  const fair = $derived((exam.minutes * 6e4) / exam.questions!);
   const slow = $derived(items.map(x => ({ ...x, ms: x.ms ?? 0 })).filter(x => x.ms >= 1000).sort((a, b) => b.ms - a.ms).slice(0, 5));
 </script>
 
