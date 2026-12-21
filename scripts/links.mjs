@@ -4,7 +4,9 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../public/exams/', import.meta.url), where = new Map();
 const collect = (x, name) => {
-  if (typeof x === 'string') { if (/^https?:\/\//.test(x)) where.set(x, [...(where.get(x) ?? []), name]); }
+  if (typeof x === 'string') { if (/^https?:\/\//.test(x)) where.set(x, [...(where.get(x) ?? []), name]);
+    // The tasks of the hands-on exams are HTML.
+    else for (const [, url] of x.matchAll(/href="(https?:[^"]+)"/g)) where.set(url, [...(where.get(url) ?? []), name]); }
   else if (x && typeof x === 'object') for (const v of Object.values(x)) collect(v, x.id ?? name);
 };
 for (const f of readdirSync(root, { recursive: true })) if (f.endsWith('.json')) {

@@ -94,7 +94,7 @@ The notes are in `public/exams/<exam>/notes.json`: for each topic, a `summary`, 
 
 ## Add an exam
 
-This works for multiple-choice exams, such as the KCNA and the KCSA. Hands-on exams like the CKA need a different format.
+This works for multiple-choice exams, such as the KCNA and the KCSA. Hands-on exams like the CKA have `lab.json` instead, with the tasks of [seatrials-lab](https://github.com/user-cube/seatrials-lab). Do not edit that file by hand: change the task there and export it again.
 
 1. Copy `public/exams/kcna/` to a folder named after the exam, with lowercase letters and digits only.
 2. Edit its `exam.json`:
