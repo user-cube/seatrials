@@ -393,6 +393,21 @@
     "network-problems": [
       "service-exposure",
       "dns-repair"
+    ],
+    "rollouts-and-rollbacks": [
+      "rollout-rollback"
+    ],
+    "pod-scheduling": [
+      "pod-scheduling"
+    ],
+    "app-configuration": [
+      "app-config"
+    ],
+    "persistent-volume-claims": [
+      "volume-claim"
+    ],
+    "volumes-and-access-modes": [
+      "volume-claim"
     ]
   },
   "text": {
