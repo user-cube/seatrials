@@ -7,7 +7,7 @@
   import { app } from '../lib/app.svelte';
   import { topicName } from '../lib/util';
 
-  const START = 'start', install = 'brew install user-cube/tap/seatrials';
+  const START = 'start', install = 'brew install user-cube/tap/seatrials', go = 'go install github.com/user-cube/seatrials-lab/cmd/seatrials@latest';
   const tasks = $derived(app.tasks), order = $derived(app.current.domains.flatMap(d => tasks.filter(t => t.domain === d.name)));
   let chosen = $state(START);
   const task = $derived(tasks.find(t => t.id === chosen));
@@ -78,8 +78,8 @@
         <article class="note" style:--c="var(--act)">
           <header><h2>{app.t.labstart}</h2></header>
           <div class="points">
-            <div class="point"><h3><span class="n">1</span>{app.t.labneed}</h3><p>{app.t.labneedp} <a href="https://brew.sh" target="_blank" rel="noopener">Homebrew</a>.</p></div>
-            <div class="point"><h3><span class="n">2</span>{app.t.labinstall}</h3><p>{app.t.labinstallp}</p><CodeBlock text={install} /></div>
+            <div class="point"><h3><span class="n">1</span>{app.t.labneed}</h3><p>{app.t.labneedp}</p></div>
+            <div class="point"><h3><span class="n">2</span>{app.t.labinstall}</h3><p>{app.t.labinstallp} <a href="https://brew.sh" target="_blank" rel="noopener">brew.sh</a></p><CodeBlock text={install} /><p>{app.t.labgo} <a href="https://lima-vm.io/docs/installation/" target="_blank" rel="noopener">Lima</a></p><CodeBlock text={go} /></div>
             <div class="point"><h3><span class="n">3</span>{app.t.labrun}</h3><p>{app.t.labrunp}</p><CodeBlock text={`seatrials start ${app.plan[0].id}`} /></div>
             <div class="point"><h3><span class="n">4</span>{app.t.labwork}</h3><p>{app.t.labworkp}</p><CodeBlock text="seatrials ssh cka-cp" /></div>
             <div class="point"><h3><span class="n">5</span>{app.t.labcheck}</h3><p>{app.t.labcheckp}</p></div>
