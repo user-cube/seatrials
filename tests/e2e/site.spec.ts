@@ -267,6 +267,7 @@ test('searches the quick reference', async ({ page }) => {
   }
   await page.locator('.picker [data-go=commands]').click();
   await expect(page.locator('#commands .group').first()).toBeVisible();
+  await expect(page.locator('#commands .point').first().getByRole('button', { name: 'Copy' })).toBeVisible();
   await page.locator('.picker [data-go=numbers]').click();
   await page.getByRole('button', { name: 'Next: Half an hour on a cluster' }).click();
   await expect(page.locator('#labs')).toBeVisible();
@@ -367,10 +368,16 @@ test('a hands-on exam shows its tasks, and the solution only when asked', async 
   await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
   await expect(page.locator('.task .checks li').first()).toBeVisible();
   await expect(page.locator('.task details .text')).toBeHidden();
-  await page.locator('.task .cmd button').click();
+  await page.locator('.task .cmd button').first().click();
+  await expect(page.locator('.task .cmd button').first()).toHaveAccessibleName('Copied');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('seatrials start node-not-ready');
   await page.locator('.task summary').click();
   await expect(page.locator('.task details .text')).toBeVisible();
+  // The code blocks inside the texts have the button too.
+  await expect(page.locator('.task pre')).toHaveCount(await page.locator('.task .cmd').count());
+  const block = page.locator('.task details .cmd').first();
+  await block.getByRole('button', { name: 'Copy' }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await block.locator('code').textContent());
   // Another task starts with its solution closed.
   await page.locator('[data-t=etcd-restore]').click();
   await expect(page.locator('.task details .text')).toBeHidden();
