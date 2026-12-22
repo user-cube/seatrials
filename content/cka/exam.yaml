@@ -122,6 +122,8 @@ study:
   helm-and-kustomize:
     - - "Helm: Using Helm"
       - https://helm.sh/docs/intro/using_helm/
+    - - Helm 4 Overview
+      - https://helm.sh/docs/overview/
     - - Declarative Management Using Kustomize
       - https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
   extension-interfaces:
