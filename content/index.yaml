@@ -10,3 +10,15 @@
   title: Certified Kubernetes Administrator
   lab: true
   beta: true
+- id: ckad
+  name: CKAD
+  title: Certified Kubernetes Application Developer
+  soon: true
+- id: cks
+  name: CKS
+  title: Certified Kubernetes Security Specialist
+  soon: true
+- id: ckne
+  name: CKNE
+  title: Certified Kubernetes Network Engineer
+  soon: true

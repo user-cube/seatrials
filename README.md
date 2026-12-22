@@ -23,6 +23,8 @@ Sea trials are the tests a ship goes through after it is built and before it ent
 | [KCSA](https://seatrials.ruicoelho.dev/kcsa), Kubernetes and Cloud Native Security Associate | More than 160 questions, 2 mocks | Beta, still growing |
 | [CKA](https://seatrials.ruicoelho.dev/cka), Certified Kubernetes Administrator | Hands-on tasks in all 5 domains | Beta, still growing |
 
+Coming later: [CKAD](https://www.cncf.io/training/certification/ckad/), [CKS](https://www.cncf.io/training/certification/cks/) and [CKNE](https://www.cncf.io/training/certification/ckne/).
+
 Each exam follows the domains and weights of its official curriculum, and has notes for every topic, a quick reference and the rules of the exam.
 
 > [!IMPORTANT]
