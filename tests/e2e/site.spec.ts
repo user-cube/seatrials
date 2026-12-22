@@ -353,20 +353,20 @@ test('an exam that is coming soon shows a card, but does not open', async ({ pag
   expect(await (await request.get('/sitemap.xml')).text()).not.toMatch(/\/(ckad|cks|ckne)\b/);
 });
 
-test('an exam that is not complete says it is in beta', async ({ page }) => {
+test('an exam that is not complete says how far it is', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('a.examcard', { hasText: 'KCSA' }).locator('.beta')).toHaveText('Beta');
-  await expect(page.locator('a.examcard', { hasText: 'KCNA' }).locator('.beta')).toHaveCount(0);
+  await expect(page.locator('a.examcard', { hasText: 'KCSA' }).locator('.maturity')).toHaveText('Alpha');
+  await expect(page.locator('a.examcard', { hasText: 'KCNA' }).locator('.maturity')).toHaveCount(0);
   await page.locator('a.examcard', { hasText: 'KCSA' }).click();
   await expect(page).toHaveURL(/\/kcsa$/);
-  await expect(page.locator('#switch .beta')).toBeVisible();
-  await expect(page.locator('#betanote')).toContainText('not complete');
+  await expect(page.locator('#switch .maturity')).toBeVisible();
+  await expect(page.locator('#maturitynote')).toContainText('Nobody has reviewed');
   await openPage(page, 'mocks');
   await page.locator('[data-go=mock2]').click();
   await expect(page.locator('#pos')).toHaveText('1 of 60');
   await page.goto('/kcna');
   await expect(page.locator('#stage')).toBeVisible();
-  await expect(page.locator('.beta')).toHaveCount(0);
+  await expect(page.locator('.maturity')).toHaveCount(0);
 });
 
 test('a hands-on exam has the pages of the others, with tasks in place of questions', async ({ page, context }) => {

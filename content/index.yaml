@@ -4,12 +4,12 @@
 - id: kcsa
   name: KCSA
   title: Kubernetes and Cloud Native Security Associate
-  beta: true
+  maturity: alpha
 - id: cka
   name: CKA
   title: Certified Kubernetes Administrator
   lab: true
-  beta: true
+  maturity: beta
 - id: ckad
   name: CKAD
   title: Certified Kubernetes Application Developer
