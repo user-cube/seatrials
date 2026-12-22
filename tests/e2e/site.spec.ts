@@ -432,7 +432,8 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
 for (const [id, name, topics, domains, pass] of [['ckad', 'CKAD', 23, 5, '66%'], ['cks', 'CKS', 26, 6, '67%'], ['ckne', 'CKNE', 22, 5, '67%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
   await page.goto('/' + id);
   await expect(page.locator('#switch .maturity')).toHaveText('Alpha');
-  await expect(page.locator('#study .item')).toHaveCount(topics);
+  await openPage(page, 'notes');
+  await expect(page.locator('#picker [data-go]')).toHaveCount(topics);
   await openPage(page, 'exam');
   await expect(page.locator('#dom h3')).toHaveCount(domains);
   await expect(page.locator('#facts')).toContainText(pass);
@@ -440,35 +441,52 @@ for (const [id, name, topics, domains, pass] of [['ckad', 'CKAD', 23, 5, '66%'],
 
 test('a hands-on exam at an early stage has its topics, and says what is still to come', async ({ page }) => {
   await page.goto('/');
-  const card = page.locator('a.examcard', { hasText: 'CKAD' });
+  const card = page.locator('a.examcard', { hasText: 'CKS' });
   await expect(card.locator('.maturity')).toHaveText('Alpha');
   await expect(card).toContainText('Tasks come later');
   await card.click();
-  await expect(page).toHaveURL(/\/ckad$/);
+  await expect(page).toHaveURL(/\/cks$/);
   await expect(page.locator('#maturitynote')).toContainText('still to come');
   // There is nothing to solve yet, so it goes straight to the topics.
   await expect(page.locator('#stages')).toHaveCount(0);
-  await expect(page.locator('#study .item')).toHaveCount(23);
-  await page.locator('#studied-api-deprecations').check();
-  await expect(page.locator('#stats b')).toHaveText(['1/23']);
-  await expect(page.locator('#study')).toContainText('API deprecations');
+  await expect(page.locator('#study .item')).toHaveCount(26);
+  await page.locator('#studied-cis-benchmarks').check();
+  await expect(page.locator('#stats b')).toHaveText(['1/26']);
+  await expect(page.locator('#study')).toContainText('CIS benchmarks');
   await openPage(page, 'tasks');
   await expect(page.locator('#shown h2')).toHaveText('No tasks yet');
   await expect(page.locator('#picker button')).toHaveCount(0);
   await page.getByRole('button', { name: 'See the topics' }).click();
-  await expect(page).toHaveURL(/\/ckad-notes$/);
-  await page.locator('#picker [data-go=ingress-rules]').click();
+  await expect(page).toHaveURL(/\/cks-notes$/);
+  await page.locator('#picker [data-go=audit-logs]').click();
   await expect(page.locator('#shown .lead')).toContainText('Nobody has written the notes');
-  await expect(page.locator('#shown .sources a')).toHaveText(['Ingress']);
+  await expect(page.locator('#shown .sources a')).toHaveText(['Auditing']);
   await openPage(page, 'reference');
   await expect(page.locator('#noreference')).toContainText('still to come');
   await openPage(page, 'exam');
-  await expect(page.locator('#dom h3')).toHaveCount(5);
+  await expect(page.locator('#dom h3')).toHaveCount(6);
   // The quick search finds a topic that has no notes.
   await page.keyboard.press('ControlOrMeta+k');
-  await page.keyboard.type('kustomize');
+  await page.keyboard.type('threat');
   await page.keyboard.press('Enter');
-  await expect(page.locator('#shown h2')).toHaveText('Kustomize');
+  await expect(page.locator('#shown h2')).toHaveText('Threat detection');
+});
+
+test('the CKAD has the tasks that it shares with the CKA, in its own domains', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('a.examcard', { hasText: 'CKAD' });
+  await expect(card).toContainText('Hands-on tasks on a real cluster');
+  await card.click();
+  await expect(page.locator('#maturitynote')).toContainText('the first tasks');
+  await openPage(page, 'tasks');
+  const tasks = JSON.parse(readFileSync('public/exams/ckad/lab.json', 'utf8')).tasks.length;
+  await expect(page.locator('#picker button')).toHaveCount(tasks + 1); // and how to start
+  await page.locator('#picker [data-t=ingress-route]').click();
+  await expect(page.locator('#shown .domain')).toHaveText('Services and Networking');
+  await page.locator('#picker [data-t=app-start]').click();
+  await expect(page.locator('#shown .domain')).toHaveText('Application Observability and Maintenance');
+  await openPage(page, 'reference');
+  await expect(page.locator('#noreference')).toContainText('still to come');
 });
 
 // The preview server shows the app for unknown addresses. Cloudflare Pages and GitHub Pages show this file.

@@ -22,11 +22,11 @@ Sea trials are the tests a ship goes through after it is built and before it ent
 | [KCNA](https://seatrials.ruicoelho.dev/kcna), Kubernetes and Cloud Native Associate | More than 400 questions, 5 mocks | Complete |
 | [KCSA](https://seatrials.ruicoelho.dev/kcsa), Kubernetes and Cloud Native Security Associate | More than 160 questions, 2 mocks | Alpha, questions not reviewed yet |
 | [CKA](https://seatrials.ruicoelho.dev/cka), Certified Kubernetes Administrator | Hands-on tasks in all 5 domains | Beta, still growing |
-| [CKAD](https://seatrials.ruicoelho.dev/ckad), Certified Kubernetes Application Developer | The topics and their official pages, no tasks yet | Alpha, just started |
+| [CKAD](https://seatrials.ruicoelho.dev/ckad), Certified Kubernetes Application Developer | The first hands-on tasks, shared with the CKA | Alpha, just started |
 | [CKS](https://seatrials.ruicoelho.dev/cks), Certified Kubernetes Security Specialist | The topics and their official pages, no tasks yet | Alpha, just started |
 | [CKNE](https://seatrials.ruicoelho.dev/ckne), Certified Kubernetes Network Engineer | The topics and their official pages, no tasks yet | Alpha, just started |
 
-Each exam follows the domains and weights of its official curriculum, and has notes for every topic, a quick reference and the rules of the exam. The CKAD, CKS and CKNE have only their topics and rules for now.
+Each exam follows the domains and weights of its official curriculum, and has notes for every topic, a quick reference and the rules of the exam. The CKAD has no notes and no quick reference yet, and the CKS and CKNE have only their topics and rules for now.
 
 > [!IMPORTANT]
 > The questions were drafted with AI assistance. Each one links to an official page, but people still have to confirm them, and the site shows which ones were reviewed. You can help: [review a question](CONTRIBUTING.md#review-a-question).

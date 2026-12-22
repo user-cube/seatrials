@@ -48,7 +48,7 @@
   <div class="sea"><p class="wrap">{app.t.shipnote}</p></div>
 
   <div class="wrap page">
-    {#if app.maturity}<p id="maturitynote"><span class="maturity">{app.t[app.maturity]}</span> {app.t[`${app.maturity}p`]}</p>{/if}
+    {#if app.maturity}<p id="maturitynote"><span class="maturity">{app.t[app.maturity]}</span> {app.maturity === 'alpha' && app.tasks.length ? app.t.alphatasks : app.t[`${app.maturity}p`]}</p>{/if}
     <Stage onlast={readConfusions} />
     {#if exam.tasks}<LabProgress />{:else}
     <section><h2>{app.t.progh}</h2>

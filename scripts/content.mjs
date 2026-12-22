@@ -79,11 +79,13 @@ export function readExam(root, id) {
 /** Writes public/exams/ from content/. It reads everything first, so a mistake in a file leaves the old files in place. */
 export function build(root = CONTENT, out = SITE) {
   const index = readYaml(`${root}index.yaml`), files = [['index.json', index]], copies = [];
-  for (const { id, soon, lab: handsOn } of index) {
+  for (const entry of index) {
+    const { id, soon, lab: handsOn } = entry;
     if (soon || !existsSync(`${root}${id}/exam.yaml`)) continue;
     const { exam, notes, reference, questions, lab } = readExam(root, id);
     files.push([`${id}/exam.json`, exam], [`${id}/notes.json`, notes], [`${id}/reference.json`, reference]);
     for (const [file, list] of Object.entries(questions)) files.push([`${id}/${file}.json`, list]);
+    if (handsOn) entry.tasks = lab ? JSON.parse(readFileSync(lab, 'utf8')).tasks.length : 0;
     if (lab) copies.push([lab, `${id}/lab.json`]);
     else if (handsOn) files.push([`${id}/lab.json`, { domains: [], tasks: [] }]);
   }
