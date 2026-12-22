@@ -66,8 +66,8 @@ class App {
   nextTask = $derived(this.plan.find(t => !this.progress.steps[t.id]) ?? this.plan[0]);
   tasksOf(topic: string) { return this.tasks.filter(t => this.exam?.practice?.[topic]?.includes(t.id)); }
   topicsOf(task: string) { return Object.entries(this.exam?.practice ?? {}).filter(([, ids]) => ids.includes(task)).map(([topic]) => topic); }
-  /** True while the open exam is not complete. */
-  get beta() { return !!this.exams.find(e => e.id === this.exam?.id)?.beta; }
+  /** Set while the open exam is not complete. */
+  get maturity() { return this.exams.find(e => e.id === this.exam?.id)?.maturity; }
   colourOf(domain: string) { return colour(this.current.domains.findIndex(d => d.id === domain)); }
   say(text: ByLang) { return text[this.settings.lang] ?? text.en; }
   explain(q: Question) { return this.say(q.explanation); }
