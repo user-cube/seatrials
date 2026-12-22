@@ -49,6 +49,8 @@ export function readQuestions(root, examId, file, exam) {
 /** A question as it is kept in content/: without the id and the set, which come from the name of the file. */
 export const stored = ({ id, set, ...q }) => tidy(q);
 
+/** An exam at an early stage can be without its quick reference and its tasks: the site then says that they are still to come. */
+const NOTHING = { sources: [], items: [] };
 const PARTS = ['failures', 'commands', 'numbers'];
 
 export const tidy = q => Object.fromEntries(ORDER.filter(k => k in q).map(k => [k, q[k]]).concat(Object.entries(q).filter(([k]) => !ORDER.includes(k))));
@@ -60,7 +62,7 @@ export function readExam(root, id) {
   const topics = exam.domains.flatMap(d => d.topics), found = names(`${dir}notes/`, '.yaml');
   // Notes in the order of the topics, and any other file after them, so the checks can report it.
   const notes = Object.fromEntries([...topics.filter(t => found.includes(t)), ...found.filter(t => !topics.includes(t))].map(t => [t, readYaml(`${dir}notes/${t}.yaml`)]));
-  const parts = Object.fromEntries(PARTS.map(p => [p, readYaml(`${dir}reference/${p}.yaml`)]));
+  const parts = Object.fromEntries(PARTS.map(p => [p, existsSync(`${dir}reference/`) ? readYaml(`${dir}reference/${p}.yaml`) : NOTHING]));
   const reference = { ...Object.fromEntries(PARTS.map(p => [p, parts[p].items])), sources: Object.fromEntries(PARTS.map(p => [p, parts[p].sources])) };
   const questions = Object.fromEntries(exam.domains.filter(d => d.file).map(d => [d.file, readQuestions(root, id, d.file, exam)]));
   const lab = existsSync(`${dir}lab.json`) ? `${dir}lab.json` : null;
@@ -77,12 +79,13 @@ export function readExam(root, id) {
 /** Writes public/exams/ from content/. It reads everything first, so a mistake in a file leaves the old files in place. */
 export function build(root = CONTENT, out = SITE) {
   const index = readYaml(`${root}index.yaml`), files = [['index.json', index]], copies = [];
-  for (const { id, soon } of index) {
+  for (const { id, soon, lab: handsOn } of index) {
     if (soon || !existsSync(`${root}${id}/exam.yaml`)) continue;
     const { exam, notes, reference, questions, lab } = readExam(root, id);
     files.push([`${id}/exam.json`, exam], [`${id}/notes.json`, notes], [`${id}/reference.json`, reference]);
     for (const [file, list] of Object.entries(questions)) files.push([`${id}/${file}.json`, list]);
     if (lab) copies.push([lab, `${id}/lab.json`]);
+    else if (handsOn) files.push([`${id}/lab.json`, { domains: [], tasks: [] }]);
   }
   rmSync(out, { recursive: true, force: true });
   for (const [path, data] of files) {

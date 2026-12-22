@@ -1,0 +1,180 @@
+id: cks
+name: CKS
+title: Certified Kubernetes Security Specialist
+minutes: 120
+pass: 67
+domains:
+  - id: S
+    name: Cluster Setup
+    weight: 15
+    topics:
+      - cluster-network-policies
+      - cis-benchmarks
+      - ingress-with-tls
+      - node-metadata-and-endpoints
+      - platform-binaries
+  - id: H
+    name: Cluster Hardening
+    weight: 15
+    topics:
+      - role-based-access-control
+      - service-account-permissions
+      - api-access
+      - cluster-upgrades
+  - id: Y
+    name: System Hardening
+    weight: 10
+    topics:
+      - host-footprint
+      - least-privilege-access
+      - external-network-access
+      - kernel-hardening
+  - id: V
+    name: Minimize Microservice Vulnerabilities
+    weight: 20
+    topics:
+      - pod-security-standards
+      - secrets
+      - workload-isolation
+      - pod-to-pod-encryption
+  - id: C
+    name: Supply Chain Security
+    weight: 20
+    topics:
+      - minimal-base-images
+      - supply-chain-and-sbom
+      - signed-images-and-registries
+      - static-analysis
+  - id: R
+    name: Monitoring, Logging and Runtime Security
+    weight: 20
+    topics:
+      - behavioral-analytics
+      - threat-detection
+      - attack-investigation
+      - container-immutability
+      - audit-logs
+labs: []
+study:
+  cluster-network-policies:
+    - - Network Policies
+      - https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  cis-benchmarks:
+    - - CIS Kubernetes Benchmark
+      - https://www.cisecurity.org/benchmark/kubernetes
+    - - kube-bench
+      - https://github.com/aquasecurity/kube-bench
+  ingress-with-tls:
+    - - "Ingress: TLS"
+      - https://kubernetes.io/docs/concepts/services-networking/ingress/#tls
+    - - TLS Secrets
+      - https://kubernetes.io/docs/concepts/configuration/secret/#tls-secrets
+  node-metadata-and-endpoints:
+    - - Securing a Cluster
+      - https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/
+    - - Ports and Protocols
+      - https://kubernetes.io/docs/reference/networking/ports-and-protocols/
+  platform-binaries:
+    - - Install kubectl and validate the binary
+      - https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/
+    - - Verify Signed Kubernetes Artifacts
+      - https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/
+  role-based-access-control:
+    - - Using RBAC Authorization
+      - https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+    - - RBAC Good Practices
+      - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  service-account-permissions:
+    - - Service Accounts
+      - https://kubernetes.io/docs/concepts/security/service-accounts/
+    - - Configure Service Accounts for Pods
+      - https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+  api-access:
+    - - Controlling Access to the Kubernetes API
+      - https://kubernetes.io/docs/concepts/security/controlling-access/
+    - - API Server Bypass Risks
+      - https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/
+  cluster-upgrades:
+    - - Upgrading kubeadm clusters
+      - https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/
+    - - Version Skew Policy
+      - https://kubernetes.io/releases/version-skew-policy/
+  host-footprint:
+    - - Security Checklist
+      - https://kubernetes.io/docs/concepts/security/security-checklist/
+    - - Container Runtimes
+      - https://kubernetes.io/docs/setup/production-environment/container-runtimes/
+  least-privilege-access:
+    - - Cloud Native Security
+      - https://kubernetes.io/docs/concepts/security/cloud-native-security/
+    - - Using Node Authorization
+      - https://kubernetes.io/docs/reference/access-authn-authz/node/
+  external-network-access:
+    - - Ports and Protocols
+      - https://kubernetes.io/docs/reference/networking/ports-and-protocols/
+    - - Network Policies
+      - https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  kernel-hardening:
+    - - Restrict a Container's Access to Resources with AppArmor
+      - https://kubernetes.io/docs/tutorials/security/apparmor/
+    - - Restrict a Container's Syscalls with seccomp
+      - https://kubernetes.io/docs/tutorials/security/seccomp/
+  pod-security-standards:
+    - - Pod Security Standards
+      - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+    - - Pod Security Admission
+      - https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  secrets:
+    - - Good practices for Secrets
+      - https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+    - - Encrypting Data at Rest
+      - https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+  workload-isolation:
+    - - Multi-tenancy
+      - https://kubernetes.io/docs/concepts/security/multi-tenancy/
+    - - Runtime Class
+      - https://kubernetes.io/docs/concepts/containers/runtime-class/
+  pod-to-pod-encryption:
+    - - "Cilium: Transparent Encryption"
+      - https://docs.cilium.io/en/stable/security/network/encryption/
+    - - "Istio: Mutual TLS Migration"
+      - https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/
+  minimal-base-images:
+    - - Building best practices
+      - https://docs.docker.com/build/building/best-practices/
+    - - Images
+      - https://kubernetes.io/docs/concepts/containers/images/
+  supply-chain-and-sbom:
+    - - bom, the SBOM tool of Kubernetes
+      - https://kubernetes-sigs.github.io/bom/
+    - - SLSA
+      - https://slsa.dev/
+  signed-images-and-registries:
+    - - Validating Admission Policy
+      - https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
+    - - Sigstore overview
+      - https://docs.sigstore.dev/about/overview/
+  static-analysis:
+    - - KubeLinter
+      - https://docs.kubelinter.io/
+    - - Kubesec
+      - https://kubesec.io/
+  behavioral-analytics:
+    - - Falco
+      - https://falco.org/docs/
+  threat-detection:
+    - - Falco rules
+      - https://falco.org/docs/concepts/rules/
+    - - ATT&CK matrix for containers
+      - https://attack.mitre.org/matrices/enterprise/containers/
+  attack-investigation:
+    - - Threat Matrix for Kubernetes
+      - https://microsoft.github.io/Threat-Matrix-for-Kubernetes/
+    - - Debug Running Pods
+      - https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+  container-immutability:
+    - - Configure a Security Context
+      - https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  audit-logs:
+    - - Auditing
+      - https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/

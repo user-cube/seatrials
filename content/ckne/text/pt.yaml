@@ -1,0 +1,74 @@
+intro: Todos os temas do currículo oficial, com as páginas para os estudar, e as regras do exame. As tarefas práticas e as notas vêm mais tarde.
+mockp: O CKNE não tem perguntas de escolha múltipla.
+topicp: O CKNE não tem perguntas de escolha múltipla.
+checked: Verificado nas páginas oficiais a 22 de dezembro de 2026. As regras e os preços mudam, por isso confirma lá antes do exame.
+courses:
+  - - "Documentação do Kubernetes: Tasks"
+    - https://kubernetes.io/docs/tasks/
+    - As mesmas páginas que podes usar no exame. Treina encontrar lá as coisas depressa.
+  - - "Documentação do Kubernetes: Services, Load Balancing, and Networking"
+    - https://kubernetes.io/docs/concepts/services-networking/
+    - Os conceitos base da rede de um cluster, em inglês.
+mocks: {}
+conf: []
+facts:
+  - - 2 h
+    - para resolver as tarefas
+  - - 15-20
+    - tarefas na linha de comandos
+  - - 67%
+    - para passar
+  - - 445 USD
+    - só o exame, com duas tentativas
+  - - "2"
+    - sessões do simulador do exame, de 36 horas cada
+  - - 2 anos
+    - de validade
+links:
+  - - Página do exame CKNE
+    - https://training.linuxfoundation.org/certification/certified-kubernetes-network-engineer-ckne/
+  - - Currículo (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Manual do candidato
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - "Instruções importantes: CKNE"
+    - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-ckne
+  - - Recursos permitidos no exame
+    - https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed
+  - - Perguntas frequentes
+    - https://docs.linuxfoundation.org/tc-docs/certification/frequently-asked-questions-ckne
+  - - Teste de sistema da PSI
+    - https://syscheck.bridge.psiexams.com/
+rules:
+  - - Antes de marcares
+    - - Não precisas de outra certificação, mas o exame conta com que saibas o que o CKA pede.
+      - Podem aparecer ferramentas como Istio, Cilium, Envoy, Gateway API, Hubble, Prometheus, Helm, Jaeger e cert-manager.
+  - - Identificação
+    - - Documento original, físico, dentro da validade e emitido pelo Estado, como passaporte, cartão de identificação nacional ou carta de condução.
+      - Tem de mostrar nome, fotografia e assinatura.
+      - Fotocópias, versões digitais e documentos provisórios não são aceites.
+      - O primeiro e o último nome têm de ser exatamente iguais aos da conta Linux Foundation.
+  - - Computador
+    - - Usa um computador pessoal. As máquinas virtuais não são permitidas.
+      - Um só monitor ativo, de preferência com 15 polegadas ou mais, com microfone e uma webcam que possas mover.
+      - Faz o teste de sistema da PSI alguns dias antes. Usa um computador onde possas instalar aplicações.
+      - Fecha tudo o resto e liga o portátil à corrente.
+  - - Sala e secretária
+    - - Sala sossegada, privada e bem iluminada, sem mais ninguém lá dentro.
+      - Nada em cima nem por baixo da secretária, e sem papéis nas paredes.
+  - - O ambiente
+    - - Um ambiente de trabalho Linux remoto, com um terminal e o Firefox. No terminal copias com Ctrl+Shift+C e colas com Ctrl+Shift+V.
+      - Cada tarefa diz em que máquina trabalhar. Entras com ssh e usas sudo -i para seres root.
+      - O kubectl, o autocompletar do bash, o alias k e o yq estão prontos em cada máquina.
+      - Não reinicies a máquina base. Isso não reinicia o ambiente do exame.
+  - - O que podes abrir
+    - - A documentação e o blog do Kubernetes, e a documentação do Cilium e do Istio, no browser do ambiente remoto.
+      - A pesquisa do kubernetes.io é permitida. Não abras resultados de outros sites.
+      - Os links na caixa Quick Reference de cada tarefa.
+  - - Depois
+    - - O resultado chega por email em 24 horas.
+      - Nunca partilhes tarefas do exame, nem de memória. Podes perder as certificações.
+      - Para renovar, volta a passar no exame antes de expirar.
+labs: []
+refhint: CoreDNS, tcpdump, Hubble…
+noteshint: CNI, Gateway, egress…

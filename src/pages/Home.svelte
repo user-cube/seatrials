@@ -30,6 +30,8 @@
       <div class="row" id="cta">
         {#if app.run}
           <button class="go" data-go="resume" onclick={() => app.resume()}>{app.t.cont} {app.nameOf(app.run.kind)}</button><span>{app.t.stopped(app.run.at + 1, app.run.ids.length)}</span>
+        {:else if app.taskless}
+          <button class="go" onclick={toStage}>{app.t.tostudy}</button>
         {:else if app.stage === 'test' && task}
           <button class="go" data-go={task.id} onclick={() => app.open({ page: 'tasks', part: task.id })}>{app.t.start}: {task.title}</button>
         {:else if app.stage === 'test'}

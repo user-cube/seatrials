@@ -9,13 +9,15 @@
 
   let { onlast }: { onlast: () => void } = $props();
   const stages: Stage[] = ['study', 'test'];
+  /** With no tasks yet, there is only one answer: to study. */
+  const now = $derived(app.taskless ? 'study' : app.stage);
   const topics = $derived(app.current.domains.flatMap(d => d.topics));
   const done = $derived(Object.fromEntries(topics.map(t => [t, isStudied(app.bank, app.progress, t)])));
   const score = $derived(Object.fromEntries(topics.map(t => [t, topicScore(app.bank, app.progress, t)])));
   const studied = $derived(topics.filter(t => done[t]).length);
   const days = $derived(daysLeft(app.progress.date));
   const lastTry = $derived(app.lastNew), last = $derived(lastTry && pct(lastTry.right, lastTry.of));
-  const advice = $derived(app.stage ? adviceFor(app.stage, days, last) : null);
+  const advice = $derived(now ? adviceFor(now, days, last) : null);
   const task = (step: string) => app.tasks.find(t => t.id === step);
   const steps = $derived(stepsOf(app.current));
   const next = $derived(steps.find(s => !app.progress.steps[s]));
@@ -26,20 +28,22 @@
 </script>
 
 <section id="stage">
-  <h2>{app.t.stageh}</h2>
+  <h2>{app.taskless ? app.t.studyh : app.t.stageh}</h2>
+  {#if !app.taskless}
   <div id="stages">
     {#each stages as stage (stage)}
       <label class:on={app.stage === stage}><input type="radio" name="stage" value={stage} checked={app.stage === stage} onchange={() => app.setStage(stage)}><span><b>{app.t.stages[stage][0]}</b>{app.t.stages[stage][1]}</span></label>
     {/each}
   </div>
+  {/if}
   <p class="soft">{app.t.honest}</p>
 
-  {#if app.stage}
+  {#if now}
     <div class="row when"><label for="date">{app.t.datel}</label><input type="date" id="date" value={app.progress.date} onchange={e => app.setDate(e.currentTarget.value)}></div>
     {#if advice}<p id="advice" role="status">{app.t.advice[advice](days, last ?? 0)}</p>{/if}
   {/if}
 
-  {#if app.stage === 'study'}
+  {#if now === 'study'}
     <div id="study">
       <h3>{app.t.sources}</h3>
       {#each app.t.courses as [name, url, text]}<p><a href={url} target="_blank" rel="noopener">{name}</a><br>{text}</p>{/each}
@@ -54,9 +58,9 @@
           {/each}
         </div>
       {/each}</div>
-      <div class="row end"><b>{app.t.studied(studied, topics.length)}</b>{#if studied === topics.length}<button class="go" onclick={() => app.setStage('test')}>{app.t.alldone}</button>{/if}</div>
+      <div class="row end"><b>{app.t.studied(studied, topics.length)}</b>{#if studied === topics.length && !app.taskless}<button class="go" onclick={() => app.setStage('test')}>{app.t.alldone}</button>{/if}</div>
     </div>
-  {:else if app.stage === 'test'}
+  {:else if now === 'test'}
     <h3>{app.t.planh}</h3>
     <div id="plan">
       {#each steps as step (step)}

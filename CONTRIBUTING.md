@@ -94,7 +94,7 @@ The notes are in `content/<exam>/notes/<topic>.yaml`: a `summary`, the base `con
 
 ## Add an exam
 
-This works for multiple-choice exams, such as the KCNA and the KCSA. Hands-on exams like the CKA have `lab: true` in `index.yaml`, and `lab.json` in place of question files, with the tasks of [seatrials-lab](https://github.com/user-cube/seatrials-lab). Do not edit that file by hand: change the task there, and its release opens a pull request here with the new file. Each task lists its `topics` in its `task.yaml`, and the build links the tasks and the topics of the notes from them. Their `exam.yaml` has no `questions`, `perMock`, `file` or `practice`. They still need notes, a quick reference and the image.
+This works for multiple-choice exams, such as the KCNA and the KCSA. Hands-on exams like the CKA have `lab: true` in `index.yaml`, and `lab.json` in place of question files, with the tasks of [seatrials-lab](https://github.com/user-cube/seatrials-lab). Do not edit that file by hand: change the task there, and its release opens a pull request here with the new file. Each task lists its `topics` in its `task.yaml`, and the build links the tasks and the topics of the notes from them. Their `exam.yaml` has no `questions`, `perMock`, `file` or `practice`. They still need notes, a quick reference and the image. With `maturity: alpha`, a hands-on exam can start with only its topics, as the CKAD does: leave out `lab.json`, `notes/` and `reference/`, use `[]` for `labs` and `conf`, and the pages say what is still to come.
 
 1. Copy `content/kcna/` to a folder named after the exam, with lowercase letters and digits only.
 2. Edit its `exam.yaml`:

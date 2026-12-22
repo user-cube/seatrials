@@ -10,7 +10,7 @@ export function shuffle<T>(list: readonly T[]): T[] {
 }
 
 /** "core-concepts" -> "Core concepts" */
-export const topicName = (topic: string) => topic[0].toUpperCase() + topic.slice(1).replaceAll('-', ' ');
+export const topicName = (topic: string) => (topic[0].toUpperCase() + topic.slice(1).replaceAll('-', ' ')).replace(/\b(api|cis|cni|dns|ipam|llm|sbom|tls)\b/gi, x => x.toUpperCase());
 
 /** 84000 -> "1:24" */
 export function clock(ms: number) {

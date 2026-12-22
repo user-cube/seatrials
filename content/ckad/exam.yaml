@@ -1,0 +1,158 @@
+id: ckad
+name: CKAD
+title: Certified Kubernetes Application Developer
+minutes: 120
+pass: 66
+domains:
+  - id: D
+    name: Application Design and Build
+    weight: 20
+    topics:
+      - container-images
+      - workload-resources
+      - multi-container-pods
+      - persistent-and-ephemeral-volumes
+  - id: P
+    name: Application Deployment
+    weight: 20
+    topics:
+      - deployment-strategies
+      - rolling-updates
+      - helm-packages
+      - kustomize
+  - id: M
+    name: Application Observability and Maintenance
+    weight: 15
+    topics:
+      - api-deprecations
+      - probes-and-health-checks
+      - application-monitoring
+      - container-logs
+      - debugging
+  - id: C
+    name: Application Environment, Configuration and Security
+    weight: 25
+    topics:
+      - custom-resources-and-operators
+      - access-and-admission-control
+      - requests-limits-and-quotas
+      - app-configuration
+      - secrets
+      - service-accounts
+      - application-security
+  - id: N
+    name: Services and Networking
+    weight: 20
+    topics:
+      - network-policies
+      - services
+      - ingress-rules
+labs: []
+study:
+  container-images:
+    - - Images
+      - https://kubernetes.io/docs/concepts/containers/images/
+    - - Dockerfile reference
+      - https://docs.docker.com/reference/dockerfile/
+  workload-resources:
+    - - Workload Management
+      - https://kubernetes.io/docs/concepts/workloads/controllers/
+    - - CronJob
+      - https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/
+  multi-container-pods:
+    - - Init Containers
+      - https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+    - - Sidecar Containers
+      - https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+  persistent-and-ephemeral-volumes:
+    - - Volumes
+      - https://kubernetes.io/docs/concepts/storage/volumes/
+    - - Persistent Volumes
+      - https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    - - Ephemeral Volumes
+      - https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/
+  deployment-strategies:
+    - - Canary deployments
+      - https://kubernetes.io/docs/concepts/workloads/management/#canary-deployments
+    - - Labels and Selectors
+      - https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+  rolling-updates:
+    - - Deployments
+      - https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  helm-packages:
+    - - Using Helm
+      - https://helm.sh/docs/intro/using_helm/
+  kustomize:
+    - - Managing Kubernetes objects with Kustomize
+      - https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+  api-deprecations:
+    - - Deprecated API Migration Guide
+      - https://kubernetes.io/docs/reference/using-api/deprecation-guide/
+    - - Kubernetes Deprecation Policy
+      - https://kubernetes.io/docs/reference/deprecation-policy/
+  probes-and-health-checks:
+    - - Configure Liveness, Readiness and Startup Probes
+      - https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+  application-monitoring:
+    - - Resource metrics pipeline
+      - https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+    - - kubectl top
+      - https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/
+  container-logs:
+    - - Logging Architecture
+      - https://kubernetes.io/docs/concepts/cluster-administration/logging/
+  debugging:
+    - - Debug Pods
+      - https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
+    - - Debug Running Pods
+      - https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+  custom-resources-and-operators:
+    - - Custom Resources
+      - https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+    - - Operator pattern
+      - https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+  access-and-admission-control:
+    - - Controlling Access to the Kubernetes API
+      - https://kubernetes.io/docs/concepts/security/controlling-access/
+    - - Using RBAC Authorization
+      - https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+    - - Admission Controllers
+      - https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+  requests-limits-and-quotas:
+    - - Resource Management for Pods and Containers
+      - https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+    - - Resource Quotas
+      - https://kubernetes.io/docs/concepts/policy/resource-quotas/
+    - - Limit Ranges
+      - https://kubernetes.io/docs/concepts/policy/limit-range/
+  app-configuration:
+    - - ConfigMaps
+      - https://kubernetes.io/docs/concepts/configuration/configmap/
+    - - Configure a Pod to Use a ConfigMap
+      - https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+  secrets:
+    - - Secrets
+      - https://kubernetes.io/docs/concepts/configuration/secret/
+    - - Distribute Credentials Securely Using Secrets
+      - https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/
+  service-accounts:
+    - - Service Accounts
+      - https://kubernetes.io/docs/concepts/security/service-accounts/
+    - - Configure Service Accounts for Pods
+      - https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+  application-security:
+    - - Configure a Security Context
+      - https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+    - - Pod Security Standards
+      - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  network-policies:
+    - - Network Policies
+      - https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  services:
+    - - Service
+      - https://kubernetes.io/docs/concepts/services-networking/service/
+    - - Debug Services
+      - https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+  ingress-rules:
+    - - Ingress
+      - https://kubernetes.io/docs/concepts/services-networking/ingress/

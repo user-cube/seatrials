@@ -15,10 +15,12 @@ for (const entry of index) {
   for (const k of ['id', 'name', 'title']) if (exam[k] !== entry[k]) fail(`"${k}" differs between index.yaml and exam.yaml`);
   const mocks = Object.keys(exam.text.en.mocks).filter(m => m !== 'mix' && m !== 'all');
   if (exam.domains.reduce((n, d) => n + d.weight, 0) !== 100) fail('domain weights must add up to 100');
+  // A hands-on exam in alpha can start with only its topics. What it has is still checked.
+  const early = entry.lab && entry.maturity === 'alpha';
   if (entry.lab) {
     // Hands-on exams: the tasks come from lab.json, which the seatrials tool exports. "practice" says which tasks go with each topic.
     const { tasks } = read(`exams/${entry.id}/lab.json`), names = exam.domains.map(d => d.name), topics = exam.domains.flatMap(d => d.topics);
-    if (!tasks.length || new Set(tasks.map(t => t.id)).size !== tasks.length) fail('lab.json needs tasks with different ids');
+    if ((!tasks.length && !early) || new Set(tasks.map(t => t.id)).size !== tasks.length) fail('lab.json needs tasks with different ids');
     for (const t of tasks) if (![t.id, t.title, t.statement, t.solution].every(text) || !names.includes(t.domain) || !(t.minutes > 0) || t.checks.reduce((n, c) => n + c.points, 0) !== t.points) fail(`the task "${t.id}" is not complete, or its domain is not in exam.yaml`);
     for (const [topic, ids] of Object.entries(exam.practice ?? {})) { if (!topics.includes(topic)) fail(`practice: unknown topic "${topic}", in the topics of a task in lab.json`); for (const id of ids) if (!tasks.some(t => t.id === id)) fail(`practice.${topic}: unknown task "${id}"`); }
     for (const t of tasks) if (!Object.values(exam.practice ?? {}).flat().includes(t.id)) fail(`practice: the task "${t.id}" has no topics in lab.json`);
@@ -38,6 +40,7 @@ for (const entry of index) {
   const notes = read(`exams/${entry.id}/notes.json`), say = (o, where) => { for (const l of LANGS) if (!text(o?.[l])) fail(`notes: ${where} is missing in "${l}"`); };
   for (const topic of exam.domains.flatMap(d => d.topics)) {
     const n = notes[topic];
+    if (!n && early) continue;
     if (!n?.concepts?.length || !n.exam?.length) { fail(`notes: ${topic} needs a summary, concepts and exam points`); continue; }
     say(n.summary, `${topic}, summary`);
     n.concepts.forEach((c, i) => { say(c.term, `${topic}, the name of concept ${i + 1}`); say(c.text, `${topic}, ${c.term?.en}`); });
@@ -47,10 +50,10 @@ for (const entry of index) {
   for (const f of ref.failures) { if (!text(f.sign) || !text(f.run)) fail('reference/failures.yaml: each failure needs "sign" and "run"'); both(f.text, f.sign); }
   for (const g of ref.commands) { both(g.title, 'the title of a group of commands'); for (const c of g.items) { if (!text(c.run)) fail('reference/commands.yaml: a command has no "run"'); both(c.text, c.run); } }
   for (const n of ref.numbers) { if (!text(n.value)) fail('reference/numbers.yaml: a number has no "value"'); both(n.text, n.value); }
-  for (const part of ['failures', 'commands', 'numbers']) if (!ref.sources?.[part]?.length || ref.sources[part].some(([title, url]) => !text(title) || !/^https:/.test(url))) fail(`reference/${part}.yaml: sources needs at least one official page`);
+  for (const part of ['failures', 'commands', 'numbers']) if (!(early && !ref[part].length) && (!ref.sources?.[part]?.length || ref.sources[part].some(([title, url]) => !text(title) || !/^https:/.test(url)))) fail(`reference/${part}.yaml: sources needs at least one official page`);
   for (const [part, list] of [['failures', ref.failures.map(f => f.sign)], ['commands', ref.commands.flatMap(g => g.items.map(c => c.run))], ['numbers', ref.numbers.map(n => n.value)]]) if (new Set(list).size !== list.length) fail(`reference/${part}.yaml has a repeated entry`);
   if (exam.labs.length !== exam.text.en.labs.length) fail('"labs" and text.en.labs must have the same length');
-  if (entry.lab) { console.log(`${exam.name}: ${read(`exams/${entry.id}/lab.json`).tasks.length} tasks, ${Object.keys(notes).length} topics.`); continue; }
+  if (entry.lab) { console.log(`${exam.name}: ${read(`exams/${entry.id}/lab.json`).tasks.length} tasks, ${exam.domains.flatMap(d => d.topics).length} topics, ${Object.keys(notes).length} with notes.`); continue; }
   const ids = new Set(), texts = new Set(); let total = 0, longest = 0, reviewed = 0;
   for (const d of exam.domains) {
     if (!/^[A-Za-z]+$/.test(d.id)) fail(`domain id "${d.id}" must use letters only`);

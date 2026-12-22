@@ -64,6 +64,8 @@ class App {
   plan = $derived(this.exam ? planOf(this.exam) : []);
   /** The first task not solved yet, or the first one when all are. */
   nextTask = $derived(this.plan.find(t => !this.progress.steps[t.id]) ?? this.plan[0]);
+  /** True in a hands-on exam that has no tasks yet. There is then nothing to solve, only topics to study. */
+  get taskless() { return !!this.exam?.tasks && !this.tasks.length; }
   tasksOf(topic: string) { return this.tasks.filter(t => this.exam?.practice?.[topic]?.includes(t.id)); }
   topicsOf(task: string) { return Object.entries(this.exam?.practice ?? {}).filter(([, ids]) => ids.includes(task)).map(([topic]) => topic); }
   /** Set while the open exam is not complete. */

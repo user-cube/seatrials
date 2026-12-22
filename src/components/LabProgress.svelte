@@ -10,11 +10,13 @@
 
 <section><h2>{app.t.progh}</h2>
   {#if !studied.length && !solved.length}
-    <div id="prog0" class="empty"><svg viewBox="0 0 30 24" aria-hidden="true"><path class="c0" d="M0 13h14v11H0z" opacity=".35" /><path class="c1" d="M16 13h14v11H16z" opacity=".35" /><path class="c2" d="M8 0h14v11H8z" opacity=".35" /></svg><div><p>{app.t.prog0(app.tasks.length)}</p><button class="go" onclick={() => app.go('tasks')}>{app.t.prog0btn}</button></div></div>
+    <div id="prog0" class="empty"><svg viewBox="0 0 30 24" aria-hidden="true"><path class="c0" d="M0 13h14v11H0z" opacity=".35" /><path class="c1" d="M16 13h14v11H16z" opacity=".35" /><path class="c2" d="M8 0h14v11H8z" opacity=".35" /></svg><div><p>{app.taskless ? app.t.prog0early : app.t.prog0(app.tasks.length)}</p>{#if !app.taskless}<button class="go" onclick={() => app.go('tasks')}>{app.t.prog0btn}</button>{/if}</div></div>
   {:else}
     <div id="stats">
+      {#if !app.taskless}
       <div><b>{solved.length}<small>/{app.tasks.length}</small></b><span>{app.t.labstats.tasks}</span></div>
       <div><b>{sum(solved.map(t => t.points))}<small>/{sum(app.tasks.map(t => t.points))}</small></b><span>{app.t.labstats.points}</span></div>
+      {/if}
       <div><b>{studied.length}<small>/{topics.length}</small></b><span>{app.t.labstats.topics}</span></div>
     </div>
     <div id="bars">
