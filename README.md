@@ -4,7 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/user-cube/seatrials)](https://github.com/user-cube/seatrials/releases)
 [![License: MIT](https://img.shields.io/github/license/user-cube/seatrials)](LICENSE)
 
-Free, open source practice exams for cloud native certifications. No account, no cookies, anonymous visit counts, load times and error reports, works offline.
+Free, open source practice for the KCNA, KCSA and CKA certifications: mock exams, hands-on tasks on a real cluster, notes and a quick reference. No account, no cookies, and it works offline.
 
 **[Open the site: seatrials.ruicoelho.dev](https://seatrials.ruicoelho.dev)**
 
@@ -13,56 +13,70 @@ Free, open source practice exams for cloud native certifications. No account, no
   <img src="docs/images/home-light.png" alt="The KCNA page: a cargo ship that fills with containers as you answer questions right">
 </picture>
 
-Sea trials are the tests a ship goes through after it is built and before it enters service. This site does the same for what you know, before the exam. It tests and reviews. It does not teach the subject, but it links to the official sources for each topic.
+Sea trials are the tests a ship goes through after it is built and before it enters service. This site does the same for what you know, before the exam. It is for testing and reviewing, not for learning a subject from zero: each topic links to the official pages for that.
 
 ## Exams
 
-| Exam | Content |
-| --- | --- |
-| [KCNA, Kubernetes and Cloud Native Associate](https://seatrials.ruicoelho.dev/kcna) | 410 questions |
-| [KCSA, Kubernetes and Cloud Native Security Associate](https://seatrials.ruicoelho.dev/kcsa) (beta) | 166 questions |
-| [CKA, Certified Kubernetes Administrator](https://seatrials.ruicoelho.dev/cka) (beta) | 12 hands-on tasks, notes on 27 topics |
+| Exam | How you practise | Status |
+| --- | --- | --- |
+| [KCNA](https://seatrials.ruicoelho.dev/kcna), Kubernetes and Cloud Native Associate | More than 400 questions, 5 mocks | Complete |
+| [KCSA](https://seatrials.ruicoelho.dev/kcsa), Kubernetes and Cloud Native Security Associate | More than 160 questions, 2 mocks | Beta, still growing |
+| [CKA](https://seatrials.ruicoelho.dev/cka), Certified Kubernetes Administrator | Hands-on tasks in all 5 domains | Beta, still growing |
 
-The KCNA questions follow the domains in force since November 2025: Kubernetes Fundamentals 44%, Container Orchestration 28%, Cloud Native Application Delivery 16%, Cloud Native Architecture 12%.
-
-The KCSA is in beta: it has two mocks and a few questions for each topic, and is still growing. It follows the six domains of its curriculum: Overview of Cloud Native Security 14%, Kubernetes Cluster Component Security 22%, Kubernetes Security Fundamentals 22%, Kubernetes Threat Model 16%, Platform Security 16%, Compliance and Security Frameworks 10%.
-
-The CKA is a hands-on exam, so it has tasks on a real cluster in place of questions. It has the same notes, quick reference and exam page as the others. The site shows the tasks, and the `seatrials` tool runs them in virtual machines on your computer and checks the result: see [seatrials-lab](https://github.com/user-cube/seatrials-lab).
+Each exam follows the domains and weights of its official curriculum, and has notes for every topic, a quick reference and the rules of the exam.
 
 > [!IMPORTANT]
 > The questions were drafted with AI assistance. Each one links to an official page, but people still have to confirm them, and the site shows which ones were reviewed. You can help: [review a question](CONTRIBUTING.md#review-a-question).
+
+## Practise for the CKA
+
+The CKA is all on the command line, so it has tasks in place of questions. The site shows them, and the `seatrials` tool prepares each problem in virtual machines on your computer (macOS or Linux) and checks your result.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/cka-dark.png">
+  <img src="docs/images/cka-light.png" alt="A CKA task: repair a node that is NotReady, with the command that starts it and the requirements">
+</picture>
+
+```sh
+brew install user-cube/tap/seatrials
+seatrials start node-not-ready
+```
+
+The tool has its own repository, with other ways to install it: [seatrials-lab](https://github.com/user-cube/seatrials-lab).
 
 ## Features
 
 **Test**
 
-- Timed mock exams of 60 questions in 90 minutes (five for the KCNA, two for the KCSA), a mixed one that starts with the questions you missed, and a final boss with every question and no clock
-- Practice by domain or by curriculum topic, with instant explanations
-- Keyboard shortcuts for answering
+- Timed mocks of 60 questions in 90 minutes, a mixed one that starts with the questions you missed, and a final boss with every question and no clock
+- Practice by domain or by topic, with an explanation after each answer
+- Notes on the wrong answers that are easy to confuse
 
 **Review**
 
-- The weakest topics after each mock, with links to the official pages, and the time spent on each question
+- Your weakest topics after each mock, with links to the official pages
 - Mistakes that come back until you get them right on two different days
 - First attempts kept apart from repeats, so a mock you already know does not count as a measure
-- An official source in every question, and a note on the wrong answers that are easy to confuse
 
 **Look up**
 
 - Notes for each topic: a short summary, the base concepts and what helps most in the exam
-- A quick reference with search: what is easy to mix up, what to check when something fails, commands and default values
-- The exam rules and what you need on the day
+- A quick reference: what to check when something fails, commands and default values
+- Search in the notes, the reference and the pages with <kbd>⌘K</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd>
 
 **Use it your way**
 
-- Interface and explanations in English and Portuguese. Questions are always in English, like the exam
-- A PDF with the questions and, at the end, the answers
-- Export and import of progress, to change device without an account
-- Light and dark themes
+- Interface and explanations in English and Portuguese. Questions and tasks are always in English, like the exam
+- Keyboard shortcuts, light and dark themes, and a PDF of the questions with the answers at the end
+- Progress stays in your browser. Export and import it to change device
+
+## Privacy
+
+There is no account, and your answers and progress stay in your browser. The site counts visits, load times and errors, anonymously and without cookies.
 
 ## Run it locally
 
-You need [Node.js](https://nodejs.org) 26 or later.
+You need [Node.js](https://nodejs.org) 26 or later. The site opens at `http://localhost:5173`, and reloads when you change a file in `content/` or `src/`.
 
 ```sh
 git clone https://github.com/user-cube/seatrials.git
@@ -78,22 +92,22 @@ npm run dev
 | `npm run check` | Checks the types |
 | `npm test` | Runs the unit tests |
 | `npm run e2e` | Builds the site and tests it in a browser. Run `npx playwright install chromium` once first. |
-| `npm run questions` | Checks the question files. Needs no install. |
-| `npm run review` | Starts a page on your computer to review and correct the questions. Needs no install. |
-| `npm run links` | Checks the official pages the questions link to. Needs no install. |
+| `npm run questions` | Checks the content of every exam |
+| `npm run review` | Starts a page on your computer to review and correct the questions |
+| `npm run links` | Checks the links to the official pages |
 
 To publish your own copy, see [Deploy](docs/deploy.md).
 
 ## How it is made
 
-[Svelte](https://svelte.dev) and TypeScript, built with [Vite](https://vite.dev) into static files. There is no server.
+[Svelte](https://svelte.dev) and TypeScript, built with [Vite](https://vite.dev) into static files. The CKA tasks come from [seatrials-lab](https://github.com/user-cube/seatrials-lab): each release there opens a pull request here.
 
 | Folder | Contents |
 | --- | --- |
-| `content/` | The exams: questions, notes, sources and information, as YAML. The build turns them into the JSON in `public/exams/` |
+| `content/` | The exams, in small YAML files: one for each question and each topic of the notes. The build turns them into JSON |
 | `src/pages/`, `src/components/` | What is on screen |
 | `src/lib/` | The rules of mocks and practice, the saved progress, the PDF and the interface text |
-| `scripts/` | The build steps and the tools for the questions |
+| `scripts/` | The build steps and the tools for the content |
 | `tests/` | Unit and browser tests |
 
 ## Contribute
