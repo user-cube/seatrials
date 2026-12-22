@@ -15,6 +15,24 @@ concepts:
       en: The settings of a chart. helm show values lists them, and --set or -f values.yaml changes them.
       pt: As definições de um chart. O helm show values lista-as, e o --set ou o -f values.yaml mudam-nas.
   - term:
+      en: Upgrade and values
+      pt: Upgrade e values
+    text:
+      en: "helm upgrade with --set goes back to the chart defaults for every other value. --reset-then-reuse-values keeps yours."
+      pt: "O helm upgrade com --set volta aos valores do chart em tudo o resto. --reset-then-reuse-values mantém os teus."
+  - term:
+      en: Helm 3 and Helm 4
+      pt: Helm 3 e Helm 4
+    text:
+      en: "The daily commands and the charts are the same. In Helm 4, --atomic is now --rollback-on-failure and --force is --force-replace: the old names still work in helm upgrade, with a warning."
+      pt: "Os comandos do dia a dia e os charts são os mesmos. No Helm 4, --atomic passou a --rollback-on-failure e --force a --force-replace: os nomes antigos ainda funcionam no helm upgrade, com um aviso."
+  - term:
+      en: Only in Helm 4
+      pt: Só no Helm 4
+    text:
+      en: "helm list shows releases in any status, so --all is gone. New releases use server-side apply."
+      pt: "O helm list mostra as releases em qualquer estado, por isso o --all desapareceu. As releases novas usam server-side apply."
+  - term:
       en: kustomization.yaml
       pt: kustomization.yaml
     text:
@@ -27,6 +45,8 @@ concepts:
       en: kubectl apply -k <folder> applies a kustomization. kubectl kustomize only shows the result.
       pt: kubectl apply -k <pasta> aplica uma kustomization. kubectl kustomize só mostra o resultado.
 exam:
+  - en: Run helm version first. The exam does not say which one it has, and helm upgrade --help shows the right options.
+    pt: Corre primeiro o helm version. O exame não diz que versão tem, e o helm upgrade --help mostra as opções certas.
   - en: helm repo add, helm repo update, then helm install <name> <repo>/<chart> -n <namespace> --create-namespace.
     pt: helm repo add, helm repo update, e depois helm install <nome> <repo>/<chart> -n <namespace> --create-namespace.
   - en: helm list -A shows every release, and helm template shows the manifests without installing.

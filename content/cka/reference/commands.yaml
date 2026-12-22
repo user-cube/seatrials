@@ -5,6 +5,8 @@ sources:
     - https://kubernetes.io/docs/reference/setup-tools/kubeadm/
   - - Operating etcd clusters for Kubernetes
     - https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
+  - - Helm 4 Overview
+    - https://helm.sh/docs/overview/
 items:
   - title:
       en: Faster with kubectl
@@ -90,6 +92,34 @@ items:
         text:
           en: Checks the result
           pt: Verifica o resultado
+  - title:
+      en: Helm and Kustomize
+      pt: Helm e Kustomize
+    items:
+      - run: helm version --short
+        text:
+          en: "Which Helm you have: v3 or v4"
+          pt: "Que Helm tens: v3 ou v4"
+      - run: helm upgrade --install web <repo>/<chart> -n <namespace> --version <version>
+        text:
+          en: "Installs the release, or upgrades it if it exists"
+          pt: "Instala a release, ou atualiza-a se já existir"
+      - run: helm upgrade web <repo>/<chart> -n <namespace> --reset-then-reuse-values --set replicaCount=2
+        text:
+          en: "Changes one value and keeps your others"
+          pt: "Muda um valor e mantém os teus outros"
+      - run: helm get values web -n <namespace>
+        text:
+          en: "The values that you set in a release"
+          pt: "Os valores que definiste numa release"
+      - run: helm rollback web 1 -n <namespace>
+        text:
+          en: "Goes back to revision 1. helm history lists them"
+          pt: "Volta à revisão 1. O helm history lista-as"
+      - run: kubectl apply -k <folder>
+        text:
+          en: "Applies a kustomization. kubectl diff -k shows the changes first"
+          pt: "Aplica uma kustomization. O kubectl diff -k mostra antes as mudanças"
   - title:
       en: Look on the node
       pt: Ver no nó
