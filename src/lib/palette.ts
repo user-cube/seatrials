@@ -19,9 +19,9 @@ export function entries(exam: Exam, t: Text, notes: Notes, ref: Reference, say: 
   for (const [kind, [name, text]] of Object.entries(t.mocks)) list.push({ group: 'mock', title: name, text, to: { begin: kind } });
   if (!exam.tasks) list.push({ group: 'practice', title: t.err, text: '', to: { begin: 'err' } });
   const topics = exam.domains.flatMap(d => d.topics.map(topic => ({ topic, domain: d.name })));
-  for (const { topic, domain } of topics) list.push({ group: 'topic', title: topicName(topic), text: `${domain}. ${say(notes[topic].summary)}`, to: { page: 'notes', part: topic } });
+  for (const { topic, domain } of topics) list.push({ group: 'topic', title: topicName(topic), text: notes[topic] ? `${domain}. ${say(notes[topic].summary)}` : domain, to: { page: 'notes', part: topic } });
   if (!exam.tasks) for (const { topic } of topics) list.push({ group: 'practice', title: `${t.practice}: ${topicName(topic)}`, text: '', to: { begin: topic } });
-  for (const { topic } of topics) notes[topic].concepts.forEach((c, i) => list.push({ group: 'concept', title: say(c.term), text: `${topicName(topic)}. ${say(c.text)}`, to: { page: 'notes', part: topic, item: `c${i}` } }));
+  for (const { topic } of topics) notes[topic]?.concepts.forEach((c, i) => list.push({ group: 'concept', title: say(c.term), text: `${topicName(topic)}. ${say(c.text)}`, to: { page: 'notes', part: topic, item: `c${i}` } }));
   t.conf.forEach(([terms, text], i) => list.push({ group: 'ref', title: terms, text, to: { page: 'reference', part: 'mixed', item: `${i}` } }));
   ref.failures.forEach((f, i) => list.push({ group: 'ref', title: f.sign, text: `${say(f.text)} ${f.run}`, to: { page: 'reference', part: 'failures', item: `${i}` } }));
   ref.commands.forEach((g, gi) => g.items.forEach((c, i) => list.push({ group: 'ref', title: c.run, text: say(c.text), to: { page: 'reference', part: 'commands', item: `${gi}-${i}` } })));

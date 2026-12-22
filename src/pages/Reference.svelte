@@ -30,12 +30,16 @@
   const next = $derived(all[all.findIndex(p => p.id === open) + 1]);
   const sources: Record<string, [string, string][] | undefined> = $derived({ failures: data.sources.failures, commands: data.sources.commands, numbers: data.sources.numbers });
 
-  let top: HTMLElement;
+  /** An exam at an early stage has no quick reference yet. */
+  const nothing = $derived(all.length > 0 && !Object.values(lists).some(l => l.length));
+
+  let top = $state<HTMLElement>();
   function choose(id: string) { chosen = id; words = ''; show(); }
   // The quick search can ask for a part and an item: show it and make it blink once.
   $effect(() => { const w = app.want; if (w?.page !== 'reference') return; untrack(() => { chosen = w.part ?? chosen; words = ''; app.want = null; }); show(w.item); });
   async function show(key?: string) {
     await tick();
+    if (!top) return;
     const el = key ? top.querySelector<HTMLElement>(`[data-key="${key}"]`) : null;
     if (!el) { if (top.getBoundingClientRect().top < 0) top.scrollIntoView(); top.focus({ preventScroll: true }); return; }
     el.tabIndex = -1; el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true });
@@ -46,6 +50,9 @@
 {#snippet title(x: Item)}{#if x.code}<code lang="en">{x.title}</code>{:else}{x.title}{/if}{/snippet}
 
 <div id="reference"><Banner title={app.t.refh} text={app.t.refp} />
+  {#if nothing}
+  <div class="wrap page"><section id="noreference"><h2>{app.t.norefh}</h2><p>{app.t.norefp}</p><button class="go" onclick={() => app.go('notes')}>{app.t.seetopics}</button></section></div>
+  {:else}
   <div class="wrap sheet">
     <aside id="index">
       <label id="find">{app.t.reffind}<input type="search" placeholder={app.t.refhint} autocomplete="off" autocapitalize="off" spellcheck="false" bind:value={words}></label>
@@ -82,4 +89,5 @@
       {/each}
     </div>
   </div>
+  {/if}
 </div>

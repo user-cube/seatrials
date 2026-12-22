@@ -18,7 +18,10 @@
 
   // A topic stays whole when the words are in its name or summary. Otherwise only the concepts and points with the words are kept.
   const shape = (topic: string, domain: string) => {
-    const n = notes[topic], name = topicName(topic), all = !searching || found(name, app.say(n.summary));
+    const n = notes[topic], name = topicName(topic);
+    // An exam at an early stage has topics without notes. They show only their official pages.
+    if (!n) return { topic, domain, name, summary: app.t.nonotes, concepts: [], exam: [], shown: !searching || found(name) };
+    const all = !searching || found(name, app.say(n.summary));
     const concepts = n.concepts.map((c, i) => ({ key: `c${i}`, term: app.say(c.term), text: app.say(c.text) })).filter(c => all || found(c.term, c.text));
     const exam = n.exam.map(p => app.say(p)).filter(p => all || found(p));
     return { topic, domain, name, summary: app.say(n.summary), concepts, exam, shown: all || concepts.length + exam.length > 0 };
@@ -60,7 +63,7 @@
         <article class="note" style:--c={app.colourOf(domain)}>
           <header><small class="domain">{app.current.domains.find(d => d.id === domain)?.name}</small><h2 id="note-{topic}">{name}</h2></header>
           <p class="lead">{summary}</p>
-          {#if !searching}
+          {#if !searching && notes[topic]}
             <div class="seg" role="group" aria-label={name}>
               <button data-part="exam" aria-pressed={part === 'exam'} onclick={() => (part = 'exam')}>{app.t.noteexam} <small>{exam.length}</small></button>
               <button data-part="concepts" aria-pressed={part === 'concepts'} onclick={() => (part = 'concepts')}>{app.t.noteconcepts} <small>{concepts.length}</small></button>

@@ -340,17 +340,24 @@ test('each page has its own address, title and shared image', async ({ page, req
   await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
 });
 
-test('an exam that is coming soon shows a card, but does not open', async ({ page, request }) => {
-  await page.goto('/');
-  for (const name of ['CKAD', 'CKS', 'CKNE']) {
-    const card = page.locator('.examcard.soon').filter({ has: page.getByText(name, { exact: true }) });
+// No exam is only announced at the moment, so the test adds one to the list.
+test.describe('an exam that is coming soon', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  test('shows a card, but does not open', async ({ page }) => {
+    await page.route('**/exams/index.json', async route => {
+      const response = await route.fetch();
+      await route.fulfill({ response, json: [...await response.json(), { id: 'later', name: 'LATER', title: 'An exam for later', soon: true }] });
+    });
+    await page.goto('/');
+    const card = page.locator('.examcard.soon');
+    await expect(card).toContainText('LATER');
     await expect(card).toContainText('Coming soon');
     await expect(card.locator('a')).toHaveCount(0);
-  }
-  await expect(page.locator('a.examcard')).toHaveCount(3);
-  await page.goto('/ckad');
-  await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
-  expect(await (await request.get('/sitemap.xml')).text()).not.toMatch(/\/(ckad|cks|ckne)\b/);
+    await expect(page.locator('a.examcard')).toHaveCount(6);
+    await page.goto('/later');
+    await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
+  });
 });
 
 test('an exam that is not complete says how far it is', async ({ page }) => {
@@ -373,7 +380,7 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/kcna');
   await page.locator('#switch').click();
-  await page.locator('a.examcard', { hasText: 'CKA' }).click();
+  await page.locator('a.examcard[href$=cka]').click();
   await expect(page).toHaveURL(/\/cka$/);
   await expect(page.locator('#stage')).toBeVisible();
   await expect(page.locator('#ship')).toBeVisible();
@@ -419,7 +426,49 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   const tasks = JSON.parse(readFileSync('public/exams/cka/lab.json', 'utf8')).tasks.length;
   await expect(page.locator('#stats b').first()).toContainText(`2/${tasks}`);
   await page.goto('/');
-  await expect(page.locator('a.examcard', { hasText: 'CKA' })).toContainText('2 tasks solved');
+  await expect(page.locator('a.examcard[href$=cka]')).toContainText('2 tasks solved');
+});
+
+for (const [id, name, topics, domains, pass] of [['ckad', 'CKAD', 23, 5, '66%'], ['cks', 'CKS', 26, 6, '67%'], ['ckne', 'CKNE', 22, 5, '67%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
+  await page.goto('/' + id);
+  await expect(page.locator('#switch .maturity')).toHaveText('Alpha');
+  await expect(page.locator('#study .item')).toHaveCount(topics);
+  await openPage(page, 'exam');
+  await expect(page.locator('#dom h3')).toHaveCount(domains);
+  await expect(page.locator('#facts')).toContainText(pass);
+});
+
+test('a hands-on exam at an early stage has its topics, and says what is still to come', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('a.examcard', { hasText: 'CKAD' });
+  await expect(card.locator('.maturity')).toHaveText('Alpha');
+  await expect(card).toContainText('Tasks come later');
+  await card.click();
+  await expect(page).toHaveURL(/\/ckad$/);
+  await expect(page.locator('#maturitynote')).toContainText('still to come');
+  // There is nothing to solve yet, so it goes straight to the topics.
+  await expect(page.locator('#stages')).toHaveCount(0);
+  await expect(page.locator('#study .item')).toHaveCount(23);
+  await page.locator('#studied-api-deprecations').check();
+  await expect(page.locator('#stats b')).toHaveText(['1/23']);
+  await expect(page.locator('#study')).toContainText('API deprecations');
+  await openPage(page, 'tasks');
+  await expect(page.locator('#shown h2')).toHaveText('No tasks yet');
+  await expect(page.locator('#picker button')).toHaveCount(0);
+  await page.getByRole('button', { name: 'See the topics' }).click();
+  await expect(page).toHaveURL(/\/ckad-notes$/);
+  await page.locator('#picker [data-go=ingress-rules]').click();
+  await expect(page.locator('#shown .lead')).toContainText('Nobody has written the notes');
+  await expect(page.locator('#shown .sources a')).toHaveText(['Ingress']);
+  await openPage(page, 'reference');
+  await expect(page.locator('#noreference')).toContainText('still to come');
+  await openPage(page, 'exam');
+  await expect(page.locator('#dom h3')).toHaveCount(5);
+  // The quick search finds a topic that has no notes.
+  await page.keyboard.press('ControlOrMeta+k');
+  await page.keyboard.type('kustomize');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#shown h2')).toHaveText('Kustomize');
 });
 
 // The preview server shows the app for unknown addresses. Cloudflare Pages and GitHub Pages show this file.

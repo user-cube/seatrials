@@ -42,7 +42,7 @@
   <div class="wrap sheet">
     <aside id="index">
       <nav id="picker" aria-label={app.t.taskpick} bind:this={index}>
-        <div style:--c="var(--act)"><ul><li><button data-t={START} aria-pressed={!task} onclick={() => open(START)}>{app.t.labstart}</button></li></ul></div>
+        {#if first}<div style:--c="var(--act)"><ul><li><button data-t={START} aria-pressed={!task} onclick={() => open(START)}>{app.t.labstart}</button></li></ul></div>{/if}
         {#each app.current.domains as d (d.id)}
           {@const mine = order.filter(t => t.domain === d.name)}
           <div style:--c={app.colourOf(d.id)}><h2>{d.name} <small>{d.weight}%</small></h2>
@@ -74,6 +74,12 @@
             </div>
           </article>
         {/key}
+      {:else if !first}
+        <article class="note" style:--c="var(--act)">
+          <header><h2>{app.t.notasks}</h2></header>
+          <p class="lead">{app.t.notasksp}</p>
+          <div class="foot"><span></span><div class="row"><button class="go" onclick={() => app.go('notes')}>{app.t.seetopics}</button></div></div>
+        </article>
       {:else}
         <article class="note" style:--c="var(--act)">
           <header><h2>{app.t.labstart}</h2></header>

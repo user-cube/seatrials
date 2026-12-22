@@ -13,12 +13,15 @@
 - id: ckad
   name: CKAD
   title: Certified Kubernetes Application Developer
-  soon: true
+  lab: true
+  maturity: alpha
 - id: cks
   name: CKS
   title: Certified Kubernetes Security Specialist
-  soon: true
+  lab: true
+  maturity: alpha
 - id: ckne
   name: CKNE
   title: Certified Kubernetes Network Engineer
-  soon: true
+  lab: true
+  maturity: alpha
