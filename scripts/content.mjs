@@ -9,7 +9,8 @@
 //   <exam>/reference/<part>.yaml    the quick reference: failures, commands and numbers, each with its sources
 //   <exam>/questions/<file>/<set>/<id>.yaml   one question: its domain, its set (a mock or practice) and its id,
 //                                   such as questions/fundamentals/mock1/mock1-03.yaml
-//   <exam>/lab.json                 hands-on exams: exported by seatrials-lab, copied as it is
+//   <exam>/lab.json                 hands-on exams: exported by seatrials-lab, copied as it is. The topics of its
+//                                   tasks make the practice of exam.json: topic -> the tasks that practise it
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse, stringify } from 'yaml';
@@ -62,7 +63,15 @@ export function readExam(root, id) {
   const parts = Object.fromEntries(PARTS.map(p => [p, readYaml(`${dir}reference/${p}.yaml`)]));
   const reference = { ...Object.fromEntries(PARTS.map(p => [p, parts[p].items])), sources: Object.fromEntries(PARTS.map(p => [p, parts[p].sources])) };
   const questions = Object.fromEntries(exam.domains.filter(d => d.file).map(d => [d.file, readQuestions(root, id, d.file, exam)]));
-  return { exam, notes, reference, questions, lab: existsSync(`${dir}lab.json`) ? `${dir}lab.json` : null };
+  const lab = existsSync(`${dir}lab.json`) ? `${dir}lab.json` : null;
+  if (lab) {
+    if (exam.practice) throw new Error(`${dir}exam.yaml: practice comes from the topics of the tasks in lab.json`);
+    const tasks = JSON.parse(readFileSync(lab, 'utf8')).tasks;
+    // Topics in the order of the domains, then any unknown one, so the checks can report it.
+    const used = [...new Set(tasks.flatMap(t => t.topics ?? []))];
+    exam.practice = Object.fromEntries([...topics.filter(t => used.includes(t)), ...used.filter(t => !topics.includes(t))].map(topic => [topic, tasks.filter(t => t.topics?.includes(topic)).map(t => t.id)]));
+  }
+  return { exam, notes, reference, questions, lab };
 }
 
 /** Writes public/exams/ from content/. It reads everything first, so a mistake in a file leaves the old files in place. */
