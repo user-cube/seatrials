@@ -79,6 +79,32 @@
       "solution": "<p>Do every step on <code>cka-cp</code>, except the last part of step 4.</p>\n<h3>1. Find how etcd runs</h3>\n<pre><code class=\"language-bash\">sudo grep -E 'data-dir|listen-client|cert-file|key-file|trusted-ca' /etc/kubernetes/manifests/etcd.yaml\n</code></pre>\n<p>You need the address, the data folder and the three certificate files: <code>--trusted-ca-file</code>, <code>--cert-file</code> and <code>--key-file</code>.</p>\n<h3>2. Save the current state</h3>\n<p>Use the three files from step 1:</p>\n<pre><code class=\"language-bash\">sudo ETCDCTL_API=3 etcdctl --endpoints=https://127.0.0.1:2379 \\\n  --cacert=&lt;trusted-ca-file&gt; --cert=&lt;cert-file&gt; --key=&lt;key-file&gt; \\\n  snapshot save /opt/backup/before-restore.db\n</code></pre>\n<p>Check that the file is valid:</p>\n<pre><code class=\"language-bash\">sudo etcdutl snapshot status /opt/backup/before-restore.db -w table\n</code></pre>\n<h3>3. Restore the backup to a new folder</h3>\n<p>Stop the control plane first. The kubelet stops a static Pod when its file leaves the folder:</p>\n<pre><code class=\"language-bash\">sudo mkdir -p /root/manifests\nsudo sh -c 'mv /etc/kubernetes/manifests/*.yaml /root/manifests/'\nsudo crictl ps\n</code></pre>\n<p>Wait until <code>etcd</code> and <code>kube-apiserver</code> are not in the list. Then restore:</p>\n<pre><code class=\"language-bash\">sudo etcdutl snapshot restore /opt/backup/etcd.db \\\n  --data-dir /var/lib/etcd-restored --bump-revision 1000000000 --mark-compacted\n</code></pre>\n<p>A restore takes the cluster back in time. The last two options make every client, such as the kubelet, read the state again.</p>\n<h3>4. Start etcd with the new folder</h3>\n<p>In <code>/root/manifests/etcd.yaml</code>, change the volume <code>etcd-data</code>. The option <code>--data-dir</code> stays the same, because it is the path inside the container:</p>\n<pre><code class=\"language-yaml\">- hostPath:\n    path: /var/lib/etcd-restored\n    type: DirectoryOrCreate\n  name: etcd-data\n</code></pre>\n<p>Put the files back:</p>\n<pre><code class=\"language-bash\">sudo sh -c 'mv /root/manifests/*.yaml /etc/kubernetes/manifests/'\n</code></pre>\n<p>Then restart the kubelet on <code>cka-cp</code> <strong>and</strong> on <code>cka-w1</code>, so it runs the Pods of the backup again:</p>\n<pre><code class=\"language-bash\">sudo systemctl restart kubelet\n</code></pre>\n<h3>5. Confirm</h3>\n<p><code>kubectl</code> answers again in about 1 minute:</p>\n<pre><code class=\"language-bash\">kubectl get all,configmap -n shop\n</code></pre>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/\" target=\"_blank\" rel=\"noopener\">Operating etcd clusters for Kubernetes</a></li>\n<li><a href=\"https://etcd.io/docs/v3.6/op-guide/recovery/\" target=\"_blank\" rel=\"noopener\">etcd disaster recovery</a></li>\n</ul>"
     },
     {
+      "id": "helm-upgrade",
+      "title": "Upgrade an application with Helm",
+      "domain": "Cluster Architecture, Installation and Configuration",
+      "topics": [
+        "helm-and-kustomize"
+      ],
+      "minutes": 7,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The release portal uses the version 6.17.0 of the chart",
+          "points": 3
+        },
+        {
+          "name": "The release has 2 replicas and keeps its other values",
+          "points": 3
+        },
+        {
+          "name": "The new version runs with 2 Pods",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>cka-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh cka-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Helm release <code>portal</code> runs in the namespace <code>web</code>. It comes from the chart\n<code>podinfo</code> of the repository <code>https://stefanprodan.github.io/podinfo</code>.</p>\n<ul>\n<li>Upgrade the release to the version <code>6.17.0</code> of the chart</li>\n<li>Run 2 replicas, with the value <code>replicaCount</code></li>\n<li>Keep the other values of the release</li>\n</ul>",
+      "solution": "<p><code>helm upgrade</code> changes the version and the values in one command. When you give it a value with <code>--set</code>, it goes back to the values of the chart for all the others, unless you ask it to keep them.</p>\n<h3>1. Look at the release</h3>\n<pre><code class=\"language-bash\">helm list -n web\nhelm get values portal -n web\n</code></pre>\n<p>The release uses <code>podinfo-6.16.0</code>, and has its own <code>ui.message</code> and <code>ui.color</code>.</p>\n<h3>2. Add the repository</h3>\n<pre><code class=\"language-bash\">helm repo add podinfo https://stefanprodan.github.io/podinfo\nhelm repo update\nhelm search repo podinfo/podinfo --versions | head\n</code></pre>\n<h3>3. Upgrade the release</h3>\n<pre><code class=\"language-bash\">helm upgrade portal podinfo/podinfo -n web --version 6.17.0 --reset-then-reuse-values --set replicaCount=2\n</code></pre>\n<p><code>--version</code> is the version of the chart. Without it, Helm takes the newest one.</p>\n<h3>4. Check the result</h3>\n<pre><code class=\"language-bash\">helm list -n web\nhelm get values portal -n web\nkubectl rollout status deployment/portal-podinfo -n web\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>--reset-then-reuse-values</code> takes the defaults of the new chart, and then your values of the last release. <code>--reuse-values</code> keeps the defaults of the old chart too, so a new chart can miss a value that it needs.</li>\n<li>You can also save the values with <code>helm get values portal -n web -o yaml &gt; values.yaml</code>, edit the file, and use <code>-f values.yaml</code>.</li>\n<li><code>helm history portal -n web</code> shows the revisions, and <code>helm rollback portal 1 -n web</code> goes back to the first one.</li>\n</ul>"
+    },
+    {
       "id": "kubeadm-install",
       "title": "Install a cluster with kubeadm",
       "domain": "Cluster Architecture, Installation and Configuration",
@@ -116,6 +142,58 @@
       ],
       "statement": "<p>You have two Ubuntu nodes with nothing installed: <code>cka-cp</code> and <code>cka-w1</code>.\nCreate a Kubernetes cluster on them with <code>kubeadm</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Kubernetes version <strong>1.37</strong> on both nodes (any patch version)</li>\n<li><code>containerd</code> as the container runtime</li>\n<li><code>cka-cp</code> is the control plane, and <code>cka-w1</code> is a worker</li>\n<li>The API server advertises the address <strong>10.110.0.11</strong></li>\n<li>The Pod network uses the range <strong>10.244.0.0/16</strong></li>\n<li>A network plugin of your choice, so that both nodes are <code>Ready</code> and CoreDNS runs</li>\n</ul>\n<h3>Nodes</h3>\n<table>\n<thead>\n<tr>\n<th>Node</th>\n<th>Address</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>cka-cp</code></td>\n<td>10.110.0.11</td>\n</tr>\n<tr>\n<td><code>cka-w1</code></td>\n<td>10.110.0.12</td>\n</tr>\n</tbody>\n</table>\n<p>Open a shell on a node. You can use <code>sudo</code> without a password, and the Kubernetes documentation.</p>\n<pre><code class=\"language-bash\">seatrials ssh cka-cp\n</code></pre>\n<pre><code class=\"language-bash\">seatrials ssh cka-w1\n</code></pre>",
       "solution": "<h3>1. Prepare both nodes</h3>\n<p>Run this step on <code>cka-cp</code> <strong>and</strong> on <code>cka-w1</code>, as root (<code>sudo -i</code>).</p>\n<p>Load the kernel modules and let the node forward traffic:</p>\n<pre><code class=\"language-bash\">printf 'overlay\\nbr_netfilter\\n' &gt; /etc/modules-load.d/k8s.conf\nmodprobe overlay\nmodprobe br_netfilter\n\ncat &gt; /etc/sysctl.d/k8s.conf &lt;&lt;EOF\nnet.ipv4.ip_forward = 1\nnet.bridge.bridge-nf-call-iptables = 1\nnet.bridge.bridge-nf-call-ip6tables = 1\nEOF\nsysctl --system\n</code></pre>\n<p>Install containerd and set the systemd cgroup driver, which is the default of the kubelet:</p>\n<pre><code class=\"language-bash\">apt-get update\napt-get install -y apt-transport-https ca-certificates curl gpg containerd\nmkdir -p /etc/containerd\ncontainerd config default | sed 's/SystemdCgroup = false/SystemdCgroup = true/' &gt; /etc/containerd/config.toml\nsystemctl restart containerd\n</code></pre>\n<p>Add the Kubernetes package repository. Each minor version has its own, so use the one for v1.37. Copy the commands from <a href=\"https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/\" target=\"_blank\" rel=\"noopener\">Installing kubeadm</a>, and check the version in both addresses. Then install the packages:</p>\n<pre><code class=\"language-bash\">apt-get update\napt-get install -y kubelet kubeadm kubectl\napt-mark hold kubelet kubeadm kubectl\n</code></pre>\n<p>The package <code>cri-tools</code> is optional. It has <code>crictl</code>, which shows the containers of a node when <code>kubectl</code> does not work.</p>\n<h3>2. Create the control plane</h3>\n<p>On <code>cka-cp</code>:</p>\n<pre><code class=\"language-bash\">sudo kubeadm init --apiserver-advertise-address=10.110.0.11 --pod-network-cidr=10.244.0.0/16\n</code></pre>\n<p>Then set up <code>kubectl</code> for your user, as the output of <code>kubeadm init</code> says:</p>\n<pre><code class=\"language-bash\">mkdir -p $HOME/.kube\nsudo cp /etc/kubernetes/admin.conf $HOME/.kube/config\nsudo chown $(id -u):$(id -g) $HOME/.kube/config\n</code></pre>\n<h3>3. Install a network plugin</h3>\n<p>The nodes stay <code>NotReady</code> until there is one. This example uses Calico:</p>\n<pre><code class=\"language-bash\">kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/calico.yaml\n</code></pre>\n<h3>4. Join the worker</h3>\n<p>On <code>cka-cp</code>, print the join command:</p>\n<pre><code class=\"language-bash\">kubeadm token create --print-join-command\n</code></pre>\n<p>Run the command that it prints on <code>cka-w1</code>, with <code>sudo</code>.</p>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get nodes -o wide\nkubectl get pods -A\n</code></pre>\n<p>Both nodes must be <code>Ready</code>, and every Pod must be <code>Running</code>. This takes about one minute.</p>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/\" target=\"_blank\" rel=\"noopener\">Creating a cluster with kubeadm</a></li>\n<li><a href=\"https://kubernetes.io/docs/setup/production-environment/container-runtimes/\" target=\"_blank\" rel=\"noopener\">Container runtimes</a></li>\n</ul>"
+    },
+    {
+      "id": "kustomize-overlay",
+      "title": "Deploy an application with a Kustomize overlay",
+      "domain": "Cluster Architecture, Installation and Configuration",
+      "topics": [
+        "helm-and-kustomize"
+      ],
+      "minutes": 7,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The overlay builds the application for production",
+          "points": 4
+        },
+        {
+          "name": "The overlay uses the base, and the base did not change",
+          "points": 2
+        },
+        {
+          "name": "The application runs in production",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>cka-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh cka-cp\n</code></pre>\n<h3>Task</h3>\n<p>The directory <code>/opt/shop/base</code> on <code>cka-cp</code> has the Kustomize base of an\napplication. Create an overlay in <code>/opt/shop/overlays/production</code> that:</p>\n<ul>\n<li>uses the base, without changes to its files</li>\n<li>puts everything in the namespace <code>production</code>, which already exists</li>\n<li>runs 3 replicas of the Deployment <code>web</code></li>\n<li>uses the image <code>nginx:stable-alpine</code></li>\n</ul>\n<p>Then apply the overlay to the cluster.</p>",
+      "solution": "<p>An overlay is a directory with its own <code>kustomization.yaml</code>. It takes the base as a resource and says only what is different.</p>\n<h3>1. Look at the base</h3>\n<pre><code class=\"language-bash\">kubectl kustomize /opt/shop/base\n</code></pre>\n<p>It has the Deployment <code>web</code>, with 1 replica of <code>nginx:alpine</code>, and the Service <code>web</code>.</p>\n<h3>2. Write the overlay</h3>\n<pre><code class=\"language-bash\">mkdir -p /opt/shop/overlays/production\nvim /opt/shop/overlays/production/kustomization.yaml\n</code></pre>\n<pre><code class=\"language-yaml\">apiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\nnamespace: production\nresources:\n  - ../../base\nreplicas:\n  - name: web\n    count: 3\nimages:\n  - name: nginx\n    newTag: stable-alpine\n</code></pre>\n<p>The path of the base starts at the directory of the overlay. In <code>images</code>, <code>name</code> is the image in the base, without its tag.</p>\n<h3>3. Read the result, and apply it</h3>\n<pre><code class=\"language-bash\">kubectl kustomize /opt/shop/overlays/production\nkubectl apply -k /opt/shop/overlays/production\nkubectl rollout status deployment/web -n production\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>kubectl kustomize</code> only prints the result, and <code>kubectl apply -k</code> applies it. <code>kubectl diff -k</code> shows what would change.</li>\n<li>For any other field, use <code>patches</code> in the overlay.</li>\n<li><code>namespace</code> sets the namespace of each object, but does not create it.</li>\n</ul>"
+    },
+    {
+      "id": "service-account-access",
+      "title": "Give a ServiceAccount access to Deployments",
+      "domain": "Cluster Architecture, Installation and Configuration",
+      "topics": [
+        "access-control"
+      ],
+      "minutes": 6,
+      "points": 7,
+      "checks": [
+        {
+          "name": "The ServiceAccount deployer exists in ci",
+          "points": 1
+        },
+        {
+          "name": "It can read and update the Deployments in apps",
+          "points": 3
+        },
+        {
+          "name": "It has no other permission",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>cka-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh cka-cp\n</code></pre>\n<h3>Task</h3>\n<p>A pipeline in the namespace <code>ci</code> has to update the Deployments of the\nnamespace <code>apps</code>.</p>\n<ul>\n<li>Create the ServiceAccount <code>deployer</code> in the namespace <code>ci</code></li>\n<li>In the namespace <code>apps</code>, allow it to <code>get</code>, <code>list</code>, <code>watch</code>, <code>update</code> and <code>patch</code> Deployments</li>\n<li>Give it no other permission, and none in other namespaces</li>\n</ul>",
+      "solution": "<p>The access is for one namespace, so use a Role and a RoleBinding. Both go in <code>apps</code>, where the Deployments are. The ServiceAccount stays in <code>ci</code>.</p>\n<h3>1. Create the ServiceAccount</h3>\n<pre><code class=\"language-bash\">kubectl create serviceaccount deployer -n ci\n</code></pre>\n<h3>2. Create the Role</h3>\n<pre><code class=\"language-bash\">kubectl create role deployer -n apps --verb=get,list,watch,update,patch --resource=deployments.apps\n</code></pre>\n<h3>3. Bind the Role to the ServiceAccount</h3>\n<p><code>--serviceaccount</code> takes the namespace and the name:</p>\n<pre><code class=\"language-bash\">kubectl create rolebinding deployer -n apps --role=deployer --serviceaccount=ci:deployer\n</code></pre>\n<h3>4. Test it</h3>\n<pre><code class=\"language-bash\">kubectl auth can-i patch deployments -n apps --as=system:serviceaccount:ci:deployer\nkubectl auth can-i delete deployments -n apps --as=system:serviceaccount:ci:deployer\nkubectl auth can-i --list -n apps --as=system:serviceaccount:ci:deployer\n</code></pre>\n<p>The first answer is <code>yes</code> and the second is <code>no</code>.</p>\n<h3>Good to know</h3>\n<table>\n<thead>\n<tr>\n<th>Binding</th>\n<th>Role</th>\n<th>Where the access applies</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>RoleBinding</td>\n<td>Role</td>\n<td>The namespace of both</td>\n</tr>\n<tr>\n<td>RoleBinding</td>\n<td>ClusterRole</td>\n<td>Only the namespace of the RoleBinding</td>\n</tr>\n<tr>\n<td>ClusterRoleBinding</td>\n<td>ClusterRole</td>\n<td>Every namespace</td>\n</tr>\n</tbody>\n</table>"
     },
     {
       "id": "dns-repair",
