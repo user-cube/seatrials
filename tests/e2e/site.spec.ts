@@ -340,6 +340,19 @@ test('each page has its own address, title and shared image', async ({ page, req
   await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
 });
 
+test('an exam that is coming soon shows a card, but does not open', async ({ page, request }) => {
+  await page.goto('/');
+  for (const name of ['CKAD', 'CKS', 'CKNE']) {
+    const card = page.locator('.examcard.soon').filter({ has: page.getByText(name, { exact: true }) });
+    await expect(card).toContainText('Coming soon');
+    await expect(card.locator('a')).toHaveCount(0);
+  }
+  await expect(page.locator('a.examcard')).toHaveCount(3);
+  await page.goto('/ckad');
+  await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
+  expect(await (await request.get('/sitemap.xml')).text()).not.toMatch(/\/(ckad|cks|ckne)\b/);
+});
+
 test('an exam that is not complete says it is in beta', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('a.examcard', { hasText: 'KCSA' }).locator('.beta')).toHaveText('Beta');
