@@ -26,6 +26,9 @@
       "id": "cluster-upgrade",
       "title": "Upgrade a cluster with kubeadm",
       "domain": "Cluster Architecture, Installation and Configuration",
+      "topics": [
+        "cluster-upgrades"
+      ],
       "minutes": 25,
       "points": 10,
       "checks": [
@@ -53,6 +56,9 @@
       "id": "etcd-restore",
       "title": "Restore etcd from a snapshot",
       "domain": "Cluster Architecture, Installation and Configuration",
+      "topics": [
+        "backup-and-restore"
+      ],
       "minutes": 15,
       "points": 8,
       "checks": [
@@ -76,6 +82,10 @@
       "id": "kubeadm-install",
       "title": "Install a cluster with kubeadm",
       "domain": "Cluster Architecture, Installation and Configuration",
+      "topics": [
+        "prepare-the-nodes",
+        "clusters-with-kubeadm"
+      ],
       "minutes": 30,
       "points": 10,
       "checks": [
@@ -111,6 +121,10 @@
       "id": "dns-repair",
       "title": "Repair name resolution in the cluster",
       "domain": "Services and Networking",
+      "topics": [
+        "name-resolution",
+        "network-problems"
+      ],
       "minutes": 10,
       "points": 8,
       "checks": [
@@ -134,6 +148,9 @@
       "id": "network-policy",
       "title": "Let only the right Pods reach a database",
       "domain": "Services and Networking",
+      "topics": [
+        "network-policies"
+      ],
       "minutes": 10,
       "points": 8,
       "checks": [
@@ -153,6 +170,10 @@
       "id": "service-exposure",
       "title": "Expose an application with Services",
       "domain": "Services and Networking",
+      "topics": [
+        "services",
+        "network-problems"
+      ],
       "minutes": 10,
       "points": 8,
       "checks": [
@@ -172,6 +193,10 @@
       "id": "volume-claim",
       "title": "Give a Pod a persistent volume",
       "domain": "Storage",
+      "topics": [
+        "persistent-volume-claims",
+        "volumes-and-access-modes"
+      ],
       "minutes": 12,
       "points": 8,
       "checks": [
@@ -191,6 +216,9 @@
       "id": "api-server-down",
       "title": "Repair a control plane that does not work",
       "domain": "Troubleshooting",
+      "topics": [
+        "control-plane-problems"
+      ],
       "minutes": 15,
       "points": 8,
       "checks": [
@@ -214,6 +242,11 @@
       "id": "app-start",
       "title": "Repair applications that do not start",
       "domain": "Troubleshooting",
+      "topics": [
+        "resource-usage",
+        "container-logs",
+        "app-configuration"
+      ],
       "minutes": 10,
       "points": 10,
       "checks": [
@@ -241,6 +274,10 @@
       "id": "metrics-top",
       "title": "Find the Pod that uses the most CPU",
       "domain": "Troubleshooting",
+      "topics": [
+        "resource-usage",
+        "container-logs"
+      ],
       "minutes": 12,
       "points": 10,
       "checks": [
@@ -264,6 +301,9 @@
       "id": "node-not-ready",
       "title": "Repair a node that is NotReady",
       "domain": "Troubleshooting",
+      "topics": [
+        "node-problems"
+      ],
       "minutes": 10,
       "points": 8,
       "checks": [
@@ -287,6 +327,10 @@
       "id": "probe-failures",
       "title": "Repair the health checks of an application",
       "domain": "Troubleshooting",
+      "topics": [
+        "network-problems",
+        "self-healing"
+      ],
       "minutes": 10,
       "points": 9,
       "checks": [
@@ -306,6 +350,9 @@
       "id": "app-config",
       "title": "Give an application its configuration",
       "domain": "Workloads and Scheduling",
+      "topics": [
+        "app-configuration"
+      ],
       "minutes": 10,
       "points": 8,
       "checks": [
@@ -329,6 +376,9 @@
       "id": "pod-scheduling",
       "title": "Schedule Pods on a dedicated node",
       "domain": "Workloads and Scheduling",
+      "topics": [
+        "pod-scheduling"
+      ],
       "minutes": 10,
       "points": 8,
       "checks": [
@@ -348,6 +398,9 @@
       "id": "rollout-rollback",
       "title": "Roll back a broken update",
       "domain": "Workloads and Scheduling",
+      "topics": [
+        "rollouts-and-rollbacks"
+      ],
       "minutes": 8,
       "points": 8,
       "checks": [
