@@ -27,7 +27,7 @@ concepts:
       en: Changes the requests and limits of a Pod in place of the number of Pods. A Pod can also be resized while it runs.
       pt: Muda os requests e limits de um Pod em vez do número de Pods. Um Pod também pode mudar de tamanho enquanto corre.
 exam:
-  - en: kubectl autoscale deploy <name> --cpu-percent=50 --min=1 --max=5 creates an HPA.
-    pt: kubectl autoscale deploy <nome> --cpu-percent=50 --min=1 --max=5 cria um HPA.
+  - en: kubectl autoscale deploy <name> --cpu=50% --min=1 --max=5 creates an HPA.
+    pt: kubectl autoscale deploy <nome> --cpu=50% --min=1 --max=5 cria um HPA.
   - en: The HPA waits a few minutes before it scales down, so the number does not jump.
     pt: O HPA espera uns minutos antes de reduzir, para o número não saltar.
