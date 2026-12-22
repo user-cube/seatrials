@@ -402,7 +402,9 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await page.locator('#shown [data-go=node-not-ready]').click();
   await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
   await openPage(page, 'home');
-  await expect(page.locator('#stats b').first()).toContainText('2/12');
+  // The number of tasks comes from seatrials-lab, so it is read here and not written in the test.
+  const tasks = JSON.parse(readFileSync('public/exams/cka/lab.json', 'utf8')).tasks.length;
+  await expect(page.locator('#stats b').first()).toContainText(`2/${tasks}`);
   await page.goto('/');
   await expect(page.locator('a.examcard', { hasText: 'CKA' })).toContainText('2 tasks solved');
 });

@@ -252,12 +252,22 @@ practice:
   network-problems:
     - service-exposure
     - dns-repair
+    - probe-failures
+  resource-usage:
+    - metrics-top
+    - app-start
+  container-logs:
+    - app-start
+    - metrics-top
   rollouts-and-rollbacks:
     - rollout-rollback
   pod-scheduling:
     - pod-scheduling
   app-configuration:
     - app-config
+    - app-start
+  self-healing:
+    - probe-failures
   persistent-volume-claims:
     - volume-claim
   volumes-and-access-modes:
