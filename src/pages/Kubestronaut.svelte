@@ -1,5 +1,6 @@
 <script lang="ts">
   import Banner from '../components/Banner.svelte';
+  import Format from '../components/Format.svelte';
   import Helmet from '../components/Helmet.svelte';
   import { app, colour } from '../lib/app.svelte';
   import { BUNDLE, BUNDLES, golden, LATER, REQUIRED } from '../lib/titles';
@@ -49,7 +50,8 @@
             <tbody>
               {#each boxes as { exam, colour } (exam.id)}
                 <tr style:--c={colour}>
-                  <th scope="row"><a href={app.address('exam', exam.id)}>{exam.name}</a><small>{exam.questions ? app.t.compq(exam.questions) : app.t.compl}{exam.id === 'cks' ? app.t.compcks : ''}</small></th>
+                  <th scope="row"><a href={app.address('exam', exam.id)}>{exam.name}</a>
+                    <span class="how"><Format lab={exam.lab} />{#if exam.questions}<small>{app.t.compq(exam.questions)}</small>{:else if exam.id === 'cks'}<small>{app.t.compcks}</small>{/if}</span></th>
                   <td>{time(exam.minutes)}</td><td>{exam.pass}%</td><td>{app.t.price(exam.price)}</td>
                 </tr>
               {/each}
@@ -63,7 +65,7 @@
             <thead><tr>{#each app.t.compcols.filter((_, i) => i !== 2) as name (name)}<th scope="col">{name}</th>{/each}</tr></thead>
             <tbody>
               {#each golden as exam (exam.name)}
-                <tr><th scope="row"><a href={exam.link}>{exam.name}</a> <small>{exam.subject}{exam.handsOn ? app.t.comphands : ''}</small></th><td>{time(exam.minutes)}</td><td>{app.t.price(exam.price)}</td></tr>
+                <tr><th scope="row"><a href={exam.link}>{exam.name}</a> <small>{exam.subject}</small> <Format lab={exam.handsOn} /></th><td>{time(exam.minutes)}</td><td>{app.t.price(exam.price)}</td></tr>
               {/each}
             </tbody>
           </table>
