@@ -2,9 +2,11 @@
   import Banner from '../components/Banner.svelte';
   import Helmet from '../components/Helmet.svelte';
   import { app, colour } from '../lib/app.svelte';
-  import { golden, LATER, REQUIRED } from '../lib/titles';
+  import { BUNDLE, BUNDLE_SALE, BUNDLES, golden, LATER, REQUIRED } from '../lib/titles';
 
   const boxes = app.exams.map((exam, i) => ({ exam, colour: colour(i) })).filter(({ exam }) => REQUIRED.includes(exam.id));
+  const total = boxes.reduce((sum, { exam }) => sum + exam.price, 0);
+  const time = (minutes: number) => `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60}` : ''}`;
 </script>
 
 <div id="kubestronaut"><Banner title={app.t.kubeh} text={app.t.kubep} />
@@ -27,6 +29,28 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section id="compare"><h2>{app.t.comph}</h2>
+      <table class="compare">
+        <thead><tr>{#each app.t.compcols as name (name)}<th scope="col">{name}</th>{/each}</tr></thead>
+        <tbody>
+          {#each boxes as { exam, colour } (exam.id)}
+            <tr style:--c={colour}>
+              <th scope="row"><a href={app.address('exam', exam.id)}>{exam.name}</a><small>{exam.questions ? app.t.compq(exam.questions) : app.t.compl}{exam.id === 'cks' ? app.t.compcks : ''}</small></th>
+              <td>{time(exam.minutes)}</td><td>{exam.pass}%</td><td>{app.t.price(exam.price)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+      <h3>{app.t.buyh}</h3>
+      <div class="lasts prices">
+        <div><b>{app.t.price(total)}</b><p>{app.t.buyone}</p></div>
+        <div><b>{app.t.price(BUNDLE)}</b><p>{app.t.buyall}</p></div>
+        <div><b>{app.t.price(BUNDLE_SALE)}</b><p>{app.t.buysale}</p></div>
+      </div>
+      <p>{app.t.buytip}</p>
+      <p class="soft">{app.t.buynote} <a href={BUNDLES}>{app.t.buylink}</a></p>
     </section>
 
     <section><h2>{app.t.lasth}</h2>

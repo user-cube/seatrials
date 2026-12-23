@@ -4,6 +4,7 @@ title: Kubernetes and Cloud Native Security Associate
 questions: 60
 minutes: 90
 pass: 75
+price: 250
 domains:
   - id: O
     name: Overview of Cloud Native Security

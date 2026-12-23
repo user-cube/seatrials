@@ -5,6 +5,13 @@ export const REQUIRED = ['kcna', 'kcsa', 'cka', 'ckad', 'cks', 'ckne'];
 /** This one only counts from 15 February 2027. */
 export const LATER = 'ckne';
 
+// Prices in dollars, read on 23 December 2026 on the page of the bundles and on https://training.linuxfoundation.org/cyber-week-2026/
+export const BUNDLES = 'https://training.linuxfoundation.org/resources/kubestronaut-program/';
+/** The six exams of the Kubestronaut, bought together. */
+export const BUNDLE = 1995;
+/** The same bundle on Black Friday 2026. */
+export const BUNDLE_SALE = 998;
+
 // What the Golden Kubestronaut adds, and the subject of each one. The CNCF adds new ones over time.
 const cncf = 'https://www.cncf.io/training/certification/#';
 export const golden = [
