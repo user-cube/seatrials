@@ -3,6 +3,7 @@
   import { mount, tick, unmount, untrack } from 'svelte';
   import Banner from '../components/Banner.svelte';
   import CodeBlock from '../components/CodeBlock.svelte';
+  import OpenDocs from '../components/OpenDocs.svelte';
   import { LAB } from '../config';
   import { app } from '../lib/app.svelte';
   import { topicName } from '../lib/util';
@@ -87,7 +88,7 @@
             <div class="point"><h3><span class="n">1</span>{app.t.labneed}</h3><p>{app.t.labneedp}</p></div>
             <div class="point"><h3><span class="n">2</span>{app.t.labinstall}</h3><p>{app.t.labinstallp} <a href="https://brew.sh" target="_blank" rel="noopener">brew.sh</a></p><CodeBlock text={install} /><p>{app.t.labgo} <a href="https://lima-vm.io/docs/installation/" target="_blank" rel="noopener">Lima</a></p><CodeBlock text={go} /></div>
             <div class="point"><h3><span class="n">3</span>{app.t.labrun}</h3><p>{app.t.labrunp}</p><CodeBlock text={`seatrials start ${first.id}`} /></div>
-            <div class="point"><h3><span class="n">4</span>{app.t.labwork}</h3><p>{app.t.labworkp}</p><CodeBlock text="seatrials ssh lab-cp" /></div>
+            <div class="point"><h3><span class="n">4</span>{app.t.labwork}</h3><p>{app.t.labworkp}</p><CodeBlock text="seatrials ssh lab-cp" />{#if app.current.docs}<p>{app.t.labopen}</p><OpenDocs />{/if}</div>
             <div class="point"><h3><span class="n">5</span>{app.t.labcheck}</h3><p>{app.t.labcheckp}</p></div>
           </div>
           <div class="foot"><p class="sources-line"><a href={LAB}>{app.t.labrepo}</a></p>

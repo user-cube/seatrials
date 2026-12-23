@@ -450,6 +450,18 @@ test('the pages outside the exams have their own menu', async ({ page, request }
   await expect(menu.nth(1)).toHaveAttribute('aria-current', 'page');
 });
 
+test('each exam says what you can open, with the links', async ({ page }) => {
+  for (const [id, sites] of [['cka', ['Kubernetes', 'Kubernetes Blog', 'Helm', 'Gateway API']], ['ckad', ['Kubernetes', 'Kubernetes Blog', 'Helm']], ['ckne', ['Kubernetes', 'Kubernetes Blog', 'Cilium', 'Istio']]] as const) {
+    await page.goto(`/${id}-exam`);
+    await expect(page.locator('#open .opens b')).toHaveText([...sites]);
+  }
+  await page.goto('/cka-tasks');
+  await expect(page.locator('.opens a', { hasText: 'Helm' })).toHaveAttribute('href', 'https://helm.sh/docs/');
+  await page.goto('/kcna-exam');
+  await expect(page.locator('#open')).toContainText('closed-book');
+  await expect(page.locator('.opens')).toHaveCount(0);
+});
+
 test('each exam says if it has multiple choice or hands-on tasks', async ({ page }) => {
   await page.goto('/');
   for (const [id, format] of [['kcna', 'Multiple choice'], ['kcsa', 'Multiple choice'], ['cka', 'Hands-on'], ['ckad', 'Hands-on'], ['cks', 'Hands-on'], ['ckne', 'Hands-on']])
