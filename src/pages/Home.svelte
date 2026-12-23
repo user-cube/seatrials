@@ -2,6 +2,7 @@
   import LabProgress from '../components/LabProgress.svelte';
   import Ship from '../components/Ship.svelte';
   import Stage from '../components/Stage.svelte';
+  import Titles from '../components/Titles.svelte';
   import Track from '../components/Track.svelte';
   import Transfer from '../components/Transfer.svelte';
   import Wave from '../components/Wave.svelte';
@@ -26,7 +27,7 @@
 
 <div id="home">
   <div class="hero">
-    <div class="wrap pitch"><h1 id="ttl">{app.t.ttl(exam.name)}</h1><p>{app.t.intro}</p>
+    <div class="wrap pitch"><Titles /><h1 id="ttl">{app.t.ttl(exam.name)}</h1><p>{app.t.intro}</p>
       <div class="row" id="cta">
         {#if app.run}
           <button class="go" data-go="resume" onclick={() => app.resume()}>{app.t.cont} {app.nameOf(app.run.kind)}</button><span>{app.t.stopped(app.run.at + 1, app.run.ids.length)}</span>

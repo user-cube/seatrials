@@ -1,6 +1,6 @@
 // The state of the site and everything that changes it. Components read "app" and call its methods.
 import * as engine from './engine';
-import { pagesOf, planOf, stageOf } from './plan';
+import { isSitePage, pagesOf, planOf, stageOf } from './plan';
 import { emptyProgress, load, loadProgress, loadSettings, put } from './storage';
 import { TEXT } from './text';
 import type { Target } from './palette';
@@ -101,14 +101,15 @@ class App {
   setStudied(topic: string, done: boolean) { this.progress.studied[topic] = done; this.saveProgress(); }
   setStep(step: string, done: boolean) { this.progress.steps[step] = done; this.saveProgress(); }
 
-  // --- Addresses: ./ to choose an exam, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam. Hands-on exams have /cka-tasks in place of mocks and topics
+  // --- Addresses: ./ to choose an exam, /kubestronaut and /about, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam. Hands-on exams have /cka-tasks in place of mocks and topics
   /** The address of a page, of the open exam unless you name another. */
   address(page: Page, exam = this.exam?.id) {
-    const name = page === 'exams' ? '' : `${exam}${page === 'home' ? '' : '-' + page}`;
+    const name = page === 'exams' ? '' : isSitePage(page) ? page : `${exam}${page === 'home' ? '' : '-' + page}`;
     return PATHS ? name || './' : '#' + name;
   }
   #where(): { page: Page; exam?: string } {
     const name = PATHS ? location.pathname.split('/').pop()!.replace(/\.html$/, '') : location.hash.slice(1), [id, page = 'home'] = name.split('-');
+    if (isSitePage(name)) return { page: name };
     const exam = this.exams.find(e => e.id === id && !e.soon);
     return exam ? { exam: id, page: pagesOf(!!exam.lab).includes(page as Page) ? (page as Page) : 'home' } : { page: 'exams' };
   }
