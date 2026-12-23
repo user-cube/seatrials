@@ -2,10 +2,21 @@
   import Banner from '../components/Banner.svelte';
   import Helmet from '../components/Helmet.svelte';
   import { app, colour } from '../lib/app.svelte';
-  import { golden, LATER, REQUIRED } from '../lib/titles';
+  import { BUNDLE, BUNDLES, golden, LATER, REQUIRED } from '../lib/titles';
 
   const boxes = app.exams.map((exam, i) => ({ exam, colour: colour(i) })).filter(({ exam }) => REQUIRED.includes(exam.id));
+  const total = boxes.reduce((sum, { exam }) => sum + exam.price, 0), goldenTotal = golden.reduce((sum, exam) => sum + exam.price, total);
+  const time = (minutes: number) => `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60}` : ''}`;
 </script>
+
+{#snippet prices(title: string, alone: number, [bundle, sale]: number[])}
+  <h4>{title}</h4>
+  <dl class="prices">
+    <div><dt>{app.t.buyone}</dt><dd>{app.t.price(alone)}</dd></div>
+    <div><dt>{app.t.buyall}</dt><dd>{app.t.price(bundle)}</dd></div>
+    <div class="sale"><dt>{app.t.buysale}</dt><dd>{app.t.price(sale)}</dd></div>
+  </dl>
+{/snippet}
 
 <div id="kubestronaut"><Banner title={app.t.kubeh} text={app.t.kubep} />
   <div class="wrap page">
@@ -22,11 +33,45 @@
         <div class="title golden">
           <h2><Helmet /> Golden Kubestronaut</h2><p>{app.t.goldp}</p>
           <div class="stack">
-            {#each golden as [name, subject, link] (name)}<a class="box" href={link}><b>{name}</b><small>{subject}</small></a>{/each}
+            {#each golden as { name, subject, link } (name)}<a class="box" href={link}><b>{name}</b><small>{subject}</small></a>{/each}
             <span class="box base"><b>Kubestronaut</b></span>
           </div>
         </div>
       </div>
+    </section>
+
+    <section id="compare"><h2>{app.t.comph}</h2>
+      <div class="sides">
+        <div>
+          <h3><Helmet /> Kubestronaut</h3>
+          <table class="compare">
+            <thead><tr>{#each app.t.compcols as name (name)}<th scope="col">{name}</th>{/each}</tr></thead>
+            <tbody>
+              {#each boxes as { exam, colour } (exam.id)}
+                <tr style:--c={colour}>
+                  <th scope="row"><a href={app.address('exam', exam.id)}>{exam.name}</a><small>{exam.questions ? app.t.compq(exam.questions) : app.t.compl}{exam.id === 'cks' ? app.t.compcks : ''}</small></th>
+                  <td>{time(exam.minutes)}</td><td>{exam.pass}%</td><td>{app.t.price(exam.price)}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+          {@render prices(app.t.buyh, total, BUNDLE.kubestronaut)}
+        </div>
+        <div>
+          <h3><Helmet /> {app.t.goldadds}</h3>
+          <table class="compare gold">
+            <thead><tr>{#each app.t.compcols.filter((_, i) => i !== 2) as name (name)}<th scope="col">{name}</th>{/each}</tr></thead>
+            <tbody>
+              {#each golden as exam (exam.name)}
+                <tr><th scope="row"><a href={exam.link}>{exam.name}</a> <small>{exam.subject}{exam.handsOn ? app.t.comphands : ''}</small></th><td>{time(exam.minutes)}</td><td>{app.t.price(exam.price)}</td></tr>
+              {/each}
+            </tbody>
+          </table>
+          {@render prices(app.t.buygold(boxes.length + golden.length), goldenTotal, BUNDLE.golden)}
+        </div>
+      </div>
+      <p>{app.t.buytip}</p>
+      <p class="soft">{app.t.buynote} <a href={BUNDLES}>{app.t.buylink}</a></p>
     </section>
 
     <section><h2>{app.t.lasth}</h2>

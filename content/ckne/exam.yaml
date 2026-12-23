@@ -3,6 +3,7 @@ name: CKNE
 title: Certified Kubernetes Network Engineer
 minutes: 120
 pass: 67
+price: 445
 domains:
   - id: I
     name: Core Infrastructure and CNI

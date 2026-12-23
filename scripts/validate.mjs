@@ -13,6 +13,7 @@ for (const entry of index) {
   const exam = read(`exams/${entry.id}/exam.json`), fail = m => errors.push(`${entry.id}: ${m}`);
   if (!/^[a-z0-9]+$/.test(entry.id) || ['exams', 'kubestronaut', 'news', 'about', 'home', 'mocks', 'topics', 'tasks', 'notes', 'reference', 'exam'].includes(entry.id)) fail('id must be lowercase letters and digits, and not a page name');
   for (const k of ['id', 'name', 'title']) if (exam[k] !== entry[k]) fail(`"${k}" differs between index.yaml and exam.yaml`);
+  if (!(exam.price > 0)) fail('"price" must be the price in dollars of the exam alone');
   const mocks = Object.keys(exam.text.en.mocks).filter(m => m !== 'mix' && m !== 'all');
   if (exam.domains.reduce((n, d) => n + d.weight, 0) !== 100) fail('domain weights must add up to 100');
   // A hands-on exam in alpha can start with only its topics. What it has is still checked.
@@ -32,6 +33,7 @@ for (const entry of index) {
   for (const l of LANGS) {
     const t = exam.text[l] || {};
     for (const [k, v] of Object.entries(exam.text.en)) if (!t[k] || (Array.isArray(v) && v.length !== t[k].length)) fail(`text.${l}.${k} is missing or has a different length`);
+    if (!t.facts?.some(([value]) => /\$|USD/.test(value) && value.replace(/\D/g, '') === String(exam.price))) fail(`text.${l}.facts must show the price in exam.yaml, $${exam.price}`);
     for (const [name, url] of t.courses || []) if (!text(name) || !/^https:/.test(url)) fail(`text.${l}.courses needs a name and an https address`);
   }
   for (const topic of exam.domains.flatMap(d => d.topics)) if (!exam.study?.[topic]?.length || exam.study[topic].some(([title, url]) => !text(title) || !/^https:/.test(url))) fail(`study.${topic} needs at least one official page, with a title and an https address`);

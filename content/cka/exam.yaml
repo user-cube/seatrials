@@ -3,6 +3,7 @@ name: CKA
 title: Certified Kubernetes Administrator
 minutes: 120
 pass: 66
+price: 445
 domains:
   - id: A
     name: Cluster Architecture, Installation and Configuration

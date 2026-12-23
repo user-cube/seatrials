@@ -85,6 +85,7 @@ export function build(root = CONTENT, out = SITE) {
     const { exam, notes, reference, questions, lab } = readExam(root, id);
     files.push([`${id}/exam.json`, exam], [`${id}/notes.json`, notes], [`${id}/reference.json`, reference]);
     for (const [file, list] of Object.entries(questions)) files.push([`${id}/${file}.json`, list]);
+    for (const k of ['questions', 'minutes', 'pass', 'price']) if (k in exam) entry[k] = exam[k]; // to compare the exams
     if (handsOn) entry.tasks = lab ? JSON.parse(readFileSync(lab, 'utf8')).tasks.length : 0;
     if (lab) copies.push([lab, `${id}/lab.json`]);
     else if (handsOn) files.push([`${id}/lab.json`, { domains: [], tasks: [] }]);

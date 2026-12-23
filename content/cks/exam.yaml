@@ -3,6 +3,7 @@ name: CKS
 title: Certified Kubernetes Security Specialist
 minutes: 120
 pass: 67
+price: 445
 domains:
   - id: S
     name: Cluster Setup

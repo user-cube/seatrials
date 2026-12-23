@@ -3,6 +3,7 @@ name: CKAD
 title: Certified Kubernetes Application Developer
 minutes: 120
 pass: 66
+price: 445
 domains:
   - id: D
     name: Application Design and Build
