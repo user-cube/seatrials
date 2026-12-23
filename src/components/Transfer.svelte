@@ -1,12 +1,12 @@
 <script lang="ts">
-  // Export and import of the progress in the open exam.
+  // Export, import and delete the progress in the open exam.
   import { app } from '../lib/app.svelte';
   import { saveFile } from '../lib/files';
   import { exportText, type Saved } from '../lib/transfer';
   import { isoDay } from '../lib/util';
   import ImportDialog from './ImportDialog.svelte';
 
-  let status = $state(''), importing = $state(false), before = $state.raw<Saved | null>(null);
+  let status = $state(''), importing = $state(false), sure = $state(false), before = $state.raw<Saved | null>(null);
   const text = () => exportText(app.current, app.saved);
   const say = (message: string, undo: Saved | null = null) => { status = message; before = undo; };
 
@@ -17,12 +17,13 @@
     try { await navigator.clipboard.writeText(text()); say(app.t.copied); } catch { say(app.t.nocopy); }
   }
   function replace(saved: Saved) { const old = app.saved; app.restore(saved); say(app.t.imported, old); }
+  function wipe() { const old = app.saved; sure = false; app.wipe(); say(app.t.wiped, old); }
   function undo() { if (before) { app.restore(before); say(app.t.undone); } }
 </script>
 
 <section>
   <h2>{app.t.datah}</h2><p>{app.t.datap}</p>
-  <div class="row"><button id="export" onclick={toFile}>{app.t.exportb}</button><button id="copy" onclick={toClipboard}>{app.t.copyb}</button><button id="import" onclick={() => (importing = true)}>{app.t.importb}</button></div>
+  <div class="row"><button id="export" onclick={toFile}>{app.t.exportb}</button><button id="copy" onclick={toClipboard}>{app.t.copyb}</button><button id="import" onclick={() => (importing = true)}>{app.t.importb}</button><button id="wipe" onclick={() => (sure = !sure)} aria-expanded={sure}>{app.t.wipe}</button>{#if sure}<button id="wipe2" class="danger" onclick={wipe}>{app.t.wipe2}</button>{/if}</div>
   <div class="row" id="datamsg"><p id="dataok" role="status">{status}</p>{#if before}<button id="undo" onclick={undo}>{app.t.undo}</button>{/if}</div>
 </section>
 {#if importing}<ImportDialog onimport={replace} onclose={() => (importing = false)} />{/if}

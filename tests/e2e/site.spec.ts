@@ -7,7 +7,7 @@ for (const file of ['fundamentals', 'orchestration', 'delivery', 'architecture']
   for (const q of JSON.parse(readFileSync(`public/exams/kcna/${file}.json`, 'utf8'))) right.set(q.question, q.correct);
 
 async function letter(page: Page, correct = true) {
-  const answer = right.get((await page.locator('#q').textContent())!)!, options = await page.locator('#opts span').allTextContents();
+  const answer = right.get((await page.locator('#q').textContent())!)!, options = await page.locator('#opts button > span').allTextContents();
   return 'abcd'[options.findIndex(o => (o === answer) === correct)];
 }
 
@@ -319,6 +319,35 @@ test('the menu fits on small phones, and More opens the other pages', async ({ p
   await expect(page.locator('#more-open')).toHaveClass(/here/);
 });
 
+test('deleting the progress asks first, and can be undone', async ({ page }) => {
+  await page.goto('/cka');
+  await page.getByLabel('I have studied').check();
+  await page.locator('#plan input').first().check();
+  await expect(page.locator('#stats b').first()).toContainText('1/');
+  await page.getByRole('button', { name: 'Delete progress' }).click();
+  await expect(page.locator('#stats b').first()).toContainText('1/');
+  await page.locator('#wipe2').click();
+  await expect(page.locator('#prog0')).toBeVisible();
+  await expect(page.locator('#dataok')).toHaveText('Your progress in this exam was deleted.');
+  await page.locator('#undo').click();
+  await expect(page.locator('#stats b').first()).toContainText('1/');
+  await page.goto('/about');
+  await expect(page.locator('#legal')).toContainText('trademarks of The Linux Foundation');
+});
+
+test('every page leads to the pages of the site, and the phone menu has no empty places', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  for (const address of ['/kcna', '/cka', '/ckad', '/cks', '/news']) {
+    await page.goto(address);
+    await expect(page.locator('#foot nav a').first()).toHaveText('Exams');
+    const gap = await page.locator('#nav-main').evaluate(nav => innerWidth - Math.max(...[...nav.children].map(x => x.getBoundingClientRect().right)));
+    expect(gap, address).toBeLessThan(10);
+  }
+  await page.goto('/kcna-notes');
+  await page.locator('#foot').getByRole('link', { name: 'Kubestronaut' }).click();
+  await expect(page).toHaveURL(/\/kubestronaut$/);
+});
+
 test('each page has its own address, title and shared image', async ({ page, request }) => {
   const html = async (address: string) => (await request.get(address)).text();
   expect(await html('/kcna-mocks')).toContain('<title>KCNA: Mock exams · Sea Trials</title>');
@@ -409,8 +438,8 @@ test('the pages outside the exams have their own menu', async ({ page, request }
   await menu.nth(3).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { name: 'Why I built this' })).toBeVisible();
-  await expect(page.locator('.route li b')).toHaveText(['KCNA', 'CKA', 'CKAD', 'KCSA', 'CKS', 'CKNE']);
-  await expect(page.locator('.route .now')).toHaveCount(1);
+  await expect(page.locator('.voyage li b')).toHaveText(['KCNA', 'CKA', 'CKAD', 'KCSA', 'CKS', 'CKNE']);
+  await expect(page.locator('.voyage .now')).toContainText('Studying now');
   expect(await (await request.get('/about')).text()).toContain('<title>Why I built this · Sea Trials</title>');
 
   // An open exam has its own menu, and leaving it brings this one back.
@@ -457,7 +486,7 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   // The first entry says how to start, and each task is in the index.
   await openPage(page, 'tasks');
   await expect(page).toHaveURL(/\/cka-tasks$/);
-  await expect(page).toHaveTitle('CKA: Hands-on lab · Sea Trials');
+  await expect(page).toHaveTitle('CKA: Hands-on tasks · Sea Trials');
   await expect(page.locator('#shown .note h2')).toHaveText('How to start');
   // It suggests the first task of the index that is not solved yet.
   await expect(page.locator('#shown [data-next]')).toHaveAttribute('data-next', 'cluster-upgrade');
@@ -500,16 +529,17 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
 for (const [id, name, topics, domains, pass] of [['ckad', 'CKAD', 23, 5, '66%'], ['cks', 'CKS', 26, 6, '67%'], ['ckne', 'CKNE', 22, 5, '67%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
   await page.goto('/' + id);
   await expect(page.locator('#switch .maturity')).toHaveText('Alpha');
-  await openPage(page, 'notes');
-  await expect(page.locator('#picker [data-go]')).toHaveCount(topics);
   await openPage(page, 'exam');
   await expect(page.locator('#dom h3')).toHaveCount(domains);
+  await page.goto(`/${id}-notes`);
+  await expect(page.locator('#picker [data-go]')).toHaveCount(topics);
+  await openPage(page, 'exam');
   await expect(page.locator('#facts')).toContainText(pass);
 });
 
 test('a hands-on exam at an early stage has its topics, and says what is still to come', async ({ page }) => {
   await page.goto('/');
-  const card = page.locator('a.examcard', { hasText: 'CKS' });
+  const card = page.locator('a.examcard[href$=cks]');
   await expect(card.locator('.maturity')).toHaveText('Alpha');
   await expect(card).toContainText('Tasks come later');
   await card.click();
@@ -521,7 +551,10 @@ test('a hands-on exam at an early stage has its topics, and says what is still t
   await page.locator('#studied-cis-benchmarks').check();
   await expect(page.locator('#stats b')).toHaveText(['1/26']);
   await expect(page.locator('#study')).toContainText('CIS benchmarks');
-  await openPage(page, 'tasks');
+  // The menu has no empty pages. Their addresses still work, and say what is to come.
+  await expect(page.locator('#nav-main a')).toHaveText(['Home', 'Exam']);
+  await expect(page.locator('#study [data-go]')).toHaveCount(0);
+  await page.goto('/cks-tasks');
   await expect(page.locator('#shown h2')).toHaveText('No tasks yet');
   await expect(page.locator('#picker button')).toHaveCount(0);
   await page.getByRole('button', { name: 'See the topics' }).click();
@@ -529,7 +562,7 @@ test('a hands-on exam at an early stage has its topics, and says what is still t
   await page.locator('#picker [data-go=audit-logs]').click();
   await expect(page.locator('#shown .lead')).toContainText('Nobody has written the notes');
   await expect(page.locator('#shown .sources a')).toHaveText(['Auditing']);
-  await openPage(page, 'reference');
+  await page.goto('/cks-reference');
   await expect(page.locator('#noreference')).toContainText('still to come');
   await openPage(page, 'exam');
   await expect(page.locator('#dom h3')).toHaveCount(6);
@@ -543,7 +576,7 @@ test('a hands-on exam at an early stage has its topics, and says what is still t
 test('the CKAD has the tasks that it shares with the CKA, in its own domains', async ({ page }) => {
   await page.goto('/');
   const card = page.locator('a.examcard', { hasText: 'CKAD' });
-  await expect(card).toContainText('Hands-on tasks on a real cluster');
+  await expect(card).toContainText(/\d+ hands-on tasks on a real cluster/);
   await card.click();
   await expect(page.locator('#maturitynote')).toContainText('the first tasks');
   await openPage(page, 'tasks');
@@ -553,8 +586,7 @@ test('the CKAD has the tasks that it shares with the CKA, in its own domains', a
   await expect(page.locator('#shown .domain')).toHaveText('Services and Networking');
   await page.locator('#picker [data-t=app-start]').click();
   await expect(page.locator('#shown .domain')).toHaveText('Application Observability and Maintenance');
-  await openPage(page, 'reference');
-  await expect(page.locator('#noreference')).toContainText('still to come');
+  await expect(page.locator('#nav-main a')).toHaveText(['Home', 'Tasks', 'Exam']);
 });
 
 // The preview server shows the app for unknown addresses. Cloudflare Pages and GitHub Pages show this file.

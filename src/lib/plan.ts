@@ -1,10 +1,15 @@
-import type { Exam, Page, Progress, SitePage, Stage, Task } from './types';
+import type { Exam, Notes, Page, Progress, Reference, SitePage, Stage, Task } from './types';
 import { parseDay, today } from './util';
 
-/** The pages of an exam, in the order of the menu. */
+/** The pages outside the exams, in the order of the menu. */
 export const SITE_PAGES: SitePage[] = ['exams', 'kubestronaut', 'news', 'about'];
 export const isSitePage = (page: string): page is SitePage => (SITE_PAGES as string[]).includes(page);
+/** The pages of an exam, in the order of the menu. Each one has an address, also while it is empty. */
 export const pagesOf = (handsOn: boolean): Page[] => (handsOn ? ['home', 'tasks', 'notes', 'reference', 'exam'] : ['home', 'mocks', 'topics', 'notes', 'reference', 'exam']);
+
+/** The pages of an exam that have something to show. An exam at an early stage can have no tasks, notes or reference yet. */
+export const menuOf = (exam: Exam, notes: Notes, ref: Reference): Page[] => pagesOf(!!exam.tasks).filter(page =>
+  page === 'tasks' ? exam.tasks!.length : page === 'notes' ? Object.keys(notes).length : page === 'reference' ? exam.text.en.conf.length + ref.failures.length + ref.commands.length + ref.numbers.length + exam.labs.length : true);
 
 /** The tasks of a hands-on exam as a plan, in the order of the Tasks page: by domain, as the exam lists them. */
 export const planOf = (exam: Exam): Task[] => exam.domains.flatMap(d => (exam.tasks ?? []).filter(t => t.domain === d.name));

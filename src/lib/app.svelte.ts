@@ -1,6 +1,6 @@
 // The state of the site and everything that changes it. Components read "app" and call its methods.
 import * as engine from './engine';
-import { isSitePage, pagesOf, planOf, stageOf } from './plan';
+import { isSitePage, menuOf, pagesOf, planOf, stageOf } from './plan';
 import { emptyProgress, load, loadProgress, loadSettings, put } from './storage';
 import { TEXT } from './text';
 import type { Target } from './palette';
@@ -62,6 +62,8 @@ class App {
   /** The tasks of a hands-on exam, and the same as a plan. */
   tasks = $derived(this.exam?.tasks ?? []);
   plan = $derived(this.exam ? planOf(this.exam) : []);
+  /** The pages of the open exam that have something to show. */
+  menu = $derived(this.exam && this.notes && this.reference ? menuOf(this.exam, this.notes, this.reference) : []);
   /** The first task not solved yet, or the first one when all are. */
   nextTask = $derived(this.plan.find(t => !this.progress.steps[t.id]) ?? this.plan[0]);
   /** True in a hands-on exam that has no tasks yet. There is then nothing to solve, only topics to study. */
@@ -200,7 +202,7 @@ class App {
   // --- Moving and deleting progress
   get saved(): Saved { return { progress: $state.snapshot(this.progress), run: $state.snapshot(this.run) }; }
   restore({ progress, run }: Saved) { this.progress = progress; this.run = run; this.saveProgress(); this.saveRun(); }
-  wipe() { this.restore({ progress: emptyProgress(), run: null }); this.go('home'); }
+  wipe() { this.restore({ progress: emptyProgress(), run: null }); }
 }
 
 export const app = new App();
