@@ -4,6 +4,24 @@ title: Certified Kubernetes Security Specialist
 minutes: 120
 pass: 67
 price: 445
+# What the browser of the exam can open, from https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed
+docs:
+  - - Kubernetes
+    - https://kubernetes.io/docs/
+  - - Kubernetes Blog
+    - https://kubernetes.io/blog/
+  - - Falco
+    - https://falco.org/docs/
+  - - bom
+    - https://kubernetes-sigs.github.io/bom/cli-reference/
+  - - etcd
+    - https://etcd.io/docs/
+  - - ingress-nginx
+    - https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/
+  - - Cilium
+    - https://docs.cilium.io/en/stable/
+  - - Istio
+    - https://istio.io/latest/docs/
 domains:
   - id: S
     name: Cluster Setup

@@ -39,6 +39,8 @@ export interface Exam {
   domains: Domain[]; labs: string[];
   /** Official pages to study each topic from. */
   study: Record<string, [title: string, url: string][]>;
+  /** Hands-on exams only: the sites that the browser of the real exam can open. */
+  docs?: [name: string, url: string][];
   /** Hands-on exams only: the tasks, from lab.json, and the ones that practice each topic. */
   tasks?: Task[]; practice?: Record<string, string[]>;
   text: { en: ExamText } & Record<string, ExamText>;
