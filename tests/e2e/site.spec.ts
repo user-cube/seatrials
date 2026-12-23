@@ -422,7 +422,8 @@ test('the pages outside the exams have their own menu', async ({ page, request }
   await expect(page.locator('.golden a.box b')).toHaveText(['PCA', 'ICA', 'CCA', 'CAPA', 'CGOA', 'CBA', 'OTCA', 'KCA', 'CNPA', 'CNPE', 'LFCS']);
 
   await expect(page.locator('.compare tbody tr')).toHaveCount(17);
-  await expect(page.locator('.compare tbody tr').first()).toHaveText(/KCNA.*60 questions.*1 h 30.*75%.*\$250/);
+  await expect(page.locator('.compare tbody tr').first()).toHaveText(/KCNA.*Multiple choice.*60 questions.*1 h 30.*75%.*\$250/s);
+  await expect(page.locator('.compare .format', { hasText: 'Hands-on' })).toHaveCount(7);
   await expect(page.locator('.prices dd')).toHaveText(['$2280', '$1995', '$998', '$5420', '$4595', '$2298']);
 
   for (const name of ['How long it lasts', 'How you get it', 'What you get']) await expect(page.getByRole('heading', { name })).toBeVisible();
@@ -447,6 +448,16 @@ test('the pages outside the exams have their own menu', async ({ page, request }
   await expect(menu.first()).toHaveText('Home');
   await page.locator('.counts a').first().click();
   await expect(menu.nth(1)).toHaveAttribute('aria-current', 'page');
+});
+
+test('each exam says if it has multiple choice or hands-on tasks', async ({ page }) => {
+  await page.goto('/');
+  for (const [id, format] of [['kcna', 'Multiple choice'], ['kcsa', 'Multiple choice'], ['cka', 'Hands-on'], ['ckad', 'Hands-on'], ['cks', 'Hands-on'], ['ckne', 'Hands-on']])
+    await expect(page.locator(`a.examcard[href$=${id}] .format`)).toHaveText(format);
+  await page.goto('/kcna');
+  await expect(page.locator('.hero .format')).toHaveText('Multiple choice');
+  await page.goto('/cks');
+  await expect(page.locator('.hero .format')).toHaveText('Hands-on');
 });
 
 test('an exam says which titles it counts for', async ({ page }) => {
@@ -576,7 +587,7 @@ test('a hands-on exam at an early stage has its topics, and says what is still t
 test('the CKAD has the tasks that it shares with the CKA, in its own domains', async ({ page }) => {
   await page.goto('/');
   const card = page.locator('a.examcard', { hasText: 'CKAD' });
-  await expect(card).toContainText(/\d+ hands-on tasks on a real cluster/);
+  await expect(card).toContainText(/Hands-on.*\d+ tasks on a real cluster/s);
   await card.click();
   await expect(page.locator('#maturitynote')).toContainText('the first tasks');
   await openPage(page, 'tasks');

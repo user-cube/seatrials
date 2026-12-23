@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Format from '../components/Format.svelte';
   import LabProgress from '../components/LabProgress.svelte';
   import Ship from '../components/Ship.svelte';
   import Stage from '../components/Stage.svelte';
@@ -27,7 +28,7 @@
 
 <div id="home">
   <div class="hero">
-    <div class="wrap pitch"><Titles /><h1 id="ttl">{app.t.ttl(exam.name)}</h1><p>{app.t.intro}</p>
+    <div class="wrap pitch"><div class="labels"><Format lab={!!exam.tasks} /><Titles /></div><h1 id="ttl">{app.t.ttl(exam.name)}</h1><p>{app.t.intro}</p>
       <div class="row" id="cta">
         {#if app.run}
           <button class="go" data-go="resume" onclick={() => app.resume()}>{app.t.cont} {app.nameOf(app.run.kind)}</button><span>{app.t.stopped(app.run.at + 1, app.run.ids.length)}</span>
