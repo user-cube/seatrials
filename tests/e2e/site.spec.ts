@@ -14,7 +14,7 @@ async function letter(page: Page, correct = true) {
 /** Opens a page from the menu. On phones some pages are under "More", at the bottom. */
 async function openPage(page: Page, to: string) {
   const link = page.locator(`#nav-main [data-p=${to}]`);
-  await page.locator('#nav-main').waitFor();
+  await page.locator('#nav-main:not(.site)').waitFor();
   if (await link.isVisible()) return link.click();
   await page.locator('#more-open').click();
   await page.locator(`#more [data-p=${to}]`).click();
@@ -358,6 +358,40 @@ test.describe('an exam that is coming soon', () => {
     await page.goto('/later');
     await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
   });
+});
+
+test('the pages outside the exams have their own menu', async ({ page, request }) => {
+  await page.goto('/');
+  const menu = page.locator('#nav-main a');
+  await expect(menu).toHaveText(['Exams', 'Kubestronaut', 'About']);
+
+  await page.getByRole('link', { name: 'The path to Kubestronaut' }).click();
+  await expect(page).toHaveURL(/\/kubestronaut$/);
+  await expect(page).toHaveTitle('The path to Kubestronaut · Sea Trials');
+  await expect(page.locator('.title:not(.golden) a.box b')).toHaveText(['KCNA', 'KCSA', 'CKA', 'CKAD', 'CKS', 'CKNE']);
+  await expect(page.locator('.golden a.box b')).toHaveText(['PCA', 'ICA', 'CCA', 'CAPA', 'CGOA', 'CBA', 'OTCA', 'KCA', 'CNPA', 'CNPE', 'LFCS']);
+
+  for (const name of ['How long it lasts', 'How you get it', 'What you get']) await expect(page.getByRole('heading', { name })).toBeVisible();
+
+  await menu.nth(2).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole('heading', { name: 'Why I built this' })).toBeVisible();
+  await expect(page.locator('.route li')).toHaveCount(3);
+  expect(await (await request.get('/about')).text()).toContain('<title>Why I built this · Sea Trials</title>');
+
+  // An open exam has its own menu, and leaving it brings this one back.
+  await page.goto('/kcna');
+  await expect(menu.first()).toHaveText('Home');
+  await page.locator('.counts a').first().click();
+  await expect(menu.nth(1)).toHaveAttribute('aria-current', 'page');
+});
+
+test('an exam says which titles it counts for', async ({ page }) => {
+  await page.goto('/kcna');
+  await expect(page.locator('.counts .pill')).toHaveText(['Kubestronaut', 'Golden Kubestronaut']);
+  await expect(page.locator('.counts')).not.toContainText('2027');
+  await page.goto('/ckne');
+  await expect(page.locator('.counts')).toContainText('from 15 Feb 2027');
 });
 
 test('an exam that is not complete says how far it is', async ({ page }) => {

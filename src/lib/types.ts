@@ -1,7 +1,9 @@
 import type { InterfaceText, TEXT } from './text';
 
 export type Lang = keyof typeof TEXT;
-export type Page = 'exams' | 'home' | 'mocks' | 'topics' | 'notes' | 'reference' | 'exam' | 'tasks';
+/** The pages of the site itself, outside any exam. */
+export type SitePage = 'exams' | 'kubestronaut' | 'about';
+export type Page = SitePage | 'home' | 'mocks' | 'topics' | 'notes' | 'reference' | 'exam' | 'tasks';
 
 export type Maturity = 'alpha' | 'beta';
 

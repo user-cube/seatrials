@@ -1,6 +1,6 @@
 <script lang="ts">
   import Banner from '../components/Banner.svelte';
-  import { REPO } from '../config';
+  import Helmet from '../components/Helmet.svelte';
   import { app, colour } from '../lib/app.svelte';
   import { lastNew } from '../lib/engine';
   import { loadProgress } from '../lib/storage';
@@ -12,7 +12,9 @@
   });
 </script>
 
-<div id="exams"><Banner title={app.t.exams} text={app.t.examsp} />
+<div id="exams"><Banner title={app.t.exams} text={app.t.examsp}>
+    <a class="topath" href={app.address('kubestronaut')}><Helmet /> {app.t.kubeh}</a>
+  </Banner>
   <div class="wrap page">
     <section>
       <div id="examlist">
@@ -29,6 +31,5 @@
         {/each}
       </div>
     </section>
-    <section><h2>{app.t.more}</h2><p>{app.t.morep}</p>{#if REPO}<p><a href="{REPO}/blob/HEAD/CONTRIBUTING.md">{app.t.morelink}</a></p>{/if}</section>
   </div>
 </div>

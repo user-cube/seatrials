@@ -15,6 +15,8 @@ Free, open source practice for the KCNA, KCSA and CKA certifications: mock exams
 
 Sea trials are the tests a ship goes through after it is built and before it enters service. This site does the same for what you know, before the exam. It is for testing and reviewing, not for learning a subject from zero: each topic links to the official pages for that.
 
+I built it to test myself while I study for [Kubestronaut](https://www.cncf.io/training/kubestronaut/), the title that the CNCF gives to people who hold all its Kubernetes certifications. It helped me pass the KCNA, and I complete the other exams as I get to them.
+
 ## Exams
 
 | Exam | How you practise | Status |

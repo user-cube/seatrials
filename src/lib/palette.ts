@@ -1,7 +1,7 @@
 // The quick search (⌘K / Ctrl+K): everything you can open, and the search over it. Nothing here touches the page.
 import { finder } from './find';
 import { pagesOf } from './plan';
-import type { ByLang, Exam, Notes, Page, Reference, Text } from './types';
+import type { ByLang, Exam, Notes, Page, Reference, SitePage, Text } from './types';
 import { topicName } from './util';
 
 /** Where an entry leads: a page, maybe one part of it (a topic, a section) and one item in it, or a mock or practice to start. */
@@ -9,7 +9,7 @@ export type Target = { page: Page; part?: string; item?: string } | { begin: str
 export type Group = 'page' | 'mock' | 'task' | 'practice' | 'topic' | 'concept' | 'ref';
 export interface Entry { group: Group; title: string; text: string; to: Target }
 
-const NAMES: Record<Exclude<Page, 'exams'>, keyof Text> = { home: 'nhome', mocks: 'nmocks', topics: 'ntopics', tasks: 'ntasks', notes: 'nnotes', reference: 'nreference', exam: 'nexam' };
+const NAMES: Record<Exclude<Page, SitePage>, keyof Text> = { home: 'nhome', mocks: 'nmocks', topics: 'ntopics', tasks: 'ntasks', notes: 'nnotes', reference: 'nreference', exam: 'nexam' };
 
 /** Every entry, in the order they are shown when nothing is typed. */
 export function entries(exam: Exam, t: Text, notes: Notes, ref: Reference, say: (x: ByLang) => string): Entry[] {
