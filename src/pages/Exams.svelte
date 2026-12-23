@@ -22,7 +22,7 @@
           {:else}
             <a class="examcard" href={app.address('home', exam.id)} style:--c={colour}>
               <span class="lid">{exam.name}</span><b>{exam.title}</b>{#if exam.maturity}<span class="maturity">{app.t[exam.maturity]}</span>{/if}
-              <span>{#if exam.lab}{solved ? app.t.labline(solved) : exam.maturity === 'alpha' ? app.t.labearly : app.t.labcard}{:else}{answered ? app.t.examline(answered, right) : app.t.notyet}{#if last}<br>{app.t.lastmock(pct(last.right, last.of))}{/if}{/if}</span>
+              <span>{#if exam.lab}{solved ? app.t.labline(solved) : exam.tasks ? app.t.labcard : app.t.labearly}{:else}{answered ? app.t.examline(answered, right) : app.t.notyet}{#if last}<br>{app.t.lastmock(pct(last.right, last.of))}{/if}{/if}</span>
               <span class="act">{app.t.openexam}</span>
             </a>
           {/if}

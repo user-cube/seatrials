@@ -1,0 +1,351 @@
+{
+  "domains": [
+    {
+      "name": "Application Design and Build",
+      "weight": 20
+    },
+    {
+      "name": "Application Deployment",
+      "weight": 20
+    },
+    {
+      "name": "Application Observability and Maintenance",
+      "weight": 15
+    },
+    {
+      "name": "Application Environment, Configuration and Security",
+      "weight": 25
+    },
+    {
+      "name": "Services and Networking",
+      "weight": 20
+    }
+  ],
+  "tasks": [
+    {
+      "id": "volume-claim",
+      "title": "Give a Pod a persistent volume",
+      "domain": "Application Design and Build",
+      "topics": [
+        "persistent-and-ephemeral-volumes"
+      ],
+      "minutes": 12,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The claim site is Bound to site-pv",
+          "points": 4
+        },
+        {
+          "name": "The Pod site serves the page from the volume",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The PersistentVolume <code>site-pv</code> keeps the files of a website, in the folder\n<code>/srv/site</code> of <code>lab-w1</code>. The PersistentVolumeClaim <code>site</code> in the\nnamespace <code>web</code> should use it, but it is <code>Pending</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The PersistentVolumeClaim <code>site</code> in <code>web</code> is <code>Bound</code> to <code>site-pv</code></li>\n<li>A Pod called <code>site</code> in <code>web</code>, with the image <code>nginx:alpine</code>, mounts the claim at <code>/usr/share/nginx/html</code></li>\n<li>The Pod <code>site</code> serves the page that is already in the volume</li>\n<li>Do not change <code>site-pv</code>, and do not delete the files in <code>/srv/site</code></li>\n</ul>",
+      "solution": "<p>A claim binds to a volume only if three things match: the class, the access modes and the size. The claim <code>site</code> gets all three wrong.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Compare the volume and the claim</h3>\n<pre><code class=\"language-bash\">kubectl get pv site-pv\nkubectl get pvc site -n web -o yaml\nkubectl describe pvc site -n web\n</code></pre>\n<table>\n<thead>\n<tr>\n<th></th>\n<th><code>site-pv</code></th>\n<th><code>site</code></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Class</td>\n<td><code>manual</code></td>\n<td><code>fast</code></td>\n</tr>\n<tr>\n<td>Access modes</td>\n<td><code>ReadWriteOnce</code></td>\n<td><code>ReadWriteMany</code></td>\n</tr>\n<tr>\n<td>Size</td>\n<td><code>1Gi</code></td>\n<td>asks for <code>2Gi</code></td>\n</tr>\n</tbody>\n</table>\n<p>There is no StorageClass <code>fast</code> either, so nothing creates a new volume.</p>\n<h3>2. Create the claim again</h3>\n<p>Most of the <code>spec</code> of a claim can not change, so delete it and create it again:</p>\n<pre><code class=\"language-bash\">kubectl delete pvc site -n web\n</code></pre>\n<p>Save this as <code>site-pvc.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: site\n  namespace: web\nspec:\n  accessModes: [ReadWriteOnce]\n  storageClassName: manual\n  resources:\n    requests:\n      storage: 1Gi\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f site-pvc.yaml\nkubectl get pvc site -n web\n</code></pre>\n<p>The claim is <code>Bound</code> to <code>site-pv</code>. <code>volumeName: site-pv</code> in the <code>spec</code> would also ask for that volume by name.</p>\n<h3>3. Create the Pod</h3>\n<p>Save this as <code>site-pod.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: v1\nkind: Pod\nmetadata:\n  name: site\n  namespace: web\nspec:\n  containers:\n    - name: nginx\n      image: nginx:alpine\n      volumeMounts:\n        - name: site\n          mountPath: /usr/share/nginx/html\n  volumes:\n    - name: site\n      persistentVolumeClaim:\n        claimName: site\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f site-pod.yaml\n</code></pre>\n<p>The volume has a <code>nodeAffinity</code> for <code>lab-w1</code>, so the scheduler puts the Pod there by itself.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get pod site -n web -o wide\nkubectl exec -n web site -- wget -qO- localhost\n</code></pre>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/storage/persistent-volumes/\" target=\"_blank\" rel=\"noopener\">Persistent Volumes</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes\" target=\"_blank\" rel=\"noopener\">Persistent Volumes: access modes</a></li>\n</ul>"
+    },
+    {
+      "id": "helm-upgrade",
+      "title": "Upgrade an application with Helm",
+      "domain": "Application Deployment",
+      "topics": [
+        "helm-packages"
+      ],
+      "minutes": 7,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The release portal uses the version 6.17.0 of the chart",
+          "points": 3
+        },
+        {
+          "name": "The release has 2 replicas and keeps its other values",
+          "points": 3
+        },
+        {
+          "name": "The new version runs with 2 Pods",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Helm release <code>portal</code> runs in the namespace <code>web</code>. It comes from the chart\n<code>podinfo</code> of the repository <code>https://stefanprodan.github.io/podinfo</code>.</p>\n<ul>\n<li>Upgrade the release to the version <code>6.17.0</code> of the chart</li>\n<li>Run 2 replicas, with the value <code>replicaCount</code></li>\n<li>Keep the other values of the release</li>\n</ul>",
+      "solution": "<p><code>helm upgrade</code> changes the version and the values in one command. When you give it a value with <code>--set</code>, it goes back to the values of the chart for all the others, unless you ask it to keep them.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the release</h3>\n<pre><code class=\"language-bash\">helm list -n web\nhelm get values portal -n web\n</code></pre>\n<p>The release uses <code>podinfo-6.16.0</code>, and has its own <code>ui.message</code> and <code>ui.color</code>.</p>\n<h3>2. Add the repository</h3>\n<pre><code class=\"language-bash\">helm repo add podinfo https://stefanprodan.github.io/podinfo\nhelm repo update\nhelm search repo podinfo/podinfo --versions | head\n</code></pre>\n<h3>3. Upgrade the release</h3>\n<pre><code class=\"language-bash\">helm upgrade portal podinfo/podinfo -n web --version 6.17.0 --reset-then-reuse-values --set replicaCount=2\n</code></pre>\n<p><code>--version</code> is the version of the chart. Without it, Helm takes the newest one.</p>\n<h3>4. Check the result</h3>\n<pre><code class=\"language-bash\">helm list -n web\nhelm get values portal -n web\nkubectl rollout status deployment/portal-podinfo -n web\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>--reset-then-reuse-values</code> takes the defaults of the new chart, and then your values of the last release. <code>--reuse-values</code> keeps the defaults of the old chart too, so a new chart can miss a value that it needs.</li>\n<li>You can also save the values with <code>helm get values portal -n web -o yaml &gt; values.yaml</code>, edit the file, and use <code>-f values.yaml</code>.</li>\n<li><code>helm history portal -n web</code> shows the revisions, and <code>helm rollback portal 1 -n web</code> goes back to the first one.</li>\n</ul>"
+    },
+    {
+      "id": "kustomize-overlay",
+      "title": "Deploy an application with a Kustomize overlay",
+      "domain": "Application Deployment",
+      "topics": [
+        "kustomize"
+      ],
+      "minutes": 7,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The overlay builds the application for production",
+          "points": 4
+        },
+        {
+          "name": "The overlay uses the base, and the base did not change",
+          "points": 2
+        },
+        {
+          "name": "The application runs in production",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The directory <code>/opt/shop/base</code> on <code>lab-cp</code> has the Kustomize base of an\napplication. Create an overlay in <code>/opt/shop/overlays/production</code> that:</p>\n<ul>\n<li>uses the base, without changes to its files</li>\n<li>puts everything in the namespace <code>production</code>, which already exists</li>\n<li>runs 3 replicas of the Deployment <code>web</code></li>\n<li>uses the image <code>nginx:stable-alpine</code></li>\n</ul>\n<p>Then apply the overlay to the cluster.</p>",
+      "solution": "<p>An overlay is a directory with its own <code>kustomization.yaml</code>. It takes the base as a resource and says only what is different.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the base</h3>\n<pre><code class=\"language-bash\">kubectl kustomize /opt/shop/base\n</code></pre>\n<p>It has the Deployment <code>web</code>, with 1 replica of <code>nginx:alpine</code>, and the Service <code>web</code>.</p>\n<h3>2. Write the overlay</h3>\n<p>Create the folder, open the new file, and write the YAML below in it:</p>\n<pre><code class=\"language-bash\">mkdir -p /opt/shop/overlays/production\nvim /opt/shop/overlays/production/kustomization.yaml\n</code></pre>\n<pre><code class=\"language-yaml\">apiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\nnamespace: production\nresources:\n  - ../../base\nreplicas:\n  - name: web\n    count: 3\nimages:\n  - name: nginx\n    newTag: stable-alpine\n</code></pre>\n<p>The path of the base starts at the directory of the overlay. In <code>images</code>, <code>name</code> is the image in the base, without its tag.</p>\n<h3>3. Read the result, and apply it</h3>\n<pre><code class=\"language-bash\">kubectl kustomize /opt/shop/overlays/production\nkubectl apply -k /opt/shop/overlays/production\nkubectl rollout status deployment/web -n production\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>kubectl kustomize</code> only prints the result, and <code>kubectl apply -k</code> applies it. <code>kubectl diff -k</code> shows what would change.</li>\n<li>For any other field, use <code>patches</code> in the overlay.</li>\n<li><code>namespace</code> sets the namespace of each object, but does not create it.</li>\n</ul>"
+    },
+    {
+      "id": "rollout-rollback",
+      "title": "Roll back a broken update",
+      "domain": "Application Deployment",
+      "topics": [
+        "rolling-updates"
+      ],
+      "minutes": 8,
+      "points": 8,
+      "checks": [
+        {
+          "name": "web runs the previous image with 3 Pods up to date",
+          "points": 5
+        },
+        {
+          "name": "Updates keep 3 Pods ready",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Someone updated the Deployment <code>web</code> in the namespace <code>shop</code>, and the\nupdate never finished: <code>kubectl rollout status deployment/web -n shop</code> waits forever.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>web</code> goes back to the image it had before the update, with 3 Pods ready and up to date</li>\n<li>From now on, an update never leaves fewer than 3 Pods ready: set <code>maxUnavailable</code> to <code>0</code> and <code>maxSurge</code> to <code>1</code></li>\n<li>Do not delete the Deployment</li>\n</ul>",
+      "solution": "<p>The update asked for an image that does not exist. The new Pod can not start, so the rollout stops, and the old Pods keep running.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the rollout</h3>\n<pre><code class=\"language-bash\">kubectl rollout status deployment/web -n shop --timeout=5s\nkubectl get pods -n shop\nkubectl rollout history deployment/web -n shop\n</code></pre>\n<p>The first command ends with <code>timed out waiting for the condition</code>. Without <code>--timeout</code>, it waits forever, and you leave it with Ctrl+C.</p>\n<p>One Pod is in <code>ImagePullBackOff</code>. The history has two revisions: the update is revision 2.</p>\n<pre><code class=\"language-bash\">kubectl rollout history deployment/web -n shop --revision=1\n</code></pre>\n<p>Revision 1 uses <code>nginx:stable-alpine</code>.</p>\n<h3>2. Roll back</h3>\n<pre><code class=\"language-bash\">kubectl rollout undo deployment/web -n shop\nkubectl rollout status deployment/web -n shop\n</code></pre>\n<p><code>undo</code> goes back one revision. <code>--to-revision=1</code> does the same here. The rollback becomes a new revision, 3.</p>\n<h3>3. Change the strategy</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment web -n shop\n</code></pre>\n<pre><code class=\"language-yaml\">spec:\n  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxUnavailable: 0\n      maxSurge: 1\n</code></pre>\n<p>With <code>maxUnavailable: 0</code>, an update removes an old Pod only when a new one is ready. <code>maxSurge: 1</code> lets it create one extra Pod at a time. A change to the strategy does not create a new revision: only changes to the Pod template do.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get deployment web -n shop\nkubectl get deployment web -n shop -o jsonpath='{.spec.template.spec.containers[0].image}'\n</code></pre>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment\" target=\"_blank\" rel=\"noopener\">Deployments: rolling back</a></li>\n</ul>"
+    },
+    {
+      "id": "app-start",
+      "title": "Repair applications that do not start",
+      "domain": "Application Observability and Maintenance",
+      "topics": [
+        "debugging",
+        "container-logs",
+        "app-configuration",
+        "requests-limits-and-quotas"
+      ],
+      "minutes": 10,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The Deployment api has 2 Pods ready",
+          "points": 3
+        },
+        {
+          "name": "api gets DB_HOST, and its Deployment did not change",
+          "points": 2
+        },
+        {
+          "name": "The Deployment worker has 1 Pod ready",
+          "points": 3
+        },
+        {
+          "name": "worker has a new memory limit of at most 128Mi",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Two applications in the namespace <code>shop</code> do not run. <code>kubectl get deployments -n shop</code>\nshows <code>0/2</code> for <code>api</code> and <code>0/1</code> for <code>worker</code>.</p>\n<p>Find why each one fails, and repair them.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Deployment <code>api</code> has 2 Pods ready, and they get <code>DB_HOST=db.shop.svc</code></li>\n<li>Do not change the Deployment <code>api</code></li>\n<li>The Deployment <code>worker</code> has 1 Pod ready, with a memory limit of at most <code>128Mi</code></li>\n</ul>",
+      "solution": "<p>Each Deployment has its own fault: <code>api</code> reads a key that its ConfigMap does not have, and <code>worker</code> needs more memory than its limit.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the Pods</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n shop\n</code></pre>\n<p>The Pods of <code>api</code> are <code>CreateContainerConfigError</code>: the container is never created. The Pod of <code>worker</code> is <code>CrashLoopBackOff</code>: it starts, stops, and starts again.</p>\n<h3>2. Repair api</h3>\n<pre><code class=\"language-bash\">kubectl describe pod -n shop -l app=api --show-events\n</code></pre>\n<p>With more than one Pod, <code>kubectl describe</code> hides the events, unless you add <code>--show-events</code>.</p>\n<p>The events say <code>couldn't find key db_host in ConfigMap shop/api</code>. Look at the ConfigMap:</p>\n<pre><code class=\"language-bash\">kubectl get configmap api -n shop -o yaml\n</code></pre>\n<p>It has <code>database_host</code>, and the Deployment asks for <code>db_host</code>. You can not change the Deployment, so add the key to the ConfigMap:</p>\n<pre><code class=\"language-bash\">kubectl patch configmap api -n shop --type=merge -p '{&quot;data&quot;:{&quot;db_host&quot;:&quot;db.shop.svc&quot;}}'\n</code></pre>\n<p>The kubelet tries again by itself, so the Pods start in a few seconds. Check the value:</p>\n<pre><code class=\"language-bash\">kubectl exec -n shop deploy/api -- printenv DB_HOST\n</code></pre>\n<h3>3. Repair worker</h3>\n<pre><code class=\"language-bash\">kubectl describe pod -n shop -l app=worker\nkubectl logs -n shop deploy/worker --previous\n</code></pre>\n<p><code>Last State</code> says <code>Terminated</code>, with <code>Reason: OOMKilled</code> and <code>Exit Code: 137</code>: the container used more memory than its limit of <code>32Mi</code>, so the kernel stopped it. The logs of the last run end with <code>loading the cache</code>: it needs a buffer of 64 MiB.</p>\n<p>Raise the limit, and keep it at <code>128Mi</code> or less:</p>\n<pre><code class=\"language-bash\">kubectl set resources deployment worker -n shop --requests=memory=128Mi --limits=memory=128Mi\nkubectl rollout status deployment/worker -n shop\n</code></pre>\n<h3>Good to know</h3>\n<table>\n<thead>\n<tr>\n<th>Status</th>\n<th>Where to look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>CreateContainerConfigError</code></td>\n<td>The events of the Pod: a missing ConfigMap, Secret or key</td>\n</tr>\n<tr>\n<td><code>ImagePullBackOff</code></td>\n<td>The events of the Pod: the name of the image, or the registry</td>\n</tr>\n<tr>\n<td><code>CrashLoopBackOff</code></td>\n<td><code>kubectl logs --previous</code>, and <code>Last State</code> in <code>kubectl describe pod</code></td>\n</tr>\n<tr>\n<td><code>OOMKilled</code>, exit code <code>137</code></td>\n<td>The memory limit of the container</td>\n</tr>\n</tbody>\n</table>"
+    },
+    {
+      "id": "log-search",
+      "title": "Find errors in the logs of a Pod",
+      "domain": "Application Observability and Maintenance",
+      "topics": [
+        "container-logs"
+      ],
+      "minutes": 5,
+      "points": 6,
+      "checks": [
+        {
+          "name": "/opt/fatal.txt has the line that app printed before it stopped",
+          "points": 3
+        },
+        {
+          "name": "/opt/errors.txt has every ERROR line of proxy",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Pod <code>payments</code> in the namespace <code>bank</code> has two containers, <code>app</code> and\n<code>proxy</code>. It runs now, but <code>app</code> stopped once with an error.</p>\n<ul>\n<li>Write the line with <code>FATAL</code> that <code>app</code> printed before it stopped in <code>/opt/fatal.txt</code> on <code>lab-cp</code></li>\n<li>Write every line with <code>ERROR</code> from the logs of <code>proxy</code> in <code>/opt/errors.txt</code> on <code>lab-cp</code></li>\n</ul>\n<p>Write the lines as they are in the logs. Do not change or delete the Pod.</p>",
+      "solution": "<p><code>kubectl logs</code> shows what a container writes to its standard output and standard error. With more than one container, say which one. After a restart, it shows only the new container, unless you ask for the previous one.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the Pod</h3>\n<pre><code class=\"language-bash\">kubectl get pod payments -n bank\nkubectl describe pod payments -n bank\n</code></pre>\n<p>The Pod shows <code>2/2</code> and one restart. Under the container <code>app</code>, <code>Last State</code> is <code>Terminated</code> with exit code <code>1</code>.</p>\n<h3>2. Read the logs of the container that stopped</h3>\n<p>The current logs of <code>app</code> have no error:</p>\n<pre><code class=\"language-bash\">kubectl logs payments -n bank -c app\n</code></pre>\n<p>Add <code>--previous</code> to read the container from before the restart:</p>\n<pre><code class=\"language-bash\">kubectl logs payments -n bank -c app --previous\n</code></pre>\n<p>Write the line with <code>FATAL</code> in the file:</p>\n<pre><code class=\"language-bash\">kubectl logs payments -n bank -c app --previous | grep FATAL | sudo tee /opt/fatal.txt\n</code></pre>\n<h3>3. Read the logs of the other container</h3>\n<pre><code class=\"language-bash\">kubectl logs payments -n bank -c proxy | grep ERROR | sudo tee /opt/errors.txt\n</code></pre>\n<h3>4. Check the result</h3>\n<pre><code class=\"language-bash\">cat /opt/fatal.txt\nwc -l /opt/errors.txt\n</code></pre>\n<p>The first file has one line. The second has a line for each error, and their number changes each time you start the task.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>sudo</code> does not apply to <code>&gt;</code>: <code>sudo kubectl logs ... &gt; /opt/file</code> fails with <code>Permission denied</code>. Use <code>| sudo tee /opt/file</code>.</li>\n<li><code>-f</code> follows the logs, <code>--tail=20</code> shows the last lines, <code>--since=5m</code> the last minutes, and <code>--timestamps</code> adds the time.</li>\n<li><code>--all-containers --prefix</code> shows every container, with its name before each line.</li>\n<li><code>kubectl logs -l app=web</code> reads the Pods with a label, but only the last 10 lines of each. Add <code>--tail=-1</code> for all of them.</li>\n<li>When the API server does not work, read the logs on the node with <code>sudo crictl logs</code>, or in <code>/var/log/pods</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/cluster-administration/logging/\" target=\"_blank\" rel=\"noopener\">Logging architecture</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/\" target=\"_blank\" rel=\"noopener\">Debug running Pods</a></li>\n</ul>"
+    },
+    {
+      "id": "probe-failures",
+      "title": "Repair the health checks of an application",
+      "domain": "Application Observability and Maintenance",
+      "topics": [
+        "probes-and-health-checks",
+        "debugging"
+      ],
+      "minutes": 10,
+      "points": 9,
+      "checks": [
+        {
+          "name": "The Service web answers inside the cluster, without changes to it",
+          "points": 5
+        },
+        {
+          "name": "The Pods of web keep both probes and stop restarting",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Service <code>web</code> in the namespace <code>shop</code> does not answer:\n<code>kubectl exec -n shop deploy/client -- wget -qO- -T 2 web</code> fails. Its Pods run,\nbut they restart again and again.</p>\n<p>Find the causes and repair the Deployment <code>web</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Service <code>web</code> answers on port 80 inside the cluster, with the page of the Pods of <code>web</code></li>\n<li>The Pods of <code>web</code> stop restarting</li>\n<li>The Pods of <code>web</code> keep a readiness probe and a liveness probe</li>\n<li>Do not change the Service <code>web</code></li>\n</ul>",
+      "solution": "<p>nginx works, but both probes of <code>web</code> are wrong. The readiness probe asks for a page that does not exist, so the Pods are never ready. The liveness probe checks a port where nothing listens, so the kubelet restarts the container again and again.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the Service and the Pods</h3>\n<pre><code class=\"language-bash\">kubectl get endpointslices -n shop -l kubernetes.io/service-name=web\nkubectl get pods -n shop -l app=web\n</code></pre>\n<p>The selector of the Service matches the Pods, but the endpoints are not ready. A Service sends traffic only to Pods that are ready, and the Pods show <code>0/1</code> and a growing number of restarts.</p>\n<h3>2. Read the events</h3>\n<pre><code class=\"language-bash\">kubectl describe pod -n shop -l app=web --show-events\n</code></pre>\n<p>With more than one Pod, <code>kubectl describe</code> hides the events, unless you add <code>--show-events</code>. They say:</p>\n<pre><code>Readiness probe failed: HTTP probe failed with statuscode: 404\nLiveness probe failed: dial tcp 10.0.1.5:8080: connect: connection refused\nContainer web failed liveness probe, will be restarted\n</code></pre>\n<p>The probes are under <code>readinessProbe</code> and <code>livenessProbe</code> in the Deployment:</p>\n<pre><code class=\"language-bash\">kubectl get deployment web -n shop -o yaml\n</code></pre>\n<p>nginx answers on port <code>80</code>, at <code>/</code>. <code>/healthz</code> gives <code>404</code>, and nothing listens on <code>8080</code>.</p>\n<h3>3. Correct the probes</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment web -n shop\n</code></pre>\n<p>Change two values, and leave the rest as it is: the <code>path</code> of <code>readinessProbe</code> from <code>/healthz</code> to <code>/</code>, and the <code>port</code> of <code>livenessProbe</code> from <code>8080</code> to <code>80</code>:</p>\n<pre><code class=\"language-yaml\">readinessProbe:\n  httpGet:\n    path: /\n    port: 80\nlivenessProbe:\n  tcpSocket:\n    port: 80\n</code></pre>\n<pre><code class=\"language-bash\">kubectl rollout status deployment/web -n shop\nkubectl exec -n shop deploy/client -- wget -qO- -T 2 web\n</code></pre>\n<h3>Good to know</h3>\n<table>\n<thead>\n<tr>\n<th>Probe</th>\n<th>When it fails</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>readinessProbe</code></td>\n<td>The Pod stays running, but the Services send it no traffic</td>\n</tr>\n<tr>\n<td><code>livenessProbe</code></td>\n<td>The kubelet restarts the container</td>\n</tr>\n<tr>\n<td><code>startupProbe</code></td>\n<td>The other probes wait until it passes, for applications that start slowly</td>\n</tr>\n</tbody>\n</table>"
+    },
+    {
+      "id": "app-config",
+      "title": "Give an application its configuration",
+      "domain": "Application Environment, Configuration and Security",
+      "topics": [
+        "app-configuration",
+        "secrets"
+      ],
+      "minutes": 10,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The Secret api-secret has the token",
+          "points": 2
+        },
+        {
+          "name": "The Pods have MODE from the ConfigMap",
+          "points": 3
+        },
+        {
+          "name": "The Pods have the token in /etc/api/token",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Deployment <code>api</code> in the namespace <code>shop</code> needs its configuration.\nThe ConfigMap <code>api-config</code> already exists.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Create the Secret <code>api-secret</code> in <code>shop</code>, with the key <code>token</code> and the value <code>s3a-trials-42</code></li>\n<li>The containers of <code>api</code> have the environment variable <code>MODE</code>, from the key <code>mode</code> of <code>api-config</code></li>\n<li>The containers of <code>api</code> have the file <code>/etc/api/token</code>, from the key <code>token</code> of <code>api-secret</code></li>\n<li><code>api</code> has 2 Pods ready</li>\n</ul>",
+      "solution": "<p>A ConfigMap or a Secret reaches a container in two ways: as environment variables, or as files in a volume.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Create the Secret</h3>\n<pre><code class=\"language-bash\">kubectl create secret generic api-secret -n shop --from-literal=token=s3a-trials-42\n</code></pre>\n<p><code>kubectl</code> writes the value in base64 for you. In YAML under <code>data</code>, you write it in base64 yourself. Under <code>stringData</code>, you write it as it is.</p>\n<h3>2. Change the Deployment</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment api -n shop\n</code></pre>\n<pre><code class=\"language-yaml\">spec:\n  template:\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:alpine\n          env:\n            - name: MODE\n              valueFrom:\n                configMapKeyRef:\n                  name: api-config\n                  key: mode\n          volumeMounts:\n            - name: token\n              mountPath: /etc/api\n              readOnly: true\n      volumes:\n        - name: token\n          secret:\n            secretName: api-secret\n            items:\n              - key: token\n                path: token\n</code></pre>\n<p>Each key of the Secret becomes a file in <code>mountPath</code>. <code>items</code> chooses the keys and their file names. Without <code>items</code>, every key becomes a file.</p>\n<p><code>envFrom</code> would turn every key of the ConfigMap into a variable, also <code>region</code>. <code>valueFrom</code> takes only the key you name.</p>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl rollout status deployment/api -n shop\nkubectl exec -n shop deploy/api -- printenv MODE\nkubectl exec -n shop deploy/api -- cat /etc/api/token\n</code></pre>\n<p>A Pod that names a key or an object that does not exist stays in <code>CreateContainerConfigError</code>, or in <code>ContainerCreating</code> for a missing volume. <code>kubectl describe pod</code> says which.</p>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/configuration/configmap/\" target=\"_blank\" rel=\"noopener\">ConfigMaps</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/configuration/secret/\" target=\"_blank\" rel=\"noopener\">Secrets</a></li>\n</ul>"
+    },
+    {
+      "id": "operator-install",
+      "title": "Install an operator and use its custom resource",
+      "domain": "Application Environment, Configuration and Security",
+      "topics": [
+        "custom-resources-and-operators"
+      ],
+      "minutes": 8,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The operator runs, and the cluster knows its type",
+          "points": 2
+        },
+        {
+          "name": "The Website docs has the right settings",
+          "points": 3
+        },
+        {
+          "name": "The operator made the website",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The folder <code>/opt/website-operator</code> has the manifests of an operator. It makes a\nDeployment and a Service for each <code>Website</code> in the namespace that it watches.</p>\n<ul>\n<li>Install the operator from this folder</li>\n<li>Make it watch the namespace <code>sites</code>, which already exists</li>\n<li>Create a <code>Website</code> called <code>docs</code> in <code>sites</code>, with 3 replicas and the page title <code>Team documentation</code></li>\n</ul>\n<p>The operator makes the Deployment and the Service <code>docs</code>. Do not create them\nyourself.</p>",
+      "solution": "<p>A CustomResourceDefinition (CRD) adds a type to the API. An operator is a controller, in a normal Deployment, that does the work for the objects of that type.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the manifests</h3>\n<pre><code class=\"language-bash\">ls /opt/website-operator\ngrep -A 2 WATCH_NAMESPACE /opt/website-operator/operator.yaml\n</code></pre>\n<p><code>crds.yaml</code> has the type, and <code>operator.yaml</code> has the Deployment and its permissions. The operator watches <code>default</code>, not <code>sites</code>.</p>\n<h3>2. Install the operator</h3>\n<pre><code class=\"language-bash\">kubectl apply -f /opt/website-operator/\nkubectl set env deployment/website-operator -n website-operator WATCH_NAMESPACE=sites\nkubectl rollout status deployment/website-operator -n website-operator\n</code></pre>\n<p>You can also change the value in <code>operator.yaml</code> with <code>sudo</code> before you apply it.</p>\n<h3>3. Find the fields of the new type</h3>\n<pre><code class=\"language-bash\">kubectl api-resources --api-group=web.example.com\nkubectl explain website.spec --recursive\n</code></pre>\n<p>The first command gives the <code>apiVersion</code>, <code>web.example.com/v1alpha1</code>. The second gives the fields: <code>replicas</code>, and <code>title</code> inside <code>page</code>. If it says <code>couldn't find resource</code>, wait some seconds: the cluster has just learned the type.</p>\n<h3>4. Create the Website</h3>\n<p>Save this as <code>website.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: web.example.com/v1alpha1\nkind: Website\nmetadata:\n  name: docs\n  namespace: sites\nspec:\n  replicas: 3\n  page:\n    title: Team documentation\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f website.yaml\n</code></pre>\n<h3>5. Check the result</h3>\n<pre><code class=\"language-bash\">kubectl get websites,deployments,services -n sites\n</code></pre>\n<p>After some seconds, the Website shows 3 under <code>READY</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Without its operator, a custom resource is only data in the API: nothing happens.</li>\n<li>When nothing happens, read the logs of the operator: <code>kubectl logs -n website-operator deploy/website-operator</code>.</li>\n<li>The error <code>no matches for kind &quot;Website&quot;</code> means that the CRD is not installed, or that the <code>apiVersion</code> is wrong.</li>\n<li>When you delete a CRD, the cluster also deletes all the objects of its type.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/\" target=\"_blank\" rel=\"noopener\">Custom Resources</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/extend-kubernetes/operator/\" target=\"_blank\" rel=\"noopener\">Operator pattern</a></li>\n</ul>"
+    },
+    {
+      "id": "service-account-access",
+      "title": "Give a ServiceAccount access to Deployments",
+      "domain": "Application Environment, Configuration and Security",
+      "topics": [
+        "service-accounts",
+        "access-and-admission-control"
+      ],
+      "minutes": 6,
+      "points": 7,
+      "checks": [
+        {
+          "name": "The ServiceAccount deployer exists in ci",
+          "points": 1
+        },
+        {
+          "name": "It can read and update the Deployments in apps",
+          "points": 3
+        },
+        {
+          "name": "It has no other permission",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>A pipeline in the namespace <code>ci</code> has to update the Deployments of the\nnamespace <code>apps</code>.</p>\n<ul>\n<li>Create the ServiceAccount <code>deployer</code> in the namespace <code>ci</code></li>\n<li>In the namespace <code>apps</code>, allow it to <code>get</code>, <code>list</code>, <code>watch</code>, <code>update</code> and <code>patch</code> Deployments</li>\n<li>Give it no other permission, and none in other namespaces</li>\n</ul>",
+      "solution": "<p>The access is for one namespace, so use a Role and a RoleBinding. Both go in <code>apps</code>, where the Deployments are. The ServiceAccount stays in <code>ci</code>.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Create the ServiceAccount</h3>\n<pre><code class=\"language-bash\">kubectl create serviceaccount deployer -n ci\n</code></pre>\n<h3>2. Create the Role</h3>\n<pre><code class=\"language-bash\">kubectl create role deployer -n apps --verb=get,list,watch,update,patch --resource=deployments.apps\n</code></pre>\n<h3>3. Bind the Role to the ServiceAccount</h3>\n<p><code>--serviceaccount</code> takes the namespace and the name:</p>\n<pre><code class=\"language-bash\">kubectl create rolebinding deployer -n apps --role=deployer --serviceaccount=ci:deployer\n</code></pre>\n<h3>4. Test it</h3>\n<pre><code class=\"language-bash\">kubectl auth can-i patch deployments -n apps --as=system:serviceaccount:ci:deployer\nkubectl auth can-i delete deployments -n apps --as=system:serviceaccount:ci:deployer\nkubectl auth can-i --list -n apps --as=system:serviceaccount:ci:deployer\n</code></pre>\n<p>The first answer is <code>yes</code> and the second is <code>no</code>.</p>\n<h3>Good to know</h3>\n<table>\n<thead>\n<tr>\n<th>Binding</th>\n<th>Role</th>\n<th>Where the access applies</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>RoleBinding</td>\n<td>Role</td>\n<td>The namespace of both</td>\n</tr>\n<tr>\n<td>RoleBinding</td>\n<td>ClusterRole</td>\n<td>Only the namespace of the RoleBinding</td>\n</tr>\n<tr>\n<td>ClusterRoleBinding</td>\n<td>ClusterRole</td>\n<td>Every namespace</td>\n</tr>\n</tbody>\n</table>"
+    },
+    {
+      "id": "ingress-route",
+      "title": "Publish an application with an Ingress",
+      "domain": "Services and Networking",
+      "topics": [
+        "ingress-rules"
+      ],
+      "minutes": 8,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The Ingress shop has the right class and host",
+          "points": 2
+        },
+        {
+          "name": "shop.example.com sends each path to its Service",
+          "points": 4
+        },
+        {
+          "name": "HTTPS uses the certificate of shop-tls",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The namespace <code>shop</code> has the Services <code>store</code>, on port 80, and <code>admin</code>, on\nport 8080. The cluster has an Ingress controller, with the IngressClass\n<code>traefik</code>.</p>\n<ul>\n<li>Create an Ingress called <code>shop</code> in <code>shop</code>, with this class, for the host <code>shop.example.com</code></li>\n<li>Send the paths that start with <code>/admin</code> to the Service <code>admin</code>, and all others to <code>store</code></li>\n<li>Use the certificate of the Secret <code>shop-tls</code> for HTTPS</li>\n</ul>\n<p>The controller answers on the ports <code>30080</code> (HTTP) and <code>30443</code> (HTTPS) of the\nnodes, so you can test it on <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">curl -k --resolve shop.example.com:30443:127.0.0.1 https://shop.example.com:30443/\n</code></pre>",
+      "solution": "<p>An Ingress sends the hosts and paths of HTTP requests to Services. It does nothing by itself: the controller of its IngressClass does the work.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at what exists</h3>\n<pre><code class=\"language-bash\">kubectl get ingressclass\nkubectl get service,secret -n shop\n</code></pre>\n<p>Note that <code>admin</code> uses port <code>8080</code>, and <code>store</code> uses port <code>80</code>.</p>\n<h3>2. Create the Ingress</h3>\n<p>One command writes the file:</p>\n<pre><code class=\"language-bash\">kubectl create ingress shop -n shop --class=traefik \\\n  --rule='shop.example.com/admin*=admin:8080,tls=shop-tls' \\\n  --rule='shop.example.com/*=store:80,tls=shop-tls' \\\n  --dry-run=client -o yaml &gt; ingress.yaml\n</code></pre>\n<p>The <code>*</code> at the end of a path makes it a <code>Prefix</code>. Without it, the path is <code>Exact</code>, and <code>/admin/users</code> does not work.</p>\n<p>The file has this content. You can also save it as <code>ingress.yaml</code> yourself:</p>\n<pre><code class=\"language-yaml\">apiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: shop\n  namespace: shop\nspec:\n  ingressClassName: traefik\n  tls:\n    - hosts:\n        - shop.example.com\n      secretName: shop-tls\n  rules:\n    - host: shop.example.com\n      http:\n        paths:\n          - path: /admin\n            pathType: Prefix\n            backend:\n              service:\n                name: admin\n                port:\n                  number: 8080\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: store\n                port:\n                  number: 80\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f ingress.yaml\n</code></pre>\n<p>The order of the paths does not matter, because the longest path wins.</p>\n<h3>3. Check the result</h3>\n<pre><code class=\"language-bash\">kubectl describe ingress shop -n shop\ncurl -H 'Host: shop.example.com' http://localhost:30080/\ncurl -H 'Host: shop.example.com' http://localhost:30080/admin\ncurl -kv --resolve shop.example.com:30443:127.0.0.1 https://shop.example.com:30443/ 2&gt;&amp;1 | grep -E 'subject:|store'\n</code></pre>\n<p>The first <code>curl</code> prints <code>store</code>, and the second prints <code>admin</code>. The last one shows <code>CN=shop.example.com</code>, the name in the certificate, and then <code>store</code>. If you see <code>404 page not found</code> or <code>CN=TRAEFIK DEFAULT CERT</code>, the controller has not read the Ingress yet: wait a few seconds, and try again.</p>\n<p><code>ADDRESS</code> stays empty in <code>kubectl get ingress</code>, because this cluster has no load balancer.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>kubectl create ingress --help</code> has examples for rules, TLS and the default backend.</li>\n<li>The Secret of <code>tls</code> has the type <code>kubernetes.io/tls</code>, and must be in the namespace of the Ingress.</li>\n<li>Without <code>ingressClassName</code>, only an IngressClass that is marked as the default takes the Ingress. If there is none, nothing answers.</li>\n<li><code>404</code> means that no rule matches the host and the path. <code>503</code> means that the rule matches, but its Service has no Pods that are ready.</li>\n<li>The Gateway API is the newer way to do this. The Ingress API still works, but gets no new features.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/ingress/\" target=\"_blank\" rel=\"noopener\">Ingress</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/\" target=\"_blank\" rel=\"noopener\">Ingress controllers</a></li>\n</ul>"
+    },
+    {
+      "id": "network-policy",
+      "title": "Let only the right Pods reach a database",
+      "domain": "Services and Networking",
+      "topics": [
+        "network-policies"
+      ],
+      "minutes": 10,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The Pods of api reach db, and the Pods of web do not",
+          "points": 5
+        },
+        {
+          "name": "The namespace monitoring reaches db, and other namespaces do not",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>In the namespace <code>shop</code>, the NetworkPolicy <code>default-deny</code> blocks all\nincoming traffic. Now the Deployment <code>api</code> can not reach the database <code>db</code>\neither.</p>\n<p>Create a NetworkPolicy called <code>db-access</code> in <code>shop</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Pods of <code>db</code> accept traffic on TCP port 80 from the Pods of <code>api</code></li>\n<li>They also accept it from every Pod in the namespace <code>monitoring</code></li>\n<li>The Pods of <code>web</code> in <code>shop</code>, and Pods in any other namespace, still can not reach <code>db</code></li>\n<li>Do not change or delete <code>default-deny</code>, and do not change the Deployments</li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>Every Deployment here runs <code>nginx</code> on port 80, behind a Service with the same name</li>\n<li>Test from inside a Pod: <code>kubectl exec -n shop deploy/api -- wget -qO- -T 2 db</code></li>\n</ul>",
+      "solution": "<p><code>default-deny</code> chooses every Pod in <code>shop</code> and allows no incoming traffic. Policies only allow, and they add up, so a second policy can open a way to <code>db</code> without touching the first one.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at what is there</h3>\n<pre><code class=\"language-bash\">kubectl get networkpolicy -n shop\nkubectl get pods -n shop --show-labels\nkubectl get namespace monitoring --show-labels\n</code></pre>\n<p>The Pods have the label <code>app</code> with the name of their Deployment. Every namespace has the label <code>kubernetes.io/metadata.name</code> with its own name.</p>\n<h3>2. Write the policy</h3>\n<p>Save this as <code>db-access.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: db-access\n  namespace: shop\nspec:\n  podSelector:\n    matchLabels:\n      app: db\n  policyTypes: [Ingress]\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: api\n        - namespaceSelector:\n            matchLabels:\n              kubernetes.io/metadata.name: monitoring\n      ports:\n        - protocol: TCP\n          port: 80\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f db-access.yaml\n</code></pre>\n<p>The two items under <code>from</code> each start with <code>-</code>, so either one is enough. A <code>podSelector</code> and a <code>namespaceSelector</code> in the <strong>same</strong> item must both match: that would allow only Pods with <code>app: api</code> inside <code>monitoring</code>.</p>\n<p>A <code>podSelector</code> alone in <code>from</code> means Pods in the namespace of the policy, here <code>shop</code>.</p>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl exec -n shop deploy/api -- wget -qO- -T 2 db\nkubectl exec -n monitoring deploy/probe -- wget -qO- -T 2 db.shop\nkubectl exec -n shop deploy/web -- wget -qO- -T 2 db\nkubectl exec -n other deploy/probe -- wget -qO- -T 2 db.shop\n</code></pre>\n<p>The first two show the nginx page. The last two end with <code>download timed out</code>.</p>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/network-policies/\" target=\"_blank\" rel=\"noopener\">Network Policies</a></li>\n</ul>"
+    },
+    {
+      "id": "service-exposure",
+      "title": "Expose an application with Services",
+      "domain": "Services and Networking",
+      "topics": [
+        "services",
+        "debugging"
+      ],
+      "minutes": 10,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The Service web answers inside the cluster",
+          "points": 4
+        },
+        {
+          "name": "web-public answers on port 30080 of every node",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Deployment <code>web</code> in the namespace <code>shop</code> runs, but its Service <code>web</code>\ndoes not answer: <code>kubectl exec -n shop deploy/client -- wget -qO- -T 2 web</code>\nfails.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Service <code>web</code> answers on port 80 inside the cluster, with the page of the Pods of <code>web</code></li>\n<li>A new Service <code>web-public</code> of type <code>NodePort</code> answers on port <code>30080</code> of every node</li>\n<li>Do not change the Deployment <code>web</code></li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>The nodes are <code>lab-cp</code> (<code>10.110.0.11</code>) and <code>lab-w1</code> (<code>10.110.0.12</code>)</li>\n<li><code>curl</code> is installed on the nodes</li>\n</ul>",
+      "solution": "<p>The Service <code>web</code> has two faults: its selector matches no Pod, and it sends traffic to a port where nothing listens.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the endpoints</h3>\n<pre><code class=\"language-bash\">kubectl get endpointslices -n shop -l kubernetes.io/service-name=web\nkubectl describe service web -n shop\nkubectl get pods -n shop --show-labels\n</code></pre>\n<p>The Service has no endpoints. It looks for <code>app=website</code>, and the Pods have <code>app=web</code>.</p>\n<h3>2. Find the port of the container</h3>\n<pre><code class=\"language-bash\">kubectl get deployment web -n shop -o jsonpath='{.spec.template.spec.containers[0].ports}'\n</code></pre>\n<p>nginx listens on <code>8080</code>, in a port called <code>http</code>. The Service sends traffic to <code>80</code>.</p>\n<h3>3. Correct the Service</h3>\n<pre><code class=\"language-bash\">kubectl edit service web -n shop\n</code></pre>\n<p>Change two values, and leave the rest as it is: <code>app: website</code> becomes <code>app: web</code>, and <code>targetPort: 80</code> becomes <code>targetPort: http</code>.</p>\n<pre><code class=\"language-yaml\">spec:\n  selector:\n    app: web\n  ports:\n    - port: 80\n      targetPort: http\n</code></pre>\n<p><code>wget</code> says <code>Connection refused</code> when either value is still wrong. Look at the endpoints to know which one:</p>\n<pre><code class=\"language-bash\">kubectl get endpointslices -n shop -l kubernetes.io/service-name=web\n</code></pre>\n<p>Without addresses, the selector is wrong. With addresses and port <code>80</code>, <code>targetPort</code> is wrong. The right result has the addresses of the two Pods and port <code>8080</code>.</p>\n<p>A <code>targetPort</code> can be the name of the port in the container. Then the Service keeps working if the number changes.</p>\n<h3>4. Create the NodePort Service</h3>\n<p><code>kubectl expose</code> writes most of it:</p>\n<pre><code class=\"language-bash\">kubectl expose deployment web -n shop --name=web-public --type=NodePort --port=80 --target-port=http --dry-run=client -o yaml &gt; web-public.yaml\n</code></pre>\n<p>Open the file, and add only the line <code>nodePort: 30080</code>:</p>\n<pre><code class=\"language-bash\">vim web-public.yaml\n</code></pre>\n<pre><code class=\"language-yaml\">  ports:\n    - port: 80\n      targetPort: http\n      nodePort: 30080\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f web-public.yaml\n</code></pre>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl exec -n shop deploy/client -- wget -qO- -T 2 web\ncurl http://10.110.0.11:30080\ncurl http://10.110.0.12:30080\n</code></pre>\n<p>A NodePort answers on every node, also on a node without Pods of <code>web</code>.</p>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/service/\" target=\"_blank\" rel=\"noopener\">Service</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/\" target=\"_blank\" rel=\"noopener\">Debug Services</a></li>\n</ul>"
+    }
+  ]
+}
