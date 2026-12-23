@@ -2,7 +2,7 @@ import type { Exam, Page, Progress, SitePage, Stage, Task } from './types';
 import { parseDay, today } from './util';
 
 /** The pages of an exam, in the order of the menu. */
-export const SITE_PAGES: SitePage[] = ['exams', 'kubestronaut', 'about'];
+export const SITE_PAGES: SitePage[] = ['exams', 'kubestronaut', 'news', 'about'];
 export const isSitePage = (page: string): page is SitePage => (SITE_PAGES as string[]).includes(page);
 export const pagesOf = (handsOn: boolean): Page[] => (handsOn ? ['home', 'tasks', 'notes', 'reference', 'exam'] : ['home', 'mocks', 'topics', 'notes', 'reference', 'exam']);
 

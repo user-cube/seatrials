@@ -11,7 +11,7 @@ for (const entry of index) {
   if (entry.soon) { if (!text(entry.name) || !text(entry.title)) errors.push(`${entry.id}: needs a name and a title`); continue; }
   if ('maturity' in entry && !['alpha', 'beta'].includes(entry.maturity)) errors.push(`${entry.id}: "maturity" must be alpha or beta, or left out`);
   const exam = read(`exams/${entry.id}/exam.json`), fail = m => errors.push(`${entry.id}: ${m}`);
-  if (!/^[a-z0-9]+$/.test(entry.id) || ['exams', 'kubestronaut', 'about', 'home', 'mocks', 'topics', 'tasks', 'notes', 'reference', 'exam'].includes(entry.id)) fail('id must be lowercase letters and digits, and not a page name');
+  if (!/^[a-z0-9]+$/.test(entry.id) || ['exams', 'kubestronaut', 'news', 'about', 'home', 'mocks', 'topics', 'tasks', 'notes', 'reference', 'exam'].includes(entry.id)) fail('id must be lowercase letters and digits, and not a page name');
   for (const k of ['id', 'name', 'title']) if (exam[k] !== entry[k]) fail(`"${k}" differs between index.yaml and exam.yaml`);
   const mocks = Object.keys(exam.text.en.mocks).filter(m => m !== 'mix' && m !== 'all');
   if (exam.domains.reduce((n, d) => n + d.weight, 0) !== 100) fail('domain weights must add up to 100');

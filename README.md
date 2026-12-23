@@ -4,38 +4,40 @@
 [![Release](https://img.shields.io/github/v/release/user-cube/seatrials)](https://github.com/user-cube/seatrials/releases)
 [![License: MIT](https://img.shields.io/github/license/user-cube/seatrials)](LICENSE)
 
-Free, open source practice for the KCNA, KCSA and CKA certifications: mock exams, hands-on tasks on a real cluster, notes and a quick reference. No account, no cookies, and it works offline.
+Free, open source practice for the six Kubernetes certifications of the CNCF, the ones that make you a [Kubestronaut](https://seatrials.ruicoelho.dev/kubestronaut). No account, no cookies, and it works offline.
 
 **[Open the site: seatrials.ruicoelho.dev](https://seatrials.ruicoelho.dev)**
 
-<picture>
+<a href="https://seatrials.ruicoelho.dev"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
-  <img src="docs/images/home-light.png" alt="The KCNA page: a cargo ship that fills with containers as you answer questions right">
-</picture>
-
-Sea trials are the tests a ship goes through after it is built and before it enters service. This site does the same for what you know, before the exam. It is for testing and reviewing, not for learning a subject from zero: each topic links to the official pages for that.
-
-I built it to test myself while I study for [Kubestronaut](https://www.cncf.io/training/kubestronaut/), the title that the CNCF gives to people who hold all its Kubernetes certifications. It helped me pass the KCNA, and I complete the other exams as I get to them.
+  <img src="docs/images/home-light.png" alt="The first page of the site, with a card for each exam: KCNA, KCSA, CKA, CKAD, CKS and CKNE">
+</picture></a>
 
 ## Exams
 
-| Exam | How you practise | Status |
+| | Exam | What it has |
 | --- | --- | --- |
-| [KCNA](https://seatrials.ruicoelho.dev/kcna), Kubernetes and Cloud Native Associate | More than 400 questions, 5 mocks | Complete |
-| [KCSA](https://seatrials.ruicoelho.dev/kcsa), Kubernetes and Cloud Native Security Associate | More than 160 questions, 2 mocks | Alpha, questions not reviewed yet |
-| [CKA](https://seatrials.ruicoelho.dev/cka), Certified Kubernetes Administrator | Hands-on tasks in all 5 domains | Beta, still growing |
-| [CKAD](https://seatrials.ruicoelho.dev/ckad), Certified Kubernetes Application Developer | The first hands-on tasks, shared with the CKA | Alpha, just started |
-| [CKS](https://seatrials.ruicoelho.dev/cks), Certified Kubernetes Security Specialist | The topics and their official pages, no tasks yet | Alpha, just started |
-| [CKNE](https://seatrials.ruicoelho.dev/ckne), Certified Kubernetes Network Engineer | The topics and their official pages, no tasks yet | Alpha, just started |
+| <a href="https://seatrials.ruicoelho.dev/kcna"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-kcna-dark.png"><img src="docs/images/exam-kcna-light.png" width="400" alt="A KCNA question, with the right answer and its explanation"></picture></a> | **[KCNA](https://seatrials.ruicoelho.dev/kcna)**<br>Kubernetes and Cloud Native Associate<br><br>**Complete** | 400+ questions<br>5 mock exams<br>Notes and quick reference |
+| <a href="https://seatrials.ruicoelho.dev/kcsa"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-kcsa-dark.png"><img src="docs/images/exam-kcsa-light.png" width="400" alt="The KCSA notes about one topic"></picture></a> | **[KCSA](https://seatrials.ruicoelho.dev/kcsa)**<br>Kubernetes and Cloud Native Security Associate<br><br>**Alpha**: questions not reviewed yet | 160+ questions<br>2 mock exams<br>Notes and quick reference |
+| <a href="https://seatrials.ruicoelho.dev/cka"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-cka-dark.png"><img src="docs/images/exam-cka-light.png" width="400" alt="A CKA task: repair a node that is NotReady"></picture></a> | **[CKA](https://seatrials.ruicoelho.dev/cka)**<br>Certified Kubernetes Administrator<br><br>**Beta** | 25 hands-on tasks<br>Mock exams on your computer<br>Notes and quick reference |
+| <a href="https://seatrials.ruicoelho.dev/ckad"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-ckad-dark.png"><img src="docs/images/exam-ckad-light.png" width="400" alt="A CKAD task: roll back a broken update"></picture></a> | **[CKAD](https://seatrials.ruicoelho.dev/ckad)**<br>Certified Kubernetes Application Developer<br><br>**Alpha**: no notes yet | 13 hands-on tasks<br>Mock exams on your computer |
+| <a href="https://seatrials.ruicoelho.dev/cks"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-cks-dark.png"><img src="docs/images/exam-cks-light.png" width="400" alt="The topics to study for the CKS, by domain"></picture></a> | **[CKS](https://seatrials.ruicoelho.dev/cks)**<br>Certified Kubernetes Security Specialist<br><br>**Alpha**: no tasks or notes yet | Topics to study |
+| <a href="https://seatrials.ruicoelho.dev/ckne"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-ckne-dark.png"><img src="docs/images/exam-ckne-light.png" width="400" alt="The rules and the domains of the CKNE"></picture></a> | **[CKNE](https://seatrials.ruicoelho.dev/ckne)**<br>Certified Kubernetes Network Engineer<br><br>**Alpha**: no tasks or notes yet | Topics to study |
 
-Each exam follows the domains and weights of its official curriculum, and has notes for every topic, a quick reference and the rules of the exam. The CKAD has no notes and no quick reference yet, and the CKS and CKNE have only their topics and rules for now.
+Each exam follows the domains and weights of its official curriculum, with links to the official pages of each topic and the rules of the exam.
+
+## Why
+
+Sea trials are the tests a ship goes through after it is built and before it enters service. This site does the same for what you know, before the exam. It is for testing and reviewing, not for learning a subject from zero.
+
+I built it to test myself while I study for Kubestronaut. It helped me pass the KCNA, and I complete the other exams as I get to them.
 
 > [!IMPORTANT]
 > The questions were drafted with AI assistance. Each one links to an official page, but people still have to confirm them, and the site shows which ones were reviewed. You can help: [review a question](CONTRIBUTING.md#review-a-question).
 
-## Practise for the CKA
+## Hands-on exams
 
-The CKA is all on the command line, so it has tasks in place of questions. The site shows them, and the `seatrials` tool prepares each problem in virtual machines on your computer (macOS or Linux) and checks your result.
+The CKA, CKAD, CKS and CKNE are all on the command line, so they have tasks in place of questions. The site shows them, and the `seatrials` tool prepares each problem in virtual machines on your computer (macOS or Linux) and checks your result.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/cka-dark.png">
@@ -44,7 +46,8 @@ The CKA is all on the command line, so it has tasks in place of questions. The s
 
 ```sh
 brew install user-cube/tap/seatrials
-seatrials start node-not-ready
+seatrials start node-not-ready   # one task
+seatrials cka --exam             # a mock exam, against the clock
 ```
 
 The tool has its own repository, with other ways to install it: [seatrials-lab](https://github.com/user-cube/seatrials-lab).
@@ -105,7 +108,7 @@ To publish your own copy, see [Deploy](docs/deploy.md).
 
 ## How it is made
 
-[Svelte](https://svelte.dev) and TypeScript, built with [Vite](https://vite.dev) into static files. The CKA tasks come from [seatrials-lab](https://github.com/user-cube/seatrials-lab): each release there opens a pull request here.
+[Svelte](https://svelte.dev) and TypeScript, built with [Vite](https://vite.dev) into static files. The hands-on tasks come from [seatrials-lab](https://github.com/user-cube/seatrials-lab): each release there opens a pull request here.
 
 | Folder | Contents |
 | --- | --- |
@@ -123,7 +126,7 @@ The most useful help is checking questions, adding new ones and translating. You
 - A security problem? [Report it in private](SECURITY.md).
 - Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).
 
-What changed in each version is in the [releases](https://github.com/user-cube/seatrials/releases).
+What is new is on the [News](https://seatrials.ruicoelho.dev/news) page, and every change is in the [releases](https://github.com/user-cube/seatrials/releases).
 
 ## License
 

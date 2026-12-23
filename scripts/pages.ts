@@ -47,6 +47,7 @@ export function pages(): Plugin {
         const own = (x: RegExp) => base.match(x)![1];
         write('', own(/<title>(.*)<\/title>/), own(/<meta name="description" content="(.*)">/), 'og.png');
         write('kubestronaut', titleOf('kubestronaut', t), t.kubep, 'og.png');
+        write('news', titleOf('news', t), t.newsp, 'og.png');
         write('about', titleOf('about', t), t.whyp, 'og.png');
         for (const { id, soon, lab } of read<ExamEntry[]>('index.json')) if (!soon) {
           const exam = read<Exam>(`${id}/exam.json`), text = exam.text.en;

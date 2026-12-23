@@ -101,7 +101,7 @@ class App {
   setStudied(topic: string, done: boolean) { this.progress.studied[topic] = done; this.saveProgress(); }
   setStep(step: string, done: boolean) { this.progress.steps[step] = done; this.saveProgress(); }
 
-  // --- Addresses: ./ to choose an exam, /kubestronaut and /about, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam. Hands-on exams have /cka-tasks in place of mocks and topics
+  // --- Addresses: ./ to choose an exam, /kubestronaut, /news and /about, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam. Hands-on exams have /cka-tasks in place of mocks and topics
   /** The address of a page, of the open exam unless you name another. */
   address(page: Page, exam = this.exam?.id) {
     const name = page === 'exams' ? '' : isSitePage(page) ? page : `${exam}${page === 'home' ? '' : '-' + page}`;
@@ -128,11 +128,13 @@ class App {
     if (PATHS) document.addEventListener('click', e => this.#follow(e));
     await this.route();
   }
+  #visits = 0;
   async route() {
     this.#pause();
-    const to = this.#where();
+    const to = this.#where(), visit = ++this.#visits, left = () => visit !== this.#visits;
     if (to.exam && to.exam !== this.exam?.id) {
-      try { await this.#open(to.exam); } catch { this.#show('failed'); return; }
+      try { await this.#open(to.exam, left); } catch { if (!left()) this.#show('failed'); return; }
+      if (left()) return; // to another page, while this exam was loading
     }
     this.#show(to.page);
   }
@@ -141,11 +143,12 @@ class App {
     if (PATHS) this.#visit(address); else if (location.hash === address) this.route(); else location.hash = address;
   }
   #show(view: typeof this.view) { this.day = isoDay(new Date()); this.replacing = null; this.view = view; scrollTo(0, 0); }
-  async #open(id: string) {
+  async #open(id: string, left: () => boolean) {
     const exam = await json<Exam>(`exams/${id}/exam.json`);
     const handsOn = this.exams.find(e => e.id === id)?.lab;
     if (handsOn) exam.tasks = (await json<Lab>(`exams/${id}/lab.json`)).tasks;
     const [notes, reference, ...lists] = await Promise.all([json<Notes>(`exams/${id}/notes.json`), json<Reference>(`exams/${id}/reference.json`), ...(handsOn ? [] : exam.domains).map(d => json<QuestionFile[]>(`exams/${id}/${d.file}.json`))]);
+    if (left()) return;
     const bank: Bank = {};
     exam.domains.forEach((d, i) => { for (const q of lists[i] ?? []) bank[q.id] = { ...q, domain: d.id, options: [q.correct, ...q.wrong] }; });
     this.exam = exam; this.bank = bank; this.notes = notes; this.reference = reference; this.result = null;

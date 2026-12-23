@@ -14,6 +14,7 @@
   import Home from './pages/Home.svelte';
   import Kubestronaut from './pages/Kubestronaut.svelte';
   import Mocks from './pages/Mocks.svelte';
+  import News from './pages/News.svelte';
   import Notes from './pages/Notes.svelte';
   import Quiz from './pages/Quiz.svelte';
   import Reference from './pages/Reference.svelte';
@@ -21,7 +22,7 @@
   import Tasks from './pages/Tasks.svelte';
   import Topics from './pages/Topics.svelte';
 
-  const pages = { exams: Exams, kubestronaut: Kubestronaut, about: About, home: Home, mocks: Mocks, topics: Topics, notes: Notes, reference: Reference, exam: ExamInfo, tasks: Tasks };
+  const pages = { exams: Exams, kubestronaut: Kubestronaut, news: News, about: About, home: Home, mocks: Mocks, topics: Topics, notes: Notes, reference: Reference, exam: ExamInfo, tasks: Tasks };
   $effect(() => { document.documentElement.lang = app.settings.lang; });
   // ⌘K or Ctrl+K opens the quick search, except during a mock or practice.
   function key(e: KeyboardEvent) {

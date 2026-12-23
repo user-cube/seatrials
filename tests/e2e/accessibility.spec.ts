@@ -13,7 +13,7 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
   test.use({ colorScheme });
 
   test('pages', async ({ page }) => {
-    for (const address of ['', 'kubestronaut', 'about', 'kcna', 'kcna-mocks', 'kcna-topics', 'kcna-notes', 'kcna-reference', 'kcna-exam', 'kcsa', 'kcsa-topics', 'kcsa-notes', 'kcsa-reference', 'kcsa-exam', 'cka', 'cka-tasks', 'cka-notes', 'cka-reference', 'cka-exam', 'ckad', 'ckad-tasks', 'ckad-notes', 'ckad-reference', 'ckad-exam', 'cks', 'cks-notes', 'cks-exam', 'ckne', 'ckne-notes', 'ckne-exam', '404.html']) {
+    for (const address of ['', 'kubestronaut', 'news', 'about', 'kcna', 'kcna-mocks', 'kcna-topics', 'kcna-notes', 'kcna-reference', 'kcna-exam', 'kcsa', 'kcsa-topics', 'kcsa-notes', 'kcsa-reference', 'kcsa-exam', 'cka', 'cka-tasks', 'cka-notes', 'cka-reference', 'cka-exam', 'ckad', 'ckad-tasks', 'ckad-notes', 'ckad-reference', 'ckad-exam', 'cks', 'cks-notes', 'cks-exam', 'ckne', 'ckne-notes', 'ckne-exam', '404.html']) {
       await page.goto('/' + address);
       await expect(page.locator('h1:visible')).toBeVisible();
       await check(page);
