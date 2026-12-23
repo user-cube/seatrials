@@ -1,0 +1,33 @@
+summary:
+  en: Probes are how the kubelet asks a container if it is well. Each one has a different result.
+  pt: As probes são a forma de o kubelet perguntar a um contentor se está bem. Cada uma tem uma consequência diferente.
+concepts:
+  - term:
+      en: Startup probe
+      pt: Startup probe
+    text:
+      en: Holds the other two until the application has started. For slow starts.
+      pt: Adia as outras duas até a aplicação arrancar. Para arranques lentos.
+  - term:
+      en: Readiness probe
+      pt: Readiness probe
+    text:
+      en: When it fails, the Services stop sending traffic to the Pod. Nothing restarts.
+      pt: Quando falha, os Services deixam de mandar tráfego para o Pod. Nada reinicia.
+  - term:
+      en: Liveness probe
+      pt: Liveness probe
+    text:
+      en: When it fails, the kubelet restarts the container.
+      pt: Quando falha, o kubelet reinicia o contentor.
+  - term:
+      en: How they ask
+      pt: Como perguntam
+    text:
+      en: httpGet, tcpSocket, grpc, or exec for a command inside the container.
+      pt: httpGet, tcpSocket, grpc, ou exec para um comando dentro do contentor.
+exam:
+  - en: periodSeconds × failureThreshold is how long a probe waits before it gives up.
+    pt: periodSeconds × failureThreshold é o tempo que uma probe espera antes de desistir.
+  - en: "Running with 0/1 is the readiness probe. A number of restarts that grows can be the liveness probe: look at the events."
+    pt: "Running com 0/1 é a readiness probe. Um número de reinícios que cresce pode ser a liveness probe: olha para os eventos."

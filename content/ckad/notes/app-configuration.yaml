@@ -1,0 +1,33 @@
+summary:
+  en: A ConfigMap keeps settings outside the image. A Pod reads them as variables or as files.
+  pt: Um ConfigMap guarda definições fora da imagem. Um Pod lê-as como variáveis ou como ficheiros.
+concepts:
+  - term:
+      en: One variable
+      pt: Uma variável
+    text:
+      en: "env with valueFrom and configMapKeyRef: one key, with the name that you choose."
+      pt: "env com valueFrom e configMapKeyRef: uma chave, com o nome que escolheres."
+  - term:
+      en: All of them
+      pt: Todas
+    text:
+      en: "envFrom with configMapRef: each key becomes a variable."
+      pt: "envFrom com configMapRef: cada chave passa a ser uma variável."
+  - term:
+      en: Files
+      pt: Ficheiros
+    text:
+      en: A volume with one file for each key. The files follow the changes of the ConfigMap, except with subPath.
+      pt: Um volume com um ficheiro por cada chave. Os ficheiros seguem as mudanças do ConfigMap, exceto com subPath.
+  - term:
+      en: immutable
+      pt: immutable
+    text:
+      en: "With immutable: true, nobody can change the data. You delete the ConfigMap and create it again."
+      pt: "Com immutable: true, ninguém pode mudar os dados. Apagas o ConfigMap e crias outro."
+exam:
+  - en: Variables do not change while the container runs. After a change, use kubectl rollout restart deploy <name>.
+    pt: As variáveis não mudam enquanto o contentor corre. Depois de uma mudança, usa kubectl rollout restart deploy <nome>.
+  - en: "CreateContainerConfigError: the ConfigMap, the Secret or the key does not exist in the namespace of the Pod."
+    pt: "CreateContainerConfigError: o ConfigMap, o Secret ou a chave não existe no namespace do Pod."

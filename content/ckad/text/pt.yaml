@@ -1,4 +1,4 @@
-intro: Todos os temas do currículo oficial, com as páginas para os estudar, as primeiras tarefas práticas e as regras do exame. As notas vêm mais tarde.
+intro: Tarefas práticas num cluster real e notas sobre cada tema do currículo. Primeiro estuda, depois resolve as tarefas contra o relógio. As tarefas são sempre em inglês.
 mockp: O CKAD não tem perguntas de escolha múltipla.
 topicp: O CKAD não tem perguntas de escolha múltipla.
 checked: Verificado nas páginas oficiais a 22 de dezembro de 2026. As regras e os preços mudam, por isso confirma lá antes do exame.
@@ -10,7 +10,35 @@ courses:
     - https://training.linuxfoundation.org/training/introduction-to-kubernetes/
     - Curso gratuito da Linux Foundation, em inglês, para os conceitos base.
 mocks: {}
-conf: []
+conf:
+  - - Init container / sidecar
+    - Tem de terminar antes de os outros arrancarem / continua a correr ao lado deles.
+  - - command / args
+    - Substitui o ENTRYPOINT / substitui o CMD.
+  - - Liveness / readiness / startup
+    - Reinicia o contentor / tira-o do Service / faz esperar as outras duas.
+  - - Canary / blue-green
+    - Alguns utilizadores recebem a versão nova / todos, de uma vez.
+  - - maxSurge / maxUnavailable
+    - Pods a mais durante uma atualização / Pods que podem faltar.
+  - - completions / parallelism
+    - Quantos Pods têm de terminar / quantos correm ao mesmo tempo.
+  - - Requests / limits
+    - O que o scheduler reserva / o máximo do contentor.
+  - - ResourceQuota / LimitRange
+    - A soma do namespace / cada contentor.
+  - - env / envFrom
+    - Uma chave, com o nome que escolheres / todas as chaves.
+  - - data / stringData
+    - base64 / texto simples, no YAML de um Secret.
+  - - Role / RoleBinding
+    - O que se pode fazer / quem o pode fazer.
+  - - port / targetPort
+    - Do Service / do contentor.
+  - - Exact / Prefix
+    - Só esse caminho / também os que estão abaixo.
+  - - Helm / Kustomize
+    - Templates e values / uma base e overlays.
 facts:
   - - 2 h
     - para resolver as tarefas
@@ -62,6 +90,13 @@ rules:
     - - O resultado chega por email em 24 horas.
       - Nunca partilhes tarefas do exame, nem de memória. Podes perder as certificações.
       - Para renovar, volta a passar no exame antes de expirar.
-labs: []
+labs:
+  - Cria um Deployment, muda-lhe a imagem e volta atrás.
+  - Cria um CronJob e corre-o agora.
+  - Dá ao Deployment as definições de um ConfigMap e vê-as.
+  - Expõe-o e chega lá pelo nome a partir de outro Pod.
+  - Passa o Service para uma segunda versão, como numa release blue/green.
+  - Define uma quota e vê porque é que um Deployment não tem Pods.
+  - Limpa tudo.
 refhint: probe, Secret, canary…
 noteshint: Helm, probe, Ingress…

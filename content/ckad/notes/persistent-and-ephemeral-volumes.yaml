@@ -1,0 +1,33 @@
+summary:
+  en: A volume gives files to the containers of a Pod. Some end with the Pod, and others keep the data.
+  pt: Um volume dá ficheiros aos contentores de um Pod. Uns acabam com o Pod, e outros guardam os dados.
+concepts:
+  - term:
+      en: emptyDir
+      pt: emptyDir
+    text:
+      en: "Empty when the Pod starts, and deleted with it. With medium: Memory it is in memory."
+      pt: "Vazio quando o Pod arranca e apagado com ele. Com medium: Memory fica em memória."
+  - term:
+      en: ConfigMap and Secret
+      pt: ConfigMap e Secret
+    text:
+      en: As a volume, each key is a file.
+      pt: Como volume, cada chave é um ficheiro.
+  - term:
+      en: PersistentVolumeClaim
+      pt: PersistentVolumeClaim
+    text:
+      en: "Asks for storage: a size, an access mode and a class. The data stays when the Pod goes."
+      pt: "Pede armazenamento: um tamanho, um modo de acesso e uma classe. Os dados ficam quando o Pod sai."
+  - term:
+      en: Access modes
+      pt: Modos de acesso
+    text:
+      en: ReadWriteOnce is for one node, ReadWriteMany for many and ReadWriteOncePod for a single Pod.
+      pt: ReadWriteOnce é para um nó, ReadWriteMany para vários e ReadWriteOncePod para um só Pod.
+exam:
+  - en: volumes is in the Pod and volumeMounts in the container. The name connects them.
+    pt: O volumes fica no Pod e o volumeMounts no contentor. O nome liga-os.
+  - en: "A PVC in Pending has no PV that fits, or waits for a Pod: kubectl describe pvc says which."
+    pt: "Um PVC em Pending não tem um PV que sirva, ou espera por um Pod: o kubectl describe pvc diz qual."

@@ -1,0 +1,158 @@
+sources:
+  - - kubectl Quick Reference
+    - https://kubernetes.io/docs/reference/kubectl/quick-reference/
+  - - kubectl reference
+    - https://kubernetes.io/docs/reference/kubectl/generated/
+  - - Using Helm
+    - https://helm.sh/docs/intro/using_helm/
+  - - docker CLI
+    - https://docs.docker.com/reference/cli/docker/
+items:
+  - title:
+      en: Faster with kubectl
+      pt: Mais rápido com o kubectl
+    items:
+      - run: kubectl create deploy web --image=nginx --replicas=2 --dry-run=client -o yaml > web.yaml
+        text:
+          en: Writes the YAML to edit, without creating anything
+          pt: Escreve o YAML para editar, sem criar nada
+      - run: kubectl run tmp --rm -it --image=busybox -- sh
+        text:
+          en: A temporary Pod to test from inside the cluster
+          pt: Um Pod temporário para testar de dentro do cluster
+      - run: kubectl explain cronjob.spec.jobTemplate.spec
+        text:
+          en: The fields of a type, from the cluster itself
+          pt: Os campos de um tipo, a partir do próprio cluster
+      - run: kubectl config set-context --current --namespace=dev
+        text:
+          en: Changes the namespace of the current context
+          pt: Muda o namespace do contexto atual
+  - title:
+      en: Images
+      pt: Imagens
+    items:
+      - run: docker build -t app:1.0 .
+        text:
+          en: Builds the image from the Dockerfile of this folder
+          pt: Constrói a imagem a partir do Dockerfile desta pasta
+      - run: docker save -o app.tar app:1.0
+        text:
+          en: Writes the image in a file
+          pt: Escreve a imagem num ficheiro
+  - title:
+      en: Jobs
+      pt: Jobs
+    items:
+      - run: kubectl create job once --image=busybox -- echo hello
+        text:
+          en: A Job that runs one command
+          pt: Um Job que corre um comando
+      - run: kubectl create cronjob clean --image=busybox --schedule='*/15 * * * *' -- echo clean
+        text:
+          en: A CronJob, every 15 minutes
+          pt: Um CronJob, a cada 15 minutos
+      - run: kubectl create job now --from=cronjob/clean
+        text:
+          en: Runs the CronJob now
+          pt: Corre o CronJob agora
+  - title:
+      en: Configuration
+      pt: Configuração
+    items:
+      - run: kubectl create configmap app --from-literal=mode=fast --from-file=app.conf
+        text:
+          en: A ConfigMap from a value and a file
+          pt: Um ConfigMap a partir de um valor e de um ficheiro
+      - run: kubectl create secret generic app --from-literal=user=admin
+        text:
+          en: A Secret from a value
+          pt: Um Secret a partir de um valor
+      - run: kubectl set env deploy/web --from=configmap/app
+        text:
+          en: Every key of a ConfigMap as a variable
+          pt: Todas as chaves de um ConfigMap como variáveis
+      - run: kubectl set resources deploy/web --requests=cpu=100m,memory=64Mi --limits=memory=128Mi
+        text:
+          en: Requests and limits
+          pt: Requests e limits
+      - run: kubectl set serviceaccount deploy/web app
+        text:
+          en: The ServiceAccount of the Pods
+          pt: A ServiceAccount dos Pods
+  - title:
+      en: New versions
+      pt: Versões novas
+    items:
+      - run: kubectl set image deploy/web nginx=nginx:1.30
+        text:
+          en: Changes the image and starts a rollout
+          pt: Muda a imagem e começa um rollout
+      - run: kubectl rollout status deploy/web
+        text:
+          en: Waits until the rollout ends
+          pt: Espera até o rollout acabar
+      - run: kubectl rollout undo deploy/web
+        text:
+          en: Goes back to the previous version
+          pt: Volta à versão anterior
+      - run: kubectl set selector service web app=web,version=green
+        text:
+          en: Moves the Service to other Pods
+          pt: Passa o Service para outros Pods
+  - title:
+      en: Helm and Kustomize
+      pt: Helm e Kustomize
+    items:
+      - run: helm upgrade --install web <repo>/<chart> -n <namespace> --set replicaCount=2
+        text:
+          en: Installs the release, or upgrades it if it exists
+          pt: Instala a release, ou atualiza-a se já existir
+      - run: helm get values web -n <namespace>
+        text:
+          en: The values that you set in a release
+          pt: Os valores que definiste numa release
+      - run: helm rollback web 1 -n <namespace>
+        text:
+          en: Goes back to revision 1. helm history lists them
+          pt: Volta à revisão 1. O helm history lista-as
+      - run: kubectl apply -k <folder>
+        text:
+          en: Applies a kustomization. kubectl diff -k shows the changes first
+          pt: Aplica uma kustomization. O kubectl diff -k mostra antes as mudanças
+  - title:
+      en: Network
+      pt: Rede
+    items:
+      - run: kubectl expose deploy web --port=80 --target-port=8080
+        text:
+          en: A Service for a Deployment
+          pt: Um Service para um Deployment
+      - run: kubectl create ingress web --class=<class> --rule='example.com/*=web:80'
+        text:
+          en: An Ingress for a host and all its paths
+          pt: Um Ingress para um host e todos os caminhos
+      - run: kubectl port-forward deploy/web 8080:80
+        text:
+          en: Port 8080 of this computer goes to port 80 of a Pod
+          pt: A porta 8080 deste computador vai para a porta 80 de um Pod
+  - title:
+      en: Look inside
+      pt: Ver por dentro
+    items:
+      - run: kubectl logs deploy/web -c nginx --tail=20
+        text:
+          en: The last lines of one container
+          pt: As últimas linhas de um contentor
+      - run: kubectl exec -it deploy/web -- sh
+        text:
+          en: A shell in a container
+          pt: Uma shell num contentor
+      - run: kubectl debug -it <pod> --image=busybox --target=<container> -- sh
+        text:
+          en: A container with tools, next to one without a shell
+          pt: Um contentor com ferramentas, ao lado de um sem shell
+      - run: kubectl top pods --containers --sort-by=memory
+        text:
+          en: The memory of each container, with the largest Pod first
+          pt: A memória de cada contentor, com o maior Pod primeiro

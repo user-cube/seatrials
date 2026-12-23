@@ -1,0 +1,33 @@
+summary:
+  en: Kustomize changes plain YAML without templates. It is part of kubectl.
+  pt: O Kustomize muda YAML simples, sem templates. Faz parte do kubectl.
+concepts:
+  - term:
+      en: kustomization.yaml
+      pt: kustomization.yaml
+    text:
+      en: "Lists the resources, and what to change in them: namespace, labels, images, replicas."
+      pt: "Lista os recursos e o que mudar neles: namespace, labels, imagens, réplicas."
+  - term:
+      en: Base and overlay
+      pt: Base e overlay
+    text:
+      en: The base has what is common. Each overlay points to it, and changes what is different, such as in production.
+      pt: A base tem o que é comum. Cada overlay aponta para ela e muda o que é diferente, como em produção.
+  - term:
+      en: Patches
+      pt: Patches
+    text:
+      en: A piece of YAML with only the fields to change in one resource.
+      pt: Um pedaço de YAML só com os campos a mudar num recurso.
+  - term:
+      en: configMapGenerator
+      pt: configMapGenerator
+    text:
+      en: Creates a ConfigMap from files or values. Its name ends with a hash, so a change makes new Pods.
+      pt: Cria um ConfigMap a partir de ficheiros ou valores. O nome acaba com um hash, por isso uma mudança cria Pods novos.
+exam:
+  - en: kubectl kustomize <folder> shows the result, and kubectl apply -k <folder> applies it.
+    pt: kubectl kustomize <pasta> mostra o resultado, e kubectl apply -k <pasta> aplica-o.
+  - en: "Use the folder in the command, not the file: kustomization.yaml is found by its name."
+    pt: "Usa a pasta no comando, não o ficheiro: o kustomization.yaml é encontrado pelo nome."

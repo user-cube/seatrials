@@ -1,0 +1,33 @@
+summary:
+  en: An image has an application and all that it needs to run. A Dockerfile says how to build it, and a registry keeps it.
+  pt: Uma imagem tem uma aplicação e tudo o que ela precisa para correr. Um Dockerfile diz como a construir, e um registo guarda-a.
+concepts:
+  - term:
+      en: Dockerfile
+      pt: Dockerfile
+    text:
+      en: FROM is the base image, COPY adds files, RUN runs a command in the build, USER chooses the user and CMD is what the container runs.
+      pt: FROM é a imagem de base, COPY junta ficheiros, RUN corre um comando na construção, USER escolhe o utilizador e CMD é o que o contentor corre.
+  - term:
+      en: Name and tag
+      pt: Nome e tag
+    text:
+      en: registry/name:tag. Without a registry it is Docker Hub, and without a tag it is latest.
+      pt: registo/nome:tag. Sem registo é o Docker Hub, e sem tag é latest.
+  - term:
+      en: Build and share
+      pt: Construir e partilhar
+    text:
+      en: docker build makes the image, docker push sends it to a registry and docker save writes it in a file. podman has the same commands.
+      pt: O docker build faz a imagem, o docker push envia-a para um registo e o docker save escreve-a num ficheiro. O podman tem os mesmos comandos.
+  - term:
+      en: imagePullPolicy
+      pt: imagePullPolicy
+    text:
+      en: IfNotPresent by default. Always when the tag is latest or is missing.
+      pt: IfNotPresent por omissão. Always quando a tag é latest ou falta.
+exam:
+  - en: In a Pod, command replaces the ENTRYPOINT of the image, and args replaces its CMD.
+    pt: Num Pod, o command substitui o ENTRYPOINT da imagem, e o args substitui o CMD.
+  - en: A private registry needs a Secret of the type docker-registry, named in imagePullSecrets of the Pod.
+    pt: Um registo privado precisa de um Secret do tipo docker-registry, indicado em imagePullSecrets do Pod.

@@ -1,0 +1,33 @@
+summary:
+  en: "Go from the outside to the inside: the status of the Pod, its events, its logs, and then a command in the container."
+  pt: "Vai de fora para dentro: o estado do Pod, os eventos, os logs, e depois um comando no contentor."
+concepts:
+  - term:
+      en: Status
+      pt: Estado
+    text:
+      en: Pending is not on a node yet. ImagePullBackOff did not get its image. CrashLoopBackOff starts and stops again and again.
+      pt: Pending ainda não está num nó. ImagePullBackOff não conseguiu a imagem. CrashLoopBackOff arranca e para vezes sem conta.
+  - term:
+      en: kubectl describe
+      pt: kubectl describe
+    text:
+      en: The events at the end say what Kubernetes tried and why it failed.
+      pt: Os eventos no fim dizem o que o Kubernetes tentou e porque falhou.
+  - term:
+      en: kubectl exec
+      pt: kubectl exec
+    text:
+      en: kubectl exec -it <pod> -- sh opens a shell in a container that runs.
+      pt: kubectl exec -it <pod> -- sh abre uma shell num contentor que está a correr.
+  - term:
+      en: kubectl debug
+      pt: kubectl debug
+    text:
+      en: Adds a container with your tools to a Pod that runs. For images without a shell.
+      pt: Junta a um Pod que está a correr um contentor com as tuas ferramentas. Para imagens sem shell.
+exam:
+  - en: "A Deployment without Pods: the reason is in the events of its ReplicaSet, with kubectl describe rs."
+    pt: "Um Deployment sem Pods: a razão está nos eventos do ReplicaSet, com kubectl describe rs."
+  - en: Some fields of a Pod can not change. Save it with -o yaml, edit it and use kubectl replace --force -f <file>.
+    pt: Alguns campos de um Pod não podem mudar. Guarda-o com -o yaml, edita-o e usa kubectl replace --force -f <ficheiro>.

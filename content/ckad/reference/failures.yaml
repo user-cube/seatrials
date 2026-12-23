@@ -1,0 +1,78 @@
+sources:
+  - - Debug Pods
+    - https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
+  - - Debug Running Pods
+    - https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+  - - Debug Services
+    - https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+items:
+  - sign: ImagePullBackOff
+    run: kubectl describe pod <pod>
+    text:
+      en: The image name or tag is wrong, or the registry needs a Secret in imagePullSecrets.
+      pt: O nome ou a tag da imagem está errado, ou o registo precisa de um Secret em imagePullSecrets.
+  - sign: CrashLoopBackOff
+    run: kubectl logs <pod> --previous
+    text:
+      en: The container starts and ends again and again. The log of the last run says why.
+      pt: O contentor arranca e termina vezes sem conta. O log da última execução diz porquê.
+  - sign: CreateContainerConfigError
+    run: kubectl describe pod <pod>
+    text:
+      en: A ConfigMap, a Secret or one of their keys does not exist in this namespace.
+      pt: Um ConfigMap, um Secret ou uma das chaves não existe neste namespace.
+  - sign: OOMKilled
+    run: kubectl describe pod <pod>
+    text:
+      en: The container used more memory than its limit. Exit code 137.
+      pt: O contentor usou mais memória do que o limit. Código de saída 137.
+  - sign: Pending, FailedScheduling
+    run: kubectl describe pod <pod>
+    text:
+      en: "No node fits: the requests are too big, or a PVC is not bound."
+      pt: "Nenhum nó serve: os requests são demasiado grandes, ou um PVC está por ligar."
+  - sign: Init:0/1
+    run: kubectl logs <pod> -c <init-container>
+    text:
+      en: An init container has not finished. The others wait for it.
+      pt: Um init container ainda não terminou. Os outros esperam por ele.
+  - sign: Running, 0/1 ready
+    run: kubectl describe pod <pod>
+    text:
+      en: The readiness probe fails. Check its path and port.
+      pt: A readiness probe falha. Verifica o caminho e a porta.
+  - sign: Running, many restarts
+    run: kubectl get events --field-selector involvedObject.name=<pod>
+    text:
+      en: "Often the liveness probe: a wrong path or port, or an application that starts slowly."
+      pt: "Muitas vezes é a liveness probe: caminho ou porta errados, ou uma aplicação que arranca devagar."
+  - sign: Deployment, but no Pods
+    run: kubectl describe rs -l app=<app>
+    text:
+      en: The cluster refuses the Pods, such as for a quota or a ServiceAccount that does not exist.
+      pt: O cluster recusa os Pods, por exemplo por uma quota ou uma ServiceAccount que não existe.
+  - sign: "Service: no answer"
+    run: kubectl get endpointslices -l kubernetes.io/service-name=<service>
+    text:
+      en: "No endpoints: the selector matches no ready Pod. With endpoints: check targetPort."
+      pt: "Sem endpoints: o selector não corresponde a nenhum Pod pronto. Com endpoints: verifica o targetPort."
+  - sign: "Ingress: no answer"
+    run: kubectl describe ingress <ingress>
+    text:
+      en: Check the class, the host, the path and the port of the Service.
+      pt: Verifica a classe, o host, o caminho e a porta do Service.
+  - sign: no matches for kind
+    run: kubectl explain <kind>
+    text:
+      en: The apiVersion of the file is wrong, or this cluster no longer has it.
+      pt: A apiVersion do ficheiro está errada, ou este cluster já não a tem.
+  - sign: Forbidden
+    run: kubectl auth can-i --list -n <namespace> --as=system:serviceaccount:<namespace>:<account>
+    text:
+      en: The account has no Role for this, or a quota refuses the object. The message says which.
+      pt: A conta não tem um Role para isto, ou uma quota recusa o objeto. A mensagem diz qual.
+  - sign: Read-only file system
+    run: kubectl get pod <pod> -o yaml
+    text:
+      en: readOnlyRootFilesystem is on. Mount an emptyDir where the application writes.
+      pt: O readOnlyRootFilesystem está ligado. Monta um emptyDir onde a aplicação escreve.

@@ -1,4 +1,4 @@
-intro: Every topic of the official curriculum, with the pages to study it, the first hands-on tasks and the rules of the exam. Notes come later.
+intro: Hands-on tasks on a real cluster, and notes on each topic of the curriculum. Study first, then solve the tasks against the clock.
 mockp: The CKAD has no multiple-choice questions.
 topicp: The CKAD has no multiple-choice questions.
 checked: Checked against the official pages on 22 December 2026. Rules and prices change, so confirm them there before your exam.
@@ -10,7 +10,35 @@ courses:
     - https://training.linuxfoundation.org/training/introduction-to-kubernetes/
     - Free course by the Linux Foundation, for the base concepts.
 mocks: {}
-conf: []
+conf:
+  - - Init container / sidecar
+    - Has to finish before the others start / keeps running next to them.
+  - - command / args
+    - Replaces the ENTRYPOINT / replaces the CMD.
+  - - Liveness / readiness / startup
+    - Restarts the container / takes it out of the Service / makes the other two wait.
+  - - Canary / blue-green
+    - A few users get the new version / all of them, at once.
+  - - maxSurge / maxUnavailable
+    - Extra Pods during an update / Pods that can be missing.
+  - - completions / parallelism
+    - How many Pods have to finish / how many run at the same time.
+  - - Requests / limits
+    - What the scheduler reserves / the maximum of the container.
+  - - ResourceQuota / LimitRange
+    - The sum of the namespace / each container.
+  - - env / envFrom
+    - One key, with the name you choose / all the keys.
+  - - data / stringData
+    - base64 / plain text, in the YAML of a Secret.
+  - - Role / RoleBinding
+    - What can be done / who can do it.
+  - - port / targetPort
+    - Of the Service / of the container.
+  - - Exact / Prefix
+    - Only that path / also the paths below it.
+  - - Helm / Kustomize
+    - Templates and values / a base and overlays.
 facts:
   - - 2 h
     - to solve the tasks
@@ -62,6 +90,13 @@ rules:
     - - The result arrives by email within 24 hours.
       - Never share exam tasks, not even from memory. You can lose your certifications.
       - To renew, pass the exam again before it expires.
-labs: []
+labs:
+  - Create a Deployment, change its image and go back.
+  - Create a CronJob, and run it now.
+  - Give the Deployment its settings from a ConfigMap, and see them.
+  - Expose it, and reach it by name from another Pod.
+  - Move the Service to a second version, as in a blue/green release.
+  - Set a quota, and see why a Deployment has no Pods.
+  - Clean everything up.
 refhint: probe, Secret, canary…
 noteshint: Helm, probe, Ingress…
