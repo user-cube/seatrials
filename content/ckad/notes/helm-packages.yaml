@@ -1,0 +1,33 @@
+summary:
+  en: "Helm installs an application from a chart: a package of templates, with values that you can change."
+  pt: "O Helm instala uma aplicação a partir de um chart: um pacote de templates, com valores que podes mudar."
+concepts:
+  - term:
+      en: Chart and release
+      pt: Chart e release
+    text:
+      en: A chart is the package. A release is one installation of it, with a name, in a namespace.
+      pt: Um chart é o pacote. Uma release é uma instalação dele, com um nome, num namespace.
+  - term:
+      en: Values
+      pt: Values
+    text:
+      en: helm show values lists the settings of a chart. --set or -f values.yaml changes them.
+      pt: O helm show values lista as definições de um chart. O --set ou o -f values.yaml mudam-nas.
+  - term:
+      en: Upgrade
+      pt: Upgrade
+    text:
+      en: helm upgrade changes a release. With --set, every other value goes back to the chart default, unless you add --reset-then-reuse-values.
+      pt: O helm upgrade muda uma release. Com --set, os outros valores voltam aos do chart, a não ser que juntes --reset-then-reuse-values.
+  - term:
+      en: Revisions
+      pt: Revisões
+    text:
+      en: helm history lists them, and helm rollback <release> <revision> goes back to one.
+      pt: O helm history lista-as, e o helm rollback <release> <revisão> volta a uma delas.
+exam:
+  - en: helm list only shows the current namespace. Use -n <namespace>, or -A for all.
+    pt: O helm list só mostra o namespace atual. Usa -n <namespace>, ou -A para todos.
+  - en: helm repo add and helm repo update first, then helm install <release> <repo>/<chart> -n <namespace>.
+    pt: Primeiro helm repo add e helm repo update, e depois helm install <release> <repo>/<chart> -n <namespace>.

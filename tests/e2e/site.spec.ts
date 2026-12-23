@@ -549,9 +549,9 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await expect(page.locator('a.examcard[href$=cka]')).toContainText('2 tasks solved');
 });
 
-for (const [id, name, topics, domains, pass] of [['ckad', 'CKAD', 23, 5, '66%'], ['cks', 'CKS', 26, 6, '67%'], ['ckne', 'CKNE', 22, 5, '67%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
+for (const [id, name, stage, topics, domains, pass] of [['ckad', 'CKAD', 'Beta', 23, 5, '66%'], ['cks', 'CKS', 'Alpha', 26, 6, '67%'], ['ckne', 'CKNE', 'Alpha', 22, 5, '67%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
   await page.goto('/' + id);
-  await expect(page.locator('#switch .maturity')).toHaveText('Alpha');
+  await expect(page.locator('#switch .maturity')).toHaveText(stage);
   await openPage(page, 'exam');
   await expect(page.locator('#dom h3')).toHaveCount(domains);
   await page.goto(`/${id}-notes`);
@@ -601,7 +601,6 @@ test('the CKAD has the tasks that it shares with the CKA, in its own domains', a
   const card = page.locator('a.examcard', { hasText: 'CKAD' });
   await expect(card).toContainText(/Hands-on.*\d+ tasks on a real cluster/s);
   await card.click();
-  await expect(page.locator('#maturitynote')).toContainText('the first tasks');
   await openPage(page, 'tasks');
   const tasks = JSON.parse(readFileSync('public/exams/ckad/lab.json', 'utf8')).tasks.length;
   await expect(page.locator('#picker button')).toHaveCount(tasks + 1); // and how to start
@@ -609,7 +608,13 @@ test('the CKAD has the tasks that it shares with the CKA, in its own domains', a
   await expect(page.locator('#shown .domain')).toHaveText('Services and Networking');
   await page.locator('#picker [data-t=app-start]').click();
   await expect(page.locator('#shown .domain')).toHaveText('Application Observability and Maintenance');
-  await expect(page.locator('#nav-main a')).toHaveText(['Home', 'Tasks', 'Exam']);
+  await expect(page.locator('#nav-main a')).toHaveText(['Home', 'Tasks', 'Notes', 'Reference', 'Exam']);
+  // The notes open the tasks of their topic.
+  await openPage(page, 'notes');
+  await page.locator('#picker [data-go=secrets]').click();
+  await expect(page.locator('#shown h2').first()).toHaveText('Secrets');
+  await page.locator('#shown [data-go=app-config]').click();
+  await expect(page.locator('.task h2')).toHaveText('Give an application its configuration');
 });
 
 // The preview server shows the app for unknown addresses. Cloudflare Pages and GitHub Pages show this file.

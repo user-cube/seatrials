@@ -56,11 +56,41 @@ domains:
       - network-policies
       - services
       - ingress-rules
-labs: []
+labs:
+  - |-
+    kubectl create ns ckad && kubectl config set-context --current --namespace=ckad
+    kubectl create deploy web --image=nginx:1.29 --replicas=2 && kubectl rollout status deploy/web
+    kubectl set image deploy/web nginx=nginx:1.30 && kubectl rollout status deploy/web
+    kubectl rollout undo deploy/web
+  - |-
+    kubectl create cronjob hello --image=busybox --schedule='*/5 * * * *' -- echo hello
+    kubectl create job now --from=cronjob/hello
+    kubectl wait job/now --for=condition=Complete --timeout=60s && kubectl logs job/now
+  - |-
+    kubectl create configmap app --from-literal=MODE=fast
+    kubectl set env deploy/web --from=configmap/app && kubectl rollout status deploy/web
+    kubectl exec deploy/web -- printenv MODE
+  - |-
+    kubectl expose deploy web --port=80
+    kubectl run tmp --rm -it --restart=Never --image=busybox -- wget -qO- web
+  - |-
+    kubectl create deploy green --image=nginx:1.30 && kubectl rollout status deploy/green
+    kubectl set selector service web app=green
+    kubectl get endpointslices -l kubernetes.io/service-name=web
+  - |-
+    kubectl create quota small --hard=requests.memory=256Mi
+    kubectl create deploy late --image=nginx && kubectl get deploy late
+    kubectl describe rs -l app=late
+    kubectl set resources deploy/late --requests=memory=64Mi && kubectl rollout status deploy/late
+  - |-
+    kubectl config set-context --current --namespace=default
+    kubectl delete ns ckad
 study:
   container-images:
     - - Images
       - https://kubernetes.io/docs/concepts/containers/images/
+    - - Define a Command and Arguments for a Container
+      - https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/
     - - Dockerfile reference
       - https://docs.docker.com/reference/dockerfile/
   workload-resources:

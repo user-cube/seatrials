@@ -1,0 +1,33 @@
+summary:
+  en: A Service gives a stable name and address to a set of Pods, chosen by labels.
+  pt: Um Service dá um nome e um endereço estáveis a um conjunto de Pods, escolhidos por labels.
+concepts:
+  - term:
+      en: ClusterIP
+      pt: ClusterIP
+    text:
+      en: The default. An address that only works inside the cluster.
+      pt: O tipo por omissão. Um endereço que só funciona dentro do cluster.
+  - term:
+      en: NodePort
+      pt: NodePort
+    text:
+      en: Also opens a port on every node, from 30000 to 32767.
+      pt: Abre também uma porta em todos os nós, de 30000 a 32767.
+  - term:
+      en: LoadBalancer
+      pt: LoadBalancer
+    text:
+      en: Also asks the cloud, or another controller, for an external load balancer.
+      pt: Pede também à cloud, ou a outro controlador, um load balancer externo.
+  - term:
+      en: EndpointSlices
+      pt: EndpointSlices
+    text:
+      en: The list of ready Pods behind a Service. Empty means the selector matches no ready Pod.
+      pt: A lista de Pods prontos atrás de um Service. Vazia quer dizer que o selector não corresponde a nenhum Pod pronto.
+exam:
+  - en: port is the port of the Service, targetPort the port of the container. A wrong targetPort gives refused connections.
+    pt: O port é a porta do Service, o targetPort a do contentor. Um targetPort errado dá ligações recusadas.
+  - en: kubectl expose deploy <name> --port=80 --target-port=8080 --type=NodePort creates one fast.
+    pt: kubectl expose deploy <nome> --port=80 --target-port=8080 --type=NodePort cria um depressa.

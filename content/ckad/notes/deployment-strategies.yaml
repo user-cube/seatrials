@@ -1,0 +1,27 @@
+summary:
+  en: Ways to give a new version to the users. With only Deployments and a Service, labels do the work.
+  pt: Formas de dar uma versão nova aos utilizadores. Só com Deployments e um Service, são as labels que fazem o trabalho.
+concepts:
+  - term:
+      en: Canary
+      pt: Canary
+    text:
+      en: A few Pods have the new version, behind the same Service. With 1 new Pod in 5, it gets about 20% of the traffic.
+      pt: Alguns Pods têm a versão nova, atrás do mesmo Service. Com 1 Pod novo em 5, ela recebe cerca de 20% do tráfego.
+  - term:
+      en: Blue/green
+      pt: Blue/green
+    text:
+      en: Both versions run with all their Pods. The selector of the Service moves from one to the other at once.
+      pt: As duas versões correm com todos os Pods. O selector do Service passa de uma para a outra de uma vez.
+  - term:
+      en: Labels
+      pt: Labels
+    text:
+      en: One label is the same in both versions, such as app. Another one tells them apart, such as version.
+      pt: Uma label é igual nas duas versões, como app. Outra distingue-as, como version.
+exam:
+  - en: kubectl set selector service <name> app=web,version=green replaces the whole selector.
+    pt: kubectl set selector service <nome> app=web,version=green substitui o selector inteiro.
+  - en: "Look at the EndpointSlices of the Service after the change: they show which Pods get the traffic."
+    pt: "Olha para os EndpointSlices do Service depois da mudança: mostram que Pods recebem o tráfego."

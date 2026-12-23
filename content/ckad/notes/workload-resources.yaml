@@ -1,0 +1,39 @@
+summary:
+  en: You almost never create a Pod alone. A controller creates it, and which one depends on the work.
+  pt: Quase nunca se cria um Pod sozinho. É um controlador que o cria, e qual depende do trabalho.
+concepts:
+  - term:
+      en: Deployment
+      pt: Deployment
+    text:
+      en: For an application without state. Every Pod is the same, and any of them can be replaced.
+      pt: Para uma aplicação sem estado. Os Pods são todos iguais, e qualquer um pode ser substituído.
+  - term:
+      en: StatefulSet
+      pt: StatefulSet
+    text:
+      en: Each Pod keeps its name, such as db-0, and its own volume. For databases.
+      pt: Cada Pod mantém o nome, como db-0, e o seu próprio volume. Para bases de dados.
+  - term:
+      en: DaemonSet
+      pt: DaemonSet
+    text:
+      en: One Pod on each node. For agents that collect logs or metrics.
+      pt: Um Pod em cada nó. Para agentes que recolhem logs ou métricas.
+  - term:
+      en: Job
+      pt: Job
+    text:
+      en: Work that ends. completions says how many Pods have to finish, and parallelism how many run at the same time.
+      pt: Trabalho que acaba. O completions diz quantos Pods têm de terminar, e o parallelism quantos correm ao mesmo tempo.
+  - term:
+      en: CronJob
+      pt: CronJob
+    text:
+      en: "Creates a Job at each time of its schedule: minute, hour, day of the month, month and day of the week."
+      pt: "Cria um Job a cada hora marcada no schedule: minuto, hora, dia do mês, mês e dia da semana."
+exam:
+  - en: kubectl create job <name> --from=cronjob/<cronjob> runs a CronJob now.
+    pt: kubectl create job <nome> --from=cronjob/<cronjob> corre um CronJob agora.
+  - en: "backoffLimit and activeDeadlineSeconds belong to the Job, and restartPolicy to its Pod: OnFailure or Never."
+    pt: "O backoffLimit e o activeDeadlineSeconds são do Job, e o restartPolicy é do Pod: OnFailure ou Never."

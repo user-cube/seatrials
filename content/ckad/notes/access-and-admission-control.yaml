@@ -1,0 +1,33 @@
+summary:
+  en: "Each request to the API passes three steps: who you are, if you can do it, and if the object is accepted."
+  pt: "Cada pedido à API passa por três passos: quem és, se podes fazê-lo, e se o objeto é aceite."
+concepts:
+  - term:
+      en: Authentication
+      pt: Autenticação
+    text:
+      en: Who asks. People use a certificate or a token, and Pods use a ServiceAccount.
+      pt: Quem pede. As pessoas usam um certificado ou um token, e os Pods usam uma ServiceAccount.
+  - term:
+      en: Authorization
+      pt: Autorização
+    text:
+      en: What they can do. RBAC adds up the rules of their Roles, and refuses the rest.
+      pt: O que pode fazer. O RBAC soma as regras dos seus Roles e recusa o resto.
+  - term:
+      en: Admission
+      pt: Admissão
+    text:
+      en: Looks at the object. It can change it, such as adding defaults, or refuse it.
+      pt: Olha para o objeto. Pode mudá-lo, como juntar valores por omissão, ou recusá-lo.
+  - term:
+      en: Role and RoleBinding
+      pt: Role e RoleBinding
+    text:
+      en: The Role lists verbs and resources in one namespace. The binding gives it to someone.
+      pt: O Role lista verbos e recursos num namespace. O binding dá-o a alguém.
+exam:
+  - en: kubectl auth can-i <verb> <resource> -n <namespace> --as=<subject> tests a permission. --list shows them all.
+    pt: kubectl auth can-i <verbo> <recurso> -n <namespace> --as=<subject> testa uma permissão. O --list mostra todas.
+  - en: Forbidden can come from RBAC or from admission, such as a quota. The message says which.
+    pt: Forbidden pode vir do RBAC ou da admissão, como uma quota. A mensagem diz qual.

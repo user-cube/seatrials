@@ -1,0 +1,33 @@
+summary:
+  en: The securityContext says what a container can do on the node. Give it only what it needs.
+  pt: O securityContext diz o que um contentor pode fazer no nó. Dá-lhe só o que ele precisa.
+concepts:
+  - term:
+      en: Pod or container
+      pt: Pod ou contentor
+    text:
+      en: In the Pod it is for all the containers. In a container it is only for that one, and it wins.
+      pt: No Pod vale para todos os contentores. Num contentor vale só para esse, e ganha.
+  - term:
+      en: User
+      pt: Utilizador
+    text:
+      en: "runAsUser and runAsGroup choose the ids. runAsNonRoot: true refuses to start as root."
+      pt: "runAsUser e runAsGroup escolhem os ids. runAsNonRoot: true recusa arrancar como root."
+  - term:
+      en: Capabilities
+      pt: Capabilities
+    text:
+      en: Small parts of the power of root. Drop ALL, and add only what is missing, such as NET_BIND_SERVICE.
+      pt: Pequenas partes do poder de root. Tira ALL e junta só o que falta, como NET_BIND_SERVICE.
+  - term:
+      en: Files and privileges
+      pt: Ficheiros e privilégios
+    text:
+      en: "readOnlyRootFilesystem: true stops writes in the image. allowPrivilegeEscalation: false stops a process from getting more rights."
+      pt: "readOnlyRootFilesystem: true impede escritas na imagem. allowPrivilegeEscalation: false impede um processo de ganhar mais direitos."
+exam:
+  - en: capabilities, privileged and readOnlyRootFilesystem only exist in the container. fsGroup only exists in the Pod.
+    pt: capabilities, privileged e readOnlyRootFilesystem só existem no contentor. O fsGroup só existe no Pod.
+  - en: With a read-only root, mount an emptyDir where the application writes, such as /tmp.
+    pt: Com a raiz só de leitura, monta um emptyDir onde a aplicação escreve, como /tmp.

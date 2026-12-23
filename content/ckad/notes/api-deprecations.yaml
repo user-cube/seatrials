@@ -1,0 +1,33 @@
+summary:
+  en: Each type has an API version. A new release of Kubernetes can remove old ones, and then old manifests fail.
+  pt: Cada tipo tem uma versão da API. Uma versão nova do Kubernetes pode remover as antigas, e os manifestos antigos falham.
+concepts:
+  - term:
+      en: Alpha, beta and stable
+      pt: Alpha, beta e estável
+    text:
+      en: v1alpha1 can change at any time, v1beta1 is tested and can still change, and v1 is stable.
+      pt: v1alpha1 pode mudar a qualquer momento, v1beta1 está testada e ainda pode mudar, e v1 é estável.
+  - term:
+      en: Deprecated
+      pt: Descontinuada
+    text:
+      en: It still works, and kubectl shows a warning with the version to use.
+      pt: Ainda funciona, e o kubectl mostra um aviso com a versão a usar.
+  - term:
+      en: Removed
+      pt: Removida
+    text:
+      en: The API server no longer knows it. The objects are still there, in the new version.
+      pt: O API server já não a conhece. Os objetos continuam lá, na versão nova.
+  - term:
+      en: New fields
+      pt: Campos novos
+    text:
+      en: A new version can also move or rename fields. The migration guide lists them.
+      pt: Uma versão nova também pode mudar campos de sítio ou de nome. O guia de migração lista-os.
+exam:
+  - en: "no matches for kind: the apiVersion is wrong or was removed. kubectl explain <kind> shows the right one."
+    pt: "no matches for kind: a apiVersion está errada ou foi removida. O kubectl explain <kind> mostra a certa."
+  - en: kubectl apply --dry-run=server -f <file> asks the cluster to check a file, and changes nothing.
+    pt: kubectl apply --dry-run=server -f <ficheiro> pede ao cluster para validar um ficheiro, e não muda nada.

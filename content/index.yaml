@@ -14,7 +14,7 @@
   name: CKAD
   title: Certified Kubernetes Application Developer
   lab: true
-  maturity: alpha
+  maturity: beta
 - id: cks
   name: CKS
   title: Certified Kubernetes Security Specialist

@@ -1,0 +1,33 @@
+summary:
+  en: kubectl top shows how much CPU and memory the Pods and nodes use now.
+  pt: O kubectl top mostra quanto CPU e memória os Pods e os nós usam agora.
+concepts:
+  - term:
+      en: Metrics Server
+      pt: Metrics Server
+    text:
+      en: Collects the numbers from every kubelet. Without it, kubectl top says Metrics API not available.
+      pt: Recolhe os números de todos os kubelets. Sem ele, o kubectl top diz Metrics API not available.
+  - term:
+      en: kubectl top pods
+      pt: kubectl top pods
+    text:
+      en: The sum of the containers of each Pod. --containers shows each one.
+      pt: A soma dos contentores de cada Pod. O --containers mostra cada um.
+  - term:
+      en: Units
+      pt: Unidades
+    text:
+      en: 250m of CPU is a quarter of one CPU. Memory is in Mi.
+      pt: 250m de CPU é um quarto de um CPU. A memória vem em Mi.
+  - term:
+      en: Only now
+      pt: Só agora
+    text:
+      en: It keeps no history. For that you need another tool, such as Prometheus.
+      pt: Não guarda histórico. Para isso precisas de outra ferramenta, como o Prometheus.
+exam:
+  - en: kubectl top pods -A --sort-by=memory or --sort-by=cpu puts the largest first.
+    pt: kubectl top pods -A --sort-by=memory ou --sort-by=cpu põe o maior primeiro.
+  - en: It shows the use, not the requests and limits. Those are in kubectl describe pod.
+    pt: Mostra o uso, não os requests e limits. Esses estão no kubectl describe pod.

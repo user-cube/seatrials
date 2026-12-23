@@ -1,0 +1,33 @@
+summary:
+  en: Requests choose the node, limits stop a container that uses too much, and quotas do the sums of a namespace.
+  pt: Os requests escolhem o nó, os limits travam um contentor que usa demais, e as quotas fazem as contas de um namespace.
+concepts:
+  - term:
+      en: Requests
+      pt: Requests
+    text:
+      en: What the scheduler reserves on a node. If no node has it free, the Pod stays Pending.
+      pt: O que o scheduler reserva num nó. Se nenhum nó o tiver livre, o Pod fica Pending.
+  - term:
+      en: Limits
+      pt: Limits
+    text:
+      en: The maximum. Above the CPU limit it gets slower, and above the memory limit it is stopped with OOMKilled.
+      pt: O máximo. Acima do limit de CPU fica mais lento, e acima do de memória é parado com OOMKilled.
+  - term:
+      en: ResourceQuota
+      pt: ResourceQuota
+    text:
+      en: The maximum for the sum of a namespace, also for the number of objects.
+      pt: O máximo para a soma de um namespace, também para o número de objetos.
+  - term:
+      en: LimitRange
+      pt: LimitRange
+    text:
+      en: Default values, a minimum and a maximum for each container of a namespace.
+      pt: Valores por omissão, um mínimo e um máximo para cada contentor de um namespace.
+exam:
+  - en: With a quota for CPU or memory, a Pod without those requests or limits is refused.
+    pt: Com uma quota de CPU ou memória, um Pod sem esses requests ou limits é recusado.
+  - en: kubectl set resources deploy <name> --requests=cpu=100m,memory=128Mi --limits=memory=256Mi needs no editor.
+    pt: kubectl set resources deploy <nome> --requests=cpu=100m,memory=128Mi --limits=memory=256Mi não precisa de editor.

@@ -1,0 +1,33 @@
+summary:
+  en: A Deployment changes its Pods a few at a time, and keeps the old versions to go back.
+  pt: Um Deployment muda os Pods poucos de cada vez e guarda as versões antigas para poder voltar atrás.
+concepts:
+  - term:
+      en: RollingUpdate
+      pt: RollingUpdate
+    text:
+      en: The default strategy. maxSurge says how many extra Pods, and maxUnavailable how many can be missing.
+      pt: A estratégia por omissão. O maxSurge diz quantos Pods a mais, e o maxUnavailable quantos podem faltar.
+  - term:
+      en: Recreate
+      pt: Recreate
+    text:
+      en: Removes every old Pod before it creates the new ones. There is a moment without Pods.
+      pt: Remove todos os Pods antigos antes de criar os novos. Há um momento sem Pods.
+  - term:
+      en: Revisions
+      pt: Revisões
+    text:
+      en: Each change of the template creates a new ReplicaSet. kubectl rollout history lists them.
+      pt: Cada mudança do template cria um ReplicaSet novo. O kubectl rollout history lista-os.
+  - term:
+      en: Rollback
+      pt: Rollback
+    text:
+      en: kubectl rollout undo goes back one revision, or to the one in --to-revision.
+      pt: O kubectl rollout undo volta uma revisão atrás, ou à indicada em --to-revision.
+exam:
+  - en: kubectl set image deploy/<name> <container>=<image> starts a rollout without an editor.
+    pt: kubectl set image deploy/<nome> <contentor>=<imagem> começa um rollout sem editor.
+  - en: Changing replicas does not create a revision. Only the Pod template does.
+    pt: Mudar as réplicas não cria uma revisão. Só o template do Pod cria.

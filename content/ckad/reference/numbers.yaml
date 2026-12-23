@@ -1,0 +1,62 @@
+sources:
+  - - Deployments
+    - https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  - - Configure Liveness, Readiness and Startup Probes
+    - https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+  - - CronJob
+    - https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/
+  - - Resource Management for Pods and Containers
+    - https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+items:
+  - value: 30000-32767
+    text:
+      en: NodePort range
+      pt: gama das NodePorts
+  - value: 25%
+    text:
+      en: default maxSurge and maxUnavailable of a Deployment
+      pt: maxSurge e maxUnavailable por omissão de um Deployment
+  - value: 10 revisions
+    text:
+      en: kept by a Deployment to go back
+      pt: guardadas por um Deployment para voltar atrás
+  - value: 10 s, 3 times
+    text:
+      en: a probe asks every 10 s, and gives up after 3 failures, by default
+      pt: uma probe pergunta a cada 10 s e desiste ao fim de 3 falhas, por omissão
+  - value: 1 s
+    text:
+      en: default time that a probe waits for the answer
+      pt: tempo por omissão que uma probe espera pela resposta
+  - value: 30 s
+    text:
+      en: a container has to stop by itself, before it is killed
+      pt: para um contentor parar sozinho, antes de ser morto
+  - value: 6 retries
+    text:
+      en: of a Job by default, in backoffLimit
+      pt: de um Job por omissão, em backoffLimit
+  - value: 3 and 1
+    text:
+      en: finished and failed Jobs that a CronJob keeps
+      pt: Jobs terminados e falhados que um CronJob guarda
+  - value: 1 MiB
+    text:
+      en: maximum size of a ConfigMap or a Secret
+      pt: tamanho máximo de um ConfigMap ou de um Secret
+  - value: 1000m
+    text:
+      en: one CPU. 100m is a tenth
+      pt: um CPU. 100m é um décimo
+  - value: 128Mi / 128M
+    text:
+      en: 134 217 728 bytes / 128 000 000 bytes
+      pt: 134 217 728 bytes / 128 000 000 bytes
+  - value: "137"
+    text:
+      en: exit code of a container that was killed, such as with OOMKilled
+      pt: código de saída de um contentor que foi morto, como em OOMKilled
+  - value: "* * * * *"
+    text:
+      en: minute, hour, day of the month, month, day of the week
+      pt: minuto, hora, dia do mês, mês, dia da semana

@@ -1,0 +1,33 @@
+summary:
+  en: An Ingress sends HTTP requests from outside to Services, by host and path.
+  pt: Um Ingress manda pedidos HTTP de fora para Services, por host e caminho.
+concepts:
+  - term:
+      en: Ingress controller
+      pt: Ingress controller
+    text:
+      en: The program that does the work. Without one, an Ingress does nothing.
+      pt: O programa que faz o trabalho. Sem um, um Ingress não faz nada.
+  - term:
+      en: ingressClassName
+      pt: ingressClassName
+    text:
+      en: Which controller reads this Ingress. kubectl get ingressclass lists them.
+      pt: Que controlador lê este Ingress. O kubectl get ingressclass lista-os.
+  - term:
+      en: Path types
+      pt: Tipos de caminho
+    text:
+      en: "Exact is only that path. Prefix is also what is below: /shop matches /shop/cart, but not /shopping."
+      pt: "Exact é só esse caminho. Prefix é também o que está abaixo: /shop apanha /shop/cart, mas não /shopping."
+  - term:
+      en: TLS
+      pt: TLS
+    text:
+      en: tls has the hosts and a Secret with the certificate, in the namespace of the Ingress.
+      pt: O tls tem os hosts e um Secret com o certificado, no namespace do Ingress.
+exam:
+  - en: kubectl create ingress web --class=<class> --rule='example.com/shop*=shop:80' writes one. The * makes the path a Prefix.
+    pt: kubectl create ingress web --class=<classe> --rule='example.com/shop*=shop:80' escreve um. O * faz do caminho um Prefix.
+  - en: The port is the one of the Service, not the one of the container.
+    pt: A porta é a do Service, não a do contentor.

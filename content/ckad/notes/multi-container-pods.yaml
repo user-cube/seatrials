@@ -1,0 +1,33 @@
+summary:
+  en: The containers of a Pod run on the same node and start and stop together. They help each other through the network or a volume.
+  pt: Os contentores de um Pod correm no mesmo nó e arrancam e param juntos. Ajudam-se pela rede ou por um volume.
+concepts:
+  - term:
+      en: Shared network
+      pt: Rede partilhada
+    text:
+      en: One address for the whole Pod. The containers reach each other on localhost.
+      pt: Um endereço para o Pod inteiro. Os contentores chegam uns aos outros em localhost.
+  - term:
+      en: Shared volume
+      pt: Volume partilhado
+    text:
+      en: Each container has its own files. To share some, both mount the same emptyDir.
+      pt: Cada contentor tem os seus ficheiros. Para partilhar alguns, os dois montam o mesmo emptyDir.
+  - term:
+      en: Init container
+      pt: Init container
+    text:
+      en: Runs before the others and has to finish. If there are several, they run one by one.
+      pt: Corre antes dos outros e tem de terminar. Se houver vários, correm um a um.
+  - term:
+      en: Sidecar container
+      pt: Sidecar
+    text:
+      en: "An init container with restartPolicy: Always. It starts first and runs as long as the Pod."
+      pt: "Um init container com restartPolicy: Always. Arranca primeiro e corre enquanto o Pod existir."
+exam:
+  - en: "Status Init:0/1: an init container has not finished. kubectl logs <pod> -c <init container> says why."
+    pt: "Estado Init:0/1: um init container ainda não terminou. O kubectl logs <pod> -c <init container> diz porquê."
+  - en: READY 1/2 means that one of the two containers is not ready. Use -c to choose it in kubectl logs and kubectl exec.
+    pt: READY 1/2 quer dizer que um dos dois contentores não está pronto. Usa -c para o escolher no kubectl logs e no kubectl exec.
