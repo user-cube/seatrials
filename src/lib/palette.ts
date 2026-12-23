@@ -1,6 +1,6 @@
 // The quick search (⌘K / Ctrl+K): everything you can open, and the search over it. Nothing here touches the page.
 import { finder } from './find';
-import { pagesOf } from './plan';
+import { menuOf } from './plan';
 import type { ByLang, Exam, Notes, Page, Reference, SitePage, Text } from './types';
 import { topicName } from './util';
 
@@ -14,7 +14,7 @@ const NAMES: Record<Exclude<Page, SitePage>, keyof Text> = { home: 'nhome', mock
 /** Every entry, in the order they are shown when nothing is typed. */
 export function entries(exam: Exam, t: Text, notes: Notes, ref: Reference, say: (x: ByLang) => string): Entry[] {
   const list: Entry[] = [];
-  for (const page of pagesOf(!!exam.tasks)) list.push({ group: 'page', title: t[NAMES[page as keyof typeof NAMES]] as string, text: '', to: { page } });
+  for (const page of menuOf(exam, notes, ref)) list.push({ group: 'page', title: t[NAMES[page as keyof typeof NAMES]] as string, text: '', to: { page } });
   for (const task of exam.tasks ?? []) list.push({ group: 'task', title: task.title, text: task.domain, to: { page: 'tasks', part: task.id } });
   for (const [kind, [name, text]] of Object.entries(t.mocks)) list.push({ group: 'mock', title: name, text, to: { begin: kind } });
   if (!exam.tasks) list.push({ group: 'practice', title: t.err, text: '', to: { begin: 'err' } });

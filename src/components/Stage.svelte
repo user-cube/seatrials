@@ -52,7 +52,7 @@
           {#each d.topics as topic (topic)}
             <div class="item" class:done={done[topic]}>
               <div><label><input type="checkbox" id="studied-{topic}" checked={done[topic]} onchange={e => app.setStudied(topic, e.currentTarget.checked)}><b>{topicName(topic)}</b></label>{#if app.current.tasks}{#each app.tasksOf(topic) as t (t.id)}<span class="score">{app.t.taskfor(t.title)}</span>{/each}{:else}<span class="score">{app.t.topicq(score[topic].answered, score[topic].total, score[topic].right)}</span>{/if}<Sources {topic} /></div>
-              {#if app.current.tasks}<button data-go={topic} aria-label="{app.t.nnotes}: {topicName(topic)}" onclick={() => app.open({ page: 'notes', part: topic })}>{app.t.nnotes}</button>
+              {#if app.current.tasks}{#if app.notes?.[topic]}<button data-go={topic} aria-label="{app.t.nnotes}: {topicName(topic)}" onclick={() => app.open({ page: 'notes', part: topic })}>{app.t.nnotes}</button>{/if}
               {:else}<button data-go={topic} onclick={() => app.begin(topic)}>{app.t.practice}</button>{/if}
             </div>
           {/each}

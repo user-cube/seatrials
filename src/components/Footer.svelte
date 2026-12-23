@@ -1,17 +1,16 @@
 <script lang="ts">
+  // The links of the site and one short line. The About page has the whole text about privacy and trademarks.
   import { REPO } from '../config';
   import { app } from '../lib/app.svelte';
+  import { SITE_PAGES } from '../lib/plan';
 
-  let sure = $state(false);
+  const names = { exams: 'nexams', kubestronaut: 'nkube', news: 'nnews', about: 'nabout' } as const;
 </script>
 
 <footer id="foot"><div class="wrap">
-  <p>{app.t.priv}</p><p>{app.t.disc}</p>
-  {#if REPO}<p><a href={REPO}>{app.t.repo}</a></p>{/if}
-  {#if app.exam}
-    <div class="row">
-      <button id="wipe" onclick={() => (sure = true)}>{app.t.wipe(app.exam.name)}</button>
-      {#if sure}<button id="wipe2" class="danger" onclick={() => { sure = false; app.wipe(); }}>{app.t.wipe2}</button>{/if}
-    </div>
-  {/if}
+  <nav aria-label={app.t.navsite}>
+    {#each SITE_PAGES as page (page)}<a href={app.address(page)}>{app.t[names[page]]}</a>{/each}
+    {#if REPO}<a href={REPO}>GitHub</a>{/if}
+  </nav>
+  <p>{app.t.foot}</p>
 </div></footer>

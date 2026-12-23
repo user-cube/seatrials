@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import Explanation from '../components/Explanation.svelte';
+  import Flags from '../components/Flags.svelte';
   import { app } from '../lib/app.svelte';
   import type { Run } from '../lib/types';
   import { isTimed } from '../lib/engine';
@@ -58,10 +59,10 @@
 <section id="quiz" class="wrap narrow" lang={run.exam ? 'en' : app.settings.lang}>
   <div id="top"><button id="leave" onclick={leave}>{t.leave}</button><span class="where"><small>{app.nameOf(run.kind)}</small><span id="pos">{t.pos(run.at + 1, run.ids.length)}</span></span><span id="clock" class:low={timed && seconds < 600}>{timed ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : ''}</span></div>
   <div id="bar"><i style:width="{pct(run.ids.length - blank, run.ids.length)}%"></i></div>
-  <div id="q" lang="en" tabindex="-1" role="heading" aria-level="1" bind:this={heading}>{question.question}</div>
+  <div id="q" lang="en" tabindex="-1" role="heading" aria-level="1" bind:this={heading}><Flags text={question.question} /></div>
   <div id="opts" lang="en">
     {#each order as option, i (question.id + option)}
-      <button data-o={option} aria-pressed={picked === option} disabled={open} class={{ ok: open && option === 0, no: open && option === picked && option !== 0, sel: !open && picked === option }} onclick={e => choose(option, e)}><b>{LETTERS[i]}</b><span>{question.options[option]}</span></button>
+      <button data-o={option} aria-pressed={picked === option} disabled={open} class={{ ok: open && option === 0, no: open && option === picked && option !== 0, sel: !open && picked === option }} onclick={e => choose(option, e)}><b>{LETTERS[i]}</b><span><Flags text={question.options[option]} /></span></button>
     {/each}
   </div>
   <div aria-live="polite">

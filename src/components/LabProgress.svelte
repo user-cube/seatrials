@@ -22,7 +22,7 @@
     <div id="bars">
       {#each app.current.domains as d (d.id)}
         {@const n = d.topics.filter(t => app.progress.studied[t]).length}
-        <a href={app.address('notes')}><b>{d.name}</b><small>{app.t.studied(n, d.topics.length)}</small><Track value={n} of={d.topics.length} colour={app.colourOf(d.id)} mark={false} /></a>
+        <a href={app.address(app.menu.includes('notes') ? 'notes' : 'exam')}><b>{d.name}</b><small>{app.t.studied(n, d.topics.length)}</small><Track value={n} of={d.topics.length} colour={app.colourOf(d.id)} mark={false} /></a>
       {/each}
     </div>
   {/if}
