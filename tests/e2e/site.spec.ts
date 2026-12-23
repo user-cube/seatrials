@@ -392,9 +392,9 @@ test('the pages outside the exams have their own menu', async ({ page, request }
   await expect(page.locator('.title:not(.golden) a.box b')).toHaveText(['KCNA', 'KCSA', 'CKA', 'CKAD', 'CKS', 'CKNE']);
   await expect(page.locator('.golden a.box b')).toHaveText(['PCA', 'ICA', 'CCA', 'CAPA', 'CGOA', 'CBA', 'OTCA', 'KCA', 'CNPA', 'CNPE', 'LFCS']);
 
-  await expect(page.locator('.compare tbody tr')).toHaveCount(6);
+  await expect(page.locator('.compare tbody tr')).toHaveCount(17);
   await expect(page.locator('.compare tbody tr').first()).toHaveText(/KCNA.*60 questions.*1 h 30.*75%.*\$250/);
-  await expect(page.locator('.prices b')).toHaveText(['$2280', '$1995', '$998']);
+  await expect(page.locator('.prices dd')).toHaveText(['$2280', '$1995', '$998', '$5420', '$4595', '$2298']);
 
   for (const name of ['How long it lasts', 'How you get it', 'What you get']) await expect(page.getByRole('heading', { name })).toBeVisible();
 

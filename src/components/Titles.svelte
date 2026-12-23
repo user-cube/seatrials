@@ -5,7 +5,7 @@
   import Helmet from './Helmet.svelte';
 
   const id = $derived(app.current.id);
-  const required = $derived(REQUIRED.includes(id)), counts = $derived(required || golden.some(([name]) => name.toLowerCase() === id));
+  const required = $derived(REQUIRED.includes(id)), counts = $derived(required || golden.some(({ name }) => name.toLowerCase() === id));
 </script>
 
 {#if counts}
