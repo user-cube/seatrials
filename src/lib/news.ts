@@ -1,0 +1,32 @@
+import type { Lang, Page } from './types';
+
+/** One entry of the News page. "exam" gives it a label and a colour, and "page" is what its title opens. */
+export interface NewsEntry { date: string; exam?: string; page: Page; text: Record<Lang, [title: string, text: string]> }
+
+// The newest first. Only what matters to people who study here, in one sentence: every other change is in the releases on GitHub.
+export const NEWS: NewsEntry[] = [
+  { date: '2026-12-23', page: 'kubestronaut', text: {
+    en: ['The path to Kubestronaut', 'Which exams each title asks for, how long it lasts and what you receive.'],
+    pt: ['O caminho para Kubestronaut', 'Que exames pede cada título, quanto tempo dura e o que recebes.'] } },
+  { date: '2026-12-23', exam: 'ckad', page: 'tasks', text: {
+    en: ['The first 13 hands-on tasks', 'They cover all 5 domains, and are shared with the CKA.'],
+    pt: ['As primeiras 13 tarefas práticas', 'Cobrem os 5 domínios e são partilhadas com o CKA.'] } },
+  { date: '2026-12-22', exam: 'cka', page: 'tasks', text: {
+    en: ['25 tasks and a mock exam', 'There are tasks for all 5 domains. "seatrials cka --exam" picks some of them and starts the clock.'],
+    pt: ['25 tarefas e um mock exam', 'Há tarefas para os 5 domínios. "seatrials cka --exam" escolhe algumas e começa a contar o tempo.'] } },
+  { date: '2026-12-22', page: 'exams', text: {
+    en: ['CKAD, CKS and CKNE open in alpha', 'They start with every topic of the curriculum and where to study it.'],
+    pt: ['CKAD, CKS e CKNE abrem em alpha', 'Começam com todos os temas do currículo e onde os estudar.'] } },
+  { date: '2026-12-21', exam: 'cka', page: 'home', text: {
+    en: ['Tasks on a real cluster', 'The seatrials tool prepares a problem in virtual machines on your computer, and checks your result.'],
+    pt: ['Tarefas num cluster real', 'A ferramenta seatrials prepara um problema em máquinas virtuais no teu computador e valida o resultado.'] } },
+  { date: '2026-12-21', exam: 'kcsa', page: 'home', text: {
+    en: ['The KCSA opens', 'With its first questions, two mocks and notes.'],
+    pt: ['O KCSA abre', 'Com as primeiras perguntas, dois mocks e notas.'] } },
+  { date: '2026-12-18', exam: 'kcna', page: 'notes', text: {
+    en: ['Notes and quick search', 'A short summary of each topic, and a search that opens anything with ⌘K or Ctrl+K.'],
+    pt: ['Notas e pesquisa rápida', 'Um resumo curto de cada tema e uma pesquisa que abre tudo com ⌘K ou Ctrl+K.'] } },
+  { date: '2026-12-17', exam: 'kcna', page: 'mocks', text: {
+    en: ['Sea Trials opens with the KCNA', 'Questions by topic, and timed mocks like the real exam.'],
+    pt: ['O Sea Trials abre com o KCNA', 'Perguntas por tema e mocks com tempo, como no exame real.'] } },
+];

@@ -138,3 +138,5 @@ Versions are published by [semantic-release](https://semantic-release.gitbook.io
 The part in brackets is optional. Use the id of the exam when the change is about only one. A check on each pull request tells you if the title is not right, and you can edit it at any time.
 
 Releases appear [on GitHub](https://github.com/user-cube/seatrials/releases), with notes written from these titles. The site itself is published from `main`, with or without a new version.
+
+The News page of the site is written by hand, in every language. When a change matters to people who study here, such as a new exam or new tasks, add one short entry at the top of `src/lib/news.ts`.

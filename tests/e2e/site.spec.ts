@@ -360,10 +360,31 @@ test.describe('an exam that is coming soon', () => {
   });
 });
 
+test.describe('a slow connection', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  test('going back while an exam loads stays on the page before', async ({ page }) => {
+    let load = () => {};
+    const held = new Promise<void>(done => { load = done; });
+    await page.route('**/exams/ckad/lab.json', async route => { await held; await route.continue(); });
+    await page.goto('/news');
+    const asked = page.waitForRequest('**/exams/ckad/lab.json');
+    await page.getByRole('link', { name: 'The first 13 hands-on tasks' }).click();
+    await asked;
+    await page.goBack();
+    await expect(page).toHaveURL(/\/news$/);
+    const loaded = page.waitForResponse('**/exams/ckad/reference.json');
+    load();
+    await loaded;
+    await page.waitForTimeout(300); // time for the exam to appear, if it still did
+    await expect(page.locator('#news')).toBeVisible();
+  });
+});
+
 test('the pages outside the exams have their own menu', async ({ page, request }) => {
   await page.goto('/');
   const menu = page.locator('#nav-main a');
-  await expect(menu).toHaveText(['Exams', 'Kubestronaut', 'About']);
+  await expect(menu).toHaveText(['Exams', 'Kubestronaut', 'News', 'About']);
 
   await page.getByRole('link', { name: 'The path to Kubestronaut' }).click();
   await expect(page).toHaveURL(/\/kubestronaut$/);
@@ -374,6 +395,14 @@ test('the pages outside the exams have their own menu', async ({ page, request }
   for (const name of ['How long it lasts', 'How you get it', 'What you get']) await expect(page.getByRole('heading', { name })).toBeVisible();
 
   await menu.nth(2).click();
+  await expect(page).toHaveURL(/\/news$/);
+  await expect(page.locator('.log time').first()).toHaveText(/^\d+ \w+ \d{4}$|^\w+ \d+, \d{4}$/);
+  await page.getByRole('link', { name: 'The first 13 hands-on tasks' }).click();
+  await expect(page).toHaveURL(/\/ckad-tasks$/);
+  await page.goBack();
+  await expect(menu).toHaveCount(4);
+
+  await menu.nth(3).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { name: 'Why I built this' })).toBeVisible();
   await expect(page.locator('.route li')).toHaveCount(3);
