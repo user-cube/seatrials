@@ -1,0 +1,33 @@
+summary:
+  en: Containers share the kernel of the node. A sandbox, such as gVisor or Kata Containers, puts something between the two.
+  pt: Os contentores partilham o kernel do nó. Uma sandbox, como o gVisor ou os Kata Containers, põe algo entre os dois.
+concepts:
+  - term:
+      en: RuntimeClass
+      pt: RuntimeClass
+    text:
+      en: A name for a runtime. handler must be the name in the configuration of containerd.
+      pt: Um nome para um runtime. O handler tem de ser o nome na configuração do containerd.
+  - term:
+      en: runtimeClassName
+      pt: runtimeClassName
+    text:
+      en: The field of the Pod that chooses it. It cannot change in a running Pod.
+      pt: O campo do Pod que o escolhe. Não pode mudar num Pod a correr.
+  - term:
+      en: gVisor, Kata
+      pt: gVisor, Kata
+    text:
+      en: gVisor answers the system calls itself. Kata starts a small virtual machine for the Pod.
+      pt: O gVisor responde ele próprio às chamadas de sistema. O Kata arranca uma pequena máquina virtual para o Pod.
+  - term:
+      en: Multi-tenancy
+      pt: Multi-tenancy
+    text:
+      en: A namespace needs RBAC, quotas and network policies to separate teams.
+      pt: Um namespace precisa de RBAC, quotas e network policies para separar equipas.
+exam:
+  - en: "Check it from the Pod: kubectl exec <pod> -- dmesg shows gVisor, and not the kernel of the node."
+    pt: "Verifica a partir do Pod: kubectl exec <pod> -- dmesg mostra o gVisor e não o kernel do nó."
+  - en: RuntimeClass has no namespace, and its apiVersion is node.k8s.io/v1.
+    pt: RuntimeClass não tem namespace, e a apiVersion é node.k8s.io/v1.

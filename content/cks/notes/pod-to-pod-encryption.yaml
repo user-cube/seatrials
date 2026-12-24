@@ -1,0 +1,35 @@
+summary:
+  en: The network of the Pods is not encrypted. The network plugin can encrypt it between nodes, and a service mesh between workloads.
+  pt: A rede dos Pods não é cifrada. O plugin de rede pode cifrá-la entre nós, e uma service mesh entre aplicações.
+concepts:
+  - term:
+      en: Cilium
+      pt: Cilium
+    text:
+      en: WireGuard or IPsec for the traffic between nodes, without changes to the Pods.
+      pt: WireGuard ou IPsec para o tráfego entre nós, sem mudanças nos Pods.
+  - term:
+      en: Istio
+      pt: Istio
+    text:
+      en: Mutual TLS between workloads, with an identity for each one. The label istio-injection=enabled adds the sidecar to new Pods.
+      pt: Mutual TLS entre aplicações, com uma identidade para cada uma. A label istio-injection=enabled junta o sidecar aos Pods novos.
+  - term:
+      en: PERMISSIVE, STRICT
+      pt: PERMISSIVE, STRICT
+    text:
+      en: PERMISSIVE also accepts plain text. STRICT refuses it.
+      pt: PERMISSIVE também aceita texto simples. STRICT recusa-o.
+  - term:
+      en: PeerAuthentication
+      pt: PeerAuthentication
+    text:
+      en: Sets the mode. In the root namespace, istio-system, it is for the whole mesh.
+      pt: Define o modo. No namespace raiz, istio-system, vale para toda a mesh.
+exam:
+  - en: "Pods that already run have no sidecar. After the label: kubectl rollout restart deploy -n <ns>."
+    pt: "Os Pods que já correm não têm sidecar. Depois da label: kubectl rollout restart deploy -n <ns>."
+  - en: "Test STRICT from a Pod without a sidecar: the connection must fail."
+    pt: "Testa o STRICT a partir de um Pod sem sidecar: a ligação tem de falhar."
+  - en: "Cilium: cilium-dbg encrypt status, inside a Cilium Pod."
+    pt: "Cilium: cilium-dbg encrypt status, dentro de um Pod do Cilium."

@@ -1,0 +1,33 @@
+summary:
+  en: Compare the checksum of a binary with the official one before you trust it. One changed byte gives another checksum.
+  pt: Compara o checksum de um binário com o oficial antes de confiares nele. Um byte diferente dá outro checksum.
+concepts:
+  - term:
+      en: sha256sum
+      pt: sha256sum
+    text:
+      en: Prints the checksum of a file. With --check, it compares it for you.
+      pt: Mostra o checksum de um ficheiro. Com --check, compara-o por ti.
+  - term:
+      en: dl.k8s.io
+      pt: dl.k8s.io
+    text:
+      en: Each binary has a file next to it with its checksum, such as kubectl.sha256.
+      pt: Cada binário tem ao lado um ficheiro com o checksum, como kubectl.sha256.
+  - term:
+      en: Version and architecture
+      pt: Versão e arquitetura
+    text:
+      en: Compare with the same version, and with amd64 or arm64, or it never matches.
+      pt: Compara com a mesma versão, e com amd64 ou arm64, ou nunca bate certo.
+  - term:
+      en: cosign verify-blob
+      pt: cosign verify-blob
+    text:
+      en: "Checks the signature: who made the file, not only that it is the same."
+      pt: "Verifica a assinatura: quem fez o ficheiro e não só que é o mesmo."
+exam:
+  - en: echo "<checksum>  kubelet" | sha256sum --check needs two spaces before the name.
+    pt: echo "<checksum>  kubelet" | sha256sum --check precisa de dois espaços antes do nome.
+  - en: Do not ask the binary for its version if you do not trust it. Take the version of the cluster.
+    pt: Não perguntes a versão ao binário se não confias nele. Usa a versão do cluster.

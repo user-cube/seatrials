@@ -1,0 +1,33 @@
+summary:
+  en: The metadata service of the cloud can give credentials of the node to any Pod. The API of the kubelet and etcd also need to be closed.
+  pt: O serviço de metadata da cloud pode dar credenciais do nó a qualquer Pod. A API do kubelet e o etcd também têm de estar fechados.
+concepts:
+  - term:
+      en: 169.254.169.254
+      pt: 169.254.169.254
+    text:
+      en: The address of the metadata service in most clouds.
+      pt: O endereço do serviço de metadata na maioria das clouds.
+  - term:
+      en: Egress policy
+      pt: Política de egress
+    text:
+      en: Allow 0.0.0.0/0, with except for 169.254.169.254/32.
+      pt: Permite 0.0.0.0/0, com except para 169.254.169.254/32.
+  - term:
+      en: kubelet, 10250
+      pt: kubelet, 10250
+    text:
+      en: Anonymous access off, and authorization mode Webhook.
+      pt: Acesso anónimo desligado e modo de autorização Webhook.
+  - term:
+      en: etcd, 2379
+      pt: etcd, 2379
+    text:
+      en: Only the API server should reach it, with a client certificate.
+      pt: Só o API server lhe deve chegar, com um certificado de cliente.
+exam:
+  - en: An except only removes addresses from its own ipBlock. Another policy that allows the address opens it again.
+    pt: Um except só retira endereços do seu próprio ipBlock. Outra política que permita o endereço volta a abri-lo.
+  - en: "Test from a Pod: wget -qO- -T 3 http://169.254.169.254."
+    pt: "Testa a partir de um Pod: wget -qO- -T 3 http://169.254.169.254."

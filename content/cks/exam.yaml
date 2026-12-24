@@ -73,7 +73,40 @@ domains:
       - attack-investigation
       - container-immutability
       - audit-logs
-labs: []
+labs:
+  - |-
+    kubectl create ns cks && kubectl config set-context --current --namespace=cks
+    kubectl label ns cks pod-security.kubernetes.io/enforce=restricted
+    kubectl run web --image=nginx:1.30
+  - |-
+    kubectl label --overwrite ns cks pod-security.kubernetes.io/enforce=baseline
+    kubectl run web --image=nginx:1.30 --port=80 --expose
+    kubectl wait pod/web --for=condition=Ready --timeout=90s
+  - |-
+    kubectl create sa app && kubectl create role reader --verb=get,list --resource=pods
+    kubectl create rolebinding app --role=reader --serviceaccount=cks:app
+    kubectl auth can-i list pods --as=system:serviceaccount:cks:app
+    kubectl auth can-i list secrets --as=system:serviceaccount:cks:app
+  - |-
+    kubectl create secret generic db --from-literal=password=not-secret
+    kubectl get secret db -o jsonpath='{.data.password}' | base64 -d
+  - |-
+    kubectl apply -f - <<EOF
+    apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+      name: deny
+    spec:
+      podSelector: {}
+      policyTypes: [Ingress]
+    EOF
+    kubectl run tmp --rm -it --restart=Never --image=busybox -- wget -qO- -T 3 web
+  - |-
+    kubectl exec web -- grep Seccomp: /proc/1/status
+    kubectl get pod web -o jsonpath='{.spec.volumes[*].name}'
+  - |-
+    kubectl config set-context --current --namespace=default
+    kubectl delete ns cks
 study:
   cluster-network-policies:
     - - Network Policies

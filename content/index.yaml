@@ -19,7 +19,7 @@
   name: CKS
   title: Certified Kubernetes Security Specialist
   lab: true
-  maturity: alpha
+  maturity: beta
 - id: ckne
   name: CKNE
   title: Certified Kubernetes Network Engineer

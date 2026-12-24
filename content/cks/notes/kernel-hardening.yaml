@@ -1,0 +1,35 @@
+summary:
+  en: Every container uses the kernel of the node. AppArmor limits what a program can touch, and seccomp the system calls it can make.
+  pt: Todos os contentores usam o kernel do nó. O AppArmor limita em que é que um programa pode mexer, e o seccomp as chamadas de sistema que pode fazer.
+concepts:
+  - term:
+      en: appArmorProfile
+      pt: appArmorProfile
+    text:
+      en: "In the securityContext: RuntimeDefault, Unconfined, or Localhost with the name of a loaded profile."
+      pt: "No securityContext: RuntimeDefault, Unconfined, ou Localhost com o nome de um perfil carregado."
+  - term:
+      en: apparmor_parser
+      pt: apparmor_parser
+    text:
+      en: Loads a profile in the kernel of one node. Do it on every node where the Pod can run.
+      pt: Carrega um perfil no kernel de um nó. Fá-lo em todos os nós onde o Pod possa correr.
+  - term:
+      en: seccompProfile
+      pt: seccompProfile
+    text:
+      en: RuntimeDefault, Unconfined, or Localhost with a file in /var/lib/kubelet/seccomp.
+      pt: RuntimeDefault, Unconfined, ou Localhost com um ficheiro em /var/lib/kubelet/seccomp.
+  - term:
+      en: Actions of seccomp
+      pt: Ações do seccomp
+    text:
+      en: SCMP_ACT_ALLOW lets the call pass, SCMP_ACT_ERRNO refuses it, SCMP_ACT_LOG records it.
+      pt: SCMP_ACT_ALLOW deixa passar a chamada, SCMP_ACT_ERRNO recusa-a, SCMP_ACT_LOG regista-a.
+exam:
+  - en: In AppArmor, localhostProfile is the name inside the profile, not the name of the file. aa-status lists them.
+    pt: No AppArmor, localhostProfile é o nome dentro do perfil e não o do ficheiro. O aa-status lista-os.
+  - en: In seccomp, localhostProfile is a path relative to /var/lib/kubelet/seccomp, such as profiles/audit.json. Create the folder if it does not exist.
+    pt: No seccomp, localhostProfile é um caminho relativo a /var/lib/kubelet/seccomp, como profiles/audit.json. Cria a pasta se não existir.
+  - en: "Check that it works: cat /proc/1/attr/current for AppArmor, and Seccomp: 2 in /proc/1/status."
+    pt: "Verifica que funciona: cat /proc/1/attr/current para o AppArmor, e Seccomp: 2 em /proc/1/status."

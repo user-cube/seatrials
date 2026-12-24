@@ -1,0 +1,70 @@
+sources:
+  - - Pod Security Admission
+    - https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  - - Debugging Kubernetes nodes with crictl
+    - https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/
+  - - Configure a Security Context
+    - https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  - - AppArmor
+    - https://kubernetes.io/docs/tutorials/security/apparmor/
+items:
+  - sign: violates PodSecurity
+    run: kubectl get ns <namespace> --show-labels
+    text:
+      en: The namespace enforces a level. The message lists each field to correct.
+      pt: O namespace impõe um nível. A mensagem lista cada campo a corrigir.
+  - sign: Deployment, but no Pods
+    run: kubectl describe rs -l app=<app>
+    text:
+      en: "Admission refuses the Pods: Pod Security, a policy or a webhook."
+      pt: "A admissão recusa os Pods: Pod Security, uma política ou um webhook."
+  - sign: connection refused on 6443
+    run: crictl ps -a --name kube-apiserver
+    text:
+      en: The API server does not start. crictl logs <id> says which flag or file is wrong.
+      pt: O API server não arranca. crictl logs <id> diz que flag ou ficheiro está errado.
+  - sign: No API server container
+    run: journalctl -u kubelet --since "5 min ago"
+    text:
+      en: The YAML in the manifests folder has a mistake, so the kubelet cannot read it.
+      pt: O YAML na pasta manifests tem um erro, por isso o kubelet não o consegue ler.
+  - sign: container has runAsNonRoot and image will run as root
+    run: kubectl describe pod <pod>
+    text:
+      en: Set runAsUser to a number that is not 0, or use an image with another USER.
+      pt: Define runAsUser com um número diferente de 0, ou usa uma imagem com outro USER.
+  - sign: Read-only file system
+    run: kubectl logs <pod>
+    text:
+      en: The log says which folder. Mount an emptyDir there.
+      pt: O log diz que pasta é. Monta lá um emptyDir.
+  - sign: cannot load seccomp profile
+    run: kubectl describe pod <pod>
+    text:
+      en: The profile is not in /var/lib/kubelet/seccomp of the node where the Pod runs.
+      pt: O perfil não está em /var/lib/kubelet/seccomp do nó onde o Pod corre.
+  - sign: apparmor profile not found
+    run: aa-status
+    text:
+      en: Load it on the node of the Pod with apparmor_parser. Use the name inside the profile.
+      pt: Carrega-o no nó do Pod com apparmor_parser. Usa o nome dentro do perfil.
+  - sign: no runtime for "…" is configured
+    run: crictl info
+    text:
+      en: The handler of the RuntimeClass is not in containerd. Correct it and restart containerd.
+      pt: O handler da RuntimeClass não está no containerd. Corrige-o e reinicia o containerd.
+  - sign: Forbidden
+    run: kubectl auth can-i --list -n <namespace> --as=system:serviceaccount:<namespace>:<account>
+    text:
+      en: The account has no permission for this. The message has the verb and the resource.
+      pt: A conta não tem permissão para isto. A mensagem tem o verbo e o recurso.
+  - sign: The network policy blocks everything
+    run: kubectl exec <pod> -- nslookup kubernetes.default
+    text:
+      en: With egress rules, DNS needs its own rule. Then check the labels.
+      pt: Com regras de egress, o DNS precisa da sua regra. Depois verifica as labels.
+  - sign: Falco gives no alerts
+    run: falco -V <file>
+    text:
+      en: A mistake in the rules, or the service still runs with the old file.
+      pt: Um erro nas regras, ou o serviço ainda corre com o ficheiro antigo.

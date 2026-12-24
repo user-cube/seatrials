@@ -1,4 +1,4 @@
-intro: Every topic of the official curriculum, with the pages to study it, the hands-on tasks and the rules of the exam. Notes come later.
+intro: Hands-on tasks on a real cluster, and notes on each topic of the curriculum. Study first, then solve the tasks against the clock.
 mockp: The CKS has no multiple-choice questions.
 topicp: The CKS has no multiple-choice questions.
 checked: Checked against the official pages on 22 December 2026. Rules and prices change, so confirm them there before your exam.
@@ -10,7 +10,35 @@ courses:
     - https://kubernetes.io/docs/concepts/security/
     - The base concepts of security in a cluster.
 mocks: {}
-conf: []
+conf:
+  - - Role / RoleBinding
+    - What can be done / who can do it.
+  - - Authentication / authorization / admission
+    - Who you are / what you can do / if this object is acceptable.
+  - - enforce / warn / audit
+    - Rejects the Pod / tells the user / writes to the audit log.
+  - - baseline / restricted
+    - Blocks the known ways to the node / also asks for the best practices.
+  - - AppArmor / seccomp
+    - What a program can access / which system calls it can make.
+  - - "localhostProfile: AppArmor / seccomp"
+    - The name inside the profile / the path of the file.
+  - - runAsNonRoot / runAsUser
+    - Refuses to start as root / chooses the user.
+  - - gVisor / Kata Containers
+    - A kernel in user space / a small virtual machine.
+  - - PERMISSIVE / STRICT
+    - Also accepts plain text / only mutual TLS.
+  - - base64 / encryption
+    - Anyone can decode it / it needs the key.
+  - - Tag / digest
+    - Can move to another image / always the same content.
+  - - SBOM / signature
+    - What is inside the image / who made it.
+  - - Falco / audit log
+    - What happens inside the containers and nodes / the requests to the API.
+  - - Metadata / Request / RequestResponse
+    - Who and what / also the body / also the answer.
 facts:
   - - 2 h
     - to solve the tasks
@@ -64,6 +92,13 @@ rules:
     - - The result arrives by email within 24 hours.
       - Never share exam tasks, not even from memory. You can lose your certifications.
       - To renew, pass the exam again before it expires.
-labs: []
+labs:
+  - Create a namespace that enforces restricted, and see it refuse a Pod.
+  - Change it to baseline, and start the same Pod with a Service.
+  - Give a ServiceAccount only what it needs, and ask what it can do.
+  - Create a Secret, and see that base64 hides nothing.
+  - Block the incoming traffic, and see that the Service no longer answers. It needs a network plugin with policies.
+  - See if a seccomp profile is on (2) or off (0), and the volume with the token that this Pod does not need.
+  - Clean everything up.
 refhint: AppArmor, Falco, audit…
 noteshint: RBAC, seccomp, SBOM…

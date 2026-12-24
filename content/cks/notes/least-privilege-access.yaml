@@ -1,0 +1,33 @@
+summary:
+  en: People, nodes and applications get only the access that their work needs, on the servers and in the cloud too.
+  pt: Pessoas, nós e aplicações têm só o acesso de que o seu trabalho precisa, também nos servidores e na cloud.
+concepts:
+  - term:
+      en: Linux users
+      pt: Utilizadores Linux
+    text:
+      en: Lock or remove the accounts that nobody uses, and check who is in the groups sudo and docker.
+      pt: Bloqueia ou remove as contas que ninguém usa e vê quem está nos grupos sudo e docker.
+  - term:
+      en: SSH
+      pt: SSH
+    text:
+      en: "In sshd_config: PermitRootLogin no and PasswordAuthentication no."
+      pt: "Em sshd_config: PermitRootLogin no e PasswordAuthentication no."
+  - term:
+      en: Node authorizer
+      pt: Node authorizer
+    text:
+      en: A kubelet reads only the Secrets and ConfigMaps of the Pods on its node.
+      pt: Um kubelet só lê os Secrets e ConfigMaps dos Pods do seu nó.
+  - term:
+      en: Cloud roles
+      pt: Roles da cloud
+    text:
+      en: Give a role to the ServiceAccount of an application, not to the whole node.
+      pt: Dá um role à ServiceAccount de uma aplicação e não ao nó inteiro.
+exam:
+  - en: "Test the file before you restart SSH: sshd -t. A mistake can leave you outside."
+    pt: "Testa o ficheiro antes de reiniciares o SSH: sshd -t. Um erro pode deixar-te de fora."
+  - en: The group docker is almost the same as root.
+    pt: O grupo docker é quase o mesmo que root.

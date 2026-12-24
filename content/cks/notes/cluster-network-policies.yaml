@@ -1,0 +1,33 @@
+summary:
+  en: Without policies, every Pod can reach every other Pod. A NetworkPolicy chooses Pods and lists the traffic they accept.
+  pt: Sem políticas, qualquer Pod chega a qualquer outro. Uma NetworkPolicy escolhe Pods e lista o tráfego que eles aceitam.
+concepts:
+  - term:
+      en: Default deny
+      pt: Negar por omissão
+    text:
+      en: "podSelector: {} with policyTypes and no rules blocks that direction for the whole namespace."
+      pt: "podSelector: {} com policyTypes e sem regras bloqueia essa direção em todo o namespace."
+  - term:
+      en: One item or two
+      pt: Um item ou dois
+    text:
+      en: namespaceSelector and podSelector in the same item must both match. As two items, any one is enough.
+      pt: namespaceSelector e podSelector no mesmo item têm de bater os dois. Em dois itens, basta um.
+  - term:
+      en: ipBlock
+      pt: ipBlock
+    text:
+      en: A range of addresses, with except for the parts to leave out.
+      pt: Uma gama de endereços, com except para as partes a deixar de fora.
+  - term:
+      en: Additive
+      pt: Somam-se
+    text:
+      en: Policies only allow. To block something, no policy can allow it.
+      pt: As políticas só permitem. Para bloquear algo, nenhuma política o pode permitir.
+exam:
+  - en: "With an egress policy, remember DNS: UDP and TCP on port 53."
+    pt: "Com uma política de egress, lembra-te do DNS: UDP e TCP na porta 53."
+  - en: "Test both sides: a Pod that should connect, and one that should not."
+    pt: "Testa os dois lados: um Pod que deve conseguir ligar-se e um que não deve."

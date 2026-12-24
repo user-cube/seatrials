@@ -1,0 +1,33 @@
+summary:
+  en: A node should run only what Kubernetes needs. Each extra service, package or open port is one more way in.
+  pt: Um nó só deve correr o que o Kubernetes precisa. Cada serviço, pacote ou porta a mais é outra forma de entrar.
+concepts:
+  - term:
+      en: ss -tulpn
+      pt: ss -tulpn
+    text:
+      en: The open ports, and the process behind each one.
+      pt: As portas abertas e o processo por trás de cada uma.
+  - term:
+      en: systemctl
+      pt: systemctl
+    text:
+      en: list-units --type=service shows what runs. disable --now stops it, also after a restart.
+      pt: list-units --type=service mostra o que corre. disable --now para-o, também depois de reiniciar.
+  - term:
+      en: Packages
+      pt: Pacotes
+    text:
+      en: dpkg -S <file> says which package has a file. apt purge removes the package and its settings.
+      pt: dpkg -S <ficheiro> diz que pacote tem um ficheiro. apt purge retira o pacote e as definições.
+  - term:
+      en: Runtime socket
+      pt: Socket do runtime
+    text:
+      en: Whoever writes to it controls the node. Do not open it to the network or to users.
+      pt: Quem escreve nele controla o nó. Não o abras à rede nem a utilizadores.
+exam:
+  - en: Before you stop something, find out what it is. The ports 10250, 6443 and 2379 belong to Kubernetes.
+    pt: Antes de parares algo, descobre o que é. As portas 10250, 6443 e 2379 são do Kubernetes.
+  - en: A service can have a socket unit that starts it again. Disable both.
+    pt: Um serviço pode ter uma unit de socket que o volta a arrancar. Desliga as duas.

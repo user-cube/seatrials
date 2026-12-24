@@ -1,0 +1,33 @@
+summary:
+  en: An SBOM lists everything inside an image. A scanner compares that list with the known vulnerabilities.
+  pt: Um SBOM lista tudo o que há dentro de uma imagem. Um scanner compara essa lista com as vulnerabilidades conhecidas.
+concepts:
+  - term:
+      en: SPDX, CycloneDX
+      pt: SPDX, CycloneDX
+    text:
+      en: The two common formats of an SBOM.
+      pt: Os dois formatos comuns de um SBOM.
+  - term:
+      en: bom
+      pt: bom
+    text:
+      en: The tool of Kubernetes. bom generate --image <image> writes SPDX, and bom document outline shows it.
+      pt: A ferramenta do Kubernetes. bom generate --image <imagem> escreve SPDX, e bom document outline mostra-o.
+  - term:
+      en: Trivy
+      pt: Trivy
+    text:
+      en: trivy image finds vulnerabilities. --format spdx-json or cyclonedx writes an SBOM, and trivy sbom scans one.
+      pt: trivy image encontra vulnerabilidades. --format spdx-json ou cyclonedx escreve um SBOM, e trivy sbom analisa um.
+  - term:
+      en: SLSA
+      pt: SLSA
+    text:
+      en: Levels of trust in how software was built, with provenance as the proof.
+      pt: Níveis de confiança em como o software foi construído, com a proveniência como prova.
+exam:
+  - en: trivy image --severity HIGH,CRITICAL --ignore-unfixed <image> leaves only what you can fix now.
+    pt: trivy image --severity HIGH,CRITICAL --ignore-unfixed <imagem> deixa só o que podes corrigir agora.
+  - en: "List all the images of a namespace: kubectl get pods -o jsonpath='{range .items[*]}{.metadata.name}{\"\\t\"}{.spec.containers[*].image}{\"\\n\"}{end}'."
+    pt: "Lista todas as imagens de um namespace: kubectl get pods -o jsonpath='{range .items[*]}{.metadata.name}{\"\\t\"}{.spec.containers[*].image}{\"\\n\"}{end}'."

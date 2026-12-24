@@ -1,0 +1,33 @@
+summary:
+  en: A container should not change after it starts. For a new version, replace the Pod.
+  pt: Um contentor não deve mudar depois de arrancar. Para uma versão nova, substitui o Pod.
+concepts:
+  - term:
+      en: readOnlyRootFilesystem
+      pt: readOnlyRootFilesystem
+    text:
+      en: "true: nobody can write in the image layer, so an attacker cannot install tools there."
+      pt: "true: ninguém pode escrever na camada da imagem, por isso um atacante não pode instalar lá ferramentas."
+  - term:
+      en: emptyDir
+      pt: emptyDir
+    text:
+      en: Give one to each folder where the application must write, such as /tmp or /var/cache.
+      pt: Dá um a cada pasta onde a aplicação tem de escrever, como /tmp ou /var/cache.
+  - term:
+      en: Not privileged
+      pt: Sem privilégios
+    text:
+      en: "privileged: true and extra capabilities can go around the other limits."
+      pt: "privileged: true e capabilities a mais podem contornar os outros limites."
+  - term:
+      en: Pod or container
+      pt: Pod ou contentor
+    text:
+      en: readOnlyRootFilesystem, privileged and capabilities exist only in the container. runAsUser exists in both, and the container wins.
+      pt: readOnlyRootFilesystem, privileged e capabilities só existem no contentor. runAsUser existe nos dois, e ganha o contentor.
+exam:
+  - en: An application that stops with "Read-only file system" says in its log which folder it needs.
+    pt: Uma aplicação que para com "Read-only file system" diz no log de que pasta precisa.
+  - en: "Test it: kubectl exec <pod> -- touch /test must fail."
+    pt: "Testa: kubectl exec <pod> -- touch /teste tem de falhar."

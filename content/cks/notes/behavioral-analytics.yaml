@@ -1,0 +1,35 @@
+summary:
+  en: Falco watches the system calls of the node and writes an alert when something matches a rule.
+  pt: O Falco observa as chamadas de sistema do nó e escreve um alerta quando algo corresponde a uma regra.
+concepts:
+  - term:
+      en: Rule
+      pt: Regra
+    text:
+      en: rule, desc, condition, output and priority.
+      pt: rule, desc, condition, output e priority.
+  - term:
+      en: Condition
+      pt: Condition
+    text:
+      en: spawned_process and container and proc.name = bash. Macros and lists give names to parts.
+      pt: spawned_process and container and proc.name = bash. As macros e as listas dão nomes a partes.
+  - term:
+      en: Output
+      pt: Output
+    text:
+      en: Fields with %, such as %proc.cmdline, %container.id, %k8s.pod.name and %user.name.
+      pt: Campos com %, como %proc.cmdline, %container.id, %k8s.pod.name e %user.name.
+  - term:
+      en: Files
+      pt: Ficheiros
+    text:
+      en: falco_rules.yaml has the rules of Falco. Yours go in falco_rules.local.yaml or rules.d, in /etc/falco.
+      pt: falco_rules.yaml tem as regras do Falco. As tuas vão para falco_rules.local.yaml ou rules.d, em /etc/falco.
+exam:
+  - en: "Check the syntax before you restart: falco -V <file>."
+    pt: "Verifica a sintaxe antes de reiniciares: falco -V <ficheiro>."
+  - en: To change a rule that exists, use the same name with override in your file, after the original.
+    pt: Para mudar uma regra que existe, usa o mesmo nome com override no teu ficheiro, depois do original.
+  - en: 'Alerts of the service: journalctl -u <falco service> --since "5 min ago".'
+    pt: 'Alertas do serviço: journalctl -u <serviço do falco> --since "5 min ago".'

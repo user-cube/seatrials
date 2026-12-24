@@ -1,0 +1,33 @@
+summary:
+  en: Three levels of rules for Pods. A label on the namespace turns them on, without installing anything.
+  pt: Três níveis de regras para os Pods. Uma label no namespace liga-as, sem instalar nada.
+concepts:
+  - term:
+      en: Levels
+      pt: Níveis
+    text:
+      en: "privileged: no limits. baseline: no known ways to the node. restricted: the current best practices."
+      pt: "privileged: sem limites. baseline: sem as formas conhecidas de chegar ao nó. restricted: as boas práticas atuais."
+  - term:
+      en: Modes
+      pt: Modos
+    text:
+      en: enforce rejects, warn tells the user, audit writes to the audit log.
+      pt: enforce rejeita, warn avisa o utilizador, audit escreve no registo de auditoria.
+  - term:
+      en: What restricted asks for
+      pt: O que o restricted pede
+    text:
+      en: "runAsNonRoot: true, allowPrivilegeEscalation: false, capabilities drop ALL and seccompProfile RuntimeDefault or Localhost."
+      pt: "runAsNonRoot: true, allowPrivilegeEscalation: false, capabilities drop ALL e seccompProfile RuntimeDefault ou Localhost."
+  - term:
+      en: Only new Pods
+      pt: Só Pods novos
+    text:
+      en: Pods that already run stay. The Deployment is accepted, but its new Pods are not.
+      pt: Os Pods que já correm ficam. O Deployment é aceite, mas os Pods novos dele não.
+exam:
+  - en: kubectl label ns <name> pod-security.kubernetes.io/enforce=restricted. Add --dry-run=server first to see which Pods break it.
+    pt: kubectl label ns <nome> pod-security.kubernetes.io/enforce=restricted. Usa antes --dry-run=server para ver que Pods não cumprem.
+  - en: "A Deployment without Pods: the reason is in kubectl describe rs, or in the events."
+    pt: "Um Deployment sem Pods: a razão está no kubectl describe rs, ou nos eventos."

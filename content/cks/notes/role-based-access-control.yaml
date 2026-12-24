@@ -1,0 +1,33 @@
+summary:
+  en: Give each person and application only the verbs and resources that they need. RBAC only allows, so you fix an excess by removing it.
+  pt: Dá a cada pessoa e aplicação só os verbos e recursos de que precisa. O RBAC só permite, por isso corriges um excesso retirando-o.
+concepts:
+  - term:
+      en: Role, ClusterRole
+      pt: Role, ClusterRole
+    text:
+      en: "Role: one namespace. ClusterRole: the whole cluster, or a set of permissions to reuse."
+      pt: "Role: um namespace. ClusterRole: o cluster todo, ou um conjunto de permissões para reutilizar."
+  - term:
+      en: RoleBinding to a ClusterRole
+      pt: RoleBinding para um ClusterRole
+    text:
+      en: Gives its permissions only in the namespace of the binding.
+      pt: Dá as permissões só no namespace do binding.
+  - term:
+      en: Dangerous permissions
+      pt: Permissões perigosas
+    text:
+      en: "*, list on secrets, create on pods, and the verbs bind, escalate and impersonate."
+      pt: "*, list em secrets, create em pods, e os verbos bind, escalate e impersonate."
+  - term:
+      en: resourceNames
+      pt: resourceNames
+    text:
+      en: Limits get, update or delete to objects with that name. It does not work with create.
+      pt: Limita get, update ou delete aos objetos com esse nome. Não funciona com create.
+exam:
+  - en: kubectl auth can-i --list -n <ns> --as=system:serviceaccount:<ns>:<name> shows everything an account can do.
+    pt: kubectl auth can-i --list -n <ns> --as=system:serviceaccount:<ns>:<nome> mostra tudo o que uma conta pode fazer.
+  - en: The roleRef of a binding cannot change. Delete the binding and create it again.
+    pt: O roleRef de um binding não pode mudar. Apaga o binding e cria outro.
