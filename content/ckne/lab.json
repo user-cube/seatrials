@@ -1,0 +1,547 @@
+{
+  "domains": [
+    {
+      "name": "Core Infrastructure and CNI",
+      "weight": 15
+    },
+    {
+      "name": "Service Networking and DNS",
+      "weight": 25
+    },
+    {
+      "name": "Advanced Traffic Management",
+      "weight": 20
+    },
+    {
+      "name": "Network Security and Policy",
+      "weight": 25
+    },
+    {
+      "name": "Observability",
+      "weight": 15
+    }
+  ],
+  "tasks": [
+    {
+      "id": "address-pool",
+      "title": "Give a namespace its own Pod addresses",
+      "domain": "Core Infrastructure and CNI",
+      "topics": [
+        "ipam-and-pod-addresses"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The pool has the right range",
+          "points": 3
+        },
+        {
+          "name": "ledger uses the pool, and shop does not",
+          "points": 4
+        },
+        {
+          "name": "A new Pod of billing uses it too",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>This cluster uses Cilium, with more than one pool of addresses possible. Today\nevery Pod has an address from the pool <code>default</code>.</p>\n<p>A partner accepts only connections from the range <code>10.60.0.0/24</code>. The Pods of\nthe namespace <code>billing</code> must have addresses of this range.</p>\n<h3>Requirements</h3>\n<ul>\n<li>There is a CiliumPodIPPool called <code>partners</code>, with the range <code>10.60.0.0/24</code></li>\n<li>Each node takes 32 addresses at a time from it</li>\n<li>The 2 Pods of the Deployment <code>ledger</code> in <code>billing</code> run with addresses of this range, and so does every new Pod of <code>billing</code></li>\n<li>The Pods of the other namespaces, such as <code>shop</code>, stay in the pool <code>default</code></li>\n</ul>",
+      "solution": "<p>Cilium can have many pools of addresses. A Pod uses the pool in the annotation of the Pod or of its namespace. Without one, it uses the pool <code>default</code>.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See the pools</h3>\n<pre><code class=\"language-bash\">kubectl get ciliumpodippools\nkubectl get ciliumpodippool default -o yaml\nkubectl get pods -n billing -o wide\n</code></pre>\n<h3>2. Create the new pool</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: cilium.io/v2alpha1\nkind: CiliumPodIPPool\nmetadata:\n  name: partners\nspec:\n  ipv4:\n    cidrs:\n      - 10.60.0.0/24\n    maskSize: 27\nEOF\n</code></pre>\n<p><code>maskSize</code> is the size of the part that each node takes. A <code>/27</code> has 32 addresses, so this pool has 8 parts.</p>\n<h3>3. Use it in the namespace</h3>\n<pre><code class=\"language-bash\">kubectl annotate namespace billing ipam.cilium.io/ip-pool=partners\n</code></pre>\n<h3>4. Make the Pods again</h3>\n<p>A Pod keeps its address until it is deleted, so the annotation is only for new Pods.</p>\n<pre><code class=\"language-bash\">kubectl rollout restart deployment ledger -n billing\nkubectl rollout status deployment ledger -n billing\n</code></pre>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n billing -o wide\nkubectl get pods -n shop -o wide\nkubectl get ciliumnode lab-w1 -o jsonpath='{.spec.ipam.pools.allocated}'\n</code></pre>\n<p>The Pods of <code>billing</code> have addresses that start with <code>10.60.0.</code>, and the ones of <code>shop</code> start with <code>10.244.</code>. The last command shows the part that <code>lab-w1</code> took from each pool.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>maskSize</code> can not change later. A pool can get more ranges, but do not remove one that a node uses.</li>\n<li>The first and the last address of each part are not for Pods, so a <code>/27</code> gives 30.</li>\n<li>Pools work only with <code>ipam.mode=multi-pool</code>. See the mode with <code>cilium config view | grep ipam</code>.</li>\n<li>If a pool has no free parts, the Pod stays in <code>ContainerCreating</code>, and the reason is in <code>kubectl describe pod</code>.</li>\n<li>In the other mode, <code>cluster-pool</code>, every Pod comes from the same ranges.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://docs.cilium.io/en/stable/network/concepts/ipam/multi-pool/\" target=\"_blank\" rel=\"noopener\">Cilium: Multi-Pool</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/cluster-administration/networking/\" target=\"_blank\" rel=\"noopener\">Cluster Networking</a></li>\n</ul>"
+    },
+    {
+      "id": "cilium-install",
+      "title": "Install Cilium in a cluster without a network",
+      "domain": "Core Infrastructure and CNI",
+      "topics": [
+        "cni-plugins",
+        "ipam-and-pod-addresses"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Cilium runs on both nodes, and they are Ready",
+          "points": 4
+        },
+        {
+          "name": "The Pods have addresses from their node",
+          "points": 3
+        },
+        {
+          "name": "The Pods answer from one node to the other",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>This cluster has no network plugin. Its nodes are <code>NotReady</code>, and new Pods do\nnot start. Install Cilium.</p>\n<p>The program <code>cilium</code> is on <code>lab-cp</code>, in <code>/usr/local/bin</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Cilium has the version <code>1.20.6</code>, and runs on both nodes</li>\n<li>Each Pod has an address from the <code>podCIDR</code> of its node, such as <code>10.244.1.0/24</code></li>\n<li>Both nodes are <code>Ready</code></li>\n<li>The Pods of the DaemonSet <code>web</code> in the namespace <code>shop</code> answer each other, also from one node to the other</li>\n</ul>\n<p>Do not change <code>kube-proxy</code>.</p>",
+      "solution": "<p>Kubernetes does not have a network of its own. A CNI plugin gives each Pod an address, and carries the packets between the nodes. Without one, the kubelet says that the node is not ready.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See the problem</h3>\n<pre><code class=\"language-bash\">kubectl get nodes\nkubectl describe node lab-w1 | grep NetworkPluginNotReady\nkubectl get nodes -o custom-columns=NAME:.metadata.name,CIDR:.spec.podCIDR\n</code></pre>\n<p>Each node already has a range for its Pods, in <code>podCIDR</code>.</p>\n<h3>2. Install Cilium</h3>\n<pre><code class=\"language-bash\">cilium install --version 1.20.6 --set ipam.mode=kubernetes\n</code></pre>\n<ul>\n<li><code>ipam.mode=kubernetes</code> takes the addresses from the <code>podCIDR</code> of each node</li>\n<li>Without it, Cilium uses its own range, <code>10.0.0.0/8</code>. The nodes of this lab have addresses in that range too, so the two would be mixed</li>\n</ul>\n<h3>3. Wait</h3>\n<pre><code class=\"language-bash\">cilium status --wait\n</code></pre>\n<p>It takes about a minute.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get nodes\nkubectl get pods -n shop -o wide\npod=$(kubectl get pods -n shop --field-selector spec.nodeName=lab-w1 -o name)\nkubectl exec -n shop $pod -- wget -qO- http://web | grep title\n</code></pre>\n<p>The nodes are <code>Ready</code>. The Pod of <code>lab-cp</code> has an address of <code>10.244.0.0/24</code>, and the one of <code>lab-w1</code> has one of <code>10.244.1.0/24</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>With Helm, it is <code>helm install cilium oci://quay.io/cilium/charts/cilium --version 1.20.6 -n kube-system --set ipam.mode=kubernetes</code>. The program <code>cilium</code> uses the same chart.</li>\n<li>The kubelet reads the plugin from <code>/etc/cni/net.d</code>, and the programs are in <code>/opt/cni/bin</code>. If there are many files, it uses the first one by name.</li>\n<li>Do not change <code>ipam.mode</code> in a cluster with Pods. They would keep the old addresses.</li>\n<li><code>cilium connectivity test</code> tries many kinds of traffic, but it takes some minutes.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/\" target=\"_blank\" rel=\"noopener\">Network Plugins</a></li>\n<li><a href=\"https://docs.cilium.io/en/stable/network/concepts/ipam/\" target=\"_blank\" rel=\"noopener\">Cilium: IP Address Management</a></li>\n</ul>"
+    },
+    {
+      "id": "node-to-node",
+      "title": "Repair the traffic between the nodes",
+      "domain": "Core Infrastructure and CNI",
+      "topics": [
+        "pod-connectivity",
+        "packet-level-tools"
+      ],
+      "minutes": 9,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The Pods talk between the nodes",
+          "points": 5
+        },
+        {
+          "name": "The firewall is right, now and after a restart",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Nodes</h3>\n<p>Work on <code>lab-w1</code>, and on <code>lab-cp</code> for <code>kubectl</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\nseatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Since somebody changed the firewall of a node, Pods on different nodes can not\ntalk. The Pods of the namespace <code>shop</code> show the problem: <code>client</code> runs on\n<code>lab-w1</code>, and can not reach <code>web</code>, which runs on <code>lab-cp</code>. Every Pod is\n<code>Running</code>, and both nodes are <code>Ready</code>.</p>\n<p>Find the reason, and correct it.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>client</code> reaches <code>web</code> by its name: <code>kubectl exec -n shop client -- wget -qO- http://web</code></li>\n<li>The traffic from <code>lab-cp</code> to the Pods of <code>lab-w1</code> works too</li>\n<li>The correction is still there after a restart of the node</li>\n<li>The firewall still refuses Telnet, the TCP port <code>23</code></li>\n</ul>",
+      "solution": "<p>Calico puts the packets between two nodes inside others, in a tunnel. It is IP inside IP, the protocol number <code>4</code>. So follow a packet, and see where it stops.</p>\n<h3>1. See what works</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">kubectl get pods -n shop -o wide\nkubectl exec -n shop client -- wget -qO- -T 3 http://web\nip route | grep tunl0\n</code></pre>\n<p>The Pods run, and the route to the Pods of <code>lab-w1</code> is there. It uses the interface <code>tunl0</code>, which is the tunnel.</p>\n<h3>2. Follow the packet</h3>\n<p>On <code>lab-w1</code>, send a request, and listen on both sides of the tunnel:</p>\n<pre><code class=\"language-bash\">sudo timeout 6 tcpdump -i eth0 -nn 'ip proto 4' &amp;\nsudo timeout 6 tcpdump -i tunl0 -nn &amp;\nsudo crictl exec $(sudo crictl ps -q --name client) wget -qO- -T 3 http://web\nwait\n</code></pre>\n<p>On <code>eth0</code>, there are packets in both directions between <code>10.110.0.12</code> and <code>10.110.0.11</code>. On <code>tunl0</code>, only packets that go out. So the answers arrive at <code>lab-w1</code>, but they do not leave the tunnel. Something on this node drops them.</p>\n<h3>3. Look at the firewall</h3>\n<p>On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">sudo nft list table inet guard\nsystemctl cat guard\n</code></pre>\n<p>The rule <code>meta l4proto 4 drop</code>, or <code>meta l4proto ipencap drop</code>, refuses the protocol of the tunnel. The rules come from the file <code>/etc/guard.nft</code>, which the service <code>guard</code> loads.</p>\n<h3>4. Correct the file</h3>\n<p>On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">sudo vi /etc/guard.nft\n</code></pre>\n<p>Delete the line with <code>l4proto 4</code>, and keep the one of the port <code>23</code>. The same without an editor:</p>\n<pre><code class=\"language-bash\">sudo sed -i '/l4proto 4 /d' /etc/guard.nft\n</code></pre>\n<p>Then load it:</p>\n<pre><code class=\"language-bash\">sudo systemctl restart guard\n</code></pre>\n<h3>5. Confirm</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">kubectl exec -n shop client -- wget -qO- http://web | grep title\n</code></pre>\n<p>It shows <code>Welcome to nginx!</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>If you only delete the rule with <code>nft delete rule</code>, it comes back after a restart. Correct the file too.</li>\n<li>Each network has its own needs. IP inside IP is the protocol <code>4</code>, VXLAN is the UDP port <code>4789</code>, or <code>8472</code> in Cilium, and WireGuard is the UDP port <code>51820</code> or <code>51871</code>. BGP uses the TCP port <code>179</code>.</li>\n<li>When small packets pass and large ones do not, look at the MTU. A tunnel needs some bytes of each packet.</li>\n<li>Pods on the same node do not use the tunnel. So if only those work, look at what is between the nodes.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/cluster-administration/networking/\" target=\"_blank\" rel=\"noopener\">Cluster Networking</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/\" target=\"_blank\" rel=\"noopener\">Debug Services</a></li>\n</ul>"
+    },
+    {
+      "id": "packet-capture",
+      "title": "Find a Pod by its packets",
+      "domain": "Core Infrastructure and CNI",
+      "topics": [
+        "packet-level-tools"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The port is right",
+          "points": 3
+        },
+        {
+          "name": "The Pod is right",
+          "points": 4
+        },
+        {
+          "name": "The capture has only these packets",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Nodes</h3>\n<p>Work on <code>lab-w1</code>, and on <code>lab-cp</code> for <code>kubectl</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\nseatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The firewall shows strange UDP packets that go to <code>10.110.0.11</code>, the address of\n<code>lab-cp</code>. They come from the address of <code>lab-w1</code>, so nobody knows which Pod\nsends them. It is one of the Pods of the namespace <code>apps</code>, which all run on\n<code>lab-w1</code>.</p>\n<p>Use <code>tcpdump</code> on <code>lab-w1</code> to find it. The Pod sends one packet every 2 seconds.</p>\n<h3>Requirements</h3>\n<p>All the files are on <code>lab-w1</code>:</p>\n<ul>\n<li><code>/opt/port.txt</code> has the UDP port that the packets go to</li>\n<li><code>/opt/pod.txt</code> has the name of the Pod that sends them</li>\n<li><code>/opt/capture.pcap</code> is a capture of <code>tcpdump</code> with 3 or more of these packets, and no others</li>\n</ul>",
+      "solution": "<p>When a packet leaves the cluster, the node changes the address of the Pod to its own. So look at the packet before that, at the interface of the Pod.</p>\n<h3>1. Watch the packets</h3>\n<p>On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">sudo tcpdump -i any -nn -c 4 'udp and dst host 10.110.0.11'\n</code></pre>\n<ul>\n<li><code>-i any</code> listens on every interface</li>\n<li><code>-nn</code> shows numbers, and not names</li>\n<li><code>-c 4</code> stops after 4 packets</li>\n</ul>\n<p>Each packet is there twice. On the interface of the Pod, <code>cali...</code>, it comes from an address <code>10.244...</code>. On <code>eth0</code>, it comes from the address of <code>lab-w1</code>. The number after <code>10.110.0.11.</code> is the port.</p>\n<h3>2. Write the port</h3>\n<p>On <code>lab-w1</code>, with your number in the place of <code>PORT</code>:</p>\n<pre><code class=\"language-bash\">echo PORT | sudo tee /opt/port.txt\n</code></pre>\n<h3>3. Find the Pod</h3>\n<p>On <code>lab-cp</code>, with the address <code>10.244...</code> in the place of <code>ADDRESS</code>:</p>\n<pre><code class=\"language-bash\">kubectl get pods -n apps -o wide | grep -w ADDRESS\n</code></pre>\n<p>On <code>lab-w1</code>, with the name of the Pod in the place of <code>NAME</code>:</p>\n<pre><code class=\"language-bash\">echo NAME | sudo tee /opt/pod.txt\n</code></pre>\n<p>The address, the port and the Pod change each time you start the task.</p>\n<h3>4. Save a capture</h3>\n<p>On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">sudo tcpdump -i any -nn -c 6 -w - 'udp and dst host 10.110.0.11' | sudo tee /opt/capture.pcap &gt; /dev/null\n</code></pre>\n<h3>5. Confirm</h3>\n<p>On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">sudo tcpdump -nn -r /opt/capture.pcap\ncat /opt/port.txt /opt/pod.txt\n</code></pre>\n<p>The capture has 6 packets, all to <code>10.110.0.11</code> and the same port.</p>\n<h3>Good to know</h3>\n<ul>\n<li>To see what is inside each packet, add <code>-A</code> for text, or <code>-X</code> for text and numbers.</li>\n<li><code>-w</code> writes the packets to a file, and <code>-r</code> reads it. You can open the same file in Wireshark on your computer.</li>\n<li>Other useful filters are <code>tcp port 80</code>, <code>src host 10.244.1.5</code>, <code>icmp</code> and <code>not port 22</code>. Join them with <code>and</code>, <code>or</code> and <code>not</code>.</li>\n<li>To capture inside one Pod with no <code>tcpdump</code>, use <code>kubectl debug &lt;pod&gt; -it --image=nicolaka/netshoot --target=&lt;container&gt;</code>. The containers of a Pod share the network.</li>\n<li>On <code>lab-w1</code>, <code>sudo crictl pods --namespace apps</code> also shows the Pods, without <code>kubectl</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/\" target=\"_blank\" rel=\"noopener\">Debug Running Pods</a></li>\n<li><a href=\"https://kubernetes.io/docs/tutorials/services/source-ip/\" target=\"_blank\" rel=\"noopener\">Using Source IP</a></li>\n</ul>"
+    },
+    {
+      "id": "second-interface",
+      "title": "Give a Pod a second network interface",
+      "domain": "Core Infrastructure and CNI",
+      "topics": [
+        "multi-interface-pods",
+        "cni-plugins"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The network is right",
+          "points": 4
+        },
+        {
+          "name": "player has both interfaces, and reaches the storage",
+          "points": 6
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The node <code>lab-w1</code> has a separate network for storage, on the bridge\n<code>br-storage</code>, with the range <code>172.30.0.0/24</code>. The Deployment <code>player</code> in the\nnamespace <code>media</code> needs an interface on it.</p>\n<p>Multus runs in this cluster, so a Pod can have more than one interface.</p>\n<h3>Requirements</h3>\n<ul>\n<li>There is a NetworkAttachmentDefinition called <code>storage</code> in the namespace <code>media</code></li>\n<li>It uses the plugin <code>bridge</code> with the bridge <code>br-storage</code>, and the addresses from <code>172.30.0.100</code> to <code>172.30.0.150</code></li>\n<li>The Pod of <code>player</code> has a second interface called <code>storage0</code> on this network</li>\n<li>Its first interface, <code>eth0</code>, still works as before</li>\n</ul>\n<p>The server of the storage answers at <code>http://172.30.0.1:8000</code>.</p>",
+      "solution": "<p>Kubernetes gives each Pod one interface. Multus calls the normal plugin for that one, and then other plugins for the ones that the Pod asks for. A NetworkAttachmentDefinition has the configuration of one of these plugins.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Create the network</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: k8s.cni.cncf.io/v1\nkind: NetworkAttachmentDefinition\nmetadata:\n  name: storage\n  namespace: media\nspec:\n  config: |\n    {\n      &quot;cniVersion&quot;: &quot;0.3.1&quot;,\n      &quot;name&quot;: &quot;storage&quot;,\n      &quot;type&quot;: &quot;bridge&quot;,\n      &quot;bridge&quot;: &quot;br-storage&quot;,\n      &quot;ipam&quot;: {\n        &quot;type&quot;: &quot;host-local&quot;,\n        &quot;subnet&quot;: &quot;172.30.0.0/24&quot;,\n        &quot;rangeStart&quot;: &quot;172.30.0.100&quot;,\n        &quot;rangeEnd&quot;: &quot;172.30.0.150&quot;\n      }\n    }\nEOF\n</code></pre>\n<ul>\n<li><code>type</code> is the CNI plugin, a program in <code>/opt/cni/bin</code> of the node</li>\n<li><code>bridge</code> is the name of the bridge on the node</li>\n<li><code>ipam</code> says how to give the addresses. <code>host-local</code> keeps the list on the node</li>\n</ul>\n<h3>2. Ask for it in the Deployment</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment player -n media\n</code></pre>\n<p>Add the annotation to the Pod, in <code>spec.template.metadata</code>, and not to the Deployment:</p>\n<pre><code class=\"language-yaml\">      annotations:\n        k8s.v1.cni.cncf.io/networks: storage@storage0\n</code></pre>\n<p>It is the name of the network, <code>@</code>, and the name of the interface. The same without an editor:</p>\n<pre><code class=\"language-bash\">kubectl patch deployment player -n media -p '{&quot;spec&quot;: {&quot;template&quot;: {&quot;metadata&quot;: {&quot;annotations&quot;: {&quot;k8s.v1.cni.cncf.io/networks&quot;: &quot;storage@storage0&quot;}}}}}'\n</code></pre>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl rollout status deployment player -n media\nkubectl exec -n media deploy/player -- ip -4 addr\nkubectl exec -n media deploy/player -- wget -qO- http://172.30.0.1:8000\n</code></pre>\n<p>The Pod has <code>eth0</code> with an address <code>10.244...</code>, and <code>storage0</code> with one from <code>172.30.0.100</code>. The last command shows <code>storage of lab-w1</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Without <code>@storage0</code>, the interface is called <code>net1</code>.</li>\n<li>Multus writes what it did in the annotation <code>k8s.v1.cni.cncf.io/network-status</code> of the Pod. If something fails, the reason is in <code>kubectl describe pod</code>.</li>\n<li>A network of another namespace is <code>namespace/name</code>.</li>\n<li>Services and NetworkPolicies use only <code>eth0</code>. The second interface is outside of them.</li>\n<li><code>host-local</code> does not know the other nodes. If the same network is on many nodes, two Pods can get the same address, so use an IPAM for the whole cluster, such as <code>whereabouts</code>.</li>\n<li>Other common plugins are <code>macvlan</code>, <code>ipvlan</code> and <code>sriov</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://github.com/k8snetworkplumbingwg/multus-cni\" target=\"_blank\" rel=\"noopener\">Multus CNI</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/\" target=\"_blank\" rel=\"noopener\">Network Plugins</a></li>\n</ul>"
+    },
+    {
+      "id": "dns-repair",
+      "title": "Repair name resolution in the cluster",
+      "domain": "Service Networking and DNS",
+      "topics": [
+        "dns-for-services",
+        "service-traffic-problems"
+      ],
+      "minutes": 10,
+      "points": 8,
+      "checks": [
+        {
+          "name": "CoreDNS has 2 Pods ready",
+          "points": 2
+        },
+        {
+          "name": "Pods resolve the names of Services",
+          "points": 4
+        },
+        {
+          "name": "Pods resolve names outside the cluster",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Pods can not find Services by name any more:\n<code>kubectl exec -n shop deploy/client -- nslookup web.shop.svc.cluster.local</code> fails.</p>\n<p>Find the cause and repair it.</p>\n<h3>Requirements</h3>\n<ul>\n<li>CoreDNS has 2 Pods ready</li>\n<li>Pods resolve the names of Services, such as <code>web.shop.svc.cluster.local</code></li>\n<li>Pods still resolve names outside the cluster, such as <code>kubernetes.io</code></li>\n<li>Do not change the kubelet, the Pods or the Service <code>kube-dns</code></li>\n</ul>",
+      "solution": "<p>There are two problems: CoreDNS has no Pods, and its configuration answers for the wrong domain.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at CoreDNS</h3>\n<p>Pods send their questions to the Service <code>kube-dns</code>, and CoreDNS answers behind it.</p>\n<pre><code class=\"language-bash\">kubectl get deployment coredns -n kube-system\nkubectl get endpointslices -n kube-system -l kubernetes.io/service-name=kube-dns\n</code></pre>\n<p>The Deployment has <code>0/0</code> Pods, so the Service has no endpoints. Scale it back:</p>\n<pre><code class=\"language-bash\">kubectl scale deployment coredns -n kube-system --replicas=2\nkubectl rollout status deployment coredns -n kube-system\n</code></pre>\n<h3>2. Test again</h3>\n<pre><code class=\"language-bash\">kubectl exec -n shop deploy/client -- nslookup kubernetes.io\nkubectl exec -n shop deploy/client -- nslookup web.shop.svc.cluster.local\n</code></pre>\n<p>Names outside the cluster work now. Names of Services still fail with <code>NXDOMAIN</code>.</p>\n<h3>3. Read the configuration</h3>\n<pre><code class=\"language-bash\">kubectl get configmap coredns -n kube-system -o yaml\n</code></pre>\n<p>The plugin <code>kubernetes</code> answers for <code>cluster.lan</code>. The domain of the cluster is <code>cluster.local</code>: it is in the <code>search</code> line of the <code>/etc/resolv.conf</code> of every Pod.</p>\n<pre><code class=\"language-bash\">kubectl exec -n shop deploy/client -- cat /etc/resolv.conf\n</code></pre>\n<h3>4. Correct it</h3>\n<pre><code class=\"language-bash\">kubectl edit configmap coredns -n kube-system\n</code></pre>\n<p>Change only <code>cluster.lan</code> in this line, and leave the rest of the file as it is:</p>\n<pre><code>kubernetes cluster.local in-addr.arpa ip6.arpa {\n</code></pre>\n<p>CoreDNS reloads its configuration by itself within about 30 seconds, through the plugin <code>reload</code>. To apply it at once, restart it:</p>\n<pre><code class=\"language-bash\">kubectl rollout restart deployment coredns -n kube-system\n</code></pre>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl exec -n shop deploy/client -- nslookup web.shop.svc.cluster.local\nkubectl exec -n shop deploy/client -- nslookup web\n</code></pre>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/\" target=\"_blank\" rel=\"noopener\">Debugging DNS Resolution</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/\" target=\"_blank\" rel=\"noopener\">DNS for Services and Pods</a></li>\n</ul>"
+    },
+    {
+      "id": "gateway-route",
+      "title": "Route traffic with the Gateway API",
+      "domain": "Service Networking and DNS",
+      "topics": [
+        "gateway-api"
+      ],
+      "minutes": 8,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The Gateway web is ready and has the route",
+          "points": 3
+        },
+        {
+          "name": "shop.example.com sends each path to its Service",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The namespace <code>shop</code> has the Services <code>store</code> and <code>api</code>, both on port 80.\nThe cluster has the Gateway API and the GatewayClass <code>traefik</code>.</p>\n<ul>\n<li>Create a Gateway called <code>web</code> in <code>shop</code>, with this class, that listens for HTTP on port 80</li>\n<li>Create an HTTPRoute called <code>shop</code> in <code>shop</code>, for the host <code>shop.example.com</code></li>\n<li>Send the paths that start with <code>/api</code> to the Service <code>api</code>, and all others to <code>store</code></li>\n</ul>\n<p>The controller answers on port <code>30080</code> of the nodes, so you can test it on <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">curl -H 'Host: shop.example.com' http://localhost:30080/\n</code></pre>",
+      "solution": "<p>A Gateway is the entry point: a port and a protocol, and the class that says which controller runs it. An HTTPRoute attaches to the Gateway, and sends hosts and paths to Services.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at what exists</h3>\n<pre><code class=\"language-bash\">kubectl get gatewayclass\nkubectl get service -n shop\n</code></pre>\n<p>The class <code>traefik</code> shows <code>True</code> under <code>ACCEPTED</code>, so its controller works.</p>\n<h3>2. Create the Gateway</h3>\n<p>Save this as <code>gateway.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: gateway.networking.k8s.io/v1\nkind: Gateway\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  gatewayClassName: traefik\n  listeners:\n    - name: http\n      protocol: HTTP\n      port: 80\n</code></pre>\n<h3>3. Create the HTTPRoute</h3>\n<p>Save this as <code>route.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: gateway.networking.k8s.io/v1\nkind: HTTPRoute\nmetadata:\n  name: shop\n  namespace: shop\nspec:\n  parentRefs:\n    - name: web\n  hostnames:\n    - shop.example.com\n  rules:\n    - matches:\n        - path:\n            type: PathPrefix\n            value: /api\n      backendRefs:\n        - name: api\n          port: 80\n    - backendRefs:\n        - name: store\n          port: 80\n</code></pre>\n<p>Apply both files:</p>\n<pre><code class=\"language-bash\">kubectl apply -f gateway.yaml -f route.yaml\n</code></pre>\n<p>A rule without <code>matches</code> accepts every path. The order of the rules does not matter, because the longest path wins.</p>\n<h3>4. Check the result</h3>\n<pre><code class=\"language-bash\">kubectl get gateway,httproute -n shop\ncurl -H 'Host: shop.example.com' http://localhost:30080/\ncurl -H 'Host: shop.example.com' http://localhost:30080/api\n</code></pre>\n<p>The first <code>curl</code> prints <code>store</code>, and the second prints <code>api</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>There is no <code>kubectl create gateway</code>. In the exam, copy the examples from the Gateway API page of the Kubernetes documentation.</li>\n<li><code>kubectl explain httproute.spec.rules --recursive</code> shows the fields.</li>\n<li>When a route does not work, read the conditions in <code>kubectl describe httproute shop -n shop</code>. <code>Accepted</code> is about the Gateway, and <code>ResolvedRefs</code> is about the Services.</li>\n<li>A Gateway accepts only routes from its own namespace, unless its listener has <code>allowedRoutes</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/gateway/\" target=\"_blank\" rel=\"noopener\">Gateway API</a></li>\n<li><a href=\"https://gateway-api.sigs.k8s.io/guides/http-routing/\" target=\"_blank\" rel=\"noopener\">HTTP routing</a></li>\n</ul>"
+    },
+    {
+      "id": "kube-proxy-free",
+      "title": "Replace kube-proxy with Cilium",
+      "domain": "Service Networking and DNS",
+      "topics": [
+        "kube-proxy-and-alternatives",
+        "l4-services"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Cilium does the work, and kube-proxy is gone",
+          "points": 4
+        },
+        {
+          "name": "The rules are gone from lab-cp",
+          "points": 1
+        },
+        {
+          "name": "The rules are gone from lab-w1",
+          "points": 1
+        },
+        {
+          "name": "Without kube-proxy, the Services work",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Nodes</h3>\n<p>Work on <code>lab-cp</code>, where <code>kubectl</code> works, and on <code>lab-w1</code> for its firewall.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\nseatrials ssh lab-w1\n</code></pre>\n<h3>Task</h3>\n<p>In this cluster, <code>kube-proxy</code> writes the rules of the Services in iptables.\nCilium 1.20.6 is the network plugin, and can do the same work with eBPF.</p>\n<p>Give this work to Cilium, and remove <code>kube-proxy</code>. The program <code>cilium</code> is on\n<code>lab-cp</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Cilium has <code>kubeProxyReplacement</code> on, and talks to the API server at <code>10.110.0.11</code>, port <code>6443</code>, without a Service</li>\n<li>The DaemonSet and the ConfigMap <code>kube-proxy</code> are not in the cluster anymore</li>\n<li>The iptables rules that <code>kube-proxy</code> made for the Services are not on the nodes anymore</li>\n<li>The Services still work, such as <code>web</code> in <code>shop</code> on the port <code>30080</code> of each node</li>\n</ul>",
+      "solution": "<p>A Service has no program behind its address. Something on each node must change that address to the one of a Pod. <code>kube-proxy</code> does it with iptables, and Cilium can do it with eBPF.</p>\n<h3>1. See how it is now</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">kubectl get daemonset -n kube-system\nkubectl exec -n kube-system ds/cilium -c cilium-agent -- cilium-dbg status | grep KubeProxyReplacement\nsudo iptables-save | grep -c KUBE-SVC\n</code></pre>\n<p>The replacement is <code>False</code>.</p>\n<h3>2. Turn it on in Cilium</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">cilium upgrade --version 1.20.6 --reuse-values \\\n  --set kubeProxyReplacement=true \\\n  --set k8sServiceHost=10.110.0.11 \\\n  --set k8sServicePort=6443\n</code></pre>\n<ul>\n<li><code>--reuse-values</code> keeps the other settings of Cilium</li>\n<li><code>k8sServiceHost</code> is the address of the API server. Cilium normally uses the Service <code>kubernetes</code>. Without <code>kube-proxy</code>, this Service only works after Cilium starts, so Cilium can not need it</li>\n</ul>\n<p>Wait for the new Pods:</p>\n<pre><code class=\"language-bash\">kubectl rollout status daemonset cilium -n kube-system\n</code></pre>\n<h3>3. Remove kube-proxy</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">kubectl delete daemonset kube-proxy -n kube-system\nkubectl delete configmap kube-proxy -n kube-system\n</code></pre>\n<p>If the ConfigMap stays, the next update with <code>kubeadm</code> installs <code>kube-proxy</code> again.</p>\n<h3>4. Remove its rules</h3>\n<p><code>kube-proxy</code> leaves its rules on the node when it stops. On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">sudo iptables-save | grep -v KUBE | sudo iptables-restore\n</code></pre>\n<p>On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">sudo iptables-save | grep -v KUBE | sudo iptables-restore\n</code></pre>\n<h3>5. Confirm</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">kubectl exec -n kube-system ds/cilium -c cilium-agent -- cilium-dbg status | grep KubeProxyReplacement\nkubectl exec -n kube-system ds/cilium -c cilium-agent -- cilium-dbg service list\ncurl -s http://10.110.0.12:30080 | grep title\n</code></pre>\n<p>The replacement is <code>True</code>, the list has the Services, and the port <code>30080</code> still answers.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Open connections break in the change, so do this in a quiet hour.</li>\n<li>In a new cluster, <code>kubeadm init --skip-phases=addon/kube-proxy</code> never installs it.</li>\n<li><code>kube-proxy</code> can also use <code>nftables</code>, with <code>mode: nftables</code> in its ConfigMap. It is faster than iptables in clusters with many Services.</li>\n<li><code>kubectl get --raw /readyz</code> works even when no Service does, because it goes straight to the API server.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/\" target=\"_blank\" rel=\"noopener\">Cilium: Kubernetes Without kube-proxy</a></li>\n<li><a href=\"https://kubernetes.io/docs/reference/networking/virtual-ips/\" target=\"_blank\" rel=\"noopener\">Virtual IPs and Service Proxies</a></li>\n</ul>"
+    },
+    {
+      "id": "probe-failures",
+      "title": "Repair the health checks of an application",
+      "domain": "Service Networking and DNS",
+      "topics": [
+        "pod-endpoint-availability"
+      ],
+      "minutes": 10,
+      "points": 9,
+      "checks": [
+        {
+          "name": "The Service web answers inside the cluster, without changes to it",
+          "points": 5
+        },
+        {
+          "name": "The Pods of web keep both probes and stop restarting",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Service <code>web</code> in the namespace <code>shop</code> does not answer:\n<code>kubectl exec -n shop deploy/client -- wget -qO- -T 2 web</code> fails. Its Pods run,\nbut they restart again and again.</p>\n<p>Find the causes and repair the Deployment <code>web</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Service <code>web</code> answers on port 80 inside the cluster, with the page of the Pods of <code>web</code></li>\n<li>The Pods of <code>web</code> stop restarting</li>\n<li>The Pods of <code>web</code> keep a readiness probe and a liveness probe</li>\n<li>Do not change the Service <code>web</code></li>\n</ul>",
+      "solution": "<p>nginx works, but both probes of <code>web</code> are wrong. The readiness probe asks for a page that does not exist, so the Pods are never ready. The liveness probe checks a port where nothing listens, so the kubelet restarts the container again and again.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the Service and the Pods</h3>\n<pre><code class=\"language-bash\">kubectl get endpointslices -n shop -l kubernetes.io/service-name=web\nkubectl get pods -n shop -l app=web\n</code></pre>\n<p>The selector of the Service matches the Pods, but the endpoints are not ready. A Service sends traffic only to Pods that are ready, and the Pods show <code>0/1</code> and a growing number of restarts.</p>\n<h3>2. Read the events</h3>\n<pre><code class=\"language-bash\">kubectl describe pod -n shop -l app=web --show-events\n</code></pre>\n<p>With more than one Pod, <code>kubectl describe</code> hides the events, unless you add <code>--show-events</code>. They say:</p>\n<pre><code>Readiness probe failed: HTTP probe failed with statuscode: 404\nLiveness probe failed: dial tcp 10.0.1.5:8080: connect: connection refused\nContainer web failed liveness probe, will be restarted\n</code></pre>\n<p>The probes are under <code>readinessProbe</code> and <code>livenessProbe</code> in the Deployment:</p>\n<pre><code class=\"language-bash\">kubectl get deployment web -n shop -o yaml\n</code></pre>\n<p>nginx answers on port <code>80</code>, at <code>/</code>. <code>/healthz</code> gives <code>404</code>, and nothing listens on <code>8080</code>.</p>\n<h3>3. Correct the probes</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment web -n shop\n</code></pre>\n<p>Change two values, and leave the rest as it is: the <code>path</code> of <code>readinessProbe</code> from <code>/healthz</code> to <code>/</code>, and the <code>port</code> of <code>livenessProbe</code> from <code>8080</code> to <code>80</code>:</p>\n<pre><code class=\"language-yaml\">readinessProbe:\n  httpGet:\n    path: /\n    port: 80\nlivenessProbe:\n  tcpSocket:\n    port: 80\n</code></pre>\n<pre><code class=\"language-bash\">kubectl rollout status deployment/web -n shop\nkubectl exec -n shop deploy/client -- wget -qO- -T 2 web\n</code></pre>\n<h3>Good to know</h3>\n<table>\n<thead>\n<tr>\n<th>Probe</th>\n<th>When it fails</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>readinessProbe</code></td>\n<td>The Pod stays running, but the Services send it no traffic</td>\n</tr>\n<tr>\n<td><code>livenessProbe</code></td>\n<td>The kubelet restarts the container</td>\n</tr>\n<tr>\n<td><code>startupProbe</code></td>\n<td>The other probes wait until it passes, for applications that start slowly</td>\n</tr>\n</tbody>\n</table>"
+    },
+    {
+      "id": "service-exposure",
+      "title": "Expose an application with Services",
+      "domain": "Service Networking and DNS",
+      "topics": [
+        "l4-services",
+        "service-traffic-problems"
+      ],
+      "minutes": 10,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The Service web answers inside the cluster",
+          "points": 4
+        },
+        {
+          "name": "web-public answers on port 30080 of every node",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Deployment <code>web</code> in the namespace <code>shop</code> runs, but its Service <code>web</code>\ndoes not answer: <code>kubectl exec -n shop deploy/client -- wget -qO- -T 2 web</code>\nfails.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Service <code>web</code> answers on port 80 inside the cluster, with the page of the Pods of <code>web</code></li>\n<li>A new Service <code>web-public</code> of type <code>NodePort</code> answers on port <code>30080</code> of every node</li>\n<li>Do not change the Deployment <code>web</code></li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>The nodes are <code>lab-cp</code> (<code>10.110.0.11</code>) and <code>lab-w1</code> (<code>10.110.0.12</code>)</li>\n<li><code>curl</code> is installed on the nodes</li>\n</ul>",
+      "solution": "<p>The Service <code>web</code> has two faults: its selector matches no Pod, and it sends traffic to a port where nothing listens.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the endpoints</h3>\n<pre><code class=\"language-bash\">kubectl get endpointslices -n shop -l kubernetes.io/service-name=web\nkubectl describe service web -n shop\nkubectl get pods -n shop --show-labels\n</code></pre>\n<p>The Service has no endpoints. It looks for <code>app=website</code>, and the Pods have <code>app=web</code>.</p>\n<h3>2. Find the port of the container</h3>\n<pre><code class=\"language-bash\">kubectl get deployment web -n shop -o jsonpath='{.spec.template.spec.containers[0].ports}'\n</code></pre>\n<p>nginx listens on <code>8080</code>, in a port called <code>http</code>. The Service sends traffic to <code>80</code>.</p>\n<h3>3. Correct the Service</h3>\n<pre><code class=\"language-bash\">kubectl edit service web -n shop\n</code></pre>\n<p>Change two values, and leave the rest as it is: <code>app: website</code> becomes <code>app: web</code>, and <code>targetPort: 80</code> becomes <code>targetPort: http</code>.</p>\n<pre><code class=\"language-yaml\">spec:\n  selector:\n    app: web\n  ports:\n    - port: 80\n      targetPort: http\n</code></pre>\n<p><code>wget</code> says <code>Connection refused</code> when either value is still wrong. Look at the endpoints to know which one:</p>\n<pre><code class=\"language-bash\">kubectl get endpointslices -n shop -l kubernetes.io/service-name=web\n</code></pre>\n<p>Without addresses, the selector is wrong. With addresses and port <code>80</code>, <code>targetPort</code> is wrong. The right result has the addresses of the two Pods and port <code>8080</code>.</p>\n<p>A <code>targetPort</code> can be the name of the port in the container. Then the Service keeps working if the number changes.</p>\n<h3>4. Create the NodePort Service</h3>\n<p><code>kubectl expose</code> writes most of it:</p>\n<pre><code class=\"language-bash\">kubectl expose deployment web -n shop --name=web-public --type=NodePort --port=80 --target-port=http --dry-run=client -o yaml &gt; web-public.yaml\n</code></pre>\n<p>Open the file, and add only the line <code>nodePort: 30080</code>:</p>\n<pre><code class=\"language-bash\">vim web-public.yaml\n</code></pre>\n<pre><code class=\"language-yaml\">  ports:\n    - port: 80\n      targetPort: http\n      nodePort: 30080\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f web-public.yaml\n</code></pre>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl exec -n shop deploy/client -- wget -qO- -T 2 web\ncurl http://10.110.0.11:30080\ncurl http://10.110.0.12:30080\n</code></pre>\n<p>A NodePort answers on every node, also on a node without Pods of <code>web</code>.</p>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/service/\" target=\"_blank\" rel=\"noopener\">Service</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/\" target=\"_blank\" rel=\"noopener\">Debug Services</a></li>\n</ul>"
+    },
+    {
+      "id": "bgp-service",
+      "title": "Announce a Service to a router with BGP",
+      "domain": "Advanced Traffic Management",
+      "topics": [
+        "network-routing",
+        "l4-services"
+      ],
+      "minutes": 9,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The session is up, only from lab-w1",
+          "points": 4
+        },
+        {
+          "name": "The router has a route to web, and not to admin",
+          "points": 6
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Services <code>web</code> and <code>admin</code> in the namespace <code>shop</code> have the type\n<code>LoadBalancer</code>, and each one has an address from <code>172.20.0.0/24</code>. The router of\nthe network does not know these addresses, so nobody outside the cluster can\nuse them.</p>\n<p>The router is a program, FRR, on <code>lab-cp</code>. It has the address <code>10.110.0.11</code> and\nthe ASN <code>65000</code>. It already waits for <code>lab-w1</code> with the ASN <code>65010</code>.</p>\n<p>Cilium is the network plugin, with its BGP control plane on. Use it to announce\nthe address of <code>web</code> to the router.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>lab-w1</code>, and only this node, has a BGP session with the router</li>\n<li>The router has a route to the address of <code>web</code></li>\n<li>Only the Services with the label <code>announce: &quot;yes&quot;</code> are announced, and <code>web</code> has it. The address of <code>admin</code> stays private</li>\n</ul>\n<p>To see the sessions and the routes of the router:</p>\n<pre><code class=\"language-bash\">sudo vtysh -c 'show bgp summary'\nsudo vtysh -c 'show ip bgp'\n</code></pre>",
+      "solution": "<p>Routers tell each other which addresses they can reach with BGP. When a node of the cluster does the same, the router knows where to send the packets of a Service.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See how it is now</h3>\n<pre><code class=\"language-bash\">kubectl get services -n shop --show-labels\nsudo vtysh -c 'show bgp summary'\n</code></pre>\n<p>The router waits for <code>10.110.0.12</code>, and its state is <code>Idle</code>, <code>Active</code> or <code>Connect</code>. All three mean that there is no session yet.</p>\n<h3>2. Create the three objects</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: cilium.io/v2\nkind: CiliumBGPAdvertisement\nmetadata:\n  name: public\n  labels:\n    advertise: public\nspec:\n  advertisements:\n    - advertisementType: Service\n      service:\n        addresses: [LoadBalancerIP]\n      selector:\n        matchLabels:\n          announce: &quot;yes&quot;\n---\napiVersion: cilium.io/v2\nkind: CiliumBGPPeerConfig\nmetadata:\n  name: router\nspec:\n  families:\n    - afi: ipv4\n      safi: unicast\n      advertisements:\n        matchLabels:\n          advertise: public\n---\napiVersion: cilium.io/v2\nkind: CiliumBGPClusterConfig\nmetadata:\n  name: lab\nspec:\n  nodeSelector:\n    matchLabels:\n      kubernetes.io/hostname: lab-w1\n  bgpInstances:\n    - name: lab\n      localASN: 65010\n      peers:\n        - name: router\n          peerASN: 65000\n          peerAddress: 10.110.0.11\n          peerConfigRef:\n            name: router\nEOF\n</code></pre>\n<ul>\n<li>CiliumBGPClusterConfig says which nodes talk, and with whom. <code>localASN</code> is the number of the cluster, and <code>peerASN</code> is the one of the router</li>\n<li>CiliumBGPPeerConfig has the settings of a peer. It chooses the announcements by their label, here <code>advertise: public</code></li>\n<li>CiliumBGPAdvertisement says what to announce. Its <code>selector</code> chooses the Services</li>\n</ul>\n<h3>3. Confirm</h3>\n<p>It takes some seconds.</p>\n<pre><code class=\"language-bash\">sleep 15\ncilium bgp peers\nsudo vtysh -c 'show bgp summary'\nsudo vtysh -c 'show ip bgp'\n</code></pre>\n<p>The session is <code>established</code>. The router has one route, to the address of <code>web</code>, with <code>10.110.0.12</code> as the next hop.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Without <code>advertisements</code> in the CiliumBGPPeerConfig, or with a wrong label, the session starts and announces nothing. <code>cilium bgp routes advertised ipv4 unicast</code> shows what each node announces.</li>\n<li><code>advertisementType: PodCIDR</code> announces the addresses of the Pods. With it, the network can reach them without a tunnel.</li>\n<li>With many nodes, each one announces the same address, and the router divides the traffic between them.</li>\n<li>If the router is in the same network, <code>l2announcements</code> of Cilium does it with ARP, without BGP.</li>\n<li>Private networks use the ASNs from <code>64512</code> to <code>65534</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane/\" target=\"_blank\" rel=\"noopener\">Cilium: BGP Control Plane</a></li>\n<li><a href=\"https://docs.cilium.io/en/stable/network/lb-ipam/\" target=\"_blank\" rel=\"noopener\">Cilium: LoadBalancer IP Address Management</a></li>\n</ul>"
+    },
+    {
+      "id": "cluster-mesh",
+      "title": "Use a Service of another cluster",
+      "domain": "Advanced Traffic Management",
+      "topics": [
+        "cross-cluster-services"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The clusters are connected",
+          "points": 4
+        },
+        {
+          "name": "The Service is global in both clusters",
+          "points": 2
+        },
+        {
+          "name": "The Pods of one use the application of two",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>In this task there are two clusters, each with one node: <code>one</code> on <code>lab-cp</code>, and\n<code>two</code> on <code>lab-w1</code>. On <code>lab-cp</code>, <code>kubectl</code> has a context for each:</p>\n<pre><code class=\"language-bash\">kubectl get nodes --context one\nkubectl get nodes --context two\n</code></pre>\n<p>Both have the Service <code>web</code> in the namespace <code>shop</code>, but the Pods of <code>web</code> run\nonly in <code>two</code>. The Pods of <code>one</code> must use them with the same name, <code>web</code>.</p>\n<p>Cilium runs in both clusters, with the server of Cluster Mesh ready. The\nprogram <code>cilium</code> is on <code>lab-cp</code>, and also has the option <code>--context</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The clusters <code>one</code> and <code>two</code> are connected with Cluster Mesh</li>\n<li>The Service <code>web</code> is global in both clusters</li>\n<li>The Pods of <code>one</code> reach <code>http://web.shop</code>, with the answer of the Pods in <code>two</code></li>\n<li>There are no Pods of <code>web</code> in <code>one</code></li>\n</ul>",
+      "solution": "<p>With Cluster Mesh, the Cilium of each cluster reads the Services and the Pods of the other. When a Service has the same name and namespace in both, and is global, Cilium puts together the Pods of the two clusters.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See how it is now</h3>\n<pre><code class=\"language-bash\">kubectl get pods,services -n shop --context one\nkubectl get pods,services -n shop --context two\nkubectl exec -n shop deploy/client --context one -- curl -s -m 3 http://web\n</code></pre>\n<p>There is no answer, because the Service in <code>one</code> has no Pods.</p>\n<h3>2. Connect the clusters</h3>\n<pre><code class=\"language-bash\">cilium clustermesh connect --context one --destination-context two\ncilium clustermesh status --context one --wait\n</code></pre>\n<p>The connection is for both directions, so one command is enough. It can take a minute.</p>\n<h3>3. Make the Service global</h3>\n<pre><code class=\"language-bash\">kubectl annotate service web -n shop service.cilium.io/global=true --context one\nkubectl annotate service web -n shop service.cilium.io/global=true --context two\n</code></pre>\n<p>The annotation in <code>two</code> shares its Pods. The one in <code>one</code> accepts the Pods of the others.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">sleep 5\nkubectl exec -n shop deploy/client --context one -- curl -s http://web\n</code></pre>\n<p>It shows <code>web of the cluster two</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Each cluster needs its own name, its own <code>cluster.id</code>, and different ranges for the Pods. The nodes must reach each other.</li>\n<li>The clusters must trust the same authority. Here they share the Secret <code>cilium-ca</code>.</li>\n<li>With Pods in both clusters, the traffic goes to all of them. The annotation <code>service.cilium.io/affinity: local</code> prefers the ones of the same cluster, and uses the others when these stop.</li>\n<li><code>service.cilium.io/shared: &quot;false&quot;</code> in a cluster keeps its Pods only for itself.</li>\n<li>The Multi-Cluster Services API is the standard of Kubernetes for this, with a ServiceExport in a cluster and a ServiceImport in the others. The name ends with <code>svc.clusterset.local</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://docs.cilium.io/en/stable/network/clustermesh/\" target=\"_blank\" rel=\"noopener\">Cilium: Cluster Mesh</a></li>\n<li><a href=\"https://multicluster.sigs.k8s.io/concepts/multicluster-services-api/\" target=\"_blank\" rel=\"noopener\">Multi-Cluster Services API</a></li>\n</ul>"
+    },
+    {
+      "id": "egress-gateway",
+      "title": "Leave the cluster with a fixed address",
+      "domain": "Advanced Traffic Management",
+      "topics": [
+        "egress-gateways"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "billing leaves with the fixed address, from both nodes",
+          "points": 6
+        },
+        {
+          "name": "The rest does not use it",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The application <code>billing</code> in the namespace <code>bank</code> uses the server of a partner,\nat <code>http://172.30.0.1:8080</code>, outside the cluster. The firewall of the partner\naccepts only the address <code>10.110.0.50</code>, but the Pods of <code>billing</code> run on both\nnodes, and leave with the address of their node.</p>\n<p>The node <code>lab-w1</code> has the address <code>10.110.0.50</code> too. Cilium is the network\nplugin, with its egress gateway on. Create a CiliumEgressGatewayPolicy called\n<code>billing</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>All the Pods of <code>billing</code> reach the partner with the address <code>10.110.0.50</code>, through <code>lab-w1</code></li>\n<li>Only the traffic to the network of the partner, <code>172.30.0.0/24</code>, uses this address</li>\n<li>The other applications, such as <code>web</code> in the same namespace, do not use it</li>\n</ul>\n<p>The server of the partner shows the address that it sees:</p>\n<pre><code class=\"language-bash\">kubectl exec -n bank daemonset/billing -- curl -s http://172.30.0.1:8080\n</code></pre>",
+      "solution": "<p>When a Pod talks to the outside, its node puts its own address in the packets. With an egress gateway, one node does it for all the Pods that you choose, so the outside always sees the same address.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See how it is now</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n bank -o wide --show-labels\nkubectl exec -n bank daemonset/billing -- curl -s http://172.30.0.1:8080\n</code></pre>\n<p>The partner refuses, and shows the address that it saw.</p>\n<h3>2. Create the policy</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: cilium.io/v2\nkind: CiliumEgressGatewayPolicy\nmetadata:\n  name: billing\nspec:\n  selectors:\n    - podSelector:\n        matchLabels:\n          io.kubernetes.pod.namespace: bank\n          app: billing\n  destinationCIDRs:\n    - 172.30.0.0/24\n  egressGateway:\n    nodeSelector:\n      matchLabels:\n        kubernetes.io/hostname: lab-w1\n    egressIP: 10.110.0.50\nEOF\n</code></pre>\n<ul>\n<li><code>selectors</code> chooses the Pods. The policy is for the whole cluster, so the label <code>io.kubernetes.pod.namespace</code> chooses the namespace</li>\n<li><code>destinationCIDRs</code> is where they go. The rest of their traffic does not change</li>\n<li><code>egressGateway</code> is the node that sends the packets, and <code>egressIP</code> is an address that this node must have</li>\n</ul>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">sleep 5\nfor pod in $(kubectl get pods -n bank -o name); do echo &quot;$pod $(kubectl exec -n bank $pod -- curl -s http://172.30.0.1:8080)&quot;; done\nkubectl exec -n kube-system daemonset/cilium -c cilium-agent -- cilium-dbg bpf egress list\n</code></pre>\n<p>The two Pods of <code>billing</code> get <code>welcome, 10.110.0.50</code>, also the one on <code>lab-cp</code>. The Pods of <code>web</code> do not.</p>\n<h3>Good to know</h3>\n<ul>\n<li>The feature needs <code>egressGateway.enabled</code>, <code>bpf.masquerade</code> and <code>kubeProxyReplacement</code> in Cilium.</li>\n<li>If the gateway node does not have the <code>egressIP</code>, or no node has the labels, Cilium drops the packets.</li>\n<li>With one gateway, everything stops when that node stops. Use the list <code>egressGateways</code> for more than one.</li>\n<li>Istio has an egress gateway too. It is a proxy that reads HTTP and TLS, so it can choose by the name of the site. The one of Cilium only sees addresses.</li>\n<li>A policy like this does not stop the other Pods. For that, use a NetworkPolicy with <code>egress</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://docs.cilium.io/en/stable/network/egress-gateway/egress-gateway/\" target=\"_blank\" rel=\"noopener\">Cilium: Egress Gateway</a></li>\n<li><a href=\"https://istio.io/latest/docs/tasks/traffic-management/egress/egress-gateway/\" target=\"_blank\" rel=\"noopener\">Istio: Egress Gateways</a></li>\n</ul>"
+    },
+    {
+      "id": "llm-pool",
+      "title": "Send requests to a language model with an InferencePool",
+      "domain": "Advanced Traffic Management",
+      "topics": [
+        "llm-traffic",
+        "gateway-api"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The pool has the servers and the picker",
+          "points": 5
+        },
+        {
+          "name": "The Gateway sends the requests to the pool",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Deployment <code>llama</code> in the namespace <code>ai</code> has two servers of a language\nmodel, on the port <code>8000</code>. A request to a model can take a long time, so the\nGateway must not choose a server by turns. The endpoint picker, in the Service\n<code>picker</code>, on the port <code>9002</code>, knows how busy each server is, and chooses one.</p>\n<p>The Gateway <code>models</code> is ready, with Istio. It has no routes. The server is a\nsimulator, so its answers make no sense.</p>\n<h3>Requirements</h3>\n<ul>\n<li>There is an InferencePool called <code>llama</code> in <code>ai</code>, with the Pods of <code>llama</code> and the port <code>8000</code></li>\n<li>The pool uses the endpoint picker <code>picker</code></li>\n<li>An HTTPRoute called <code>llama</code> sends the paths that start with <code>/v1</code> from the Gateway <code>models</code> to the pool</li>\n<li>A request to the model through the Gateway gets an answer</li>\n</ul>\n<p>To try a request:</p>\n<pre><code class=\"language-bash\">ip=$(kubectl get service models-istio -n ai -o jsonpath='{.spec.clusterIP}')\ncurl -i http://$ip/v1/completions -H 'Content-Type: application/json' -d '{&quot;model&quot;: &quot;llama&quot;, &quot;prompt&quot;: &quot;Hello&quot;}'\n</code></pre>",
+      "solution": "<p>A Service sends each request to the next Pod. That works when every request costs the same, but a prompt can take one second or one minute. An InferencePool has the Pods of a model, and asks an endpoint picker which one to use for each request.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See what is there</h3>\n<pre><code class=\"language-bash\">kubectl get pods,services,gateway -n ai --show-labels\nkubectl explain inferencepool.spec\n</code></pre>\n<h3>2. Create the pool and the route</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: inference.networking.k8s.io/v1\nkind: InferencePool\nmetadata:\n  name: llama\n  namespace: ai\nspec:\n  selector:\n    matchLabels:\n      app: llama\n  targetPorts:\n    - number: 8000\n  endpointPickerRef:\n    name: picker\n    port:\n      number: 9002\n---\napiVersion: gateway.networking.k8s.io/v1\nkind: HTTPRoute\nmetadata:\n  name: llama\n  namespace: ai\nspec:\n  parentRefs:\n    - name: models\n  rules:\n    - matches:\n        - path:\n            type: PathPrefix\n            value: /v1\n      backendRefs:\n        - group: inference.networking.k8s.io\n          kind: InferencePool\n          name: llama\nEOF\n</code></pre>\n<ul>\n<li><code>selector</code> chooses the servers, and <code>targetPorts</code> is the port where they listen</li>\n<li><code>endpointPickerRef</code> is the Service of the endpoint picker</li>\n<li>In the HTTPRoute, the pool is in the place of a Service. So <code>backendRefs</code> needs <code>group</code> and <code>kind</code></li>\n</ul>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">sleep 10\nkubectl get inferencepool llama -n ai -o jsonpath='{.status.parents[*].conditions}' | jq\nip=$(kubectl get service models-istio -n ai -o jsonpath='{.spec.clusterIP}')\ncurl -i http://$ip/v1/completions -H 'Content-Type: application/json' -d '{&quot;model&quot;: &quot;llama&quot;, &quot;prompt&quot;: &quot;Hello&quot;}'\n</code></pre>\n<p>The conditions <code>Accepted</code> and <code>ResolvedRefs</code> are <code>True</code>, and the answer is a <code>200</code> with a text. The header <code>x-inference-pod</code> has the name of the server.</p>\n<h3>Good to know</h3>\n<ul>\n<li>The endpoint picker reads the metrics of each server: how many requests wait, and how full its memory is. It can also prefer the server that already has the start of the prompt in its cache.</li>\n<li>The Gateway talks to the picker with <code>ext_proc</code> of Envoy, so the implementation of the Gateway must support it.</li>\n<li><code>failureMode</code> in <code>endpointPickerRef</code> says what to do if the picker does not answer. <code>FailClose</code> refuses the request, and <code>FailOpen</code> uses any server.</li>\n<li>To move some requests to a new model, use two pools with <code>weight</code> in the same rule of the HTTPRoute.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://gateway-api-inference-extension.sigs.k8s.io/\" target=\"_blank\" rel=\"noopener\">Gateway API Inference Extension</a></li>\n<li><a href=\"https://istio.io/latest/docs/tasks/traffic-management/ingress/gateway-api-inference-extension/\" target=\"_blank\" rel=\"noopener\">Istio: Gateway API Inference Extension</a></li>\n</ul>"
+    },
+    {
+      "id": "egress-policy",
+      "title": "Limit where an application can connect",
+      "domain": "Network Security and Policy",
+      "topics": [
+        "network-policies"
+      ],
+      "minutes": 9,
+      "points": 9,
+      "checks": [
+        {
+          "name": "web can connect to api, and to nothing else",
+          "points": 5
+        },
+        {
+          "name": "The policy is only for what web sends",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>In the namespace <code>store</code>, the Deployments <code>web</code>, <code>api</code> and <code>db</code> can connect to\neverything. The Pods of <code>web</code> only need <code>api</code>.</p>\n<p>Create a NetworkPolicy called <code>web-egress</code> in <code>store</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Pods of <code>web</code> can connect to the Pods of <code>api</code>, on TCP port 80</li>\n<li>They can still find Services by name, so they can use DNS: port 53, on UDP and TCP</li>\n<li>They can not connect to anything else</li>\n<li>The policy changes nothing for the other Pods, and nothing for the traffic that <code>web</code> receives</li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>Every Deployment here runs <code>nginx</code> on port 80, behind a Service with the same name</li>\n<li>Test from inside a Pod: <code>kubectl exec -n store deploy/web -- wget -qO- -T 2 api</code></li>\n</ul>",
+      "solution": "<p>A NetworkPolicy with <code>Egress</code> limits the connections that its Pods open. As soon as one policy selects a Pod for egress, everything that no rule allows is blocked. That includes DNS.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Find the labels</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n store --show-labels\n</code></pre>\n<p>The Pods have <code>app=web</code>, <code>app=api</code> and <code>app=db</code>.</p>\n<h3>2. Create the policy</h3>\n<p>Save this as <code>web-egress.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: web-egress\n  namespace: store\nspec:\n  podSelector:\n    matchLabels:\n      app: web\n  policyTypes:\n    - Egress\n  egress:\n    - to:\n        - podSelector:\n            matchLabels:\n              app: api\n      ports:\n        - protocol: TCP\n          port: 80\n    - ports:\n        - protocol: UDP\n          port: 53\n        - protocol: TCP\n          port: 53\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f web-egress.yaml\n</code></pre>\n<p>There are two rules, each with its own <code>-</code>. The first allows port 80, only to the Pods of <code>api</code>. The second has no <code>to</code>, so it allows port 53 to every address.</p>\n<h3>3. Test it</h3>\n<pre><code class=\"language-bash\">kubectl exec -n store deploy/web -- wget -qO- -T 2 api\nkubectl exec -n store deploy/web -- wget -qO- -T 2 db\nkubectl exec -n store deploy/api -- wget -qO- -T 2 db\n</code></pre>\n<p>The first and the last one print a page. The second one ends with <code>download timed out</code>. If it says <code>bad address</code>, DNS does not work: look at the second rule.</p>\n<h3>Good to know</h3>\n<ul>\n<li>With only <code>Egress</code> in <code>policyTypes</code>, incoming traffic stays as it was. With <code>Ingress</code> there too and no <code>ingress</code> rules, nothing could connect to <code>web</code>.</li>\n<li>The answers to a connection that is allowed always pass, so <code>api</code> needs no policy.</li>\n<li>To allow DNS only to the cluster, add a <code>to</code> with a <code>namespaceSelector</code> for <code>kubernetes.io/metadata.name: kube-system</code> to the second rule.</li>\n<li><code>to</code> and <code>ports</code> in the same rule both have to match. In two rules, one of them is enough.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/network-policies/\" target=\"_blank\" rel=\"noopener\">Network Policies</a></li>\n</ul>"
+    },
+    {
+      "id": "gateway-tls",
+      "title": "Add HTTPS to a Gateway with cert-manager",
+      "domain": "Network Security and Policy",
+      "topics": [
+        "gateway-tls-certificates",
+        "gateway-api"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "cert-manager made the certificate",
+          "points": 4
+        },
+        {
+          "name": "The Gateway answers with HTTPS and HTTP",
+          "points": 6
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Gateway <code>web</code> in the namespace <code>shop</code> answers only with HTTP. The\napplication must answer with HTTPS too, at <code>https://shop.example.com</code>.</p>\n<p>cert-manager runs in the cluster, and follows the Gateways. The Issuer <code>lab-ca</code>\nin <code>shop</code> signs the certificates.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Gateway <code>web</code> has a new listener called <code>https</code>, on the port <code>443</code>, for the host <code>shop.example.com</code></li>\n<li>The certificate comes from the Issuer <code>lab-ca</code>, and cert-manager keeps it in the Secret <code>shop-tls</code></li>\n<li><code>https://shop.example.com</code> answers with the application</li>\n<li>The listener <code>http</code> still works</li>\n</ul>",
+      "solution": "<p>A listener with HTTPS needs a certificate in a Secret. cert-manager reads the annotation of the Gateway, asks the Issuer for the certificate, and writes the Secret. Later, it also renews it.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See what is there</h3>\n<pre><code class=\"language-bash\">kubectl get gateway,httproute,issuer -n shop\nkubectl get gateway web -n shop -o yaml\n</code></pre>\n<h3>2. Change the Gateway</h3>\n<pre><code class=\"language-bash\">kubectl edit gateway web -n shop\n</code></pre>\n<p>Add the annotation <code>cert-manager.io/issuer</code>, and the listener <code>https</code>. The whole object, without an editor:</p>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: gateway.networking.k8s.io/v1\nkind: Gateway\nmetadata:\n  name: web\n  namespace: shop\n  annotations:\n    networking.istio.io/service-type: ClusterIP\n    cert-manager.io/issuer: lab-ca\nspec:\n  gatewayClassName: istio\n  listeners:\n    - name: http\n      protocol: HTTP\n      port: 80\n    - name: https\n      protocol: HTTPS\n      port: 443\n      hostname: shop.example.com\n      tls:\n        mode: Terminate\n        certificateRefs:\n          - name: shop-tls\nEOF\n</code></pre>\n<ul>\n<li>cert-manager takes the name in the certificate from <code>hostname</code>, and the name of the Secret from <code>certificateRefs</code></li>\n<li><code>mode: Terminate</code> means that the Gateway opens the TLS, and talks to the application with HTTP</li>\n<li>The HTTPRoute has no name of a listener in <code>parentRefs</code>, so it uses both</li>\n</ul>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl wait certificate shop-tls -n shop --for=condition=Ready\nsleep 5\nkubectl get secret lab-ca -n shop -o jsonpath='{.data.tls\\.crt}' | base64 -d &gt; ca.crt\nip=$(kubectl get service web-istio -n shop -o jsonpath='{.spec.clusterIP}')\ncurl --cacert ca.crt --resolve shop.example.com:443:$ip https://shop.example.com\n</code></pre>\n<p>It shows <code>store</code>. <code>--resolve</code> gives <code>curl</code> the address of the name, because no DNS has it, and <code>--cacert</code> is the authority that it trusts.</p>\n<h3>Good to know</h3>\n<ul>\n<li>For an Issuer of the whole cluster, use the annotation <code>cert-manager.io/cluster-issuer</code>.</li>\n<li>If the certificate does not get ready, follow the chain: <code>kubectl describe certificate</code>, <code>certificaterequest</code> and, with Let's Encrypt, <code>order</code> and <code>challenge</code>.</li>\n<li>The state of each listener is in <code>status.listeners</code> of the Gateway. <code>ResolvedRefs: False</code> means that the Secret is missing or not right.</li>\n<li>If the Secret is in another namespace, that namespace needs a ReferenceGrant.</li>\n<li>To send HTTP to HTTPS, use an HTTPRoute for the listener <code>http</code> with the filter <code>RequestRedirect</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://gateway-api.sigs.k8s.io/guides/user-guides/tls/\" target=\"_blank\" rel=\"noopener\">Gateway API: TLS</a></li>\n<li><a href=\"https://cert-manager.io/docs/usage/gateway/\" target=\"_blank\" rel=\"noopener\">cert-manager: Gateway resources</a></li>\n</ul>"
+    },
+    {
+      "id": "mesh-mtls",
+      "title": "Encrypt the traffic between Pods with Istio",
+      "domain": "Network Security and Policy",
+      "topics": [
+        "network-encryption"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The Pods of bank have the proxy, also the new ones",
+          "points": 4
+        },
+        {
+          "name": "Only the Pods of bank can connect to ledger",
+          "points": 6
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Istio is installed in the cluster, but the namespace <code>bank</code> does not use it. Its\nDeployments <code>web</code> and <code>ledger</code> talk without encryption, and any Pod of the\ncluster can connect to them.</p>\n<p>Put <code>bank</code> in the mesh, and accept only encrypted connections there.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Each Pod of <code>bank</code> has the proxy of Istio, also the Pods that come later</li>\n<li>The Pods of <code>bank</code> accept only mutual TLS, so <code>client</code> in the namespace <code>outside</code> can not connect to <code>ledger</code></li>\n<li><code>web</code> can still connect to <code>ledger</code></li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>Every Deployment here runs <code>nginx</code> on port 80, behind a Service with the same name</li>\n<li>Test with <code>kubectl exec -n outside deploy/client -- wget -qO- -T 3 ledger.bank</code></li>\n</ul>",
+      "solution": "<p>Istio puts a proxy in each Pod. The proxies talk to each other with mutual TLS: the traffic is encrypted, and each side shows a certificate. The application does not change.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Put the namespace in the mesh</h3>\n<pre><code class=\"language-bash\">kubectl label namespace bank istio-injection=enabled\n</code></pre>\n<p>Istio adds the proxy when a Pod is created. So create the Pods again:</p>\n<pre><code class=\"language-bash\">kubectl rollout restart deployment -n bank\nkubectl rollout status deployment web -n bank\nkubectl rollout status deployment ledger -n bank\nkubectl get pods -n bank\n</code></pre>\n<p>Now each Pod has <code>2/2</code> containers.</p>\n<h3>2. Accept only mutual TLS</h3>\n<p>By default, the proxies use mutual TLS with each other, but also accept connections without it. The mode <code>STRICT</code> refuses those:</p>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: security.istio.io/v1\nkind: PeerAuthentication\nmetadata:\n  name: default\n  namespace: bank\nspec:\n  mtls:\n    mode: STRICT\nEOF\n</code></pre>\n<p>With the name <code>default</code> and no <code>selector</code>, it is for every Pod of the namespace.</p>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl exec -n outside deploy/client -- wget -qO- -T 3 ledger.bank\nkubectl exec -n bank deploy/web -- wget -qO- -T 3 ledger.bank\n</code></pre>\n<p>The first one fails, with <code>Connection reset by peer</code>. The second shows the page of <code>nginx</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Do it in this order. With <code>STRICT</code> before the proxies, the Pods without a proxy could not connect to the ones that already have it.</li>\n<li><code>PERMISSIVE</code> is the default mode. It accepts both, so you can move the applications one by one.</li>\n<li>For the whole mesh, create the PeerAuthentication in the namespace <code>istio-system</code>.</li>\n<li>Mutual TLS says who connects. To say what each one can do, use an AuthorizationPolicy.</li>\n<li>Cilium can also encrypt the traffic between nodes, with WireGuard, and without a proxy in each Pod.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/\" target=\"_blank\" rel=\"noopener\">Istio: Mutual TLS Migration</a></li>\n<li><a href=\"https://istio.io/latest/docs/reference/config/security/peer_authentication/\" target=\"_blank\" rel=\"noopener\">Istio: PeerAuthentication</a></li>\n</ul>"
+    },
+    {
+      "id": "network-policy",
+      "title": "Let only the right Pods reach a database",
+      "domain": "Network Security and Policy",
+      "topics": [
+        "network-policies"
+      ],
+      "minutes": 10,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The Pods of api reach db, and the Pods of web do not",
+          "points": 5
+        },
+        {
+          "name": "The namespace monitoring reaches db, and other namespaces do not",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>In the namespace <code>shop</code>, the NetworkPolicy <code>default-deny</code> blocks all\nincoming traffic. Now the Deployment <code>api</code> can not reach the database <code>db</code>\neither.</p>\n<p>Create a NetworkPolicy called <code>db-access</code> in <code>shop</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Pods of <code>db</code> accept traffic on TCP port 80 from the Pods of <code>api</code></li>\n<li>They also accept it from every Pod in the namespace <code>monitoring</code></li>\n<li>The Pods of <code>web</code> in <code>shop</code>, and Pods in any other namespace, still can not reach <code>db</code></li>\n<li>Do not change or delete <code>default-deny</code>, and do not change the Deployments</li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>Every Deployment here runs <code>nginx</code> on port 80, behind a Service with the same name</li>\n<li>Test from inside a Pod: <code>kubectl exec -n shop deploy/api -- wget -qO- -T 2 db</code></li>\n</ul>",
+      "solution": "<p><code>default-deny</code> chooses every Pod in <code>shop</code> and allows no incoming traffic. Policies only allow, and they add up, so a second policy can open a way to <code>db</code> without touching the first one.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at what is there</h3>\n<pre><code class=\"language-bash\">kubectl get networkpolicy -n shop\nkubectl get pods -n shop --show-labels\nkubectl get namespace monitoring --show-labels\n</code></pre>\n<p>The Pods have the label <code>app</code> with the name of their Deployment. Every namespace has the label <code>kubernetes.io/metadata.name</code> with its own name.</p>\n<h3>2. Write the policy</h3>\n<p>Save this as <code>db-access.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: db-access\n  namespace: shop\nspec:\n  podSelector:\n    matchLabels:\n      app: db\n  policyTypes: [Ingress]\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: api\n        - namespaceSelector:\n            matchLabels:\n              kubernetes.io/metadata.name: monitoring\n      ports:\n        - protocol: TCP\n          port: 80\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f db-access.yaml\n</code></pre>\n<p>The two items under <code>from</code> each start with <code>-</code>, so either one is enough. A <code>podSelector</code> and a <code>namespaceSelector</code> in the <strong>same</strong> item must both match: that would allow only Pods with <code>app: api</code> inside <code>monitoring</code>.</p>\n<p>A <code>podSelector</code> alone in <code>from</code> means Pods in the namespace of the policy, here <code>shop</code>.</p>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl exec -n shop deploy/api -- wget -qO- -T 2 db\nkubectl exec -n monitoring deploy/probe -- wget -qO- -T 2 db.shop\nkubectl exec -n shop deploy/web -- wget -qO- -T 2 db\nkubectl exec -n other deploy/probe -- wget -qO- -T 2 db.shop\n</code></pre>\n<p>The first two show the nginx page. The last two end with <code>download timed out</code>.</p>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/network-policies/\" target=\"_blank\" rel=\"noopener\">Network Policies</a></li>\n</ul>"
+    },
+    {
+      "id": "service-identity",
+      "title": "Accept only one ServiceAccount in an application",
+      "domain": "Network Security and Policy",
+      "topics": [
+        "pod-identity-and-authorization"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "ledger accepts only GET from web",
+          "points": 6
+        },
+        {
+          "name": "The policy uses the identity, and the rest works as before",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The namespace <code>bank</code> is in the mesh of Istio, with the Deployments <code>web</code>,\n<code>batch</code> and <code>ledger</code>. Each one has a ServiceAccount with its own name. Today,\nevery Pod can do everything in <code>ledger</code>.</p>\n<p>Create an AuthorizationPolicy called <code>ledger</code>, which decides by the identity of\nthe Pod and not by its address.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Pods with the ServiceAccount <code>web</code> can send <code>GET</code> requests to <code>ledger</code></li>\n<li>They can not use other methods, such as <code>POST</code></li>\n<li>Nobody else can use <code>ledger</code>, for example <code>batch</code></li>\n<li>The other applications work as before: <code>batch</code> still reaches <code>web</code></li>\n</ul>\n<p>To try a request:</p>\n<pre><code class=\"language-bash\">kubectl exec -n bank deploy/web -c nginx -- curl -s -o /dev/null -w '%{http_code}\\n' http://ledger\n</code></pre>",
+      "solution": "<p>In the mesh, each Pod has a certificate with the name of its ServiceAccount. The proxy of <code>ledger</code> reads it, so nobody can pretend to be another application, not even with the same address.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See the identities</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n bank -o custom-columns=POD:.metadata.name,ACCOUNT:.spec.serviceAccountName\nkubectl exec -n bank deploy/batch -c nginx -- curl -s -o /dev/null -w '%{http_code}\\n' http://ledger\n</code></pre>\n<p><code>batch</code> gets a <code>200</code>, and it should not.</p>\n<h3>2. Create the policy</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: security.istio.io/v1\nkind: AuthorizationPolicy\nmetadata:\n  name: ledger\n  namespace: bank\nspec:\n  selector:\n    matchLabels:\n      app: ledger\n  action: ALLOW\n  rules:\n    - from:\n        - source:\n            principals: [cluster.local/ns/bank/sa/web]\n      to:\n        - operation:\n            methods: [GET]\nEOF\n</code></pre>\n<ul>\n<li><code>selector</code> chooses the Pods that the policy protects. Without it, it is for the whole namespace</li>\n<li><code>principals</code> is the identity: the domain of the mesh, the namespace and the ServiceAccount</li>\n<li>When a Pod has a policy with <code>ALLOW</code>, everything that no rule accepts is refused</li>\n</ul>\n<h3>3. Confirm</h3>\n<p>It takes some seconds: the proxy needs the policy, and a connection that was already open keeps the old rules for a moment.</p>\n<pre><code class=\"language-bash\">sleep 15\nkubectl exec -n bank deploy/web -c nginx -- curl -s -o /dev/null -w '%{http_code}\\n' http://ledger\nkubectl exec -n bank deploy/web -c nginx -- curl -s -o /dev/null -w '%{http_code}\\n' -X POST http://ledger\nkubectl exec -n bank deploy/batch -c nginx -- curl -s -o /dev/null -w '%{http_code}\\n' http://ledger\nkubectl exec -n bank deploy/batch -c nginx -- curl -s -o /dev/null -w '%{http_code}\\n' http://web\n</code></pre>\n<p>The answers are <code>200</code>, <code>403</code>, <code>403</code> and <code>200</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>The identity comes from mTLS. A Pod without a proxy has none, so this policy refuses it.</li>\n<li>A policy with <code>action: DENY</code> comes before the ones with <code>ALLOW</code>.</li>\n<li>An <code>ALLOW</code> policy with no rules refuses everything. Many teams start a namespace with it, and then open what they need.</li>\n<li>A NetworkPolicy works with labels and ports, and does not know the methods of HTTP. Use both: one stops the packet, and the other reads the request.</li>\n<li>The reason of a <code>403</code> is in the log of the proxy: <code>kubectl logs -n bank deploy/ledger -c istio-proxy</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://istio.io/latest/docs/reference/config/security/authorization-policy/\" target=\"_blank\" rel=\"noopener\">Istio: Authorization Policy</a></li>\n<li><a href=\"https://istio.io/latest/docs/concepts/security/\" target=\"_blank\" rel=\"noopener\">Istio: Security</a></li>\n</ul>"
+    },
+    {
+      "id": "access-logs",
+      "title": "Write only the failed requests to the logs",
+      "domain": "Observability",
+      "topics": [
+        "traffic-logs"
+      ],
+      "minutes": 6,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Only the failed requests are in the logs",
+          "points": 6
+        },
+        {
+          "name": "The path is right",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>In the namespace <code>shop</code>, the application <code>web</code> asks <code>api</code> for five different\npaths, all the time. One of them fails, but <code>api</code> writes no logs.</p>\n<p>The namespace is in the mesh of Istio, and the proxies write no access logs\neither. A line for each request would be too much, so you want only the\nrequests that fail.</p>\n<p>Create a Telemetry called <code>errors</code> in <code>shop</code>, with the provider <code>envoy</code>, which\nIstio always has. Then find the path that fails.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The proxies of all the Pods in <code>shop</code> write a line for each request with the code <code>500</code> or higher</li>\n<li>They write nothing about the other requests</li>\n<li><code>/opt/path.txt</code> on <code>lab-cp</code> has the path that fails, such as <code>/v1/something</code></li>\n</ul>",
+      "solution": "<p>Every request in the mesh goes through a proxy, Envoy, which can write a line about it. So you get the same log for all the applications, also for those that write none.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See how it is now</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n shop\nkubectl logs -n shop deploy/api --all-containers --tail=5\n</code></pre>\n<p>There is no line about a request.</p>\n<h3>2. Turn on the log</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: telemetry.istio.io/v1\nkind: Telemetry\nmetadata:\n  name: errors\n  namespace: shop\nspec:\n  accessLogging:\n    - providers:\n        - name: envoy\n      filter:\n        expression: response.code &gt;= 500\nEOF\n</code></pre>\n<ul>\n<li><code>envoy</code> is a provider that Istio always has. It writes to the log of the container <code>istio-proxy</code></li>\n<li><code>filter</code> chooses the requests. The expression is in CEL, the same language of the ValidatingAdmissionPolicies</li>\n<li>Without a <code>selector</code>, it is for all the Pods of the namespace</li>\n</ul>\n<h3>3. Read the log</h3>\n<pre><code class=\"language-bash\">sleep 20\nkubectl logs -n shop deploy/api -c istio-proxy --tail=5\n</code></pre>\n<p>Each line has the method and the path, the code, the time in milliseconds and the addresses. All of them have the same path, with the code <code>500</code>. Write it:</p>\n<pre><code class=\"language-bash\">kubectl logs -n shop deploy/api -c istio-proxy --tail=100 | grep -oE '&quot;GET /v1/[a-z]+ HTTP/1.1&quot; 500' | head -1 | cut -d' ' -f2 | sudo tee /opt/path.txt\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>After the code, there are the flags of Envoy, which say why a request failed. <code>-</code> means that the answer came from the application. <code>UH</code> means no healthy Pods, <code>UF</code> a failed connection, and <code>UO</code> too many requests.</li>\n<li>The proxies of both sides write a line. If only the one of the client has it, the request did not arrive.</li>\n<li><code>meshConfig.accessLogFile: /dev/stdout</code> turns on the log for the whole mesh, without a filter.</li>\n<li>For traffic that is not HTTP, or outside a mesh, <code>hubble observe</code> of Cilium shows the packets, with <code>--verdict DROPPED</code> for the refused ones.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://istio.io/latest/docs/tasks/observability/logs/access-log/\" target=\"_blank\" rel=\"noopener\">Istio: Envoy Access Logs</a></li>\n<li><a href=\"https://istio.io/latest/docs/tasks/observability/logs/telemetry-api/\" target=\"_blank\" rel=\"noopener\">Istio: Configure access logs with Telemetry API</a></li>\n<li><a href=\"https://docs.cilium.io/en/stable/observability/hubble/\" target=\"_blank\" rel=\"noopener\">Cilium: Hubble</a></li>\n</ul>"
+    },
+    {
+      "id": "drop-metrics",
+      "title": "Count the refused packets in Prometheus",
+      "domain": "Observability",
+      "topics": [
+        "network-metrics"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Prometheus has the metric, with the namespaces",
+          "points": 6
+        },
+        {
+          "name": "The namespace is right",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The database <code>db</code> in the namespace <code>data</code> has a NetworkPolicy, and accepts only\nthe namespace <code>orders</code>. The Pods of other namespaces try to use it too. You want\nto see in Prometheus how many packets the network refuses, and from where.</p>\n<p>Cilium 1.20.6 is the network plugin, with Hubble. The program <code>cilium</code> is on\n<code>lab-cp</code>. Prometheus answers at <code>http://10.110.0.11:30090</code>, and already reads\nevery Service with the annotation <code>prometheus.io/scrape</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Hubble has the metric <code>drop</code>, with the labels <code>source_namespace</code> and <code>destination_namespace</code></li>\n<li>Prometheus has the metric <code>hubble_drop_total</code> from both nodes</li>\n<li><code>/opt/namespace.txt</code> on <code>lab-cp</code> has the name of the namespace with the most refused packets to <code>data</code></li>\n</ul>\n<p>To ask Prometheus something:</p>\n<pre><code class=\"language-bash\">curl -s http://10.110.0.11:30090/api/v1/query --data-urlencode 'query=up' | jq\n</code></pre>",
+      "solution": "<p>Hubble sees every packet that Cilium accepts or refuses. It can count them as metrics for Prometheus, but each metric is off until you ask for it.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See how it is now</h3>\n<pre><code class=\"language-bash\">kubectl get networkpolicy,pods -n data\nkubectl get pods -A\nkubectl get service hubble-metrics -n kube-system\n</code></pre>\n<p>The Service <code>hubble-metrics</code> does not exist yet.</p>\n<h3>2. Turn on the metric</h3>\n<pre><code class=\"language-bash\">cilium upgrade --version 1.20.6 --reuse-values \\\n  --set-string 'hubble.metrics.enabled={drop:labelsContext=source_namespace\\,destination_namespace}'\n</code></pre>\n<ul>\n<li><code>drop</code> counts the refused packets</li>\n<li><code>labelsContext</code> says which labels the metric has. Without it, you do not know where the packets come from</li>\n<li>The <code>\\,</code> keeps the comma as part of the value</li>\n</ul>\n<p>A Pod of Cilium reads its configuration only when it starts, so restart them and wait:</p>\n<pre><code class=\"language-bash\">kubectl rollout restart daemonset cilium -n kube-system\nkubectl rollout status daemonset cilium -n kube-system\n</code></pre>\n<h3>3. Ask Prometheus</h3>\n<p>The new Service has the annotation <code>prometheus.io/scrape</code>, so Prometheus finds it alone. Wait some seconds for the first numbers:</p>\n<pre><code class=\"language-bash\">sleep 40\ncurl -s http://10.110.0.11:30090/api/v1/query --data-urlencode 'query=sum by (source_namespace) (hubble_drop_total{destination_namespace=&quot;data&quot;})' | jq -c '.data.result[]'\n</code></pre>\n<p>One namespace has many more than the others. Write its name:</p>\n<pre><code class=\"language-bash\">curl -s http://10.110.0.11:30090/api/v1/query --data-urlencode 'query=topk(1, sum by (source_namespace) (hubble_drop_total{destination_namespace=&quot;data&quot;}))' | jq -r '.data.result[].metric.source_namespace' | sudo tee /opt/namespace.txt\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>Other metrics are <code>dns</code>, <code>tcp</code>, <code>flow</code>, <code>port-distribution</code> and <code>httpV2</code>. <code>dns</code> and <code>httpV2</code> need a policy that reads that traffic.</li>\n<li>Each label makes more series. The name of the Pod as a label can be too much for Prometheus in a large cluster.</li>\n<li>The metrics of Hubble are about the traffic. The ones of Cilium itself, with <code>prometheus.enabled</code>, are about its health.</li>\n<li>For an alert, use the speed and not the total: <code>sum by (source_namespace) (rate(hubble_drop_total[5m]))</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://docs.cilium.io/en/stable/observability/metrics/\" target=\"_blank\" rel=\"noopener\">Cilium: Monitoring and Metrics</a></li>\n<li><a href=\"https://prometheus.io/docs/prometheus/latest/querying/basics/\" target=\"_blank\" rel=\"noopener\">Prometheus: Querying</a></li>\n</ul>"
+    },
+    {
+      "id": "trace-requests",
+      "title": "Find a slow service with traces",
+      "domain": "Observability",
+      "topics": [
+        "network-tracing"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Every request makes a trace",
+          "points": 6
+        },
+        {
+          "name": "The slow service is right",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>In the namespace <code>shop</code>, the service <code>web</code> asks three others for each request:\n<code>prices</code>, <code>stock</code> and <code>reviews</code>. One of them is slow, and you want to know\nwhich.</p>\n<p>The namespace is in the mesh of Istio, but the proxies send no traces. Jaeger\nruns in the namespace <code>tracing</code>, and the configuration of Istio already has it\nas a provider, with the name <code>jaeger</code>.</p>\n<p>Create a Telemetry called <code>tracing</code> in <code>shop</code>, and then find the slow service.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Every request in <code>shop</code> makes a trace, and not only some of them</li>\n<li>The traces are in Jaeger, with the four services</li>\n<li><code>/opt/slow.txt</code> on <code>lab-cp</code> has the name of the slow service</li>\n</ul>\n<p>To make a request, and to see the last traces of Jaeger as text:</p>\n<pre><code class=\"language-bash\">curl http://$(kubectl get service web -n shop -o jsonpath='{.spec.clusterIP}'):8080\ntraces\n</code></pre>",
+      "solution": "<p>A trace follows one request through all the services. In a mesh, the proxy of each Pod writes a span, with the time that its service took, and sends it to a place such as Jaeger.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See what is there</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n shop\nkubectl get configmap istio -n istio-system -o yaml\ntraces\n</code></pre>\n<p>The configuration has <code>jaeger</code> in <code>extensionProviders</code>, but nothing uses it, so there are no traces.</p>\n<h3>2. Turn on the traces</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: telemetry.istio.io/v1\nkind: Telemetry\nmetadata:\n  name: tracing\n  namespace: shop\nspec:\n  tracing:\n    - providers:\n        - name: jaeger\n      randomSamplingPercentage: 100\nEOF\n</code></pre>\n<ul>\n<li><code>providers</code> has the name from the configuration of Istio</li>\n<li><code>randomSamplingPercentage</code> is how many requests make a trace. Without it, only 1 in 100 does</li>\n<li>In the namespace <code>istio-system</code>, the same object is for the whole mesh</li>\n</ul>\n<h3>3. Make some requests</h3>\n<pre><code class=\"language-bash\">sleep 5\nip=$(kubectl get service web -n shop -o jsonpath='{.spec.clusterIP}')\nfor i in 1 2 3; do curl -s http://$ip:8080; done\nsleep 8\ntraces\n</code></pre>\n<p>Each trace starts with <code>web</code>, which takes about 650 ms. Look at the lines with <code>answers</code>: two of the other services take some milliseconds, and one takes about 600 ms.</p>\n<h3>4. Write the name</h3>\n<p>Write the name of that service. This finds it alone:</p>\n<pre><code class=\"language-bash\">traces | awk '$4 == &quot;answers&quot; &amp;&amp; $3 != &quot;web.shop&quot; &amp;&amp; $1 &gt; 300 {print $3; exit}' | cut -d. -f1 | sudo tee /opt/slow.txt\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>The proxies do not know which request came from which. The application must copy the headers <code>traceparent</code> and <code>tracestate</code> to its own requests. Without that, each service has a separate trace.</li>\n<li>In production, 100% is a lot of data. Teams often use 1%, or keep only the slow requests and the errors with the OpenTelemetry Collector.</li>\n<li><code>traces</code> is a small program of this lab. In a real cluster, open the page of Jaeger with <code>kubectl port-forward -n tracing service/jaeger 16686</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://istio.io/latest/docs/tasks/observability/distributed-tracing/\" target=\"_blank\" rel=\"noopener\">Istio: Distributed Tracing</a></li>\n<li><a href=\"https://istio.io/latest/docs/reference/config/telemetry/\" target=\"_blank\" rel=\"noopener\">Istio: Telemetry</a></li>\n<li><a href=\"https://www.jaegertracing.io/docs/latest/\" target=\"_blank\" rel=\"noopener\">Jaeger</a></li>\n</ul>"
+    }
+  ]
+}
