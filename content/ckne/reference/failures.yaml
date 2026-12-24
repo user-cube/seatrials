@@ -1,0 +1,70 @@
+sources:
+  - - Debug Services
+    - https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+  - - Debugging DNS Resolution
+    - https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/
+  - - "Cilium: Troubleshooting"
+    - https://docs.cilium.io/en/stable/operations/troubleshooting/
+  - - "Istio: Traffic Management Problems"
+    - https://istio.io/latest/docs/ops/common-problems/network-issues/
+items:
+  - sign: Node NotReady, NetworkPluginNotReady
+    run: kubectl describe node <node>
+    text:
+      en: There is no CNI plugin, or its Pod does not run on this node.
+      pt: Não há plugin CNI, ou o Pod dele não corre neste nó.
+  - sign: Pod in ContainerCreating
+    run: kubectl describe pod <pod>
+    text:
+      en: "FailedCreatePodSandBox: the CNI plugin failed. The message says why."
+      pt: "FailedCreatePodSandBox: o plugin CNI falhou. A mensagem diz porquê."
+  - sign: bad address, or no name
+    run: kubectl get endpointslices -n kube-system -l kubernetes.io/service-name=kube-dns
+    text:
+      en: "No endpoints: CoreDNS is not ready. With endpoints: look at the name and at the egress policies."
+      pt: "Sem endpoints: o CoreDNS não está pronto. Com endpoints: vê o nome e as políticas de egress."
+  - sign: Connection refused
+    run: kubectl get endpointslices -l kubernetes.io/service-name=<service>
+    text:
+      en: "Nothing listens there: wrong targetPort, or no ready Pods."
+      pt: "Nada escuta aí: targetPort errado, ou nenhum Pod pronto."
+  - sign: Timeout
+    run: hubble observe --verdict DROPPED -n <namespace>
+    text:
+      en: "The packet is lost: a policy, a firewall or a route."
+      pt: "O pacote perde-se: uma política, uma firewall ou uma rota."
+  - sign: Works on the same node only
+    run: tcpdump -i eth0 -nn udp port 8472
+    text:
+      en: The traffic between nodes is blocked. This is the port of VXLAN in Cilium and Flannel.
+      pt: O tráfego entre nós está bloqueado. Esta é a porta do VXLAN no Cilium e no Flannel.
+  - sign: LoadBalancer, EXTERNAL-IP pending
+    run: kubectl describe svc <service>
+    text:
+      en: Nothing gives addresses, or no pool matches this Service.
+      pt: Nada dá endereços, ou nenhum conjunto corresponde a este Service.
+  - sign: HTTPRoute, 404
+    run: kubectl describe httproute <route>
+    text:
+      en: No rule matches the host and the path, or the Gateway did not accept the route.
+      pt: Nenhuma regra corresponde ao host e ao caminho, ou o Gateway não aceitou a rota.
+  - sign: HTTPRoute, 500
+    run: kubectl describe httproute <route>
+    text:
+      en: "ResolvedRefs is False: the Service does not exist, or needs a ReferenceGrant."
+      pt: "ResolvedRefs é False: o Service não existe, ou precisa de um ReferenceGrant."
+  - sign: "RBAC: access denied"
+    run: kubectl get authorizationpolicy -A
+    text:
+      en: An AuthorizationPolicy refuses the identity, the method or the path.
+      pt: Uma AuthorizationPolicy recusa a identidade, o método ou o caminho.
+  - sign: 503 in the mesh
+    run: kubectl logs <pod> -c istio-proxy
+    text:
+      en: "The response flag says why: UH or UF. With NR, it is a 404. The access log must be on."
+      pt: "A response flag diz porquê: UH ou UF. Com NR, é um 404. O access log tem de estar ligado."
+  - sign: BGP peer not established
+    run: cilium bgp peers
+    text:
+      en: Check the ASN of both sides, the address, and port 179 between them.
+      pt: Verifica o ASN dos dois lados, o endereço, e a porta 179 entre eles.

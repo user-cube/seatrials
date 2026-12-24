@@ -16,7 +16,7 @@
       <ol class="route log">
         {#each days as date (date)}
           <li><h2><time datetime={date}>{day.format(new Date(date))}</time></h2>
-            {#each NEWS.filter(entry => entry.date === date) as entry (entry.text.en[0])}
+            {#each NEWS.filter(entry => entry.date === date) as entry (entry)}
               {@const [title, text] = entry.text[app.settings.lang]}
               <div class="entry" style:--c={colourOf(entry.exam)}>
                 {#if entry.exam}<b class="exam">{examOf(entry.exam)?.name}</b>{/if}

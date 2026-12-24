@@ -1,0 +1,33 @@
+summary:
+  en: "When the objects look right, follow the packet: in the Pod, on the node, and on the other node."
+  pt: "Quando os objetos parecem certos, segue o pacote: no Pod, no nó e no outro nó."
+concepts:
+  - term:
+      en: tcpdump
+      pt: tcpdump
+    text:
+      en: -i any for all the interfaces, -nn for numbers, -c to stop, and a filter such as port 80.
+      pt: -i any para todas as interfaces, -nn para números, -c para parar, e um filtro como port 80.
+  - term:
+      en: ip
+      pt: ip
+    text:
+      en: ip addr for the addresses, ip route for the routes, and ip route get <ip> for the way to one address.
+      pt: ip addr para os endereços, ip route para as rotas, e ip route get <ip> para o caminho até um endereço.
+  - term:
+      en: ss, nc
+      pt: ss, nc
+    text:
+      en: ss -tlnp shows who listens. nc -zv <host> <port> tests a port.
+      pt: ss -tlnp mostra quem escuta. nc -zv <host> <porta> testa uma porta.
+  - term:
+      en: Firewall of the node
+      pt: Firewall do nó
+    text:
+      en: iptables-save and nft list ruleset show the rules, also the ones of kube-proxy.
+      pt: iptables-save e nft list ruleset mostram as regras, também as do kube-proxy.
+exam:
+  - en: kubectl debug -it <pod> --image=busybox --target=<container> uses the network of the Pod, without changing its image.
+    pt: kubectl debug -it <pod> --image=busybox --target=<contentor> usa a rede do Pod, sem mudar a imagem.
+  - en: "Only requests and no answers: the problem is after this point, or on the way back."
+    pt: "Só pedidos e nenhuma resposta: o problema está depois deste ponto, ou no caminho de volta."

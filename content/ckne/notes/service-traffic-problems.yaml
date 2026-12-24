@@ -1,0 +1,33 @@
+summary:
+  en: A Service that does not answer almost always has a wrong selector, a wrong port, or Pods that are not ready.
+  pt: Um Service que não responde tem quase sempre o selector errado, a porta errada, ou Pods que não estão prontos.
+concepts:
+  - term:
+      en: No endpoints
+      pt: Sem endpoints
+    text:
+      en: The selector does not match the labels, or no Pod is ready.
+      pt: O selector não corresponde às labels, ou nenhum Pod está pronto.
+  - term:
+      en: Connection refused
+      pt: Connection refused
+    text:
+      en: The packet arrived, but nothing listens on that port. Look at targetPort.
+      pt: O pacote chegou, mas nada escuta nessa porta. Vê o targetPort.
+  - term:
+      en: Timeout
+      pt: Timeout
+    text:
+      en: "The packet was lost: a network policy, a firewall or a route."
+      pt: "O pacote perdeu-se: uma network policy, uma firewall ou uma rota."
+  - term:
+      en: Name not found
+      pt: Nome não encontrado
+    text:
+      en: The problem is the DNS or the name, not the Service. Try the ClusterIP.
+      pt: O problema é o DNS ou o nome e não o Service. Experimenta o ClusterIP.
+exam:
+  - en: kubectl get endpointslices -l kubernetes.io/service-name=<service> is the first thing to look at.
+    pt: kubectl get endpointslices -l kubernetes.io/service-name=<service> é a primeira coisa a ver.
+  - en: Ask the Pod directly, by its address and port. If it answers, the problem is in the Service.
+    pt: Pergunta diretamente ao Pod, pelo endereço e pela porta. Se responder, o problema está no Service.

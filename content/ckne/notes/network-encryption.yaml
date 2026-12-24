@@ -1,0 +1,33 @@
+summary:
+  en: Kubernetes does not encrypt the traffic between Pods. The network plugin can do it between nodes, and a mesh between workloads.
+  pt: O Kubernetes não cifra o tráfego entre Pods. O plugin de rede pode fazê-lo entre nós, e uma mesh entre aplicações.
+concepts:
+  - term:
+      en: WireGuard in Cilium
+      pt: WireGuard no Cilium
+    text:
+      en: encryption.enabled=true and encryption.type=wireguard. The keys are made alone.
+      pt: encryption.enabled=true e encryption.type=wireguard. As chaves são criadas sozinhas.
+  - term:
+      en: IPsec in Cilium
+      pt: IPsec no Cilium
+    text:
+      en: Needs a Secret with the key, and you have to rotate it.
+      pt: Precisa de um Secret com a chave, e tens de a rodar.
+  - term:
+      en: Mutual TLS in Istio
+      pt: Mutual TLS no Istio
+    text:
+      en: Encrypts, and also proves who each side is. PERMISSIVE accepts plain text, STRICT does not.
+      pt: Cifra e prova também quem é cada lado. PERMISSIVE aceita texto simples, STRICT não.
+  - term:
+      en: Same node
+      pt: Mesmo nó
+    text:
+      en: WireGuard and IPsec do not encrypt the traffic between two Pods of the same node.
+      pt: O WireGuard e o IPsec não cifram o tráfego entre dois Pods do mesmo nó.
+exam:
+  - en: "Inside a Cilium Pod: cilium-dbg status | grep Encryption, or cilium-dbg encrypt status."
+    pt: "Dentro de um Pod do Cilium: cilium-dbg status | grep Encryption, ou cilium-dbg encrypt status."
+  - en: Before STRICT, all the clients need the sidecar. A client without one stops working.
+    pt: Antes do STRICT, todos os clientes precisam do sidecar. Um cliente sem ele deixa de funcionar.

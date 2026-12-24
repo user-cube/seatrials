@@ -1,0 +1,130 @@
+sources:
+  - - kubectl reference
+    - https://kubernetes.io/docs/reference/kubectl/generated/
+  - - "Cilium: Command Cheatsheet"
+    - https://docs.cilium.io/en/stable/cheatsheet/
+  - - "Cilium: Hubble"
+    - https://docs.cilium.io/en/stable/observability/hubble/
+  - - istioctl
+    - https://istio.io/latest/docs/reference/commands/istioctl/
+items:
+  - title:
+      en: Services and DNS
+      pt: Services e DNS
+    items:
+      - run: kubectl get endpointslices -l kubernetes.io/service-name=web
+        text:
+          en: The Pods behind a Service
+          pt: Os Pods atrás de um Service
+      - run: kubectl run tmp --rm -it --restart=Never --image=busybox -- wget -qO- -T 3 web
+        text:
+          en: Tests a Service from inside
+          pt: Testa um Service a partir de dentro
+      - run: kubectl run dns --rm -it --restart=Never --image=busybox -- nslookup web.shop.svc.cluster.local
+        text:
+          en: Asks for a full name
+          pt: Pergunta por um nome completo
+      - run: kubectl edit configmap coredns -n kube-system
+        text:
+          en: The Corefile
+          pt: O Corefile
+  - title:
+      en: Packets
+      pt: Pacotes
+    items:
+      - run: tcpdump -i any -nn port 80
+        text:
+          en: Every packet of a port, on all the interfaces
+          pt: Todos os pacotes de uma porta, em todas as interfaces
+      - run: ip route get <ip>
+        text:
+          en: The interface and the way to an address
+          pt: A interface e o caminho até um endereço
+      - run: ss -tlnp
+        text:
+          en: Who listens on this node
+          pt: Quem escuta neste nó
+      - run: nft list ruleset
+        text:
+          en: The rules of the firewall
+          pt: As regras da firewall
+      - run: kubectl debug -it <pod> --image=busybox --target=<container> -- sh
+        text:
+          en: A shell in the network of a Pod
+          pt: Uma shell na rede de um Pod
+  - title:
+      en: Cilium
+      pt: Cilium
+    items:
+      - run: cilium status --wait
+        text:
+          en: Waits until everything is ready
+          pt: Espera até estar tudo pronto
+      - run: cilium config view
+        text:
+          en: The configuration in use
+          pt: A configuração em uso
+      - run: cilium upgrade --reuse-values --set <name>=<value>
+        text:
+          en: Changes one setting and keeps the others
+          pt: Muda uma definição e mantém as outras
+      - run: kubectl exec -n kube-system ds/cilium -c cilium-agent -- cilium-dbg status --verbose
+        text:
+          en: What one node really uses
+          pt: O que um nó usa mesmo
+      - run: cilium connectivity test
+        text:
+          en: Tests the whole network. It takes some minutes
+          pt: Testa a rede toda. Demora alguns minutos
+  - title:
+      en: Hubble
+      pt: Hubble
+    items:
+      - run: hubble observe -P -n shop -f
+        text:
+          en: Follows the traffic of a namespace
+          pt: Segue o tráfego de um namespace
+      - run: hubble observe -P --verdict DROPPED
+        text:
+          en: What was refused, and why
+          pt: O que foi recusado e porquê
+      - run: hubble observe -P --to-pod shop/web --to-port 80
+        text:
+          en: Who calls a Pod
+          pt: Quem chama um Pod
+  - title:
+      en: Gateway API
+      pt: Gateway API
+    items:
+      - run: kubectl get gatewayclass,gateway,httproute -A
+        text:
+          en: All the objects, and if they are ready
+          pt: Todos os objetos, e se estão prontos
+      - run: 'curl -H "Host: web.example.com" http://<ip>'
+        text:
+          en: Tests a host without DNS
+          pt: Testa um host sem DNS
+      - run: openssl s_client -connect <ip>:443 -servername web.example.com </dev/null
+        text:
+          en: The certificate that the server shows
+          pt: O certificado que o servidor mostra
+  - title:
+      en: Istio
+      pt: Istio
+    items:
+      - run: istioctl analyze -A
+        text:
+          en: Finds mistakes in the configuration
+          pt: Encontra erros na configuração
+      - run: istioctl proxy-status
+        text:
+          en: If each proxy has the last configuration
+          pt: Se cada proxy tem a última configuração
+      - run: istioctl proxy-config routes deploy/web -n shop
+        text:
+          en: The routes that the proxy really has
+          pt: As rotas que o proxy tem mesmo
+      - run: kubectl logs deploy/web -c istio-proxy -n shop
+        text:
+          en: The access log of the proxy
+          pt: O access log do proxy

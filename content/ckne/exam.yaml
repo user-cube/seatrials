@@ -57,7 +57,47 @@ domains:
       - network-metrics
       - network-tracing
       - traffic-logs
-labs: []
+labs:
+  - |-
+    kubectl create ns ckne && kubectl config set-context --current --namespace=ckne
+    kubectl create deploy web --image=nginx:1.30 --replicas=2 && kubectl expose deploy web --port=80
+    kubectl rollout status deploy/web && kubectl get pods -o wide
+    kubectl get endpointslices -l kubernetes.io/service-name=web
+  - |-
+    kubectl run dns --rm -it --restart=Never --image=busybox -- nslookup web.ckne.svc.cluster.local
+    kubectl run dns --rm -it --restart=Never --image=busybox -- cat /etc/resolv.conf
+  - |-
+    kubectl set selector service web app=wrong
+    kubectl get endpointslices -l kubernetes.io/service-name=web
+    kubectl set selector service web app=web
+  - |-
+    kubectl patch service web --type=json -p '[{"op":"replace","path":"/spec/ports/0/targetPort","value":8080}]'
+    kubectl run tmp --rm -it --restart=Never --image=busybox -- wget -qO- -T 3 web
+    kubectl patch service web --type=json -p '[{"op":"replace","path":"/spec/ports/0/targetPort","value":80}]'
+  - |-
+    kubectl create deploy dbg --image=nginx:1.30 && kubectl rollout status deploy/dbg
+    kubectl debug -it $(kubectl get pod -l app=dbg -o name) --image=busybox --target=nginx -- netstat -tln
+  - |-
+    kubectl apply -f - <<EOF
+    apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+      name: only-client
+    spec:
+      podSelector:
+        matchLabels:
+          app: web
+      ingress:
+        - from:
+            - podSelector:
+                matchLabels:
+                  run: client
+    EOF
+    kubectl run other --rm -it --restart=Never --image=busybox -- wget -qO- -T 3 web
+    kubectl run client --rm -it --restart=Never --image=busybox -- wget -qO- -T 3 web
+  - |-
+    kubectl config set-context --current --namespace=default
+    kubectl delete ns ckne
 study:
   cni-plugins:
     - - Network Plugins

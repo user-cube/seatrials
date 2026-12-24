@@ -1,0 +1,33 @@
+summary:
+  en: Every Pod must reach every other Pod by its address, on any node, without NAT. Test one step at a time.
+  pt: Todos os Pods têm de chegar a todos os outros pelo endereço, em qualquer nó, sem NAT. Testa um passo de cada vez.
+concepts:
+  - term:
+      en: Same node
+      pt: Mesmo nó
+    text:
+      en: The packet stays on the node. If this fails, look at the plugin of that node.
+      pt: O pacote fica no nó. Se isto falhar, vê o plugin desse nó.
+  - term:
+      en: Another node
+      pt: Outro nó
+    text:
+      en: The packet crosses the network of the nodes, in a tunnel or by a route.
+      pt: O pacote atravessa a rede dos nós, num túnel ou por uma rota.
+  - term:
+      en: Tunnel
+      pt: Túnel
+    text:
+      en: VXLAN, Geneve or IP in IP put the packet inside another one. The firewall between the nodes must allow it.
+      pt: VXLAN, Geneve ou IP in IP põem o pacote dentro de outro. A firewall entre os nós tem de o permitir.
+  - term:
+      en: MTU
+      pt: MTU
+    text:
+      en: A tunnel takes some bytes. If small requests work and large ones stop, look at the MTU.
+      pt: Um túnel ocupa alguns bytes. Se os pedidos pequenos funcionam e os grandes param, vê o MTU.
+exam:
+  - en: "Order of the test: Pod by address on the same node, on another node, Service by address, Service by name."
+    pt: "Ordem do teste: Pod pelo endereço no mesmo nó, noutro nó, Service pelo endereço, Service pelo nome."
+  - en: kubectl get pods -o wide shows the address and the node of each Pod.
+    pt: kubectl get pods -o wide mostra o endereço e o nó de cada Pod.

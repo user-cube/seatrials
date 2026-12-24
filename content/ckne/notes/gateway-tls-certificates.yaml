@@ -1,0 +1,35 @@
+summary:
+  en: A listener with HTTPS needs a certificate in a Secret. cert-manager can create it and renew it.
+  pt: Um listener com HTTPS precisa de um certificado num Secret. O cert-manager pode criá-lo e renová-lo.
+concepts:
+  - term:
+      en: Terminate
+      pt: Terminate
+    text:
+      en: The Gateway opens the TLS, and needs certificateRefs. The routes are HTTPRoute.
+      pt: O Gateway abre o TLS e precisa de certificateRefs. As rotas são HTTPRoute.
+  - term:
+      en: Passthrough
+      pt: Passthrough
+    text:
+      en: The TLS goes closed to the application, which has the certificate. The routes are TLSRoute.
+      pt: O TLS segue fechado até à aplicação, que tem o certificado. As rotas são TLSRoute.
+  - term:
+      en: Issuer, ClusterIssuer
+      pt: Issuer, ClusterIssuer
+    text:
+      en: "Who signs: for one namespace, or for the whole cluster."
+      pt: "Quem assina: para um namespace ou para o cluster inteiro."
+  - term:
+      en: Annotation
+      pt: Anotação
+    text:
+      en: cert-manager.io/issuer or cert-manager.io/cluster-issuer in the Gateway creates the Certificate.
+      pt: cert-manager.io/issuer ou cert-manager.io/cluster-issuer no Gateway cria o Certificate.
+exam:
+  - en: The listener needs hostname, mode Terminate and certificateRefs, or cert-manager ignores it.
+    pt: O listener precisa de hostname, mode Terminate e certificateRefs, ou o cert-manager ignora-o.
+  - en: "Follow the chain: kubectl get certificate,certificaterequest -n <ns>, and kubectl describe on the one that is not ready."
+    pt: "Segue a cadeia: kubectl get certificate,certificaterequest -n <ns>, e kubectl describe no que não está pronto."
+  - en: "Test: curl -v --resolve <host>:443:<ip> --cacert ca.crt https://<host>."
+    pt: "Testa: curl -v --resolve <host>:443:<ip> --cacert ca.crt https://<host>."

@@ -1,0 +1,35 @@
+summary:
+  en: A NetworkPolicy chooses Pods and lists the traffic that they accept, by address and port. Cilium adds rules for HTTP and names.
+  pt: Uma NetworkPolicy escolhe Pods e lista o tráfego que eles aceitam, por endereço e porta. O Cilium junta regras para HTTP e nomes.
+concepts:
+  - term:
+      en: Default deny
+      pt: Negar por omissão
+    text:
+      en: "podSelector: {} with policyTypes and no rules."
+      pt: "podSelector: {} com policyTypes e sem regras."
+  - term:
+      en: One item or two
+      pt: Um item ou dois
+    text:
+      en: Selectors in the same item must all match. As two items, any one is enough.
+      pt: Os selectors no mesmo item têm de bater todos. Em dois itens, basta um.
+  - term:
+      en: Both sides
+      pt: Os dois lados
+    text:
+      en: If both have policies, the client needs egress and the server needs ingress.
+      pt: Se os dois tiverem políticas, o cliente precisa de egress e o servidor de ingress.
+  - term:
+      en: CiliumNetworkPolicy
+      pt: CiliumNetworkPolicy
+    text:
+      en: Also has HTTP methods and paths, toFQDNs for names, and toEntities such as world.
+      pt: Tem também métodos e caminhos HTTP, toFQDNs para nomes, e toEntities como world.
+exam:
+  - en: "Every egress policy needs DNS: UDP and TCP on port 53, to kube-dns in kube-system."
+    pt: "Todas as políticas de egress precisam de DNS: UDP e TCP na porta 53, para kube-dns em kube-system."
+  - en: The port is the one of the Pod, not the one of the Service.
+    pt: A porta é a do Pod e não a do Service.
+  - en: toFQDNs only works if Cilium sees the DNS queries, so add a rule with dns in it.
+    pt: O toFQDNs só funciona se o Cilium vir os pedidos de DNS, por isso junta uma regra com dns.

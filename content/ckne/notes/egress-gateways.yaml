@@ -1,0 +1,33 @@
+summary:
+  en: The traffic that leaves the cluster normally has the address of the node of each Pod. An egress gateway gives it one known address.
+  pt: O tráfego que sai do cluster tem normalmente o endereço do nó de cada Pod. Um egress gateway dá-lhe um endereço conhecido.
+concepts:
+  - term:
+      en: Why
+      pt: Porquê
+    text:
+      en: A partner or a database outside accepts only one address in its firewall.
+      pt: Um parceiro ou uma base de dados fora só aceita um endereço na sua firewall.
+  - term:
+      en: CiliumEgressGatewayPolicy
+      pt: CiliumEgressGatewayPolicy
+    text:
+      en: "selectors: which Pods. destinationCIDRs: to where. egressGateway: by which node and address."
+      pt: "selectors: que Pods. destinationCIDRs: para onde. egressGateway: por que nó e endereço."
+  - term:
+      en: Needs in Cilium
+      pt: O que o Cilium precisa
+    text:
+      en: egressGateway.enabled, bpf.masquerade and kubeProxyReplacement, all true.
+      pt: egressGateway.enabled, bpf.masquerade e kubeProxyReplacement, todos true.
+  - term:
+      en: Istio
+      pt: Istio
+    text:
+      en: "An egress gateway of Istio is a proxy: it works with host names, and gives logs and TLS."
+      pt: "Um egress gateway do Istio é um proxy: trabalha com nomes de host, e dá logs e TLS."
+exam:
+  - en: The policy is for the whole cluster. Choose the namespace with the label io.kubernetes.pod.namespace.
+    pt: A política é para o cluster inteiro. Escolhe o namespace com a label io.kubernetes.pod.namespace.
+  - en: The egressIP must already exist on an interface of the gateway node.
+    pt: O egressIP já tem de existir numa interface do nó de saída.

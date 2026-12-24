@@ -1,0 +1,62 @@
+sources:
+  - - "Cilium: System Requirements"
+    - https://docs.cilium.io/en/stable/operations/system_requirements/
+  - - "Istio: Application Requirements"
+    - https://istio.io/latest/docs/ops/deployment/application-requirements/
+  - - EndpointSlices
+    - https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/
+  - - kubeadm init
+    - https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/
+items:
+  - value: "53"
+    text:
+      en: DNS, with UDP and TCP
+      pt: DNS, com UDP e TCP
+  - value: 30000-32767
+    text:
+      en: NodePort range
+      pt: gama das NodePorts
+  - value: "179"
+    text:
+      en: BGP, with TCP
+      pt: BGP, com TCP
+  - value: "8472"
+    text:
+      en: VXLAN of Cilium, with UDP
+      pt: VXLAN do Cilium, com UDP
+  - value: "51871"
+    text:
+      en: WireGuard of Cilium, with UDP
+      pt: WireGuard do Cilium, com UDP
+  - value: 4244, 4245
+    text:
+      en: Hubble on each node, and Hubble Relay
+      pt: Hubble em cada nó, e Hubble Relay
+  - value: 15001, 15006
+    text:
+      en: "the Istio sidecar: traffic that leaves, and that enters"
+      pt: "o sidecar do Istio: tráfego que sai, e que entra"
+  - value: "15012"
+    text:
+      en: "istiod: configuration and certificates for the proxies"
+      pt: "istiod: configuração e certificados para os proxies"
+  - value: "15021"
+    text:
+      en: health check of the Istio proxies
+      pt: health check dos proxies do Istio
+  - value: 50 bytes
+    text:
+      en: that VXLAN takes from each packet, with IPv4
+      pt: que o VXLAN ocupa em cada pacote, com IPv4
+  - value: 100 endpoints
+    text:
+      en: in each EndpointSlice, by default
+      pt: em cada EndpointSlice, por omissão
+  - value: 1%
+    text:
+      en: of the requests make a trace in Istio, by default
+      pt: dos pedidos fazem um trace no Istio, por omissão
+  - value: 10.96.0.0/12
+    text:
+      en: default Service range in kubeadm
+      pt: gama dos Services por omissão no kubeadm

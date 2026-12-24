@@ -1,0 +1,35 @@
+summary:
+  en: "Logs show each connection or request: who, to where, and what happened. Hubble reads the network, and Envoy the requests of the mesh."
+  pt: "Os logs mostram cada ligação ou pedido: quem, para onde e o que aconteceu. O Hubble lê a rede, e o Envoy os pedidos da mesh."
+concepts:
+  - term:
+      en: hubble observe
+      pt: hubble observe
+    text:
+      en: --namespace, --pod, --to-port and --protocol choose the flows. -f follows them.
+      pt: --namespace, --pod, --to-port e --protocol escolhem os fluxos. -f segue-os.
+  - term:
+      en: Verdict
+      pt: Verdict
+    text:
+      en: FORWARDED passed, DROPPED was refused. The reason comes next, such as Policy denied.
+      pt: FORWARDED passou, DROPPED foi recusado. A razão vem a seguir, como Policy denied.
+  - term:
+      en: Access log of Envoy
+      pt: Access log do Envoy
+    text:
+      en: In the container istio-proxy. A Telemetry with accessLogging and the provider envoy turns it on.
+      pt: No contentor istio-proxy. Um Telemetry com accessLogging e o provider envoy liga-o.
+  - term:
+      en: Response flags
+      pt: Response flags
+    text:
+      en: "NR: no route. UH: no healthy server. UF: the connection failed."
+      pt: "NR: sem rota. UH: nenhum servidor saudável. UF: a ligação falhou."
+exam:
+  - en: "Find a policy that blocks: hubble observe --verdict DROPPED -n <namespace>."
+    pt: "Encontra uma política que bloqueia: hubble observe --verdict DROPPED -n <namespace>."
+  - en: "hubble needs a way to the relay: cilium hubble port-forward, or -P in the command."
+    pt: "O hubble precisa de um caminho até ao relay: cilium hubble port-forward, ou -P no comando."
+  - en: "Only the errors: filter with response.code >= 500 in the Telemetry."
+    pt: "Só os erros: filter com response.code >= 500 no Telemetry."

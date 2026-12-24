@@ -1,0 +1,33 @@
+summary:
+  en: Two clusters can share Services, so an application keeps answering when its Pods in one of them stop.
+  pt: Dois clusters podem partilhar Services, por isso uma aplicação continua a responder quando os seus Pods param num deles.
+concepts:
+  - term:
+      en: Cluster Mesh
+      pt: Cluster Mesh
+    text:
+      en: Of Cilium. Each cluster needs its own name and id, and ranges of Pods that do not overlap.
+      pt: Do Cilium. Cada cluster precisa de um nome e de um id próprios, e de gamas de Pods que não se sobreponham.
+  - term:
+      en: Global Service
+      pt: Service global
+    text:
+      en: The same name and namespace in both, with the annotation service.cilium.io/global=true.
+      pt: O mesmo nome e namespace nos dois, com a anotação service.cilium.io/global=true.
+  - term:
+      en: service.cilium.io/affinity
+      pt: service.cilium.io/affinity
+    text:
+      en: local uses the Pods of this cluster while there are any. remote does the opposite.
+      pt: local usa os Pods deste cluster enquanto houver. remote faz o contrário.
+  - term:
+      en: Istio
+      pt: Istio
+    text:
+      en: One mesh over several clusters. They need a common root of trust, and gateways if the networks are separate.
+      pt: Uma mesh sobre vários clusters. Precisam de uma raiz de confiança comum, e de gateways se as redes forem separadas.
+exam:
+  - en: cilium clustermesh enable in both, then connect once, then cilium clustermesh status --wait.
+    pt: cilium clustermesh enable nos dois, depois connect uma vez, depois cilium clustermesh status --wait.
+  - en: Work with --context in each command, so you do not change the wrong cluster.
+    pt: Trabalha com --context em cada comando, para não mudares o cluster errado.

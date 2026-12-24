@@ -1,4 +1,4 @@
-intro: Every topic of the official curriculum, with the pages to study it, the hands-on tasks and the rules of the exam. Notes come later.
+intro: Hands-on tasks on a real cluster, and notes on each topic of the curriculum. Study first, then solve the tasks against the clock.
 mockp: The CKNE has no multiple-choice questions.
 topicp: The CKNE has no multiple-choice questions.
 checked: Checked against the official pages on 22 December 2026. Rules and prices change, so confirm them there before your exam.
@@ -10,7 +10,35 @@ courses:
     - https://kubernetes.io/docs/concepts/services-networking/
     - The base concepts of the network of a cluster.
 mocks: {}
-conf: []
+conf:
+  - - port / targetPort / nodePort
+    - Of the Service / of the container / of every node.
+  - - Refused / timeout
+    - Nothing listens on that port / the packet was lost on the way.
+  - - NXDOMAIN / no answer
+    - The name does not exist / the DNS server cannot be reached.
+  - - Readiness / liveness
+    - Takes the Pod out of the Service / restarts the container.
+  - - Tunnel / native routing
+    - Packets inside packets / the network knows the way to the Pods.
+  - - Gateway / HTTPRoute
+    - Where the traffic comes in / where it goes.
+  - - Accepted / ResolvedRefs
+    - The Gateway took the route / its Services exist and can be used.
+  - - Terminate / Passthrough
+    - The Gateway opens the TLS / the application does.
+  - - Issuer / ClusterIssuer
+    - For one namespace / for the whole cluster.
+  - - NetworkPolicy / AuthorizationPolicy
+    - Labels, addresses and ports / identity, method and path.
+  - - PeerAuthentication / AuthorizationPolicy
+    - If mutual TLS is needed / who can call whom.
+  - - WireGuard / mutual TLS
+    - Between nodes / between workloads, with an identity.
+  - - Egress policy / egress gateway
+    - To where a Pod can connect / with which address it leaves.
+  - - Metric / trace / log
+    - How much / where the time goes / what happened in each request.
 facts:
   - - 2 h
     - to solve the tasks
@@ -65,6 +93,13 @@ rules:
     - - The result arrives by email within 24 hours.
       - Never share exam tasks, not even from memory. You can lose your certifications.
       - To renew, pass the exam again before it expires.
-labs: []
+labs:
+  - Create an application with a Service, and see its endpoints.
+  - Ask for its full name, and see where a Pod asks.
+  - Break the selector, see the endpoints disappear, and put it back.
+  - Send the Service to a wrong port. The connection is refused, not lost.
+  - See the open ports of a container that has no tools.
+  - Allow only one client. The other one gets a timeout. It needs a network plugin with policies.
+  - Clean everything up.
 refhint: CoreDNS, tcpdump, Hubble…
 noteshint: CNI, Gateway, egress…
