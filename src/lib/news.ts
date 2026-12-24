@@ -5,6 +5,9 @@ export interface NewsEntry { date: string; exam?: string; page: Page; text: Reco
 
 // The newest first. Only what matters to people who study here, in one sentence: every other change is in the releases on GitHub.
 export const NEWS: NewsEntry[] = [
+  { date: '2026-12-24', exam: 'cks', page: 'tasks', text: {
+    en: ['29 hands-on tasks', 'They cover every topic, such as Falco, seccomp, audit logs and images with a known vulnerability.'],
+    pt: ['29 tarefas práticas', 'Cobrem todos os temas, como o Falco, o seccomp, os registos de auditoria e as imagens com uma vulnerabilidade conhecida.'] } },
   { date: '2026-12-23', exam: 'ckad', page: 'notes', text: {
     en: ['Notes and a quick reference', 'A short summary of each of the 23 topics, with the commands and the errors to know. The CKAD is now in beta.'],
     pt: ['Notas e referência rápida', 'Um resumo curto de cada um dos 23 temas, com os comandos e os erros a conhecer. O CKAD está agora em beta.'] } },

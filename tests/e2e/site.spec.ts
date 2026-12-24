@@ -561,39 +561,52 @@ for (const [id, name, stage, topics, domains, pass] of [['ckad', 'CKAD', 'Beta',
 });
 
 test('a hands-on exam at an early stage has its topics, and says what is still to come', async ({ page }) => {
+  // The tasks come from seatrials-lab in a pull request of their own, which must not fail because of this test.
+  test.skip(JSON.parse(readFileSync('public/exams/ckne/lab.json', 'utf8')).tasks.length > 0, 'every hands-on exam has tasks');
   await page.goto('/');
-  const card = page.locator('a.examcard[href$=cks]');
+  const card = page.locator('a.examcard[href$=ckne]');
   await expect(card.locator('.maturity')).toHaveText('Alpha');
   await expect(card).toContainText('Tasks come later');
   await card.click();
-  await expect(page).toHaveURL(/\/cks$/);
+  await expect(page).toHaveURL(/\/ckne$/);
   await expect(page.locator('#maturitynote')).toContainText('still to come');
   // There is nothing to solve yet, so it goes straight to the topics.
   await expect(page.locator('#stages')).toHaveCount(0);
-  await expect(page.locator('#study .item')).toHaveCount(26);
-  await page.locator('#studied-cis-benchmarks').check();
-  await expect(page.locator('#stats b')).toHaveText(['1/26']);
-  await expect(page.locator('#study')).toContainText('CIS benchmarks');
+  await expect(page.locator('#study .item')).toHaveCount(22);
+  await page.locator('#studied-l4-services').check();
+  await expect(page.locator('#stats b')).toHaveText(['1/22']);
+  await expect(page.locator('#study')).toContainText('L4 services');
   // The menu has no empty pages. Their addresses still work, and say what is to come.
   await expect(page.locator('#nav-main a')).toHaveText(['Home', 'Exam']);
   await expect(page.locator('#study [data-go]')).toHaveCount(0);
-  await page.goto('/cks-tasks');
+  await page.goto('/ckne-tasks');
   await expect(page.locator('#shown h2')).toHaveText('No tasks yet');
   await expect(page.locator('#picker button')).toHaveCount(0);
   await page.getByRole('button', { name: 'See the topics' }).click();
-  await expect(page).toHaveURL(/\/cks-notes$/);
-  await page.locator('#picker [data-go=audit-logs]').click();
+  await expect(page).toHaveURL(/\/ckne-notes$/);
+  await page.locator('#picker [data-go=l4-services]').click();
   await expect(page.locator('#shown .lead')).toContainText('Nobody has written the notes');
-  await expect(page.locator('#shown .sources a')).toHaveText(['Auditing']);
-  await page.goto('/cks-reference');
+  await expect(page.locator('#shown .sources a')).toHaveText(['Service']);
+  await page.goto('/ckne-reference');
   await expect(page.locator('#noreference')).toContainText('still to come');
   await openPage(page, 'exam');
-  await expect(page.locator('#dom h3')).toHaveCount(6);
+  await expect(page.locator('#dom h3')).toHaveCount(5);
   // The quick search finds a topic that has no notes.
   await page.keyboard.press('ControlOrMeta+k');
-  await page.keyboard.type('threat');
+  await page.keyboard.type('tracing');
   await page.keyboard.press('Enter');
-  await expect(page.locator('#shown h2')).toHaveText('Threat detection');
+  await expect(page.locator('#shown h2')).toHaveText('Network tracing');
+});
+
+test('an exam with tasks and no notes yet says so, and opens its tasks', async ({ page }) => {
+  await page.goto('/cks');
+  await expect(page.locator('#maturitynote')).toContainText('hands-on tasks. Notes and the quick reference are still to come');
+  await expect(page.locator('#nav-main a')).toHaveText(['Home', 'Tasks', 'Exam']);
+  await openPage(page, 'tasks');
+  const tasks = JSON.parse(readFileSync('public/exams/cks/lab.json', 'utf8')).tasks.length;
+  await expect(page.locator('#picker button')).toHaveCount(tasks + 1); // and how to start
+  await page.locator('#picker [data-t=network-policy]').click();
+  await expect(page.locator('#shown .domain')).toHaveText('Cluster Setup');
 });
 
 test('the CKAD has the tasks that it shares with the CKA, in its own domains', async ({ page }) => {
