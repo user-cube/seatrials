@@ -1,0 +1,16 @@
+topic: authentication-and-authorization
+question: Why should a Role not use * for its resources?
+correct: It also covers the types that are added in the future
+wrong:
+  - It works only for users, not for ServiceAccounts
+  - It gives access to all the other namespaces
+  - It makes the API server skip the audit log
+explanation:
+  en: Kubernetes can get new types at any time, for example from an operator. The * gives access to them too, and nobody decides it.
+  pt: O Kubernetes pode receber tipos novos a qualquer momento, por exemplo de um operador. O * dá acesso também a esses, sem que ninguém o decida.
+whyNot:
+  It gives access to all the other namespaces:
+    en: A Role is always for one namespace. Only a ClusterRole with a ClusterRoleBinding covers all of them.
+    pt: Um Role é sempre para um namespace. Só um ClusterRole com um ClusterRoleBinding abrange todos.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

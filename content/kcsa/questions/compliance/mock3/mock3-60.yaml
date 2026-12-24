@@ -1,0 +1,12 @@
+topic: supply-chain-compliance-and-tooling
+question: In SLSA 1.x, what does Build Level 3 add to Level 2?
+correct: A hardened build platform that keeps the builds apart
+wrong:
+  - A signed list of all the people who wrote the code
+  - A guarantee that the software has no vulnerabilities
+  - A second scan of the image after it is published
+explanation:
+  en: One build cannot change another, and the steps written by the user cannot reach the key that signs the provenance. This makes the provenance very hard to forge.
+  pt: Um build não consegue mudar outro, e os passos escritos pelo utilizador não chegam à chave que assina a proveniência. Isso torna a proveniência muito difícil de falsificar.
+source: https://slsa.dev/spec/v1.1/levels
+reviewedBy: []

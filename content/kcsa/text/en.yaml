@@ -1,6 +1,6 @@
 intro: Practice exams and questions by topic about Kubernetes security. Study first, then test yourself here.
 mockp: 60 questions in 90 minutes, fully in English, like the real one. You can save and continue later.
-topicp: The curriculum in 23 topics, with instant answers. Each block is a question and fills in when you get it right. They are not in Mocks 1 and 2.
+topicp: The curriculum in 23 topics, with instant answers. Each block is a question and fills in when you get it right. They are not in Mocks 1 to 3.
 mocks:
   mock1:
     - "Mock 1: diagnostic"
@@ -8,6 +8,9 @@ mocks:
   mock2:
     - "Mock 2: dress rehearsal"
     - Another 60 new ones. Save it for the final days
+  mock3:
+    - "Mock 3: extra"
+    - Another 60, for when you have more time or want one more try
   mix:
     - "Final mock: mixed"
     - 60 with the same weights, starting with the ones you missed

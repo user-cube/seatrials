@@ -1,0 +1,16 @@
+topic: etcd-and-storage
+question: Which access mode of a volume guarantees that only one Pod in the cluster can use it?
+correct: ReadWriteOncePod
+wrong:
+  - ReadWriteOnce
+  - ReadOnlyMany
+  - ReadWriteMany
+explanation:
+  en: ReadWriteOncePod is the only mode that limits the volume to a single Pod, so no other Pod can read or change its data.
+  pt: ReadWriteOncePod é o único modo que limita o volume a um só Pod, por isso nenhum outro Pod pode ler ou mudar os seus dados.
+whyNot:
+  ReadWriteOnce:
+    en: It limits the volume to one node. Several Pods on that node can still use it.
+    pt: Limita o volume a um nó. Vários Pods desse nó podem usá-lo na mesma.
+source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+reviewedBy: []

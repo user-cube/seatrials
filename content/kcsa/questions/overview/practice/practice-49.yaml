@@ -1,0 +1,12 @@
+topic: cloud-and-infrastructure
+question: Why should the nodes be in a private network, without public addresses?
+correct: Nobody on the internet can connect to them directly
+wrong:
+  - The Pods no longer need any network policies
+  - The traffic between the nodes becomes encrypted
+  - The kubelet no longer has to use a certificate
+explanation:
+  en: The users reach the applications through a load balancer, and the nodes accept connections only from the control plane and from that load balancer.
+  pt: Os utilizadores chegam às aplicações por um load balancer, e os nós só aceitam ligações do control plane e desse load balancer.
+source: https://github.com/kubernetes/website/blob/release-1.28/content/en/docs/concepts/security/overview.md
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: etcd-and-storage
+question: Secrets are encrypted at rest with a key in a file on the control plane node. What does this NOT protect against?
+correct: An attacker who controls that node
+wrong:
+  - A stolen backup of etcd
+  - A stolen disk of a separate etcd server
+  - Someone who reads the raw data of etcd
+explanation:
+  en: The key is on the same node as the API server, so whoever controls that node has the key too. A KMS provider keeps the key in another place.
+  pt: A chave está no mesmo nó que o API server, por isso quem controla esse nó também tem a chave. Um fornecedor KMS guarda a chave noutro sítio.
+source: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+reviewedBy: []

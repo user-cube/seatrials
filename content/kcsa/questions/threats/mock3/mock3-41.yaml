@@ -1,0 +1,12 @@
+topic: denial-of-service
+question: A node runs out of memory because of an attack. Which Pods are the least likely to be evicted?
+correct: The ones with CPU and memory requests equal to the limits
+wrong:
+  - The ones with no requests and no limits
+  - The ones that were created most recently on that same node
+  - The ones that have only a CPU limit
+explanation:
+  en: These Pods have the class Guaranteed. The kubelet starts with the Pods that promised nothing or use more than they asked for.
+  pt: Estes Pods têm a classe Guaranteed. O kubelet começa pelos Pods que não prometeram nada ou que usam mais do que pediram.
+source: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
+reviewedBy: []

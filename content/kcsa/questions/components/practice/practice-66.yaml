@@ -1,0 +1,12 @@
+topic: pods-and-networking
+question: Why limit who can use the subresource pods/ephemeralcontainers?
+correct: It adds a container to a Pod that is already running
+wrong:
+  - It deletes the logs of the containers that stopped
+  - It changes the image of all the Pods of a Deployment
+  - It moves a running Pod to a node chosen by the user
+explanation:
+  en: kubectl debug uses it. The new container shares the network of the Pod, and may reach its processes, so it is almost like entering the application.
+  pt: O kubectl debug usa-o. O contentor novo partilha a rede do Pod e pode chegar aos seus processos, por isso é quase como entrar na aplicação.
+source: https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/
+reviewedBy: []

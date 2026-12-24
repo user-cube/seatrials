@@ -1,0 +1,12 @@
+topic: images-and-code
+question: What does fuzzing do to find problems in a program?
+correct: Sends it a lot of random or broken input
+wrong:
+  - Compares its libraries with a list of known flaws
+  - Asks another developer to read its source code
+  - Runs it with fewer and fewer CPU and memory
+explanation:
+  en: Input that nobody expected can make the program crash or behave in a strange way, and this often shows a security flaw.
+  pt: Dados que ninguém esperava podem fazer o programa falhar ou comportar-se de forma estranha, e isso mostra muitas vezes uma falha de segurança.
+source: https://owasp.org/www-community/Fuzzing
+reviewedBy: []

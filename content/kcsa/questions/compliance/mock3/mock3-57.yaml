@@ -1,0 +1,16 @@
+topic: threat-modeling-frameworks
+question: A normal user finds a bug that gives them the rights of an administrator. Which STRIDE category is this?
+correct: Elevation of privilege
+wrong:
+  - Information disclosure
+  - Repudiation
+  - Spoofing
+explanation:
+  en: The person got more permissions than they should have. In STRIDE this is the letter E, and it breaks authorization.
+  pt: A pessoa ficou com mais permissões do que devia. No STRIDE é a letra E, e quebra a autorização.
+whyNot:
+  Spoofing:
+    en: That would be pretending to be another person. Here the user is still the same, with more rights.
+    pt: Isso seria fazer-se passar por outra pessoa. Aqui o utilizador é o mesmo, com mais direitos.
+source: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+reviewedBy: []

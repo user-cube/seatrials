@@ -1,0 +1,16 @@
+topic: images-and-code
+question: Which kind of test looks for weaknesses in the source code without running the application?
+correct: Static analysis (SAST)
+wrong:
+  - Dynamic analysis (DAST)
+  - Penetration testing
+  - Load testing
+explanation:
+  en: Static analysis reads the code, so it can run at each commit, before there is anything to deploy.
+  pt: A análise estática lê o código, por isso pode correr em cada commit, antes de haver algo para instalar.
+whyNot:
+  Dynamic analysis (DAST):
+    en: It tests the application from the outside while it runs.
+    pt: Testa a aplicação por fora, enquanto ela está a correr.
+source: https://owasp.org/www-community/Source_Code_Analysis_Tools
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: etcd-and-storage
+question: How can a cluster in the cloud create all its new volumes on encrypted disks?
+correct: With a parameter in the StorageClass
+wrong:
+  - With a label on each PersistentVolumeClaim
+  - With a NetworkPolicy for the storage driver
+  - With the field fsGroup in each of the Pods
+explanation:
+  en: The StorageClass passes its parameters to the driver that creates the disks. Many drivers have one for encryption, so the users do not need to remember it.
+  pt: A StorageClass passa os seus parâmetros ao driver que cria os discos. Muitos drivers têm um para a encriptação, por isso os utilizadores não precisam de se lembrar.
+source: https://github.com/kubernetes-sigs/aws-ebs-csi-driver/blob/master/docs/parameters.md
+reviewedBy: []

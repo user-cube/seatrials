@@ -1,0 +1,12 @@
+topic: authentication-and-authorization
+question: A cluster uses OpenID Connect for people. What does kubectl send to the API server?
+correct: An ID token signed by the identity provider
+wrong:
+  - The password that the person typed
+  - A client certificate that the kubelet signed
+  - The token of the default ServiceAccount
+explanation:
+  en: The person logs in at the identity provider. The API server only checks the signature of the token, so it never sees the password.
+  pt: A pessoa autentica-se no fornecedor de identidade. O API server só verifica a assinatura do token, por isso nunca vê a palavra-passe.
+source: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+reviewedBy: []

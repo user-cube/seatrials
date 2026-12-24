@@ -1,0 +1,12 @@
+topic: compromised-containers-and-network
+question: All the incoming traffic of a Pod is blocked, except its web port. Why can an attacker still get a reverse shell?
+correct: The connection starts in the Pod and goes out
+wrong:
+  - The connection uses the port of the kubelet
+  - The connection is hidden in the logs of the Pod
+  - The connection skips the kernel of the node
+explanation:
+  en: The attacker uses a flaw in the web application to make the Pod call their computer, and then sends commands through that connection. Limits on egress stop it.
+  pt: O atacante usa uma falha na aplicação web para fazer o Pod ligar ao computador dele, e depois envia comandos por essa ligação. Os limites no egress impedem-no.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

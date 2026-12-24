@@ -1,0 +1,12 @@
+topic: nodes-and-runtime
+question: What does the kubelet do when rotateCertificates is on?
+correct: Asks for a new client certificate before the old one expires
+wrong:
+  - Changes the certificate authority of the whole cluster every year
+  - Restarts the Pods that use an expired certificate
+  - Deletes the certificates of nodes that left the cluster
+explanation:
+  en: The certificates can then have a short life without any manual work, and the node does not lose access to the API server when one expires.
+  pt: Assim, os certificados podem durar pouco sem trabalho manual, e o nó não perde o acesso ao API server quando um expira.
+source: https://kubernetes.io/docs/tasks/tls/certificate-rotation/
+reviewedBy: []

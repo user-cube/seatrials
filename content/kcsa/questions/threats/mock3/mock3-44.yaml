@@ -1,0 +1,12 @@
+topic: compromised-containers-and-network
+question: An attacker in a container lists the services of the network and tests what its token can do. Which MITRE ATT&CK tactic is this?
+correct: Discovery
+wrong:
+  - Exfiltration
+  - Initial Access
+  - Impact
+explanation:
+  en: The attacker is learning about the environment to choose the next step. A Pod that suddenly asks what it can do is a good signal to watch for.
+  pt: O atacante está a conhecer o ambiente para escolher o passo seguinte. Um Pod que de repente pergunta o que pode fazer é um bom sinal a vigiar.
+source: https://attack.mitre.org/tactics/TA0007/
+reviewedBy: []

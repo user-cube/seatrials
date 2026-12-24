@@ -1,0 +1,12 @@
+topic: authentication-and-authorization
+question: What does the audience of a ServiceAccount token say?
+correct: Which service should accept the token
+wrong:
+  - Which users can read the token
+  - Which namespaces the token can change
+  - Which node the token was created on
+explanation:
+  en: A service must refuse a token that was made for another one. This way, a token given to an external vault does not work in the API server.
+  pt: Um serviço deve recusar um token que foi feito para outro. Assim, um token dado a um cofre externo não funciona no API server.
+source: https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/
+reviewedBy: []

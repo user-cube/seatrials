@@ -1,0 +1,12 @@
+topic: control-plane-and-clients
+question: How does kubectl know that it is talking to the real API server?
+correct: It checks the certificate with the authority in the kubeconfig
+wrong:
+  - It compares the version of the server with its own version
+  - It sends the password of the user and waits for the answer
+  - It asks the DNS of the cluster for the name of the server
+explanation:
+  en: The API server shows a certificate signed by the authority of the cluster. If you turn this check off, another server could take your credentials.
+  pt: O API server mostra um certificado assinado pela autoridade do cluster. Se desligares esta verificação, outro servidor pode ficar com as tuas credenciais.
+source: https://kubernetes.io/docs/concepts/security/controlling-access/
+reviewedBy: []

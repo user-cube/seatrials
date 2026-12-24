@@ -1,0 +1,12 @@
+topic: supply-chain-and-registries
+question: What happens in a dependency confusion attack?
+correct: A public package replaces an internal one with the same name
+wrong:
+  - Two versions of the same library are loaded at the same time
+  - A developer forgets to write the version of a library
+  - A library stops working because its author deleted it
+explanation:
+  en: The attacker publishes the name of an internal package in a public registry. If the tool looks there too, it may install the wrong one, so say exactly where each package comes from.
+  pt: O atacante publica o nome de um pacote interno num registo público. Se a ferramenta também procurar lá, pode instalar o errado, por isso indica exatamente de onde vem cada pacote.
+source: https://slsa.dev/spec/v1.1/threats
+reviewedBy: []

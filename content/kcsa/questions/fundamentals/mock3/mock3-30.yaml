@@ -1,0 +1,12 @@
+topic: segmentation-and-network-policy
+question: Pods should connect only to one database outside the cluster, at a fixed address. What do you use in the egress rule?
+correct: ipBlock
+wrong:
+  - podSelector
+  - namespaceSelector
+  - serviceAccountName
+explanation:
+  en: An ipBlock allows a range of addresses, and a single address is a range that ends in /32. The selectors only find Pods inside the cluster.
+  pt: Um ipBlock permite uma gama de endereços, e um só endereço é uma gama que termina em /32. Os seletores só encontram Pods dentro do cluster.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

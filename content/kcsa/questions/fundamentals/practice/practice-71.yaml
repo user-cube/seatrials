@@ -1,0 +1,12 @@
+topic: authentication-and-authorization
+question: A Pod does not say which ServiceAccount it uses. Which one does it get?
+correct: The one called default, in its namespace
+wrong:
+  - The one called default, in kube-system
+  - The one of the user who created it
+  - None, and it cannot call the API server
+explanation:
+  en: Every namespace has one. If you give it permissions, all the Pods that name no other account get them too, so it is better to create one for each application.
+  pt: Todos os namespaces têm uma. Se lhe deres permissões, todos os Pods que não indicam outra conta também as recebem, por isso é melhor criar uma para cada aplicação.
+source: https://kubernetes.io/docs/concepts/security/service-accounts/
+reviewedBy: []

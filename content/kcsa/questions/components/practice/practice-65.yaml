@@ -1,0 +1,16 @@
+topic: pods-and-networking
+question: Which field of a Pod lets its processes use the shared memory of the processes of the node?
+correct: hostIPC
+wrong:
+  - hostPID
+  - hostUsers
+  - hostAliases
+explanation:
+  en: IPC is how processes on the same computer exchange data, for example with shared memory. With hostIPC, the container could read what others keep there.
+  pt: IPC é a forma como os processos do mesmo computador trocam dados, por exemplo com memória partilhada. Com hostIPC, o contentor pode ler o que outros lá guardam.
+whyNot:
+  hostPID:
+    en: It shows the processes of the node to the container, but it is not about shared memory.
+    pt: Mostra os processos do nó ao contentor, mas não é sobre a memória partilhada.
+source: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+reviewedBy: []

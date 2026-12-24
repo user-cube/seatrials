@@ -1,0 +1,12 @@
+topic: cloud-and-infrastructure
+question: What is a security benefit of describing the infrastructure as code?
+correct: Changes can be reviewed and scanned before they are applied
+wrong:
+  - The servers no longer need any security updates
+  - Nobody needs credentials for the account of the cloud provider
+  - The configuration is encrypted while it is in use
+explanation:
+  en: The files live in version control, so another person or a scanner can find a mistake, such as an open port, before it reaches the real environment. They also show who changed what.
+  pt: Os ficheiros vivem no controlo de versões, por isso outra pessoa ou uma ferramenta pode encontrar um erro, como uma porta aberta, antes de chegar ao ambiente real. Mostram também quem mudou o quê.
+source: https://glossary.cncf.io/infrastructure-as-code/
+reviewedBy: []

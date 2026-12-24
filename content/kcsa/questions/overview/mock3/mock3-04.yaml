@@ -1,0 +1,16 @@
+topic: controls-and-isolation
+question: Which kind of control is a policy that rejects privileged Pods?
+correct: Preventive
+wrong:
+  - Detective
+  - Corrective
+  - Compensating
+explanation:
+  en: It stops the problem before it happens, because the Pod is never created. A detective control would only tell you about it later.
+  pt: Impede o problema antes de acontecer, porque o Pod nunca chega a ser criado. Um controlo de deteção só te avisaria mais tarde.
+whyNot:
+  Corrective:
+    en: This kind repairs the damage after a problem, such as putting back a good version.
+    pt: Este tipo repara os estragos depois de um problema, como voltar a pôr uma versão boa.
+source: https://csrc.nist.gov/pubs/sp/800/190/final
+reviewedBy: []

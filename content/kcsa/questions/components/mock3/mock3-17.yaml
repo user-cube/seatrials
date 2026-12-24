@@ -1,0 +1,12 @@
+topic: nodes-and-runtime
+question: Why use an operating system made only for containers on the nodes?
+correct: It has fewer programs and services to attack
+wrong:
+  - It gives each container its own kernel
+  - It removes the need to update the nodes
+  - It encrypts the memory of all the containers
+explanation:
+  en: It has only what is needed to run containers, and often a file system that cannot be changed. An attacker finds less to use, and there is less to update.
+  pt: Só tem o necessário para correr contentores e, muitas vezes, um sistema de ficheiros que não se pode mudar. Um atacante encontra menos coisas para usar, e há menos para atualizar.
+source: https://csrc.nist.gov/pubs/sp/800/190/final
+reviewedBy: []

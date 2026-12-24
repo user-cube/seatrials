@@ -1,0 +1,12 @@
+topic: persistence-and-privilege-escalation
+question: Pods cannot use hostPath because of the policy. How can the right to create PersistentVolumes go around it?
+correct: A PersistentVolume can point to a folder of the node
+wrong:
+  - A PersistentVolume runs its own container as root
+  - A PersistentVolume turns off the policy of the namespace
+  - A PersistentVolume gives a token of the cloud provider
+explanation:
+  en: The Pod only shows a claim, which looks safe. The volume behind it is of the type hostPath, and gives access to the files of the node.
+  pt: O Pod só mostra um claim, que parece seguro. O volume por trás dele é do tipo hostPath, e dá acesso aos ficheiros do nó.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: controls-and-isolation
+question: The person who writes a change cannot be the one who approves it. Which principle is this?
+correct: Separation of duties
+wrong:
+  - Defense in depth
+  - Zero trust
+  - Security by obscurity
+explanation:
+  en: No person can do something dangerous alone, by mistake or on purpose, because the task is divided between at least two people.
+  pt: Ninguém consegue fazer sozinho algo perigoso, por engano ou de propósito, porque a tarefa está dividida por pelo menos duas pessoas.
+source: https://csrc.nist.gov/glossary/term/separation_of_duty
+reviewedBy: []

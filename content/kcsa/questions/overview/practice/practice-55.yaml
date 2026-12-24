@@ -1,0 +1,12 @@
+topic: images-and-code
+question: A web server runs as root only because it listens on port 80. What is the simplest safe change?
+correct: Listen on 8080, and keep port 80 in the Service
+wrong:
+  - "Run the container with privileged: true"
+  - "Use hostNetwork: true, and keep port 80 in the Pod"
+  - Give the container the capability SYS_ADMIN
+explanation:
+  en: On Linux, ports below 1024 normally need special rights, and 8080 does not. The Service still offers port 80 and sends the traffic to 8080, so the clients see no difference.
+  pt: No Linux, as portas abaixo de 1024 pedem normalmente direitos especiais, e a 8080 não. O Service continua a oferecer a porta 80 e envia o tráfego para a 8080, por isso os clientes não notam diferença.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: authentication-and-authorization
+question: A user logs in with a client certificate. Where does Kubernetes read the groups of this user?
+correct: In the organization (O) of the certificate
+wrong:
+  - In the common name (CN) of the certificate
+  - In a Group object in the namespace
+  - In the issuer of the certificate
+explanation:
+  en: The common name is the user, and each organization is a group. The API server believes them because the certificate is signed by an authority that it trusts.
+  pt: O common name é o utilizador, e cada organization é um grupo. O API server acredita neles porque o certificado está assinado por uma autoridade em que confia.
+whyNot:
+  In a Group object in the namespace:
+    en: Kubernetes has no objects for groups. They always come from the credential.
+    pt: O Kubernetes não tem objetos para grupos. Vêm sempre da credencial.
+source: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+reviewedBy: []

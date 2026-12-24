@@ -1,0 +1,12 @@
+topic: persistence-and-privilege-escalation
+question: Why is access to the subresource nodes/proxy dangerous?
+correct: It reaches the kubelet API, which can run commands in Pods
+wrong:
+  - It changes the network rules of kube-proxy on all the nodes
+  - It lets the user add new nodes without any certificate
+  - It opens the port of the node to the whole of the internet
+explanation:
+  en: The request goes to the kubelet, and so it can skip admission control and the audit of what happens there. Give this access only to those who really need it.
+  pt: O pedido vai para o kubelet, por isso pode escapar ao controlo de admissão e à auditoria do que lá acontece. Dá este acesso só a quem precisa mesmo.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

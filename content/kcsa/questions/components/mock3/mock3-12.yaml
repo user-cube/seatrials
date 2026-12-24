@@ -1,0 +1,16 @@
+topic: etcd-and-storage
+question: What does etcd do when --client-cert-auth is on?
+correct: Accepts only clients with a certificate from a trusted authority
+wrong:
+  - Creates a new certificate for each client that connects to the port
+  - Encrypts the values of the Secrets before it writes them
+  - Asks the API server to approve each connection
+explanation:
+  en: Without a certificate signed by the authority that etcd trusts, a client cannot connect, even if it reaches the port.
+  pt: Sem um certificado assinado pela autoridade em que o etcd confia, um cliente não se consegue ligar, mesmo que chegue à porta.
+whyNot:
+  Encrypts the values of the Secrets before it writes them:
+    en: Encryption at rest is a setting of the API server, not of etcd.
+    pt: A encriptação em repouso é uma configuração do API server e não do etcd.
+source: https://etcd.io/docs/v3.6/op-guide/security/
+reviewedBy: []

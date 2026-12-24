@@ -1,0 +1,12 @@
+topic: compliance-frameworks
+question: What is FedRAMP for?
+correct: Approving cloud services for the US government
+wrong:
+  - Protecting the card payments of online shops
+  - Certifying the people who manage clusters
+  - Protecting the personal data of Europeans
+explanation:
+  en: It defines how the security of a cloud service is assessed and followed over time, so that each agency does not have to start from zero.
+  pt: Define como se avalia e acompanha a segurança de um serviço de cloud, para que cada agência não tenha de começar do zero.
+source: https://www.fedramp.gov/
+reviewedBy: []

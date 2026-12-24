@@ -1,0 +1,12 @@
+topic: admission-control
+question: You have a new admission policy, and the cluster is full of applications. What is the safest way to start?
+correct: Only report what breaks it, and reject later
+wrong:
+  - Reject everything that breaks it from the first day
+  - Apply it only to the control plane components
+  - Delete the applications that could break it
+explanation:
+  en: You learn what would stop working, and the teams have time to fix it. When there are no more reports, turn on the rejection.
+  pt: Ficas a saber o que deixaria de funcionar, e as equipas têm tempo para corrigir. Quando já não houver avisos, liga a rejeição.
+source: https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
+reviewedBy: []

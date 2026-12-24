@@ -1,0 +1,12 @@
+topic: compliance-frameworks
+question: Which function did version 2.0 of the NIST Cybersecurity Framework add to the original five?
+correct: Govern
+wrong:
+  - Detect
+  - Recover
+  - Encrypt
+explanation:
+  en: "Govern is about who decides, which risks are accepted and which rules exist. It guides the other five: Identify, Protect, Detect, Respond and Recover."
+  pt: "Govern é sobre quem decide, que riscos se aceitam e que regras existem. Orienta as outras cinco: Identify, Protect, Detect, Respond e Recover."
+source: https://www.nist.gov/cyberframework
+reviewedBy: []

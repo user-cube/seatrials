@@ -1,0 +1,16 @@
+topic: etcd-and-storage
+question: Which port do the members of an etcd cluster use to talk to each other by default?
+correct: "2380"
+wrong:
+  - "2379"
+  - "6443"
+  - "10257"
+explanation:
+  en: Only the other members need to reach it, so a firewall should close it to everyone else. This traffic should also use TLS.
+  pt: Só os outros membros precisam de chegar a ela, por isso uma firewall deve fechá-la a todos os outros. Este tráfego também deve usar TLS.
+whyNot:
+  "2379":
+    en: This is the port for the clients of etcd, such as the API server.
+    pt: Esta é a porta para os clientes do etcd, como o API server.
+source: https://kubernetes.io/docs/reference/networking/ports-and-protocols/
+reviewedBy: []

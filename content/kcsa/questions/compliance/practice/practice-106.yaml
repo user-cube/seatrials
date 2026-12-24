@@ -1,0 +1,12 @@
+topic: compliance-frameworks
+question: Who published the Kubernetes Hardening Guide, with advice such as running containers without root?
+correct: The NSA and CISA
+wrong:
+  - The PCI Security Standards Council
+  - The European Commission
+  - The Cloud Security Alliance
+explanation:
+  en: These two agencies of the United States wrote it for anyone who manages a cluster. It is advice, not a certification.
+  pt: Estas duas agências dos Estados Unidos escreveram-no para quem gere um cluster. São conselhos e não uma certificação.
+source: https://kubernetes.io/blog/2021/10/05/nsa-cisa-kubernetes-hardening-guidance/
+reviewedBy: []

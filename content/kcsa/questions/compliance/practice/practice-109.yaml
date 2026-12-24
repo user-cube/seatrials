@@ -1,0 +1,12 @@
+topic: supply-chain-compliance-and-tooling
+question: What does a tool such as Trivy look for when it scans Kubernetes manifests?
+correct: Insecure settings, such as privileged containers
+wrong:
+  - Users who have not changed their password
+  - Pods that have been running for too long
+  - Nodes that do not have enough free memory
+explanation:
+  en: The files can be checked in the pipeline, before anything reaches the cluster. The report shows which rule each file breaks.
+  pt: Os ficheiros podem ser verificados no pipeline, antes de algo chegar ao cluster. O relatório mostra que regra cada ficheiro quebra.
+source: https://trivy.dev/docs/latest/scanner/misconfiguration/
+reviewedBy: []

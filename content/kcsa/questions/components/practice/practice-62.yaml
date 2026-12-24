@@ -1,0 +1,12 @@
+topic: nodes-and-runtime
+question: By default, kubeadm gives each kubelet a serving certificate that it signed itself. What is the problem?
+correct: Clients cannot be sure that they talk to the real kubelet
+wrong:
+  - The kubelet sends its answers without any encryption
+  - The kubelet cannot connect to the API server any more
+  - All the Pods of the node share the same private key
+explanation:
+  en: No trusted authority confirms who the server is. With serverTLSBootstrap, the kubelet asks the cluster for a signed certificate, which someone has to approve.
+  pt: Nenhuma autoridade de confiança confirma quem é o servidor. Com serverTLSBootstrap, o kubelet pede ao cluster um certificado assinado, que alguém tem de aprovar.
+source: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/
+reviewedBy: []

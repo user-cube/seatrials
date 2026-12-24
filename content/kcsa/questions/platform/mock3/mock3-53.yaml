@@ -1,0 +1,12 @@
+topic: admission-control
+question: Why should your own admission webhooks not match the objects of kube-system?
+correct: If the webhook fails, it could block the parts that the cluster needs
+wrong:
+  - The API server ignores all the webhooks for that namespace
+  - The objects of that namespace are encrypted and cannot be read by them
+  - The webhook would need a certificate from the cloud provider
+explanation:
+  en: The network, the DNS and other base components run there. If the webhook refuses them or does not answer, the cluster may not be able to recover.
+  pt: A rede, o DNS e outros componentes de base correm aí. Se o webhook os recusar ou não responder, o cluster pode não conseguir recuperar.
+source: https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/
+reviewedBy: []

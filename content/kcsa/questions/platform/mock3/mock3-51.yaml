@@ -1,0 +1,16 @@
+topic: service-mesh-and-certificates
+question: How long are the client certificates that kubeadm creates valid by default?
+correct: One year
+wrong:
+  - One day
+  - Three months
+  - Ten years
+explanation:
+  en: They are renewed at each upgrade of the control plane, or with kubeadm certs renew. If nobody does it in a year, the components can no longer talk to each other.
+  pt: São renovados em cada atualização do control plane, ou com kubeadm certs renew. Se ninguém o fizer durante um ano, os componentes deixam de conseguir falar entre si.
+whyNot:
+  Ten years:
+    en: That is the default life of the certificate authorities.
+    pt: Essa é a duração por omissão das autoridades de certificação.
+source: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: observability
+question: Which of these signals could show that someone is copying data out of a Pod?
+correct: Outgoing traffic much higher than normal
+wrong:
+  - A readiness probe that fails twice
+  - A new version of the Deployment
+  - Memory use that is lower than the request
+explanation:
+  en: A large copy of data leaves a mark in the network metrics. A connection to an address never seen before makes it even more suspicious.
+  pt: Uma cópia grande de dados deixa marca nas métricas de rede. Uma ligação a um endereço nunca visto torna-a ainda mais suspeita.
+source: https://attack.mitre.org/tactics/TA0010/
+reviewedBy: []

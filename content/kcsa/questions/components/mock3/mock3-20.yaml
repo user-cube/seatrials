@@ -1,0 +1,12 @@
+topic: pods-and-networking
+question: Containers that do not run as root need to write to the same volume. Which securityContext field gives a group access to it?
+correct: fsGroup
+wrong:
+  - runAsUser
+  - runAsNonRoot
+  - seLinuxOptions
+explanation:
+  en: The processes get this extra group, and the files of the volume belong to it. This avoids running as root only to be able to write.
+  pt: Os processos recebem este grupo adicional, e os ficheiros do volume passam a pertencer-lhe. Assim não é preciso correr como root só para conseguir escrever.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+reviewedBy: []

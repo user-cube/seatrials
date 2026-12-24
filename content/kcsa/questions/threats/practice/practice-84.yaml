@@ -1,0 +1,12 @@
+topic: trust-boundaries-and-data
+question: Two tenants use the same nodes, in different namespaces. What do their containers still share?
+correct: The kernel of the node
+wrong:
+  - The permissions in RBAC
+  - The values of their Secrets
+  - The files of their images
+explanation:
+  en: Normal containers all use the kernel of the node. A flaw in it could let one tenant reach the other, so some clusters use separate nodes or sandboxes.
+  pt: Os contentores normais usam todos o kernel do nó. Uma falha nele pode deixar um cliente chegar ao outro, por isso alguns clusters usam nós separados ou sandboxes.
+source: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+reviewedBy: []

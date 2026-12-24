@@ -1,0 +1,12 @@
+topic: trust-boundaries-and-data
+question: In a cluster made with kubeadm, which of these connections is NOT encrypted by default?
+correct: One Pod to another Pod
+wrong:
+  - The API server to etcd
+  - kubectl to the API server
+  - A kubelet to the API server
+explanation:
+  en: The components of the cluster use TLS, but the network of the Pods does not encrypt anything. A service mesh or the network plugin can add it.
+  pt: Os componentes do cluster usam TLS, mas a rede dos Pods não cifra nada. Uma service mesh ou o plugin de rede podem fazê-lo.
+source: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+reviewedBy: []

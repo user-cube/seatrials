@@ -1,0 +1,12 @@
+topic: supply-chain-compliance-and-tooling
+question: What is the NIST Secure Software Development Framework (SSDF)?
+correct: A set of practices to build software safely
+wrong:
+  - A tool that signs the images of a project
+  - A list of all the known vulnerabilities
+  - A format to describe the parts of a program
+explanation:
+  en: It covers the preparation of the team, the protection of the code, the work itself and the answer to vulnerabilities. It says what to do, not which tools to use.
+  pt: Abrange a preparação da equipa, a proteção do código, o próprio trabalho e a resposta às vulnerabilidades. Diz o que fazer e não que ferramentas usar.
+source: https://csrc.nist.gov/pubs/sp/800/218/final
+reviewedBy: []

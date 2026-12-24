@@ -1,0 +1,12 @@
+topic: pod-security
+question: Which of these Pods does the Baseline standard already reject?
+correct: One that uses the process namespace of the node
+wrong:
+  - One that has no seccomp profile in its configuration
+  - One that runs as the root user in its container
+  - One that allows privilege escalation
+explanation:
+  en: Baseline blocks the best known ways to reach the node, and hostPID is one of them. The other three are refused only by Restricted.
+  pt: O Baseline bloqueia as formas mais conhecidas de chegar ao nó, e hostPID é uma delas. As outras três só são recusadas pelo Restricted.
+source: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+reviewedBy: []

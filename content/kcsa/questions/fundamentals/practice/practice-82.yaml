@@ -1,0 +1,16 @@
+topic: audit-logging
+question: Which setting of the API server says how many days the old audit log files are kept?
+correct: --audit-log-maxage
+wrong:
+  - --audit-log-maxsize
+  - --audit-log-maxbackup
+  - --audit-policy-file
+explanation:
+  en: The rules of a company often say for how long the records must exist. If the files are deleted too soon, there is nothing left to investigate.
+  pt: As regras de uma empresa dizem muitas vezes durante quanto tempo os registos têm de existir. Se os ficheiros forem apagados cedo demais, não fica nada para investigar.
+whyNot:
+  --audit-log-maxbackup:
+    en: It limits the number of old files, not their age.
+    pt: Limita o número de ficheiros antigos e não a sua idade.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

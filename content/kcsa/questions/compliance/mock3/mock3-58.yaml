@@ -1,0 +1,12 @@
+topic: threat-modeling-frameworks
+question: How can a security team use MITRE ATT&CK to improve its alerts?
+correct: By looking for the techniques that no alert covers
+wrong:
+  - By buying one tool for each of the tactics
+  - By turning off the alerts that are not in the list
+  - By publishing the attacks that the company suffered
+explanation:
+  en: The team marks the techniques that it can already detect. The empty places show what an attacker could do without anyone noticing.
+  pt: A equipa marca as técnicas que já consegue detetar. Os espaços vazios mostram o que um atacante poderia fazer sem ninguém dar por isso.
+source: https://attack.mitre.org/resources/
+reviewedBy: []

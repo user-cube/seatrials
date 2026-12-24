@@ -1,0 +1,12 @@
+topic: compromised-containers-and-network
+question: You want to investigate a compromised Pod. How do you contain it without losing the evidence?
+correct: Block its traffic with a network policy
+wrong:
+  - Delete it and let its Deployment replace it
+  - Restart its container with the same image
+  - Give it more memory so that it does not stop
+explanation:
+  en: The Pod can no longer talk to the attacker or to other Pods, but its processes and files are still there to be studied.
+  pt: O Pod já não consegue falar com o atacante nem com outros Pods, mas os seus processos e ficheiros continuam lá para serem estudados.
+source: https://docs.aws.amazon.com/eks/latest/best-practices/incident-response-and-forensics.html
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: observability
+question: Why should the logs of the containers go to a system outside the nodes?
+correct: They are still there when the Pod or the node is gone
+wrong:
+  - The containers use less memory while they run
+  - The passwords in the logs are removed automatically
+  - The kubelet can then restart the containers faster
+explanation:
+  en: The logs on a node disappear with the Pod, and an attacker on that node can change them. A copy in another system is still there for the investigation.
+  pt: Os registos num nó desaparecem com o Pod, e um atacante nesse nó pode mudá-los. Uma cópia noutro sistema continua lá para a investigação.
+source: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+reviewedBy: []

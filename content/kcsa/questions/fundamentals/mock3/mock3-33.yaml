@@ -1,0 +1,12 @@
+topic: audit-logging
+question: What does the audit level None do?
+correct: Does not record the requests that match the rule
+wrong:
+  - Records the requests without the name of the user
+  - Rejects the requests that match the rule
+  - Records only the requests that failed
+explanation:
+  en: It is useful for frequent requests of little value, such as health checks. The log gets smaller, and what matters is easier to find.
+  pt: É útil para pedidos frequentes e de pouco valor, como as verificações de saúde. O registo fica mais pequeno, e o que importa é mais fácil de encontrar.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

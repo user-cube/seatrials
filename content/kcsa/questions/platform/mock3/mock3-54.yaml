@@ -1,0 +1,12 @@
+topic: admission-control
+question: What does the admission plugin ImagePolicyWebhook do?
+correct: Asks an external service if an image is allowed
+wrong:
+  - Downloads a new version of an image every day
+  - Changes the tag of each image to its digest
+  - Deletes the images that no Pod is using
+explanation:
+  en: Before a Pod is created, the API server sends its images to this service, which answers yes or no. The service can check the registry or the result of a scan.
+  pt: Antes de um Pod ser criado, o API server envia as suas imagens a este serviço, que responde sim ou não. O serviço pode verificar o registry ou o resultado de uma análise.
+source: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+reviewedBy: []

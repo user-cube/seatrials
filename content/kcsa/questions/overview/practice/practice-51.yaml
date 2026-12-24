@@ -1,0 +1,12 @@
+topic: controls-and-isolation
+question: How does SELinux decide if a process can open a file?
+correct: It compares the labels of both with its policy
+wrong:
+  - It asks the API server for the RBAC permissions
+  - It checks the signature of the file with a key
+  - It looks only at the owner and mode of the file
+explanation:
+  en: Each process and each file has a label, and the policy says which labels can work together. This is checked on top of the normal Linux permissions.
+  pt: Cada processo e cada ficheiro tem uma etiqueta, e a política diz que etiquetas podem trabalhar juntas. Isto é verificado além das permissões normais do Linux.
+source: https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/
+reviewedBy: []

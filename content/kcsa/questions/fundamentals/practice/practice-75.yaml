@@ -1,0 +1,12 @@
+topic: secrets
+question: How does a tool such as Sealed Secrets make it safe to keep Secrets in Git?
+correct: It encrypts them, and only the cluster can decrypt them
+wrong:
+  - It replaces the values with a link to the wiki of the team
+  - It makes the repository visible only to the administrators
+  - It deletes the values from Git after they reach the cluster
+explanation:
+  en: Anyone can encrypt with the public key. The private key stays with the controller in the cluster, which creates the normal Secret.
+  pt: Qualquer pessoa pode cifrar com a chave pública. A chave privada fica com o controlador no cluster, que cria o Secret normal.
+source: https://github.com/bitnami-labs/sealed-secrets
+reviewedBy: []

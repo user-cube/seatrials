@@ -1,0 +1,12 @@
+topic: secrets
+question: The password of a database was seen in a public place. What should you do first?
+correct: Change it in the database
+wrong:
+  - Delete the Secret from the cluster
+  - Encode it again in base64
+  - Move it to another namespace
+explanation:
+  en: The old password works for whoever saw it, until the database refuses it. After that, update the Secret and find out how it leaked.
+  pt: A palavra-passe antiga funciona para quem a viu, até a base de dados a recusar. Depois disso, atualiza o Secret e descobre como saiu.
+source: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: cloud-and-infrastructure
+question: In a managed Kubernetes service, who normally installs the security updates of the API server?
+correct: The cloud provider
+wrong:
+  - The customer
+  - The CNCF
+  - The developers of each application
+explanation:
+  en: The provider runs the control plane, so it also keeps it up to date. The customer still takes care of the workloads and, in many services, of the nodes.
+  pt: O fornecedor gere o control plane, por isso também o mantém atualizado. O cliente continua a tratar das aplicações e, em muitos serviços, dos nós.
+source: https://aws.amazon.com/compliance/shared-responsibility-model/
+reviewedBy: []

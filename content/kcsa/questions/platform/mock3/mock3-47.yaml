@@ -1,0 +1,16 @@
+topic: supply-chain-and-registries
+question: What does a VEX document tell the users of a product?
+correct: If a known vulnerability really affects that product
+wrong:
+  - How much each vulnerability of the product costs
+  - Which developers wrote each part of the product
+  - When the support of the product comes to an end
+explanation:
+  en: A scanner finds a vulnerable library, but the product may never use the vulnerable part. VEX says so, and the team can look first at what matters.
+  pt: Um scanner encontra uma biblioteca vulnerável, mas o produto pode nunca usar a parte vulnerável. O VEX diz isso, e a equipa pode olhar primeiro para o que importa.
+whyNot:
+  Which developers wrote each part of the product:
+    en: The list of parts of a product is the SBOM. VEX is about its vulnerabilities.
+    pt: A lista das partes de um produto é o SBOM. O VEX é sobre as suas vulnerabilidades.
+source: https://github.com/openvex/spec
+reviewedBy: []

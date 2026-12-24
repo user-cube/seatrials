@@ -1,0 +1,16 @@
+topic: audit-logging
+question: In an audit event, what does the stage RequestReceived mean?
+correct: The API server got the request, but did not process it yet
+wrong:
+  - The API server sent the complete answer to the client
+  - The object was saved in etcd without any errors
+  - The request was refused because of missing permissions
+explanation:
+  en: The event is created as soon as the request arrives. Many policies leave this stage out, because the event at the end also has the result.
+  pt: O evento é criado assim que o pedido chega. Muitas políticas deixam esta fase de fora, porque o evento do fim também tem o resultado.
+whyNot:
+  The API server sent the complete answer to the client:
+    en: That is the stage ResponseComplete.
+    pt: Essa é a fase ResponseComplete.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

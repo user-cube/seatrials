@@ -1,0 +1,16 @@
+topic: images-and-code
+question: A build needs a token to download a private library. How do you keep the token out of the image?
+correct: Give it to the build as a secret mount
+wrong:
+  - Give it to the build with ARG
+  - Set it with ENV and clear it at the end
+  - Copy it in a file and delete it later
+explanation:
+  en: A secret mount exists only while one instruction runs, and is never saved in a layer or in the history of the image.
+  pt: Um secret mount só existe enquanto uma instrução corre, e nunca fica guardado numa camada nem no histórico da imagem.
+whyNot:
+  Give it to the build with ARG:
+    en: The value of a build argument can stay in the history of the image, where anyone who pulls it can read it.
+    pt: O valor de um argumento de build pode ficar no histórico da imagem, onde qualquer pessoa que a descarregue o pode ler.
+source: https://docs.docker.com/build/building/variables/
+reviewedBy: []

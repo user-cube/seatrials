@@ -1,0 +1,12 @@
+topic: persistence-and-privilege-escalation
+question: An attacker creates a Pod in kube-system called coredns-7f9c4. Why this name?
+correct: To look like a normal part of the cluster
+wrong:
+  - To receive the permissions of CoreDNS
+  - To run before the other Pods of the node
+  - To avoid the limits of the ResourceQuota
+explanation:
+  en: Few people look twice at a name that they know. The name gives no permissions, but the Pod can stay there longer without being noticed.
+  pt: Pouca gente olha duas vezes para um nome que conhece. O nome não dá permissões, mas o Pod pode ficar lá mais tempo sem ninguém reparar.
+source: https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Pod%20or%20container%20name%20similarily/
+reviewedBy: []

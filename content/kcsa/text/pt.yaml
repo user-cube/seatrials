@@ -1,6 +1,6 @@
 intro: Exames de treino e perguntas por tema sobre segurança no Kubernetes. Primeiro estuda, depois testa-te aqui. As perguntas são sempre em inglês.
 mockp: 60 perguntas em 90 minutos, totalmente em inglês, como no exame real. Podes guardar e continuar depois.
-topicp: O currículo em 23 temas, com resposta imediata. Cada bloco é uma pergunta e ganha cor quando acertas. Não saem nos Mocks 1 e 2.
+topicp: O currículo em 23 temas, com resposta imediata. Cada bloco é uma pergunta e ganha cor quando acertas. Não saem nos Mocks 1 a 3.
 mocks:
   mock1:
     - "Mock 1: diagnóstico"
@@ -8,6 +8,9 @@ mocks:
   mock2:
     - "Mock 2: ensaio geral"
     - Outras 60 novas. Guarda-o para os últimos dias
+  mock3:
+    - "Mock 3: extra"
+    - Mais 60, para quando tens mais tempo ou queres outra tentativa
   mix:
     - "Mock final: misto"
     - 60 com os mesmos pesos, a começar pelas que erraste

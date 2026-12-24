@@ -1,0 +1,12 @@
+topic: trust-boundaries-and-data
+question: What is the attack surface of a system?
+correct: All the points where someone could try to get in
+wrong:
+  - The list of attacks that it suffered in the past
+  - The damage that one attack causes to the business
+  - The number of people who know its passwords
+explanation:
+  en: Each open port, API, form and account is part of it. Removing what nobody uses makes it smaller, and leaves less to protect.
+  pt: Cada porta aberta, API, formulário e conta faz parte dela. Retirar o que ninguém usa torna-a mais pequena, e deixa menos para proteger.
+source: https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html
+reviewedBy: []

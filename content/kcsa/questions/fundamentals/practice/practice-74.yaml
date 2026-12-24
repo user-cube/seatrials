@@ -1,0 +1,12 @@
+topic: secrets
+question: Why should you not commit the manifest of a Secret to Git?
+correct: Its values are only in base64, which anyone can decode
+wrong:
+  - Its values are encrypted, so Git cannot compare them
+  - Git changes the values and the Secret stops working
+  - The API server refuses Secrets that come from a file
+explanation:
+  en: base64 is a way to write data as text, not a protection. Whoever can read the repository, or its history, has the password.
+  pt: O base64 é uma forma de escrever dados como texto e não uma proteção. Quem puder ler o repositório, ou o seu histórico, tem a palavra-passe.
+source: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+reviewedBy: []

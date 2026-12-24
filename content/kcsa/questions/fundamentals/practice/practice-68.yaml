@@ -1,0 +1,12 @@
+topic: pod-security
+question: What can be exempt from Pod Security Admission in its configuration?
+correct: Users, runtime classes and namespaces
+wrong:
+  - Images, registries and tags
+  - Nodes, volumes and Services
+  - Labels, annotations and names of Pods
+explanation:
+  en: The administrator lists these three in the configuration of the API server. An exemption skips all the checks, so the list should be very short.
+  pt: O administrador indica estes três na configuração do API server. Uma exceção salta todas as verificações, por isso a lista deve ser muito curta.
+source: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+reviewedBy: []

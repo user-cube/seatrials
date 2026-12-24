@@ -1,0 +1,12 @@
+topic: supply-chain-and-registries
+question: In Sigstore, what is Rekor?
+correct: A public log of signatures that cannot be changed later
+wrong:
+  - A registry that stores only images without vulnerabilities
+  - A scanner that looks for passwords inside the images
+  - A controller that deletes the unsigned images of a node
+explanation:
+  en: Each signature leaves a public record with its time. Anyone can check that it exists, and the owner of a project can see if someone signed in their name.
+  pt: Cada assinatura deixa um registo público com a hora. Qualquer pessoa pode verificar que existe, e o dono de um projeto pode ver se alguém assinou em seu nome.
+source: https://docs.sigstore.dev/logging/overview/
+reviewedBy: []

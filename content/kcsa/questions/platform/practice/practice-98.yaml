@@ -1,0 +1,12 @@
+topic: observability
+question: How long does the API server keep the Kubernetes events by default?
+correct: One hour
+wrong:
+  - One day
+  - One week
+  - Until their object is deleted
+explanation:
+  en: To study what happened yesterday, something must have copied them to another system before. They do not replace the audit log.
+  pt: Para estudar o que aconteceu ontem, é preciso que algo os tenha copiado antes para outro sistema. Não substituem o registo de auditoria.
+source: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/
+reviewedBy: []

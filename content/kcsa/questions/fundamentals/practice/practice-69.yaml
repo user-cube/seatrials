@@ -1,0 +1,12 @@
+topic: pod-security
+question: "What does the label pod-security.kubernetes.io/enforce-version: v1.35 do?"
+correct: Uses the rules of the standard as they were in that version
+wrong:
+  - Accepts only nodes with that version of the kubelet
+  - Accepts only images that were built for that version
+  - Upgrades the namespace when the cluster gets that version
+explanation:
+  en: The standards can become stricter in new versions. With a fixed version, an upgrade of the cluster does not start to reject Pods by surprise.
+  pt: Os standards podem ficar mais rigorosos em versões novas. Com uma versão fixa, uma atualização do cluster não começa a rejeitar Pods de surpresa.
+source: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: cloud-and-infrastructure
+question: How can you stop most Pods from reaching the metadata service of the cloud?
+correct: With a network policy that blocks its address
+wrong:
+  - With a taint on the nodes that have a public address
+  - With a ResourceQuota in each of the namespaces
+  - With a Secret that has the password of the service
+explanation:
+  en: The service answers at a fixed address, 169.254.169.254, so an egress rule can leave it out. A Pod that an attacker controls can then not ask it for credentials.
+  pt: O serviço responde num endereço fixo, 169.254.169.254, por isso uma regra de egress pode deixá-lo de fora. Assim, um Pod controlado por um atacante não lhe pode pedir credenciais.
+source: https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/
+reviewedBy: []

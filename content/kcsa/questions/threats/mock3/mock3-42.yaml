@@ -1,0 +1,16 @@
+topic: compromised-containers-and-network
+question: An attacker copies the ServiceAccount token of a Pod to their own computer, which can reach the API server. What can they do?
+correct: Use the permissions of the Pod until the token expires
+wrong:
+  - Nothing, because a token works only inside its Pod
+  - Open a shell on the node where the Pod runs
+  - Decrypt all the traffic of the namespace
+explanation:
+  en: Whoever has the token is the Pod, for the API server. This is why the tokens are short, and why the API server should not be open to everyone.
+  pt: Para o API server, quem tem o token é o Pod. É por isso que os tokens duram pouco, e que o API server não deve estar aberto a todos.
+whyNot:
+  Nothing, because a token works only inside its Pod:
+    en: The token stops working when its Pod is deleted, but nothing checks where a request comes from.
+    pt: O token deixa de funcionar quando o seu Pod é apagado, mas nada verifica de onde vem um pedido.
+source: https://kubernetes.io/docs/concepts/security/service-accounts/
+reviewedBy: []

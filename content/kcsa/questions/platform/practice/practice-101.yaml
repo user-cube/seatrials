@@ -1,0 +1,12 @@
+topic: service-mesh-and-certificates
+question: An Ingress has a TLS certificate. By default, how does the traffic travel from the ingress controller to the Pods?
+correct: Without encryption
+wrong:
+  - With the same certificate
+  - With mutual TLS
+  - With the certificate of the kubelet
+explanation:
+  en: TLS ends at the ingress controller. To protect the rest of the way, use a service mesh, or TLS in the application too.
+  pt: O TLS termina no ingress controller. Para proteger o resto do caminho, usa uma service mesh, ou TLS também na aplicação.
+source: https://kubernetes.io/docs/concepts/services-networking/ingress/
+reviewedBy: []

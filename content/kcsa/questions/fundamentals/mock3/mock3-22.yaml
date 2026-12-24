@@ -1,0 +1,12 @@
+topic: pod-security
+question: You want to enforce Restricted in a namespace. How do you first see which running Pods would break it?
+correct: Add the label with kubectl label --dry-run=server
+wrong:
+  - Restart all the Pods and look for errors in the events
+  - Delete the namespace and create it again
+  - Run kubectl auth can-i for each Pod
+explanation:
+  en: The API server answers with a warning for each Pod that breaks the policy, and changes nothing.
+  pt: O API server responde com um aviso por cada Pod que não cumpre a política, e não muda nada.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/enforce-standards-namespace-labels/
+reviewedBy: []
