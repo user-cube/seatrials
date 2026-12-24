@@ -1,0 +1,738 @@
+{
+  "domains": [
+    {
+      "name": "Cluster Setup",
+      "weight": 15
+    },
+    {
+      "name": "Cluster Hardening",
+      "weight": 15
+    },
+    {
+      "name": "System Hardening",
+      "weight": 10
+    },
+    {
+      "name": "Minimize Microservice Vulnerabilities",
+      "weight": 20
+    },
+    {
+      "name": "Supply Chain Security",
+      "weight": 20
+    },
+    {
+      "name": "Monitoring, Logging and Runtime Security",
+      "weight": 20
+    }
+  ],
+  "tasks": [
+    {
+      "id": "block-metadata",
+      "title": "Keep the Pods away from the metadata of the cloud",
+      "domain": "Cluster Setup",
+      "topics": [
+        "node-metadata-and-endpoints",
+        "cluster-network-policies"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The Pods can not read the metadata",
+          "points": 4
+        },
+        {
+          "name": "With the policy, the other connections work",
+          "points": 3
+        },
+        {
+          "name": "The policy is for every Pod of cloud",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>In a cloud, each node can ask for its metadata at the address\n<code>169.254.169.254</code>. The answer can have the credentials of the node. The nodes\nof this lab have such a service too, and every Pod can read it:</p>\n<pre><code class=\"language-bash\">kubectl exec -n cloud deploy/web -- wget -qO- -T 2 169.254.169.254/latest/meta-data/role\n</code></pre>\n<p>Create a NetworkPolicy called <code>block-metadata</code> in the namespace <code>cloud</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>No Pod of <code>cloud</code> can connect to <code>169.254.169.254</code>, also the Pods that come later</li>\n<li>The Pods can still connect to every other address, and find Services by name</li>\n<li>Other Pods can still connect to the Pods of <code>cloud</code></li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>The Deployments <code>web</code> and <code>worker</code> are in <code>cloud</code>, and <code>api</code> is in the namespace <code>data</code></li>\n<li>Each one runs <code>nginx</code> on port 80, behind a Service with the same name</li>\n</ul>",
+      "solution": "<p>A NetworkPolicy only allows. It has no rule that blocks one address, so allow every address, and take that one out with <code>except</code>.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Create the policy</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: block-metadata\n  namespace: cloud\nspec:\n  podSelector: {}\n  policyTypes: [Egress]\n  egress:\n    - to:\n        - ipBlock:\n            cidr: 0.0.0.0/0\n            except:\n              - 169.254.169.254/32\nEOF\n</code></pre>\n<table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Why</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>podSelector: {}</code></td>\n<td>Selects every Pod of the namespace, also the new ones</td>\n</tr>\n<tr>\n<td><code>policyTypes: [Egress]</code></td>\n<td>Only the traffic that leaves the Pods</td>\n</tr>\n<tr>\n<td><code>cidr: 0.0.0.0/0</code></td>\n<td>Every address</td>\n</tr>\n<tr>\n<td><code>except</code></td>\n<td>Without this one. <code>/32</code> is one address</td>\n</tr>\n</tbody>\n</table>\n<h3>2. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl exec -n cloud deploy/web -- wget -qO- -T 2 169.254.169.254/latest/meta-data/role\nkubectl exec -n cloud deploy/web -- wget -qO- -T 2 api.data\n</code></pre>\n<p>The first one ends with <code>download timed out</code>. The second shows the page of <code>nginx</code>, so DNS works too.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Without <code>policyTypes</code>, the policy also has the type <code>Ingress</code>. With no <code>ingress</code> rules, nobody could connect to the Pods.</li>\n<li>The policies of a namespace add up. If another policy allows the address, the Pods can connect to it again.</li>\n<li><code>except</code> must be inside the range of <code>cidr</code>.</li>\n<li>The policy does not stop a Pod with <code>hostNetwork: true</code>. That Pod uses the network of the node.</li>\n<li>Most clouds can also protect the service itself, such as with a limit of hops. Use both.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/network-policies/\" target=\"_blank\" rel=\"noopener\">Network Policies</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/\" target=\"_blank\" rel=\"noopener\">Securing a Cluster</a></li>\n</ul>"
+    },
+    {
+      "id": "egress-policy",
+      "title": "Limit where an application can connect",
+      "domain": "Cluster Setup",
+      "topics": [
+        "cluster-network-policies"
+      ],
+      "minutes": 9,
+      "points": 9,
+      "checks": [
+        {
+          "name": "web can connect to api, and to nothing else",
+          "points": 5
+        },
+        {
+          "name": "The policy is only for what web sends",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>In the namespace <code>store</code>, the Deployments <code>web</code>, <code>api</code> and <code>db</code> can connect to\neverything. The Pods of <code>web</code> only need <code>api</code>.</p>\n<p>Create a NetworkPolicy called <code>web-egress</code> in <code>store</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Pods of <code>web</code> can connect to the Pods of <code>api</code>, on TCP port 80</li>\n<li>They can still find Services by name, so they can use DNS: port 53, on UDP and TCP</li>\n<li>They can not connect to anything else</li>\n<li>The policy changes nothing for the other Pods, and nothing for the traffic that <code>web</code> receives</li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>Every Deployment here runs <code>nginx</code> on port 80, behind a Service with the same name</li>\n<li>Test from inside a Pod: <code>kubectl exec -n store deploy/web -- wget -qO- -T 2 api</code></li>\n</ul>",
+      "solution": "<p>A NetworkPolicy with <code>Egress</code> limits the connections that its Pods open. As soon as one policy selects a Pod for egress, everything that no rule allows is blocked. That includes DNS.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Find the labels</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n store --show-labels\n</code></pre>\n<p>The Pods have <code>app=web</code>, <code>app=api</code> and <code>app=db</code>.</p>\n<h3>2. Create the policy</h3>\n<p>Save this as <code>web-egress.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: web-egress\n  namespace: store\nspec:\n  podSelector:\n    matchLabels:\n      app: web\n  policyTypes:\n    - Egress\n  egress:\n    - to:\n        - podSelector:\n            matchLabels:\n              app: api\n      ports:\n        - protocol: TCP\n          port: 80\n    - ports:\n        - protocol: UDP\n          port: 53\n        - protocol: TCP\n          port: 53\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f web-egress.yaml\n</code></pre>\n<p>There are two rules, each with its own <code>-</code>. The first allows port 80, only to the Pods of <code>api</code>. The second has no <code>to</code>, so it allows port 53 to every address.</p>\n<h3>3. Test it</h3>\n<pre><code class=\"language-bash\">kubectl exec -n store deploy/web -- wget -qO- -T 2 api\nkubectl exec -n store deploy/web -- wget -qO- -T 2 db\nkubectl exec -n store deploy/api -- wget -qO- -T 2 db\n</code></pre>\n<p>The first and the last one print a page. The second one ends with <code>download timed out</code>. If it says <code>bad address</code>, DNS does not work: look at the second rule.</p>\n<h3>Good to know</h3>\n<ul>\n<li>With only <code>Egress</code> in <code>policyTypes</code>, incoming traffic stays as it was. With <code>Ingress</code> there too and no <code>ingress</code> rules, nothing could connect to <code>web</code>.</li>\n<li>The answers to a connection that is allowed always pass, so <code>api</code> needs no policy.</li>\n<li>To allow DNS only to the cluster, add a <code>to</code> with a <code>namespaceSelector</code> for <code>kubernetes.io/metadata.name: kube-system</code> to the second rule.</li>\n<li><code>to</code> and <code>ports</code> in the same rule both have to match. In two rules, one of them is enough.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/network-policies/\" target=\"_blank\" rel=\"noopener\">Network Policies</a></li>\n</ul>"
+    },
+    {
+      "id": "ingress-route",
+      "title": "Publish an application with an Ingress",
+      "domain": "Cluster Setup",
+      "topics": [
+        "ingress-with-tls"
+      ],
+      "minutes": 8,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The Ingress shop has the right class and host",
+          "points": 2
+        },
+        {
+          "name": "shop.example.com sends each path to its Service",
+          "points": 4
+        },
+        {
+          "name": "HTTPS uses the certificate of shop-tls",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The namespace <code>shop</code> has the Services <code>store</code>, on port 80, and <code>admin</code>, on\nport 8080. The cluster has an Ingress controller, with the IngressClass\n<code>traefik</code>.</p>\n<ul>\n<li>Create an Ingress called <code>shop</code> in <code>shop</code>, with this class, for the host <code>shop.example.com</code></li>\n<li>Send the paths that start with <code>/admin</code> to the Service <code>admin</code>, and all others to <code>store</code></li>\n<li>Use the certificate of the Secret <code>shop-tls</code> for HTTPS</li>\n</ul>\n<p>The controller answers on the ports <code>30080</code> (HTTP) and <code>30443</code> (HTTPS) of the\nnodes, so you can test it on <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">curl -k --resolve shop.example.com:30443:127.0.0.1 https://shop.example.com:30443/\n</code></pre>",
+      "solution": "<p>An Ingress sends the hosts and paths of HTTP requests to Services. It does nothing by itself: the controller of its IngressClass does the work.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at what exists</h3>\n<pre><code class=\"language-bash\">kubectl get ingressclass\nkubectl get service,secret -n shop\n</code></pre>\n<p>Note that <code>admin</code> uses port <code>8080</code>, and <code>store</code> uses port <code>80</code>.</p>\n<h3>2. Create the Ingress</h3>\n<p>One command writes the file:</p>\n<pre><code class=\"language-bash\">kubectl create ingress shop -n shop --class=traefik \\\n  --rule='shop.example.com/admin*=admin:8080,tls=shop-tls' \\\n  --rule='shop.example.com/*=store:80,tls=shop-tls' \\\n  --dry-run=client -o yaml &gt; ingress.yaml\n</code></pre>\n<p>The <code>*</code> at the end of a path makes it a <code>Prefix</code>. Without it, the path is <code>Exact</code>, and <code>/admin/users</code> does not work.</p>\n<p>The file has this content. You can also save it as <code>ingress.yaml</code> yourself:</p>\n<pre><code class=\"language-yaml\">apiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: shop\n  namespace: shop\nspec:\n  ingressClassName: traefik\n  tls:\n    - hosts:\n        - shop.example.com\n      secretName: shop-tls\n  rules:\n    - host: shop.example.com\n      http:\n        paths:\n          - path: /admin\n            pathType: Prefix\n            backend:\n              service:\n                name: admin\n                port:\n                  number: 8080\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: store\n                port:\n                  number: 80\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f ingress.yaml\n</code></pre>\n<p>The order of the paths does not matter, because the longest path wins.</p>\n<h3>3. Check the result</h3>\n<pre><code class=\"language-bash\">kubectl describe ingress shop -n shop\ncurl -H 'Host: shop.example.com' http://localhost:30080/\ncurl -H 'Host: shop.example.com' http://localhost:30080/admin\ncurl -kv --resolve shop.example.com:30443:127.0.0.1 https://shop.example.com:30443/ 2&gt;&amp;1 | grep -E 'subject:|store'\n</code></pre>\n<p>The first <code>curl</code> prints <code>store</code>, and the second prints <code>admin</code>. The last one shows <code>CN=shop.example.com</code>, the name in the certificate, and then <code>store</code>. If you see <code>404 page not found</code> or <code>CN=TRAEFIK DEFAULT CERT</code>, the controller has not read the Ingress yet: wait a few seconds, and try again.</p>\n<p><code>ADDRESS</code> stays empty in <code>kubectl get ingress</code>, because this cluster has no load balancer.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>kubectl create ingress --help</code> has examples for rules, TLS and the default backend.</li>\n<li>The Secret of <code>tls</code> has the type <code>kubernetes.io/tls</code>, and must be in the namespace of the Ingress.</li>\n<li>Without <code>ingressClassName</code>, only an IngressClass that is marked as the default takes the Ingress. If there is none, nothing answers.</li>\n<li><code>404</code> means that no rule matches the host and the path. <code>503</code> means that the rule matches, but its Service has no Pods that are ready.</li>\n<li>The Gateway API is the newer way to do this. The Ingress API still works, but gets no new features.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/ingress/\" target=\"_blank\" rel=\"noopener\">Ingress</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/\" target=\"_blank\" rel=\"noopener\">Ingress controllers</a></li>\n</ul>"
+    },
+    {
+      "id": "kubelet-benchmark",
+      "title": "Correct a kubelet that fails the CIS Benchmark",
+      "domain": "Cluster Setup",
+      "topics": [
+        "cis-benchmarks"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The four checks of kube-bench pass",
+          "points": 4
+        },
+        {
+          "name": "The kubelet refuses requests without a credential",
+          "points": 3
+        },
+        {
+          "name": "The kubelet runs with the new configuration",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-w1</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\n</code></pre>\n<h3>Task</h3>\n<p>The kubelet of <code>lab-w1</code> answers requests from anybody. <code>kube-bench</code> is\ninstalled there, and compares the node with the CIS Benchmark:</p>\n<pre><code class=\"language-bash\">sudo kube-bench run --targets node --benchmark cis-2.0\n</code></pre>\n<p>Correct the kubelet, so that these checks pass: <code>4.1.9</code>, <code>4.2.1</code>, <code>4.2.2</code> and\n<code>4.2.4</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>kube-bench</code> shows <code>[PASS]</code> for the four checks</li>\n<li>The kubelet runs with the new configuration, and <code>lab-w1</code> is <code>Ready</code></li>\n</ul>\n<p>You can leave the other checks as they are.</p>",
+      "solution": "<p>The kubelet has its own API, on port 10250. It can show the Pods of the node and run commands in them. If it does not ask who you are, anybody who can reach the port controls the node.</p>\n<p>Run every command on <code>lab-w1</code>.</p>\n<h3>1. Read the report</h3>\n<pre><code class=\"language-bash\">sudo kube-bench run --targets node --benchmark cis-2.0 --check 4.1.9,4.2.1,4.2.2,4.2.4\n</code></pre>\n<p>Below the list, <code>Remediations</code> says how to correct each check. All four are about one file, <code>/var/lib/kubelet/config.yaml</code>:</p>\n<table>\n<thead>\n<tr>\n<th>Check</th>\n<th>Now</th>\n<th>It must be</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>4.1.9</code></td>\n<td>Everybody can read the file</td>\n<td>Only <code>root</code> can read it: <code>600</code></td>\n</tr>\n<tr>\n<td><code>4.2.1</code></td>\n<td><code>anonymous</code> has <code>enabled: true</code></td>\n<td><code>enabled: false</code></td>\n</tr>\n<tr>\n<td><code>4.2.2</code></td>\n<td><code>authorization</code> has <code>mode: AlwaysAllow</code></td>\n<td><code>mode: Webhook</code></td>\n</tr>\n<tr>\n<td><code>4.2.4</code></td>\n<td><code>readOnlyPort: 10255</code></td>\n<td><code>0</code>, or no such line</td>\n</tr>\n</tbody>\n</table>\n<h3>2. Change the configuration</h3>\n<pre><code class=\"language-bash\">sudo vi /var/lib/kubelet/config.yaml\n</code></pre>\n<p>Change these fields, and delete the line with <code>readOnlyPort</code>:</p>\n<pre><code class=\"language-yaml\">authentication:\n  anonymous:\n    enabled: false\nauthorization:\n  mode: Webhook\n</code></pre>\n<p>Or do the same without an editor:</p>\n<pre><code class=\"language-bash\">sudo sed -i '/^  anonymous:/{n;s/true/false/}; s/^  mode: AlwaysAllow/  mode: Webhook/; /^readOnlyPort:/d' /var/lib/kubelet/config.yaml\n</code></pre>\n<p>Then correct the permissions of the file, and restart the kubelet:</p>\n<pre><code class=\"language-bash\">sudo chmod 600 /var/lib/kubelet/config.yaml\nsudo systemctl restart kubelet\n</code></pre>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">sudo kube-bench run --targets node --benchmark cis-2.0 --check 4.1.9,4.2.1,4.2.2,4.2.4\ncurl -k https://localhost:10250/pods\n</code></pre>\n<p>The four checks show <code>[PASS]</code>, and the kubelet says <code>Unauthorized</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>With <code>Webhook</code>, the kubelet asks the API server if a request is allowed.</li>\n<li>If the kubelet does not start, the reason is in <code>sudo journalctl -u kubelet -e</code>.</li>\n<li>For the control plane, use <code>--targets master</code> on <code>lab-cp</code>. Most of its corrections are flags in <code>/etc/kubernetes/manifests/</code>.</li>\n<li><code>[WARN]</code> is not a failure: a person has to look at that check.</li>\n<li>The option <code>--benchmark</code> is here because this version of kube-bench does not know Kubernetes 1.37 yet. With it, you can ignore the warning about the version.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/\" target=\"_blank\" rel=\"noopener\">Kubelet authentication and authorization</a></li>\n<li><a href=\"https://github.com/aquasecurity/kube-bench\" target=\"_blank\" rel=\"noopener\">kube-bench</a></li>\n</ul>"
+    },
+    {
+      "id": "network-policy",
+      "title": "Let only the right Pods reach a database",
+      "domain": "Cluster Setup",
+      "topics": [
+        "cluster-network-policies"
+      ],
+      "minutes": 10,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The Pods of api reach db, and the Pods of web do not",
+          "points": 5
+        },
+        {
+          "name": "The namespace monitoring reaches db, and other namespaces do not",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>In the namespace <code>shop</code>, the NetworkPolicy <code>default-deny</code> blocks all\nincoming traffic. Now the Deployment <code>api</code> can not reach the database <code>db</code>\neither.</p>\n<p>Create a NetworkPolicy called <code>db-access</code> in <code>shop</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Pods of <code>db</code> accept traffic on TCP port 80 from the Pods of <code>api</code></li>\n<li>They also accept it from every Pod in the namespace <code>monitoring</code></li>\n<li>The Pods of <code>web</code> in <code>shop</code>, and Pods in any other namespace, still can not reach <code>db</code></li>\n<li>Do not change or delete <code>default-deny</code>, and do not change the Deployments</li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>Every Deployment here runs <code>nginx</code> on port 80, behind a Service with the same name</li>\n<li>Test from inside a Pod: <code>kubectl exec -n shop deploy/api -- wget -qO- -T 2 db</code></li>\n</ul>",
+      "solution": "<p><code>default-deny</code> chooses every Pod in <code>shop</code> and allows no incoming traffic. Policies only allow, and they add up, so a second policy can open a way to <code>db</code> without touching the first one.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at what is there</h3>\n<pre><code class=\"language-bash\">kubectl get networkpolicy -n shop\nkubectl get pods -n shop --show-labels\nkubectl get namespace monitoring --show-labels\n</code></pre>\n<p>The Pods have the label <code>app</code> with the name of their Deployment. Every namespace has the label <code>kubernetes.io/metadata.name</code> with its own name.</p>\n<h3>2. Write the policy</h3>\n<p>Save this as <code>db-access.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: db-access\n  namespace: shop\nspec:\n  podSelector:\n    matchLabels:\n      app: db\n  policyTypes: [Ingress]\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: api\n        - namespaceSelector:\n            matchLabels:\n              kubernetes.io/metadata.name: monitoring\n      ports:\n        - protocol: TCP\n          port: 80\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f db-access.yaml\n</code></pre>\n<p>The two items under <code>from</code> each start with <code>-</code>, so either one is enough. A <code>podSelector</code> and a <code>namespaceSelector</code> in the <strong>same</strong> item must both match: that would allow only Pods with <code>app: api</code> inside <code>monitoring</code>.</p>\n<p>A <code>podSelector</code> alone in <code>from</code> means Pods in the namespace of the policy, here <code>shop</code>.</p>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl exec -n shop deploy/api -- wget -qO- -T 2 db\nkubectl exec -n monitoring deploy/probe -- wget -qO- -T 2 db.shop\nkubectl exec -n shop deploy/web -- wget -qO- -T 2 db\nkubectl exec -n other deploy/probe -- wget -qO- -T 2 db.shop\n</code></pre>\n<p>The first two show the nginx page. The last two end with <code>download timed out</code>.</p>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/network-policies/\" target=\"_blank\" rel=\"noopener\">Network Policies</a></li>\n</ul>"
+    },
+    {
+      "id": "verify-binaries",
+      "title": "Find the binary that somebody changed",
+      "domain": "Cluster Setup",
+      "topics": [
+        "platform-binaries"
+      ],
+      "minutes": 5,
+      "points": 10,
+      "checks": [
+        {
+          "name": "changed.txt has the right name",
+          "points": 5
+        },
+        {
+          "name": "Only the two original binaries are left",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The folder <code>/opt/tools</code> has the binaries <code>kubeadm</code>, <code>kubectl</code> and <code>kubelet</code>,\nfrom a colleague. They are for the version of Kubernetes in\n<code>/opt/tools/VERSION</code>. One of them is not the original.</p>\n<p>Kubernetes publishes the SHA-256 checksum of each binary at this address, where\n<code>ARCH</code> is <code>arm64</code> or <code>amd64</code>, as <code>dpkg --print-architecture</code> says:</p>\n<pre><code>https://dl.k8s.io/release/VERSION/bin/linux/ARCH/NAME.sha256\n</code></pre>\n<h3>Requirements</h3>\n<ul>\n<li>The file <code>/opt/tools/changed.txt</code> has the name of the binary that is not the original, such as <code>kubectl</code></li>\n<li>You deleted that binary, and the other two are still in the folder</li>\n<li>Do not run a binary before you know that it is the original</li>\n</ul>",
+      "solution": "<p>A checksum changes completely when one byte of a file changes. Compare the checksum of your file with the one that the project publishes, and you know if it is the same file.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Compare the three checksums</h3>\n<pre><code class=\"language-bash\">cd /opt/tools\nurl=https://dl.k8s.io/release/$(cat VERSION)/bin/linux/$(dpkg --print-architecture)\nfor b in kubeadm kubectl kubelet; do echo &quot;$(curl -sL $url/$b.sha256)  $b&quot;; done | sha256sum -c\n</code></pre>\n<p>Two lines say <code>OK</code>, and one says <code>FAILED</code>. The published file has only the checksum, so <code>echo</code> adds the name. <code>sha256sum -c</code> needs both, with two spaces between them.</p>\n<p>You can also do it one by one, and compare the two lines:</p>\n<pre><code class=\"language-bash\">curl -L $url/kubectl.sha256; echo\nsha256sum kubectl\n</code></pre>\n<h3>2. Write the name, and delete the file</h3>\n<p>Put the name with <code>FAILED</code> in the place of <code>NAME</code>:</p>\n<pre><code class=\"language-bash\">echo NAME | sudo tee changed.txt\nsudo rm NAME\n</code></pre>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">ls /opt/tools\ncat /opt/tools/changed.txt\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>Do not run the binary to see its version. It can show the right version and still do something else.</li>\n<li>Get the checksum from the project, not from the place that gave you the file. Who changed the file can also change the checksum next to it.</li>\n<li><code>sha512sum</code> works in the same way. Some projects publish that checksum.</li>\n<li>A checksum says that the file is the same. A signature also says who published it. Kubernetes signs its binaries, and <code>cosign verify-blob</code> checks them.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/\" target=\"_blank\" rel=\"noopener\">Install kubectl and validate the binary</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/\" target=\"_blank\" rel=\"noopener\">Verify Signed Kubernetes Artifacts</a></li>\n</ul>"
+    },
+    {
+      "id": "api-access",
+      "title": "Close the API server to strangers",
+      "domain": "Cluster Hardening",
+      "topics": [
+        "api-access",
+        "role-based-access-control"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The API server refuses strangers, and its health check answers",
+          "points": 4
+        },
+        {
+          "name": "No binding is for strangers, and agent can read the cluster",
+          "points": 3
+        },
+        {
+          "name": "NodeRestriction works",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Anybody can read this cluster without a credential:</p>\n<pre><code class=\"language-bash\">curl -k https://lab-cp:6443/api/v1/pods\n</code></pre>\n<p>The API server also runs without the admission plugin <code>NodeRestriction</code>, so a\nnode can give itself any label.</p>\n<p>Correct both.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The API server refuses a request without a credential with <code>403</code></li>\n<li>The ServiceAccount <code>agent</code> in the namespace <code>monitoring</code> can still read the cluster</li>\n<li>The health check <code>https://lab-cp:6443/livez</code> still answers without a credential, since the kubelet uses it</li>\n<li>The API server runs with <code>NodeRestriction</code></li>\n</ul>",
+      "solution": "<p>A request without a credential is not refused at once. It gets the user <code>system:anonymous</code> and the group <code>system:unauthenticated</code>. What it can do depends on the bindings, as for everybody else.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Find the binding</h3>\n<pre><code class=\"language-bash\">kubectl get clusterrolebindings,rolebindings -A -o wide | grep -E 'system:(anonymous|unauthenticated)'\n</code></pre>\n<p>There are three:</p>\n<ul>\n<li><code>system:public-info-viewer</code> comes with Kubernetes. It allows <code>/livez</code>, <code>/readyz</code> and <code>/version</code></li>\n<li><code>kubeadm:bootstrap-signer-clusterinfo</code> is from kubeadm, for the nodes that join</li>\n<li><code>monitoring</code> gives <code>view</code> to the ServiceAccount <code>agent</code>, and also to <code>system:unauthenticated</code>. This is the problem</li>\n</ul>\n<h3>2. Take the group out</h3>\n<pre><code class=\"language-bash\">kubectl edit clusterrolebinding monitoring\n</code></pre>\n<p>In <code>subjects</code>, delete the three lines of the group, and keep the ServiceAccount:</p>\n<pre><code class=\"language-yaml\">- apiGroup: rbac.authorization.k8s.io\n  kind: Group\n  name: system:unauthenticated\n</code></pre>\n<p>Or create the binding again, only with the ServiceAccount:</p>\n<pre><code class=\"language-bash\">kubectl delete clusterrolebinding monitoring\nkubectl create clusterrolebinding monitoring --clusterrole=view --serviceaccount=monitoring:agent\n</code></pre>\n<h3>3. Turn on NodeRestriction</h3>\n<p>First make a copy, outside the folder of the manifests:</p>\n<pre><code class=\"language-bash\">sudo cp /etc/kubernetes/manifests/kube-apiserver.yaml /root/\nsudo vi /etc/kubernetes/manifests/kube-apiserver.yaml\n</code></pre>\n<p>Add <code>NodeRestriction</code> to the flag that is already there:</p>\n<pre><code class=\"language-yaml\">    - --enable-admission-plugins=NamespaceLifecycle,NodeRestriction\n</code></pre>\n<p>Or without an editor:</p>\n<pre><code class=\"language-bash\">sudo sed -i 's/--enable-admission-plugins=.*/--enable-admission-plugins=NamespaceLifecycle,NodeRestriction/' /etc/kubernetes/manifests/kube-apiserver.yaml\n</code></pre>\n<p>The kubelet starts the API server again. For up to a minute, <code>kubectl</code> says <code>connection refused</code>.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">curl -k https://lab-cp:6443/api/v1/pods\ncurl -k https://lab-cp:6443/livez\nkubectl auth can-i list pods -A --as=system:serviceaccount:monitoring:agent\nkubectl label node lab-w1 node-restriction.kubernetes.io/test=yes --dry-run=server --as=system:node:lab-w1 --as-group=system:nodes\n</code></pre>\n<p>The first answers <code>403</code>, the second <code>ok</code> and the third <code>yes</code>. The last one ends with <code>is not allowed to modify labels</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>401</code> means that the API server does not know who you are. <code>403</code> means that it knows, and says no. An anonymous request has a user, so it gets <code>403</code>.</li>\n<li><code>--anonymous-auth=false</code> refuses every anonymous request, also the health checks of the kubelet. It then stops the API server again and again.</li>\n<li>If the API server does not start, look for the reason with <code>sudo crictl ps -a</code> and <code>sudo crictl logs &lt;container&gt;</code>.</li>\n<li>With <code>NodeRestriction</code>, a kubelet can change only its own node and the Pods that run there. Labels with <code>node-restriction.kubernetes.io/</code> are only for administrators.</li>\n<li><code>--authorization-mode</code> must never have <code>AlwaysAllow</code>. kubeadm uses <code>Node,RBAC</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/security/controlling-access/\" target=\"_blank\" rel=\"noopener\">Controlling Access to the Kubernetes API</a></li>\n<li><a href=\"https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#noderestriction\" target=\"_blank\" rel=\"noopener\">Admission Controllers: NodeRestriction</a></li>\n</ul>"
+    },
+    {
+      "id": "app-identity",
+      "title": "Give an application the right ServiceAccount",
+      "domain": "Cluster Hardening",
+      "topics": [
+        "service-account-permissions"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "inventory runs, and shows the Services",
+          "points": 4
+        },
+        {
+          "name": "Its ServiceAccount can read the Services, and nothing more",
+          "points": 4
+        },
+        {
+          "name": "The permissions are the same, and inventory uses one of the accounts",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Deployment <code>inventory</code> in the namespace <code>tools</code> follows the list of the\nServices of its namespace. The cluster refuses its requests, so its Pod stops\nagain and again.</p>\n<p>One of the ServiceAccounts that already exist in <code>tools</code> has the permissions it\nneeds, and no others. Find it, and use it.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>inventory</code> has 1 Pod ready, and its log shows the Services of <code>tools</code></li>\n<li>It uses the ServiceAccount that can read the Services of <code>tools</code>, and nothing more</li>\n<li>Do not create or change a ServiceAccount, a Role or a RoleBinding</li>\n</ul>",
+      "solution": "<p>Every Pod talks to the cluster as a ServiceAccount. If you do not choose one, it is <code>default</code>, and it has no permissions. RoleBindings connect the accounts to Roles, and the Roles say what they can do.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See the error</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n tools\nkubectl logs -n tools deploy/inventory\n</code></pre>\n<p>The log says:</p>\n<pre><code>services is forbidden: User &quot;system:serviceaccount:tools:default&quot; cannot list resource &quot;services&quot; ... in the namespace &quot;tools&quot;\n</code></pre>\n<p>It has the account, <code>default</code>, and what it can not do.</p>\n<h3>2. Find the right account</h3>\n<pre><code class=\"language-bash\">kubectl get rolebindings -n tools -o wide\nkubectl describe roles -n tools\n</code></pre>\n<p>The first command shows which Role each account has. The second shows what the Roles allow:</p>\n<ul>\n<li><code>watcher</code> is for Pods, not for Services</li>\n<li><code>keeper</code> can do everything with Services and Pods, also delete them</li>\n<li><code>reader</code> can only read Services</li>\n</ul>\n<p>Use the ServiceAccount of the RoleBinding with <code>reader</code>. Which one it is changes each time you start the task. You can also ask the cluster about one account:</p>\n<pre><code class=\"language-bash\">kubectl auth can-i --list -n tools --as=system:serviceaccount:tools:robot-1\n</code></pre>\n<h3>3. Use it</h3>\n<p>Put its number in the place of <code>N</code>:</p>\n<pre><code class=\"language-bash\">kubectl set serviceaccount deployment inventory robot-N -n tools\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl rollout status deployment/inventory -n tools\nkubectl logs -n tools deploy/inventory\n</code></pre>\n<p>The log shows the Services <code>stock</code> and <code>store</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>In the file of a Pod, the field is <code>serviceAccountName</code>. In a Deployment, it is in <code>spec.template.spec</code>.</li>\n<li>You can not change the ServiceAccount of a Pod that runs. The Deployment makes new Pods.</li>\n<li><code>Unauthorized</code> means that the cluster does not know who asks. <code>Forbidden</code> means that it knows, and says no.</li>\n<li>An application that never talks to the cluster does not need the token of its account: set <code>automountServiceAccountToken: false</code>.</li>\n<li>Kubernetes adds up all the permissions of an account. There is no rule that takes one away.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/\" target=\"_blank\" rel=\"noopener\">Configure Service Accounts for Pods</a></li>\n<li><a href=\"https://kubernetes.io/docs/reference/access-authn-authz/rbac/\" target=\"_blank\" rel=\"noopener\">Using RBAC Authorization</a></li>\n</ul>"
+    },
+    {
+      "id": "cluster-upgrade",
+      "title": "Upgrade a cluster with kubeadm",
+      "domain": "Cluster Hardening",
+      "topics": [
+        "cluster-upgrades"
+      ],
+      "minutes": 25,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The control plane components run version 1.38",
+          "points": 4
+        },
+        {
+          "name": "lab-cp runs version 1.38 and accepts Pods",
+          "points": 2
+        },
+        {
+          "name": "lab-w1 runs version 1.38 and accepts Pods",
+          "points": 2
+        },
+        {
+          "name": "The Deployment web runs on the upgraded cluster",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Nodes</h3>\n<p>Work on both nodes. <code>kubectl</code> works on <code>lab-cp</code>, also as <code>k</code>:</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<p>You also need a shell on the worker. You can use <code>sudo</code> without a password:</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\n</code></pre>\n<h3>Task</h3>\n<p>The cluster runs Kubernetes 1.37. Upgrade it to <strong>1.38</strong> with <code>kubeadm</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The control plane components run version <strong>1.38</strong> (any patch version)</li>\n<li><code>kubelet</code> runs version <strong>1.38</strong> on <code>lab-cp</code> and on <code>lab-w1</code></li>\n<li>Drain each node before you upgrade its <code>kubelet</code></li>\n<li>At the end, both nodes are <code>Ready</code> and accept new Pods</li>\n<li>The Deployment <code>web</code> in the namespace <code>shop</code> has 2 Pods ready</li>\n</ul>\n<h3>Good to know</h3>\n<p>The nodes get their packages from the repository for 1.37, and each minor\nversion has its own repository. The file is\n<code>/etc/apt/sources.list.d/kubernetes.list</code>.</p>",
+      "solution": "<p>The order matters: first the control plane, then the workers. Upgrade one minor version at a time.</p>\n<p>Each block of commands says on which node to run it.</p>\n<h3>1. Upgrade kubeadm on both nodes</h3>\n<p>The file of the package repository has the minor version in its address, so change it first. On <code>lab-cp</code>, and then again on <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">sudo sed -i 's#/v1.37/#/v1.38/#' /etc/apt/sources.list.d/kubernetes.list\nsudo apt-get update\nsudo apt-mark unhold kubeadm\nsudo apt-get install -y kubeadm\nsudo apt-mark hold kubeadm\nkubeadm version -o short\n</code></pre>\n<h3>2. Upgrade the control plane</h3>\n<p>On <code>lab-cp</code>, look at the plan, and apply the version of <code>kubeadm</code>:</p>\n<pre><code class=\"language-bash\">sudo kubeadm upgrade plan\nsudo kubeadm upgrade apply $(kubeadm version -o short)\n</code></pre>\n<p>This upgrades the control plane components, CoreDNS and kube-proxy. <code>kubectl get nodes</code> still shows 1.37, because it shows the version of the kubelet.</p>\n<h3>3. Upgrade the kubelet of lab-cp</h3>\n<p>On <code>lab-cp</code>, drain the node, and upgrade the packages:</p>\n<pre><code class=\"language-bash\">kubectl drain lab-cp --ignore-daemonsets --delete-emptydir-data\nsudo apt-mark unhold kubelet kubectl\nsudo apt-get install -y kubelet kubectl\nsudo apt-mark hold kubelet kubectl\nsudo systemctl daemon-reload\nsudo systemctl restart kubelet\n</code></pre>\n<p>The new kubelet restarts the control plane Pods, so <code>kubectl</code> can fail for up to 1 minute. Try again until it answers:</p>\n<pre><code class=\"language-bash\">kubectl uncordon lab-cp\n</code></pre>\n<p>Now <code>kubectl get nodes</code> shows 1.38 for <code>lab-cp</code>, and 1.37 for <code>lab-w1</code>.</p>\n<h3>4. Upgrade the kubelet of lab-w1</h3>\n<p>On <code>lab-w1</code>, upgrade the configuration of the kubelet. Workers use <code>upgrade node</code>, not <code>upgrade apply</code>. This does not upgrade the kubelet itself:</p>\n<pre><code class=\"language-bash\">sudo kubeadm upgrade node\n</code></pre>\n<p>On <code>lab-cp</code>, drain the worker:</p>\n<pre><code class=\"language-bash\">kubectl drain lab-w1 --ignore-daemonsets --delete-emptydir-data\n</code></pre>\n<p>On <code>lab-w1</code>, upgrade the packages, and restart the kubelet:</p>\n<pre><code class=\"language-bash\">sudo apt-mark unhold kubelet kubectl\nsudo apt-get install -y kubelet kubectl\nsudo apt-mark hold kubelet kubectl\nsudo systemctl daemon-reload\nsudo systemctl restart kubelet\n</code></pre>\n<p>On <code>lab-cp</code>, let the worker accept Pods again:</p>\n<pre><code class=\"language-bash\">kubectl uncordon lab-w1\n</code></pre>\n<p>In this lab the Pods of <code>web</code> stay <code>Pending</code> while <code>lab-w1</code> is drained, because there is no other worker.</p>\n<h3>5. Confirm</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">kubectl get nodes\nkubectl get pods -A\n</code></pre>\n<p>Both nodes show <code>Ready</code> and 1.38. If not:</p>\n<ul>\n<li><code>Ready,SchedulingDisabled</code> means that <code>uncordon</code> is missing for this node.</li>\n<li>1.37 means that the kubelet of this node was not upgraded, or not restarted. <code>kubelet --version</code> on the node shows the installed version.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/\" target=\"_blank\" rel=\"noopener\">Upgrading kubeadm clusters</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes/\" target=\"_blank\" rel=\"noopener\">Upgrading Linux nodes</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/change-package-repository/\" target=\"_blank\" rel=\"noopener\">Changing the Kubernetes package repository</a></li>\n</ul>"
+    },
+    {
+      "id": "no-token",
+      "title": "Do not give a token to Pods that do not need it",
+      "domain": "Cluster Hardening",
+      "topics": [
+        "service-account-permissions"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Only the Pod of reporter has a token",
+          "points": 5
+        },
+        {
+          "name": "A new Pod gets no token",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Every Pod of the namespace <code>front</code> gets a token of its ServiceAccount, so it\ncan talk to the API server. Only the Deployment <code>reporter</code> needs that. The\nDeployments <code>web</code> and <code>cache</code> use the ServiceAccount <code>default</code>, and they never\ntalk to the API server.</p>\n<p>Change the namespace, so that only <code>reporter</code> gets a token.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Pods of <code>web</code> and <code>cache</code> run without a token</li>\n<li>A new Pod in <code>front</code> that uses the ServiceAccount <code>default</code> gets no token either</li>\n<li><code>reporter</code> still works, with its own ServiceAccount</li>\n</ul>",
+      "solution": "<p>Kubernetes puts the token of the ServiceAccount in every container. Who gets into the container can use it to talk to the API server. <code>automountServiceAccountToken: false</code> stops that. The field is in two places: in the ServiceAccount, for all its Pods, and in the Pod, which is stronger.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See what is there</h3>\n<pre><code class=\"language-bash\">kubectl get deployments -n front -o custom-columns='NAME:.metadata.name,ACCOUNT:.spec.template.spec.serviceAccountName,TOKEN:.spec.template.spec.automountServiceAccountToken'\n</code></pre>\n<p><code>web</code> and <code>cache</code> use <code>default</code>. <code>cache</code> also has <code>true</code> in its Pods, so a change in the ServiceAccount does nothing for it.</p>\n<h3>2. Change the ServiceAccount</h3>\n<pre><code class=\"language-bash\">kubectl patch serviceaccount default -n front -p '{&quot;automountServiceAccountToken&quot;: false}'\n</code></pre>\n<p>This is for the new Pods that use <code>default</code>. <code>reporter</code> has its own ServiceAccount, so nothing changes there.</p>\n<h3>3. Change cache</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment cache -n front\n</code></pre>\n<p>In <code>spec.template.spec</code>, change <code>automountServiceAccountToken</code> to <code>false</code>, or delete the line. The same with one command:</p>\n<pre><code class=\"language-bash\">kubectl patch deployment cache -n front -p '{&quot;spec&quot;: {&quot;template&quot;: {&quot;spec&quot;: {&quot;automountServiceAccountToken&quot;: false}}}}'\n</code></pre>\n<p>The Deployment makes a new Pod.</p>\n<h3>4. Make a new Pod for web</h3>\n<p>The Pod that runs still has the token, because Kubernetes only decides this when it creates the Pod:</p>\n<pre><code class=\"language-bash\">kubectl rollout restart deployment web -n front\nkubectl rollout status deployment web -n front\nkubectl rollout status deployment cache -n front\n</code></pre>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n front -o custom-columns='NAME:.metadata.name,VOLUMES:.spec.volumes[*].name'\n</code></pre>\n<p>Only the Pod of <code>reporter</code> has a volume that starts with <code>kube-api-access</code>. That volume has the token. An old Pod can stay in the list for some seconds, until it ends.</p>\n<h3>Good to know</h3>\n<ul>\n<li>In the ServiceAccount, the field is at the top level, next to <code>metadata</code>. In a Pod, it is in <code>spec</code>.</li>\n<li>The token of a Pod expires, and the kubelet renews it. It stops working when the Pod is deleted.</li>\n<li>Give each application its own ServiceAccount. Then a permission for one is not a permission for all.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/\" target=\"_blank\" rel=\"noopener\">Configure Service Accounts for Pods</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/security/service-accounts/\" target=\"_blank\" rel=\"noopener\">Service Accounts</a></li>\n</ul>"
+    },
+    {
+      "id": "reduce-permissions",
+      "title": "Take away the permissions that nobody needs",
+      "domain": "Cluster Hardening",
+      "topics": [
+        "role-based-access-control",
+        "service-account-permissions"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "In shop, deployer can only do its work",
+          "points": 5
+        },
+        {
+          "name": "Outside shop, deployer can do nothing",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The ServiceAccount <code>deployer</code> in the namespace <code>ci</code> only updates the images of\nthe Deployments in the namespace <code>shop</code>. But it can do anything in the\ncluster, and it gets its permissions in more than one place.</p>\n<p>Give it only what it needs.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>deployer</code> can <code>get</code>, <code>list</code> and <code>patch</code> the Deployments of <code>shop</code></li>\n<li>It can do nothing else in <code>shop</code>, and nothing in the other namespaces or in the cluster</li>\n<li>The Roles that come with Kubernetes, such as <code>cluster-admin</code> and <code>edit</code>, stay the same</li>\n</ul>\n<p>You can change or delete everything else that gives permissions to <code>deployer</code>.\nNothing else uses it.</p>",
+      "solution": "<p>Kubernetes adds up all the permissions of an account, and no rule takes one away. So find every binding that gives something to the account, not only the first one.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See what the account can do</h3>\n<pre><code class=\"language-bash\">kubectl auth can-i --list -n shop --as=system:serviceaccount:ci:deployer\n</code></pre>\n<p>The line <code>*.*</code> with the verb <code>[*]</code> means everything.</p>\n<h3>2. Find the bindings</h3>\n<p>A ServiceAccount is also in groups, so look for its name and for its namespace:</p>\n<pre><code class=\"language-bash\">kubectl get clusterrolebindings,rolebindings -A -o wide | grep -w ci\n</code></pre>\n<p>There are two:</p>\n<ul>\n<li>The ClusterRoleBinding <code>pipelines</code> gives <code>cluster-admin</code> to <code>ci/deployer</code></li>\n<li>The RoleBinding <code>team</code> in <code>shop</code> gives <code>edit</code> to the group <code>system:serviceaccounts:ci</code>, which has every ServiceAccount of <code>ci</code></li>\n</ul>\n<h3>3. Give the account what it needs</h3>\n<pre><code class=\"language-bash\">kubectl create role deployer -n shop --verb=get,list,patch --resource=deployments.apps\nkubectl create rolebinding deployer -n shop --role=deployer --serviceaccount=ci:deployer\n</code></pre>\n<h3>4. Delete the two bindings</h3>\n<pre><code class=\"language-bash\">kubectl delete clusterrolebinding pipelines\nkubectl delete rolebinding team -n shop\n</code></pre>\n<p>Delete only the bindings. The ClusterRoles <code>cluster-admin</code> and <code>edit</code> come with Kubernetes, and others use them.</p>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl auth can-i --list -n shop --as=system:serviceaccount:ci:deployer\nkubectl auth can-i delete deployments -n shop --as=system:serviceaccount:ci:deployer\nkubectl auth can-i get secrets -n kube-system --as=system:serviceaccount:ci:deployer\n</code></pre>\n<p>The list has <code>deployments.apps</code> with <code>[get list patch]</code>. Its other lines are for every account, such as <code>/healthz</code>. The two questions answer <code>no</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Every ServiceAccount is in the groups <code>system:serviceaccounts</code>, <code>system:serviceaccounts:&lt;namespace&gt;</code> and <code>system:authenticated</code>.</li>\n<li>You can not change the <code>roleRef</code> of a binding. Delete the binding, and create it again.</li>\n<li>Some permissions give more than they seem. Who can create Pods in a namespace can use its Secrets and its ServiceAccounts. The verbs <code>escalate</code>, <code>bind</code> and <code>impersonate</code> are dangerous too.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/reference/access-authn-authz/rbac/\" target=\"_blank\" rel=\"noopener\">Using RBAC Authorization</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/security/rbac-good-practices/\" target=\"_blank\" rel=\"noopener\">RBAC Good Practices</a></li>\n</ul>"
+    },
+    {
+      "id": "service-account-access",
+      "title": "Give a ServiceAccount access to Deployments",
+      "domain": "Cluster Hardening",
+      "topics": [
+        "role-based-access-control",
+        "service-account-permissions"
+      ],
+      "minutes": 6,
+      "points": 7,
+      "checks": [
+        {
+          "name": "The ServiceAccount deployer exists in ci",
+          "points": 1
+        },
+        {
+          "name": "It can read and update the Deployments in apps",
+          "points": 3
+        },
+        {
+          "name": "It has no other permission",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>A pipeline in the namespace <code>ci</code> has to update the Deployments of the\nnamespace <code>apps</code>.</p>\n<ul>\n<li>Create the ServiceAccount <code>deployer</code> in the namespace <code>ci</code></li>\n<li>In the namespace <code>apps</code>, allow it to <code>get</code>, <code>list</code>, <code>watch</code>, <code>update</code> and <code>patch</code> Deployments</li>\n<li>Give it no other permission, and none in other namespaces</li>\n</ul>",
+      "solution": "<p>The access is for one namespace, so use a Role and a RoleBinding. Both go in <code>apps</code>, where the Deployments are. The ServiceAccount stays in <code>ci</code>.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Create the ServiceAccount</h3>\n<pre><code class=\"language-bash\">kubectl create serviceaccount deployer -n ci\n</code></pre>\n<h3>2. Create the Role</h3>\n<pre><code class=\"language-bash\">kubectl create role deployer -n apps --verb=get,list,watch,update,patch --resource=deployments.apps\n</code></pre>\n<h3>3. Bind the Role to the ServiceAccount</h3>\n<p><code>--serviceaccount</code> takes the namespace and the name:</p>\n<pre><code class=\"language-bash\">kubectl create rolebinding deployer -n apps --role=deployer --serviceaccount=ci:deployer\n</code></pre>\n<h3>4. Test it</h3>\n<pre><code class=\"language-bash\">kubectl auth can-i patch deployments -n apps --as=system:serviceaccount:ci:deployer\nkubectl auth can-i delete deployments -n apps --as=system:serviceaccount:ci:deployer\nkubectl auth can-i --list -n apps --as=system:serviceaccount:ci:deployer\n</code></pre>\n<p>The first answer is <code>yes</code> and the second is <code>no</code>.</p>\n<h3>Good to know</h3>\n<table>\n<thead>\n<tr>\n<th>Binding</th>\n<th>Role</th>\n<th>Where the access applies</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>RoleBinding</td>\n<td>Role</td>\n<td>The namespace of both</td>\n</tr>\n<tr>\n<td>RoleBinding</td>\n<td>ClusterRole</td>\n<td>Only the namespace of the RoleBinding</td>\n</tr>\n<tr>\n<td>ClusterRoleBinding</td>\n<td>ClusterRole</td>\n<td>Every namespace</td>\n</tr>\n</tbody>\n</table>"
+    },
+    {
+      "id": "apparmor-profile",
+      "title": "Limit a container with AppArmor",
+      "domain": "System Hardening",
+      "topics": [
+        "kernel-hardening"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The kernel of lab-w1 has the profile",
+          "points": 3
+        },
+        {
+          "name": "The container runs with the profile",
+          "points": 4
+        },
+        {
+          "name": "viewer is ready, and can not write",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Nodes</h3>\n<p>Work on <code>lab-w1</code>, and on <code>lab-cp</code> for <code>kubectl</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\nseatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The file <code>/etc/apparmor.d/deny-writes</code> on <code>lab-w1</code> has an AppArmor profile. A\ncontainer with this profile can not write files. Nothing uses it yet.</p>\n<p>Use the profile for the Deployment <code>viewer</code> in the namespace <code>apps</code>. Its Pod\nruns on <code>lab-w1</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The kernel of <code>lab-w1</code> has the profile, in <code>enforce</code> mode</li>\n<li>The container of <code>viewer</code> runs with the profile, and can not write in <code>/tmp</code></li>\n<li><code>viewer</code> has 1 Pod ready, with the same image and command</li>\n<li>Do not change the file of the profile</li>\n</ul>",
+      "solution": "<p>AppArmor is in the kernel of the node. It limits what a process can do, even when the process is <code>root</code>. The profile must be in the kernel of the node where the Pod runs.</p>\n<h3>1. Find the name of the profile</h3>\n<p>On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">cat /etc/apparmor.d/deny-writes\n</code></pre>\n<p>The line <code>profile container-read-only</code> has the name. It is not the name of the file.</p>\n<h3>2. Load it</h3>\n<p>On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">sudo apparmor_parser -r /etc/apparmor.d/deny-writes\nsudo aa-status | grep container-read-only\n</code></pre>\n<p>The second command shows the name, so the kernel has the profile.</p>\n<h3>3. Use it in the Deployment</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">kubectl edit deployment viewer -n apps\n</code></pre>\n<p>In <code>spec.template.spec</code>, change <code>securityContext: {}</code> to:</p>\n<pre><code class=\"language-yaml\">      securityContext:\n        appArmorProfile:\n          type: Localhost\n          localhostProfile: container-read-only\n</code></pre>\n<p>The same with one command:</p>\n<pre><code class=\"language-bash\">kubectl patch deployment viewer -n apps -p '{&quot;spec&quot;: {&quot;template&quot;: {&quot;spec&quot;: {&quot;securityContext&quot;: {&quot;appArmorProfile&quot;: {&quot;type&quot;: &quot;Localhost&quot;, &quot;localhostProfile&quot;: &quot;container-read-only&quot;}}}}}}'\n</code></pre>\n<h3>4. Confirm</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">kubectl rollout status deployment viewer -n apps\nkubectl exec -n apps deploy/viewer -- cat /proc/1/attr/current\nkubectl exec -n apps deploy/viewer -- touch /tmp/test\n</code></pre>\n<p>The second command shows <code>container-read-only (enforce)</code>, and the last one says <code>Permission denied</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>If the node does not have the profile, the Pod does not start. The reason is in <code>kubectl describe pod</code>.</li>\n<li><code>apparmor_parser</code> loads a profile in <code>enforce</code> mode, unless the profile has the flag <code>complain</code>. In that mode, AppArmor allows what the profile does not mention, and writes it in the log. The <code>deny</code> rules still work.</li>\n<li>With more nodes, load the profile on each one that can run the Pod.</li>\n<li>The field is for the whole Pod or for one container. The field of the container is stronger.</li>\n<li>Older versions used the annotation <code>container.apparmor.security.beta.kubernetes.io/&lt;container&gt;</code>. Use the field.</li>\n<li><code>RuntimeDefault</code> is the profile of containerd. A container gets it when you choose nothing.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tutorials/security/apparmor/\" target=\"_blank\" rel=\"noopener\">Restrict a Container's Access to Resources with AppArmor</a></li>\n</ul>"
+    },
+    {
+      "id": "node-footprint",
+      "title": "Close what a node does not need",
+      "domain": "System Hardening",
+      "topics": [
+        "host-footprint",
+        "external-network-access",
+        "least-privilege-access"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The two ports are closed, and the kubelet answers",
+          "points": 4
+        },
+        {
+          "name": "They stay closed after a restart",
+          "points": 3
+        },
+        {
+          "name": "guest can not use sudo",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-w1</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\n</code></pre>\n<h3>Task</h3>\n<p><code>lab-w1</code> only has to run Pods. But somebody left two programs there that answer\nto the whole network, on the ports <code>21</code> and <code>8088</code>, and a user with too many\nrights.</p>\n<p>Clean the node.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Nothing listens on the ports <code>21</code> and <code>8088</code>, also after a restart of the node</li>\n<li>The package of the program on port <code>21</code> is not installed</li>\n<li>The user <code>guest</code> still exists, but can not use <code>sudo</code></li>\n<li>The node still works, and you can still connect with SSH</li>\n</ul>",
+      "solution": "<p>Each program on a node is one more way to get in. Remove the ones that the node does not use, and give the users only the rights they need.</p>\n<p>Run every command on <code>lab-w1</code>.</p>\n<h3>1. Find the two programs</h3>\n<pre><code class=\"language-bash\">sudo ss -ltnp\n</code></pre>\n<p>The last column has the name and the <code>pid</code> of each program: <code>vsftpd</code> on port <code>21</code>, and <code>python3</code> on port <code>8088</code>.</p>\n<p>Then find the service and the package of each one:</p>\n<pre><code class=\"language-bash\">systemctl status $(sudo ss -Hltnp 'sport = :8088' | grep -oP 'pid=\\K[0-9]+' | head -1) --no-pager\ndpkg -S $(which vsftpd)\n</code></pre>\n<p><code>python3</code> belongs to the service <code>share.service</code>. <code>vsftpd</code> comes from a package with the same name.</p>\n<h3>2. Remove them</h3>\n<pre><code class=\"language-bash\">sudo systemctl disable --now share.service\nsudo apt-get purge -y vsftpd\n</code></pre>\n<p><code>--now</code> stops the service, and <code>disable</code> keeps it stopped after a restart. If you only stop the process, <code>Restart=always</code> starts it again.</p>\n<h3>3. Take the rights from guest</h3>\n<pre><code class=\"language-bash\">sudo -l -U guest\nsudo grep -r guest /etc/sudoers /etc/sudoers.d\n</code></pre>\n<p>The file <code>/etc/sudoers.d/80-support</code> gives everything to <code>guest</code>. It has nothing else, so delete it:</p>\n<pre><code class=\"language-bash\">sudo rm /etc/sudoers.d/80-support\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">sudo ss -ltnp\nsudo -l -U guest\n</code></pre>\n<p>The ports <code>21</code> and <code>8088</code> are not in the list, and <code>guest</code> is <code>not allowed to run sudo</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>In <code>ss</code>, <code>-l</code> is for the ports that listen, <code>-t</code> for TCP, <code>-n</code> for numbers and <code>-p</code> for the program. For UDP, use <code>-u</code>.</li>\n<li><code>127.0.0.1</code> means that only the node can connect. <code>0.0.0.0</code> and <code>*</code> mean everybody.</li>\n<li><code>python3</code> stays, because the system needs it. The service was the problem.</li>\n<li>A user can also get rights from a group. <code>id guest</code> shows them. The groups <code>sudo</code> and <code>docker</code> are as strong as <code>root</code>.</li>\n<li>A worker needs the port <code>10250</code> of the kubelet, and <code>30000-32767</code> for the NodePorts.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/reference/networking/ports-and-protocols/\" target=\"_blank\" rel=\"noopener\">Ports and Protocols</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/security/security-checklist/\" target=\"_blank\" rel=\"noopener\">Security Checklist</a></li>\n</ul>"
+    },
+    {
+      "id": "seccomp-profile",
+      "title": "Block a system call with seccomp",
+      "domain": "System Hardening",
+      "topics": [
+        "kernel-hardening"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The kubelet can find the profile",
+          "points": 3
+        },
+        {
+          "name": "Both containers use it",
+          "points": 3
+        },
+        {
+          "name": "The containers can not use chmod",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Nodes</h3>\n<p>Work on <code>lab-w1</code>, and on <code>lab-cp</code> for <code>kubectl</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\nseatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The file <code>/opt/profiles/no-chmod.json</code> on <code>lab-w1</code> has a seccomp profile. It\nblocks the system calls that change the permissions of a file.</p>\n<p>Use the profile for both containers of the Deployment <code>worker</code> in the namespace\n<code>batch</code>. Its Pod runs on <code>lab-w1</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The kubelet of <code>lab-w1</code> finds the profile as <code>profiles/no-chmod.json</code></li>\n<li>In both containers, <code>chmod</code> answers <code>Operation not permitted</code></li>\n<li><code>worker</code> has 1 Pod ready, with the same images and commands</li>\n</ul>",
+      "solution": "<p>A program asks the kernel for everything with system calls. A seccomp profile says which ones a container can use. The kubelet reads the profiles from its own folder, <code>/var/lib/kubelet/seccomp</code>.</p>\n<h3>1. Put the profile in the folder of the kubelet</h3>\n<p>On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">cat /opt/profiles/no-chmod.json\nsudo mkdir -p /var/lib/kubelet/seccomp/profiles\nsudo cp /opt/profiles/no-chmod.json /var/lib/kubelet/seccomp/profiles/\n</code></pre>\n<p>The profile allows everything with <code>SCMP_ACT_ALLOW</code>, except four calls. For those, the program gets an error: <code>SCMP_ACT_ERRNO</code>.</p>\n<h3>2. Use it in the Deployment</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">kubectl edit deployment worker -n batch\n</code></pre>\n<p>In <code>spec.template.spec</code>, change <code>securityContext: {}</code> to:</p>\n<pre><code class=\"language-yaml\">      securityContext:\n        seccompProfile:\n          type: Localhost\n          localhostProfile: profiles/no-chmod.json\n</code></pre>\n<p>This <code>securityContext</code> is the one of the Pod, so it is for both containers. The path starts in <code>/var/lib/kubelet/seccomp</code>.</p>\n<p>The same with one command:</p>\n<pre><code class=\"language-bash\">kubectl patch deployment worker -n batch -p '{&quot;spec&quot;: {&quot;template&quot;: {&quot;spec&quot;: {&quot;securityContext&quot;: {&quot;seccompProfile&quot;: {&quot;type&quot;: &quot;Localhost&quot;, &quot;localhostProfile&quot;: &quot;profiles/no-chmod.json&quot;}}}}}}'\n</code></pre>\n<h3>3. Confirm</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">kubectl rollout status deployment worker -n batch\nkubectl exec -n batch deploy/worker -c app -- chmod 700 /tmp\nkubectl exec -n batch deploy/worker -c helper -- chmod 700 /tmp\n</code></pre>\n<p>Both say <code>Operation not permitted</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>If the path is wrong, the container stays in <code>CreateContainerError</code>. The reason is in <code>kubectl describe pod</code>.</li>\n<li><code>RuntimeDefault</code> is the profile of containerd. It blocks the dangerous calls, and needs no file. The level <code>restricted</code> of the Pod Security Standards asks for it, or for <code>Localhost</code>.</li>\n<li>Without a profile, the container is <code>Unconfined</code>: it can use every call. With <code>seccompDefault: true</code> in its configuration, the kubelet uses <code>RuntimeDefault</code> for those.</li>\n<li><code>SCMP_ACT_LOG</code> allows the call and writes it in the log. Use it to learn what an application needs.</li>\n<li>AppArmor uses the name of a profile in the kernel. seccomp uses the path of a file.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tutorials/security/seccomp/\" target=\"_blank\" rel=\"noopener\">Restrict a Container's Syscalls with seccomp</a></li>\n</ul>"
+    },
+    {
+      "id": "encrypt-secrets",
+      "title": "Encrypt the Secrets in etcd",
+      "domain": "Minimize Microservice Vulnerabilities",
+      "topics": [
+        "secrets"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "A new Secret is encrypted",
+          "points": 5
+        },
+        {
+          "name": "The Secrets that already existed are encrypted, and kubectl reads them",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>etcd keeps the Secrets of this cluster without encryption. A colleague started\nto change that, and wrote <code>/etc/kubernetes/enc/config.yaml</code>, with a key. The\nAPI server can already read this folder, but it does not use the file yet.</p>\n<p>Finish the work. Look at the file first: it is not right yet.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The API server uses the file, and encrypts each new Secret with the key <code>key1</code></li>\n<li>The Secrets that already exist are encrypted too, in every namespace</li>\n<li><code>kubectl</code> can still read all of them</li>\n</ul>",
+      "solution": "<p>A Secret is only encoded in base64, and that is not encryption. Who can read etcd, or its backup, can read every Secret. The API server can encrypt them before it writes.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See the problem</h3>\n<pre><code class=\"language-bash\">kubectl exec -n kube-system etcd-lab-cp -- etcdctl --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/healthcheck-client.crt --key=/etc/kubernetes/pki/etcd/healthcheck-client.key get /registry/secrets/vault/db\n</code></pre>\n<p>The word <code>orange</code> is there.</p>\n<h3>2. Correct the file</h3>\n<pre><code class=\"language-bash\">sudo cat /etc/kubernetes/enc/config.yaml\nsudo vi /etc/kubernetes/enc/config.yaml\n</code></pre>\n<p>The API server writes with the first provider of the list, and <code>identity</code> means without encryption. Put <code>aescbc</code> first, and keep the same key:</p>\n<pre><code class=\"language-yaml\">    providers:\n      - aescbc:\n          keys:\n            - name: key1\n              secret: ...\n      - identity: {}\n</code></pre>\n<p>Or without an editor:</p>\n<pre><code class=\"language-bash\">sudo yq -i '.resources[0].providers |= reverse' /etc/kubernetes/enc/config.yaml\n</code></pre>\n<p>Keep <code>identity</code> at the end. With it, the API server can still read the Secrets that are not encrypted yet.</p>\n<h3>3. Use the file</h3>\n<pre><code class=\"language-bash\">sudo cp /etc/kubernetes/manifests/kube-apiserver.yaml /root/\nsudo vi /etc/kubernetes/manifests/kube-apiserver.yaml\n</code></pre>\n<p>Add the flag to the list in <code>command</code>:</p>\n<pre><code class=\"language-yaml\">    - --encryption-provider-config=/etc/kubernetes/enc/config.yaml\n</code></pre>\n<p>Or without an editor:</p>\n<pre><code class=\"language-bash\">sudo sed -i 's#^    - --allow-privileged=true#    - --encryption-provider-config=/etc/kubernetes/enc/config.yaml\\n&amp;#' /etc/kubernetes/manifests/kube-apiserver.yaml\n</code></pre>\n<p>The API server starts again, and that takes up to a minute. Wait until this shows the flag, and <code>ok</code>:</p>\n<pre><code class=\"language-bash\">pgrep -af kube-apiserver | grep -o 'encryption-provider-config=[^ ]*'\nkubectl get --raw /readyz\n</code></pre>\n<h3>4. Write the old Secrets again</h3>\n<p>The API server encrypts only when it writes. So read every Secret, and write it back:</p>\n<pre><code class=\"language-bash\">kubectl get secrets -A -o json | kubectl replace -f -\n</code></pre>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl exec -n kube-system etcd-lab-cp -- etcdctl --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/healthcheck-client.crt --key=/etc/kubernetes/pki/etcd/healthcheck-client.key get /registry/secrets/vault/db | head -c 60\nkubectl get secret db -n vault -o jsonpath='{.data.word}' | base64 -d\n</code></pre>\n<p>In etcd, the value starts with <code>k8s:enc:aescbc:v1:key1</code>. After that it is not text, so the terminal shows strange characters. <code>kubectl</code> still shows <code>orange</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>To make a new key: <code>head -c 32 /dev/urandom | base64</code>.</li>\n<li>The API server runs in a container, so it needs the folder as a volume. Here it was ready: look for <code>enc</code> in <code>volumes</code> and <code>volumeMounts</code> of the manifest.</li>\n<li>If the API server does not start, look for the reason with <code>sudo crictl ps -a</code> and <code>sudo crictl logs &lt;container&gt;</code>.</li>\n<li>To change the key, add the new one as the second, restart, put it first, restart, and write the Secrets again.</li>\n<li>The key is on the same node as etcd. A <code>kms</code> provider keeps it in another place, and that is safer.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/\" target=\"_blank\" rel=\"noopener\">Encrypting Confidential Data at Rest</a></li>\n</ul>"
+    },
+    {
+      "id": "mesh-mtls",
+      "title": "Encrypt the traffic between Pods with Istio",
+      "domain": "Minimize Microservice Vulnerabilities",
+      "topics": [
+        "pod-to-pod-encryption"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The Pods of bank have the proxy, also the new ones",
+          "points": 4
+        },
+        {
+          "name": "Only the Pods of bank can connect to ledger",
+          "points": 6
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Istio is installed in the cluster, but the namespace <code>bank</code> does not use it. Its\nDeployments <code>web</code> and <code>ledger</code> talk without encryption, and any Pod of the\ncluster can connect to them.</p>\n<p>Put <code>bank</code> in the mesh, and accept only encrypted connections there.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Each Pod of <code>bank</code> has the proxy of Istio, also the Pods that come later</li>\n<li>The Pods of <code>bank</code> accept only mutual TLS, so <code>client</code> in the namespace <code>outside</code> can not connect to <code>ledger</code></li>\n<li><code>web</code> can still connect to <code>ledger</code></li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>Every Deployment here runs <code>nginx</code> on port 80, behind a Service with the same name</li>\n<li>Test with <code>kubectl exec -n outside deploy/client -- wget -qO- -T 3 ledger.bank</code></li>\n</ul>",
+      "solution": "<p>Istio puts a proxy in each Pod. The proxies talk to each other with mutual TLS: the traffic is encrypted, and each side shows a certificate. The application does not change.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Put the namespace in the mesh</h3>\n<pre><code class=\"language-bash\">kubectl label namespace bank istio-injection=enabled\n</code></pre>\n<p>Istio adds the proxy when a Pod is created. So create the Pods again:</p>\n<pre><code class=\"language-bash\">kubectl rollout restart deployment -n bank\nkubectl rollout status deployment web -n bank\nkubectl rollout status deployment ledger -n bank\nkubectl get pods -n bank\n</code></pre>\n<p>Now each Pod has <code>2/2</code> containers.</p>\n<h3>2. Accept only mutual TLS</h3>\n<p>By default, the proxies use mutual TLS with each other, but also accept connections without it. The mode <code>STRICT</code> refuses those:</p>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: security.istio.io/v1\nkind: PeerAuthentication\nmetadata:\n  name: default\n  namespace: bank\nspec:\n  mtls:\n    mode: STRICT\nEOF\n</code></pre>\n<p>With the name <code>default</code> and no <code>selector</code>, it is for every Pod of the namespace.</p>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl exec -n outside deploy/client -- wget -qO- -T 3 ledger.bank\nkubectl exec -n bank deploy/web -- wget -qO- -T 3 ledger.bank\n</code></pre>\n<p>The first one fails, with <code>Connection reset by peer</code>. The second shows the page of <code>nginx</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Do it in this order. With <code>STRICT</code> before the proxies, the Pods without a proxy could not connect to the ones that already have it.</li>\n<li><code>PERMISSIVE</code> is the default mode. It accepts both, so you can move the applications one by one.</li>\n<li>For the whole mesh, create the PeerAuthentication in the namespace <code>istio-system</code>.</li>\n<li>Mutual TLS says who connects. To say what each one can do, use an AuthorizationPolicy.</li>\n<li>Cilium can also encrypt the traffic between nodes, with WireGuard, and without a proxy in each Pod.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/\" target=\"_blank\" rel=\"noopener\">Istio: Mutual TLS Migration</a></li>\n<li><a href=\"https://istio.io/latest/docs/reference/config/security/peer_authentication/\" target=\"_blank\" rel=\"noopener\">Istio: PeerAuthentication</a></li>\n</ul>"
+    },
+    {
+      "id": "pod-security",
+      "title": "Enforce the restricted level in a namespace",
+      "domain": "Minimize Microservice Vulnerabilities",
+      "topics": [
+        "pod-security-standards"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "payments refuses other Pods",
+          "points": 4
+        },
+        {
+          "name": "api follows the level",
+          "points": 4
+        },
+        {
+          "name": "api runs as the user 1000, and answers",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The namespace <code>payments</code> accepts any Pod, also one with all the rights on the\nnode. Use the Pod Security Admission of Kubernetes to accept only Pods of the\nlevel <code>restricted</code>.</p>\n<p>The Deployment <code>api</code> in this namespace does not follow that level yet. Change\nit too.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>payments</code> refuses every Pod that does not follow the level <code>restricted</code></li>\n<li><code>api</code> follows it, and has 1 Pod ready, with the same image and command</li>\n<li>The container of <code>api</code> runs as the user <code>1000</code></li>\n</ul>",
+      "solution": "<p>The Pod Security Standards have three levels: <code>privileged</code> allows everything, <code>baseline</code> blocks the known ways to get more rights, and <code>restricted</code> is the strict one. A label on the namespace turns one on.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Turn on the level</h3>\n<pre><code class=\"language-bash\">kubectl label namespace payments pod-security.kubernetes.io/enforce=restricted\n</code></pre>\n<p>The warning already says what is missing in the Pod of <code>api</code>:</p>\n<pre><code>Warning: existing pods in namespace &quot;payments&quot; violate the new PodSecurity enforce level &quot;restricted:latest&quot;\nWarning: api-...: allowPrivilegeEscalation != false, unrestricted capabilities, runAsNonRoot != true, seccompProfile\n</code></pre>\n<p>The Pod still runs, because the level is only for new Pods. The next one would not start.</p>\n<h3>2. Change the Deployment</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment api -n payments\n</code></pre>\n<p>Add the two <code>securityContext</code>, one for the Pod and one for the container:</p>\n<pre><code class=\"language-yaml\">    spec:\n      securityContext:\n        runAsNonRoot: true\n        runAsUser: 1000\n        seccompProfile:\n          type: RuntimeDefault\n      containers:\n        - name: busybox\n          securityContext:\n            allowPrivilegeEscalation: false\n            capabilities:\n              drop: [ALL]\n</code></pre>\n<p>Or put the change in a file, and use it:</p>\n<pre><code class=\"language-bash\">cat &gt; restricted.yaml &lt;&lt;'EOF'\nspec:\n  template:\n    spec:\n      securityContext:\n        runAsNonRoot: true\n        runAsUser: 1000\n        seccompProfile:\n          type: RuntimeDefault\n      containers:\n        - name: busybox\n          securityContext:\n            allowPrivilegeEscalation: false\n            capabilities:\n              drop: [ALL]\nEOF\nkubectl patch deployment api -n payments --patch-file restricted.yaml\n</code></pre>\n<table>\n<thead>\n<tr>\n<th>Field</th>\n<th>Where</th>\n<th>Why</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>runAsNonRoot: true</code></td>\n<td>Pod or container</td>\n<td>The level refuses <code>root</code></td>\n</tr>\n<tr>\n<td><code>runAsUser: 1000</code></td>\n<td>Pod or container</td>\n<td>The image uses <code>root</code>, so choose another user</td>\n</tr>\n<tr>\n<td><code>seccompProfile</code></td>\n<td>Pod or container</td>\n<td><code>RuntimeDefault</code> or <code>Localhost</code></td>\n</tr>\n<tr>\n<td><code>allowPrivilegeEscalation: false</code></td>\n<td>Container</td>\n<td>A program can not get more rights</td>\n</tr>\n<tr>\n<td><code>capabilities.drop: [ALL]</code></td>\n<td>Container</td>\n<td>No rights of <code>root</code></td>\n</tr>\n</tbody>\n</table>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl rollout status deployment api -n payments\nkubectl exec -n payments deploy/api -- id -u\nkubectl run test -n payments --image=nginx --dry-run=server\n</code></pre>\n<p>The user is <code>1000</code>, and the last command says <code>violates PodSecurity &quot;restricted:latest&quot;</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>When a Deployment has no new Pods, look at its ReplicaSet: <code>kubectl describe replicaset -n payments</code>. The Deployment itself is accepted, and its Pods are refused.</li>\n<li><code>warn</code> and <code>audit</code> are the other modes. They accept the Pod, and show a warning or write it in the audit log. Use them before <code>enforce</code>.</li>\n<li>To see what a level would refuse, without changing anything, use <code>kubectl label --dry-run=server --overwrite</code> with the same label.</li>\n<li>With <code>runAsNonRoot</code> and no <code>runAsUser</code>, an image that uses <code>root</code> stays in <code>CreateContainerConfigError</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/security/pod-security-standards/\" target=\"_blank\" rel=\"noopener\">Pod Security Standards</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/security/pod-security-admission/\" target=\"_blank\" rel=\"noopener\">Pod Security Admission</a></li>\n</ul>"
+    },
+    {
+      "id": "sandbox-gvisor",
+      "title": "Run an application that you do not trust in gVisor",
+      "domain": "Minimize Microservice Vulnerabilities",
+      "topics": [
+        "workload-isolation"
+      ],
+      "minutes": 5,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The RuntimeClass uses gVisor",
+          "points": 4
+        },
+        {
+          "name": "Only plugin runs in gVisor",
+          "points": 6
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The namespace <code>lab</code> has two Deployments. <code>plugin</code> runs code from strangers, and\nuses the kernel of the node directly, as every normal container.</p>\n<p><code>lab-w1</code> has gVisor, which gives a container its own kernel. In containerd, its\nhandler is <code>runsc</code>.</p>\n<p>Create a RuntimeClass called <code>gvisor</code>, and use it for <code>plugin</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The RuntimeClass <code>gvisor</code> uses the handler <code>runsc</code></li>\n<li>The Pod of <code>plugin</code> runs in gVisor</li>\n<li><code>site</code> stays as it is, and both Deployments have 1 Pod ready</li>\n</ul>",
+      "solution": "<p>Normal containers share the kernel of the node. A hole in the kernel can let one out. gVisor puts its own small kernel between the container and the node.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Create the RuntimeClass</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: node.k8s.io/v1\nkind: RuntimeClass\nmetadata:\n  name: gvisor\nhandler: runsc\nEOF\n</code></pre>\n<p><code>name</code> is what the Pods use. <code>handler</code> is the name in the configuration of containerd. A RuntimeClass has no <code>spec</code> and no namespace.</p>\n<h3>2. Use it in plugin</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment plugin -n lab\n</code></pre>\n<p>In <code>spec.template.spec</code>, next to <code>containers</code>, add:</p>\n<pre><code class=\"language-yaml\">      runtimeClassName: gvisor\n</code></pre>\n<p>The same with one command:</p>\n<pre><code class=\"language-bash\">kubectl patch deployment plugin -n lab -p '{&quot;spec&quot;: {&quot;template&quot;: {&quot;spec&quot;: {&quot;runtimeClassName&quot;: &quot;gvisor&quot;}}}}'\n</code></pre>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl rollout status deployment plugin -n lab\nkubectl exec -n lab deploy/plugin -- uname -r\nkubectl exec -n lab deploy/site -- uname -r\n</code></pre>\n<p>The first kernel has <code>gvisor</code> in its name. The second is the one of the node.</p>\n<h3>Good to know</h3>\n<ul>\n<li>If the handler does not exist on the node, the Pod stays in <code>ContainerCreating</code>. The reason is in <code>kubectl describe pod</code>.</li>\n<li>If only some nodes have the runtime, use <code>scheduling.nodeSelector</code> in the RuntimeClass. Its Pods then go only to those nodes.</li>\n<li>gVisor is slower with many system calls, and some programs do not work there. Use it for the code you do not trust.</li>\n<li>Kata Containers has the same goal in another way: each Pod gets a small virtual machine.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/containers/runtime-class/\" target=\"_blank\" rel=\"noopener\">Runtime Class</a></li>\n</ul>"
+    },
+    {
+      "id": "security-context",
+      "title": "Limit what a container can do",
+      "domain": "Minimize Microservice Vulnerabilities",
+      "topics": [
+        "pod-security-standards",
+        "container-immutability"
+      ],
+      "minutes": 8,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The container runs as the user 1000",
+          "points": 2
+        },
+        {
+          "name": "It has no capabilities, and can not get more privileges",
+          "points": 3
+        },
+        {
+          "name": "Only /tmp can change, and it has the time",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Deployment <code>clock</code> in the namespace <code>secure</code> runs as <code>root</code>, with more\nrights than it needs. It only writes the time in the file <code>/tmp/time</code>, every\n2 seconds.</p>\n<p>Change the Deployment, so that its container can do nothing more than that.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The container runs as the user <code>1000</code></li>\n<li>It has no Linux capabilities, and it can not get more privileges</li>\n<li>Its root filesystem is read-only, but it can still write in <code>/tmp</code></li>\n<li><code>clock</code> has 1 Pod ready, with the same image and command</li>\n</ul>",
+      "solution": "<p><code>securityContext</code> sets the rights of a container. With fewer rights, a fault in the application does less harm.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See what it can do now</h3>\n<pre><code class=\"language-bash\">kubectl exec -n secure deploy/clock -- id\nkubectl get deployment clock -n secure -o yaml\n</code></pre>\n<p>It runs as <code>root</code>, and the Deployment has no <code>securityContext</code> for the container.</p>\n<h3>2. Change the Deployment</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment clock -n secure\n</code></pre>\n<p>Add <code>securityContext</code> and <code>volumeMounts</code> to the container, and <code>volumes</code> to the Pod. Leave the other fields as they are:</p>\n<pre><code class=\"language-yaml\">spec:\n  template:\n    spec:\n      containers:\n        - name: clock\n          image: busybox:1.37\n          securityContext:\n            runAsUser: 1000\n            allowPrivilegeEscalation: false\n            readOnlyRootFilesystem: true\n            capabilities:\n              drop: [&quot;ALL&quot;]\n          volumeMounts:\n            - name: tmp\n              mountPath: /tmp\n      volumes:\n        - name: tmp\n          emptyDir: {}\n</code></pre>\n<p>With a read-only root filesystem, the application can only write in its volumes. Without the <code>emptyDir</code>, the container stops with <code>can't create /tmp/time: Read-only file system</code>.</p>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl rollout status deployment/clock -n secure\nkubectl exec -n secure deploy/clock -- id -u\nkubectl exec -n secure deploy/clock -- cat /tmp/time\nkubectl exec -n secure deploy/clock -- touch /test\n</code></pre>\n<p>The first two after the rollout print <code>1000</code> and the time. The last one must fail, with <code>Read-only file system</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>runAsUser</code> can also be in the <code>securityContext</code> of the Pod, for all its containers. <code>capabilities</code>, <code>allowPrivilegeEscalation</code> and <code>readOnlyRootFilesystem</code> exist only for a container.</li>\n<li><code>kubectl explain pod.spec.containers.securityContext</code> lists the fields.</li>\n<li><code>runAsNonRoot: true</code> chooses no user. It only refuses to start a container that would run as <code>root</code>.</li>\n<li><code>fsGroup</code>, in the Pod, gives a group to the files of its volumes. An <code>emptyDir</code> does not need it, because everyone can write there.</li>\n<li>If an application needs one capability, drop all and add it: <code>add: [&quot;NET_BIND_SERVICE&quot;]</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/configure-pod-container/security-context/\" target=\"_blank\" rel=\"noopener\">Configure a Security Context</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/security/pod-security-standards/\" target=\"_blank\" rel=\"noopener\">Pod Security Standards</a></li>\n</ul>"
+    },
+    {
+      "id": "image-sbom",
+      "title": "Find a package with an SBOM",
+      "domain": "Supply Chain Security",
+      "topics": [
+        "supply-chain-and-sbom"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "sbom.json is the SBOM of the right image",
+          "points": 5
+        },
+        {
+          "name": "tools runs without that container",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>An SBOM is the list of everything inside an image. The Pod of the Deployment\n<code>tools</code> in the namespace <code>build</code> has three containers, each one with another\nimage. One of the images has the package <code>libcrypto3</code> in the version\n<code>3.3.3-r0</code>, and that version must go.</p>\n<p><code>bom</code> is installed on <code>lab-cp</code>. Use it to find the image.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The file <code>/opt/sbom.json</code> has the SBOM of that image, in the SPDX format, as JSON</li>\n<li>The container with that image is not in the Deployment <code>tools</code> anymore</li>\n<li>The other two containers are the same, and <code>tools</code> has 1 Pod ready</li>\n</ul>",
+      "solution": "<p><code>bom</code> is the SBOM tool of the Kubernetes project. It reads an image from the registry, and writes the list of its packages in the SPDX format.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See the images</h3>\n<pre><code class=\"language-bash\">kubectl get deployment tools -n build -o wide\n</code></pre>\n<h3>2. Make an SBOM of each one</h3>\n<pre><code class=\"language-bash\">cd\nfor v in 3.20.3 3.21.3 3.22.1; do\n  bom generate --image docker.io/library/alpine:$v --format json --output $v.json 2&gt; /dev/null\n  echo &quot;$v: $(jq -r '.packages[] | select(.name == &quot;libcrypto3&quot;) | .versionInfo' $v.json | sort -u)&quot;\ndone\n</code></pre>\n<p><code>alpine:3.21.3</code> has the version <code>3.3.3-r0</code>. <code>bom</code> reads the image for every kind of processor, so the package is in the file more than once.</p>\n<h3>3. Save the file</h3>\n<pre><code class=\"language-bash\">sudo cp 3.21.3.json /opt/sbom.json\n</code></pre>\n<h3>4. Remove the container</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment tools -n build\n</code></pre>\n<p>In <code>spec.template.spec.containers</code>, delete the container with the image <code>alpine:3.21.3</code>: from its <code>- command</code> to the line before the next one. Its name changes each time you start the task.</p>\n<p>The same without an editor:</p>\n<pre><code class=\"language-bash\">kubectl get deployment tools -n build -o json | jq 'del(.spec.template.spec.containers[] | select(.image == &quot;alpine:3.21.3&quot;))' | kubectl replace -f -\n</code></pre>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl rollout status deployment tools -n build\nkubectl get deployment tools -n build -o wide\n</code></pre>\n<p>Two images are left, <code>alpine:3.20.3</code> and <code>alpine:3.22.1</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>bom document outline &lt;file&gt;</code> shows the SBOM as a tree. <code>--format tag-value</code> writes it as text and not as JSON.</li>\n<li>Keep the SBOM of each image that you publish. When there is a new vulnerability, look in the files, and you know at once which images have it.</li>\n<li>SPDX and CycloneDX are the two common formats. <code>trivy image --format spdx-json</code> also writes one.</li>\n<li>The images of Kubernetes have a published SBOM for each version.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes-sigs.github.io/bom/\" target=\"_blank\" rel=\"noopener\">bom</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/\" target=\"_blank\" rel=\"noopener\">Verify Signed Kubernetes Artifacts</a></li>\n</ul>"
+    },
+    {
+      "id": "image-scan",
+      "title": "Stop the images with a known vulnerability",
+      "domain": "Supply Chain Security",
+      "topics": [
+        "supply-chain-and-sbom",
+        "minimal-base-images"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "images.txt has the right images",
+          "points": 5
+        },
+        {
+          "name": "Only the Deployments without the vulnerability run",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The namespace <code>shop</code> has four Deployments, each one with another image. Some of\nthe images have the vulnerability <code>CVE-2022-37434</code>, in the package <code>zlib</code>.</p>\n<p><code>trivy</code> is installed on <code>lab-cp</code>. Use it to find these images.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The file <code>/opt/images.txt</code> has the images with the vulnerability, one on each line, such as <code>alpine:3.1</code></li>\n<li>The Deployments that use them have 0 replicas</li>\n<li>The other Deployments still have 1 Pod ready</li>\n</ul>",
+      "solution": "<p>An image has the packages of its base, also the old ones. A scanner compares their versions with a list of known vulnerabilities.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See the images</h3>\n<pre><code class=\"language-bash\">kubectl get deployments -n shop -o wide\n</code></pre>\n<h3>2. Scan each one</h3>\n<pre><code class=\"language-bash\">for image in $(kubectl get deployments -n shop -o jsonpath='{.items[*].spec.template.spec.containers[*].image}'); do\n  echo &quot;== $image&quot;\n  trivy image --quiet --scanners vuln $image | grep CVE-2022-37434\ndone\n</code></pre>\n<p>The first time, <code>trivy</code> downloads its list of vulnerabilities, and that takes some seconds. Two images show a line with the CVE: <code>alpine:3.15.0</code> and <code>alpine:3.16.0</code>.</p>\n<h3>3. Write the images, and stop the Deployments</h3>\n<pre><code class=\"language-bash\">printf 'alpine:3.15.0\\nalpine:3.16.0\\n' | sudo tee /opt/images.txt\nkubectl scale deployment cart mail -n shop --replicas=0\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get deployments -n shop\n</code></pre>\n<p><code>cart</code> and <code>mail</code> have <code>0/0</code>, and <code>search</code> and <code>stock</code> have <code>1/1</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>To see only the worst ones, use <code>--severity HIGH,CRITICAL</code>. With <code>--ignore-unfixed</code>, you see only the ones that a new version corrects.</li>\n<li><code>--exit-code 1</code> makes <code>trivy</code> fail when it finds something. With it, a pipeline can stop a bad image before it is in the registry.</li>\n<li>To stop is only the first step. The real correction is a new image, with a newer base.</li>\n<li>A small base has fewer packages, so it has fewer vulnerabilities.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/containers/images/\" target=\"_blank\" rel=\"noopener\">Images</a></li>\n<li><a href=\"https://trivy.dev/latest/docs/target/container_image/\" target=\"_blank\" rel=\"noopener\">Trivy: container images</a></li>\n</ul>"
+    },
+    {
+      "id": "manifest-review",
+      "title": "Correct a manifest before it goes to the cluster",
+      "domain": "Supply Chain Security",
+      "topics": [
+        "static-analysis"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "kube-linter finds no errors",
+          "points": 6
+        },
+        {
+          "name": "The Deployment is valid, and can not control the node",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The file <code>/opt/manifests/web.yaml</code> has a Deployment that nobody has created yet.\n<code>kube-linter</code> is installed on <code>lab-cp</code>, and finds the problems of a file\nwithout a cluster:</p>\n<pre><code class=\"language-bash\">kube-linter lint /opt/manifests/web.yaml\n</code></pre>\n<p>Correct the file. Do not create the Deployment.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>kube-linter</code> finds no errors in the file, with its normal checks</li>\n<li>The container can not control the node: it is not privileged, and does not have the socket of containerd</li>\n<li>The Deployment is still <code>web</code> in the namespace <code>front</code>, with 1 replica and the image <code>nginxinc/nginx-unprivileged:1.29-alpine</code></li>\n<li>Do not turn off a check with an annotation</li>\n</ul>",
+      "solution": "<p>Static analysis reads the file and runs nothing. So a pipeline can find a problem before the cluster has it.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Read the report</h3>\n<pre><code class=\"language-bash\">kube-linter lint /opt/manifests/web.yaml\n</code></pre>\n<p>Each line has the name of the check at the end, and how to correct it, in <code>remediation</code>.</p>\n<h3>2. Change the file</h3>\n<pre><code class=\"language-bash\">sudo vi /opt/manifests/web.yaml\n</code></pre>\n<table>\n<thead>\n<tr>\n<th>Problem</th>\n<th>Correction</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>The container is privileged</td>\n<td>Delete <code>privileged: true</code></td>\n</tr>\n<tr>\n<td>It has the socket of containerd</td>\n<td>Delete <code>containerd</code> in <code>volumeMounts</code> and in <code>volumes</code></td>\n</tr>\n<tr>\n<td>It can run as <code>root</code></td>\n<td><code>runAsNonRoot: true</code></td>\n</tr>\n<tr>\n<td>It can write in its filesystem</td>\n<td><code>readOnlyRootFilesystem: true</code></td>\n</tr>\n<tr>\n<td>It has no requests or limits</td>\n<td>Add <code>resources</code></td>\n</tr>\n</tbody>\n</table>\n<p><code>kube-linter</code> does not say anything about the socket, because it only knows some paths, such as the one of Docker. Read the file too, and do not trust only the tool.</p>\n<p>The whole file, with one command:</p>\n<pre><code class=\"language-bash\">sudo tee /opt/manifests/web.yaml &gt; /dev/null &lt;&lt;'EOF'\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\n  namespace: front\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n        - name: web\n          image: nginxinc/nginx-unprivileged:1.29-alpine\n          ports:\n            - containerPort: 8080\n          resources:\n            requests:\n              cpu: 50m\n              memory: 64Mi\n            limits:\n              memory: 128Mi\n          securityContext:\n            runAsNonRoot: true\n            runAsUser: 101\n            allowPrivilegeEscalation: false\n            readOnlyRootFilesystem: true\n            capabilities:\n              drop: [ALL]\n          volumeMounts:\n            - name: tmp\n              mountPath: /tmp\n      volumes:\n        - name: tmp\n          emptyDir: {}\nEOF\n</code></pre>\n<p><code>nginx</code> writes in <code>/tmp</code>, so that volume stays. The user of this image is <code>101</code>.</p>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kube-linter lint /opt/manifests/web.yaml\nkubectl create --dry-run=server -f /opt/manifests/web.yaml\n</code></pre>\n<p>The first command says <code>No lint errors found!</code>, and the second that the file is valid.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>kube-linter checks list</code> shows every check. Some are off until you turn them on.</li>\n<li><code>kubesec scan file.yaml</code> does something similar, and gives the file a score.</li>\n<li>A container with the socket of containerd or Docker can start another one with all the rights. That is the same as <code>root</code> on the node.</li>\n<li>Static analysis sees only the file. To refuse a bad Pod in the cluster too, use Pod Security Admission or a policy.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://docs.kubelinter.io/\" target=\"_blank\" rel=\"noopener\">KubeLinter</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/configure-pod-container/security-context/\" target=\"_blank\" rel=\"noopener\">Configure a Security Context for a Pod or Container</a></li>\n</ul>"
+    },
+    {
+      "id": "minimal-image",
+      "title": "Make an image with only the application",
+      "domain": "Supply Chain Security",
+      "topics": [
+        "minimal-base-images"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The image has only the application",
+          "points": 4
+        },
+        {
+          "name": "It runs as the user 1000",
+          "points": 3
+        },
+        {
+          "name": "It is app:2.0, and it works",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The folder <code>/opt/app</code> has a small program in C and its <code>Dockerfile</code>. The image\nof this file also has the compiler, a shell and all the rest of Alpine, and it\nruns as <code>root</code>. The program needs none of that: it is one file, <code>/app</code>, and it\nworks alone.</p>\n<p>Change the <code>Dockerfile</code>, build the image <code>app:2.0</code> with <code>podman</code>, and save it:</p>\n<pre><code class=\"language-bash\">sudo podman save --format oci-archive -o /opt/app.tar app:2.0\n</code></pre>\n<h3>Requirements</h3>\n<ul>\n<li>The image has only the file <code>/app</code>, with no compiler and no shell</li>\n<li>Its containers run as the user <code>1000</code></li>\n<li><code>/opt/app.tar</code> has the image <code>app:2.0</code>, and it still works</li>\n<li>Do not change <code>main.c</code></li>\n</ul>",
+      "solution": "<p>The compiler is needed to build the program, and not to run it. A Dockerfile with two stages builds in one image, and copies only the result to another. What is not in the image can not have a vulnerability, and can not help who gets in.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See what is there</h3>\n<pre><code class=\"language-bash\">cd /opt/app\ncat Dockerfile\nsudo podman images\n</code></pre>\n<p>The image <code>app:1.0</code> has more than 100 MB, for a very small program.</p>\n<h3>2. Change the Dockerfile</h3>\n<pre><code class=\"language-bash\">sudo vi Dockerfile\n</code></pre>\n<p>Give the first stage a name, and add the second one:</p>\n<pre><code class=\"language-dockerfile\">FROM docker.io/library/alpine:3.22.1 AS build\nRUN apk add --no-cache gcc musl-dev\nCOPY main.c /src/main.c\nRUN gcc -static -o /app /src/main.c\n\nFROM scratch\nCOPY --from=build /app /app\nUSER 1000\nCMD [&quot;/app&quot;]\n</code></pre>\n<p>Or write the file without an editor:</p>\n<pre><code class=\"language-bash\">sudo tee Dockerfile &gt; /dev/null &lt;&lt;'EOF'\nFROM docker.io/library/alpine:3.22.1 AS build\nRUN apk add --no-cache gcc musl-dev\nCOPY main.c /src/main.c\nRUN gcc -static -o /app /src/main.c\n\nFROM scratch\nCOPY --from=build /app /app\nUSER 1000\nCMD [&quot;/app&quot;]\nEOF\n</code></pre>\n<ul>\n<li><code>scratch</code> is the empty image</li>\n<li><code>COPY --from=build</code> takes the file from the first stage</li>\n<li><code>USER</code> must be in the last stage. <code>scratch</code> has no names of users, so use the number</li>\n</ul>\n<h3>3. Build and save it</h3>\n<pre><code class=\"language-bash\">sudo podman build -t app:2.0 .\nsudo rm -f /opt/app.tar\nsudo podman save --format oci-archive -o /opt/app.tar app:2.0\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">sudo podman run --rm app:2.0\nsudo podman images\nsudo podman run --rm app:2.0 sh\n</code></pre>\n<p>The first command says <code>the application works, user 1000</code>, and the image has less than 1 MB. The last one fails, because the image has no shell.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>scratch</code> works here because of <code>-static</code>: the program has its libraries inside. If yours needs more, such as the certificates or the time zones, use a distroless image.</li>\n<li>Only the last stage is in the image. A password in the first stage does not go with it, but a password in a layer of the last one stays there, even if a later layer deletes it.</li>\n<li>Use a fixed version of the base, such as <code>alpine:3.22.1</code>, and not <code>latest</code>. With a digest, <code>@sha256:...</code>, it can never change.</li>\n<li>To look inside a container with no shell, use <code>kubectl debug</code> with another image.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://docs.docker.com/build/building/best-practices/\" target=\"_blank\" rel=\"noopener\">Building best practices</a></li>\n<li><a href=\"https://docs.docker.com/build/building/multi-stage/\" target=\"_blank\" rel=\"noopener\">Multi-stage builds</a></li>\n</ul>"
+    },
+    {
+      "id": "trusted-registry",
+      "title": "Accept only images from one registry",
+      "domain": "Supply Chain Security",
+      "topics": [
+        "signed-images-and-registries"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "prod refuses other images",
+          "points": 5
+        },
+        {
+          "name": "With the policy, the right Pods still work",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Pods of the namespace <code>prod</code> can use images from anywhere. They must use\nonly the images of <code>registry.k8s.io</code>.</p>\n<p>Create a ValidatingAdmissionPolicy called <code>trusted-registry</code>, and a\nValidatingAdmissionPolicyBinding that uses it.</p>\n<h3>Requirements</h3>\n<ul>\n<li>In <code>prod</code>, the cluster refuses a Pod when one of its images is not from <code>registry.k8s.io/</code></li>\n<li>The rule is for the containers and for the init containers</li>\n<li>A Pod in <code>prod</code> with only images of this registry still works</li>\n<li>The other namespaces, such as <code>dev</code>, can still use any image</li>\n</ul>\n<p>You can test without creating anything:</p>\n<pre><code class=\"language-bash\">kubectl run test -n prod --image=nginx --dry-run=server\n</code></pre>",
+      "solution": "<p>A ValidatingAdmissionPolicy is a rule inside the API server, so it needs no other program. It has two parts: the policy says what is right, and the binding says where to use it.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Create the policy and the binding</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: admissionregistration.k8s.io/v1\nkind: ValidatingAdmissionPolicy\nmetadata:\n  name: trusted-registry\nspec:\n  failurePolicy: Fail\n  matchConstraints:\n    resourceRules:\n      - apiGroups: [&quot;&quot;]\n        apiVersions: [v1]\n        operations: [CREATE, UPDATE]\n        resources: [pods]\n  validations:\n    - expression: &gt;-\n        object.spec.containers.all(c, c.image.startsWith('registry.k8s.io/'))\n        &amp;&amp; (!has(object.spec.initContainers)\n        || object.spec.initContainers.all(c, c.image.startsWith('registry.k8s.io/')))\n      message: only images from registry.k8s.io are allowed\n---\napiVersion: admissionregistration.k8s.io/v1\nkind: ValidatingAdmissionPolicyBinding\nmetadata:\n  name: trusted-registry\nspec:\n  policyName: trusted-registry\n  validationActions: [Deny]\n  matchResources:\n    namespaceSelector:\n      matchLabels:\n        kubernetes.io/metadata.name: prod\nEOF\n</code></pre>\n<ul>\n<li><code>matchConstraints</code> says which requests the policy looks at</li>\n<li><code>expression</code> is in CEL, and must be true for the request to pass. <code>object</code> is the new Pod</li>\n<li><code>all</code> is true when every container follows the rule. <code>has</code> is there because most Pods have no init containers</li>\n<li>The name ends with <code>/</code>. Without it, <code>registry.k8s.io.example.com</code> would pass too</li>\n<li><code>namespaceSelector</code> chooses <code>prod</code>. Every namespace has the label <code>kubernetes.io/metadata.name</code> with its own name</li>\n</ul>\n<h3>2. Confirm</h3>\n<p>It takes some seconds until the API server uses the policy.</p>\n<pre><code class=\"language-bash\">sleep 5\nkubectl run test -n prod --image=nginx --dry-run=server\nkubectl run test -n prod --image=registry.k8s.io/pause:3.10 --dry-run=server\nkubectl run test -n dev --image=nginx --dry-run=server\n</code></pre>\n<p>The first one fails, with the message of the policy. The other two pass.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Without a binding, a policy does nothing.</li>\n<li><code>validationActions: [Warn]</code> or <code>[Audit]</code> accept the request. Use them first, to see what the rule would refuse.</li>\n<li>The Pods that already run stay. The policy looks only at new requests.</li>\n<li>For a Deployment, the cluster accepts the Deployment and refuses its Pods. The reason is in <code>kubectl describe replicaset</code>.</li>\n<li><code>kubectl debug</code> adds ephemeral containers with another request. For those, add the resource <code>pods/ephemeralcontainers</code>.</li>\n<li>The admission plugin <code>ImagePolicyWebhook</code> asks another server if an image is allowed. To accept only signed images, you need such a server.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/\" target=\"_blank\" rel=\"noopener\">Validating Admission Policy</a></li>\n<li><a href=\"https://kubernetes.io/docs/reference/using-api/cel/\" target=\"_blank\" rel=\"noopener\">CEL in Kubernetes</a></li>\n</ul>"
+    },
+    {
+      "id": "audit-policy",
+      "title": "Record who uses the Secrets",
+      "domain": "Monitoring, Logging and Runtime Security",
+      "topics": [
+        "audit-logs"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The API server writes the log, and keeps it for the right time",
+          "points": 3
+        },
+        {
+          "name": "The requests about Secrets are there, without the content",
+          "points": 4
+        },
+        {
+          "name": "The changes to the Deployments of prod are there, and nothing else",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The API server of this cluster keeps no record of the requests. Turn on its\naudit log.</p>\n<p>The file <code>/etc/kubernetes/audit/policy.yaml</code> has the start of a policy. The API\nserver can already read this folder, and write in <code>/var/log/kubernetes/audit</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The policy records each request about Secrets, in every namespace, at the level <code>Metadata</code></li>\n<li>It records each change to a Deployment in the namespace <code>prod</code>, at the level <code>Request</code></li>\n<li>It records nothing else</li>\n<li>The log is in <code>/var/log/kubernetes/audit/audit.log</code>. The API server keeps it for 7 days, with 2 old files at most</li>\n</ul>",
+      "solution": "<p>The API server can write a line for each request: who asked, what, when and from where. The policy says which requests, and how much of each one.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Write the policy</h3>\n<pre><code class=\"language-bash\">sudo vi /etc/kubernetes/audit/policy.yaml\n</code></pre>\n<pre><code class=\"language-yaml\">apiVersion: audit.k8s.io/v1\nkind: Policy\nrules:\n  - level: Metadata\n    resources:\n      - group: &quot;&quot;\n        resources: [secrets]\n  - level: Request\n    verbs: [create, update, patch, delete]\n    namespaces: [prod]\n    resources:\n      - group: apps\n        resources: [deployments]\n  - level: None\n</code></pre>\n<p>Or without an editor:</p>\n<pre><code class=\"language-bash\">sudo tee /etc/kubernetes/audit/policy.yaml &gt; /dev/null &lt;&lt;'EOF'\napiVersion: audit.k8s.io/v1\nkind: Policy\nrules:\n  - level: Metadata\n    resources:\n      - group: &quot;&quot;\n        resources: [secrets]\n  - level: Request\n    verbs: [create, update, patch, delete]\n    namespaces: [prod]\n    resources:\n      - group: apps\n        resources: [deployments]\n  - level: None\nEOF\n</code></pre>\n<p>The API server uses the first rule that fits, so <code>None</code> is the last one. The level says how much it writes:</p>\n<table>\n<thead>\n<tr>\n<th>Level</th>\n<th>What it writes</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>None</code></td>\n<td>Nothing</td>\n</tr>\n<tr>\n<td><code>Metadata</code></td>\n<td>Who, what and when</td>\n</tr>\n<tr>\n<td><code>Request</code></td>\n<td>The same, and what the client sent</td>\n</tr>\n<tr>\n<td><code>RequestResponse</code></td>\n<td>The same, and the answer</td>\n</tr>\n</tbody>\n</table>\n<p>For Secrets, use only <code>Metadata</code>. With the others, the log would have their content.</p>\n<h3>2. Turn it on</h3>\n<pre><code class=\"language-bash\">sudo cp /etc/kubernetes/manifests/kube-apiserver.yaml /root/\nsudo vi /etc/kubernetes/manifests/kube-apiserver.yaml\n</code></pre>\n<p>Add these flags to the list in <code>command</code>:</p>\n<pre><code class=\"language-yaml\">    - --audit-policy-file=/etc/kubernetes/audit/policy.yaml\n    - --audit-log-path=/var/log/kubernetes/audit/audit.log\n    - --audit-log-maxage=7\n    - --audit-log-maxbackup=2\n</code></pre>\n<p>Or without an editor:</p>\n<pre><code class=\"language-bash\">sudo sed -i 's#^    - --allow-privileged=true#    - --audit-policy-file=/etc/kubernetes/audit/policy.yaml\\n    - --audit-log-path=/var/log/kubernetes/audit/audit.log\\n    - --audit-log-maxage=7\\n    - --audit-log-maxbackup=2\\n&amp;#' /etc/kubernetes/manifests/kube-apiserver.yaml\n</code></pre>\n<p>The API server starts again, and that takes up to a minute. Wait until this shows the flag, and <code>ok</code>:</p>\n<pre><code class=\"language-bash\">pgrep -af kube-apiserver | grep -o 'audit-policy-file=[^ ]*'\nkubectl get --raw /readyz\n</code></pre>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get secret db -n prod\nsudo tail -n 1 /var/log/kubernetes/audit/audit.log | jq '{level, verb, user: .user.username, objectRef}'\n</code></pre>\n<p>The last line has the level <code>Metadata</code>, and the name of the Secret or of the list that somebody asked for.</p>\n<h3>Good to know</h3>\n<ul>\n<li>After a change to the policy, restart the API server. It reads the file only when it starts.</li>\n<li>The API server runs in a container, so it needs the two folders as volumes. Here they were ready: look for <code>audit</code> in <code>volumes</code> and <code>volumeMounts</code> of the manifest.</li>\n<li>Each request can have more than one line, one for each stage. <code>omitStages: [RequestReceived]</code> leaves out the first.</li>\n<li><code>--audit-log-maxsize</code> is the most megabytes of a file, before the API server starts a new one.</li>\n<li>If the API server does not start, look for the reason with <code>sudo crictl ps -a</code> and <code>sudo crictl logs &lt;container&gt;</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/\" target=\"_blank\" rel=\"noopener\">Auditing</a></li>\n</ul>"
+    },
+    {
+      "id": "falco-rule",
+      "title": "Write a rule for Falco",
+      "domain": "Monitoring, Logging and Runtime Security",
+      "topics": [
+        "behavioral-analytics"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "apk in a container makes the right alert",
+          "points": 5
+        },
+        {
+          "name": "It is for apt and apt-get too, and only in containers",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-w1</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\n</code></pre>\n<h3>Task</h3>\n<p>Falco runs on <code>lab-w1</code> as the service <code>falco</code>, and writes its alerts in the\njournal:</p>\n<pre><code class=\"language-bash\">sudo journalctl -u falco-modern-bpf\n</code></pre>\n<p>Nobody should install packages in a container that runs. Write a rule for that\nin <code>/etc/falco/falco_rules.local.yaml</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The rule is called <code>Package manager in container</code>, with the priority <code>ERROR</code></li>\n<li>It makes an alert when one of the programs <code>apk</code>, <code>apt</code> or <code>apt-get</code> starts in a container</li>\n<li>The alert has this text, with the name of the Pod and the command: <code>PACKAGES pod=shop-1 command=apk add curl</code></li>\n<li>It makes no alert for the same programs on the node</li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>The Pods of the Deployment <code>shop</code>, with Alpine, run on <code>lab-w1</code></li>\n<li>To test, run a command there: <code>sudo crictl exec $(sudo crictl ps -q --name shop) apk --version</code></li>\n</ul>",
+      "solution": "<p>Falco follows the system calls of the node, also the ones of the containers. A rule says which ones make an alert. Your own rules go in <code>/etc/falco/falco_rules.local.yaml</code>, because an update can replace <code>falco_rules.yaml</code>.</p>\n<p>Run every command on <code>lab-w1</code>.</p>\n<h3>1. Look at a rule that is already there</h3>\n<pre><code class=\"language-bash\">sudo grep -A 22 'rule: Terminal shell in container' /etc/falco/falco_rules.yaml\n</code></pre>\n<p>It has the same parts as yours: <code>rule</code>, <code>desc</code>, <code>condition</code>, <code>output</code> and <code>priority</code>. <code>spawned_process</code> and <code>container</code> are macros: short names for a condition.</p>\n<h3>2. Write the rule</h3>\n<pre><code class=\"language-bash\">sudo vi /etc/falco/falco_rules.local.yaml\n</code></pre>\n<p>Add:</p>\n<pre><code class=\"language-yaml\">- rule: Package manager in container\n  desc: Somebody runs a package manager inside a container\n  condition: spawned_process and container and proc.name in (apk, apt, apt-get)\n  output: &quot;PACKAGES pod=%k8s.pod.name command=%proc.cmdline&quot;\n  priority: ERROR\n</code></pre>\n<p>Or without an editor:</p>\n<pre><code class=\"language-bash\">sudo tee -a /etc/falco/falco_rules.local.yaml &gt; /dev/null &lt;&lt;'EOF'\n- rule: Package manager in container\n  desc: Somebody runs a package manager inside a container\n  condition: spawned_process and container and proc.name in (apk, apt, apt-get)\n  output: &quot;PACKAGES pod=%k8s.pod.name command=%proc.cmdline&quot;\n  priority: ERROR\nEOF\n</code></pre>\n<ul>\n<li><code>spawned_process</code> is true when a program starts</li>\n<li><code>container</code> is true only inside a container, so the node makes no alerts</li>\n<li>In <code>output</code>, each <code>%</code> has a field. Falco puts its value there</li>\n</ul>\n<h3>3. Restart Falco</h3>\n<pre><code class=\"language-bash\">sudo systemctl restart falco\nsleep 5\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">sudo crictl exec $(sudo crictl ps -q --name shop) apk --version\nsleep 2\nsudo journalctl -u falco-modern-bpf --no-pager | grep PACKAGES\n</code></pre>\n<p>The alert has the name of the Pod and <code>command=apk --version</code>. Falco adds more fields at the end of the line.</p>\n<h3>Good to know</h3>\n<ul>\n<li>To see if a file is right, use <code>sudo falco --validate &lt;file&gt;</code>. Give it <code>falco_rules.yaml</code> first, since the macros are there: <code>sudo falco -V /etc/falco/falco_rules.yaml -V /etc/falco/falco_rules.local.yaml</code>.</li>\n<li><code>sudo falco --list</code> shows every field, such as <code>%proc.name</code>, <code>%fd.name</code>, <code>%user.name</code> and <code>%container.id</code>.</li>\n<li>To change only a part of a rule of Falco, repeat its name and use <code>override</code>, such as <code>priority: replace</code>.</li>\n<li>The service is <code>falco-modern-bpf</code>, and <code>falco</code> is another name for it. The journal wants the first one.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://falco.org/docs/concepts/rules/\" target=\"_blank\" rel=\"noopener\">Falco rules</a></li>\n<li><a href=\"https://falco.org/docs/reference/rules/default-macros/\" target=\"_blank\" rel=\"noopener\">Default macros</a></li>\n</ul>"
+    },
+    {
+      "id": "stolen-token",
+      "title": "Investigate an attack in the audit log",
+      "domain": "Monitoring, Logging and Runtime Security",
+      "topics": [
+        "attack-investigation",
+        "audit-logs"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "account.txt has the right account",
+          "points": 4
+        },
+        {
+          "name": "What it left is gone, and the rest is still there",
+          "points": 6
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Somebody stole the token of a ServiceAccount of the namespace <code>apps</code>, and used\nit to read the Secret <code>cards</code> in the namespace <code>vault</code>. With the same account,\nthey left things in the cluster, so that they can come back.</p>\n<p>The file <code>/opt/incident/audit.log</code> has the audit log of that hour, with one\nrequest on each line, as JSON. <code>jq</code> is installed.</p>\n<p>Find the account, and clean the cluster.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The file <code>/opt/incident/account.txt</code> has the name of the ServiceAccount, without the namespace</li>\n<li>The objects that this account created are not in the cluster anymore</li>\n<li>Everything else is still there</li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>More than one account asked for the Secret, but only one got it</li>\n<li>Some names in the cluster are similar. Trust the log, and not the names</li>\n</ul>",
+      "solution": "<p>Each line of the audit log says who asked (<code>user</code>), from where (<code>sourceIPs</code>), what (<code>verb</code> and <code>objectRef</code>) and the answer (<code>responseStatus.code</code>). So start with what you know, the Secret, and follow the account.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Who got the Secret</h3>\n<pre><code class=\"language-bash\">cd /opt/incident\njq -c 'select(.objectRef.name == &quot;cards&quot;) | [.requestReceivedTimestamp, .user.username, .sourceIPs[0], .verb, .responseStatus.code]' audit.log\n</code></pre>\n<p>Three accounts asked for it. Two got <code>403</code>, and one got <code>200</code>. That one also asked from an address outside the cluster, <code>203.0.113.50</code>.</p>\n<p>Write its name, the part after the last <code>:</code>, in the place of <code>NAME</code>:</p>\n<pre><code class=\"language-bash\">echo NAME | sudo tee account.txt\n</code></pre>\n<h3>2. What else it did</h3>\n<pre><code class=\"language-bash\">jq -c 'select(.sourceIPs[0] == &quot;203.0.113.50&quot;) | [.requestReceivedTimestamp, .verb, .objectRef.resource, .objectRef.namespace, .objectRef.name, .responseStatus.code]' audit.log\n</code></pre>\n<p>After the Secret, it created a Pod in <code>kube-system</code> and a ClusterRoleBinding, both with the same name. That name is <code>node-agent</code> or <code>node-helper</code>, and the other one is from the administrator.</p>\n<h3>3. Delete them</h3>\n<p>With the name from the log in the place of <code>LEFT</code>:</p>\n<pre><code class=\"language-bash\">kubectl get clusterrolebinding LEFT -o wide\nkubectl delete pod LEFT -n kube-system\nkubectl delete clusterrolebinding LEFT\n</code></pre>\n<p>The first command shows why it matters: the binding gives <code>cluster-admin</code> to the account.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n kube-system | grep ^node-\nkubectl get clusterrolebindings | grep ^node-\n</code></pre>\n<p>Only the Pod and the binding of the administrator are left.</p>\n<h3>Good to know</h3>\n<ul>\n<li>To clean is not the end. Change every Secret that the account read, because the attacker still has the values.</li>\n<li>The token of a Pod stops working when the Pod is deleted. A token from <code>kubectl create token</code> works until it expires, or until you delete the ServiceAccount.</li>\n<li><code>403</code> in the log is useful too. Many of them from one account say that somebody is looking for a way in.</li>\n<li>Look also for new CronJobs, webhooks and ServiceAccounts. They are common places to leave something.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/\" target=\"_blank\" rel=\"noopener\">Auditing</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/security/rbac-good-practices/\" target=\"_blank\" rel=\"noopener\">RBAC Good Practices</a></li>\n</ul>"
+    },
+    {
+      "id": "suspicious-pod",
+      "title": "Find the Pod that reads what it should not",
+      "domain": "Monitoring, Logging and Runtime Security",
+      "topics": [
+        "threat-detection",
+        "behavioral-analytics"
+      ],
+      "minutes": 6,
+      "points": 10,
+      "checks": [
+        {
+          "name": "alert.txt has an alert about the file",
+          "points": 4
+        },
+        {
+          "name": "Only the right Deployment is stopped",
+          "points": 6
+        }
+      ],
+      "statement": "<h3>Nodes</h3>\n<p>Work on <code>lab-w1</code>, and on <code>lab-cp</code> for <code>kubectl</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\nseatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The namespace <code>prod</code> has the Deployments <code>api</code>, <code>cache</code> and <code>report</code>. Falco runs\non <code>lab-w1</code>, and says that a container there reads the file <code>/etc/shadow</code> again\nand again. Falco writes its alerts in the journal of the service\n<code>falco-modern-bpf</code>.</p>\n<p>Find which Deployment does it, and stop it.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The file <code>/opt/alert.txt</code> on <code>lab-w1</code> has one alert of Falco about this container, with the whole line</li>\n<li>The Deployment that reads <code>/etc/shadow</code> has 0 replicas</li>\n<li>The other two still have 1 Pod ready</li>\n</ul>",
+      "solution": "<p>The three Deployments look the same from the outside. Falco sees what each container does, and its alert has the name of the Pod.</p>\n<h3>1. Read the alerts</h3>\n<p>On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">sudo journalctl -u falco-modern-bpf --no-pager | grep /etc/shadow | tail -3\n</code></pre>\n<p>Look at the end of the line. <code>k8s_ns_name</code> has the namespace, <code>prod</code>, and <code>k8s_pod_name</code> has the Pod. The name of the Pod starts with the name of its Deployment.</p>\n<h3>2. Save one alert</h3>\n<p>On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">sudo journalctl -u falco-modern-bpf --no-pager | grep /etc/shadow | tail -1 | sudo tee /opt/alert.txt\n</code></pre>\n<h3>3. Stop the Deployment</h3>\n<p>On <code>lab-cp</code>, with the name from the alert in the place of <code>NAME</code>:</p>\n<pre><code class=\"language-bash\">kubectl scale deployment NAME -n prod --replicas=0\n</code></pre>\n<p>It changes each time you start the task.</p>\n<h3>4. Confirm</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">kubectl get deployments -n prod\n</code></pre>\n<p>One Deployment has <code>0/0</code>, and two have <code>1/1</code>. On <code>lab-w1</code>, wait some seconds, and there are no new alerts:</p>\n<pre><code class=\"language-bash\">sleep 15\nsudo journalctl -u falco-modern-bpf --no-pager --since -10s | grep /etc/shadow\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>If you delete only the Pod, the Deployment makes a new one.</li>\n<li>If an alert has only the id of the container, <code>sudo crictl ps --id &lt;id&gt;</code> shows its Pod.</li>\n<li>In a real incident, first keep the proof: the logs, the YAML of the Pod and, if you can, the container. With a NetworkPolicy, you can isolate the Pod and look at it later.</li>\n<li>The rule here is <code>Read sensitive file untrusted</code>, one of the normal rules of Falco.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://falco.org/docs/\" target=\"_blank\" rel=\"noopener\">Falco</a></li>\n<li><a href=\"https://falco.org/docs/concepts/rules/\" target=\"_blank\" rel=\"noopener\">Falco rules</a></li>\n</ul>"
+    }
+  ]
+}
