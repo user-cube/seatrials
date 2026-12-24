@@ -25,7 +25,7 @@
           {:else}
             <a class="examcard" href={app.address('home', exam.id)} style:--c={colour}>
               <span class="lid">{exam.name}</span><b>{exam.title}</b>
-              <span class="tags"><Format lab={exam.lab} />{#if exam.maturity}<span class="maturity">{app.t[exam.maturity]}</span>{/if}</span>
+              <span class="tags"><Format lab={exam.lab} />{#if exam.maturity}<span class="maturity">{app.t[exam.maturity]}</span>{/if}{#if exam.review}<span class="inreview">{app.t.inreview}</span>{/if}</span>
               <span>{!exam.lab ? app.t.examcard(exam.bank ?? 0, exam.mocks ?? 0) : exam.tasks ? app.t.labcard(exam.tasks) : app.t.labearly}</span>
               {#if solved || answered}<span class="mine">{exam.lab ? app.t.labline(solved) : app.t.examline(answered, right)}{#if last}<br>{app.t.lastmock(pct(last.right, last.of))}{/if}</span>{/if}
               <span class="act">{app.t.openexam}</span>

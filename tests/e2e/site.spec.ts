@@ -482,12 +482,14 @@ test('an exam says which titles it counts for', async ({ page }) => {
 
 test('an exam that is not complete says how far it is', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('a.examcard', { hasText: 'KCSA' }).locator('.maturity')).toHaveText('Alpha');
+  await expect(page.locator('a.examcard', { hasText: 'KCSA' }).locator('.maturity')).toHaveText('Beta');
+  await expect(page.locator('a.examcard', { hasText: 'KCSA' }).locator('.inreview')).toHaveText('In review');
+  await expect(page.locator('a.examcard', { hasText: 'KCNA' }).locator('.inreview')).toHaveCount(0);
   await expect(page.locator('a.examcard', { hasText: 'KCNA' }).locator('.maturity')).toHaveCount(0);
   await page.locator('a.examcard', { hasText: 'KCSA' }).click();
   await expect(page).toHaveURL(/\/kcsa$/);
   await expect(page.locator('#switch .maturity')).toBeVisible();
-  await expect(page.locator('#maturitynote')).toContainText('Nobody has reviewed');
+  await expect(page.locator('#maturitynote')).toContainText('still in review');
   await openPage(page, 'mocks');
   await page.locator('[data-go=mock2]').click();
   await expect(page.locator('#pos')).toHaveText('1 of 60');
