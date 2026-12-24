@@ -65,6 +65,7 @@ domains:
 labs:
   - |-
     kubectl create ns cka && kubectl -n cka create deploy web --image=nginx:1.29 --replicas=2
+    kubectl -n cka rollout status deploy/web
     kubectl -n cka scale deploy web --replicas=3
     kubectl -n cka set image deploy/web nginx=nginx:1.30 && kubectl -n cka rollout status deploy/web
   - |-
@@ -72,7 +73,7 @@ labs:
     kubectl -n cka rollout undo deploy/web
   - |-
     kubectl -n cka expose deploy web --port=80
-    kubectl -n cka run tmp --rm -it --image=busybox -- wget -qO- web
+    kubectl -n cka run tmp --rm -it --restart=Never --image=busybox -- wget -qO- web
   - |-
     kubectl -n cka apply -f - <<'EOF'
     apiVersion: networking.k8s.io/v1
@@ -80,7 +81,7 @@ labs:
     metadata: {name: deny-in}
     spec: {podSelector: {}, policyTypes: [Ingress]}
     EOF
-    kubectl -n cka run tmp --rm -it --image=busybox -- wget -qO- -T 3 web
+    kubectl -n cka run tmp --rm -it --restart=Never --image=busybox -- wget -qO- -T 3 web
   - |-
     kubectl -n cka create sa app
     kubectl -n cka create role reader --verb=get,list --resource=pods
@@ -89,16 +90,29 @@ labs:
   - |-
     kubectl -n cka apply -f - <<'EOF'
     apiVersion: v1
+    kind: PersistentVolume
+    metadata: {name: cka-data}
+    spec: {storageClassName: cka, capacity: {storage: 1Gi}, accessModes: [ReadWriteOnce], hostPath: {path: /tmp/cka-data}}
+    ---
+    apiVersion: v1
     kind: PersistentVolumeClaim
     metadata: {name: data}
-    spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 1Gi}}}
+    spec: {storageClassName: cka, accessModes: [ReadWriteOnce], resources: {requests: {storage: 1Gi}}}
+    ---
+    apiVersion: v1
+    kind: Pod
+    metadata: {name: disk}
+    spec:
+      containers: [{name: app, image: "nginx:1.30", volumeMounts: [{name: data, mountPath: /data}]}]
+      volumes: [{name: data, persistentVolumeClaim: {claimName: data}}]
     EOF
-    kubectl -n cka get pvc data
+    kubectl -n cka wait --for=condition=Ready pod/disk --timeout=60s
+    kubectl get pv cka-data && kubectl -n cka exec disk -- df /data
   - |-
     kubectl taint nodes <node> lab=yes:NoSchedule
     kubectl -n cka scale deploy web --replicas=6 && kubectl -n cka get pods -o wide
     kubectl taint nodes <node> lab=yes:NoSchedule-
-  - kubectl delete ns cka
+  - kubectl delete ns cka && kubectl delete pv cka-data
 study:
   access-control:
     - - Using RBAC Authorization

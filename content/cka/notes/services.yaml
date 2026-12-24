@@ -24,8 +24,8 @@ concepts:
       en: EndpointSlices
       pt: EndpointSlices
     text:
-      en: The list of ready Pods behind a Service. Empty means the selector matches no ready Pod.
-      pt: A lista de Pods prontos atrás de um Service. Vazia quer dizer que o selector não corresponde a nenhum Pod pronto.
+      en: The addresses of the Pods behind a Service, also of Pods that are not ready. Empty means the selector matches no Pod.
+      pt: Os endereços dos Pods atrás de um Service, também dos que não estão prontos. Vazio quer dizer que o selector não corresponde a nenhum Pod.
 exam:
   - en: port is the port of the Service, targetPort the port of the container. A wrong targetPort gives refused connections.
     pt: O port é a porta do Service, o targetPort a do contentor. Um targetPort errado dá ligações recusadas.

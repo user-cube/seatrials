@@ -18,8 +18,8 @@ concepts:
       en: Eviction
       pt: Eviction
     text:
-      en: With little memory or disk left, the kubelet removes Pods. BestEffort Pods go first.
-      pt: Com pouca memória ou disco livre, o kubelet retira Pods. Os BestEffort saem primeiro.
+      en: With little memory or disk left, the kubelet removes Pods. Pods that use more than their requests go first, by priority.
+      pt: Com pouca memória ou disco livre, o kubelet retira Pods. Saem primeiro os que usam mais do que os requests, por prioridade.
   - term:
       en: QoS classes
       pt: Classes de QoS
@@ -29,5 +29,5 @@ concepts:
 exam:
   - en: kubectl top pods -A --sort-by=memory finds the Pod that uses the most.
     pt: O kubectl top pods -A --sort-by=memory encontra o Pod que usa mais.
-  - en: OOMKilled is the container over its memory limit. Evicted is the node out of memory.
-    pt: OOMKilled é o contentor acima do limit de memória. Evicted é o nó sem memória.
+  - en: OOMKilled is the container over its memory limit. Evicted is the node out of memory or disk.
+    pt: OOMKilled é o contentor acima do limit de memória. Evicted é o nó sem memória ou disco.

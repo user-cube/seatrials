@@ -48,7 +48,7 @@ items:
         text:
           en: The versions you can upgrade to
           pt: As versões para que podes atualizar
-      - run: sudo kubeadm upgrade apply v1.38.1
+      - run: sudo kubeadm upgrade apply v1.38.0
         text:
           en: Upgrades the control plane
           pt: Atualiza o control plane

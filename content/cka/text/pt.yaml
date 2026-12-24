@@ -26,7 +26,7 @@ conf:
   - - Requests / limits
     - O que o scheduler reserva / o máximo no nó.
   - - OOMKilled / Evicted
-    - O contentor acima do limit / o nó sem memória.
+    - O contentor acima do limit / o nó sem memória ou disco.
   - - nodeSelector / affinity / taint
     - O Pod pede labels / o mesmo, com mais regras / o nó afasta Pods.
   - - port / targetPort / nodePort
@@ -96,7 +96,7 @@ labs:
   - Expõe-o e chega lá pelo nome a partir de outro Pod.
   - Bloqueia todo o tráfego de entrada com uma NetworkPolicy e vê o mesmo teste falhar.
   - Dá a uma ServiceAccount o direito de listar Pods e confirma.
-  - Pede armazenamento com um PVC e monta-o num Pod.
+  - Cria um volume, pede-o com um PVC e monta-o num Pod.
   - Põe uma taint num nó e vê para onde vão os Pods novos.
   - Limpa tudo.
 refhint: NotReady, etcd, drain…

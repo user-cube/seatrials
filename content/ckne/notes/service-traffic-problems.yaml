@@ -6,8 +6,8 @@ concepts:
       en: No endpoints
       pt: Sem endpoints
     text:
-      en: The selector does not match the labels, or no Pod is ready.
-      pt: O selector não corresponde às labels, ou nenhum Pod está pronto.
+      en: The selector does not match the labels. A Pod that is not ready is still in the list, but gets no traffic.
+      pt: O selector não corresponde às labels. Um Pod que não está pronto continua na lista, mas não recebe tráfego.
   - term:
       en: Connection refused
       pt: Connection refused
