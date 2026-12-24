@@ -26,7 +26,7 @@ conf:
   - - Requests / limits
     - What the scheduler reserves / the maximum on the node.
   - - OOMKilled / Evicted
-    - The container over its limit / the node out of memory.
+    - The container over its limit / the node out of memory or disk.
   - - nodeSelector / affinity / taint
     - The Pod asks for labels / the same, with more rules / the node keeps Pods away.
   - - port / targetPort / nodePort
@@ -96,7 +96,7 @@ labs:
   - Expose it and reach it by name from another Pod.
   - Block all incoming traffic with a NetworkPolicy, and see the same test fail.
   - Give a ServiceAccount the right to list Pods, and check it.
-  - Ask for storage with a PVC, and mount it in a Pod.
+  - Create a volume, ask for it with a PVC, and mount it in a Pod.
   - Taint a node and see where new Pods go.
   - Clean everything up.
 refhint: NotReady, etcd, drain…

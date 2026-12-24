@@ -27,7 +27,7 @@ concepts:
       en: The plugins are installed and upgraded apart from Kubernetes, often as DaemonSets.
       pt: Os plugins instalam-se e atualizam-se à parte do Kubernetes, muitas vezes como DaemonSets.
 exam:
-  - en: A node is NotReady with "network plugin not initialized" until a CNI plugin is installed.
-    pt: Um nó fica NotReady com "network plugin not initialized" até haver um plugin CNI instalado.
+  - en: A node is NotReady with NetworkPluginNotReady until a CNI plugin is installed.
+    pt: Um nó fica NotReady com NetworkPluginNotReady até haver um plugin CNI instalado.
   - en: kubectl get csidrivers lists the CSI drivers of the cluster.
     pt: O kubectl get csidrivers lista os drivers CSI do cluster.

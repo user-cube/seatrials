@@ -6,8 +6,8 @@ concepts:
       en: Endpoints
       pt: Endpoints
     text:
-      en: "No endpoints: the selector matches no ready Pod. With endpoints and no answer: check targetPort."
-      pt: "Sem endpoints: o selector não corresponde a nenhum Pod pronto. Com endpoints e sem resposta: verifica o targetPort."
+      en: "No endpoints: the selector matches no Pod. With endpoints and no answer: check if the Pods are ready, then targetPort."
+      pt: "Sem endpoints: o selector não corresponde a nenhum Pod. Com endpoints e sem resposta: vê se os Pods estão prontos, depois o targetPort."
   - term:
       en: DNS
       pt: DNS

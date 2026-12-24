@@ -29,5 +29,5 @@ concepts:
 exam:
   - en: kubectl create configmap and kubectl create secret generic take --from-literal and --from-file.
     pt: O kubectl create configmap e o kubectl create secret generic aceitam --from-literal e --from-file.
-  - en: A Pod that refers to a key that does not exist stays in CreateContainerConfigError.
-    pt: Um Pod que refere uma chave que não existe fica em CreateContainerConfigError.
+  - en: "A variable from a key that does not exist: CreateContainerConfigError. A volume from an object that does not exist: ContainerCreating."
+    pt: "Uma variável de uma chave que não existe: CreateContainerConfigError. Um volume de um objeto que não existe: ContainerCreating."

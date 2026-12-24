@@ -49,8 +49,8 @@ items:
   - sign: "Service: no answer"
     run: kubectl get endpointslices -l kubernetes.io/service-name=<service>
     text:
-      en: If there are no endpoints, the selector matches no ready Pod. If there are, check targetPort.
-      pt: Se não há endpoints, o selector não corresponde a nenhum Pod pronto. Se há, verifica o targetPort.
+      en: If there are no endpoints, the selector matches no Pod. If there are, check if the Pods are ready, then targetPort.
+      pt: Se não há endpoints, o selector não corresponde a nenhum Pod. Se há, vê se os Pods estão prontos, depois o targetPort.
   - sign: Service name not found
     run: kubectl -n kube-system get pods -l k8s-app=kube-dns
     text:
