@@ -1,0 +1,33 @@
+summary:
+  en: Fewer packages mean fewer vulnerabilities, and fewer tools for an attacker.
+  pt: Menos pacotes são menos vulnerabilidades, e menos ferramentas para um atacante.
+concepts:
+  - term:
+      en: Multi-stage build
+      pt: Build multi-stage
+    text:
+      en: One stage compiles. The last one has only the result, with COPY --from.
+      pt: Uma fase compila. A última só tem o resultado, com COPY --from.
+  - term:
+      en: Distroless, scratch
+      pt: Distroless, scratch
+    text:
+      en: No shell and no package manager. scratch is completely empty.
+      pt: Sem shell nem gestor de pacotes. scratch está completamente vazia.
+  - term:
+      en: USER
+      pt: USER
+    text:
+      en: The account of the container. With a number, runAsNonRoot can check it.
+      pt: A conta do contentor. Com um número, o runAsNonRoot consegue verificá-la.
+  - term:
+      en: Layers
+      pt: Camadas
+    text:
+      en: A file deleted in a later layer is still in the image. Never copy passwords.
+      pt: Um ficheiro apagado numa camada posterior continua na imagem. Nunca copies palavras-passe.
+exam:
+  - en: "Pin the base image: a tag with a version, or better, a digest. Never latest."
+    pt: "Fixa a imagem base: uma tag com versão ou, melhor, um digest. Nunca latest."
+  - en: Without a shell, use kubectl debug -it <pod> --image=busybox --target=<container>.
+    pt: Sem shell, usa kubectl debug -it <pod> --image=busybox --target=<contentor>.

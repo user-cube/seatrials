@@ -1,0 +1,35 @@
+summary:
+  en: Each request passes authentication, authorization and admission. Close what lets a request go around one of them.
+  pt: Cada pedido passa por autenticação, autorização e admissão. Fecha o que deixa um pedido contornar uma delas.
+concepts:
+  - term:
+      en: --anonymous-auth
+      pt: --anonymous-auth
+    text:
+      en: With false, a request without credentials gets 401.
+      pt: Com false, um pedido sem credenciais recebe 401.
+  - term:
+      en: --authorization-mode
+      pt: --authorization-mode
+    text:
+      en: Node,RBAC. Never AlwaysAllow.
+      pt: Node,RBAC. Nunca AlwaysAllow.
+  - term:
+      en: NodeRestriction
+      pt: NodeRestriction
+    text:
+      en: In --enable-admission-plugins. A kubelet can then change only its node and its Pods.
+      pt: Em --enable-admission-plugins. Um kubelet só pode então mudar o seu nó e os seus Pods.
+  - term:
+      en: Ways around it
+      pt: Formas de contornar
+    text:
+      en: The manifests folder, the kubelet API, etcd and the socket of the container runtime.
+      pt: A pasta manifests, a API do kubelet, o etcd e o socket do container runtime.
+exam:
+  - en: Copy kube-apiserver.yaml to another folder before you edit it. A copy inside manifests also runs.
+    pt: Copia o kube-apiserver.yaml para outra pasta antes de o editares. Uma cópia dentro de manifests também corre.
+  - en: With --anonymous-auth=false, the probes of the API server also get 401, and the kubelet restarts it. A list of paths in AuthenticationConfiguration avoids it.
+    pt: Com --anonymous-auth=false, as probes do API server também recebem 401, e o kubelet reinicia-o. Uma lista de caminhos em AuthenticationConfiguration evita-o.
+  - en: "If the API does not come back: crictl ps -a and crictl logs <id>."
+    pt: "Se a API não voltar: crictl ps -a e crictl logs <id>."

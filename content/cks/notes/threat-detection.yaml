@@ -1,0 +1,33 @@
+summary:
+  en: "Look for what a workload never does on a normal day: a shell, a new program, a strange file or connection."
+  pt: "Procura o que uma aplicação nunca faz num dia normal: uma shell, um programa novo, um ficheiro ou uma ligação estranha."
+concepts:
+  - term:
+      en: Signs in a container
+      pt: Sinais num contentor
+    text:
+      en: A shell, a package manager, a program that is not in the image, reads of /etc/shadow or of the token.
+      pt: Uma shell, um gestor de pacotes, um programa que não está na imagem, leituras de /etc/shadow ou do token.
+  - term:
+      en: Signs on a node
+      pt: Sinais num nó
+    text:
+      en: CPU that stays high, unknown processes, and new files in the manifests folder or in cron.
+      pt: CPU sempre alto, processos desconhecidos, e ficheiros novos na pasta manifests ou no cron.
+  - term:
+      en: Signs in the API
+      pt: Sinais na API
+    text:
+      en: exec, reads of many Secrets, new ClusterRoleBindings, and many answers 403.
+      pt: exec, leituras de muitos Secrets, ClusterRoleBindings novos e muitas respostas 403.
+  - term:
+      en: MITRE ATT&CK
+      pt: MITRE ATT&CK
+    text:
+      en: The tactics and techniques of attackers, with a matrix for containers.
+      pt: As táticas e técnicas dos atacantes, com uma matriz para contentores.
+exam:
+  - en: "From the id of a container in an alert to its Pod: crictl ps --id <id>."
+    pt: "Do id de um contentor num alerta até ao seu Pod: crictl ps --id <id>."
+  - en: "Stop the right thing: scale its Deployment to 0. A deleted Pod comes back."
+    pt: "Para a coisa certa: passa o Deployment para 0 réplicas. Um Pod apagado volta."

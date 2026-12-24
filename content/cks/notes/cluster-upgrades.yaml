@@ -1,0 +1,27 @@
+summary:
+  en: "Old versions stop getting security fixes. Upgrade one minor version at a time: control plane first, then the workers."
+  pt: "As versões antigas deixam de receber correções de segurança. Atualiza uma versão minor de cada vez: primeiro o control plane, depois os workers."
+concepts:
+  - term:
+      en: Support
+      pt: Suporte
+    text:
+      en: The project keeps the three most recent minor versions.
+      pt: O projeto mantém as três versões minor mais recentes.
+  - term:
+      en: Order on a node
+      pt: Ordem num nó
+    text:
+      en: kubeadm, then drain, then kubelet and kubectl, then restart and uncordon.
+      pt: kubeadm, depois drain, depois kubelet e kubectl, depois reiniciar e uncordon.
+  - term:
+      en: Version skew
+      pt: Diferença de versões
+    text:
+      en: The kubelet can be older than the API server, up to three minor versions, but never newer.
+      pt: O kubelet pode ser mais antigo do que o API server, até três versões minor, mas nunca mais novo.
+exam:
+  - en: "First control plane node: kubeadm upgrade plan and kubeadm upgrade apply v<version>. All the others: kubeadm upgrade node."
+    pt: "Primeiro nó do control plane: kubeadm upgrade plan e kubeadm upgrade apply v<versão>. Todos os outros: kubeadm upgrade node."
+  - en: The package repository has the minor version in its address. Change it to install the next one.
+    pt: O repositório de pacotes tem a versão minor no endereço. Muda-a para instalar a seguinte.

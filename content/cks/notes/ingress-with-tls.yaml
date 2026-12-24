@@ -1,0 +1,33 @@
+summary:
+  en: An Ingress gives HTTPS to an application with a certificate in a Secret. The traffic behind it is plain HTTP, unless you change that.
+  pt: Um Ingress dá HTTPS a uma aplicação com um certificado num Secret. O tráfego atrás dele é HTTP simples, a não ser que o mudes.
+concepts:
+  - term:
+      en: TLS Secret
+      pt: Secret TLS
+    text:
+      en: Type kubernetes.io/tls, with the keys tls.crt and tls.key, in the namespace of the Ingress.
+      pt: Tipo kubernetes.io/tls, com as chaves tls.crt e tls.key, no namespace do Ingress.
+  - term:
+      en: spec.tls
+      pt: spec.tls
+    text:
+      en: hosts and secretName. The host must be the same as in the rules and in the certificate.
+      pt: hosts e secretName. O host tem de ser o mesmo das regras e do certificado.
+  - term:
+      en: ingressClassName
+      pt: ingressClassName
+    text:
+      en: Which controller serves this Ingress. kubectl get ingressclass lists them.
+      pt: Que controlador serve este Ingress. O kubectl get ingressclass lista-os.
+  - term:
+      en: ssl-redirect
+      pt: ssl-redirect
+    text:
+      en: An annotation of ingress-nginx. With TLS on, it already sends HTTP to HTTPS.
+      pt: Uma anotação do ingress-nginx. Com TLS ligado, já envia o HTTP para HTTPS.
+exam:
+  - en: kubectl create secret tls web --cert=<file> --key=<file> -n <namespace> creates the Secret.
+    pt: kubectl create secret tls web --cert=<ficheiro> --key=<ficheiro> -n <namespace> cria o Secret.
+  - en: "Test the name without DNS: curl -kv https://<host> --resolve <host>:443:<ip>. Look at the subject of the certificate."
+    pt: "Testa o nome sem DNS: curl -kv https://<host> --resolve <host>:443:<ip>. Vê o subject do certificado."

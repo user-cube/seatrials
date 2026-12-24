@@ -1,0 +1,35 @@
+summary:
+  en: Find out what happened, how far it went and how to stop it, without destroying the evidence.
+  pt: Descobre o que aconteceu, até onde foi e como o parar, sem destruir as provas.
+concepts:
+  - term:
+      en: Contain
+      pt: Conter
+    text:
+      en: Isolate the Pod with a network policy and cordon the node. Do not delete yet.
+      pt: Isola o Pod com uma network policy e faz cordon do nó. Não apagues ainda.
+  - term:
+      en: Look
+      pt: Ver
+    text:
+      en: Logs, events, kubectl debug, and crictl on the node. The audit log says who did what.
+      pt: Logs, eventos, kubectl debug, e crictl no nó. O registo de auditoria diz quem fez o quê.
+  - term:
+      en: Phases
+      pt: Fases
+    text:
+      en: Initial access, execution, persistence, privilege escalation, lateral movement, impact.
+      pt: Acesso inicial, execução, persistência, escalada de privilégios, movimento lateral, impacto.
+  - term:
+      en: Persistence
+      pt: Persistência
+    text:
+      en: Look for new CronJobs, static Pods, bindings, ServiceAccounts and webhooks.
+      pt: Procura CronJobs, static Pods, bindings, ServiceAccounts e webhooks novos.
+exam:
+  - en: "Filter the audit log: jq -r 'select(.user.username==\"<user>\") | [.verb, .objectRef.resource, .objectRef.name] | @tsv' <file>."
+    pt: "Filtra o registo de auditoria: jq -r 'select(.user.username==\"<utilizador>\") | [.verb, .objectRef.resource, .objectRef.name] | @tsv' <ficheiro>."
+  - en: "A stolen token of a ServiceAccount: remove its bindings, and delete the Pod that it belongs to."
+    pt: "Um token roubado de uma ServiceAccount: retira os bindings e apaga o Pod a que pertence."
+  - en: "From a process of the node to its container: cat /proc/<pid>/cgroup."
+    pt: "De um processo do nó até ao seu contentor: cat /proc/<pid>/cgroup."

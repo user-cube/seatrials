@@ -1,0 +1,33 @@
+summary:
+  en: Close to the outside every port that nobody there needs, on the nodes and in the cloud.
+  pt: Fecha ao exterior todas as portas de que lá ninguém precisa, nos nós e na cloud.
+concepts:
+  - term:
+      en: Control plane
+      pt: Control plane
+    text:
+      en: 6443 for the clients. 2379-2380, 10257 and 10259 only for the control plane.
+      pt: 6443 para os clientes. 2379-2380, 10257 e 10259 só para o control plane.
+  - term:
+      en: Workers
+      pt: Workers
+    text:
+      en: 10250 for the control plane, and 30000-32767 only if you use NodePorts.
+      pt: 10250 para o control plane, e 30000-32767 só se usares NodePorts.
+  - term:
+      en: Firewall of the node
+      pt: Firewall do nó
+    text:
+      en: ufw or nftables. Filters the node, not the traffic between Pods.
+      pt: ufw ou nftables. Filtra o nó e não o tráfego entre Pods.
+  - term:
+      en: Traffic that leaves
+      pt: Tráfego que sai
+    text:
+      en: A NetworkPolicy of egress limits what a compromised Pod can call.
+      pt: Uma NetworkPolicy de egress limita o que um Pod comprometido pode chamar.
+exam:
+  - en: "Allow SSH before you turn on a firewall: ufw allow 22/tcp, then ufw enable."
+    pt: "Permite o SSH antes de ligares uma firewall: ufw allow 22/tcp, depois ufw enable."
+  - en: "Check from another machine: nc -zv -w 3 <node> <port>."
+    pt: "Verifica a partir de outra máquina: nc -zv -w 3 <nó> <porta>."

@@ -1,0 +1,35 @@
+summary:
+  en: "The API server can record each request: who, what, when and the result. A policy says how much to keep."
+  pt: "O API server pode registar cada pedido: quem, o quê, quando e o resultado. Uma política diz quanto guardar."
+concepts:
+  - term:
+      en: Levels
+      pt: Níveis
+    text:
+      en: None, Metadata, Request (with the body) and RequestResponse (also with the answer).
+      pt: None, Metadata, Request (com o corpo) e RequestResponse (também com a resposta).
+  - term:
+      en: Rules
+      pt: Regras
+    text:
+      en: The first one that matches wins. Put the specific ones first, and one for all the rest at the end.
+      pt: Ganha a primeira que corresponde. Põe as específicas primeiro e, no fim, uma para tudo o resto.
+  - term:
+      en: Flags
+      pt: Flags
+    text:
+      en: --audit-policy-file and --audit-log-path. Without a policy, nothing is recorded.
+      pt: --audit-policy-file e --audit-log-path. Sem uma política, nada é registado.
+  - term:
+      en: Rotation
+      pt: Rotação
+    text:
+      en: --audit-log-maxage in days, --audit-log-maxbackup in files, --audit-log-maxsize in megabytes.
+      pt: --audit-log-maxage em dias, --audit-log-maxbackup em ficheiros, --audit-log-maxsize em megabytes.
+exam:
+  - en: The policy and the folder of the log need a volume and a volumeMount in kube-apiserver.yaml. The folder cannot be readOnly.
+    pt: A política e a pasta do registo precisam de um volume e de um volumeMount em kube-apiserver.yaml. A pasta não pode ser readOnly.
+  - en: Secrets only at Metadata. The other levels write their values in the log.
+    pt: Secrets só em Metadata. Os outros níveis escrevem os valores no registo.
+  - en: The API server reads the policy only when it starts.
+    pt: O API server só lê a política quando arranca.

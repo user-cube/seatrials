@@ -1,0 +1,142 @@
+sources:
+  - - kubectl reference
+    - https://kubernetes.io/docs/reference/kubectl/generated/
+  - - Encrypting Data at Rest
+    - https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+  - - bom generate
+    - https://kubernetes-sigs.github.io/bom/cli-reference/bom_generate/
+  - - Trivy
+    - https://trivy.dev/docs/latest/
+  - - kube-bench
+    - https://github.com/aquasecurity/kube-bench/blob/main/docs/running.md
+  - - Falco rules
+    - https://falco.org/docs/concepts/rules/
+items:
+  - title:
+      en: Find permissions
+      pt: Encontrar permissões
+    items:
+      - run: kubectl auth can-i list secrets -n dev --as=system:serviceaccount:dev:app
+        text:
+          en: Asks for one permission of an account
+          pt: Pergunta por uma permissão de uma conta
+      - run: kubectl get rolebindings,clusterrolebindings -A -o wide
+        text:
+          en: Who has each role
+          pt: Quem tem cada role
+      - run: kubectl create role reader --verb=get,list --resource=pods -n dev
+        text:
+          en: A Role with only two verbs
+          pt: Um Role só com dois verbos
+      - run: kubectl create rolebinding app --role=reader --serviceaccount=dev:app -n dev
+        text:
+          en: Gives it to a ServiceAccount
+          pt: Dá-o a uma ServiceAccount
+  - title:
+      en: Pods and namespaces
+      pt: Pods e namespaces
+    items:
+      - run: kubectl label --dry-run=server --overwrite ns --all pod-security.kubernetes.io/enforce=baseline
+        text:
+          en: Shows which Pods break the level, and changes nothing
+          pt: Mostra que Pods não cumprem o nível e não muda nada
+      - run: kubectl explain pod.spec.containers.securityContext
+        text:
+          en: The security fields of a container
+          pt: Os campos de segurança de um contentor
+      - run: kubectl exec <pod> -- grep -E "Seccomp:|NoNewPrivs|CapEff" /proc/1/status
+        text:
+          en: What the kernel really applies
+          pt: O que o kernel aplica mesmo
+  - title:
+      en: Secrets
+      pt: Secrets
+    items:
+      - run: kubectl get secret db -o jsonpath='{.data.password}' | base64 -d
+        text:
+          en: Reads one value
+          pt: Lê um valor
+      - run: head -c 32 /dev/urandom | base64
+        text:
+          en: A key for the EncryptionConfiguration
+          pt: Uma chave para a EncryptionConfiguration
+      - run: kubectl get secrets -A -o json | kubectl replace -f -
+        text:
+          en: Writes all the Secrets again, now encrypted
+          pt: Escreve de novo todos os Secrets, agora cifrados
+  - title:
+      en: On the node
+      pt: No nó
+    items:
+      - run: ss -tulpn
+        text:
+          en: Open ports and their processes
+          pt: Portas abertas e os seus processos
+      - run: systemctl disable --now <service>
+        text:
+          en: Stops a service for good
+          pt: Para um serviço de vez
+      - run: sha256sum /usr/bin/kubelet
+        text:
+          en: The checksum of a binary
+          pt: O checksum de um binário
+      - run: kube-bench run --targets node --check 4.2.1
+        text:
+          en: One check of the CIS Benchmark
+          pt: Uma verificação do CIS Benchmark
+      - run: crictl ps -a --name kube-apiserver
+        text:
+          en: The API server, even when kubectl does not work
+          pt: O API server, mesmo quando o kubectl não funciona
+  - title:
+      en: Kernel
+      pt: Kernel
+    items:
+      - run: apparmor_parser -r <file>
+        text:
+          en: Loads an AppArmor profile, or replaces it
+          pt: Carrega um perfil de AppArmor, ou substitui-o
+      - run: aa-status
+        text:
+          en: The profiles that are loaded, by name
+          pt: Os perfis carregados, pelo nome
+      - run: mkdir -p /var/lib/kubelet/seccomp/profiles
+        text:
+          en: A folder for seccomp profiles. It does not exist at the start
+          pt: Uma pasta para os perfis de seccomp. No início não existe
+  - title:
+      en: Images
+      pt: Imagens
+    items:
+      - run: trivy image --severity HIGH,CRITICAL <image>
+        text:
+          en: The serious vulnerabilities of an image
+          pt: As vulnerabilidades graves de uma imagem
+      - run: trivy image --format spdx-json --output sbom.json <image>
+        text:
+          en: Writes an SBOM
+          pt: Escreve um SBOM
+      - run: bom generate --image <image> --format json --output sbom.json
+        text:
+          en: The same, with the tool of Kubernetes
+          pt: O mesmo, com a ferramenta do Kubernetes
+      - run: kubesec scan pod.yaml
+        text:
+          en: Finds insecure settings in a manifest
+          pt: Encontra definições inseguras num manifesto
+  - title:
+      en: Alerts and audit
+      pt: Alertas e auditoria
+    items:
+      - run: falco -V /etc/falco/falco_rules.local.yaml
+        text:
+          en: Checks your rules before you use them
+          pt: Verifica as tuas regras antes de as usares
+      - run: jq -r 'select(.verb=="delete") | [.user.username, .objectRef.resource, .objectRef.name] | @tsv' audit.log
+        text:
+          en: Who deleted what
+          pt: Quem apagou o quê
+      - run: crictl ps --id <id>
+        text:
+          en: The Pod of a container, from its id
+          pt: O Pod de um contentor, a partir do id

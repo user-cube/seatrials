@@ -1,0 +1,33 @@
+summary:
+  en: "Decide which images can run: only from your registries, and only with a good signature. Admission control enforces it."
+  pt: "Decide que imagens podem correr: só dos teus registos e só com uma boa assinatura. O controlo de admissão faz cumprir isso."
+concepts:
+  - term:
+      en: Digest
+      pt: Digest
+    text:
+      en: image@sha256:… is always the same content. A tag can move to another image.
+      pt: image@sha256:… é sempre o mesmo conteúdo. Uma tag pode passar para outra imagem.
+  - term:
+      en: cosign
+      pt: cosign
+    text:
+      en: cosign sign and cosign verify. It checks who signed the image, and that it did not change.
+      pt: cosign sign e cosign verify. Verifica quem assinou a imagem e que ela não mudou.
+  - term:
+      en: ValidatingAdmissionPolicy
+      pt: ValidatingAdmissionPolicy
+    text:
+      en: Rules in CEL inside the API server. It does nothing without a binding.
+      pt: Regras em CEL dentro do API server. Não faz nada sem um binding.
+  - term:
+      en: ImagePolicyWebhook
+      pt: ImagePolicyWebhook
+    text:
+      en: "An admission plugin that asks an external service. defaultAllow: false refuses if the service does not answer."
+      pt: "Um plugin de admissão que pergunta a um serviço externo. defaultAllow: false recusa se o serviço não responder."
+exam:
+  - en: 'In CEL: object.spec.containers.all(c, c.image.startsWith("registry.example.com/")). Keep the last /, and check the initContainers too.'
+    pt: 'Em CEL: object.spec.containers.all(c, c.image.startsWith("registry.example.com/")). Mantém a última /, e verifica também os initContainers.'
+  - en: For ImagePolicyWebhook, the API server needs the plugin, --admission-control-config-file and the files mounted in its Pod.
+    pt: Para o ImagePolicyWebhook, o API server precisa do plugin, de --admission-control-config-file e dos ficheiros montados no seu Pod.

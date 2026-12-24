@@ -1,4 +1,4 @@
-intro: Todos os temas do currículo oficial, com as páginas para os estudar, as tarefas práticas e as regras do exame. As notas vêm mais tarde.
+intro: Tarefas práticas num cluster real e notas sobre cada tema do currículo. Primeiro estuda, depois resolve as tarefas contra o relógio. As tarefas são sempre em inglês.
 mockp: O CKS não tem perguntas de escolha múltipla.
 topicp: O CKS não tem perguntas de escolha múltipla.
 checked: Verificado nas páginas oficiais a 22 de dezembro de 2026. As regras e os preços mudam, por isso confirma lá antes do exame.
@@ -10,7 +10,35 @@ courses:
     - https://kubernetes.io/docs/concepts/security/
     - Os conceitos base da segurança num cluster, em inglês.
 mocks: {}
-conf: []
+conf:
+  - - Role / RoleBinding
+    - O que se pode fazer / quem o pode fazer.
+  - - Authentication / authorization / admission
+    - Quem és / o que podes fazer / se este objeto é aceitável.
+  - - enforce / warn / audit
+    - Rejeita o Pod / avisa o utilizador / escreve no registo de auditoria.
+  - - baseline / restricted
+    - Bloqueia as formas conhecidas de chegar ao nó / pede também as boas práticas.
+  - - AppArmor / seccomp
+    - A que é que um programa pode aceder / que chamadas de sistema pode fazer.
+  - - "localhostProfile: AppArmor / seccomp"
+    - O nome dentro do perfil / o caminho do ficheiro.
+  - - runAsNonRoot / runAsUser
+    - Recusa arrancar como root / escolhe o utilizador.
+  - - gVisor / Kata Containers
+    - Um kernel em user space / uma pequena máquina virtual.
+  - - PERMISSIVE / STRICT
+    - Também aceita texto simples / só mutual TLS.
+  - - base64 / encryption
+    - Qualquer pessoa o descodifica / precisa da chave.
+  - - Tag / digest
+    - Pode passar para outra imagem / sempre o mesmo conteúdo.
+  - - SBOM / signature
+    - O que há dentro da imagem / quem a fez.
+  - - Falco / audit log
+    - O que acontece dentro dos contentores e nós / os pedidos à API.
+  - - Metadata / Request / RequestResponse
+    - Quem e o quê / também o corpo / também a resposta.
 facts:
   - - 2 h
     - para resolver as tarefas
@@ -64,6 +92,13 @@ rules:
     - - O resultado chega por email em 24 horas.
       - Nunca partilhes tarefas do exame, nem de memória. Podes perder as certificações.
       - Para renovar, volta a passar no exame antes de expirar.
-labs: []
+labs:
+  - Cria um namespace que impõe restricted e vê-o recusar um Pod.
+  - Muda-o para baseline e arranca o mesmo Pod com um Service.
+  - Dá a uma ServiceAccount só o que ela precisa e pergunta o que ela pode fazer.
+  - Cria um Secret e vê que o base64 não esconde nada.
+  - Bloqueia o tráfego que entra e vê que o Service já não responde. Precisa de um plugin de rede com políticas.
+  - Vê se há um perfil de seccomp ligado (2) ou desligado (0), e o volume com o token de que este Pod não precisa.
+  - Limpa tudo.
 refhint: AppArmor, Falco, audit…
 noteshint: RBAC, seccomp, SBOM…

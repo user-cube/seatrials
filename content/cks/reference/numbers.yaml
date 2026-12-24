@@ -1,0 +1,62 @@
+sources:
+  - - Ports and Protocols
+    - https://kubernetes.io/docs/reference/networking/ports-and-protocols/
+  - - Encrypting Data at Rest
+    - https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+  - - Version Skew Policy
+    - https://kubernetes.io/releases/version-skew-policy/
+  - - seccomp
+    - https://kubernetes.io/docs/tutorials/security/seccomp/
+items:
+  - value: "6443"
+    text:
+      en: API server port
+      pt: porta do API server
+  - value: 2379-2380
+    text:
+      en: "etcd ports: clients and peers"
+      pt: "portas do etcd: clientes e pares"
+  - value: "10250"
+    text:
+      en: kubelet port
+      pt: porta do kubelet
+  - value: 169.254.169.254
+    text:
+      en: metadata service of most clouds
+      pt: serviço de metadata da maioria das clouds
+  - value: /etc/kubernetes/manifests
+    text:
+      en: static Pods, such as the API server
+      pt: static Pods, como o API server
+  - value: /var/lib/kubelet/config.yaml
+    text:
+      en: configuration of the kubelet
+      pt: configuração do kubelet
+  - value: /var/lib/kubelet/seccomp
+    text:
+      en: seccomp profiles
+      pt: perfis de seccomp
+  - value: /etc/apparmor.d
+    text:
+      en: AppArmor profiles, by convention
+      pt: perfis de AppArmor, por convenção
+  - value: /etc/falco
+    text:
+      en: configuration and rules of Falco
+      pt: configuração e regras do Falco
+  - value: /registry/secrets/<ns>/<name>
+    text:
+      en: key of a Secret in etcd
+      pt: chave de um Secret no etcd
+  - value: 32 bytes
+    text:
+      en: length of a key for secretbox. For aescbc, 16, 24 or 32
+      pt: tamanho de uma chave para secretbox. Para aescbc, 16, 24 ou 32
+  - value: 1 h
+    text:
+      en: default life of a token from kubectl create token
+      pt: duração por omissão de um token de kubectl create token
+  - value: 3 versions
+    text:
+      en: the kubelet can be older than the API server, in minor versions
+      pt: o kubelet pode ser mais antigo do que o API server, em versões minor

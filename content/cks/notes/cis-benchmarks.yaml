@@ -1,0 +1,33 @@
+summary:
+  en: The CIS Benchmark lists safe settings for each component. kube-bench compares a node with it and says how to fix each failure.
+  pt: O CIS Benchmark lista definições seguras para cada componente. O kube-bench compara um nó com ele e diz como corrigir cada falha.
+concepts:
+  - term:
+      en: kube-bench run
+      pt: kube-bench run
+    text:
+      en: --targets master or node chooses the part. --check 4.2.1 runs only one check.
+      pt: --targets master ou node escolhe a parte. --check 4.2.1 corre só uma verificação.
+  - term:
+      en: PASS, FAIL, WARN
+      pt: PASS, FAIL, WARN
+    text:
+      en: WARN needs a person to look. The remediation of each one is below the list.
+      pt: WARN precisa que uma pessoa veja. A correção de cada um está abaixo da lista.
+  - term:
+      en: Control plane
+      pt: Control plane
+    text:
+      en: The settings are flags in the files of /etc/kubernetes/manifests.
+      pt: As definições são flags nos ficheiros de /etc/kubernetes/manifests.
+  - term:
+      en: kubelet
+      pt: kubelet
+    text:
+      en: The settings are in /var/lib/kubelet/config.yaml, such as anonymous access and the authorization mode.
+      pt: As definições estão em /var/lib/kubelet/config.yaml, como o acesso anónimo e o modo de autorização.
+exam:
+  - en: "After a change in the kubelet: systemctl restart kubelet. A file in manifests restarts its Pod by itself."
+    pt: "Depois de uma mudança no kubelet: systemctl restart kubelet. Um ficheiro em manifests reinicia o seu Pod sozinho."
+  - en: Run the same check again. The number of the check is in the task or in the output.
+    pt: Corre a mesma verificação outra vez. O número está na tarefa ou no resultado.

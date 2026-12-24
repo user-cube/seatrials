@@ -1,0 +1,33 @@
+summary:
+  en: Read the Dockerfile and the manifests before they reach the cluster, with a tool or with your own eyes.
+  pt: Lê o Dockerfile e os manifestos antes de chegarem ao cluster, com uma ferramenta ou com os teus olhos.
+concepts:
+  - term:
+      en: Kubesec
+      pt: Kubesec
+    text:
+      en: kubesec scan <file> gives a score to a manifest and says what to improve.
+      pt: kubesec scan <ficheiro> dá uma pontuação a um manifesto e diz o que melhorar.
+  - term:
+      en: KubeLinter
+      pt: KubeLinter
+    text:
+      en: kube-linter lint <file or folder> checks manifests and Helm charts.
+      pt: kube-linter lint <ficheiro ou pasta> verifica manifestos e charts do Helm.
+  - term:
+      en: In a manifest
+      pt: Num manifesto
+    text:
+      en: Look for privileged, hostPath, host namespaces, root, :latest and passwords in env.
+      pt: Procura privileged, hostPath, namespaces do host, root, :latest e palavras-passe em env.
+  - term:
+      en: In a Dockerfile
+      pt: Num Dockerfile
+    text:
+      en: Look for USER root, latest, passwords in ENV or ARG, and packages that nobody needs.
+      pt: Procura USER root, latest, palavras-passe em ENV ou ARG, e pacotes de que ninguém precisa.
+exam:
+  - en: Change only what the task asks for. The application still has to start.
+    pt: Muda só o que a tarefa pede. A aplicação ainda tem de arrancar.
+  - en: kubectl apply --dry-run=server -f <file> also passes the admission control of the cluster.
+    pt: kubectl apply --dry-run=server -f <ficheiro> passa também pelo controlo de admissão do cluster.
