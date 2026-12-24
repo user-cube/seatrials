@@ -9,9 +9,10 @@ export type Maturity = 'alpha' | 'beta';
 
 /** One line of public/exams/index.json. "soon" exams only show a card. The ones with
  * a "maturity" work, but are not complete: nobody has reviewed an "alpha" exam yet.
+ * "review" shows a second label: somebody is checking the content now.
  * "lab" exams are hands-on: they have tasks (lab.json) in place of questions, and the build counts them in "tasks".
  * For the others it counts every question in "bank", and the "mocks". "questions", "minutes" and "pass" are the rules of the real exam. */
-export interface ExamEntry { id: string; name: string; title: string; soon?: boolean; maturity?: Maturity; lab?: boolean; tasks?: number; bank?: number; mocks?: number; questions?: number; minutes: number; pass: number; price: number }
+export interface ExamEntry { id: string; name: string; title: string; soon?: boolean; maturity?: Maturity; review?: boolean; lab?: boolean; tasks?: number; bank?: number; mocks?: number; questions?: number; minutes: number; pass: number; price: number }
 
 /** public/exams/<id>/lab.json, written by "seatrials export" in the lab repository. The statement and the solution are HTML. */
 export interface Lab { domains: { name: string; weight: number }[]; tasks: Task[] }

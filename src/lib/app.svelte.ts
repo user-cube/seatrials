@@ -72,6 +72,8 @@ class App {
   topicsOf(task: string) { return Object.entries(this.exam?.practice ?? {}).filter(([, ids]) => ids.includes(task)).map(([topic]) => topic); }
   /** Set while the open exam is not complete. */
   get maturity() { return this.exams.find(e => e.id === this.exam?.id)?.maturity; }
+  /** The content of the open exam is being checked. */
+  get review() { return !!this.exams.find(e => e.id === this.exam?.id)?.review; }
   colourOf(domain: string) { return colour(this.current.domains.findIndex(d => d.id === domain)); }
   say(text: ByLang) { return text[this.settings.lang] ?? text.en; }
   explain(q: Question) { return this.say(q.explanation); }
