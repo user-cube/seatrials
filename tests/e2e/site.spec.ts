@@ -549,7 +549,7 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await expect(page.locator('a.examcard[href$=cka]')).toContainText('2 tasks solved');
 });
 
-for (const [id, name, stage, topics, domains, pass] of [['ckad', 'CKAD', 'Beta', 23, 5, '66%'], ['cks', 'CKS', 'Beta', 26, 6, '67%'], ['ckne', 'CKNE', 'Alpha', 22, 5, '67%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
+for (const [id, name, stage, topics, domains, pass] of [['ckad', 'CKAD', 'Beta', 23, 5, '66%'], ['cks', 'CKS', 'Beta', 26, 6, '67%'], ['ckne', 'CKNE', 'Beta', 22, 5, '67%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
   await page.goto('/' + id);
   await expect(page.locator('#switch .maturity')).toHaveText(stage);
   await openPage(page, 'exam');
@@ -599,6 +599,7 @@ test('a hands-on exam at an early stage has its topics, and says what is still t
 });
 
 test('an exam with tasks and no notes yet says so, and opens its tasks', async ({ page }) => {
+  test.skip(Object.keys(JSON.parse(readFileSync('public/exams/ckne/notes.json', 'utf8'))).length > 0, 'every hands-on exam has notes');
   await page.goto('/ckne');
   await expect(page.locator('#maturitynote')).toContainText('hands-on tasks. Notes and the quick reference are still to come');
   await expect(page.locator('#nav-main a')).toHaveText(['Home', 'Tasks', 'Exam']);

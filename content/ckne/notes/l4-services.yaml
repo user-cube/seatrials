@@ -1,0 +1,33 @@
+summary:
+  en: A Service gives one stable address to a group of Pods, and shares the connections between them.
+  pt: Um Service dá um endereço estável a um grupo de Pods e reparte as ligações entre eles.
+concepts:
+  - term:
+      en: Types
+      pt: Tipos
+    text:
+      en: "ClusterIP: inside. NodePort: also a port on every node. LoadBalancer: also an external address."
+      pt: "ClusterIP: dentro. NodePort: também uma porta em todos os nós. LoadBalancer: também um endereço externo."
+  - term:
+      en: Headless
+      pt: Headless
+    text:
+      en: "clusterIP: None. The DNS gives the addresses of the Pods, and there is no balancing."
+      pt: "clusterIP: None. O DNS dá os endereços dos Pods e não há balanceamento."
+  - term:
+      en: "externalTrafficPolicy: Local"
+      pt: "externalTrafficPolicy: Local"
+    text:
+      en: Keeps the address of the client, but only the nodes with a ready Pod answer.
+      pt: Mantém o endereço do cliente, mas só respondem os nós com um Pod pronto.
+  - term:
+      en: Without a cloud
+      pt: Sem cloud
+    text:
+      en: A LoadBalancer stays pending, unless something gives addresses, such as Cilium or MetalLB.
+      pt: Um LoadBalancer fica pending, a não ser que algo dê endereços, como o Cilium ou o MetalLB.
+exam:
+  - en: kubectl expose deploy <name> --port=80 --target-port=8080. port is of the Service, targetPort of the container.
+    pt: kubectl expose deploy <nome> --port=80 --target-port=8080. port é do Service, targetPort do contentor.
+  - en: A long connection stays on the same Pod. An L4 Service shares connections, not requests.
+    pt: Uma ligação longa fica no mesmo Pod. Um Service L4 reparte ligações e não pedidos.

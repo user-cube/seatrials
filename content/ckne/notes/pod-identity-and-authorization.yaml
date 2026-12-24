@@ -1,0 +1,35 @@
+summary:
+  en: An address changes with each Pod. A mesh gives each workload an identity from its ServiceAccount, and the rules use that identity.
+  pt: Um endereço muda com cada Pod. Uma mesh dá a cada aplicação uma identidade a partir da ServiceAccount, e as regras usam essa identidade.
+concepts:
+  - term:
+      en: Principal
+      pt: Principal
+    text:
+      en: cluster.local/ns/<namespace>/sa/<account>. It needs mutual TLS.
+      pt: cluster.local/ns/<namespace>/sa/<conta>. Precisa de mutual TLS.
+  - term:
+      en: AuthorizationPolicy
+      pt: AuthorizationPolicy
+    text:
+      en: "from: who calls. to: which operation, with methods and paths. when: other conditions."
+      pt: "from: quem chama. to: que operação, com métodos e caminhos. when: outras condições."
+  - term:
+      en: Order
+      pt: Ordem
+    text:
+      en: CUSTOM first, then DENY, then ALLOW.
+      pt: Primeiro CUSTOM, depois DENY, depois ALLOW.
+  - term:
+      en: With one ALLOW
+      pt: Com um ALLOW
+    text:
+      en: Everything that no rule accepts is refused. Without any policy, everything passes.
+      pt: Tudo o que nenhuma regra aceita é recusado. Sem nenhuma política, passa tudo.
+exam:
+  - en: "A refused request gets 403, with the text RBAC: access denied."
+    pt: "Um pedido recusado recebe 403, com o texto RBAC: access denied."
+  - en: Give each application its own ServiceAccount. With default, they all have the same identity.
+    pt: Dá a cada aplicação a sua ServiceAccount. Com default, têm todas a mesma identidade.
+  - en: An open connection can keep the old rules for some time. Test with a new one.
+    pt: Uma ligação aberta pode manter as regras antigas durante algum tempo. Testa com uma nova.

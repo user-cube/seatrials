@@ -1,0 +1,33 @@
+summary:
+  en: Between nodes, the traffic of the Pods goes in a tunnel or by normal routes. BGP teaches those routes to the network outside.
+  pt: Entre nós, o tráfego dos Pods vai num túnel ou por rotas normais. O BGP ensina essas rotas à rede de fora.
+concepts:
+  - term:
+      en: Tunnel
+      pt: Túnel
+    text:
+      en: The default of Cilium, with VXLAN. The network does not need to know the Pods.
+      pt: O modo por omissão do Cilium, com VXLAN. A rede não precisa de conhecer os Pods.
+  - term:
+      en: Native routing
+      pt: Routing nativo
+    text:
+      en: No tunnel. The network must know the way to the addresses of the Pods.
+      pt: Sem túnel. A rede tem de conhecer o caminho para os endereços dos Pods.
+  - term:
+      en: Objects of BGP in Cilium
+      pt: Objetos de BGP no Cilium
+    text:
+      en: "CiliumBGPClusterConfig: which nodes and peers. CiliumBGPPeerConfig: the settings. CiliumBGPAdvertisement: what to announce."
+      pt: "CiliumBGPClusterConfig: que nós e peers. CiliumBGPPeerConfig: as definições. CiliumBGPAdvertisement: o que anunciar."
+  - term:
+      en: CiliumLoadBalancerIPPool
+      pt: CiliumLoadBalancerIPPool
+    text:
+      en: The addresses that Cilium gives to Services of the type LoadBalancer.
+      pt: Os endereços que o Cilium dá aos Services do tipo LoadBalancer.
+exam:
+  - en: cilium bgp peers must show established. If not, look at the ASN and the address of the peer.
+    pt: cilium bgp peers tem de mostrar established. Se não, vê o ASN e o endereço do peer.
+  - en: "A session without routes: the labels of the advertisement, or its selector of Services, do not match."
+    pt: "Uma sessão sem rotas: as labels do anúncio, ou o selector de Services, não correspondem."

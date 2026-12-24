@@ -1,0 +1,33 @@
+summary:
+  en: Each Pod has its own address, from a range that belongs to its node. The ranges of Pods, Services and nodes must not overlap.
+  pt: Cada Pod tem o seu endereço, de uma gama que pertence ao seu nó. As gamas dos Pods, dos Services e dos nós não se podem sobrepor.
+concepts:
+  - term:
+      en: podCIDR
+      pt: podCIDR
+    text:
+      en: The range that Kubernetes gives to each node. In kubeadm it comes from --pod-network-cidr.
+      pt: A gama que o Kubernetes dá a cada nó. No kubeadm vem de --pod-network-cidr.
+  - term:
+      en: Modes of Cilium
+      pt: Modos do Cilium
+    text:
+      en: "cluster-pool: its own ranges, the default. kubernetes: the podCIDR of the node. multi-pool: several pools."
+      pt: "cluster-pool: gamas próprias, por omissão. kubernetes: o podCIDR do nó. multi-pool: vários conjuntos."
+  - term:
+      en: CiliumPodIPPool
+      pt: CiliumPodIPPool
+    text:
+      en: A pool for multi-pool. maskSize is the size of the part that each node takes.
+      pt: Um conjunto para multi-pool. maskSize é o tamanho da parte que cada nó recebe.
+  - term:
+      en: ipam.cilium.io/ip-pool
+      pt: ipam.cilium.io/ip-pool
+    text:
+      en: The annotation that chooses the pool, in the Pod or in its namespace.
+      pt: A anotação que escolhe o conjunto, no Pod ou no namespace.
+exam:
+  - en: A Pod keeps its address. After you change the pool, make the Pods again.
+    pt: Um Pod mantém o seu endereço. Depois de mudares o conjunto, volta a criar os Pods.
+  - en: "See the ranges: kubectl get nodes -o custom-columns=NAME:.metadata.name,CIDR:.spec.podCIDR."
+    pt: "Vê as gamas: kubectl get nodes -o custom-columns=NAME:.metadata.name,CIDR:.spec.podCIDR."

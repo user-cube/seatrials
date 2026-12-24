@@ -1,0 +1,33 @@
+summary:
+  en: A trace follows one request through all the services, and shows where the time goes.
+  pt: Um trace segue um pedido por todos os serviços e mostra onde se gasta o tempo.
+concepts:
+  - term:
+      en: Trace, span
+      pt: Trace, span
+    text:
+      en: The trace is the whole request. Each step is a span, with its start and its length.
+      pt: O trace é o pedido inteiro. Cada passo é um span, com o início e a duração.
+  - term:
+      en: extensionProviders
+      pt: extensionProviders
+    text:
+      en: "In the configuration of Istio: the name and the address of the tracing system."
+      pt: "Na configuração do Istio: o nome e o endereço do sistema de traces."
+  - term:
+      en: Telemetry
+      pt: Telemetry
+    text:
+      en: Turns the provider on, for the whole mesh in istio-system, or for one namespace.
+      pt: Liga o provider, para toda a mesh em istio-system, ou para um namespace.
+  - term:
+      en: Sampling
+      pt: Amostragem
+    text:
+      en: randomSamplingPercentage. By default, Istio keeps only 1% of the requests.
+      pt: randomSamplingPercentage. Por omissão, o Istio só guarda 1% dos pedidos.
+exam:
+  - en: For a test, use 100% and make some requests before you look.
+    pt: Para um teste, usa 100% e faz alguns pedidos antes de ver.
+  - en: "One trace for each service instead of one in total: the application does not pass the headers on, such as traceparent."
+    pt: "Um trace por serviço em vez de um só: a aplicação não passa os headers, como traceparent."

@@ -1,0 +1,35 @@
+summary:
+  en: kube-proxy writes the rules of the Services on each node. Cilium can do the same with eBPF, and kube-proxy can go.
+  pt: O kube-proxy escreve as regras dos Services em cada nó. O Cilium pode fazer o mesmo com eBPF, e o kube-proxy pode sair.
+concepts:
+  - term:
+      en: Modes
+      pt: Modos
+    text:
+      en: iptables is the default, nftables is newer, and ipvs is deprecated. The choice is in the ConfigMap kube-proxy.
+      pt: iptables é o modo por omissão, nftables é mais recente, e ipvs está a ser abandonado. A escolha está no ConfigMap kube-proxy.
+  - term:
+      en: The virtual address
+      pt: O endereço virtual
+    text:
+      en: No interface has the ClusterIP. Rules on the node change it to the address of a Pod.
+      pt: Nenhuma interface tem o ClusterIP. Regras no nó trocam-no pelo endereço de um Pod.
+  - term:
+      en: kubeProxyReplacement
+      pt: kubeProxyReplacement
+    text:
+      en: "true in Cilium: the Services work with eBPF, without kube-proxy."
+      pt: "true no Cilium: os Services funcionam com eBPF, sem kube-proxy."
+  - term:
+      en: k8sServiceHost, k8sServicePort
+      pt: k8sServiceHost, k8sServicePort
+    text:
+      en: The real address of the API server. Without kube-proxy, Cilium cannot start with the Service kubernetes.
+      pt: O endereço real do API server. Sem kube-proxy, o Cilium não consegue arrancar com o Service kubernetes.
+exam:
+  - en: "After a change in the ConfigMap: kubectl rollout restart ds kube-proxy -n kube-system."
+    pt: "Depois de uma mudança no ConfigMap: kubectl rollout restart ds kube-proxy -n kube-system."
+  - en: "Check the replacement first, inside a Cilium Pod: cilium-dbg status | grep KubeProxyReplacement. Then delete kube-proxy."
+    pt: "Verifica primeiro a substituição, num Pod do Cilium: cilium-dbg status | grep KubeProxyReplacement. Depois apaga o kube-proxy."
+  - en: "The old rules stay on the node until something removes them: iptables-save | grep KUBE."
+    pt: "As regras antigas ficam no nó até algo as retirar: iptables-save | grep KUBE."

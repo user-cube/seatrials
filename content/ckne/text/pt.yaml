@@ -1,4 +1,4 @@
-intro: Todos os temas do currículo oficial, com as páginas para os estudar, as tarefas práticas e as regras do exame. As notas vêm mais tarde.
+intro: Tarefas práticas num cluster real e notas sobre cada tema do currículo. Primeiro estuda, depois resolve as tarefas contra o relógio. As tarefas são sempre em inglês.
 mockp: O CKNE não tem perguntas de escolha múltipla.
 topicp: O CKNE não tem perguntas de escolha múltipla.
 checked: Verificado nas páginas oficiais a 22 de dezembro de 2026. As regras e os preços mudam, por isso confirma lá antes do exame.
@@ -10,7 +10,35 @@ courses:
     - https://kubernetes.io/docs/concepts/services-networking/
     - Os conceitos base da rede de um cluster, em inglês.
 mocks: {}
-conf: []
+conf:
+  - - port / targetPort / nodePort
+    - Do Service / do contentor / de todos os nós.
+  - - Refused / timeout
+    - Nada escuta nessa porta / o pacote perdeu-se no caminho.
+  - - NXDOMAIN / no answer
+    - O nome não existe / não se chega ao servidor DNS.
+  - - Readiness / liveness
+    - Tira o Pod do Service / reinicia o contentor.
+  - - Tunnel / native routing
+    - Pacotes dentro de pacotes / a rede conhece o caminho para os Pods.
+  - - Gateway / HTTPRoute
+    - Por onde o tráfego entra / para onde vai.
+  - - Accepted / ResolvedRefs
+    - O Gateway aceitou a rota / os Services existem e podem ser usados.
+  - - Terminate / Passthrough
+    - É o Gateway que abre o TLS / é a aplicação.
+  - - Issuer / ClusterIssuer
+    - Para um namespace / para o cluster inteiro.
+  - - NetworkPolicy / AuthorizationPolicy
+    - Labels, endereços e portas / identidade, método e caminho.
+  - - PeerAuthentication / AuthorizationPolicy
+    - Se é preciso mutual TLS / quem pode chamar quem.
+  - - WireGuard / mutual TLS
+    - Entre nós / entre aplicações, com uma identidade.
+  - - Egress policy / egress gateway
+    - Onde é que um Pod se pode ligar / com que endereço sai.
+  - - Metric / trace / log
+    - Quanto / onde se gasta o tempo / o que aconteceu em cada pedido.
 facts:
   - - 2 h
     - para resolver as tarefas
@@ -65,6 +93,13 @@ rules:
     - - O resultado chega por email em 24 horas.
       - Nunca partilhes tarefas do exame, nem de memória. Podes perder as certificações.
       - Para renovar, volta a passar no exame antes de expirar.
-labs: []
+labs:
+  - Cria uma aplicação com um Service e vê os endpoints.
+  - Pergunta pelo nome completo e vê a quem pergunta um Pod.
+  - Estraga o selector, vê os endpoints desaparecerem e volta a pô-lo.
+  - Envia o Service para a porta errada. A ligação é recusada, não se perde.
+  - Vê as portas abertas de um contentor que não tem ferramentas.
+  - Permite só um cliente. O outro fica à espera até ao timeout. Precisa de um plugin de rede com políticas.
+  - Limpa tudo.
 refhint: CoreDNS, tcpdump, Hubble…
 noteshint: CNI, Gateway, egress…

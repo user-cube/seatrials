@@ -1,0 +1,35 @@
+summary:
+  en: CoreDNS gives a name to each Service. The Pods ask it at the address of the Service kube-dns.
+  pt: O CoreDNS dá um nome a cada Service. Os Pods perguntam-lhe no endereço do Service kube-dns.
+concepts:
+  - term:
+      en: Names
+      pt: Nomes
+    text:
+      en: <service>.<namespace>.svc.cluster.local. In the same namespace, <service> is enough.
+      pt: <service>.<namespace>.svc.cluster.local. No mesmo namespace, basta <service>.
+  - term:
+      en: Corefile
+      pt: Corefile
+    text:
+      en: In the ConfigMap coredns. kubernetes answers for the cluster, and forward sends the rest outside.
+      pt: No ConfigMap coredns. kubernetes responde pelo cluster, e forward envia o resto para fora.
+  - term:
+      en: Another domain
+      pt: Outro domínio
+    text:
+      en: A new block with the domain and forward . <ip> sends it to another DNS server.
+      pt: Um bloco novo com o domínio e forward . <ip> envia-o para outro servidor DNS.
+  - term:
+      en: ndots:5
+      pt: ndots:5
+    text:
+      en: A name with fewer than 5 dots tries the domains of the cluster first. A dot at the end avoids it.
+      pt: Um nome com menos de 5 pontos tenta primeiro os domínios do cluster. Um ponto no fim evita-o.
+exam:
+  - en: "Test: kubectl run tmp --rm -it --restart=Never --image=busybox -- nslookup kubernetes.default.svc.cluster.local."
+    pt: "Testa: kubectl run tmp --rm -it --restart=Never --image=busybox -- nslookup kubernetes.default.svc.cluster.local."
+  - en: "No answer at all: look at the Pods and the EndpointSlices of kube-dns, and at the egress policies. NXDOMAIN: CoreDNS works, and the name is wrong."
+    pt: "Sem resposta: vê os Pods e os EndpointSlices do kube-dns, e as políticas de egress. NXDOMAIN: o CoreDNS funciona, e o nome está errado."
+  - en: With the plugin reload, a change in the Corefile can take some minutes.
+    pt: Com o plugin reload, uma mudança no Corefile pode demorar alguns minutos.

@@ -1,0 +1,35 @@
+summary:
+  en: "Metrics say how much and how often: packets refused, requests, errors and time. Prometheus collects them."
+  pt: "As métricas dizem quanto e quantas vezes: pacotes recusados, pedidos, erros e tempo. O Prometheus recolhe-as."
+concepts:
+  - term:
+      en: Cilium
+      pt: Cilium
+    text:
+      en: prometheus.enabled=true gives the metrics of the agent.
+      pt: prometheus.enabled=true dá as métricas do agente.
+  - term:
+      en: Hubble
+      pt: Hubble
+    text:
+      en: hubble.metrics.enabled is a list, such as dns, drop, tcp, flow and httpV2.
+      pt: hubble.metrics.enabled é uma lista, como dns, drop, tcp, flow e httpV2.
+  - term:
+      en: Istio
+      pt: Istio
+    text:
+      en: istio_requests_total counts the requests, with source, destination and code. istio_request_duration_milliseconds has the time.
+      pt: istio_requests_total conta os pedidos, com origem, destino e código. istio_request_duration_milliseconds tem o tempo.
+  - term:
+      en: labelsContext
+      pt: labelsContext
+    text:
+      en: Which labels a metric of Hubble has, such as the namespaces. More labels mean more data.
+      pt: Que labels tem uma métrica do Hubble, como os namespaces. Mais labels são mais dados.
+exam:
+  - en: A counter only grows. Use rate(<metric>[5m]), and sum by (<label>) to group.
+    pt: Um contador só cresce. Usa rate(<métrica>[5m]), e sum by (<label>) para agrupar.
+  - en: "No data: see if the Service of the metrics exists, and if Prometheus has the target."
+    pt: "Sem dados: vê se existe o Service das métricas, e se o Prometheus tem o target."
+  - en: The agent of Cilium reads its configuration at the start. Restart the DaemonSet after a change.
+    pt: O agente do Cilium lê a configuração ao arrancar. Reinicia o DaemonSet depois de uma mudança.

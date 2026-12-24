@@ -1,0 +1,33 @@
+summary:
+  en: A CNI plugin gives each Pod its network. Without one, the nodes stay NotReady and the Pods get no address.
+  pt: Um plugin CNI dá a rede a cada Pod. Sem ele, os nós ficam NotReady e os Pods não recebem endereço.
+concepts:
+  - term:
+      en: Who calls it
+      pt: Quem o chama
+    text:
+      en: The container runtime, each time a Pod starts or stops.
+      pt: O container runtime, sempre que um Pod arranca ou para.
+  - term:
+      en: Files on the node
+      pt: Ficheiros no nó
+    text:
+      en: The configuration is in /etc/cni/net.d, and the programs are in /opt/cni/bin.
+      pt: A configuração está em /etc/cni/net.d e os programas em /opt/cni/bin.
+  - term:
+      en: Several files
+      pt: Vários ficheiros
+    text:
+      en: containerd uses the first one, in alphabetical order. An old file can win over the new plugin.
+      pt: O containerd usa o primeiro, por ordem alfabética. Um ficheiro antigo pode ganhar ao plugin novo.
+  - term:
+      en: Not all are equal
+      pt: Não são todos iguais
+    text:
+      en: Flannel only connects. Calico and Cilium also apply network policies.
+      pt: O Flannel só liga. O Calico e o Cilium também aplicam network policies.
+exam:
+  - en: kubectl describe node <node> says NetworkPluginNotReady when the plugin is missing.
+    pt: kubectl describe node <nó> diz NetworkPluginNotReady quando falta o plugin.
+  - en: cilium install, then cilium status --wait. The Pods of CoreDNS start only after that.
+    pt: cilium install, depois cilium status --wait. Os Pods do CoreDNS só arrancam depois disso.

@@ -1,0 +1,35 @@
+summary:
+  en: A Pod normally has one interface, eth0. Multus calls other CNI plugins to add more, such as for a storage network.
+  pt: Um Pod tem normalmente uma interface, eth0. O Multus chama outros plugins CNI para juntar mais, por exemplo para uma rede de armazenamento.
+concepts:
+  - term:
+      en: NetworkAttachmentDefinition
+      pt: NetworkAttachmentDefinition
+    text:
+      en: Describes the extra network. Its config is a CNI configuration in JSON.
+      pt: Descreve a rede extra. O config é uma configuração CNI em JSON.
+  - term:
+      en: Annotation
+      pt: Anotação
+    text:
+      en: "k8s.v1.cni.cncf.io/networks: <name> in the Pod asks for it. The new interface is net1."
+      pt: "k8s.v1.cni.cncf.io/networks: <nome> no Pod pede-a. A interface nova é net1."
+  - term:
+      en: Types
+      pt: Tipos
+    text:
+      en: bridge, macvlan, ipvlan and SR-IOV are the most common.
+      pt: bridge, macvlan, ipvlan e SR-IOV são os mais comuns.
+  - term:
+      en: host-local
+      pt: host-local
+    text:
+      en: Gives addresses from a list on each node. Two nodes can give the same one if the ranges are equal.
+      pt: Dá endereços a partir de uma lista em cada nó. Dois nós podem dar o mesmo se as gamas forem iguais.
+exam:
+  - en: In a Deployment, the annotation goes in spec.template.metadata.
+    pt: Num Deployment, a anotação vai em spec.template.metadata.
+  - en: Services and network policies of Kubernetes work with eth0, not with net1.
+    pt: Os Services e as network policies do Kubernetes trabalham com eth0 e não com net1.
+  - en: The result is in the annotation k8s.v1.cni.cncf.io/network-status of the Pod.
+    pt: O resultado está na anotação k8s.v1.cni.cncf.io/network-status do Pod.

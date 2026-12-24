@@ -24,4 +24,4 @@
   name: CKNE
   title: Certified Kubernetes Network Engineer
   lab: true
-  maturity: alpha
+  maturity: beta

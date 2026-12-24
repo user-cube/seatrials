@@ -1,0 +1,33 @@
+summary:
+  en: Only ready Pods receive traffic from a Service. The readiness probe decides it.
+  pt: Só os Pods prontos recebem tráfego de um Service. É a readiness probe que decide.
+concepts:
+  - term:
+      en: EndpointSlices
+      pt: EndpointSlices
+    text:
+      en: The addresses of the Pods of a Service, with the conditions ready, serving and terminating.
+      pt: Os endereços dos Pods de um Service, com as condições ready, serving e terminating.
+  - term:
+      en: Readiness
+      pt: Readiness
+    text:
+      en: When it fails, the Pod leaves the Service, and nothing restarts.
+      pt: Quando falha, o Pod sai do Service e nada reinicia.
+  - term:
+      en: Liveness
+      pt: Liveness
+    text:
+      en: When it fails, the kubelet restarts the container.
+      pt: Quando falha, o kubelet reinicia o contentor.
+  - term:
+      en: Service without a selector
+      pt: Service sem selector
+    text:
+      en: You write the EndpointSlice, such as for a database outside the cluster.
+      pt: És tu que escreves o EndpointSlice, por exemplo para uma base de dados fora do cluster.
+exam:
+  - en: "Running and 0/1: kubectl describe pod <pod> says which probe fails, and with what answer."
+    pt: "Running e 0/1: kubectl describe pod <pod> diz que probe falha e com que resposta."
+  - en: A probe comes from the node. A wrong port or path is the most common mistake.
+    pt: Uma probe vem do nó. A porta ou o caminho errado é o erro mais comum.

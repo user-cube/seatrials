@@ -1,0 +1,33 @@
+summary:
+  en: "Requests to a language model are not equal: some take much longer. The Inference Extension of the Gateway API chooses the best server for each one."
+  pt: "Os pedidos a um modelo de linguagem não são iguais: alguns demoram muito mais. A Inference Extension da Gateway API escolhe o melhor servidor para cada um."
+concepts:
+  - term:
+      en: InferencePool
+      pt: InferencePool
+    text:
+      en: "A group of Pods that serve a model: a selector, targetPorts and an endpoint picker."
+      pt: "Um grupo de Pods que servem um modelo: um selector, targetPorts e um endpoint picker."
+  - term:
+      en: Endpoint picker
+      pt: Endpoint picker
+    text:
+      en: The service that chooses the Pod, with data such as the queue and the memory in use.
+      pt: O serviço que escolhe o Pod, com dados como a fila e a memória em uso.
+  - term:
+      en: HTTPRoute
+      pt: HTTPRoute
+    text:
+      en: Sends the requests to the pool. In backendRefs, the pool takes the place of a Service.
+      pt: Envia os pedidos para o conjunto. Em backendRefs, o conjunto fica no lugar de um Service.
+  - term:
+      en: Why not a Service
+      pt: Porque não um Service
+    text:
+      en: A Service chooses without looking at the load. A busy server would get more requests.
+      pt: Um Service escolhe sem olhar para a carga. Um servidor ocupado receberia mais pedidos.
+exam:
+  - en: "backendRefs needs group: inference.networking.k8s.io and kind: InferencePool. Without them it looks for a Service."
+    pt: "backendRefs precisa de group: inference.networking.k8s.io e kind: InferencePool. Sem eles procura um Service."
+  - en: kubectl explain inferencepool.spec shows the fields without leaving the terminal.
+    pt: kubectl explain inferencepool.spec mostra os campos sem saíres do terminal.

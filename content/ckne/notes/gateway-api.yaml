@@ -1,0 +1,33 @@
+summary:
+  en: "The Gateway API splits the entry of the cluster in objects: the class, the Gateway and its routes."
+  pt: "A Gateway API divide a entrada do cluster em objetos: a classe, o Gateway e as rotas."
+concepts:
+  - term:
+      en: Gateway
+      pt: Gateway
+    text:
+      en: "The listeners: port, protocol, hostname, and which namespaces can use it, in allowedRoutes."
+      pt: "Os listeners: porta, protocolo, hostname, e que namespaces o podem usar, em allowedRoutes."
+  - term:
+      en: HTTPRoute
+      pt: HTTPRoute
+    text:
+      en: parentRefs is the Gateway, hostnames and matches choose the requests, backendRefs are the Services.
+      pt: parentRefs é o Gateway, hostnames e matches escolhem os pedidos, backendRefs são os Services.
+  - term:
+      en: weight
+      pt: weight
+    text:
+      en: Shares the traffic between backends, such as 90 and 10 for a canary.
+      pt: Reparte o tráfego entre backends, como 90 e 10 para um canary.
+  - term:
+      en: ReferenceGrant
+      pt: ReferenceGrant
+    text:
+      en: Allows a route to use a Service of another namespace. It goes in the namespace of the Service.
+      pt: Permite a uma rota usar um Service de outro namespace. Fica no namespace do Service.
+exam:
+  - en: "The status says what is wrong: Accepted and ResolvedRefs in the route, Programmed in the Gateway."
+    pt: "O status diz o que está errado: Accepted e ResolvedRefs na rota, Programmed no Gateway."
+  - en: 'Test without DNS: curl -H "Host: <host>" http://<address>.'
+    pt: 'Testa sem DNS: curl -H "Host: <host>" http://<endereço>.'
