@@ -1,0 +1,12 @@
+topic: compromised-containers-and-network
+question: A Pod asks the DNS for thousands of long, random names, all under the same unknown domain. What is the most likely reason?
+correct: Data is leaving the cluster inside the DNS queries
+wrong:
+  - The certificate of the DNS server has expired
+  - The Pod has too many replicas for its Service
+  - The node is running out of space for its images
+explanation:
+  en: DNS is almost always allowed, so attackers hide data in the names that they ask for. The server of that domain collects the pieces.
+  pt: O DNS está quase sempre permitido, por isso os atacantes escondem dados nos nomes que pedem. O servidor desse domínio junta os pedaços.
+source: https://attack.mitre.org/techniques/T1071/004/
+reviewedBy: []

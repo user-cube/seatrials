@@ -1,0 +1,12 @@
+topic: secrets
+question: What does the Secrets Store CSI Driver do?
+correct: Mounts values from an external vault as files in a Pod
+wrong:
+  - Encrypts the Secrets of the cluster before etcd saves them
+  - Finds passwords by mistake in the code of an application
+  - Copies the Secrets of one cluster to all the others
+explanation:
+  en: The values stay in a system made for them, and reach the Pod as a volume. By default they do not become Secret objects in the cluster.
+  pt: Os valores ficam num sistema feito para isso, e chegam ao Pod como um volume. Por omissão, não passam a ser objetos Secret no cluster.
+source: https://secrets-store-csi-driver.sigs.k8s.io/
+reviewedBy: []

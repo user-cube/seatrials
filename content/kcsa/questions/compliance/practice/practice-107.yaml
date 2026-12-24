@@ -1,0 +1,16 @@
+topic: threat-modeling-frameworks
+question: A team finds a small risk, decides not to fix it, and writes down why. What is this called?
+correct: Accepting the risk
+wrong:
+  - Transferring the risk
+  - Mitigating the risk
+  - Eliminating the risk
+explanation:
+  en: Not every risk is worth the cost of a fix. It is a valid answer if the right person decides, and if it is reviewed from time to time.
+  pt: Nem todos os riscos justificam o custo de uma correção. É uma resposta válida se decidir a pessoa certa, e se for revista de vez em quando.
+whyNot:
+  Transferring the risk:
+    en: That is passing it to someone else, for example with insurance.
+    pt: Isso é passá-lo a outra entidade, por exemplo com um seguro.
+source: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+reviewedBy: []

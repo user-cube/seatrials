@@ -1,0 +1,16 @@
+topic: nodes-and-runtime
+question: Why should the readOnlyPort of the kubelet be 0?
+correct: That port gives information without asking who you are
+wrong:
+  - That port lets users change the running containers
+  - That port sends the logs of the node to the internet
+  - That port is needed by the container runtime
+explanation:
+  en: The read-only port has no authentication or authorization, and shows details of the Pods on the node. The value 0 turns it off.
+  pt: A porta só de leitura não tem autenticação nem autorização, e mostra detalhes dos Pods do nó. O valor 0 desliga-a.
+whyNot:
+  That port lets users change the running containers:
+    en: It only reads. The port that can run commands in containers is 10250, which asks for credentials.
+    pt: Só permite ler. A porta que pode correr comandos nos contentores é a 10250, que pede credenciais.
+source: https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/
+reviewedBy: []

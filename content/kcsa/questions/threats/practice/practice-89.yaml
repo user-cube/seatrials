@@ -1,0 +1,12 @@
+topic: denial-of-service
+question: A script creates thousands of ConfigMaps and fills etcd. What would have stopped it?
+correct: A ResourceQuota with a limit of objects
+wrong:
+  - A LimitRange with a limit of memory
+  - A PodDisruptionBudget for the script
+  - A PriorityClass with a low value
+explanation:
+  en: A quota is not only for CPU and memory. It can also limit how many objects of each type a namespace has, and etcd is shared by the whole cluster.
+  pt: Uma quota não é só para CPU e memória. Também pode limitar quantos objetos de cada tipo tem um namespace, e o etcd é partilhado por todo o cluster.
+source: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+reviewedBy: []

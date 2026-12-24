@@ -1,0 +1,12 @@
+topic: compliance-frameworks
+question: Which law protects the health information of patients in the United States?
+correct: HIPAA
+wrong:
+  - PCI DSS
+  - GDPR
+  - SOC 2
+explanation:
+  en: HIPAA has rules about who can see health data and how to protect it, such as access control and audit records.
+  pt: A HIPAA tem regras sobre quem pode ver os dados de saúde e como os proteger, como o controlo de acesso e os registos de auditoria.
+source: https://csrc.nist.gov/pubs/sp/800/66/r2/final
+reviewedBy: []

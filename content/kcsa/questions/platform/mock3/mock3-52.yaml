@@ -1,0 +1,12 @@
+topic: service-mesh-and-certificates
+question: Why does etcd normally have its own certificate authority?
+correct: So that a certificate of the cluster does not open etcd
+wrong:
+  - So that etcd can work without any encryption
+  - So that users can log in to etcd with kubectl
+  - So that the certificates of etcd never need to be renewed
+explanation:
+  en: Users and kubelets have certificates from the authority of the cluster. If etcd trusted it, all of them could try to read the data directly.
+  pt: Os utilizadores e os kubelets têm certificados da autoridade do cluster. Se o etcd confiasse nela, todos poderiam tentar ler os dados diretamente.
+source: https://kubernetes.io/docs/setup/best-practices/certificates/
+reviewedBy: []

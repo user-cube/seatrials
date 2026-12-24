@@ -1,0 +1,12 @@
+topic: etcd-and-storage
+question: The key that encrypts the Secrets at rest may have been stolen. After adding a new key, what else is needed?
+correct: Write all the Secrets again with the new key
+wrong:
+  - Delete all the Pods that mount a Secret
+  - Change the certificate of each etcd member
+  - Turn on audit logs at the RequestResponse level
+explanation:
+  en: The Secrets that already exist keep the old encryption until they are written again. Only then can you remove the old key.
+  pt: Os Secrets que já existem mantêm a cifra antiga até serem escritos de novo. Só depois podes retirar a chave antiga.
+source: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+reviewedBy: []

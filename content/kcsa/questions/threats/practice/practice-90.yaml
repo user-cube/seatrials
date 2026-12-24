@@ -1,0 +1,12 @@
+topic: denial-of-service
+question: An attack sends so much traffic that an application keeps scaling up. What limits the cost?
+correct: maxReplicas in the HorizontalPodAutoscaler
+wrong:
+  - minReplicas in the HorizontalPodAutoscaler
+  - revisionHistoryLimit in the Deployment
+  - A readinessProbe in each of the Pods
+explanation:
+  en: The autoscaler never goes above this number. The application may get slow, but the attack cannot use all the nodes or grow the bill without end.
+  pt: O autoscaler nunca passa deste número. A aplicação pode ficar lenta, mas o ataque não consegue usar todos os nós nem fazer crescer a fatura sem fim.
+source: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+reviewedBy: []

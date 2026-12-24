@@ -1,0 +1,12 @@
+topic: nodes-and-runtime
+question: Why install the security updates of the container runtime quickly?
+correct: A flaw there can let a container reach the node
+wrong:
+  - An old runtime cannot pull signed images
+  - An old runtime stops the audit log of the cluster
+  - A new runtime removes the need for updates of the kernel
+explanation:
+  en: The runtime creates the isolation of all the containers on the node, and runs with many privileges. One flaw in it affects all of them.
+  pt: O runtime cria o isolamento de todos os contentores do nó, e corre com muitos privilégios. Uma falha nele afeta-os a todos.
+source: https://csrc.nist.gov/pubs/sp/800/190/final
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: control-plane-and-clients
+question: Someone steals the private key that signs the ServiceAccount tokens. What can they do?
+correct: Create valid tokens for any ServiceAccount
+wrong:
+  - Read only the tokens that have already expired
+  - Decrypt the Secrets saved in a backup of etcd
+  - Change the certificate of any web application
+explanation:
+  en: The API server trusts every token with a good signature. With the key, an attacker can write any name in a token, even one with full access.
+  pt: O API server confia em todos os tokens com uma assinatura boa. Com a chave, um atacante pode escrever qualquer nome num token, até um com acesso total.
+source: https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/
+reviewedBy: []

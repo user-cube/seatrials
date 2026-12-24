@@ -1,0 +1,16 @@
+topic: control-plane-and-clients
+question: On which port does kube-apiserver listen for HTTPS by default?
+correct: "6443"
+wrong:
+  - "2379"
+  - "8080"
+  - "10250"
+explanation:
+  en: The API server serves everything over TLS on 6443. This is the port to protect with a firewall, because all the clients of the cluster use it.
+  pt: O API server serve tudo por TLS na porta 6443. É esta a porta a proteger com uma firewall, porque todos os clientes do cluster a usam.
+whyNot:
+  "8080":
+    en: This was the old port without encryption or authentication. It no longer exists in the API server.
+    pt: Era a porta antiga, sem cifra nem autenticação. Já não existe no API server.
+source: https://kubernetes.io/docs/concepts/security/controlling-access/
+reviewedBy: []

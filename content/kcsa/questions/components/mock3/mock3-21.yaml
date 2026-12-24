@@ -1,0 +1,12 @@
+topic: pods-and-networking
+question: Why do many clusters not let users set externalIPs in a Service?
+correct: A user could receive traffic meant for another address
+wrong:
+  - A user could delete the Services of other namespaces
+  - A user could read the certificates of the ingress
+  - A user could stop the scheduler from placing Pods
+explanation:
+  en: Kubernetes does not check who owns the address. Someone can choose an address that others use, and the nodes then send that traffic to their Pods.
+  pt: O Kubernetes não verifica a quem pertence o endereço. Alguém pode escolher um endereço que outros usam, e os nós passam a enviar esse tráfego para os seus Pods.
+source: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+reviewedBy: []

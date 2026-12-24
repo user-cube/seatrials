@@ -1,0 +1,16 @@
+topic: persistence-and-privilege-escalation
+question: Someone can create serviceaccounts/token in a namespace. What does this let them do?
+correct: Act as any ServiceAccount of that namespace
+wrong:
+  - Read the passwords of the users of the cluster
+  - Extend the life of the certificate of a node
+  - Create new ServiceAccounts with more permissions
+explanation:
+  en: With this permission, they can ask for a token of an existing ServiceAccount, and use it with all its permissions.
+  pt: Com esta permissão, podem pedir um token de uma ServiceAccount que já existe, e usá-lo com todas as permissões dela.
+whyNot:
+  Create new ServiceAccounts with more permissions:
+    en: Creating one needs the permission on serviceaccounts, and a new one starts without any roles.
+    pt: Criar uma pede a permissão sobre serviceaccounts, e uma nova começa sem nenhum role.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

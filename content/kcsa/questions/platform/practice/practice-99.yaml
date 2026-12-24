@@ -1,0 +1,12 @@
+topic: observability
+question: Why is it important that all the servers have the same time?
+correct: So that logs of different systems can be put in order
+wrong:
+  - So that the logs use less space on the disks
+  - So that the logs can be read without permissions
+  - So that the scheduler places the Pods on every node
+explanation:
+  en: An investigation joins the records of many places. If the clocks are different, it is hard to know what came first.
+  pt: Uma investigação junta os registos de muitos sítios. Se os relógios forem diferentes, é difícil saber o que veio primeiro.
+source: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+reviewedBy: []

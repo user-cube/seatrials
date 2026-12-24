@@ -1,0 +1,12 @@
+topic: images-and-code
+question: Which Dockerfile instruction makes the container run without root by default?
+correct: USER
+wrong:
+  - WORKDIR
+  - ENTRYPOINT
+  - EXPOSE
+explanation:
+  en: USER sets the account that the next instructions and the container use. Without it, or without a base image that sets it, the process runs as root.
+  pt: USER define a conta que as instruções seguintes e o contentor usam. Sem ela, ou sem uma imagem base que a defina, o processo corre como root.
+source: https://docs.docker.com/build/building/best-practices/
+reviewedBy: []

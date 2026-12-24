@@ -1,0 +1,12 @@
+topic: audit-logging
+question: What does the audit level Request record?
+correct: The metadata and the body of the request, not the response
+wrong:
+  - The metadata only, without the body of the request
+  - The metadata, the request and the complete response
+  - The name of the user only, without the object that changed
+explanation:
+  en: You see what someone sent, for example the new Deployment. It is smaller than RequestResponse, which also keeps what the API server answered.
+  pt: Vês o que alguém enviou, por exemplo o Deployment novo. É mais pequeno do que o RequestResponse, que guarda também o que o API server respondeu.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

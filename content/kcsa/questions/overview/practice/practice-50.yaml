@@ -1,0 +1,12 @@
+topic: controls-and-isolation
+question: What does an AppArmor profile do for a container?
+correct: Limits what its program can access, such as files
+wrong:
+  - Gives it a kernel that is separate from the node
+  - Encrypts the files that it writes to a volume
+  - Checks its image for vulnerabilities at the start
+explanation:
+  en: AppArmor is a part of the Linux kernel. The profile says which files, capabilities and other resources the program can use, and the kernel refuses the rest.
+  pt: O AppArmor faz parte do kernel do Linux. O perfil diz que ficheiros, capabilities e outros recursos o programa pode usar, e o kernel recusa o resto.
+source: https://kubernetes.io/docs/tutorials/security/apparmor/
+reviewedBy: []

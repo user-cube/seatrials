@@ -1,0 +1,12 @@
+topic: control-plane-and-clients
+question: Load balancers need to check /livez of the API server without credentials. How do you allow only that?
+correct: Allow anonymous requests only for the health paths
+wrong:
+  - Put the load balancers in the group system:masters
+  - Set the authorization mode to AlwaysAllow for a while
+  - Give a kubeconfig of an administrator to each of them
+explanation:
+  en: The authentication configuration of the API server can list the paths where anonymous requests are accepted. In all the others, they are refused.
+  pt: A configuração de autenticação do API server pode ter a lista de caminhos onde se aceitam pedidos anónimos. Em todos os outros são recusados.
+source: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+reviewedBy: []

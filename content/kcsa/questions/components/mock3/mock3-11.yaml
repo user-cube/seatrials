@@ -1,0 +1,12 @@
+topic: control-plane-and-clients
+question: Why do security guides recommend --profiling=false on the control plane components?
+correct: It closes an endpoint that shows internal details
+wrong:
+  - It encrypts the traffic between all the components
+  - It stops users from listing the nodes
+  - It hides the version of the container images
+explanation:
+  en: Profiling data is useful to find performance problems, but it also shows how the program works inside. If nobody is using it, it is only one more thing to attack.
+  pt: Os dados de profiling ajudam a encontrar problemas de desempenho, mas também mostram como o programa funciona por dentro. Se ninguém os usa, são só mais uma coisa para atacar.
+source: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/
+reviewedBy: []

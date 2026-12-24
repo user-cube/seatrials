@@ -1,0 +1,12 @@
+topic: secrets
+question: "What happens when you try to change the data of a Secret that has immutable: true?"
+correct: The API server rejects the change
+wrong:
+  - The change waits for an administrator
+  - A new version of the Secret is created
+  - Only the Pods that restart see the change
+explanation:
+  en: The data cannot change anymore, not even by mistake. To use another value, create a new Secret, or delete this one and create it again.
+  pt: Os dados já não podem mudar, nem por engano. Para usar outro valor, cria um Secret novo, ou apaga este e volta a criá-lo.
+source: https://kubernetes.io/docs/concepts/configuration/secret/
+reviewedBy: []

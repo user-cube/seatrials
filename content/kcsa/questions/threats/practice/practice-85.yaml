@@ -1,0 +1,12 @@
+topic: trust-boundaries-and-data
+question: Why is an ingress controller an attractive target for an attacker?
+correct: It faces the outside and can often read many Secrets
+wrong:
+  - It is the only component that can write to etcd
+  - It runs on the control plane and signs certificates
+  - It stores a copy of the images of all the applications
+explanation:
+  en: It needs the TLS keys of the applications, and some install it with access to the Secrets of the whole cluster. A flaw in it can then expose all of them.
+  pt: Precisa das chaves TLS das aplicações, e há quem o instale com acesso aos Secrets de todo o cluster. Uma falha nele pode então expô-los a todos.
+source: https://kubernetes.io/blog/2025/03/24/ingress-nginx-cve-2025-1974/
+reviewedBy: []

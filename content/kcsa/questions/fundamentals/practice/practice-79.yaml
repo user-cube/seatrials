@@ -1,0 +1,12 @@
+topic: segmentation-and-network-policy
+question: Two namespaces block all the traffic in both directions. A Pod in one must call a Pod in the other. What is needed?
+correct: An egress rule for the client and an ingress rule for the server
+wrong:
+  - Only an ingress rule in the namespace of the server
+  - Only an egress rule in the namespace of the client
+  - An ingress rule and an egress rule in each of the namespaces
+explanation:
+  en: Both sides must allow the connection. The answers need no rule of their own, because they are part of a connection that was already allowed.
+  pt: Os dois lados têm de permitir a ligação. As respostas não precisam de uma regra própria, porque fazem parte de uma ligação que já foi permitida.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

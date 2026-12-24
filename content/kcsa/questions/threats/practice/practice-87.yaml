@@ -1,0 +1,12 @@
+topic: persistence-and-privilege-escalation
+question: Which new object most likely means that someone is trying to control the whole cluster?
+correct: A ClusterRoleBinding to cluster-admin
+wrong:
+  - A RoleBinding to view in one namespace
+  - A ConfigMap with the settings of an app
+  - A ServiceAccount without any bindings
+explanation:
+  en: cluster-admin can do anything, in all the namespaces. New bindings to it are rare, so it is worth having an alert for each one.
+  pt: O cluster-admin pode fazer tudo, em todos os namespaces. São raras as ligações novas a ele, por isso vale a pena ter um alerta para cada uma.
+source: https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Cluster-admin%20binding/
+reviewedBy: []

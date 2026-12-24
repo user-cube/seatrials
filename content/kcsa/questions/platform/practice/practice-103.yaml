@@ -1,0 +1,12 @@
+topic: admission-control
+question: You create a ValidatingAdmissionPolicy, but it checks nothing. What is most likely missing?
+correct: A ValidatingAdmissionPolicyBinding
+wrong:
+  - A webhook server with a certificate
+  - A ClusterRoleBinding to cluster-admin
+  - A restart of all the kubelets
+explanation:
+  en: "The policy has only the rules. The binding says where they apply and what to do when they are broken: deny, warn or audit."
+  pt: "A política só tem as regras. O binding diz onde se aplicam e o que fazer quando não são cumpridas: recusar, avisar ou registar."
+source: https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
+reviewedBy: []

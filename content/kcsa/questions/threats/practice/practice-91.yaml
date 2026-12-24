@@ -1,0 +1,12 @@
+topic: compromised-containers-and-network
+question: An attacker deletes the Kubernetes events of a namespace. What are they most likely trying to do?
+correct: Hide what they did
+wrong:
+  - Free some space in etcd
+  - Stop the running Pods
+  - Get more permissions
+explanation:
+  en: Events show, for example, that a new Pod was created and where. The audit log still has the requests, and also the one that deleted the events.
+  pt: Os eventos mostram, por exemplo, que foi criado um Pod novo e onde. O registo de auditoria ainda tem os pedidos, incluindo o que apagou os eventos.
+source: https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Delete%20K8S%20events/
+reviewedBy: []

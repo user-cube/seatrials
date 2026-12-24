@@ -1,0 +1,16 @@
+topic: service-mesh-and-certificates
+question: In the ambient mode of Istio, which component encrypts the traffic between the Pods?
+correct: ztunnel, one on each node
+wrong:
+  - A sidecar in each Pod
+  - istiod, in the control plane
+  - The ingress gateway
+explanation:
+  en: In this mode, the Pods have no sidecar. The ztunnel of the node takes their traffic and sends it with mutual TLS to the ztunnel of the other node.
+  pt: Neste modo, os Pods não têm sidecar. O ztunnel do nó recebe o tráfego deles e envia-o com mutual TLS para o ztunnel do outro nó.
+whyNot:
+  istiod, in the control plane:
+    en: It gives the certificates and the configuration, but the traffic of the applications does not go through it.
+    pt: Dá os certificados e a configuração, mas o tráfego das aplicações não passa por ele.
+source: https://istio.io/latest/docs/ambient/architecture/data-plane/
+reviewedBy: []

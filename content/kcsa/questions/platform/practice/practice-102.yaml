@@ -1,0 +1,12 @@
+topic: service-mesh-and-certificates
+question: What does SPIRE do before it gives an identity to a workload?
+correct: Checks what the workload is and where it runs
+wrong:
+  - Asks the user of the workload for a password
+  - Scans the image of the workload for known flaws
+  - Moves the workload to a node of its own
+explanation:
+  en: It looks at facts such as the node, the namespace and the ServiceAccount, and compares them with what was registered. No password has to be given to the workload first.
+  pt: Olha para factos como o nó, o namespace e a ServiceAccount, e compara-os com o que foi registado. Não é preciso dar antes uma palavra-passe à aplicação.
+source: https://spiffe.io/docs/latest/spire-about/spire-concepts/
+reviewedBy: []

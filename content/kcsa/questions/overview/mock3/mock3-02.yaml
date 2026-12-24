@@ -1,0 +1,12 @@
+topic: cloud-and-infrastructure
+question: What is the safest way for a Pod to use a service of the cloud provider?
+correct: With short-lived credentials tied to its ServiceAccount
+wrong:
+  - With an access key written in its container image
+  - With an access key shared by all the namespaces
+  - With the credentials of the administrator of the account
+explanation:
+  en: The provider trusts the token of the ServiceAccount and gives temporary credentials in return. There is no key to copy, and each application gets only its own permissions.
+  pt: O fornecedor confia no token da ServiceAccount e dá em troca credenciais temporárias. Não há uma chave para copiar, e cada aplicação recebe só as suas permissões.
+source: https://kubernetes.io/docs/concepts/security/service-accounts/
+reviewedBy: []

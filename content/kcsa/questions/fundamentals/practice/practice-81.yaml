@@ -1,0 +1,16 @@
+topic: audit-logging
+question: What does the webhook backend of the audit log do?
+correct: Sends the audit events to an external HTTP API
+wrong:
+  - Asks an external service if the request is allowed
+  - Writes the audit events to a file on each worker node
+  - Restarts the API server when the log file is full
+explanation:
+  en: The events leave the control plane node soon after they happen. An attacker who later controls that node can no longer change them.
+  pt: Os eventos saem do nó do control plane pouco depois de acontecerem. Um atacante que mais tarde controle esse nó já não os consegue mudar.
+whyNot:
+  Asks an external service if the request is allowed:
+    en: That is an authorization or admission webhook. The audit one only sends a record.
+    pt: Isso é um webhook de autorização ou de admissão. O de auditoria só envia um registo.
+source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+reviewedBy: []

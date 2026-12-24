@@ -1,0 +1,16 @@
+topic: pod-security
+question: A namespace enforces Restricted. Someone creates a Deployment whose Pods break the policy. What happens?
+correct: The Deployment is created, but its Pods are not
+wrong:
+  - The Deployment is rejected, and nothing is created
+  - The Pods are created with safer settings
+  - The Pods run and an event is recorded
+explanation:
+  en: The enforce mode checks only Pods. The Deployment is accepted, and the errors appear when its ReplicaSet tries to create the Pods.
+  pt: O modo enforce só verifica os Pods. O Deployment é aceite, e os erros aparecem quando o seu ReplicaSet tenta criar os Pods.
+whyNot:
+  The Pods are created with safer settings:
+    en: Pod Security Admission never changes a Pod. It only accepts it, warns or rejects it.
+    pt: O Pod Security Admission nunca muda um Pod. Só o aceita, avisa ou rejeita.
+source: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+reviewedBy: []

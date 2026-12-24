@@ -1,0 +1,16 @@
+topic: supply-chain-and-registries
+question: In Sigstore, what does Fulcio do?
+correct: Issues short-lived certificates tied to an identity
+wrong:
+  - Scans the images for known vulnerabilities
+  - Keeps the private keys of all the developers
+  - Blocks the images without a signature in the cluster
+explanation:
+  en: The person or the pipeline proves its identity with OpenID Connect, and gets a certificate that lasts some minutes. This way, there is no signing key to keep for years.
+  pt: A pessoa ou o pipeline prova a sua identidade com OpenID Connect, e recebe um certificado que dura alguns minutos. Assim, não há uma chave de assinatura para guardar durante anos.
+whyNot:
+  Keeps the private keys of all the developers:
+    en: The key is created for one signature and then thrown away. Nobody keeps it.
+    pt: A chave é criada para uma assinatura e depois é deitada fora. Ninguém a guarda.
+source: https://docs.sigstore.dev/certificate_authority/overview/
+reviewedBy: []

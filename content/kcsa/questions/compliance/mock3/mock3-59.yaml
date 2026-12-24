@@ -1,0 +1,12 @@
+topic: supply-chain-compliance-and-tooling
+question: kube-bench shows a check as FAIL. What does it do about it?
+correct: Shows how to fix it, but changes nothing
+wrong:
+  - Fixes the setting and restarts the component
+  - Blocks new Pods until someone fixes it
+  - Opens a ticket with the cloud provider
+explanation:
+  en: It only reads the configuration and compares it with the CIS benchmark. A person decides if the advice makes sense for that cluster, and applies it.
+  pt: Só lê a configuração e compara-a com o benchmark do CIS. É uma pessoa que decide se o conselho faz sentido nesse cluster, e que o aplica.
+source: https://github.com/aquasecurity/kube-bench
+reviewedBy: []

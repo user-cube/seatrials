@@ -1,0 +1,16 @@
+topic: segmentation-and-network-policy
+question: One item of a from list has both a namespaceSelector and a podSelector. Which Pods can connect?
+correct: The ones that match both selectors
+wrong:
+  - The ones that match one of the selectors
+  - All the Pods in the chosen namespaces
+  - All the chosen Pods, in any namespace
+explanation:
+  en: In the same item, both conditions must be true. As two separate items, each with its own dash, either one would be enough.
+  pt: No mesmo elemento, as duas condições têm de ser verdadeiras. Em dois elementos separados, cada um com o seu hífen, bastava uma delas.
+whyNot:
+  The ones that match one of the selectors:
+    en: That happens when they are two separate items of the list. The policy is then much more open.
+    pt: Isso acontece quando são dois elementos separados da lista. A política fica então muito mais aberta.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

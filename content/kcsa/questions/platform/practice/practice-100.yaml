@@ -1,0 +1,16 @@
+topic: service-mesh-and-certificates
+question: In Istio, which resource says that only the web application can send GET requests to the API?
+correct: AuthorizationPolicy
+wrong:
+  - PeerAuthentication
+  - DestinationRule
+  - ServiceEntry
+explanation:
+  en: It allows or denies requests by identity, method and path. The identity comes from the mutual TLS certificate of the caller.
+  pt: Permite ou nega pedidos por identidade, método e caminho. A identidade vem do certificado de mutual TLS de quem chama.
+whyNot:
+  PeerAuthentication:
+    en: It decides if the traffic must use mutual TLS, not who can call what.
+    pt: Decide se o tráfego tem de usar mutual TLS e não quem pode chamar o quê.
+source: https://istio.io/latest/docs/reference/config/security/authorization-policy/
+reviewedBy: []

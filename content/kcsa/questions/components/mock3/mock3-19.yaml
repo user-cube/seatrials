@@ -1,0 +1,12 @@
+topic: pods-and-networking
+question: "A Pod has shareProcessNamespace: true. What should you know before you put a Secret in one of its containers?"
+correct: The other containers of the Pod may be able to read it
+wrong:
+  - The Secret is copied to every node of the cluster
+  - The Secret is written to the log of the kubelet
+  - The other Pods of the namespace may be able to read it
+explanation:
+  en: The containers see the processes of each other, and through /proc they can reach the files of the others. Only the permissions of the files still protect them.
+  pt: Os contentores veem os processos uns dos outros e, através de /proc, conseguem chegar aos ficheiros dos outros. Só as permissões dos ficheiros ainda os protegem.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/share-process-namespace/
+reviewedBy: []

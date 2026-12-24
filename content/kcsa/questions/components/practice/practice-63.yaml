@@ -1,0 +1,12 @@
+topic: nodes-and-runtime
+question: Which prefix should a label have, so that a compromised node cannot give it to itself?
+correct: node-restriction.kubernetes.io/
+wrong:
+  - example.com/
+  - topology.kubernetes.io/
+  - node.kubernetes.io/
+explanation:
+  en: With NodeRestriction on, a kubelet cannot add, change or remove labels with this prefix. An attacker can then not attract sensitive Pods to a node with a false label.
+  pt: Com o NodeRestriction ligado, um kubelet não pode juntar, mudar nem retirar etiquetas com este prefixo. Assim, um atacante não consegue atrair Pods sensíveis para um nó com uma etiqueta falsa.
+source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+reviewedBy: []

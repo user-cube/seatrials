@@ -1,0 +1,12 @@
+topic: observability
+question: Prometheus is open to the internet without a login. What is the main risk?
+correct: Anyone can learn the internal details of the systems
+wrong:
+  - Anyone can change the permissions of the cluster
+  - Anyone can open a shell in the monitored Pods
+  - Anyone can read the Secrets from etcd
+explanation:
+  en: The metrics have names, versions, addresses and the use of each service. This helps an attacker to choose a target.
+  pt: As métricas têm nomes, versões, endereços e a utilização de cada serviço. Isso ajuda um atacante a escolher um alvo.
+source: https://prometheus.io/docs/operating/security/
+reviewedBy: []

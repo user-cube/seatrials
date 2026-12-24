@@ -1,0 +1,12 @@
+topic: trust-boundaries-and-data
+question: An attacker changes some values in a database, and nobody notices. Which security property was lost?
+correct: Integrity
+wrong:
+  - Confidentiality
+  - Availability
+  - Anonymity
+explanation:
+  en: Integrity means that the data is correct and was changed only by those who can. The data is still there and the service still works, but it can no longer be trusted.
+  pt: Integridade quer dizer que os dados estão corretos e só foram mudados por quem pode. Os dados continuam lá e o serviço funciona, mas já não são de confiança.
+source: https://csrc.nist.gov/glossary/term/integrity
+reviewedBy: []

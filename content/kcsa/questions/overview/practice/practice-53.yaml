@@ -1,0 +1,12 @@
+topic: images-and-code
+question: What is a security benefit of a .dockerignore file?
+correct: It keeps local files with passwords out of the build
+wrong:
+  - It hides the base image from the people who pull it
+  - It stops the container from running as the root user
+  - It ignores the vulnerabilities that have no fix yet
+explanation:
+  en: The files in the list are not sent to the build, so an instruction such as COPY . . cannot put them in the image by mistake.
+  pt: Os ficheiros da lista não são enviados para o build, por isso uma instrução como COPY . . não os pode pôr na imagem por engano.
+source: https://docs.docker.com/build/concepts/context/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: authentication-and-authorization
+question: A user can create Roles, but cannot read Secrets. They try to create a Role that reads Secrets. What happens?
+correct: The API server rejects the new Role
+wrong:
+  - The Role is created without that rule
+  - The Role works only for other users
+  - The Role waits for an administrator
+explanation:
+  en: Nobody can put in a role a permission that they do not have. The exception is someone with the verb escalate on roles.
+  pt: Ninguém pode pôr num role uma permissão que não tem. A exceção é quem tem o verbo escalate sobre os roles.
+source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: cloud-and-infrastructure
+question: Which four phases does the CNCF use to organize the security of an application?
+correct: Develop, distribute, deploy and runtime
+wrong:
+  - Planning, estimation, approval and closing
+  - Identify, sign, encrypt and delete
+  - Code, container, cluster and cloud
+explanation:
+  en: The CNCF security white paper follows an application from the first line of code until it runs. Each phase has its own controls, such as scans, signatures and policies.
+  pt: O documento de segurança da CNCF segue uma aplicação desde a primeira linha de código até estar a correr. Cada fase tem os seus controlos, como análises, assinaturas e políticas.
+whyNot:
+  Code, container, cluster and cloud:
+    en: These are the 4Cs. They are layers of protection, not phases in the life of an application.
+    pt: São os 4Cs. São camadas de proteção e não fases na vida de uma aplicação.
+source: https://kubernetes.io/docs/concepts/security/cloud-native-security/
+reviewedBy: []

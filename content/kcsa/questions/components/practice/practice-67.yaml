@@ -1,0 +1,12 @@
+topic: pods-and-networking
+question: Someone changes a Service from ClusterIP to NodePort. What becomes reachable?
+correct: The same port on every node of the cluster
+wrong:
+  - Only the port of the node where the Pod runs
+  - All the ports of the Pods behind the Service
+  - A new public address that the cloud creates
+explanation:
+  en: Whoever can reach any node on that port can reach the application. If the nodes have public addresses, this may include the internet.
+  pt: Quem conseguir chegar a qualquer nó nessa porta consegue chegar à aplicação. Se os nós tiverem endereços públicos, isso pode incluir a internet.
+source: https://kubernetes.io/docs/concepts/services-networking/service/
+reviewedBy: []

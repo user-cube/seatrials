@@ -1,0 +1,12 @@
+topic: supply-chain-and-registries
+question: An attacker publishes a package whose name is almost the same as a popular one, and waits for mistakes. What is this called?
+correct: Typosquatting
+wrong:
+  - Phishing
+  - Spoofed DNS
+  - Privilege escalation
+explanation:
+  en: One wrong letter in the name is enough to install the malicious package. Fixed versions with checksums and an internal mirror of approved packages help to avoid it.
+  pt: Basta uma letra errada no nome para instalar o pacote malicioso. Versões fixas com checksums e um repositório interno de pacotes aprovados ajudam a evitá-lo.
+source: https://slsa.dev/spec/v1.1/threats
+reviewedBy: []

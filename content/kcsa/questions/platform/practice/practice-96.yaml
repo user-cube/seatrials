@@ -1,0 +1,12 @@
+topic: supply-chain-and-registries
+question: What does the CVSS score of a vulnerability tell you?
+correct: How serious it is, from 0 to 10
+wrong:
+  - How many systems in the world have it
+  - How many days there are to fix it
+  - How likely your company is to be attacked
+explanation:
+  en: It is a good start to decide what to fix first. It does not know your environment, so also ask if the vulnerable part is used and can be reached.
+  pt: É um bom começo para decidir o que corrigir primeiro. Não conhece o teu ambiente, por isso pergunta também se a parte vulnerável é usada e se se consegue lá chegar.
+source: https://www.first.org/cvss/
+reviewedBy: []

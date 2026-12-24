@@ -1,0 +1,12 @@
+topic: threat-modeling-frameworks
+question: An application shows its database password in a public error page. Which STRIDE category is this?
+correct: Information disclosure
+wrong:
+  - Denial of service
+  - Repudiation
+  - Tampering
+explanation:
+  en: Someone can see data that they should not. In STRIDE this is the letter I, and it breaks confidentiality.
+  pt: Alguém consegue ver dados que não devia. No STRIDE é a letra I, e quebra a confidencialidade.
+source: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+reviewedBy: []

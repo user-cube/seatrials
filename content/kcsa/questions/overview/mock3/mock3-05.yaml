@@ -1,0 +1,16 @@
+topic: controls-and-isolation
+question: "What does hostUsers: false change in a Pod?"
+correct: Root in the container is a user without privileges on the node
+wrong:
+  - The Pod can no longer run any process as root
+  - The users of the node can no longer open a shell inside the Pod
+  - The Pod no longer receives a ServiceAccount token
+explanation:
+  en: It turns on user namespaces. The user IDs in the Pod map to other IDs on the node, so a process that escapes as root has almost no power there.
+  pt: Liga os user namespaces. Os IDs de utilizador do Pod correspondem a outros IDs no nó, por isso um processo que escape como root quase não tem poder lá.
+whyNot:
+  The Pod can no longer run any process as root:
+    en: "That is runAsNonRoot: true. With user namespaces, the process can still be root inside the container."
+    pt: "Isso é runAsNonRoot: true. Com user namespaces, o processo pode continuar a ser root dentro do contentor."
+source: https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/
+reviewedBy: []

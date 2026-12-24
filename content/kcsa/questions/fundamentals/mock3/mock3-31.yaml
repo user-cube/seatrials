@@ -1,0 +1,12 @@
+topic: segmentation-and-network-policy
+question: What can a standard Kubernetes NetworkPolicy NOT do?
+correct: Allow only some paths of an HTTP API
+wrong:
+  - Allow only traffic to one TCP port
+  - Allow only traffic from one namespace
+  - Block all the traffic that leaves a Pod
+explanation:
+  en: It works with addresses and ports, and does not read what is inside the connection. For paths and methods, use a service mesh or the policies of a plugin such as Cilium.
+  pt: Trabalha com endereços e portas, e não lê o que vai dentro da ligação. Para caminhos e métodos, usa uma service mesh ou as políticas de um plugin como o Cilium.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

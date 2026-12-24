@@ -1,0 +1,12 @@
+topic: persistence-and-privilege-escalation
+question: Why is the right to create and approve certificate signing requests for API clients so sensitive?
+correct: It allows creating a credential in the name of another user
+wrong:
+  - It allows reading the private keys that are saved in etcd
+  - It allows changing the address of the API server
+  - It allows replacing the certificate of any website
+explanation:
+  en: The certificate can have almost any user name, even one of the system. It also keeps working until it expires, so an attacker can use it to come back.
+  pt: O certificado pode ter quase qualquer nome de utilizador, até um do sistema. Além disso, funciona até expirar, por isso um atacante pode usá-lo para voltar.
+source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+reviewedBy: []

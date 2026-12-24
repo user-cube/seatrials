@@ -1,0 +1,12 @@
+topic: denial-of-service
+question: Where is the best place to limit how many requests each client can send to a public web application?
+correct: At the gateway, before they reach the application
+wrong:
+  - In the database, after the application reads the data
+  - In the scheduler, when the Pods are placed
+  - In the audit policy of the API server
+explanation:
+  en: The closer to the entrance, the less work each unwanted request causes. The Pods then keep their CPU and memory for the real users.
+  pt: Quanto mais perto da entrada, menos trabalho causa cada pedido indesejado. Assim, os Pods guardam o CPU e a memória para os utilizadores reais.
+source: https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html
+reviewedBy: []

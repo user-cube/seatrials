@@ -1,0 +1,12 @@
+topic: control-plane-and-clients
+question: Someone runs kubectl proxy on a server and makes it listen on all the network interfaces. What is the risk?
+correct: Anyone who reaches the port uses the permissions of that person
+wrong:
+  - The API server stops accepting any other client
+  - The private key of the cluster authority is sent to every client
+  - The Pods of the cluster lose access to the internet
+explanation:
+  en: The proxy adds the credentials of that person to each request. Whoever connects to it does not need to log in, so it should listen only on the local computer.
+  pt: O proxy junta as credenciais dessa pessoa a cada pedido. Quem se liga a ele não precisa de se autenticar, por isso só deve escutar no próprio computador.
+source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_proxy/
+reviewedBy: []
