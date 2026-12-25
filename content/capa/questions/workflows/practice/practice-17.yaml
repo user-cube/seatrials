@@ -1,0 +1,12 @@
+topic: data-processing
+question: Several Workflows use the same database, and only 3 may use it at once. What do you use?
+correct: A semaphore, with its limit in a ConfigMap
+wrong:
+  - A mutex, with the number 3 in its own name
+  - The field parallelism, in each of the Workflows
+  - A DAG, with all of the Workflows as its tasks
+explanation:
+  en: A mutex lets only one in. parallelism counts only the Pods of the same Workflow.
+  pt: Um mutex só deixa entrar um. O parallelism conta só os Pods do mesmo Workflow.
+source: https://argo-workflows.readthedocs.io/en/stable/synchronization/
+reviewedBy: []

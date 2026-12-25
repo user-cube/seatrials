@@ -1,0 +1,29 @@
+summary:
+  en: In a DAG, each task says what it needs. Everything else runs in parallel.
+  pt: Num DAG, cada tarefa diz do que precisa. Tudo o resto corre em paralelo.
+concepts:
+  - term:
+      en: dependencies
+      pt: dependencies
+    text:
+      en: "A list of names: [A, B]."
+      pt: "Uma lista de nomes: [A, B]."
+  - term:
+      en: depends
+      pt: depends
+    text:
+      en: 'With results and logic: "A.Failed || B".'
+      pt: 'Com resultados e lógica: "A.Failed || B".'
+  - term:
+      en: failFast
+      pt: failFast
+    text:
+      en: "On by default: after a failure, no new tasks."
+      pt: "Ligado por omissão: depois de uma falha, sem tarefas novas."
+exam:
+  - en: A task without dependencies starts at once. There can be several.
+    pt: Uma tarefa sem dependências começa logo. Pode haver várias.
+  - en: You cannot use dependencies and depends in the same DAG.
+    pt: Não podes usar dependencies e depends no mesmo DAG.
+  - en: The outputs are in {{tasks.A…}}, and in steps they are in {{steps.A…}}.
+    pt: Os outputs estão em {{tasks.A…}}, e em steps estão em {{steps.A…}}.

@@ -1,0 +1,35 @@
+summary:
+  en: Argo CD only uses the tools to create YAML. It applies the result itself.
+  pt: O Argo CD só usa as ferramentas para criar YAML. É ele que aplica o resultado.
+concepts:
+  - term:
+      en: Chart.yaml
+      pt: Chart.yaml
+    text:
+      en: In the path, it means Helm.
+      pt: No path, significa Helm.
+  - term:
+      en: kustomization.yaml
+      pt: kustomization.yaml
+    text:
+      en: In the path, it means Kustomize.
+      pt: No path, significa Kustomize.
+  - term:
+      en: Two sources
+      pt: Dois sources
+    text:
+      en: A public chart, with your values from Git, through ref.
+      pt: Um chart público, com os teus values do Git, através de ref.
+  - term:
+      en: Plugin
+      pt: Plugin
+    text:
+      en: For other tools. A sidecar of the repository server.
+      pt: Para outras ferramentas. Um sidecar do repository server.
+exam:
+  - en: "Who wins: parameters, valuesObject, values, valueFiles, values.yaml of the chart."
+    pt: "Quem ganha: parameters, valuesObject, values, valueFiles, values.yaml do chart."
+  - en: helm list is empty, because there is no Helm release.
+    pt: helm list está vazio, porque não há uma release do Helm.
+  - en: A random value in a chart makes the application always OutOfSync.
+    pt: Um valor aleatório num chart deixa a aplicação sempre OutOfSync.

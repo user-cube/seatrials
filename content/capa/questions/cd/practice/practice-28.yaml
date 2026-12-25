@@ -1,0 +1,12 @@
+topic: helm-and-kustomize
+question: A chart creates a random password in its template, and the Application is always OutOfSync. Why?
+correct: Each rendering gives a different value
+wrong:
+  - Each sync deletes the values of the chart
+  - Each password is too long for the diff
+  - Each cluster has its own list of passwords
+explanation:
+  en: Argo CD runs helm template again and again. Give a fixed value, for example from a Secret.
+  pt: O Argo CD corre helm template repetidamente. Dá um valor fixo, por exemplo a partir de um Secret.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/helm/
+reviewedBy: []

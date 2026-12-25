@@ -1,0 +1,12 @@
+topic: data-processing
+question: Why is Argo Workflows a good choice for data and machine learning jobs?
+correct: Each step has its own image and its own resources
+wrong:
+  - Each step runs on the laptop of the data scientist
+  - It has a database, where all of the data must be
+  - It changes the code, so that it uses a graphics card
+explanation:
+  en: One step can use Python and a lot of memory, and the next one another language and a GPU.
+  pt: Um passo pode usar Python e muita memória, e o seguinte outra linguagem e uma GPU.
+source: https://argo-workflows.readthedocs.io/en/stable/use-cases/machine-learning/
+reviewedBy: []

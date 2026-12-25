@@ -1,0 +1,12 @@
+topic: rollout-strategies
+question: Which field is required in the blueGreen strategy?
+correct: activeService
+wrong:
+  - previewService
+  - autoPromotionSeconds
+  - canaryService
+explanation:
+  en: The active Service has the production traffic. The controller changes its selector at the promotion.
+  pt: O Service ativo tem o tráfego de produção. O controller muda o selector dele na promoção.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/
+reviewedBy: []

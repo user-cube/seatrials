@@ -1,0 +1,12 @@
+topic: reconciliation-patterns
+question: "What does prune: true do in automated sync?"
+correct: It deletes the objects that are no longer in Git
+wrong:
+  - It deletes the changes that a person made by hand
+  - It deletes the old commits of the repository
+  - It deletes the images that no Pod is using
+explanation:
+  en: Manual changes are the work of selfHeal. As a protection, an empty result is not applied without allowEmpty.
+  pt: As mudanças manuais são trabalho do selfHeal. Como proteção, um resultado vazio não é aplicado sem allowEmpty.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+reviewedBy: []

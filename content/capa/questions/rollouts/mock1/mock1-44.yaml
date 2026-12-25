@@ -1,0 +1,12 @@
+topic: rollouts-fundamentals
+question: You install Argo Rollouts in a cluster with 20 Deployments. What changes for them?
+correct: Nothing, because the controller only looks at Rollouts
+wrong:
+  - All of them are changed to Rollouts at the next update
+  - All of them get a canary with a step of ten percent
+  - None of them can be updated before a person approves
+explanation:
+  en: You choose which ones to migrate. A Rollout can also take the Pod template from a Deployment, with workloadRef.
+  pt: Tu escolhes quais migrar. Um Rollout também pode usar o Pod template de um Deployment, com workloadRef.
+source: https://argo-rollouts.readthedocs.io/en/stable/architecture/
+reviewedBy: []

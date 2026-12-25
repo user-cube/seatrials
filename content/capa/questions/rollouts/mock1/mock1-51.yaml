@@ -1,0 +1,12 @@
+topic: analysis
+question: What is the difference between an AnalysisTemplate and an AnalysisRun?
+correct: The template says what to measure, and the run has the results
+wrong:
+  - The template has the results, and the run says what to measure
+  - The template is for blue-green, and the run is only for canary
+  - The template is for one cluster, and the run is for all clusters
+explanation:
+  en: It is like a class and an object. The controller creates the run during an update.
+  pt: É como uma classe e um objeto. O controller cria o run durante uma atualização.
+source: https://argo-rollouts.readthedocs.io/en/stable/architecture/
+reviewedBy: []

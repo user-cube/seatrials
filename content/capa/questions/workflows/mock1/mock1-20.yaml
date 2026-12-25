@@ -1,0 +1,12 @@
+topic: data-processing
+question: You have a fixed list of 5 files, and want one Pod for each. What do you use?
+correct: withItems, with the names of the files
+wrong:
+  - withParam, with the number of the Pods
+  - dependencies, with the names of the files
+  - retryStrategy, with the number of the files
+explanation:
+  en: Each item starts the template once, and all in parallel. {{item}} has the value.
+  pt: Cada item arranca o template uma vez, e todos em paralelo. {{item}} tem o valor.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/loops/
+reviewedBy: []

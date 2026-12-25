@@ -1,0 +1,12 @@
+topic: artifacts
+question: What is an artifact in Argo Workflows?
+correct: A file or a folder that a step saves or receives
+wrong:
+  - A short text that a step prints to its output
+  - An image that the controller builds for a step
+  - A record of the errors that a step had before
+explanation:
+  en: A parameter is a short text. For files, such as a report or a data set, use artifacts.
+  pt: Um parâmetro é um texto curto. Para ficheiros, como um relatório ou um conjunto de dados, usa artefactos.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/artifacts/
+reviewedBy: []

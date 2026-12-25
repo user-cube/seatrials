@@ -1,0 +1,12 @@
+topic: synchronization
+question: You must never lose a PersistentVolumeClaim, also when somebody deletes it in Git. What do you add to it?
+correct: The annotation with Prune=false
+wrong:
+  - The annotation with PruneLast=true
+  - The label with Replace=false
+  - A sync wave with a high number
+explanation:
+  en: "It is argocd.argoproj.io/sync-options. Prune=confirm is another choice: it waits for a person."
+  pt: "É argocd.argoproj.io/sync-options. Prune=confirm é outra escolha: espera por uma pessoa."
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/
+reviewedBy: []

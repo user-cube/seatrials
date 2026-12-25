@@ -1,0 +1,12 @@
+topic: synchronization
+question: What is the order of a sync operation?
+correct: PreSync, Sync, PostSync
+wrong:
+  - Sync, PreSync, PostSync
+  - PostSync, Sync, PreSync
+  - PreSync, PostSync, Sync
+explanation:
+  en: Inside each phase, the waves go from the lowest to the highest number.
+  pt: Dentro de cada fase, as waves vão do número mais baixo para o mais alto.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/
+reviewedBy: []

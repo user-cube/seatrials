@@ -1,0 +1,12 @@
+topic: applications
+question: Team A must not deploy to the namespaces of team B. Where do you set this limit?
+correct: In the destinations of the AppProject
+wrong:
+  - In the syncOptions of the Application
+  - In the values of the Helm charts
+  - In the branches of the repository
+explanation:
+  en: Argo CD refuses an Application with another destination. sourceRepos limits the repositories in the same way.
+  pt: O Argo CD recusa uma Application com outro destino. O sourceRepos limita os repositórios da mesma forma.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/projects/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: helm-and-kustomize
+question: In an Application from a Helm repository, and not from Git, what does the source have in place of path?
+correct: chart, with the name of the chart
+wrong:
+  - image, with the name of the image
+  - folder, with the name of the chart
+  - release, with the number of the version
+explanation:
+  en: targetRevision is then the version of the chart, or a range such as 1.2.*.
+  pt: O targetRevision é então a versão do chart, ou um intervalo como 1.2.*.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/helm/
+reviewedBy: []

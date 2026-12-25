@@ -1,0 +1,12 @@
+topic: workflow-fundamentals
+question: Where does the controller save the progress of a Workflow while it runs?
+correct: In the status of the Workflow object
+wrong:
+  - In a file on the disk of the control plane
+  - In the memory of the Pod of the first step
+  - In a branch of the Git repository of the team
+explanation:
+  en: This is why a very big Workflow can reach the size limit of an object in etcd. The archive is for finished ones.
+  pt: É por isso que um Workflow muito grande pode atingir o limite de tamanho de um objeto no etcd. O arquivo é para os que acabaram.
+source: https://argo-workflows.readthedocs.io/en/stable/workflow-concepts/
+reviewedBy: []

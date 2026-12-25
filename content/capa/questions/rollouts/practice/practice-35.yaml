@@ -1,0 +1,12 @@
+topic: rollouts-fundamentals
+question: You need a new Rollout, with no other version in the cluster yet. What happens to the canary steps?
+correct: They are skipped, because there is no stable version
+wrong:
+  - They run, and the first users wait for the last step
+  - They run, but only with a half of the replicas
+  - They fail, because the canary has no weight yet
+explanation:
+  en: The strategy is used only for an update. The first version goes to 100% at once.
+  pt: A estratégia só é usada numa atualização. A primeira versão vai logo para 100%.
+source: https://argo-rollouts.readthedocs.io/en/stable/getting-started/
+reviewedBy: []

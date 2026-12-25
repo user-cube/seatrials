@@ -1,0 +1,12 @@
+topic: workflow-spec
+question: What does a script template add to a container template?
+correct: A source field, with the code to run
+wrong:
+  - A schedule field, with the hour to run
+  - A cluster field, with the place to run
+  - A volume field, with the disk to use
+explanation:
+  en: Argo saves the source in a file and gives it to the command. What the script prints is in outputs.result.
+  pt: O Argo guarda o source num ficheiro e dá-o ao comando. O que o script escreve fica em outputs.result.
+source: https://argo-workflows.readthedocs.io/en/stable/workflow-concepts/
+reviewedBy: []

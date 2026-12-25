@@ -1,0 +1,12 @@
+topic: events-fundamentals
+question: What is an advantage of the EventBus between the sources and the sensors?
+correct: They do not have to know each other
+wrong:
+  - They do not need any service account
+  - They can use the same Pod and the same port
+  - They can only work in the same second
+explanation:
+  en: Several Sensors can use the same event, and you can add another one without a change in the source.
+  pt: Vários Sensors podem usar o mesmo evento, e podes acrescentar outro sem mudar o source.
+source: https://argoproj.github.io/argo-events/concepts/eventbus/
+reviewedBy: []

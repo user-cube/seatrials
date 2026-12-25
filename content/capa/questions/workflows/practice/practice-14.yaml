@@ -1,0 +1,12 @@
+topic: artifacts
+question: Where can you set the default artifact repository for the whole installation?
+correct: In the ConfigMap of the workflow controller
+wrong:
+  - In the Service of the Argo Server
+  - In the annotations of each of the nodes
+  - In the status of the first Workflow
+explanation:
+  en: A namespace can have its own, in the ConfigMap artifact-repositories. Then the templates need no bucket name.
+  pt: Um namespace pode ter o seu, no ConfigMap artifact-repositories. Assim, os templates não precisam do nome do bucket.
+source: https://argo-workflows.readthedocs.io/en/stable/configure-artifact-repository/
+reviewedBy: []

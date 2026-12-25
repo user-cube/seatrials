@@ -1,0 +1,12 @@
+topic: applications
+question: You want to delete an Application, but keep its Deployments and Services in the cluster. What do you do?
+correct: A delete with --cascade=false
+wrong:
+  - A delete with --prune=true
+  - A sync with --force
+  - A sync with --dry-run
+explanation:
+  en: "With kubectl, the finalizer decides: without resources-finalizer.argocd.argoproj.io, the resources stay."
+  pt: "Com o kubectl, quem decide é o finalizer: sem resources-finalizer.argocd.argoproj.io, os recursos ficam."
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/app_deletion/
+reviewedBy: []

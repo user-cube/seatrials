@@ -1,0 +1,12 @@
+topic: dag-workflows
+question: What does "acyclic" mean for the tasks of a DAG?
+correct: A task cannot depend on itself, also not through others
+wrong:
+  - A task cannot run two times in the same Workflow object
+  - A task cannot start before the first day of its schedule
+  - A task cannot use the output that another task has created
+explanation:
+  en: With a circle, no task could start. Argo refuses the Workflow.
+  pt: Com um círculo, nenhuma tarefa podia começar. O Argo recusa o Workflow.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/dag/
+reviewedBy: []

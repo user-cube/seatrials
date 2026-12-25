@@ -1,0 +1,12 @@
+topic: rollout-strategies
+question: You are sure about a canary, and want to skip all the steps that are left. What do you run?
+correct: kubectl argo rollouts promote web --full
+wrong:
+  - kubectl argo rollouts abort web --full
+  - kubectl argo rollouts pause web --skip
+  - kubectl argo rollouts restart web --all
+explanation:
+  en: Without --full, promote only continues after the current pause. abort goes back to the stable version.
+  pt: Sem --full, o promote só continua depois da pausa atual. O abort volta à versão estável.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/canary/
+reviewedBy: []

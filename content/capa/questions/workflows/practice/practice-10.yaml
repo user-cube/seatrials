@@ -1,0 +1,12 @@
+topic: dag-workflows
+question: "What is the same as dependencies: [A, B]?"
+correct: 'depends: "A && B"'
+wrong:
+  - 'depends: "A || B"'
+  - 'depends: "!A && !B"'
+  - 'depends: "A.Failed && B"'
+explanation:
+  en: You cannot use the two fields in the same DAG. A name alone means Succeeded, Skipped or Daemoned.
+  pt: Não podes usar os dois campos no mesmo DAG. Um nome sozinho significa Succeeded, Skipped ou Daemoned.
+source: https://argo-workflows.readthedocs.io/en/stable/enhanced-depends-logic/
+reviewedBy: []

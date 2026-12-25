@@ -1,0 +1,12 @@
+topic: reconciliation-patterns
+question: Which generator of ApplicationSet makes one Application for each folder of a repository?
+correct: Git generator
+wrong:
+  - List generator
+  - Cluster generator
+  - Merge generator
+explanation:
+  en: A new folder becomes a new Application. The cluster generator does the same for each cluster that Argo CD knows.
+  pt: Uma pasta nova passa a ser uma Application nova. O cluster generator faz o mesmo para cada cluster que o Argo CD conhece.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators/
+reviewedBy: []

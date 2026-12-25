@@ -1,0 +1,12 @@
+topic: analysis
+question: An AnalysisRun ends as Inconclusive. What happens to the Rollout?
+correct: It pauses, and a person decides
+wrong:
+  - It aborts, and goes back to stable
+  - It continues, with the next step
+  - It starts again, from the first step
+explanation:
+  en: Successful continues, Failed aborts, and Inconclusive pauses.
+  pt: Successful continua, Failed aborta, e Inconclusive faz uma pausa.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: Save a Workflow in the cluster, and use it many times.
+  pt: Guarda um Workflow no cluster, e usa-o muitas vezes.
+concepts:
+  - term:
+      en: template
+      pt: template
+    text:
+      en: One task, inside the list templates.
+      pt: Uma tarefa, dentro da lista templates.
+  - term:
+      en: WorkflowTemplate
+      pt: WorkflowTemplate
+    text:
+      en: An object with templates, in one namespace.
+      pt: Um objeto com templates, num namespace.
+  - term:
+      en: ClusterWorkflowTemplate
+      pt: ClusterWorkflowTemplate
+    text:
+      en: The same, for all the namespaces.
+      pt: O mesmo, para todos os namespaces.
+  - term:
+      en: CronWorkflow
+      pt: CronWorkflow
+    text:
+      en: Creates a Workflow at fixed times.
+      pt: Cria um Workflow a horas certas.
+exam:
+  - en: workflowTemplateRef uses all of it. templateRef takes one template, for one step.
+    pt: O workflowTemplateRef usa-o todo. O templateRef usa um template, para um passo.
+  - en: "concurrencyPolicy: Allow runs both, Forbid skips the new one, Replace stops the old one."
+    pt: "concurrencyPolicy: Allow corre os dois, Forbid salta o novo, Replace para o antigo."

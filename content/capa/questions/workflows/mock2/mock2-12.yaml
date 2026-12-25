@@ -1,0 +1,12 @@
+topic: dag-workflows
+question: When is a DAG a better choice than steps?
+correct: When the tasks have complex dependencies
+wrong:
+  - When the tasks must run one after another
+  - When the Workflow has only one single task
+  - When the tasks need no container to run
+explanation:
+  en: Each task waits only for what it needs, so more of them run in parallel. Steps are easier to read for a simple sequence.
+  pt: Cada tarefa espera só pelo que precisa, por isso mais tarefas correm em paralelo. Os steps são mais fáceis de ler para uma sequência simples.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/dag/
+reviewedBy: []

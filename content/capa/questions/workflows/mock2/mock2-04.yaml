@@ -1,0 +1,12 @@
+topic: workflow-fundamentals
+question: You want to see finished Workflows after they are deleted from Kubernetes. What do you turn on?
+correct: The Workflow Archive, with a database
+wrong:
+  - The Workflow Cache, with a ConfigMap
+  - The artifact repository, with a bucket
+  - The audit log, with a policy in a file
+explanation:
+  en: It saves them in PostgreSQL or MySQL. The objects in etcd can then be deleted sooner.
+  pt: Guarda-os em PostgreSQL ou MySQL. Os objetos no etcd podem então ser apagados mais cedo.
+source: https://argo-workflows.readthedocs.io/en/stable/workflow-archive/
+reviewedBy: []

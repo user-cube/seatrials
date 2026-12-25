@@ -1,0 +1,12 @@
+topic: workflow-templates
+question: What is the difference between a WorkflowTemplate and a template?
+correct: The first is an object in the cluster, the second is one task inside it
+wrong:
+  - The first is one task in a Workflow, the second is an object in the cluster
+  - The first is only for the cron schedule, the second is only for the DAG
+  - The first is an older name for the second, and both of them do the same
+explanation:
+  en: The names are similar, and this is a frequent confusion. A WorkflowTemplate has a list of templates.
+  pt: Os nomes são parecidos, e esta é uma confusão frequente. Um WorkflowTemplate tem uma lista de templates.
+source: https://argo-workflows.readthedocs.io/en/stable/workflow-templates/
+reviewedBy: []

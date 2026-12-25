@@ -1,0 +1,12 @@
+topic: synchronization
+question: You delete a manifest in Git. The application has automated sync with the default options. What happens?
+correct: The object stays in the cluster, and the status is OutOfSync
+wrong:
+  - The object is deleted from the cluster after three minutes
+  - The object stays in the cluster, and the status is Synced
+  - The object is written again in Git by the controller
+explanation:
+  en: "Pruning is off for safety. Turn it on with automated.prune: true, or prune in a manual sync."
+  pt: "O prune está desligado por segurança. Liga-o com automated.prune: true, ou faz prune num sync manual."
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+reviewedBy: []

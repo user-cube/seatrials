@@ -1,0 +1,29 @@
+summary:
+  en: Argo CD compares Git with the cluster, and applies the difference.
+  pt: O Argo CD compara o Git com o cluster, e aplica a diferença.
+concepts:
+  - term:
+      en: Repository server
+      pt: Repository server
+    text:
+      en: Reads Git, and creates the manifests.
+      pt: Lê o Git, e cria os manifestos.
+  - term:
+      en: Application controller
+      pt: Application controller
+    text:
+      en: Compares, applies and checks the health.
+      pt: Compara, aplica e verifica a saúde.
+  - term:
+      en: API server
+      pt: API server
+    text:
+      en: For the web page, the command line and the logins.
+      pt: Para a página web, a linha de comandos e os logins.
+exam:
+  - en: "Sync status: is it equal to Git? Health: does it work?"
+    pt: "Sync status: está igual ao Git? Saúde: funciona?"
+  - en: Refresh only compares. Sync changes the cluster.
+    pt: O refresh só compara. O sync muda o cluster.
+  - en: Without a webhook, a new commit is seen in about 3 minutes.
+    pt: Sem um webhook, um commit novo é visto em cerca de 3 minutos.

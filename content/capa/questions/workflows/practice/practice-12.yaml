@@ -1,0 +1,12 @@
+topic: dag-workflows
+question: By default, what happens in a DAG when one task fails?
+correct: No new tasks start, and the DAG fails
+wrong:
+  - All the tasks start again from the first
+  - The other tasks continue as if it was fine
+  - The DAG waits for somebody to resume it
+explanation:
+  en: This is called fail fast. A retryStrategy on the task can prevent it.
+  pt: Isto chama-se fail fast. Uma retryStrategy na tarefa pode evitá-lo.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/dag/
+reviewedBy: []

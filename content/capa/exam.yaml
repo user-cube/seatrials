@@ -1,0 +1,246 @@
+id: capa
+name: CAPA
+title: Certified Argo Project Associate
+questions: 60
+minutes: 90
+pass: 75
+price: 250
+domains:
+  - id: W
+    name: Argo Workflows
+    weight: 36
+    perMock: 22
+    file: workflows
+    topics:
+      - workflow-fundamentals
+      - workflow-spec
+      - workflow-templates
+      - dag-workflows
+      - artifacts
+      - data-processing
+  - id: C
+    name: Argo CD
+    weight: 34
+    perMock: 20
+    file: cd
+    topics:
+      - argo-cd-fundamentals
+      - applications
+      - synchronization
+      - helm-and-kustomize
+      - reconciliation-patterns
+  - id: R
+    name: Argo Rollouts
+    weight: 18
+    perMock: 11
+    file: rollouts
+    topics:
+      - rollouts-fundamentals
+      - rollout-strategies
+      - analysis
+  - id: E
+    name: Argo Events
+    weight: 12
+    perMock: 7
+    file: events
+    topics:
+      - events-fundamentals
+      - event-components
+labs:
+  - |-
+    kind create cluster
+    kubectl create namespace argo
+    kubectl apply -n argo --server-side -f https://github.com/argoproj/argo-workflows/releases/latest/download/quick-start-minimal.yaml
+    kubectl wait -n argo --for=condition=Available deployment --all --timeout=300s
+  - |-
+    kubectl create -n argo -f - <<EOF
+    apiVersion: argoproj.io/v1alpha1
+    kind: Workflow
+    metadata: {generateName: diamond-}
+    spec:
+      entrypoint: main
+      templates:
+      - name: main
+        dag:
+          tasks:
+          - {name: list, template: make-list}
+          - {name: each, template: echo, dependencies: [list], withParam: "{{tasks.list.outputs.result}}", arguments: {parameters: [{name: text, value: "{{item}}"}]}}
+          - {name: end, template: echo, dependencies: [each], arguments: {parameters: [{name: text, value: finished}]}}
+      - name: make-list
+        script: {image: "busybox:1.37", command: [sh], source: 'echo "[1, 2, 3]"'}
+      - name: echo
+        inputs: {parameters: [{name: text}]}
+        container: {image: "busybox:1.37", command: [echo, "{{inputs.parameters.text}}"]}
+    EOF
+    sleep 60
+    kubectl get workflows,pods -n argo
+  - |-
+    kubectl create -n argo -f - <<EOF
+    apiVersion: argoproj.io/v1alpha1
+    kind: Workflow
+    metadata: {name: files}
+    spec:
+      entrypoint: main
+      templates:
+      - name: main
+        steps:
+        - - {name: write, template: write}
+        - - name: read
+            template: read
+            arguments: {artifacts: [{name: report, from: "{{steps.write.outputs.artifacts.report}}"}]}
+      - name: write
+        container: {image: "busybox:1.37", command: [sh, -c, "echo hello from a file > /tmp/report.txt"]}
+        outputs: {artifacts: [{name: report, path: /tmp/report.txt}]}
+      - name: read
+        inputs: {artifacts: [{name: report, path: /in/report.txt}]}
+        container: {image: "busybox:1.37", command: [cat, /in/report.txt]}
+    EOF
+    sleep 45
+    kubectl get workflow files -n argo
+    kubectl logs -n argo -l workflows.argoproj.io/workflow=files -c main
+  - |-
+    kubectl create namespace argo-rollouts
+    kubectl apply -n argo-rollouts --server-side -f https://github.com/argoproj/argo-rollouts/releases/latest/download/install.yaml
+    kubectl wait -n argo-rollouts --for=condition=Available deployment --all --timeout=300s
+    kubectl apply -f - <<EOF
+    apiVersion: argoproj.io/v1alpha1
+    kind: Rollout
+    metadata: {name: web}
+    spec:
+      replicas: 4
+      selector: {matchLabels: {app: web}}
+      template:
+        metadata: {labels: {app: web}}
+        spec: {containers: [{name: web, image: "nginx:1.28-alpine"}]}
+      strategy: {canary: {steps: [{setWeight: 25}, {pause: {}}]}}
+    EOF
+    sleep 40
+    kubectl get rollout web
+  - |-
+    kubectl patch rollout web --type merge -p '{"spec":{"template":{"spec":{"containers":[{"name":"web","image":"nginx:1.29-alpine"}]}}}}'
+    sleep 30
+    kubectl get pods -l app=web -o custom-columns=NAME:.metadata.name,IMAGE:.spec.containers[0].image
+    kubectl get rollout web -o jsonpath='{.status.phase}{"\n"}'
+  - |-
+    kubectl create namespace argo-events
+    kubectl apply --server-side -f https://github.com/argoproj/argo-events/releases/latest/download/install.yaml
+    kubectl wait -n argo-events --for=condition=Available deployment --all --timeout=300s
+    kubectl create serviceaccount sensor -n argo-events
+    kubectl create role sensor -n argo-events --verb=create --resource=configmaps
+    kubectl create rolebinding sensor -n argo-events --role=sensor --serviceaccount=argo-events:sensor
+    kubectl apply -n argo-events -f - <<EOF
+    apiVersion: argoproj.io/v1alpha1
+    kind: EventBus
+    metadata: {name: default}
+    spec: {jetstream: {version: latest}}
+    ---
+    apiVersion: argoproj.io/v1alpha1
+    kind: EventSource
+    metadata: {name: clock}
+    spec: {calendar: {tick: {interval: 10s}}}
+    ---
+    apiVersion: argoproj.io/v1alpha1
+    kind: Sensor
+    metadata: {name: clock}
+    spec:
+      template: {serviceAccountName: sensor}
+      dependencies: [{name: tick, eventSourceName: clock, eventName: tick}]
+      triggers:
+      - template:
+          name: configmap
+          k8s:
+            operation: create
+            source: {resource: {apiVersion: v1, kind: ConfigMap, metadata: {generateName: tick-}}}
+    EOF
+    sleep 120
+    kubectl get pods,configmaps -n argo-events
+  - kind delete cluster
+study:
+  workflow-fundamentals:
+    - - Core concepts
+      - https://argo-workflows.readthedocs.io/en/stable/workflow-concepts/
+    - - Architecture
+      - https://argo-workflows.readthedocs.io/en/stable/architecture/
+  workflow-spec:
+    - - The structure of workflow specs
+      - https://argo-workflows.readthedocs.io/en/stable/walk-through/the-structure-of-workflow-specs/
+    - - Field reference
+      - https://argo-workflows.readthedocs.io/en/stable/fields/
+  workflow-templates:
+    - - Workflow templates
+      - https://argo-workflows.readthedocs.io/en/stable/workflow-templates/
+    - - Cron workflows
+      - https://argo-workflows.readthedocs.io/en/stable/cron-workflows/
+  dag-workflows:
+    - - DAG
+      - https://argo-workflows.readthedocs.io/en/stable/walk-through/dag/
+    - - Enhanced depends
+      - https://argo-workflows.readthedocs.io/en/stable/enhanced-depends-logic/
+  artifacts:
+    - - Artifacts
+      - https://argo-workflows.readthedocs.io/en/stable/walk-through/artifacts/
+    - - Artifact repository
+      - https://argo-workflows.readthedocs.io/en/stable/configure-artifact-repository/
+  data-processing:
+    - - Data processing
+      - https://argo-workflows.readthedocs.io/en/stable/use-cases/data-processing/
+    - - Loops
+      - https://argo-workflows.readthedocs.io/en/stable/walk-through/loops/
+    - - Data sourcing
+      - https://argo-workflows.readthedocs.io/en/stable/data-sourcing-and-transformation/
+  argo-cd-fundamentals:
+    - - Core concepts
+      - https://argo-cd.readthedocs.io/en/stable/core_concepts/
+    - - Architecture
+      - https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+  applications:
+    - - Declarative setup
+      - https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/
+    - - Projects
+      - https://argo-cd.readthedocs.io/en/stable/user-guide/projects/
+  synchronization:
+    - - Automated sync
+      - https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+    - - Phases and waves
+      - https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/
+    - - Sync options
+      - https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/
+  helm-and-kustomize:
+    - - Helm
+      - https://argo-cd.readthedocs.io/en/stable/user-guide/helm/
+    - - Kustomize
+      - https://argo-cd.readthedocs.io/en/stable/user-guide/kustomize/
+  reconciliation-patterns:
+    - - Cluster bootstrapping
+      - https://argo-cd.readthedocs.io/en/stable/operator-manual/cluster-bootstrapping/
+    - - ApplicationSet
+      - https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/
+    - - Diff customization
+      - https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/
+  rollouts-fundamentals:
+    - - Concepts
+      - https://argo-rollouts.readthedocs.io/en/stable/concepts/
+    - - Architecture
+      - https://argo-rollouts.readthedocs.io/en/stable/architecture/
+  rollout-strategies:
+    - - Blue-green
+      - https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/
+    - - Canary
+      - https://argo-rollouts.readthedocs.io/en/stable/features/canary/
+  analysis:
+    - - Analysis
+      - https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
+    - - Experiments
+      - https://argo-rollouts.readthedocs.io/en/stable/features/experiment/
+  events-fundamentals:
+    - - Argo Events
+      - https://argoproj.github.io/argo-events/
+    - - Getting started
+      - https://argoproj.github.io/argo-events/quick_start/
+  event-components:
+    - - Event source
+      - https://argoproj.github.io/argo-events/concepts/event_source/
+    - - Sensor
+      - https://argoproj.github.io/argo-events/concepts/sensor/
+    - - EventBus
+      - https://argoproj.github.io/argo-events/concepts/eventbus/

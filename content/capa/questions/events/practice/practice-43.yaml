@@ -1,0 +1,12 @@
+topic: events-fundamentals
+question: A Workflow must start each time a file arrives in a bucket. Why is Argo Events better than a CronWorkflow?
+correct: It starts from the event, and not at fixed times
+wrong:
+  - It can read the file, and a Workflow never can
+  - It needs no Pods, and a CronWorkflow needs many
+  - It is a part of Kubernetes, and needs no installation
+explanation:
+  en: A CronWorkflow would look again and again, often for nothing, and would be late.
+  pt: Um CronWorkflow veria repetidamente, muitas vezes para nada, e chegaria tarde.
+source: https://argoproj.github.io/argo-events/
+reviewedBy: []

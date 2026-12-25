@@ -1,0 +1,12 @@
+topic: helm-and-kustomize
+question: You use a public chart, and your values are in your own Git repository. What do you use?
+correct: An Application with two sources, one with a ref
+wrong:
+  - Two Applications, with the same name and namespace
+  - A copy of the chart, made by hand for each version
+  - A hook, which downloads the values before each sync
+explanation:
+  en: The field is sources. The value file is then $values/path/file.yaml, where values is the name in ref.
+  pt: O campo é sources. O ficheiro de values fica $values/path/file.yaml, onde values é o nome em ref.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/multiple_sources/
+reviewedBy: []

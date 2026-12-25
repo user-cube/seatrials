@@ -1,0 +1,12 @@
+topic: argo-cd-fundamentals
+question: Which component of Argo CD reads the Git repository and creates the manifests?
+correct: Repository server
+wrong:
+  - Application controller
+  - API server
+  - Redis
+explanation:
+  en: It has a local cache of the repositories, and runs Helm and Kustomize. The controller then compares the result with the cluster.
+  pt: Tem uma cache local dos repositórios, e corre o Helm e o Kustomize. Depois, o controller compara o resultado com o cluster.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+reviewedBy: []

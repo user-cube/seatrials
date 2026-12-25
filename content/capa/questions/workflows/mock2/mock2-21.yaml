@@ -1,0 +1,12 @@
+topic: data-processing
+question: What does a data template do?
+correct: It lists the files of a repository, and filters the list
+wrong:
+  - It creates a database, and fills the tables with files
+  - It copies the files of a node to the disk of a Pod
+  - It encrypts the files that the other steps have made
+explanation:
+  en: It has a source, such as artifactPaths, and transformations. The result can go to withParam.
+  pt: Tem um source, como artifactPaths, e transformações. O resultado pode ir para o withParam.
+source: https://argo-workflows.readthedocs.io/en/stable/data-sourcing-and-transformation/
+reviewedBy: []

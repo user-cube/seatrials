@@ -1,0 +1,12 @@
+topic: synchronization
+question: A test must run after the sync, when all the resources are healthy. Which hook do you use?
+correct: PostSync
+wrong:
+  - PreSync
+  - Sync
+  - SyncFail
+explanation:
+  en: SyncFail runs when the sync fails, for example to clean up.
+  pt: O SyncFail corre quando o sync falha, por exemplo para limpar.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/
+reviewedBy: []

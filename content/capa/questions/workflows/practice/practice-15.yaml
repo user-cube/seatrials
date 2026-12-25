@@ -1,0 +1,12 @@
+topic: artifacts
+question: An output artifact is only created sometimes, and the step fails without it. What do you add?
+correct: "optional: true"
+wrong:
+  - "archive: none"
+  - "daemon: true"
+  - "suspend: true"
+explanation:
+  en: Then the step works also if the file does not exist.
+  pt: Assim, o passo funciona mesmo que o ficheiro não exista.
+source: https://argo-workflows.readthedocs.io/en/stable/fields/
+reviewedBy: []

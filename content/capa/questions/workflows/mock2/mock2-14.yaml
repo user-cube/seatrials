@@ -1,0 +1,12 @@
+topic: dag-workflows
+question: In a DAG, how does task B read what the script of task A has printed?
+correct: "{{tasks.A.outputs.result}}"
+wrong:
+  - "{{steps.A.outputs.result}}"
+  - "{{inputs.A.parameters.result}}"
+  - "{{workflow.A.outputs.logs}}"
+explanation:
+  en: In a steps template, the word is steps. B must also depend on A.
+  pt: Num template de steps, a palavra é steps. O B também tem de depender do A.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/output-parameters/
+reviewedBy: []

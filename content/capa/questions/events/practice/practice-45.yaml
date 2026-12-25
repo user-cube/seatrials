@@ -1,0 +1,12 @@
+topic: events-fundamentals
+question: Which EventSource creates events at fixed times?
+correct: calendar
+wrong:
+  - webhook
+  - resource
+  - file
+explanation:
+  en: It accepts a schedule in the cron format or an interval. resource watches objects of Kubernetes.
+  pt: Aceita um horário no formato cron ou um intervalo. O resource observa objetos do Kubernetes.
+source: https://argoproj.github.io/argo-events/eventsources/setup/calendar/
+reviewedBy: []

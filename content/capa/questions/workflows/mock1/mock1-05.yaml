@@ -1,0 +1,12 @@
+topic: workflow-spec
+question: Which field says which template runs first?
+correct: spec.entrypoint
+wrong:
+  - spec.onExit
+  - spec.startTemplate
+  - spec.arguments
+explanation:
+  en: It is like the main function of a program. onExit is the template that runs at the end.
+  pt: É como a função main de um programa. O onExit é o template que corre no fim.
+source: https://argo-workflows.readthedocs.io/en/stable/workflow-concepts/
+reviewedBy: []

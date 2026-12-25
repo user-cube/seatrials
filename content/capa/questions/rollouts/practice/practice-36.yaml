@@ -1,0 +1,12 @@
+topic: rollouts-fundamentals
+question: Which status does Argo CD show for a Rollout that waits in a pause step?
+correct: Suspended
+wrong:
+  - Missing
+  - Unknown
+  - OutOfSync
+explanation:
+  en: It is not an error. You can resume the Rollout from the web page of Argo CD.
+  pt: Não é um erro. Podes retomar o Rollout na página web do Argo CD.
+source: https://argo-rollouts.readthedocs.io/en/stable/FAQ/
+reviewedBy: []

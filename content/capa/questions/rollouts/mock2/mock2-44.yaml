@@ -1,0 +1,12 @@
+topic: rollouts-fundamentals
+question: Which command shows the steps and the Pods of a Rollout, live in the terminal?
+correct: kubectl argo rollouts get rollout web --watch
+wrong:
+  - kubectl rollout status rollout web --steps
+  - kubectl argo rollouts promote web --watch
+  - kubectl describe deployment web --rollouts
+explanation:
+  en: It is a plugin of kubectl. kubectl argo rollouts dashboard opens a web page.
+  pt: É um plugin do kubectl. O kubectl argo rollouts dashboard abre uma página web.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/kubectl-plugin/
+reviewedBy: []

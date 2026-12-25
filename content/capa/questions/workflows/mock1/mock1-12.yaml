@@ -1,0 +1,12 @@
+topic: dag-workflows
+question: In a DAG, when does a task with no dependencies start?
+correct: Immediately, at the start of the DAG
+wrong:
+  - Never, because the field is required
+  - At the end, after all the other tasks
+  - When a person resumes it by hand
+explanation:
+  en: A DAG can have more than one root. All of them start together.
+  pt: Um DAG pode ter mais de uma raiz. Todas começam ao mesmo tempo.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/dag/
+reviewedBy: []

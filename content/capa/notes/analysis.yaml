@@ -1,0 +1,35 @@
+summary:
+  en: An analysis measures the new version, and decides if the update continues.
+  pt: Uma análise mede a versão nova, e decide se a atualização continua.
+concepts:
+  - term:
+      en: AnalysisTemplate
+      pt: AnalysisTemplate
+    text:
+      en: What to measure, how often, and what is good.
+      pt: O que medir, com que frequência, e o que é bom.
+  - term:
+      en: AnalysisRun
+      pt: AnalysisRun
+    text:
+      en: One execution, with the results.
+      pt: Uma execução, com os resultados.
+  - term:
+      en: ClusterAnalysisTemplate
+      pt: ClusterAnalysisTemplate
+    text:
+      en: For all the namespaces.
+      pt: Para todos os namespaces.
+  - term:
+      en: Experiment
+      pt: Experiment
+    text:
+      en: Runs some versions for a short time, to compare them.
+      pt: Corre algumas versões durante pouco tempo, para as comparar.
+exam:
+  - en: Successful continues, Failed aborts, Inconclusive pauses.
+    pt: Successful continua, Failed aborta, Inconclusive faz uma pausa.
+  - en: A Job or a web address can decide too, and not only Prometheus.
+    pt: Um Job ou um endereço web também podem decidir, e não só o Prometheus.
+  - en: "failureLimit is 0 by default: one failure is enough."
+    pt: "O failureLimit é 0 por omissão: uma falha chega."

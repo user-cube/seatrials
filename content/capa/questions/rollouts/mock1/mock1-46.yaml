@@ -1,0 +1,12 @@
+topic: rollouts-fundamentals
+question: You abort an update. What happens to the traffic?
+correct: It goes back to the stable version
+wrong:
+  - It is divided between the two versions
+  - It stops, until a person starts it again
+  - It goes to the version of the canary
+explanation:
+  en: The Rollout is then Degraded, because the spec still asks for the new version. Correct it in Git, too.
+  pt: O Rollout fica então Degraded, porque a spec ainda pede a versão nova. Corrige também em Git.
+source: https://argo-rollouts.readthedocs.io/en/stable/FAQ/
+reviewedBy: []

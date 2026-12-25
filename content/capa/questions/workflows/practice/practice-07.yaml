@@ -1,0 +1,12 @@
+topic: workflow-templates
+question: What does templateRef need, to find a template?
+correct: The name of the WorkflowTemplate, and of the template in it
+wrong:
+  - The address of the Git repository, and the name of the branch
+  - The name of the Workflow, and the number of its last run
+  - The name of the namespace, and the label of the controller
+explanation:
+  en: "The fields are name and template. Without clusterScope: true, it looks in the same namespace."
+  pt: "Os campos são name e template. Sem clusterScope: true, procura no mesmo namespace."
+source: https://argo-workflows.readthedocs.io/en/stable/workflow-templates/
+reviewedBy: []

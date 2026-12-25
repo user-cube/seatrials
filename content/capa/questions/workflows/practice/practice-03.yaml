@@ -1,0 +1,12 @@
+topic: workflow-fundamentals
+question: A step runs, but the Workflow ends with an error about workflowtaskresults. What is missing?
+correct: A permission for the service account of the Workflow
+wrong:
+  - A bigger disk for the node where the step has run
+  - A newer version of the image that the step has used
+  - A second replica of the controller of the Workflows
+explanation:
+  en: The wait container writes the results there. It needs create and patch on workflowtaskresults.
+  pt: O container wait escreve lá os resultados. Precisa de create e patch em workflowtaskresults.
+source: https://argo-workflows.readthedocs.io/en/stable/workflow-rbac/
+reviewedBy: []

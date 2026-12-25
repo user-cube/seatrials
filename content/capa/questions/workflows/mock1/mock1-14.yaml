@@ -1,0 +1,12 @@
+topic: dag-workflows
+question: A task must run only if the task build fails. Which line do you write?
+correct: 'depends: "build.Failed"'
+wrong:
+  - "dependencies: [build.Failed]"
+  - 'when: "build == Failed"'
+  - 'onExit: "build.Failed"'
+explanation:
+  en: depends accepts results and logic, such as && and ||. dependencies is a simple list of names.
+  pt: O depends aceita resultados e lógica, como && e ||. O dependencies é uma simples lista de nomes.
+source: https://argo-workflows.readthedocs.io/en/stable/enhanced-depends-logic/
+reviewedBy: []

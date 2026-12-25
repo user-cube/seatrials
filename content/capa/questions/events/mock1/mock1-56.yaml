@@ -1,0 +1,12 @@
+topic: events-fundamentals
+question: Which format do the events have inside Argo Events?
+correct: CloudEvents
+wrong:
+  - OpenMetrics
+  - Protobuf only
+  - Syslog
+explanation:
+  en: It is a common specification of the CNCF. The EventSource changes each event to it.
+  pt: É uma especificação comum da CNCF. O EventSource converte cada evento para ela.
+source: https://argoproj.github.io/argo-events/concepts/event_source/
+reviewedBy: []

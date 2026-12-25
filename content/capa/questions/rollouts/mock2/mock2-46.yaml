@@ -1,0 +1,12 @@
+topic: rollouts-fundamentals
+question: A canary failed and was aborted. What is the right next step with GitOps?
+correct: Revert the change, or commit a correction, in Git
+wrong:
+  - Delete the Rollout, and wait until it comes back
+  - Promote the canary, so that the status is Healthy
+  - Edit the ReplicaSet of the stable version by hand
+explanation:
+  en: Argo Rollouts does not write in Git. Until then, the spec still asks for the version that failed.
+  pt: O Argo Rollouts não escreve em Git. Até lá, a spec ainda pede a versão que falhou.
+source: https://argo-rollouts.readthedocs.io/en/stable/FAQ/
+reviewedBy: []

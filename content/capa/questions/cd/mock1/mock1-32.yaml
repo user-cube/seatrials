@@ -1,0 +1,12 @@
+topic: synchronization
+question: A database migration must finish before the new version is applied. What do you use?
+correct: A Job with the hook PreSync
+wrong:
+  - A Job with the hook PostSync
+  - A Job with the hook SyncFail
+  - A Job with the hook Skip
+explanation:
+  en: If a PreSync hook fails, the sync stops, and the new version is not applied.
+  pt: Se um hook PreSync falhar, o sync para, e a versão nova não é aplicada.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/
+reviewedBy: []

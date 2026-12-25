@@ -1,0 +1,12 @@
+topic: workflow-templates
+question: A CronWorkflow starts every minute, and one run takes 90 seconds. The old run must stop when a new one starts. What do you set?
+correct: "concurrencyPolicy: Replace"
+wrong:
+  - "concurrencyPolicy: Forbid"
+  - "concurrencyPolicy: Allow"
+  - "startingDeadlineSeconds: 90"
+explanation:
+  en: Forbid keeps the old run and skips the new one. Allow is the default, and runs both.
+  pt: Forbid mantém a execução antiga e salta a nova. Allow é o valor por omissão, e corre as duas.
+source: https://argo-workflows.readthedocs.io/en/stable/cron-workflows/
+reviewedBy: []

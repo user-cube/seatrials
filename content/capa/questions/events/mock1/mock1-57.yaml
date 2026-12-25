@@ -1,0 +1,12 @@
+topic: event-components
+question: What does an EventBus do?
+correct: It carries the events from the sources to the sensors
+wrong:
+  - It decides which of the events should start an action
+  - It creates the objects that the sensors have asked for
+  - It opens a port, where other systems can send events
+explanation:
+  en: The sources publish, and the sensors subscribe. NATS JetStream and Kafka are implementations.
+  pt: Os sources publicam, e os sensors subscrevem. NATS JetStream e Kafka são implementações.
+source: https://argoproj.github.io/argo-events/concepts/eventbus/
+reviewedBy: []

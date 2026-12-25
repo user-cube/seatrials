@@ -1,0 +1,12 @@
+topic: workflow-templates
+question: You want to stop a CronWorkflow for a week, and keep it in the cluster. What do you change?
+correct: "suspend: true"
+wrong:
+  - "schedules: []"
+  - "concurrencyPolicy: Forbid"
+  - "successfulJobsHistoryLimit: 0"
+explanation:
+  en: No new Workflow is created until you change it back. The command is argo cron suspend.
+  pt: Nenhum Workflow novo é criado até voltares a mudar. O comando é argo cron suspend.
+source: https://argo-workflows.readthedocs.io/en/stable/cron-workflows/
+reviewedBy: []

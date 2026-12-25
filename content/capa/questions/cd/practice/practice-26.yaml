@@ -1,0 +1,12 @@
+topic: synchronization
+question: An object is too big for the annotation of kubectl apply, and the sync fails. Which option helps?
+correct: ServerSideApply=true
+wrong:
+  - Validate=false
+  - PruneLast=true
+  - CreateNamespace=true
+explanation:
+  en: The API server then keeps the information about the fields, and the annotation is not necessary. This is frequent with big CRDs.
+  pt: O API server guarda então a informação sobre os campos, e a anotação não é necessária. É frequente com CRDs grandes.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/
+reviewedBy: []

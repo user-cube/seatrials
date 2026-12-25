@@ -1,0 +1,12 @@
+topic: helm-and-kustomize
+question: The same value is in valueFiles, in valuesObject and in parameters. Which one wins?
+correct: parameters
+wrong:
+  - valueFiles
+  - valuesObject
+  - The one that is first in the YAML
+explanation:
+  en: The order is parameters, valuesObject, values, valueFiles, and last the values.yaml of the chart.
+  pt: A ordem é parameters, valuesObject, values, valueFiles, e por fim o values.yaml do chart.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/helm/
+reviewedBy: []

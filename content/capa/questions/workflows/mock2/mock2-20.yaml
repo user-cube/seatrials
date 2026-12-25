@@ -1,0 +1,12 @@
+topic: data-processing
+question: What is a fan-out and fan-in?
+correct: Many parallel tasks, and then one that joins the results
+wrong:
+  - One long task, and then a second one that checks the time
+  - Many copies of the controller, and then only one leader
+  - One cluster that sends its Pods, and one that receives them
+explanation:
+  en: For example, split a file, process each part, and join the parts. A loop does the first half.
+  pt: Por exemplo, dividir um ficheiro, processar cada parte, e juntar as partes. Um loop faz a primeira metade.
+source: https://argo-workflows.readthedocs.io/en/stable/use-cases/data-processing/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: helm-and-kustomize
+question: Your team uses a tool that Argo CD does not know. How can Argo CD create the manifests with it?
+correct: With a config management plugin
+wrong:
+  - With a sync wave in each file
+  - With an AppProject for the tool
+  - With a second API server
+explanation:
+  en: The plugin runs as a sidecar of the repository server, and prints YAML.
+  pt: O plugin corre como sidecar do repository server, e escreve YAML.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/config-management-plugins/
+reviewedBy: []

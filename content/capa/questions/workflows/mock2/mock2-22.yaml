@@ -1,0 +1,12 @@
+topic: data-processing
+question: A step takes an hour, and its result for the same input is always the same. How do you avoid to run it again?
+correct: With memoization, which keeps the outputs in a cache
+wrong:
+  - With synchronization, which keeps a lock for the step
+  - With a daemon container, which never stops the step
+  - With an exit handler, which saves the logs of the step
+explanation:
+  en: The cache is a ConfigMap, with a key that you choose, for example from the parameters. maxAge says how long it is valid.
+  pt: A cache é um ConfigMap, com uma chave que escolhes, por exemplo a partir dos parâmetros. O maxAge diz durante quanto tempo é válida.
+source: https://argo-workflows.readthedocs.io/en/stable/memoization/
+reviewedBy: []

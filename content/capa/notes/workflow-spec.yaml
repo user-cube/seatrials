@@ -1,0 +1,35 @@
+summary:
+  en: The spec is a list of templates, and an entrypoint that says which one is first.
+  pt: A spec é uma lista de templates, e um entrypoint que diz qual é o primeiro.
+concepts:
+  - term:
+      en: container, script
+      pt: container, script
+    text:
+      en: Run something. script has the code inside the YAML.
+      pt: Correm algo. O script tem o código dentro do YAML.
+  - term:
+      en: resource
+      pt: resource
+    text:
+      en: Creates or changes a Kubernetes object.
+      pt: Cria ou muda um objeto do Kubernetes.
+  - term:
+      en: suspend
+      pt: suspend
+    text:
+      en: Waits for some time, or for a person with argo resume.
+      pt: Espera algum tempo, ou por uma pessoa com argo resume.
+  - term:
+      en: steps, dag
+      pt: steps, dag
+    text:
+      en: Call the other templates, in order.
+      pt: Chamam os outros templates, por ordem.
+exam:
+  - en: In steps, - - starts a new group, and - adds to the same group, in parallel.
+    pt: Em steps, - - começa um grupo novo, e - junta ao mesmo grupo, em paralelo.
+  - en: onExit always runs at the end, also after a failure.
+    pt: O onExit corre sempre no fim, também depois de uma falha.
+  - en: when runs a step only if a condition is true. retryStrategy tries again.
+    pt: O when corre um passo só se uma condição for verdadeira. O retryStrategy tenta outra vez.

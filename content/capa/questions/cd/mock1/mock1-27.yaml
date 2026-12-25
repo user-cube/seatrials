@@ -1,0 +1,12 @@
+topic: applications
+question: Which two things does an Application connect?
+correct: A source in Git, and a destination cluster and namespace
+wrong:
+  - A user in the company, and a role with some permissions
+  - An image in a registry, and a node that has free memory
+  - A domain in the DNS, and a certificate with a long life
+explanation:
+  en: The source has repoURL, path and targetRevision. The destination has the server or name, and the namespace.
+  pt: O source tem repoURL, path e targetRevision. O destination tem server ou name, e o namespace.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/
+reviewedBy: []

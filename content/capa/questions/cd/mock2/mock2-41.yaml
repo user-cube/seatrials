@@ -1,0 +1,12 @@
+topic: reconciliation-patterns
+question: Who can safely use the app of apps pattern?
+correct: Administrators, because it can create applications in any project
+wrong:
+  - Everybody, because it can only read from the Git repository
+  - Developers, because it works only in their own namespace
+  - Nobody, because it was removed from the newer versions
+explanation:
+  en: Who can write in the parent repository can choose any project. Review its pull requests with care.
+  pt: Quem pode escrever no repositório pai pode escolher qualquer projeto. Revê com cuidado os seus pull requests.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/cluster-bootstrapping/
+reviewedBy: []

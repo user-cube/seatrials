@@ -1,0 +1,12 @@
+topic: rollouts-fundamentals
+question: What does a Rollout create to run the Pods of each version?
+correct: A ReplicaSet for each version
+wrong:
+  - A Deployment for each version
+  - A StatefulSet for all versions
+  - A namespace for each version
+explanation:
+  en: Like a Deployment does. The controller manages their size, so do not change them by hand.
+  pt: Tal como faz um Deployment. O controller gere o tamanho deles, por isso não os mudes à mão.
+source: https://argo-rollouts.readthedocs.io/en/stable/architecture/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: helm-and-kustomize
+question: You have one base, and two environments with small changes. How do you use Kustomize with Argo CD?
+correct: One Application for each overlay folder
+wrong:
+  - One Application, with the two overlays in one path
+  - One Application for the base, and none for the overlays
+  - One Argo CD for the base, and one for each of the overlays
+explanation:
+  en: Each path has its own kustomization.yaml, which refers to the base.
+  pt: Cada path tem o seu próprio kustomization.yaml, que se refere à base.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/kustomize/
+reviewedBy: []

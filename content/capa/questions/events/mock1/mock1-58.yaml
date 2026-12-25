@@ -1,0 +1,12 @@
+topic: event-components
+question: "A dependency of a Sensor has eventSourceName: webhook and eventName: example. What is example?"
+correct: The key of one event, inside the EventSource webhook
+wrong:
+  - The name of the EventSource, in the namespace webhook
+  - The name of the Workflow that the Sensor will create
+  - The address of the server that will send the event
+explanation:
+  en: One EventSource can have several events. If a name does not match, nothing happens, and there is no error.
+  pt: Um EventSource pode ter vários eventos. Se um nome não corresponder, nada acontece, e não há erro.
+source: https://argoproj.github.io/argo-events/eventsources/naming/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: argo-cd-fundamentals
+question: How does Argo CD know which objects belong to an Application?
+correct: It adds an annotation with a tracking id to them
+wrong:
+  - It adds the name of the Application to their names
+  - It puts each Application in a namespace of its own
+  - It keeps a list of the objects in the Git repository
+explanation:
+  en: This is the default method. The older method uses the label app.kubernetes.io/instance.
+  pt: Este é o método por omissão. O método antigo usa a label app.kubernetes.io/instance.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/resource_tracking/
+reviewedBy: []

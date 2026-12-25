@@ -1,0 +1,12 @@
+topic: analysis
+question: What is a background analysis in a canary?
+correct: It measures while the steps of the canary continue
+wrong:
+  - It measures only after the last step has finished
+  - It stops the steps until the measures are ready
+  - It measures the nodes, and not the application
+explanation:
+  en: An analysis can also be a step, which blocks until it ends. startingStep delays the start of a background one.
+  pt: Uma análise também pode ser um passo, que bloqueia até acabar. O startingStep atrasa o início de uma em background.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
+reviewedBy: []

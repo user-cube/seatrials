@@ -1,0 +1,12 @@
+topic: applications
+question: Two Applications have the same Deployment in their manifests. How do you make the sync fail in this case?
+correct: With FailOnSharedResource=true
+wrong:
+  - With ApplyOutOfSyncOnly=true
+  - With RespectIgnoreDifferences=true
+  - With SkipDryRunOnMissingResource=true
+explanation:
+  en: Without it, each one applies its own version, and they fight. Each object should have one owner.
+  pt: Sem isso, cada uma aplica a sua versão, e lutam. Cada objeto deve ter um só dono.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/
+reviewedBy: []

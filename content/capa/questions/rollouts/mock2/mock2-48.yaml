@@ -1,0 +1,12 @@
+topic: rollout-strategies
+question: Why does blue-green keep the old Pods for some time after the promotion?
+correct: The nodes need time to send the traffic to the new Pods
+wrong:
+  - The old Pods must finish a backup of the database first
+  - The new Pods copy the files from the disks of the old ones
+  - The registry needs time to delete the images of the old Pods
+explanation:
+  en: scaleDownDelaySeconds is 30 by default. A longer time also makes a fast way back possible.
+  pt: O scaleDownDelaySeconds é 30 por omissão. Um tempo maior também permite um regresso rápido.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/
+reviewedBy: []

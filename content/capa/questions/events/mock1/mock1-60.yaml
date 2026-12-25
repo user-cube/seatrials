@@ -1,0 +1,12 @@
+topic: event-components
+question: A Sensor receives the events, but cannot create the Workflow. What do you check first?
+correct: The permissions of the service account of the Sensor
+wrong:
+  - The number of the replicas of the EventSource
+  - The size of the disk that the EventBus uses
+  - The version of the browser that shows the UI
+explanation:
+  en: The Sensor creates the object itself, so its service account needs create on workflows.
+  pt: É o próprio Sensor que cria o objeto, por isso a sua service account precisa de create em workflows.
+source: https://argoproj.github.io/argo-events/service-accounts/
+reviewedBy: []

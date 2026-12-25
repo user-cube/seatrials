@@ -1,0 +1,12 @@
+topic: argo-cd-fundamentals
+question: How soon does Argo CD see a new commit, without a webhook?
+correct: In about 3 minutes at most, by default
+wrong:
+  - In less than one second, by default
+  - After one hour, when the cache is empty
+  - Only when a person clicks on Refresh
+explanation:
+  en: It checks at an interval. A webhook from the Git server makes it almost immediate.
+  pt: Verifica com um intervalo. Um webhook do servidor Git torna-o quase imediato.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/webhook/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: dag-workflows
+question: One branch of a DAG fails. How do you let the other branches run to the end?
+correct: "Set failFast: false in the DAG"
+wrong:
+  - "Set parallelism: 1 in the DAG"
+  - "Set suspend: true in the DAG"
+  - "Set daemon: true in the DAG"
+explanation:
+  en: By default, the DAG starts no new tasks after a failure. The DAG still fails at the end.
+  pt: Por omissão, o DAG não começa tarefas novas depois de uma falha. O DAG falha na mesma, no fim.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/dag/
+reviewedBy: []

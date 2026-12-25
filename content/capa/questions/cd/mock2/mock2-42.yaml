@@ -1,0 +1,12 @@
+topic: reconciliation-patterns
+question: A controller adds a field to an object, and you want Argo CD to ignore only this field. What do you write?
+correct: ignoreDifferences, with the kind and a jsonPointer
+wrong:
+  - syncOptions, with Validate=false for the whole application
+  - "automated, with selfHeal: false for the whole application"
+  - directory.exclude, with the name of the file in Git
+explanation:
+  en: By default, it changes only the comparison. RespectIgnoreDifferences=true uses it during the sync, too.
+  pt: Por omissão, só muda a comparação. RespectIgnoreDifferences=true usa-o também durante o sync.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/
+reviewedBy: []

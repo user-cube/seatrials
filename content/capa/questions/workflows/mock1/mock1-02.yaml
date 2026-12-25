@@ -1,0 +1,12 @@
+topic: workflow-fundamentals
+question: Which two Deployments are in the architecture of Argo Workflows?
+correct: Workflow Controller and Argo Server
+wrong:
+  - Workflow Scheduler and Argo Runner
+  - Workflow Registry and Argo Agent
+  - Workflow Proxy and Argo Database
+explanation:
+  en: The controller reconciles the Workflows. The server gives the API and the web page, and it is optional.
+  pt: O controller reconcilia os Workflows. O servidor dá a API e a página web, e é opcional.
+source: https://argo-workflows.readthedocs.io/en/stable/architecture/
+reviewedBy: []

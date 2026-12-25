@@ -1,0 +1,12 @@
+topic: analysis
+question: "A metric has failureLimit: 3. How many failed measurements are allowed?"
+correct: 3, and the next one fails the analysis
+wrong:
+  - 2, and the third one fails the analysis
+  - 3, but only if they are one after another
+  - None, because 3 is the number of seconds
+explanation:
+  en: "The default is 0: no failure is allowed. For errors one after another, there is consecutiveErrorLimit."
+  pt: "O valor por omissão é 0: nenhuma falha é permitida. Para erros seguidos, há o consecutiveErrorLimit."
+source: https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
+reviewedBy: []

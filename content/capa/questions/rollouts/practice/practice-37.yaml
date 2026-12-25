@@ -1,0 +1,12 @@
+topic: rollout-strategies
+question: What is the difference between a blue-green and a canary?
+correct: Blue-green moves all the traffic at once, canary little by little
+wrong:
+  - Blue-green moves the traffic little by little, canary all at once
+  - Blue-green needs a service mesh, and canary needs only two Pods
+  - Blue-green has only one version, and canary has at least three
+explanation:
+  en: Blue-green needs twice the resources for some time. A canary needs good metrics.
+  pt: O blue-green precisa do dobro dos recursos durante algum tempo. Um canary precisa de boas métricas.
+source: https://argo-rollouts.readthedocs.io/en/stable/concepts/
+reviewedBy: []

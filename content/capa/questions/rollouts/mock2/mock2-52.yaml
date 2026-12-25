@@ -1,0 +1,12 @@
+topic: analysis
+question: Apart from a metric database, what can an analysis use to decide?
+correct: A Kubernetes Job, or an answer from a web address
+wrong:
+  - A comment in Git, or the name of the last commit
+  - A label on a node, or the age of the control plane
+  - A line in the logs, or the number of the containers
+explanation:
+  en: A Job succeeds with the exit code 0. So a normal test program can be an analysis.
+  pt: Um Job tem sucesso com o código de saída 0. Assim, um programa de testes normal pode ser uma análise.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
+reviewedBy: []

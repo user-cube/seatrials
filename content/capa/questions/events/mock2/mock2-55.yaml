@@ -1,0 +1,12 @@
+topic: events-fundamentals
+question: A pipeline must start for each push to GitHub. Which objects do you create, when the EventBus exists?
+correct: An EventSource for GitHub, and a Sensor with a trigger
+wrong:
+  - A CronWorkflow for GitHub, and an EventSource with a trigger
+  - An Application for GitHub, and a Rollout with an analysis
+  - A Sensor for GitHub, and a second EventBus with a filter
+explanation:
+  en: The EventSource receives the webhook. The Sensor waits for this event, and creates the Workflow.
+  pt: O EventSource recebe o webhook. O Sensor espera por este evento, e cria o Workflow.
+source: https://argoproj.github.io/argo-events/eventsources/setup/github/
+reviewedBy: []

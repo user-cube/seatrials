@@ -1,0 +1,12 @@
+topic: applications
+question: What is an AppProject for?
+correct: It limits the sources, destinations and kinds of its applications
+wrong:
+  - It builds the images and the charts of all its applications
+  - It copies the applications to one more cluster, as a backup
+  - It joins many applications in one single Deployment and Service
+explanation:
+  en: It also has roles. If you do not say which project, the application is in default, which allows everything at first.
+  pt: Também tem roles. Se não disseres qual o projeto, a aplicação fica no default, que no início permite tudo.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/projects/
+reviewedBy: []

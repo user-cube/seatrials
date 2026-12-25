@@ -1,0 +1,12 @@
+topic: applications
+question: You delete an Application with kubectl, and its Pods are still there. Why?
+correct: The Application did not have the deletion finalizer
+wrong:
+  - The Pods had more than one container inside them
+  - The Application was Synced when it was deleted
+  - The namespace of the Pods had a resource quota
+explanation:
+  en: With resources-finalizer.argocd.argoproj.io, Argo CD deletes the resources first. The argocd command does it by default.
+  pt: Com resources-finalizer.argocd.argoproj.io, o Argo CD apaga primeiro os recursos. O comando argocd fá-lo por omissão.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/app_deletion/
+reviewedBy: []

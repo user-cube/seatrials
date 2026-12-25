@@ -1,0 +1,12 @@
+topic: event-components
+question: Which trigger type creates a ConfigMap or a Job?
+correct: k8s, with the operation create
+wrong:
+  - argoWorkflow, with the operation submit
+  - http, with the method POST
+  - log, with an interval of one second
+explanation:
+  en: It can create, update, patch or delete any object, if the service account has the permission.
+  pt: Pode criar, atualizar, mudar com patch ou apagar qualquer objeto, se a service account tiver permissão.
+source: https://argoproj.github.io/argo-events/sensors/triggers/k8s-object-trigger/
+reviewedBy: []

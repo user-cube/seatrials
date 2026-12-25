@@ -1,0 +1,12 @@
+topic: workflow-spec
+question: A step sometimes fails because of the network. How do you run it again automatically?
+correct: With retryStrategy, and a limit
+wrong:
+  - With onExit, and the same template
+  - With suspend, and a short duration
+  - With parallelism, and a higher number
+explanation:
+  en: You can add a backoff, to wait longer each time. The default retryPolicy is OnFailure.
+  pt: Podes acrescentar um backoff, para esperar mais de cada vez. A retryPolicy por omissão é OnFailure.
+source: https://argo-workflows.readthedocs.io/en/stable/retries/
+reviewedBy: []

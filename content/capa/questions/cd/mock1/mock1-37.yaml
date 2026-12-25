@@ -1,0 +1,12 @@
+topic: helm-and-kustomize
+question: How does Argo CD know that a folder uses Kustomize?
+correct: It finds a file kustomization.yaml in the path
+wrong:
+  - It finds a label kustomize in the namespace
+  - It finds a branch with the name kustomize
+  - It finds a chart with the type kustomize
+explanation:
+  en: In the same way, Chart.yaml means Helm. Without any of them, it is a directory of plain manifests.
+  pt: Da mesma forma, Chart.yaml significa Helm. Sem nenhum deles, é um diretório de manifestos simples.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/application_sources/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: event-components
+question: Which part of Argo Events has dependencies and triggers?
+correct: Sensor
+wrong:
+  - EventSource
+  - EventBus
+  - Workflow
+explanation:
+  en: The dependencies are the inputs, and the triggers are the outputs.
+  pt: As dependências são as entradas, e os triggers são as saídas.
+source: https://argoproj.github.io/argo-events/concepts/sensor/
+reviewedBy: []

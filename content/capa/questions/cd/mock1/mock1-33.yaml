@@ -1,0 +1,12 @@
+topic: synchronization
+question: The resources have the sync waves -1, 0 and 5. In which order are they applied?
+correct: -1, 0, 5
+wrong:
+  - 5, 0, -1
+  - 0, 5, -1
+  - 0, -1, 5
+explanation:
+  en: The lowest wave is first, and the default is 0. For pruning, the order is reversed.
+  pt: A wave mais baixa é a primeira, e o valor por omissão é 0. No prune, a ordem é ao contrário.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/
+reviewedBy: []

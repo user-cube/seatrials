@@ -1,0 +1,23 @@
+summary:
+  en: Something happens outside, and Argo Events starts an action in the cluster.
+  pt: Algo acontece fora, e o Argo Events começa uma ação no cluster.
+concepts:
+  - term:
+      en: EventSource → EventBus → Sensor → Trigger
+      pt: EventSource → EventBus → Sensor → Trigger
+    text:
+      en: Receive, transport, decide, do.
+      pt: Receber, transportar, decidir, fazer.
+  - term:
+      en: CloudEvents
+      pt: CloudEvents
+    text:
+      en: The common format of the events inside.
+      pt: O formato comum dos eventos lá dentro.
+exam:
+  - en: "It does not need Argo Workflows: a trigger can create other objects or call an address."
+    pt: "Não precisa do Argo Workflows: um trigger pode criar outros objetos ou chamar um endereço."
+  - en: Each namespace with Sensors needs an EventBus, usually with the name default.
+    pt: Cada namespace com Sensors precisa de um EventBus, normalmente com o nome default.
+  - en: Fixed times only? A CronWorkflow is enough.
+    pt: Só a horas certas? Um CronWorkflow chega.

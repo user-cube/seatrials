@@ -1,0 +1,12 @@
+topic: applications
+question: What is the project default of Argo CD like, after the installation?
+correct: It allows every source, destination and kind
+wrong:
+  - It allows only the public repositories of Argo
+  - It allows only the namespace where Argo CD runs
+  - It allows nothing, until somebody changes it
+explanation:
+  en: It is good for a test. For teams, create projects with limits, and restrict default.
+  pt: É bom para um teste. Para equipas, cria projetos com limites, e restringe o default.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/projects/
+reviewedBy: []

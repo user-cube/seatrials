@@ -1,0 +1,12 @@
+topic: applications
+question: A folder has more folders with plain YAML inside. Argo CD only applies the files of the first level. What do you set?
+correct: "directory.recurse: true"
+wrong:
+  - "directory.include: all"
+  - "kustomize.recurse: true"
+  - "syncOptions: Recurse=yes"
+explanation:
+  en: By default, it reads only the path itself. include and exclude choose files with a pattern.
+  pt: Por omissão, só lê o próprio path. O include e o exclude escolhem ficheiros com um padrão.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/directory/
+reviewedBy: []

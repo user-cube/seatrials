@@ -1,0 +1,12 @@
+topic: reconciliation-patterns
+question: What is the app of apps pattern?
+correct: An Application whose manifests are other Applications
+wrong:
+  - An Application that is installed in many clusters at once
+  - An Application that has many containers in only one Pod
+  - An Application that copies the settings of another one
+explanation:
+  en: "It is useful to prepare a new cluster: you create one object, and it creates all the others."
+  pt: "É útil para preparar um cluster novo: crias um objeto, e ele cria todos os outros."
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/cluster-bootstrapping/
+reviewedBy: []
