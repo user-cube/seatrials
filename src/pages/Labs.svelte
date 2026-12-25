@@ -53,6 +53,11 @@
       <div class="lasts two">{#each app.t.olsavedo as [name, command] (command)}<div><h3>{name}</h3><CodeBlock text={command} /></div>{/each}</div>
     </section>
 
+    <section id="break"><h2>{app.t.olbreak}</h2>
+      <p>{app.t.olbreakp}</p>
+      <div class="lasts">{#each app.t.olbreakdo as [name, command] (command)}<div><h3>{name}</h3><CodeBlock text={command} /></div>{/each}</div>
+    </section>
+
     <section><h2>{app.t.labinstall}</h2>
       <p>{app.t.olneed}</p>
       <CodeBlock text="brew install user-cube/tap/seatrials" />

@@ -479,6 +479,7 @@ test('the open labs page draws the machines and gives their command', async ({ p
   await expect(page.getByRole('button', { name: 'One worker less' })).toBeDisabled();
   await expect(machines).toHaveText(['open-cp1']);
   await expect(page.locator('#saves .cmd code')).toHaveText(['seatrials open --save before-upgrade', 'seatrials open --restore before-upgrade']);
+  await expect(page.locator('#break .cmd code')).toHaveText(['seatrials break', 'seatrials break --check', 'seatrials break --hint']);
 });
 
 test('each exam says what you can open, with the links', async ({ page }) => {
