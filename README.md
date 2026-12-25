@@ -72,6 +72,12 @@ Keep a copy before something risky, and go back to it with `--restore`:
 seatrials open --save before-upgrade
 ```
 
+Let the tool break something, and find out what it is:
+
+```sh
+seatrials break
+```
+
 The tool has its own repository, with other ways to install it: [seatrials-lab](https://github.com/user-cube/seatrials-lab).
 
 ## Features
