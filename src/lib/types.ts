@@ -18,6 +18,9 @@ export interface ExamEntry { id: string; name: string; title: string; soon?: boo
 export interface Lab { domains: { name: string; weight: number }[]; tasks: Task[] }
 export interface Task { id: string; title: string; /** The name of the domain. */ domain: string; minutes: number; points: number; checks: { name: string; points: number }[]; statement: string; solution: string }
 
+/** The best result of a task in the seatrials tool. */
+export interface TaskResult { points: number; total: number; seconds: number }
+
 /** Hands-on exams have no questions, so their domains have no "perMock" or "file". */
 export interface Domain { id: string; name: string; weight: number; perMock?: number; file?: string; topics: string[] }
 
@@ -82,6 +85,8 @@ export interface Progress {
   mistakes: Record<string, string>;
   /** review step, or task of a hands-on exam -> done */
   steps: Record<string, boolean>;
+  /** task of a hands-on exam -> its best result, when the person imported the results of the tool */
+  lab?: Record<string, TaskResult>;
   /** finished mocks, oldest first */
   tries: Try[];
   /** exam date as YYYY-MM-DD, or empty */

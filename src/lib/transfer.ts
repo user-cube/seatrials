@@ -1,5 +1,6 @@
 // Export and import of the progress in one exam.
 import { isMock, mockNames } from './engine';
+import { readResults } from './lab';
 import { stepsOf } from './plan';
 import type { Bank, Exam, Progress, Run } from './types';
 import { complete } from './storage';
@@ -25,6 +26,7 @@ export function importText(exam: Exam, bank: Bank, text: string): Import {
   if (!isObject(d) || !APPS.includes(d.app as string) || !isInt(d.version, 1, VERSION) || !isObject(d.answers) || !isObject(d.steps) || !Array.isArray(d.tries)) return { ok: false };
   const from = d.version === 1 ? 'kcna' : String(d.exam);
   if (from !== exam.id) return { ok: false, from };
+  const lab = readResults(exam, d.lab);
   const steps = d.steps, studied = isObject(d.studied) ? d.studied : {}, topics = exam.domains.flatMap(x => x.topics);
   return {
     ok: true,
@@ -34,6 +36,7 @@ export function importText(exam: Exam, bank: Bank, text: string): Import {
         studied: Object.fromEntries(topics.filter(t => typeof studied[t] === 'boolean').map(t => [t, studied[t] as boolean])),
         answers: Object.fromEntries(Object.entries(d.answers).filter((e): e is [string, boolean] => Object.hasOwn(bank, e[0]) && typeof e[1] === 'boolean')),
         steps: Object.fromEntries(stepsOf(exam).filter(s => steps[s] === true).map(s => [s, true])),
+        ...(Object.keys(lab).length ? { lab } : {}),
         tries: d.tries.filter(t => isObject(t) && typeof t.kind === 'string' && isMock(exam, t.kind) && isInt(t.of, 1, 2000) && isInt(t.right, 0, t.of) && isInt(t.at, 0, 8e15))
           .slice(-200).map(({ kind, right, of, at, fresh, freshRight }) => ({ kind, right, of, at, ...(isInt(fresh, 0, of) && isInt(freshRight, 0, fresh) ? { fresh, freshRight } : {}) })),
         ...(isObject(d.mistakes) ? { mistakes: Object.fromEntries(Object.entries(d.mistakes).filter((e): e is [string, string] => Object.hasOwn(bank, e[0]) && typeof e[1] === 'string' && /^(\d{4}-\d{2}-\d{2})?$/.test(e[1]))) } : {}),
