@@ -106,7 +106,7 @@ class App {
   setStudied(topic: string, done: boolean) { this.progress.studied[topic] = done; this.saveProgress(); }
   setStep(step: string, done: boolean) { this.progress.steps[step] = done; this.saveProgress(); }
 
-  // --- Addresses: ./ to choose an exam, /kubestronaut, /labs, /news and /about, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam. Hands-on exams have /cka-tasks in place of mocks and topics
+  // --- Addresses: ./ to choose an exam, /kubestronaut, /map, /labs, /news and /about, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam. Hands-on exams have /cka-tasks in place of mocks and topics
   /** The address of a page, of the open exam unless you name another. */
   address(page: Page, exam = this.exam?.id) {
     const name = page === 'exams' ? '' : isSitePage(page) ? page : `${exam}${page === 'home' ? '' : '-' + page}`;

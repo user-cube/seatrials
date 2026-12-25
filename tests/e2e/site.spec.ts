@@ -235,7 +235,7 @@ test('works offline, with the PDF', async ({ page, context }) => {
 
 test('nothing is wider than the screen', async ({ page }) => {
   await page.setViewportSize({ width: 340, height: 700 });
-  for (const address of ['kcna', 'kcna-mocks', 'kcna-topics', 'kcna-exam', 'kcsa', 'kcsa-topics', 'kcsa-notes', 'kcsa-reference', '', '404.html']) {
+  for (const address of ['map', 'kcna', 'kcna-mocks', 'kcna-topics', 'kcna-exam', 'kcsa', 'kcsa-topics', 'kcsa-notes', 'kcsa-reference', '', '404.html']) {
     await page.goto('/' + address);
     await expect(page.locator('h1:visible')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(340);
@@ -435,7 +435,7 @@ test.describe('a slow connection', () => {
 test('the pages outside the exams have their own menu', async ({ page, request }) => {
   await page.goto('/');
   const menu = page.locator('#nav-main a');
-  await expect(menu).toHaveText(['Exams', 'Kubestronaut', 'Open labs', 'News', 'About']);
+  await expect(menu).toHaveText(['Exams', 'Kubestronaut', 'Map', 'Open labs', 'News', 'About']);
 
   await page.getByRole('link', { name: 'The path to Kubestronaut' }).click();
   await expect(page).toHaveURL(/\/kubestronaut$/);
@@ -450,15 +450,15 @@ test('the pages outside the exams have their own menu', async ({ page, request }
 
   for (const name of ['How long it lasts', 'How you get it', 'What you get']) await expect(page.getByRole('heading', { name })).toBeVisible();
 
-  await menu.nth(3).click();
+  await menu.nth(4).click();
   await expect(page).toHaveURL(/\/news$/);
   await expect(page.locator('.log time').first()).toHaveText(/^\d+ \w+ \d{4}$|^\w+ \d+, \d{4}$/);
   await page.getByRole('link', { name: 'The first 13 hands-on tasks' }).click();
   await expect(page).toHaveURL(/\/ckad-tasks$/);
   await page.goBack();
-  await expect(menu).toHaveCount(5);
+  await expect(menu).toHaveCount(6);
 
-  await menu.nth(4).click();
+  await menu.nth(5).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { name: 'Why I built this' })).toBeVisible();
   await expect(page.locator('.voyage li b')).toHaveText(['KCNA', 'CKA', 'CKAD', 'KCSA', 'CKS', 'CKNE']);
@@ -470,6 +470,33 @@ test('the pages outside the exams have their own menu', async ({ page, request }
   await expect(menu.first()).toHaveText('Home');
   await page.locator('.counts a').first().click();
   await expect(menu.nth(1)).toHaveAttribute('aria-current', 'page');
+});
+
+test('the map follows a path, and shows what a stopped part changes', async ({ page }) => {
+  await page.goto('/map');
+  await expect(page).toHaveTitle('The cluster, step by step · Sea Trials');
+  await expect(page.locator('.pod')).toHaveCount(0);
+  for (let i = 0; i < 4; i++) await page.locator('#forward').click();
+  await expect(page.locator('#step')).toContainText('Step 4 of 7');
+  await expect(page.locator('.pod.new')).toHaveCount(2);
+  await expect(page.locator('.arrows > path')).toHaveCount(1);
+  // Without the scheduler, the Pods wait and the path goes no further.
+  await page.locator('[data-place=sched]').click();
+  await page.locator('#stop').click();
+  for (let i = 0; i < 4; i++) await page.locator('#forward').click();
+  await expect(page.locator('#said')).toHaveText('Without the scheduler: Nobody chooses a node. The Pods stay Pending.');
+  await expect(page.locator('#forward')).toBeDisabled();
+  await expect(page.locator('.api .pod')).toHaveCount(2);
+  // A Service does not need it.
+  await page.locator('[data-path=service]').click();
+  for (let i = 0; i < 6; i++) await page.locator('#forward').click();
+  await expect(page.locator('#said')).toContainText('It also works without the scheduler');
+  await page.locator('#restart').click();
+  await expect(page.locator('.part.off')).toHaveCount(0);
+  // The path of etcd already stops it.
+  await page.locator('[data-path=etcd]').click();
+  await page.locator('[data-place=etcd]').click();
+  await expect(page.locator('#stop')).toHaveCount(0);
 });
 
 test('the open labs page draws the machines and gives their command', async ({ page }) => {
