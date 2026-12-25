@@ -8,6 +8,9 @@ export const NEWS: NewsEntry[] = [
   { date: '2026-12-26', page: 'exams', text: {
     en: ['The KCNA is ready, the CKA is in review, and the other exams are at an early stage', 'The exams at an early stage are now marked as Alpha. You can use them, but they can contain several mistakes, so check what looks wrong in the official pages. The seatrials tool marks them as experimental.'],
     pt: ['O KCNA está pronto, o CKA está em revisão, e os outros exames estão numa fase inicial', 'Os exames numa fase inicial têm agora a marca Alpha. Já os podes usar, mas podem conter vários erros, por isso confirma nas páginas oficiais o que te parecer errado. A ferramenta seatrials marca-os como experimentais.'] } },
+  { date: '2026-12-26', exam: 'cnpe', page: 'tasks', text: {
+    en: ['The CNPE opens, with a platform to repair and to build', '27 hands-on tasks, notes on each of the 18 topics, and a quick reference.'],
+    pt: ['O CNPE abre, com uma plataforma para reparar e construir', '27 tarefas práticas, notas sobre cada um dos 18 temas e uma referência rápida.'] } },
   { date: '2026-12-26', exam: 'cnpa', page: 'mocks', text: {
     en: ['The CNPA opens, with platform engineering', '161 questions, two mocks, notes on each of the 27 topics, and a quick reference.'],
     pt: ['O CNPA abre, com platform engineering', '161 perguntas, dois mocks, notas sobre cada um dos 27 temas e uma referência rápida.'] } },

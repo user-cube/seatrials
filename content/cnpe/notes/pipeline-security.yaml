@@ -1,0 +1,33 @@
+summary:
+  en: The scan is a step that can say no.
+  pt: O scan é um passo que pode dizer que não.
+concepts:
+  - term:
+      en: trivy image
+      pt: trivy image
+    text:
+      en: --severity CRITICAL --exit-code 1 stops the pipeline.
+      pt: --severity CRITICAL --exit-code 1 trava o pipeline.
+  - term:
+      en: trivy config
+      pt: trivy config
+    text:
+      en: Mistakes in the manifests.
+      pt: Erros nos manifests.
+  - term:
+      en: cosign
+      pt: cosign
+    text:
+      en: Signs the image in the pipeline.
+      pt: Assina a imagem no pipeline.
+  - term:
+      en: ImageValidatingPolicy
+      pt: ImageValidatingPolicy
+    text:
+      en: Kyverno accepts only images with the signature.
+      pt: O Kyverno só aceita imagens com a assinatura.
+exam:
+  - en: Without --exit-code 1, the scan only shows a table.
+    pt: Sem --exit-code 1, o scan só mostra uma tabela.
+  - en: "A gate in the pipeline, and a policy in the cluster: use both."
+    pt: "Um travão no pipeline, e uma política no cluster: usa os dois."

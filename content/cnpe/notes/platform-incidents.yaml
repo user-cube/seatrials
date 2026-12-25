@@ -1,0 +1,33 @@
+summary:
+  en: "Go from the outside to the inside: the tool, the object, the Pod."
+  pt: "Vai de fora para dentro: a ferramenta, o objeto, o Pod."
+concepts:
+  - term:
+      en: "Sync: Unknown"
+      pt: "Sync: Unknown"
+    text:
+      en: Argo CD cannot read the repository or the folder.
+      pt: O Argo CD não consegue ler o repositório ou a pasta.
+  - term:
+      en: OutOfSync, with an error
+      pt: OutOfSync, com um erro
+    text:
+      en: "Something is refused: the project, a policy, the schema."
+      pt: "Algo é recusado: o projeto, uma política, o schema."
+  - term:
+      en: Synced, Degraded
+      pt: Synced, Degraded
+    text:
+      en: The objects are there, and the Pods do not work.
+      pt: Os objetos estão lá, e os Pods não funcionam.
+  - term:
+      en: First
+      pt: Primeiro
+    text:
+      en: Give the service back. Then look for the cause.
+      pt: Devolve o serviço. Depois procura a causa.
+exam:
+  - en: kubectl describe application shows the message.
+    pt: kubectl describe application mostra a mensagem.
+  - en: kubectl get events -A --sort-by=.lastTimestamp
+    pt: kubectl get events -A --sort-by=.lastTimestamp

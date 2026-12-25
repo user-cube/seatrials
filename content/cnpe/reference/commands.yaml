@@ -1,0 +1,90 @@
+sources:
+  - - Flux CLI
+    - https://fluxcd.io/flux/cmd/
+  - - Tekton CLI
+    - https://tekton.dev/docs/cli/
+  - - "Argo Rollouts: Kubectl Plugin"
+    - https://argo-rollouts.readthedocs.io/en/stable/features/kubectl-plugin/
+  - - "Trivy: Container image"
+    - https://trivy.dev/docs/latest/guide/target/container_image/
+items:
+  - title:
+      en: GitOps
+      pt: GitOps
+    items:
+      - run: kubectl annotate application <name> -n argocd argocd.argoproj.io/refresh=normal
+        text:
+          en: Argo CD looks at Git now
+          pt: O Argo CD olha para o Git agora
+      - run: flux reconcile kustomization <name> --with-source
+        text:
+          en: Flux does the same
+          pt: O Flux faz o mesmo
+      - run: flux create kustomization apps --source=GitRepository/fleet --path=./apps --prune --export
+        text:
+          en: Writes the YAML for you
+          pt: Escreve o YAML por ti
+      - run: git revert HEAD && git push
+        text:
+          en: Goes back to the last version
+          pt: Volta à última versão
+  - title:
+      en: Pipelines and releases
+      pt: Pipelines e releases
+    items:
+      - run: tkn pipeline start <name> -s <account> -p branch=main -w name=source,claimName=source --showlog
+        text:
+          en: Starts a Pipeline, and shows it
+          pt: Arranca um Pipeline, e mostra-o
+      - run: kubectl argo rollouts promote <name>
+        text:
+          en: Goes on after a pause
+          pt: Avança depois de uma pausa
+      - run: kubectl argo rollouts abort <name>
+        text:
+          en: Goes back to the old version
+          pt: Volta à versão antiga
+      - run: kubectl get analysisruns
+        text:
+          en: The result of the tests
+          pt: O resultado dos testes
+  - title:
+      en: Platform APIs
+      pt: APIs da plataforma
+    items:
+      - run: kubectl explain <kind>.spec --recursive
+        text:
+          en: All the fields of a type
+          pt: Todos os campos de um tipo
+      - run: kubectl apply --dry-run=server -f app.yaml
+        text:
+          en: Tests the schema and the policies
+          pt: Testa o schema e as políticas
+      - run: kubectl get functions,compositions,compositeresourcedefinitions
+        text:
+          en: What Crossplane has
+          pt: O que o Crossplane tem
+      - run: kubectl auth can-i --list --as=system:serviceaccount:<namespace>:<account> -n <namespace>
+        text:
+          en: What an operator can do
+          pt: O que um operator pode fazer
+  - title:
+      en: Security
+      pt: Segurança
+    items:
+      - run: trivy image --severity CRITICAL --exit-code 1 <image>
+        text:
+          en: Fails with a critical vulnerability
+          pt: Falha com uma vulnerabilidade crítica
+      - run: trivy image --format cyclonedx --output sbom.json <image>
+        text:
+          en: Writes the SBOM
+          pt: Escreve o SBOM
+      - run: kubectl get policyreports -A
+        text:
+          en: What does not follow a policy of Kyverno
+          pt: O que não segue uma política do Kyverno
+      - run: kubectl get constraints
+        text:
+          en: The rules of Gatekeeper, and the violations
+          pt: As regras do Gatekeeper, e as violações

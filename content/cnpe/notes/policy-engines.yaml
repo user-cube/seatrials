@@ -1,0 +1,33 @@
+summary:
+  en: Report first. Refuse when the list is empty.
+  pt: Reporta primeiro. Recusa quando a lista estiver vazia.
+concepts:
+  - term:
+      en: Gatekeeper
+      pt: Gatekeeper
+    text:
+      en: ConstraintTemplate has the logic, and the constraint says where.
+      pt: O ConstraintTemplate tem a lógica, e a constraint diz onde.
+  - term:
+      en: enforcementAction
+      pt: enforcementAction
+    text:
+      en: dryrun, warn, deny.
+      pt: dryrun, warn, deny.
+  - term:
+      en: Kyverno
+      pt: Kyverno
+    text:
+      en: "ValidatingPolicy: matchConstraints, and validations in CEL."
+      pt: "ValidatingPolicy: matchConstraints, e validations em CEL."
+  - term:
+      en: validationActions
+      pt: validationActions
+    text:
+      en: Audit, Warn, Deny.
+      pt: Audit, Warn, Deny.
+exam:
+  - en: What already breaks the rule is in the status of the constraint, or in the reports.
+    pt: O que já quebra a regra está no status da constraint, ou nos reports.
+  - en: Leave out kube-system and the namespace of the policy engine.
+    pt: Deixa de fora kube-system e o namespace do policy engine.

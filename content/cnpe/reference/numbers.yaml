@@ -1,0 +1,38 @@
+sources:
+  - - "Argo CD: FAQ"
+    - https://argo-cd.readthedocs.io/en/stable/faq/
+  - - "OpenTelemetry: OTLP"
+    - https://opentelemetry.io/docs/specs/otlp/
+  - - "Kubernetes: Deployments"
+    - https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  - - "Gatekeeper: Audit"
+    - https://open-policy-agent.github.io/gatekeeper/website/docs/audit/
+items:
+  - value: 50%
+    text:
+      en: of the exam is GitOps and platform APIs
+      pt: do exame é GitOps e APIs da plataforma
+  - value: 3 min
+    text:
+      en: until Argo CD looks at Git again, by default
+      pt: até o Argo CD voltar a olhar para o Git, por omissão
+  - value: 10 min
+    text:
+      en: without progress, and a Deployment is Degraded
+      pt: sem progresso, e um Deployment fica Degraded
+  - value: 4317 / 4318
+    text:
+      en: OTLP over gRPC / over HTTP
+      pt: OTLP sobre gRPC / sobre HTTP
+  - value: "9090"
+    text:
+      en: Prometheus
+      pt: Prometheus
+  - value: "16686"
+    text:
+      en: The page of Jaeger
+      pt: A página do Jaeger
+  - value: "20"
+    text:
+      en: violations in the status of a constraint, by default
+      pt: violações no status de uma constraint, por omissão

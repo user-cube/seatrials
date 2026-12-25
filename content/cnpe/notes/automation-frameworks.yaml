@@ -1,0 +1,33 @@
+summary:
+  en: One rule prepares every new namespace, cluster or environment.
+  pt: Uma regra prepara cada namespace, cluster ou ambiente novo.
+concepts:
+  - term:
+      en: GeneratingPolicy
+      pt: GeneratingPolicy
+    text:
+      en: Kyverno creates objects when a namespace appears.
+      pt: O Kyverno cria objetos quando aparece um namespace.
+  - term:
+      en: synchronize
+      pt: synchronize
+    text:
+      en: Puts back what somebody deletes.
+      pt: Repõe o que alguém apaga.
+  - term:
+      en: ApplicationSet
+      pt: ApplicationSet
+    text:
+      en: One Application for each folder, cluster or item of a list.
+      pt: Uma Application para cada pasta, cluster ou item de uma lista.
+  - term:
+      en: Helm and Kustomize
+      pt: Helm e Kustomize
+    text:
+      en: The same base, with other values.
+      pt: A mesma base, com outros valores.
+exam:
+  - en: "Kyverno needs permission for each kind: a ClusterRole with the aggregate label."
+    pt: "O Kyverno precisa de permissão para cada kind: um ClusterRole com a label de agregação."
+  - en: "For the namespaces that exist: generateExisting."
+    pt: "Para os namespaces que existem: generateExisting."

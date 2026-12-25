@@ -1,0 +1,216 @@
+id: cnpe
+name: CNPE
+title: Certified Cloud Native Platform Engineer
+minutes: 120
+pass: 64
+price: 445
+# What the browser of the exam can open, from https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed
+docs:
+  - - Kubernetes
+    - https://kubernetes.io/docs/
+  - - Kubernetes Blog
+    - https://kubernetes.io/blog/
+domains:
+  - id: A
+    name: Platform Architecture and Infrastructure
+    weight: 15
+    topics:
+      - platform-infrastructure
+      - cost-management
+      - multi-tenancy
+  - id: G
+    name: GitOps and Continuous Delivery
+    weight: 25
+    topics:
+      - gitops-workflows
+      - delivery-pipelines
+      - progressive-delivery
+  - id: P
+    name: Platform APIs and Self-Service Capabilities
+    weight: 25
+    topics:
+      - custom-resource-definitions
+      - self-service-provisioning
+      - platform-operators
+      - automation-frameworks
+  - id: O
+    name: Observability and Operations
+    weight: 20
+    topics:
+      - monitoring-and-tracing
+      - delivery-metrics
+      - platform-incidents
+  - id: S
+    name: Security and Policy Enforcement
+    weight: 15
+    topics:
+      - service-communication
+      - access-control
+      - audit-and-compliance
+      - policy-engines
+      - pipeline-security
+labs:
+  - |-
+    kubectl create namespace argocd
+    kubectl apply --server-side -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml > /dev/null
+    kubectl wait deployment --all -n argocd --for=condition=Available --timeout=300s
+    kubectl apply -f - <<EOF
+    apiVersion: argoproj.io/v1alpha1
+    kind: Application
+    metadata: {name: guestbook, namespace: argocd}
+    spec:
+      project: default
+      source: {repoURL: https://github.com/argoproj/argocd-example-apps.git, path: kustomize-guestbook, targetRevision: HEAD}
+      destination: {server: https://kubernetes.default.svc, namespace: guestbook}
+      syncPolicy:
+        automated: {prune: true, selfHeal: true}
+        syncOptions: [CreateNamespace=true]
+    EOF
+    kubectl wait application/guestbook -n argocd --for=jsonpath='{.status.sync.status}'=Synced --timeout=180s
+    kubectl get deployments,services -n guestbook
+  - |-
+    kubectl delete service --all -n guestbook
+    sleep 15
+    kubectl get services -n guestbook
+    kubectl patch application guestbook -n argocd --type merge -p '{"spec":{"source":{"path":"does-not-exist"}}}'
+    sleep 15
+    kubectl get application guestbook -n argocd -o jsonpath='{.status.conditions[*].message}'
+  - |-
+    kubectl create namespace argo-rollouts
+    kubectl apply --server-side -n argo-rollouts -f https://github.com/argoproj/argo-rollouts/releases/latest/download/install.yaml > /dev/null
+    kubectl rollout status deployment/argo-rollouts -n argo-rollouts --timeout=180s
+    kubectl create namespace shop
+    kubectl apply -n shop -f - <<EOF
+    apiVersion: argoproj.io/v1alpha1
+    kind: Rollout
+    metadata: {name: web}
+    spec:
+      replicas: 4
+      selector: {matchLabels: {app: web}}
+      strategy: {canary: {steps: [{setWeight: 25}, {pause: {}}]}}
+      template:
+        metadata: {labels: {app: web}}
+        spec: {containers: [{name: web, image: "nginx:1.29-alpine"}]}
+    EOF
+    kubectl wait rollout/web -n shop --for=jsonpath='{.status.phase}'=Healthy --timeout=120s
+    kubectl patch rollout web -n shop --type json -p '[{"op":"replace","path":"/spec/template/spec/containers/0/image","value":"nginx:alpine"}]'
+    sleep 15
+    kubectl get pods -n shop -o custom-columns=IMAGE:.spec.containers[0].image --no-headers | sort | uniq -c
+  - |-
+    kubectl patch rollout web -n shop --subresource=status --type merge -p '{"status":{"pauseConditions":null}}'
+    sleep 20
+    kubectl get rollout web -n shop
+    kubectl get pods -n shop -o custom-columns=IMAGE:.spec.containers[0].image --no-headers | sort | uniq -c
+  - |-
+    kubectl create -f https://github.com/kyverno/kyverno/releases/latest/download/install.yaml > /dev/null
+    kubectl wait deployment --all -n kyverno --for=condition=Available --timeout=300s
+    kubectl apply -f - <<EOF
+    apiVersion: policies.kyverno.io/v1
+    kind: ValidatingPolicy
+    metadata: {name: no-latest}
+    spec:
+      validationActions: [Deny]
+      matchConstraints:
+        resourceRules: [{apiGroups: [""], apiVersions: [v1], operations: [CREATE], resources: [pods]}]
+      validations:
+      - message: Use an image with a version
+        expression: "object.spec.containers.all(c, c.image.contains(':') && !c.image.endsWith(':latest'))"
+    EOF
+    sleep 15
+    kubectl run bad -n shop --image=nginx:latest
+    kubectl run good -n shop --image=nginx:1.29-alpine
+  - |-
+    kubectl delete validatingpolicy no-latest
+    kubectl delete application guestbook -n argocd
+    kubectl delete namespace shop guestbook argo-rollouts argocd kyverno
+study:
+  platform-infrastructure:
+    - - "Kubernetes: Pod Topology Spread Constraints"
+      - https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/
+    - - "Kubernetes: Storage Classes"
+      - https://kubernetes.io/docs/concepts/storage/storage-classes/
+  cost-management:
+    - - "OpenCost: Introduction"
+      - https://opencost.io/docs/
+    - - "Kubernetes: Horizontal Pod Autoscaling"
+      - https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+  multi-tenancy:
+    - - "Kubernetes: Multi-tenancy"
+      - https://kubernetes.io/docs/concepts/security/multi-tenancy/
+    - - "Kubernetes: Resource Quotas"
+      - https://kubernetes.io/docs/concepts/policy/resource-quotas/
+  gitops-workflows:
+    - - "Argo CD: Automated Sync Policy"
+      - https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+    - - "Flux: Kustomization"
+      - https://fluxcd.io/flux/components/kustomize/kustomizations/
+  delivery-pipelines:
+    - - "Tekton: Pipelines"
+      - https://tekton.dev/docs/pipelines/pipelines/
+    - - "Tekton: Tasks"
+      - https://tekton.dev/docs/pipelines/tasks/
+  progressive-delivery:
+    - - "Argo Rollouts: Canary"
+      - https://argo-rollouts.readthedocs.io/en/stable/features/canary/
+    - - "Flagger: How it works"
+      - https://docs.flagger.app/usage/how-it-works
+  custom-resource-definitions:
+    - - "Kubernetes: Create a CustomResourceDefinition"
+      - https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+    - - "Kubernetes: CEL"
+      - https://kubernetes.io/docs/reference/using-api/cel/
+  self-service-provisioning:
+    - - "Crossplane: Compositions"
+      - https://docs.crossplane.io/latest/composition/compositions/
+    - - "Crossplane: Composite Resource Definitions"
+      - https://docs.crossplane.io/latest/composition/composite-resource-definitions/
+  platform-operators:
+    - - "Kubernetes: Operator pattern"
+      - https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+    - - "Kubernetes: Finalizers"
+      - https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/
+  automation-frameworks:
+    - - "Kyverno: GeneratingPolicy"
+      - https://kyverno.io/docs/policy-types/generating-policy/
+    - - "Argo CD: ApplicationSet"
+      - https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/
+  monitoring-and-tracing:
+    - - "Prometheus: Alerting rules"
+      - https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+    - - "OpenTelemetry: Collector configuration"
+      - https://opentelemetry.io/docs/collector/configuration/
+  delivery-metrics:
+    - - "DORA: Software delivery metrics"
+      - https://dora.dev/guides/dora-metrics/
+    - - "Prometheus: Recording rules"
+      - https://prometheus.io/docs/practices/rules/
+  platform-incidents:
+    - - "Kubernetes: Debug Pods"
+      - https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
+    - - "Argo CD: Resource Health"
+      - https://argo-cd.readthedocs.io/en/stable/operator-manual/health/
+  service-communication:
+    - - "Istio: Security"
+      - https://istio.io/latest/docs/concepts/security/
+    - - "Linkerd: Automatic mTLS"
+      - https://linkerd.io/docs/features/automatic-mtls/
+  access-control:
+    - - "Kubernetes: RBAC"
+      - https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+    - - "Kubernetes: RBAC Good Practices"
+      - https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  audit-and-compliance:
+    - - "Kubernetes: Auditing"
+      - https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+    - - "Trivy: SBOM"
+      - https://trivy.dev/docs/latest/guide/supply-chain/sbom/
+  policy-engines:
+    - - "Gatekeeper: How to use"
+      - https://open-policy-agent.github.io/gatekeeper/website/docs/howto/
+    - - "Kyverno: ValidatingPolicy"
+      - https://kyverno.io/docs/policy-types/validating-policy/
+  pipeline-security:
+    - - "Trivy: Container image"
+      - https://trivy.dev/docs/latest/guide/target/container_image/
+    - - "Kyverno: ImageValidatingPolicy"
+      - https://kyverno.io/docs/policy-types/image-validating-policy/

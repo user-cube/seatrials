@@ -1,0 +1,31 @@
+summary:
+  en: The mesh encrypts the traffic, and knows who is on each side.
+  pt: A mesh cifra o tráfego, e sabe quem está de cada lado.
+concepts:
+  - term:
+      en: PeerAuthentication
+      pt: PeerAuthentication
+    text:
+      en: Istio. STRICT accepts only mutual TLS.
+      pt: Istio. STRICT só aceita mutual TLS.
+  - term:
+      en: AuthorizationPolicy
+      pt: AuthorizationPolicy
+    text:
+      en: Istio. Which ServiceAccount can use which path.
+      pt: Istio. Que ServiceAccount pode usar que caminho.
+  - term:
+      en: Linkerd
+      pt: Linkerd
+    text:
+      en: "mTLS is on by default, with linkerd.io/inject: enabled."
+      pt: "O mTLS está ligado por omissão, com linkerd.io/inject: enabled."
+  - term:
+      en: NetworkPolicy
+      pt: NetworkPolicy
+    text:
+      en: Ports and labels. No encryption.
+      pt: Portas e labels. Sem cifra.
+exam:
+  - en: "Restart the Pods after the label: only new ones get the proxy."
+    pt: "Reinicia os Pods depois da label: só os novos recebem o proxy."

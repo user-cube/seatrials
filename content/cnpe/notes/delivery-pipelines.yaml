@@ -1,0 +1,39 @@
+summary:
+  en: A Pipeline connects Tasks. A PipelineRun starts it.
+  pt: Um Pipeline liga Tasks. Um PipelineRun arranca-o.
+concepts:
+  - term:
+      en: Task
+      pt: Task
+    text:
+      en: One Pod. Each step is a container.
+      pt: Um Pod. Cada step é um container.
+  - term:
+      en: runAfter
+      pt: runAfter
+    text:
+      en: The order. Without it, all start together.
+      pt: A ordem. Sem isso, começam todas juntas.
+  - term:
+      en: Workspace
+      pt: Workspace
+    text:
+      en: Files from one Task to the next.
+      pt: Ficheiros de uma Task para a seguinte.
+  - term:
+      en: Results
+      pt: Results
+    text:
+      en: A small text from one Task to the next.
+      pt: Um texto pequeno de uma Task para a seguinte.
+  - term:
+      en: finally
+      pt: finally
+    text:
+      en: Runs at the end, also after an error.
+      pt: Corre no fim, também depois de um erro.
+exam:
+  - en: The ServiceAccount is in taskRunTemplate.serviceAccountName.
+    pt: A ServiceAccount está em taskRunTemplate.serviceAccountName.
+  - en: tkn pipelinerun logs --last shows why it failed.
+    pt: tkn pipelinerun logs --last mostra porque falhou.

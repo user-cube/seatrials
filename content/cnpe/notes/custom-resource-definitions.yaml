@@ -1,0 +1,39 @@
+summary:
+  en: A new type in the API. The schema stops the mistakes.
+  pt: Um tipo novo na API. O schema trava os erros.
+concepts:
+  - term:
+      en: Name
+      pt: Nome
+    text:
+      en: <plural>.<group>
+      pt: <plural>.<grupo>
+  - term:
+      en: Schema
+      pt: Schema
+    text:
+      en: type, enum, default, minimum, required.
+      pt: type, enum, default, minimum, required.
+  - term:
+      en: x-kubernetes-validations
+      pt: x-kubernetes-validations
+    text:
+      en: Rules in CEL, for two fields together.
+      pt: Regras em CEL, para dois campos em conjunto.
+  - term:
+      en: subresources.status
+      pt: subresources.status
+    text:
+      en: Only the controller writes the status.
+      pt: Só o controller escreve o status.
+  - term:
+      en: additionalPrinterColumns
+      pt: additionalPrinterColumns
+    text:
+      en: The columns of kubectl get.
+      pt: As colunas de kubectl get.
+exam:
+  - en: "One version has storage: true. The others can still be served."
+    pt: "Uma versão tem storage: true. As outras ainda podem ser served."
+  - en: Test with kubectl apply --dry-run=server.
+    pt: Testa com kubectl apply --dry-run=server.

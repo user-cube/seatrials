@@ -63,3 +63,8 @@
   name: CNPA
   title: Certified Cloud Native Platform Engineering Associate
   maturity: alpha
+- id: cnpe
+  name: CNPE
+  title: Certified Cloud Native Platform Engineer
+  lab: true
+  maturity: alpha

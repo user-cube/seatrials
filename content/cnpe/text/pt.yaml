@@ -1,0 +1,102 @@
+intro: Tarefas práticas num cluster real, e notas sobre cada tema do currículo. Estuda primeiro, e depois resolve as tarefas contra o relógio. As tarefas são sempre em inglês.
+mockp: O CNPE não tem perguntas de escolha múltipla.
+topicp: O CNPE não tem perguntas de escolha múltipla.
+checked: Verificado nas páginas oficiais a 25 de dezembro de 2026. As regras e os preços mudam, por isso confirma lá antes do exame.
+courses:
+  - - CNCF Platforms White Paper
+    - https://tag-app-delivery.cncf.io/whitepapers/platforms/
+    - As ideias por trás do exame, em poucas páginas, em inglês. O CNPA trata delas com perguntas.
+  - - "Argo CD: Getting Started"
+    - https://argo-cd.readthedocs.io/en/stable/getting_started/
+    - O GitOps é um quarto do exame. Faz o deploy de uma aplicação, e depois muda-a só no Git.
+mocks: {}
+conf:
+  - - Application / ApplicationSet
+    - Uma aplicação / faz muitas.
+  - - Synced / Healthy
+    - Igual ao Git / os Pods funcionam.
+  - - Kustomization / kustomization.yaml
+    - Um objeto do Flux / um ficheiro do Kustomize.
+  - - prune / selfHeal
+    - Apaga o que saiu do Git / desfaz uma mudança à mão.
+  - - Task / Pipeline / PipelineRun
+    - Passos / Tasks por ordem / uma execução.
+  - - Argo Rollouts / Flagger
+    - Substitui o Deployment / trabalha com ele.
+  - - CompositeResourceDefinition / Composition
+    - O que podes pedir / o que é criado.
+  - - ServiceMonitor / PodMonitor
+    - Encontra os Pods por um Service / diretamente.
+  - - alert / record
+    - Avisa quando é verdade / guarda um número.
+  - - ConstraintTemplate / constraint
+    - A lógica / onde a usar.
+  - - Audit / Deny
+    - Aceita e reporta / recusa.
+  - - ResourceQuota / LimitRange
+    - O namespace todo / cada container.
+  - - HPA / VPA
+    - Mais Pods / Pods maiores.
+facts:
+  - - 2 h
+    - para resolver as tarefas
+  - - 15-20
+    - tarefas na linha de comandos
+  - - 64%
+    - para passar
+  - - 445 USD
+    - só o exame, com duas tentativas
+  - - "2"
+    - sessões do simulador do exame, de 36 horas cada
+  - - 2 anos
+    - de validade
+links:
+  - - Página do exame CNPE
+    - https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/
+  - - Currículo (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Manual do candidato
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - "Instruções importantes: CNPE"
+    - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe
+  - - Recursos permitidos no exame
+    - https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed
+  - - Perguntas frequentes
+    - https://docs.linuxfoundation.org/tc-docs/certification/frequently-asked-questions-cnpe
+  - - Teste de sistema da PSI
+    - https://syscheck.bridge.psiexams.com/
+rules:
+  - - Antes de marcares
+    - - Não precisas de outra certificação, mas tens de trabalhar depressa com o Kubernetes.
+      - Podem aparecer ferramentas como Argo, Flux, Flagger, Tekton, Crossplane, Istio, Linkerd, Prometheus, Grafana, OpenTelemetry, Jaeger, OpenCost, Kyverno e Gatekeeper. Cada tarefa tem links para a documentação de que precisas.
+  - - Identificação
+    - - Documento original, físico, dentro da validade e emitido pelo Estado, como passaporte, cartão de identificação nacional ou carta de condução.
+      - Tem de mostrar nome, fotografia e assinatura.
+      - Fotocópias, versões digitais e documentos provisórios não são aceites.
+      - O primeiro e o último nome têm de ser exatamente iguais aos da conta Linux Foundation.
+  - - Computador
+    - - Usa um computador pessoal. As máquinas virtuais não são permitidas.
+      - Um só monitor ativo, de preferência com 15 polegadas ou mais, com microfone e uma webcam que possas mover.
+      - Faz o teste de sistema da PSI alguns dias antes. Usa um computador onde possas instalar aplicações.
+      - Fecha tudo o resto e liga o portátil à corrente.
+  - - Sala e secretária
+    - - Sala sossegada, privada e bem iluminada, sem mais ninguém lá dentro.
+      - Nada em cima nem por baixo da secretária, e sem papéis nas paredes.
+  - - O ambiente
+    - - Um ambiente de trabalho Linux remoto, com um terminal e o Firefox. No terminal copias com Ctrl+Shift+C e colas com Ctrl+Shift+V.
+      - Cada tarefa diz em que máquina trabalhar. Entras com ssh e usas sudo -i para seres root.
+      - O kubectl, o autocompletar do bash, o alias k e o yq estão prontos em cada máquina.
+      - Não reinicies a máquina base. Isso não reinicia o ambiente do exame.
+  - - Depois
+    - - O resultado chega por email em 24 horas.
+      - Nunca partilhes tarefas do exame, nem de memória. Podes perder as certificações.
+      - Para renovar, volta a passar no exame antes de expirar.
+labs:
+  - Instala um exemplo público com o Argo CD.
+  - Vê o self-heal, e depois estraga a pasta e lê a mensagem.
+  - "Um canary que para nos 25%: um Pod tem a imagem nova, e três têm a antiga."
+  - Avança depois da pausa. É isto que kubectl argo rollouts promote faz.
+  - Recusa as imagens sem versão.
+  - Limpa. É mais rápido apagar um cluster de testes.
+refhint: Argo CD, Crossplane, rate…
+noteshint: Canary, CRD, SBOM…

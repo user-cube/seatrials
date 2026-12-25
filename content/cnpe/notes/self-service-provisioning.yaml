@@ -1,0 +1,33 @@
+summary:
+  en: The team creates one object. The platform creates everything behind it.
+  pt: A equipa cria um objeto. A plataforma cria tudo o que está por trás.
+concepts:
+  - term:
+      en: CompositeResourceDefinition
+      pt: CompositeResourceDefinition
+    text:
+      en: What a team can ask.
+      pt: O que uma equipa pode pedir.
+  - term:
+      en: Composition
+      pt: Composition
+    text:
+      en: What to create, in a pipeline of functions.
+      pt: O que criar, num pipeline de funções.
+  - term:
+      en: Patch
+      pt: Patch
+    text:
+      en: "Copies a value: from the request to the resource, or back."
+      pt: "Copia um valor: do pedido para o recurso, ou de volta."
+  - term:
+      en: Provider
+      pt: Provider
+    text:
+      en: The resources of a cloud, as objects.
+      pt: Os recursos de uma cloud, como objetos.
+exam:
+  - en: "Synced: no error in the Composition. Ready: the resources work."
+    pt: "Synced: não há erros na Composition. Ready: os recursos funcionam."
+  - en: crossplane beta trace shows the tree of resources.
+    pt: crossplane beta trace mostra a árvore de recursos.

@@ -1,0 +1,33 @@
+summary:
+  en: Measure how fast changes go out, and how many of them fail.
+  pt: Mede quão depressa saem as mudanças, e quantas falham.
+concepts:
+  - term:
+      en: Deployment frequency
+      pt: Deployment frequency
+    text:
+      en: sum by (team) (rate(deployments_total[1d]))
+      pt: sum by (team) (rate(deployments_total[1d]))
+  - term:
+      en: Change fail rate
+      pt: Change fail rate
+    text:
+      en: The failures divided by all.
+      pt: As falhas a dividir por todos.
+  - term:
+      en: Lead time
+      pt: Lead time
+    text:
+      en: rate of _sum divided by rate of _count.
+      pt: rate de _sum a dividir por rate de _count.
+  - term:
+      en: Recording rule
+      pt: Recording rule
+    text:
+      en: Saves the result, with a name such as team:deployments:rate5m.
+      pt: Guarda o resultado, com um nome como team:deployments:rate5m.
+exam:
+  - en: Sum first, and then divide.
+    pt: Primeiro soma, e depois divide.
+  - en: topk(1, ...) gives the highest one.
+    pt: topk(1, ...) dá o mais alto.
