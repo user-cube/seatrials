@@ -199,6 +199,28 @@ test('export, import and undo', async ({ page, browser }) => {
   await expect(other.locator('#prog0')).toBeVisible();
 });
 
+test('imports the results of the lab', async ({ page }) => {
+  await page.goto('/cka');
+  await page.locator('[data-import]').click();
+  const tasks = { 'cluster-upgrade': { points: 10, total: 10, seconds: 3000 }, 'node-not-ready': { points: 2, total: 8, seconds: 300, at: '2026-12-25T10:00:00Z' }, 'not-here': { points: 1, total: 1, seconds: 1 } };
+  await page.locator('#imp .cmd button').click();
+  await expect(page.locator('#imp')).toBeVisible();
+  await page.locator('#impc').fill(JSON.stringify({ app: 'seatrials-lab', version: 1, saved: '2026-12-25T10:00:00Z', tasks }));
+  await expect(page.locator('#impsum')).toContainText('Results of 2 tasks, 1 solved.');
+  await page.getByRole('button', { name: 'Add the results' }).click();
+  await expect(page.locator('#imp')).toHaveCount(0);
+  await expect(page.locator('#stats')).toContainText('1/');
+  await expect(page.locator('#focus .item')).toHaveCount(3);
+  await expect(page.locator('#focus .item').first()).toContainText('2 of 8 points');
+  await expect(page.locator('#focus .item').nth(1)).toContainText('Solved in 50 min. Try to do it in 25');
+  await page.locator('#focus button').first().click();
+  await expect(page.locator('#best')).toHaveText('Your best result: 2 of 8 points, in 5 min');
+  await page.goto('/cka');
+  await page.getByRole('button', { name: 'Import lab results' }).click();
+  await page.locator('#impc').fill('{"app":"seatrials-lab","version":1,"tasks":{}}');
+  await expect(page.locator('#impgo')).toBeDisabled();
+});
+
 test('works offline, with the PDF', async ({ page, context }) => {
   await page.goto('/kcna');
   await page.evaluate(() => navigator.serviceWorker.ready);

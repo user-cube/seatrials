@@ -34,6 +34,7 @@ class App {
   result = $state.raw<Run | null>(null);
   reporting = $state.raw<Question | null>(null);
   pdfOpen = $state(false);
+  importing = $state(false);
   /** The quick search, and the part and item of a page it asked to show. The Notes and Reference pages take it and set it back to null. */
   searching = $state(false);
   want = $state<{ page: Page; part?: string; item?: string } | null>(null);
@@ -155,7 +156,7 @@ class App {
     if (left()) return;
     const bank: Bank = {};
     exam.domains.forEach((d, i) => { for (const q of lists[i] ?? []) bank[q.id] = { ...q, domain: d.id, options: [q.correct, ...q.wrong] }; });
-    this.exam = exam; this.bank = bank; this.notes = notes; this.reference = reference; this.result = null;
+    this.exam = exam; this.bank = bank; this.notes = notes; this.reference = reference; this.result = null; this.importing = false;
     this.progress = loadProgress(id); this.run = readRun(exam, bank, load('cm.run.' + id));
   }
 

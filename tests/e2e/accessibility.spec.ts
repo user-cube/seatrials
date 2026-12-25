@@ -49,6 +49,15 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
     await expect(page.locator('#focus')).toBeVisible();
     await check(page);
   });
+  test('the results of the lab', async ({ page }) => {
+    await page.goto('/cka');
+    await page.locator('[data-import]').click();
+    await page.locator('#impc').fill('{"app":"seatrials-lab","version":1,"tasks":{"node-not-ready":{"points":2,"total":8,"seconds":300}}}');
+    await check(page);
+    await page.locator('#impgo').click();
+    await expect(page.locator('#focus')).toBeVisible();
+    await check(page);
+  });
   test('the window that protects a paused mock', async ({ page }) => {
     await page.goto('/kcna-mocks');
     await page.locator('[data-go=mock1]').click();

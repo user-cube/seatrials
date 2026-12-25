@@ -78,6 +78,12 @@ Let the tool break something, and find out what it is:
 seatrials break
 ```
 
+Save your results in a file, and import it on the site to see what to practice next:
+
+```sh
+seatrials results
+```
+
 The tool has its own repository, with other ways to install it: [seatrials-lab](https://github.com/user-cube/seatrials-lab).
 
 ## Features
@@ -92,6 +98,7 @@ The tool has its own repository, with other ways to install it: [seatrials-lab](
 
 - Your weakest topics after each mock, with links to the official pages
 - Mistakes that come back until you get them right on two different days
+- Your results from the hands-on tasks: import them to see your points in each domain and what to practice next
 - First attempts kept apart from repeats, so a mock you already know does not count as a measure
 
 **Look up**

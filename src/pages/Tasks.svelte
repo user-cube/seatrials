@@ -14,7 +14,7 @@
   const task = $derived(tasks.find(t => t.id === chosen));
   const domain = $derived(app.current.domains.find(d => d.name === task?.domain));
   const next = $derived(order[order.findIndex(t => t.id === chosen) + 1]);
-  const topics = $derived(app.topicsOf(chosen));
+  const topics = $derived(app.topicsOf(chosen)), best = $derived(app.progress.lab?.[chosen]);
 
   let top: HTMLElement, index: HTMLElement;
   async function open(id: string) {
@@ -59,7 +59,7 @@
         {#key task.id}
           <article class="note task" style:--c={app.colourOf(domain.id)}>
             <header><small class="domain">{domain.name}</small><h2>{task.title}</h2></header>
-            <p class="lead">{app.t.labmeta(task.minutes, task.points)}</p>
+            <p class="lead">{app.t.labmeta(task.minutes, task.points)}{#if best}<br><span id="best">{app.t.labbest(best.points, best.total, Math.ceil(best.seconds / 60))}</span>{/if}</p>
             <CodeBlock text={`seatrials start ${task.id}`} />
             <!-- The texts come from the lab repository, and its export drops raw HTML. -->
             <div class="text" lang="en" {@attach blocks}>{@html task.statement}</div>
