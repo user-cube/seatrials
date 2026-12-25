@@ -47,6 +47,15 @@ seatrials start node-not-ready   # one task
 seatrials cka --exam             # a mock exam, against the clock
 ```
 
+### The map of the cluster
+
+[The map](https://seatrials.ruicoelho.dev/map) shows what happens inside Kubernetes, step by step. Stop a part, and see what no longer works. It needs no installation.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/map-dark.png">
+  <img src="docs/images/map-light.png" alt="The map without the scheduler: the two new Pods wait at the API server, because nobody chooses a node for them">
+</picture>
+
 ### Open labs
 
 The tool also makes machines without a task. Choose the number of masters and workers, a cluster or empty machines, the version of Kubernetes and the tools, and [the Open labs page](https://seatrials.ruicoelho.dev/labs) gives you the command.
@@ -103,6 +112,7 @@ The tool has its own repository, with other ways to install it: [seatrials-lab](
 
 **Look up**
 
+- A map of the cluster: follow a Deployment, a Service or a node that fails, step by step
 - Notes for each topic: a short summary, the base concepts and what helps most in the exam
 - A quick reference: what to check when something fails, commands and default values
 - Search in the notes, the reference and the pages with <kbd>⌘K</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd>

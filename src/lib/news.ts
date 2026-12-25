@@ -5,6 +5,9 @@ export interface NewsEntry { date: string; exam?: string; page: Page; text: Reco
 
 // The newest first. Only what matters to people who study here, in one sentence: every other change is in the releases on GitHub.
 export const NEWS: NewsEntry[] = [
+  { date: '2026-12-25', page: 'map', text: {
+    en: ['A map of the cluster', 'Follow a Deployment, a Service or a node that fails, step by step. Then stop a part, and see what no longer works.'],
+    pt: ['Um mapa do cluster', 'Segue um Deployment, um Service ou um nó que falha, passo a passo. Depois desliga uma peça, e vê o que deixa de funcionar.'] } },
   { date: '2026-12-25', exam: 'cka', page: 'home', text: {
     en: ['Your lab results on the site', 'Import the results of the tool in any hands-on exam, and see your points in each domain and what to practice next.'],
     pt: ['Os resultados do lab no site', 'Importa os resultados da ferramenta em qualquer exame prático, e vê os teus pontos em cada domínio e o que praticar a seguir.'] } },
