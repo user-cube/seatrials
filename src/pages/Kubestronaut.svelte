@@ -6,6 +6,8 @@
   import { BUNDLE, BUNDLES, golden, LATER, REQUIRED } from '../lib/titles';
 
   const boxes = app.exams.map((exam, i) => ({ exam, colour: colour(i) })).filter(({ exam }) => REQUIRED.includes(exam.id));
+  /** The page of an exam here, when this site has it, or the official one. */
+  const home = ({ name, link }: { name: string; link: string }) => app.exams.some(({ id, soon }) => id === name.toLowerCase() && !soon) ? app.address('home', name.toLowerCase()) : link;
   const total = boxes.reduce((sum, { exam }) => sum + exam.price, 0), goldenTotal = golden.reduce((sum, exam) => sum + exam.price, total);
   const time = (minutes: number) => `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60}` : ''}`;
 </script>
@@ -34,7 +36,7 @@
         <div class="title golden">
           <h2><Helmet /> Golden Kubestronaut</h2><p>{app.t.goldp}</p>
           <div class="stack">
-            {#each golden as { name, subject, link } (name)}<a class="box" href={link}><b>{name}</b><small>{subject}</small></a>{/each}
+            {#each golden as exam (exam.name)}<a class="box" href={home(exam)}><b>{exam.name}</b><small>{exam.subject}</small></a>{/each}
             <span class="box base"><b>Kubestronaut</b></span>
           </div>
         </div>
