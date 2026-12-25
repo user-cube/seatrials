@@ -226,7 +226,7 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--up);border:1p
 #shape .pick{display:flex;flex-wrap:wrap;gap:6px 40px}#shape .pick h2{font-size:17px;margin:0 0 8px}.seg button:disabled{opacity:.4}.seg.count{align-items:center}.seg.count button{font-size:22px;line-height:1;background:var(--bg);color:var(--ink)}.seg output{min-width:2.2em;text-align:center;font-weight:750;font-size:19px}
 .dock{background:var(--up);border-radius:14px;padding:18px;margin:10px 0 14px;display:grid;gap:14px;align-content:center;min-height:250px}.dock ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .vm{margin:0;width:128px;padding:12px 10px;border-radius:8px;text-align:center;color:#0b1d3c;background:var(--c);border:2px solid var(--c)}.vm b,.vm small{display:block}.vm small{font-size:14px;line-height:1.3}.vm.cp{--c:var(--p1)}.vm.w{--c:#5fd6c1}.vm.lb{--c:#8ac6f2}.vm.bare{background:none;color:var(--ink);border-style:dashed}
-.cost{font-weight:650}#labs .lasts h3{font-size:17px;margin:0 0 8px}#labs .cmd{max-width:640px}
+.cost{font-weight:650}#labs .lasts h3{font-size:17px;margin:0 0 8px}#labs .cmd{max-width:640px}@media(min-width:760px){#labs .lasts.two{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:599px){.vm{width:calc(33.3% - 7px);padding:10px 4px}.vm b{font-size:15px}.vm small{font-size:12.5px}}
 .vm small{color:inherit}.pick .seg button{white-space:nowrap;flex:auto}
 @media(max-width:759px){#nav-main.site{grid-auto-columns:auto}#nav-main.site a{padding-inline:0;font-size:12px}}

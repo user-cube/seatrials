@@ -47,6 +47,11 @@
       <p class="soft">{app.t.olsafe}</p>
     </section>
 
+    <section id="saves"><h2>{app.t.olsaves}</h2>
+      <p>{app.t.olsavesp}</p>
+      <div class="lasts two">{#each app.t.olsavedo as [name, command] (command)}<div><h3>{name}</h3><CodeBlock text={command} /></div>{/each}</div>
+    </section>
+
     <section><h2>{app.t.labinstall}</h2>
       <p>{app.t.olneed}</p>
       <CodeBlock text="brew install user-cube/tap/seatrials" />
