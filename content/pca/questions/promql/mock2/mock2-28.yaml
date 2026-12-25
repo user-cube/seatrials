@@ -1,0 +1,12 @@
+topic: rates-and-derivatives
+question: Why is irate a bad choice for alerts?
+correct: A short change can make the alert stop and start again
+wrong:
+  - It works only with gauges, and alerts need counters
+  - It cannot be compared with a number in a rule
+  - It needs at least one hour of data to give a result
+explanation:
+  en: irate looks only at the last two samples, so it jumps a lot. rate uses the whole range, and is steadier.
+  pt: irate olha só para as duas últimas amostras, por isso salta muito. rate usa o intervalo todo, e é mais estável.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

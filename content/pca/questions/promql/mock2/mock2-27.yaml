@@ -1,0 +1,12 @@
+topic: rates-and-derivatives
+question: What does increase(errors_total[1h]) return?
+correct: An estimate of the errors added in the last hour
+wrong:
+  - The number of errors per second in the last hour
+  - All the errors since the application started
+  - The largest number of errors in the last hour
+explanation:
+  en: It is the same as rate multiplied by the seconds of the range. Prometheus estimates the edges of the range, so the result can have decimals.
+  pt: É o mesmo que rate multiplicado pelos segundos do intervalo. O Prometheus estima as pontas do intervalo, por isso o resultado pode ter decimais.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: service-levels
+question: Which of these is an SLI?
+correct: The part of the requests answered in less than 300 ms
+wrong:
+  - The promise to pay back 10% if the service is down
+  - The goal that 99% of the requests are fast this month
+  - The team that must answer when the service has a problem
+explanation:
+  en: An SLI is what you measure. When you add a goal, such as 99%, you have an SLO, and with a contract you have an SLA.
+  pt: Um SLI é o que medes. Quando acrescentas um objetivo, como 99%, tens um SLO, e com um contrato tens um SLA.
+source: https://sre.google/sre-book/service-level-objectives/
+reviewedBy: []

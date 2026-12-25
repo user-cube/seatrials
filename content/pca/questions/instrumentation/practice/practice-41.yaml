@@ -1,0 +1,12 @@
+topic: exporters
+question: When is it better to add metrics to the code, and not to use an exporter?
+correct: When the application is yours
+wrong:
+  - When the application is a database
+  - When the application is only a binary
+  - When the application runs on Linux
+explanation:
+  en: Your code knows what matters, such as the orders that failed. An exporter is for programs that you cannot change.
+  pt: O teu código sabe o que importa, como as encomendas que falharam. Um exporter é para programas que não podes alterar.
+source: https://prometheus.io/docs/instrumenting/writing_exporters/
+reviewedBy: []

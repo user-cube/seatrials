@@ -1,0 +1,12 @@
+topic: logs-and-events
+question: How do you connect the logs of a service with its traces?
+correct: Write the trace ID in each line of the log
+wrong:
+  - Write the logs and the traces to the same disk
+  - Give the same name to the service and to the log
+  - Use the same time zone in all of the services
+explanation:
+  en: With the ID, you go from a slow trace to the exact lines of that request, and back. OpenTelemetry can add it for you.
+  pt: Com o ID, vais de um trace lento para as linhas exatas desse pedido, e de volta. O OpenTelemetry pode acrescentá-lo por ti.
+source: https://opentelemetry.io/docs/concepts/signals/logs/
+reviewedBy: []

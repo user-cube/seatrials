@@ -1,0 +1,33 @@
+summary:
+  en: A target shows its metrics as text, one line for each series, usually at /metrics.
+  pt: Um target mostra as suas métricas como texto, uma linha por série, normalmente em /metrics.
+concepts:
+  - term:
+      en: "# HELP and # TYPE"
+      pt: "# HELP e # TYPE"
+    text:
+      en: Describe the metric and say its type.
+      pt: Descrevem a métrica e dizem o seu tipo.
+  - term:
+      en: A line
+      pt: Uma linha
+    text:
+      en: http_requests_total{method="post"} 1027
+      pt: http_requests_total{method="post"} 1027
+  - term:
+      en: Histogram
+      pt: Histograma
+    text:
+      en: Appears as _bucket with the label le, _sum and _count.
+      pt: Aparece como _bucket com a label le, _sum e _count.
+  - term:
+      en: OpenMetrics
+      pt: OpenMetrics
+    text:
+      en: "A standard that comes from this format. It ends with # EOF."
+      pt: "Uma norma que vem deste formato. Acaba com # EOF."
+exam:
+  - en: The buckets are cumulative, so le="+Inf" is equal to _count.
+    pt: Os buckets são cumulativos, por isso le="+Inf" é igual a _count.
+  - en: An exemplar connects a sample to one example, usually with a trace ID.
+    pt: Um exemplar liga uma amostra a um exemplo, normalmente com um trace ID.

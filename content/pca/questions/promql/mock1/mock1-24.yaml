@@ -1,0 +1,16 @@
+topic: selecting-data
+question: Which query returns the series of http_requests_total with a status that starts with 5?
+correct: http_requests_total{status=~"5.."}
+wrong:
+  - http_requests_total{status="5.."}
+  - http_requests_total{status!~"5.."}
+  - http_requests_total{status>="500"}
+explanation:
+  en: =~ compares the label with a regular expression, which must match the whole value. 5.. is a 5 and two more characters.
+  pt: =~ compara a label com uma expressão regular, que tem de corresponder ao valor todo. 5.. é um 5 e mais dois caracteres.
+whyNot:
+  http_requests_total{status="5.."}:
+    en: = compares the exact text, so it looks for a status called "5..".
+    pt: = compara o texto exato, por isso procura um status chamado "5..".
+source: https://prometheus.io/docs/prometheus/latest/querying/basics/
+reviewedBy: []

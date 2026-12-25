@@ -1,0 +1,12 @@
+topic: alerting-rules
+question: What is a good name for a recording rule that has the rate of the requests, by job?
+correct: job:http_requests:rate5m
+wrong:
+  - http_requests_total
+  - rule1_requests_rate
+  - http-requests-by-job
+explanation:
+  en: The form is level:metric:operations. The colon is reserved for the rules, so you see at once that the series is calculated.
+  pt: A forma é nível:métrica:operações. Os dois pontos estão reservados para as regras, por isso vês logo que a série é calculada.
+source: https://prometheus.io/docs/practices/rules/
+reviewedBy: []

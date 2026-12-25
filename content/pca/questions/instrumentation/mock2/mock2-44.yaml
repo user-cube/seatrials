@@ -1,0 +1,12 @@
+topic: instrumentation
+question: What should you measure in a batch job that runs once per day?
+correct: The time of its last success
+wrong:
+  - The number of its open connections
+  - The requests per second that it answers
+  - The time between two of its scrapes
+explanation:
+  en: With this time, an alert can say that the job did not end well for too long. How long it took and how many records it processed also help.
+  pt: Com esta hora, um alerta pode dizer que o job não acaba bem há demasiado tempo. Quanto demorou e quantos registos processou também ajudam.
+source: https://prometheus.io/docs/practices/instrumentation/
+reviewedBy: []

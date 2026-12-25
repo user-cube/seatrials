@@ -1,0 +1,12 @@
+topic: naming-metrics
+question: Which name follows the recommendations for the total time that an application used the processor?
+correct: process_cpu_seconds_total
+wrong:
+  - process_cpu_milliseconds
+  - cpuTimeTotal
+  - total_process_cpu
+explanation:
+  en: The name has a prefix, the base unit in the plural, and _total at the end because it is a counter. Prometheus uses seconds and not milliseconds.
+  pt: O nome tem um prefixo, a unidade base no plural, e _total no fim porque é um counter. O Prometheus usa segundos e não milissegundos.
+source: https://prometheus.io/docs/practices/naming/
+reviewedBy: []

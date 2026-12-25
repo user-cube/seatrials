@@ -1,0 +1,12 @@
+topic: aggregating-over-dimensions
+question: What does sum by (job) (rate(http_requests_total[5m])) return?
+correct: One value for each job
+wrong:
+  - One value for each instance of each job
+  - One value for everything, without labels
+  - One value for each series, with only the label job
+explanation:
+  en: by keeps the labels of its list and adds everything else together. The result has one series for each value of job.
+  pt: by mantém as labels da sua lista e soma tudo o resto. O resultado tem uma série por cada valor de job.
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

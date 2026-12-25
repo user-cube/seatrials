@@ -1,0 +1,213 @@
+id: pca
+name: PCA
+title: Prometheus Certified Associate
+questions: 60
+minutes: 90
+pass: 75
+price: 250
+domains:
+  - id: O
+    name: Observability Concepts
+    weight: 18
+    perMock: 11
+    file: observability
+    topics:
+      - metrics
+      - logs-and-events
+      - tracing-and-spans
+      - push-and-pull
+      - service-discovery
+      - service-levels
+  - id: F
+    name: Prometheus Fundamentals
+    weight: 20
+    perMock: 12
+    file: fundamentals
+    topics:
+      - system-architecture
+      - configuration-and-scraping
+      - prometheus-limitations
+      - data-model-and-labels
+      - exposition-format
+  - id: Q
+    name: PromQL
+    weight: 28
+    perMock: 17
+    file: promql
+    topics:
+      - selecting-data
+      - rates-and-derivatives
+      - aggregating-over-time
+      - aggregating-over-dimensions
+      - binary-operators
+      - histograms
+      - timestamp-metrics
+  - id: I
+    name: Instrumentation and Exporters
+    weight: 16
+    perMock: 9
+    file: instrumentation
+    topics:
+      - client-libraries
+      - instrumentation
+      - exporters
+      - naming-metrics
+  - id: A
+    name: Alerting & Dashboarding
+    weight: 18
+    perMock: 11
+    file: alerting
+    topics:
+      - dashboarding
+      - alerting-rules
+      - alertmanager
+      - alerting-basics
+labs:
+  - |-
+    docker run -d --name prometheus -p 9090:9090 prom/prometheus --config.file=/etc/prometheus/prometheus.yml --web.enable-lifecycle
+    sleep 45
+  - |-
+    docker exec prometheus promtool query instant http://localhost:9090 up
+    docker exec prometheus wget -qO- http://localhost:9090/metrics | grep prometheus_http_requests_total | head
+  - |-
+    docker exec prometheus promtool query instant http://localhost:9090 'prometheus_http_requests_total > 0'
+    docker exec prometheus promtool query instant http://localhost:9090 'sum by (code) (prometheus_http_requests_total)'
+  - |-
+    docker exec prometheus promtool query instant http://localhost:9090 'rate(prometheus_tsdb_head_samples_appended_total[1m])'
+    docker exec prometheus promtool query instant http://localhost:9090 'time() - process_start_time_seconds'
+  - docker exec prometheus promtool query instant http://localhost:9090 'histogram_quantile(0.95, sum by (le) (rate(prometheus_http_response_size_bytes_bucket[1m])))'
+  - |-
+    docker exec -i prometheus sh -c 'cat > /tmp/rules.yml' <<EOF
+    groups:
+      - name: demo
+        rules:
+          - record: code:prometheus_http_requests:rate1m
+            expr: sum by (code) (rate(prometheus_http_requests_total[1m]))
+          - alert: TargetDown
+            expr: up == 0
+            for: 1m
+            labels: {severity: critical}
+    EOF
+    docker exec prometheus promtool check rules /tmp/rules.yml
+  - docker rm -f prometheus
+study:
+  metrics:
+    - - "OpenTelemetry: Metrics"
+      - https://opentelemetry.io/docs/concepts/signals/metrics/
+    - - "SRE book: Monitoring Distributed Systems"
+      - https://sre.google/sre-book/monitoring-distributed-systems/
+  logs-and-events:
+    - - "OpenTelemetry: Logs"
+      - https://opentelemetry.io/docs/concepts/signals/logs/
+    - - Observability primer
+      - https://opentelemetry.io/docs/concepts/observability-primer/
+  tracing-and-spans:
+    - - "OpenTelemetry: Traces"
+      - https://opentelemetry.io/docs/concepts/signals/traces/
+    - - Context propagation
+      - https://opentelemetry.io/docs/concepts/context-propagation/
+  push-and-pull:
+    - - When to use the Pushgateway
+      - https://prometheus.io/docs/practices/pushing/
+    - - Pushing metrics
+      - https://prometheus.io/docs/instrumenting/pushing/
+  service-discovery:
+    - - File-based service discovery
+      - https://prometheus.io/docs/guides/file-sd/
+    - - Configuration
+      - https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+  service-levels:
+    - - "SRE book: Service Level Objectives"
+      - https://sre.google/sre-book/service-level-objectives/
+    - - "SRE workbook: Alerting on SLOs"
+      - https://sre.google/workbook/alerting-on-slos/
+  system-architecture:
+    - - Overview
+      - https://prometheus.io/docs/introduction/overview/
+    - - Storage
+      - https://prometheus.io/docs/prometheus/latest/storage/
+  configuration-and-scraping:
+    - - Getting started
+      - https://prometheus.io/docs/prometheus/latest/getting_started/
+    - - Configuration
+      - https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+    - - Jobs and instances
+      - https://prometheus.io/docs/concepts/jobs_instances/
+  prometheus-limitations:
+    - - "Overview: When does it not fit?"
+      - https://prometheus.io/docs/introduction/overview/
+    - - Comparison to alternatives
+      - https://prometheus.io/docs/introduction/comparison/
+  data-model-and-labels:
+    - - Data model
+      - https://prometheus.io/docs/concepts/data_model/
+    - - Metric types
+      - https://prometheus.io/docs/concepts/metric_types/
+  exposition-format:
+    - - Exposition formats
+      - https://prometheus.io/docs/instrumenting/exposition_formats/
+  selecting-data:
+    - - Querying basics
+      - https://prometheus.io/docs/prometheus/latest/querying/basics/
+    - - Query examples
+      - https://prometheus.io/docs/prometheus/latest/querying/examples/
+  rates-and-derivatives:
+    - - Query functions
+      - https://prometheus.io/docs/prometheus/latest/querying/functions/
+  aggregating-over-time:
+    - - "Query functions: aggregation over time"
+      - https://prometheus.io/docs/prometheus/latest/querying/functions/
+  aggregating-over-dimensions:
+    - - "Operators: aggregation"
+      - https://prometheus.io/docs/prometheus/latest/querying/operators/
+  binary-operators:
+    - - Operators
+      - https://prometheus.io/docs/prometheus/latest/querying/operators/
+  histograms:
+    - - Histograms and summaries
+      - https://prometheus.io/docs/practices/histograms/
+    - - Native histograms
+      - https://prometheus.io/docs/specs/native_histograms/
+  timestamp-metrics:
+    - - "Instrumentation: Timestamps, not time since"
+      - https://prometheus.io/docs/practices/instrumentation/
+    - - Query functions
+      - https://prometheus.io/docs/prometheus/latest/querying/functions/
+  client-libraries:
+    - - Client libraries
+      - https://prometheus.io/docs/instrumenting/clientlibs/
+    - - Writing client libraries
+      - https://prometheus.io/docs/instrumenting/writing_clientlibs/
+  instrumentation:
+    - - Instrumentation
+      - https://prometheus.io/docs/practices/instrumentation/
+    - - Metric types
+      - https://prometheus.io/docs/concepts/metric_types/
+  exporters:
+    - - Exporters and integrations
+      - https://prometheus.io/docs/instrumenting/exporters/
+    - - Multi-target exporters
+      - https://prometheus.io/docs/guides/multi-target-exporter/
+  naming-metrics:
+    - - Metric and label naming
+      - https://prometheus.io/docs/practices/naming/
+  dashboarding:
+    - - Grafana support for Prometheus
+      - https://prometheus.io/docs/visualization/grafana/
+    - - Consoles and dashboards
+      - https://prometheus.io/docs/practices/consoles/
+  alerting-rules:
+    - - Alerting rules
+      - https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+    - - Recording rules
+      - https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/
+  alertmanager:
+    - - Alertmanager
+      - https://prometheus.io/docs/alerting/latest/alertmanager/
+    - - Alertmanager configuration
+      - https://prometheus.io/docs/alerting/latest/configuration/
+  alerting-basics:
+    - - Alerting
+      - https://prometheus.io/docs/practices/alerting/
+    - - Alerting overview
+      - https://prometheus.io/docs/alerting/latest/overview/

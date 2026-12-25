@@ -1,0 +1,12 @@
+topic: tracing-and-spans
+question: Why do many systems keep only a part of the traces, with sampling?
+correct: To have a lower cost, with enough data to understand the system
+wrong:
+  - To hide all of the personal data of the users from the developers
+  - To keep each trace under the limit of ten spans per request
+  - To let Prometheus scrape the traces at regular intervals
+explanation:
+  en: Most of the requests are fast and similar, so a part of them represents the rest. Some systems decide at the end, and keep all the slow ones or the ones with errors.
+  pt: A maior parte dos pedidos é rápida e parecida, por isso uma parte representa o resto. Alguns sistemas decidem no fim, e guardam todos os lentos ou com erros.
+source: https://opentelemetry.io/docs/concepts/sampling/
+reviewedBy: []

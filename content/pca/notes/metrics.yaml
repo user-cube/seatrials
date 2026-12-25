@@ -1,0 +1,27 @@
+summary:
+  en: A metric is a number measured over time. It is small, fast to query, and the best base for an alert.
+  pt: Uma métrica é um número medido ao longo do tempo. É pequena, rápida de consultar, e a melhor base para um alerta.
+concepts:
+  - term:
+      en: Golden signals
+      pt: Sinais dourados
+    text:
+      en: Latency, traffic, errors and saturation.
+      pt: Latência, tráfego, erros e saturação.
+  - term:
+      en: Saturation
+      pt: Saturação
+    text:
+      en: How full the most limited resource is. It often warns before the errors start.
+      pt: Quão cheio está o recurso mais limitado. Avisa muitas vezes antes de os erros começarem.
+  - term:
+      en: Percentile
+      pt: Percentil
+    text:
+      en: The 99th percentile is the time that 99% of the requests do not exceed.
+      pt: O percentil 99 é o tempo que 99% dos pedidos não ultrapassam.
+exam:
+  - en: An average hides the slow requests. Look at a percentile.
+    pt: Uma média esconde os pedidos lentos. Olha para um percentil.
+  - en: Metrics tell you that something is wrong. Logs and traces help you find why.
+    pt: As métricas dizem que algo está mal. Os logs e os traces ajudam a descobrir porquê.

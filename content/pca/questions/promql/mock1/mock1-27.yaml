@@ -1,0 +1,19 @@
+topic: rates-and-derivatives
+question: What does rate(http_requests_total[5m]) return?
+correct: The average number of requests per second in the last 5 minutes
+wrong:
+  - The total number of requests in the last 5 minutes
+  - The requests per second between the last two samples
+  - The largest number of requests per second seen in the last 5 minutes
+explanation:
+  en: rate divides the increase of the counter by the seconds of the range. It also corrects the times when the counter goes back to zero.
+  pt: rate divide o aumento do counter pelos segundos do intervalo. Também corrige as vezes em que o counter volta a zero.
+whyNot:
+  The total number of requests in the last 5 minutes:
+    en: This is increase(http_requests_total[5m]).
+    pt: Isto é increase(http_requests_total[5m]).
+  The requests per second between the last two samples:
+    en: This is irate, which reacts faster but jumps more.
+    pt: Isto é irate, que reage mais depressa mas salta mais.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: aggregating-over-dimensions
+question: A metric app_info has the label version. What does count by (version) (app_info) show?
+correct: How many instances run each version
+wrong:
+  - How many versions there have been until today
+  - Which version is the newest one
+  - How many labels the metric app_info has
+explanation:
+  en: Each instance has one series of app_info. The query groups them by version, and counts the series of each group.
+  pt: Cada instância tem uma série de app_info. A consulta agrupa-as por versão, e conta as séries de cada grupo.
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

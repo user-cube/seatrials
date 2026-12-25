@@ -1,0 +1,12 @@
+topic: push-and-pull
+question: Why is the Pushgateway a bad choice for a service that runs all the time?
+correct: You lose the metric up of each instance
+wrong:
+  - It accepts only one metric from each service
+  - It sends each value to Prometheus twice
+  - It changes all the counters to gauges
+explanation:
+  en: Prometheus scrapes the gateway and not the service, so it does not notice when an instance stops. The gateway is also one point that can fail for all of them.
+  pt: O Prometheus lê o gateway e não o serviço, por isso não nota quando uma instância para. O gateway é também um ponto que pode falhar para todas.
+source: https://prometheus.io/docs/practices/pushing/
+reviewedBy: []

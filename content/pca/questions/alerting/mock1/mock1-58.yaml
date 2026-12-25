@@ -1,0 +1,12 @@
+topic: alerting-basics
+question: Which alert follows the recommendations of Prometheus?
+correct: Too many requests of the users fail
+wrong:
+  - The processor of one server is at 80%
+  - One of five replicas restarted
+  - The log has more lines than usual
+explanation:
+  en: Alert on symptoms that the users feel, and look for the cause in the dashboards. A busy processor can be normal.
+  pt: Alerta sobre sintomas que os utilizadores sentem, e procura a causa nos dashboards. Um processador ocupado pode ser normal.
+source: https://prometheus.io/docs/practices/alerting/
+reviewedBy: []

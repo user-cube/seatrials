@@ -1,0 +1,12 @@
+topic: aggregating-over-time
+question: What does max_over_time(rate(requests_total[5m])[1h:1m]) use?
+correct: A subquery, with one value of the rate for each minute
+wrong:
+  - A recording rule, with a new name for the rate
+  - A binary operator, between one hour and one minute
+  - An offset, with the rate of one hour and one minute ago
+explanation:
+  en: "[1h:1m] evaluates the query inside over the last hour, once per minute. The result is a range, and max_over_time takes the highest value."
+  pt: "[1h:1m] avalia a consulta de dentro na última hora, uma vez por minuto. O resultado é um intervalo, e max_over_time fica com o valor mais alto."
+source: https://prometheus.io/docs/prometheus/latest/querying/basics/
+reviewedBy: []

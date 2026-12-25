@@ -1,0 +1,12 @@
+topic: exposition-format
+question: What is an exemplar?
+correct: An example attached to a metric, often with a trace ID
+wrong:
+  - The first sample of a series after a restart
+  - A metric that shows how to name the others
+  - The default value of a label that is empty
+explanation:
+  en: From a slow bucket of a histogram, it takes you to one real request in the tracing system. OpenMetrics supports it.
+  pt: A partir de um bucket lento de um histograma, leva-te a um pedido real no sistema de tracing. O OpenMetrics suporta-o.
+source: https://prometheus.io/docs/instrumenting/exposition_formats/
+reviewedBy: []

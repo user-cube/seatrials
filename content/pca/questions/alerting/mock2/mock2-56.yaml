@@ -1,0 +1,16 @@
+topic: alertmanager
+question: What does repeat_interval control?
+correct: When a notification is sent again, if nothing changed
+wrong:
+  - How long the first notification of a new group has to wait
+  - How often Prometheus evaluates an alerting rule
+  - How many times an email is sent after an error
+explanation:
+  en: group_wait is the wait before the first notification of a group, and group_interval is the wait before a notification about changes in the group.
+  pt: group_wait é a espera antes da primeira notificação de um grupo, e group_interval é a espera antes de uma notificação sobre mudanças no grupo.
+whyNot:
+  How long the first notification of a new group has to wait:
+    en: This is group_wait.
+    pt: Isto é group_wait.
+source: https://prometheus.io/docs/alerting/latest/configuration/
+reviewedBy: []

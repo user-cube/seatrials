@@ -1,0 +1,16 @@
+topic: timestamp-metrics
+question: A backup writes the time of its last success in backup_last_success_timestamp_seconds. How do you see how long ago it was?
+correct: time() - backup_last_success_timestamp_seconds
+wrong:
+  - rate(backup_last_success_timestamp_seconds[1h])
+  - timestamp(backup_last_success_timestamp_seconds)
+  - backup_last_success_timestamp_seconds offset 1h
+explanation:
+  en: The metric has the seconds since 1970, and time() gives the same for now. The difference is the age, in seconds.
+  pt: A métrica tem os segundos desde 1970, e time() dá o mesmo para agora. A diferença é a idade, em segundos.
+whyNot:
+  timestamp(backup_last_success_timestamp_seconds):
+    en: This gives the time of the sample, which is when Prometheus read it, not when the backup ended.
+    pt: Isto dá a hora da amostra, que é quando o Prometheus a leu, não quando o backup acabou.
+source: https://prometheus.io/docs/practices/instrumentation/
+reviewedBy: []

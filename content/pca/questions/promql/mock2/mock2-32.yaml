@@ -1,0 +1,16 @@
+topic: aggregating-over-dimensions
+question: Which query returns the number of targets that are down, for each job?
+correct: count by (job) (up == 0)
+wrong:
+  - sum by (job) (up == 0)
+  - count(up{job="0"})
+  - sum(up) by (job) == 0
+explanation:
+  en: up == 0 keeps only the targets that are down, and count says how many series there are. sum would add the values, which are all zero.
+  pt: up == 0 mantém só os targets em baixo, e count diz quantas séries há. sum somaria os valores, que são todos zero.
+whyNot:
+  sum by (job) (up == 0):
+    en: The value of each of these series is 0, so the sum is always 0.
+    pt: O valor de cada uma destas séries é 0, por isso a soma é sempre 0.
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

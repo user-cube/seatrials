@@ -1,0 +1,12 @@
+topic: selecting-data
+question: What does the regular expression in up{job=~"api"} match?
+correct: Only the job with the exact name api
+wrong:
+  - All the jobs that start with api
+  - All the jobs that have api in the name
+  - All the jobs that end with api
+explanation:
+  en: Prometheus compares the expression with the whole value. To find api anywhere, write job=~".*api.*".
+  pt: O Prometheus compara a expressão com o valor todo. Para encontrar api em qualquer posição, escreve job=~".*api.*".
+source: https://prometheus.io/docs/prometheus/latest/querying/basics/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: data-model-and-labels
+question: What identifies a time series in Prometheus?
+correct: The name of the metric and its set of labels
+wrong:
+  - The name of the metric and the time of the sample
+  - The address of the target and the scrape interval
+  - The type of the metric and its help text
+explanation:
+  en: If one label changes, it is another series. The series has samples, each one with a value and a time.
+  pt: Se uma label mudar, é outra série. A série tem amostras, cada uma com um valor e uma hora.
+source: https://prometheus.io/docs/concepts/data_model/
+reviewedBy: []

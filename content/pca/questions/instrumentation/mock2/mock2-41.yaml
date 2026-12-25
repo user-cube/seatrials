@@ -1,0 +1,12 @@
+topic: client-libraries
+question: Your language has no client library for Prometheus. What can you do?
+correct: Write the text format yourself, at an HTTP address
+wrong:
+  - Use only the logs, because no other way exists
+  - Install the Prometheus server inside the application
+  - Send the metrics to the Alertmanager with its API
+explanation:
+  en: "The text format is simple: one line for each series. Prometheus only needs an HTTP page with it."
+  pt: "O formato de texto é simples: uma linha por cada série. O Prometheus só precisa de uma página HTTP com ele."
+source: https://prometheus.io/docs/instrumenting/clientlibs/
+reviewedBy: []

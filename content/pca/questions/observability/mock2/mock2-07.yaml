@@ -1,0 +1,12 @@
+topic: push-and-pull
+question: Which is an advantage of the pull model of Prometheus?
+correct: The server knows when it cannot reach a target
+wrong:
+  - The targets do not need to open any port for the server
+  - The metrics arrive as soon as their value changes
+  - The short jobs do not need any other component
+explanation:
+  en: Prometheus expects an answer at each scrape, so a failure is itself a signal, in the metric up. You can also open the /metrics page yourself in a browser.
+  pt: O Prometheus espera uma resposta em cada scrape, por isso uma falha é em si um sinal, na métrica up. Também podes abrir a página /metrics num browser.
+source: https://prometheus.io/docs/introduction/faq/
+reviewedBy: []

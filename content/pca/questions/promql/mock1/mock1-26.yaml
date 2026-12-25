@@ -1,0 +1,12 @@
+topic: selecting-data
+question: Which query returns the value that a metric had one hour ago?
+correct: node_load1 offset 1h
+wrong:
+  - node_load1[1h]
+  - node_load1 - 1h
+  - node_load1 @ 1h
+explanation:
+  en: offset moves the time of the query back. With [1h] you get all the samples of the last hour.
+  pt: offset recua a hora da consulta. Com [1h] recebes todas as amostras da última hora.
+source: https://prometheus.io/docs/prometheus/latest/querying/basics/
+reviewedBy: []

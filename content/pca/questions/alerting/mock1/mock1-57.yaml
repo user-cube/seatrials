@@ -1,0 +1,12 @@
+topic: alertmanager
+question: What decides which receiver gets an alert?
+correct: The labels of the alert, in the routing tree
+wrong:
+  - The order in which the alerts arrive
+  - The annotations of the alerting rule
+  - The address of the Prometheus server that sent the alert
+explanation:
+  en: The alert enters at the top route and goes down to the first child that matches. If no child matches, the parent route decides.
+  pt: O alerta entra na rota de topo e desce até à primeira filha que corresponde. Se nenhuma corresponder, decide a rota mãe.
+source: https://prometheus.io/docs/alerting/latest/configuration/
+reviewedBy: []

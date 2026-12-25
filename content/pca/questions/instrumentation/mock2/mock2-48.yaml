@@ -1,0 +1,12 @@
+topic: naming-metrics
+question: Why does the documentation recommend base units, such as seconds and bytes?
+correct: All the metrics can be compared without a conversion
+wrong:
+  - Prometheus stores only numbers without decimals
+  - The official client libraries refuse all the other units
+  - The names with these units use less disk space
+explanation:
+  en: If one metric is in milliseconds and another in seconds, it is easy to make a mistake in a query. Grafana shows the unit that is easier to read.
+  pt: Se uma métrica está em milissegundos e outra em segundos, é fácil errar numa consulta. O Grafana mostra a unidade mais fácil de ler.
+source: https://prometheus.io/docs/practices/naming/
+reviewedBy: []

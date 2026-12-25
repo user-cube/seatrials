@@ -1,0 +1,12 @@
+topic: exporters
+question: Which exporter gives the use of the processor, memory and disk of a Linux machine?
+correct: Node exporter
+wrong:
+  - Blackbox exporter
+  - SNMP exporter
+  - JMX exporter
+explanation:
+  en: It reads the values from the Linux kernel, and usually listens on port 9100. In Kubernetes, it runs on each node with a DaemonSet.
+  pt: Lê os valores do kernel do Linux, e escuta normalmente na porta 9100. No Kubernetes, corre em cada nó com um DaemonSet.
+source: https://prometheus.io/docs/guides/node-exporter/
+reviewedBy: []

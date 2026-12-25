@@ -1,0 +1,12 @@
+topic: timestamp-metrics
+question: What does timestamp(up) return?
+correct: The time of each sample of up
+wrong:
+  - The time when each target started
+  - The time of the next scrape
+  - The time that each scrape took
+explanation:
+  en: With time() - timestamp(up), you see how old the last sample is. The start of a process is in process_start_time_seconds.
+  pt: Com time() - timestamp(up), vês a idade da última amostra. O início de um processo está em process_start_time_seconds.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

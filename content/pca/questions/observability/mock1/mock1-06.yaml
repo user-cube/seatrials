@@ -1,0 +1,12 @@
+topic: tracing-and-spans
+question: How do the spans of different services become part of the same trace?
+correct: Each service sends the trace context to the next one
+wrong:
+  - The services write their spans in the same log file
+  - The tracing system compares the time of each span
+  - Prometheus adds the same label to all of the services
+explanation:
+  en: The context has the ID of the trace and of the parent span. It usually travels in a header, such as traceparent, and this is called context propagation.
+  pt: O contexto tem o ID do trace e do span pai. Viaja normalmente num header, como o traceparent, e a isto chama-se propagação de contexto.
+source: https://opentelemetry.io/docs/concepts/context-propagation/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: system-architecture
+question: What is the write-ahead log (WAL) of Prometheus for?
+correct: To recover the most recent samples after a crash
+wrong:
+  - To keep the history of the changes to the configuration
+  - To store the logs of the applications that it scrapes
+  - To list the queries that take too long to answer
+explanation:
+  en: The newest samples are in memory and not yet in a block. Prometheus also writes them in the WAL, and reads it again when it starts.
+  pt: As amostras mais recentes estão em memória e ainda não num bloco. O Prometheus escreve-as também no WAL, e volta a lê-lo quando arranca.
+source: https://prometheus.io/docs/prometheus/latest/storage/
+reviewedBy: []

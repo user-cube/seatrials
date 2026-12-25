@@ -1,0 +1,12 @@
+topic: metrics
+question: Why do metrics cost less to store than logs when the traffic grows?
+correct: The number of series does not depend on the number of requests
+wrong:
+  - Metrics are deleted as soon as a dashboard has shown them once
+  - Metrics are stored in the application, and logs in the server
+  - Metrics keep only the requests that have failed in the last day
+explanation:
+  en: A counter is one number, with one request or with a million. A log usually has at least one line for each request, so it grows with the traffic.
+  pt: Um counter é um número, com um pedido ou com um milhão. Um log tem normalmente pelo menos uma linha por pedido, por isso cresce com o tráfego.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

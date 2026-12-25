@@ -1,0 +1,16 @@
+topic: configuration-and-scraping
+question: An exporter has one metric with too many series, and you do not use it. How do you stop storing it?
+correct: With metric_relabel_configs and the action drop
+wrong:
+  - With relabel_configs and the action drop, in the same job
+  - With a longer scrape_interval in the job
+  - With a recording rule that has an empty result
+explanation:
+  en: metric_relabel_configs works on the samples, after the scrape and before the database. There, the name of the metric is in the label __name__.
+  pt: metric_relabel_configs trabalha sobre as amostras, depois do scrape e antes da base de dados. Aí, o nome da métrica está na label __name__.
+whyNot:
+  With relabel_configs and the action drop, in the same job:
+    en: It works before the scrape, so it would remove the whole target.
+    pt: Trabalha antes do scrape, por isso removeria o target inteiro.
+source: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+reviewedBy: []

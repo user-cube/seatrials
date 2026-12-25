@@ -1,0 +1,12 @@
+topic: binary-operators
+question: What is the result of 2 + 3 * 2 ^ 2 in PromQL?
+correct: "14"
+wrong:
+  - "20"
+  - "38"
+  - "100"
+explanation:
+  en: "The power is first, then the multiplication, and then the sum: 2 ^ 2 = 4, 3 * 4 = 12, and 2 + 12 = 14."
+  pt: "Primeiro a potência, depois a multiplicação, e depois a soma: 2 ^ 2 = 4, 3 * 4 = 12, e 2 + 12 = 14."
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

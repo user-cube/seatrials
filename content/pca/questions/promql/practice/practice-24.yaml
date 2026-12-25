@@ -1,0 +1,12 @@
+topic: selecting-data
+question: Which query returns all the series with the label job="web", whatever the metric?
+correct: '{job="web"}'
+wrong:
+  - '*{job="web"}'
+  - all(job="web")
+  - job == "web"
+explanation:
+  en: The name of the metric is optional when there is at least one matcher that is not empty. Avoid this with big jobs, because it reads a lot of data.
+  pt: O nome da métrica é opcional quando há pelo menos um matcher que não seja vazio. Evita isto com jobs grandes, porque lê muitos dados.
+source: https://prometheus.io/docs/prometheus/latest/querying/basics/
+reviewedBy: []

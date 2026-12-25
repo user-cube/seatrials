@@ -1,0 +1,12 @@
+topic: dashboarding
+question: What are variables for in a Grafana dashboard?
+correct: To use the same dashboard for several services or clusters
+wrong:
+  - To save the password of each data source inside the dashboard
+  - To change the values that Prometheus has already stored
+  - To send a message when a panel has no data to show
+explanation:
+  en: The user chooses a value in a list at the top, and all the queries change. Without this, you would need a copy of the dashboard for each service.
+  pt: O utilizador escolhe um valor numa lista no topo, e todas as consultas mudam. Sem isto, precisarias de uma cópia do dashboard para cada serviço.
+source: https://grafana.com/docs/grafana/latest/visualizations/dashboards/variables/
+reviewedBy: []

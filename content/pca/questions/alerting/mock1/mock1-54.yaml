@@ -1,0 +1,16 @@
+topic: alerting-rules
+question: Which states can an alert have in Prometheus?
+correct: Inactive, pending and firing
+wrong:
+  - Open, assigned and closed
+  - Green, yellow and red
+  - Active, silenced and inhibited
+explanation:
+  en: It is inactive when the condition is false, pending while it waits for the time in "for", and firing after that.
+  pt: Está inactive quando a condição é falsa, pending enquanto espera pelo tempo do "for", e firing depois disso.
+whyNot:
+  Active, silenced and inhibited:
+    en: These words are from the Alertmanager. Prometheus does not know about silences.
+    pt: Estas palavras são do Alertmanager. O Prometheus não sabe dos silêncios.
+source: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+reviewedBy: []

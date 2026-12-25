@@ -1,0 +1,12 @@
+topic: system-architecture
+question: Which language do you use to ask questions to the data of Prometheus?
+correct: PromQL
+wrong:
+  - SQL
+  - YAML
+  - GraphQL
+explanation:
+  en: It works with time series and labels. The web page of Prometheus, Grafana and the rules all use it.
+  pt: Trabalha com séries temporais e labels. A página web do Prometheus, o Grafana e as regras usam-na todos.
+source: https://prometheus.io/docs/introduction/overview/
+reviewedBy: []

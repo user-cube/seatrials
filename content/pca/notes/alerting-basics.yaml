@@ -1,0 +1,27 @@
+summary:
+  en: Alert when users have a problem and a person can do something about it.
+  pt: Alerta quando os utilizadores têm um problema e uma pessoa pode fazer algo.
+concepts:
+  - term:
+      en: Symptoms
+      pt: Sintomas
+    text:
+      en: Too many errors, or slow answers. Look for the cause in the dashboards.
+      pt: Demasiados erros, ou respostas lentas. Procura a causa nos dashboards.
+  - term:
+      en: Alert fatigue
+      pt: Fadiga de alertas
+    text:
+      en: With too many alerts, people stop reading them.
+      pt: Com demasiados alertas, as pessoas deixam de os ler.
+  - term:
+      en: Runbook
+      pt: Runbook
+    text:
+      en: A page with the steps to fix the problem, linked in the annotations.
+      pt: Uma página com os passos para resolver o problema, com link nas annotations.
+exam:
+  - en: "Urgent: wake somebody up. Not urgent: a ticket for the next day."
+    pt: "Urgente: acorda alguém. Não urgente: um ticket para o dia seguinte."
+  - en: Watch Prometheus from outside, because a server that stopped sends no alerts.
+    pt: Vigia o Prometheus de fora, porque um servidor que parou não envia alertas.

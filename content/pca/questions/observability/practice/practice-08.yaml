@@ -1,0 +1,12 @@
+topic: push-and-pull
+question: A job on one machine writes its result in a file, for a machine that already has the Node Exporter. What can expose it without the Pushgateway?
+correct: The textfile collector of the Node Exporter
+wrong:
+  - The remote write of the Node Exporter
+  - The web page of the Alertmanager
+  - The recording rules of the server
+explanation:
+  en: The Node Exporter reads files that end with .prom from a directory, and adds them to its own metrics. It is a good choice for jobs that belong to one machine.
+  pt: O Node Exporter lê ficheiros que acabam em .prom de um diretório, e junta-os às suas próprias métricas. É uma boa escolha para jobs que pertencem a uma máquina.
+source: https://prometheus.io/docs/practices/pushing/
+reviewedBy: []

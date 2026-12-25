@@ -1,0 +1,27 @@
+summary:
+  en: "Prometheus pulls: it reads the metrics of each target over HTTP. The Pushgateway is an exception, for short jobs."
+  pt: "O Prometheus faz pull: lê as métricas de cada target por HTTP. O Pushgateway é uma exceção, para jobs curtos."
+concepts:
+  - term:
+      en: Pull
+      pt: Pull
+    text:
+      en: The server decides when to read, and knows when a target does not answer.
+      pt: O servidor decide quando lê, e sabe quando um target não responde.
+  - term:
+      en: Pushgateway
+      pt: Pushgateway
+    text:
+      en: A batch job sends its last metrics there, and Prometheus reads them.
+      pt: Um job envia para lá as suas últimas métricas, e o Prometheus lê-as.
+  - term:
+      en: Textfile collector
+      pt: Textfile collector
+    text:
+      en: "For a job of one machine: the Node Exporter reads a .prom file."
+      pt: "Para um job de uma máquina: o Node Exporter lê um ficheiro .prom."
+exam:
+  - en: The Pushgateway never deletes metrics by itself.
+    pt: O Pushgateway nunca apaga métricas sozinho.
+  - en: "Do not use it for normal services: you lose up for each instance."
+    pt: "Não o uses para serviços normais: perdes o up de cada instância."

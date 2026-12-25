@@ -1,0 +1,12 @@
+topic: selecting-data
+question: Why does a graph of http_requests_total[5m] give an error?
+correct: A graph needs one value for each moment, not a range
+wrong:
+  - A range of 5 minutes is too short for any graph
+  - A counter cannot be in a graph when it has no labels
+  - A range needs a comparison, such as > 0, after it
+explanation:
+  en: The range vector has many samples for each series. A function such as rate turns them into one value, and that can go in the graph.
+  pt: O range vector tem muitas amostras por cada série. Uma função como rate transforma-as num valor, e esse já pode ir para o gráfico.
+source: https://prometheus.io/docs/prometheus/latest/querying/basics/
+reviewedBy: []

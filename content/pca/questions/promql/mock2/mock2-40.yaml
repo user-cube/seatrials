@@ -1,0 +1,12 @@
+topic: timestamp-metrics
+question: What does the function time() return?
+correct: The time of the evaluation, in seconds since 1970
+wrong:
+  - The time of the last scrape of each target
+  - The time since the server started, in seconds
+  - The time that the query took, in milliseconds
+explanation:
+  en: In a graph, each point has its own time. This is why you can calculate the age of something at each moment in the past.
+  pt: Num gráfico, cada ponto tem a sua própria hora. É por isso que podes calcular a idade de algo em cada momento do passado.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

@@ -1,0 +1,19 @@
+topic: configuration-and-scraping
+question: What does scrape_interval set?
+correct: How often Prometheus reads each target
+wrong:
+  - How long Prometheus waits for one answer
+  - How often Prometheus evaluates the rules
+  - How long Prometheus keeps each sample
+explanation:
+  en: The default is one minute. You can set it for all the jobs, in global, and change it in one job.
+  pt: O valor por omissão é um minuto. Podes defini-lo para todos os jobs, em global, e mudá-lo num job.
+whyNot:
+  How long Prometheus waits for one answer:
+    en: This is scrape_timeout.
+    pt: Isto é scrape_timeout.
+  How often Prometheus evaluates the rules:
+    en: This is evaluation_interval.
+    pt: Isto é evaluation_interval.
+source: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+reviewedBy: []

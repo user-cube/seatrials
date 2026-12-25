@@ -1,0 +1,12 @@
+topic: prometheus-limitations
+question: Two equal Prometheus servers scrape the same targets. Why are their values a little different?
+correct: Each one scrapes at its own moment
+wrong:
+  - Each one stores only half of the series
+  - One of them keeps only the older samples
+  - The second one receives rounded values
+explanation:
+  en: They do not talk to each other. For graphs and alerts this is fine, but do not expect the same number in both.
+  pt: Não falam um com o outro. Para gráficos e alertas não há problema, mas não esperes o mesmo número nos dois.
+source: https://prometheus.io/docs/introduction/faq/
+reviewedBy: []

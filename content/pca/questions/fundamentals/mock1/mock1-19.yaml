@@ -1,0 +1,12 @@
+topic: prometheus-limitations
+question: Why is a label with the ID of each user a bad idea?
+correct: Each different value creates a new time series
+wrong:
+  - Labels cannot have numbers in their values
+  - Prometheus accepts only ten labels in each metric
+  - The value of a label cannot change after a scrape
+explanation:
+  en: With many users there are many series, and the server needs more memory and disk. This is called high cardinality.
+  pt: Com muitos utilizadores há muitas séries, e o servidor precisa de mais memória e disco. A isto chama-se cardinalidade alta.
+source: https://prometheus.io/docs/practices/naming/
+reviewedBy: []

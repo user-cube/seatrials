@@ -1,0 +1,12 @@
+topic: system-architecture
+question: Where does the Prometheus server store its data by default?
+correct: In its own time series database, on the local disk
+wrong:
+  - In a PostgreSQL database that is installed with it
+  - In etcd, together with the objects of Kubernetes
+  - In the memory of the Alertmanager
+explanation:
+  en: Each server is independent and needs no other storage. For longer periods, it can also send the samples to another system with remote write.
+  pt: Cada servidor é independente e não precisa de outro armazenamento. Para períodos mais longos, pode também enviar as amostras para outro sistema com remote write.
+source: https://prometheus.io/docs/prometheus/latest/storage/
+reviewedBy: []

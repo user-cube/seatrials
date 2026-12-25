@@ -1,0 +1,27 @@
+summary:
+  en: A client library keeps the metrics in the memory of the application, and shows them at /metrics.
+  pt: Uma biblioteca cliente guarda as métricas na memória da aplicação, e mostra-as em /metrics.
+concepts:
+  - term:
+      en: Official
+      pt: Oficiais
+    text:
+      en: Go, Java or Scala, Python, Ruby and Rust.
+      pt: Go, Java ou Scala, Python, Ruby e Rust.
+  - term:
+      en: Registry
+      pt: Registry
+    text:
+      en: The place where the metrics of the application are registered.
+      pt: O sítio onde se registam as métricas da aplicação.
+  - term:
+      en: At each scrape
+      pt: Em cada scrape
+    text:
+      en: The library writes the current values, without a time.
+      pt: A biblioteca escreve os valores atuais, sem uma hora.
+exam:
+  - en: A counter goes back to zero when the application restarts. rate corrects this.
+    pt: Um counter volta a zero quando a aplicação reinicia. O rate corrige isto.
+  - en: No library for your language? Write the text format yourself.
+    pt: Não há biblioteca para a tua linguagem? Escreve tu o formato de texto.

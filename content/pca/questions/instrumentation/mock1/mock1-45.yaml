@@ -1,0 +1,12 @@
+topic: instrumentation
+question: For a service that answers users, what should you measure first?
+correct: The number of requests, the errors and the latency
+wrong:
+  - The number of lines in the log of each request
+  - The version and the size of the container image
+  - The number of threads of the garbage collector
+explanation:
+  en: These three show what the users feel. The internal details help later, to find the cause.
+  pt: Estes três mostram o que os utilizadores sentem. Os detalhes internos ajudam depois, a encontrar a causa.
+source: https://prometheus.io/docs/practices/instrumentation/
+reviewedBy: []

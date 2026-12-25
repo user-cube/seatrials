@@ -1,0 +1,12 @@
+topic: configuration-and-scraping
+question: What does Prometheus write in the metric up after each scrape?
+correct: 1 if the scrape worked, and 0 if it failed
+wrong:
+  - The number of seconds since the target started
+  - The number of targets that are in the job
+  - The time that the target took to answer
+explanation:
+  en: It has the labels job and instance, so up == 0 shows which targets cannot be read. This is the base of many alerts.
+  pt: Tem as labels job e instance, por isso up == 0 mostra que targets não podem ser lidos. É a base de muitos alertas.
+source: https://prometheus.io/docs/concepts/jobs_instances/
+reviewedBy: []

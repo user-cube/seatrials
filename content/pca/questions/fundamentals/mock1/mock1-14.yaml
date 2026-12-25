@@ -1,0 +1,16 @@
+topic: system-architecture
+question: What is an instance, for Prometheus?
+correct: An endpoint that can be scraped, usually one process
+wrong:
+  - A group of targets with the same purpose
+  - One value of a metric at one moment
+  - A second copy of the server, used for high availability
+explanation:
+  en: It is written as <host>:<port>. Several instances of the same application make a job.
+  pt: Escreve-se como <host>:<porta>. Várias instâncias da mesma aplicação formam um job.
+whyNot:
+  A group of targets with the same purpose:
+    en: This is a job.
+    pt: Isto é um job.
+source: https://prometheus.io/docs/concepts/jobs_instances/
+reviewedBy: []

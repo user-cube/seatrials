@@ -1,0 +1,12 @@
+topic: tracing-and-spans
+question: A request goes through six services and is slow. Which signal shows where the time goes?
+correct: A trace
+wrong:
+  - A counter
+  - A log level
+  - A histogram
+explanation:
+  en: A trace has the start and the end of each step, so the slow one is easy to see. A histogram shows that requests are slow, but not in which step.
+  pt: Um trace tem o início e o fim de cada passo, por isso o lento vê-se facilmente. Um histograma mostra que os pedidos são lentos, mas não em que passo.
+source: https://opentelemetry.io/docs/concepts/signals/traces/
+reviewedBy: []

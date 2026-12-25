@@ -1,0 +1,16 @@
+topic: exposition-format
+question: In a classic histogram, what does the bucket with le="+Inf" have?
+correct: The number of all the observations
+wrong:
+  - The largest value that was observed
+  - Only the values above the other buckets
+  - The observations that had an error
+explanation:
+  en: "The buckets are cumulative: each one includes the smaller ones. The last one includes everything, so it is equal to _count."
+  pt: "Os buckets são cumulativos: cada um inclui os mais pequenos. O último inclui tudo, por isso é igual a _count."
+whyNot:
+  Only the values above the other buckets:
+    en: Each bucket also counts everything that is in the smaller ones.
+    pt: Cada bucket conta também tudo o que está nos mais pequenos.
+source: https://prometheus.io/docs/concepts/metric_types/
+reviewedBy: []

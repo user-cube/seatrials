@@ -1,0 +1,16 @@
+topic: configuration-and-scraping
+question: A target already has a label called job in its metrics. By default, what does Prometheus do?
+correct: It renames that one to exported_job, and adds its own
+wrong:
+  - It keeps that one, and does not add its own label to it
+  - It refuses all the metrics of this target
+  - It joins the two values in the same label
+explanation:
+  en: "With honor_labels: true, Prometheus keeps the label of the target. This is useful for the Pushgateway and for federation."
+  pt: "Com honor_labels: true, o Prometheus mantém a label do target. É útil para o Pushgateway e para a federação."
+whyNot:
+  It keeps that one, and does not add its own label to it:
+    en: "This happens only with honor_labels: true."
+    pt: "Isto só acontece com honor_labels: true."
+source: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+reviewedBy: []

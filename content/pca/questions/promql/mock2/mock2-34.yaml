@@ -1,0 +1,16 @@
+topic: binary-operators
+question: What does the query a and b return?
+correct: The series of a that have the same labels as a series of b
+wrong:
+  - The sum of the values of a and b that have the same labels
+  - All the series of a, and all the series of b
+  - The series of a that do not have an equal in b
+explanation:
+  en: The values come from a, and b only filters. or returns the series of both sides, and unless returns the ones of a without an equal in b.
+  pt: Os valores vêm de a, e b só filtra. or devolve as séries dos dois lados, e unless devolve as de a sem igual em b.
+whyNot:
+  The series of a that do not have an equal in b:
+    en: This is a unless b.
+    pt: Isto é a unless b.
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

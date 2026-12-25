@@ -1,0 +1,12 @@
+topic: dashboarding
+question: How does Grafana get the data of Prometheus for a graph?
+correct: It sends PromQL queries to the HTTP API of Prometheus
+wrong:
+  - It reads the database files directly from the disk of Prometheus
+  - It scrapes the same targets as Prometheus
+  - It receives each sample when Prometheus stores it
+explanation:
+  en: You add Prometheus as a data source, with its address. Grafana keeps the dashboards, and the data stays in Prometheus.
+  pt: Acrescentas o Prometheus como data source, com o seu endereço. O Grafana guarda os dashboards, e os dados ficam no Prometheus.
+source: https://prometheus.io/docs/visualization/grafana/
+reviewedBy: []

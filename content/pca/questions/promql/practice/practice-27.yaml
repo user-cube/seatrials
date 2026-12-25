@@ -1,0 +1,12 @@
+topic: aggregating-over-time
+question: Which function returns 1 when a series had no samples during a whole period?
+correct: absent_over_time()
+wrong:
+  - count_over_time()
+  - min_over_time()
+  - last_over_time()
+explanation:
+  en: absent looks at one moment, and absent_over_time looks at a range, such as [1h]. count_over_time gives an empty result in this case, not zero.
+  pt: absent olha para um momento, e absent_over_time olha para um intervalo, como [1h]. count_over_time dá um resultado vazio neste caso, não zero.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

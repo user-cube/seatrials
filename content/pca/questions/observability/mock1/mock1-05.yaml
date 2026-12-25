@@ -1,0 +1,16 @@
+topic: tracing-and-spans
+question: What is a span?
+correct: One operation inside a trace, with a start and an end
+wrong:
+  - The time between two scrapes of the same target
+  - The path of a request through all of the services
+  - The period for which the server keeps its data
+explanation:
+  en: A trace is made of spans. Each one is a piece of work, such as a call to a database, and can have a parent span.
+  pt: Um trace é feito de spans. Cada um é uma parte do trabalho, como uma chamada a uma base de dados, e pode ter um span pai.
+whyNot:
+  The path of a request through all of the services:
+    en: This is the trace. The span is one step of it.
+    pt: Isto é o trace. O span é um dos seus passos.
+source: https://opentelemetry.io/docs/concepts/signals/traces/
+reviewedBy: []

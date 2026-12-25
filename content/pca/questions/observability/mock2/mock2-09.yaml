@@ -1,0 +1,12 @@
+topic: service-discovery
+question: With file-based service discovery, what happens when you change the file with the targets?
+correct: Prometheus reads the new list without a restart
+wrong:
+  - Prometheus must be restarted to read the new list
+  - Prometheus deletes the data of the old targets
+  - Prometheus writes the old targets in the file again
+explanation:
+  en: "Prometheus watches the files. This is a simple way to connect it to a system that it does not know: another program only has to write the file."
+  pt: "O Prometheus vigia os ficheiros. É uma forma simples de o ligar a um sistema que não conhece: outro programa só tem de escrever o ficheiro."
+source: https://prometheus.io/docs/guides/file-sd/
+reviewedBy: []

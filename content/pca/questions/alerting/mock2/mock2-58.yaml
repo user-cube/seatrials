@@ -1,0 +1,12 @@
+topic: alerting-basics
+question: Which alert should wake somebody up during the night?
+correct: Users cannot pay for their orders now
+wrong:
+  - A disk will be full in three weeks
+  - One Pod restarted, and is running again
+  - A certificate ends in 25 days
+explanation:
+  en: Wake somebody only for something urgent, that affects users and needs a person. The others can be a ticket for the next day.
+  pt: Acorda alguém só para algo urgente, que afeta os utilizadores e precisa de uma pessoa. Os outros podem ser um ticket para o dia seguinte.
+source: https://sre.google/sre-book/monitoring-distributed-systems/
+reviewedBy: []

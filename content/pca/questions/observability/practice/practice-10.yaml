@@ -1,0 +1,12 @@
+topic: service-discovery
+question: What happens to a label such as __meta_kubernetes_namespace if you do nothing with it?
+correct: It is removed after the relabeling
+wrong:
+  - It is stored in every series of the target
+  - It is sent to the Alertmanager with each alert
+  - It becomes the value of the label job
+explanation:
+  en: The labels that start with __meta_ exist only during the relabeling. To keep one, copy its value to a normal label, such as namespace.
+  pt: As labels que começam por __meta_ só existem durante o relabeling. Para manter uma, copia o seu valor para uma label normal, como namespace.
+source: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: exposition-format
+question: What is OpenMetrics?
+correct: A standard that started from the text format of Prometheus
+wrong:
+  - A database that replaces the local storage of Prometheus
+  - A set of dashboards that come with each installation
+  - A protocol that sends the alerts to other companies
+explanation:
+  en: "It makes the format independent of one tool, and adds some rules, such as # EOF at the end. Prometheus can scrape both."
+  pt: "Torna o formato independente de uma ferramenta, e acrescenta algumas regras, como # EOF no fim. O Prometheus consegue ler ambos."
+source: https://prometheus.io/docs/instrumenting/exposition_formats/
+reviewedBy: []

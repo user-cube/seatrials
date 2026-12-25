@@ -1,0 +1,12 @@
+topic: client-libraries
+question: What does a client library of Prometheus do?
+correct: It defines the metrics of an application and shows them
+wrong:
+  - It lets an application run queries on the server
+  - It sends the alerts of an application to the Alertmanager
+  - It installs the Prometheus server next to the application
+explanation:
+  en: You add it to your code, in the language that you use. It keeps the values and writes the /metrics page when Prometheus asks.
+  pt: Acrescentas a biblioteca ao teu código, na linguagem que usas. Guarda os valores e escreve a página /metrics quando o Prometheus pede.
+source: https://prometheus.io/docs/instrumenting/clientlibs/
+reviewedBy: []

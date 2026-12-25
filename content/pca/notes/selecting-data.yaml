@@ -1,0 +1,33 @@
+summary:
+  en: A selector chooses series by name and labels. With a range, such as [5m], it returns many samples for each one.
+  pt: Um seletor escolhe séries por nome e labels. Com um intervalo, como [5m], devolve muitas amostras de cada uma.
+concepts:
+  - term:
+      en: Matchers
+      pt: Matchers
+    text:
+      en: = equal, != different, =~ matches the expression, !~ does not match it.
+      pt: = igual, != diferente, =~ corresponde à expressão, !~ não corresponde.
+  - term:
+      en: Instant vector
+      pt: Instant vector
+    text:
+      en: One value for each series. It can go in a graph.
+      pt: Um valor por cada série. Pode ir para um gráfico.
+  - term:
+      en: Range vector
+      pt: Range vector
+    text:
+      en: The samples of a period. Functions such as rate need it.
+      pt: As amostras de um período. Funções como rate precisam dele.
+  - term:
+      en: offset
+      pt: offset
+    text:
+      en: node_load1 offset 1h is the value of one hour ago.
+      pt: node_load1 offset 1h é o valor de há uma hora.
+exam:
+  - en: 'A regular expression must match the whole value: =~"api" does not find api-server.'
+    pt: 'Uma expressão regular tem de corresponder ao valor todo: =~"api" não encontra api-server.'
+  - en: Prometheus looks back up to 5 minutes for the last sample.
+    pt: O Prometheus recua até 5 minutos para encontrar a última amostra.

@@ -1,0 +1,12 @@
+topic: alerting-rules
+question: How do you write the name of the instance in the text of an annotation?
+correct: "{{ $labels.instance }}"
+wrong:
+  - ${instance}
+  - "%(instance)s"
+  - << labels.instance >>
+explanation:
+  en: The annotations and the labels of an alert accept templates. $labels has the labels of the alert, and $value has the value of the query.
+  pt: As annotations e as labels de um alerta aceitam templates. $labels tem as labels do alerta, e $value tem o valor da consulta.
+source: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+reviewedBy: []

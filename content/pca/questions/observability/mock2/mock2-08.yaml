@@ -1,0 +1,12 @@
+topic: push-and-pull
+question: What happens to the metrics of a job in the Pushgateway after the job ends?
+correct: They stay there until somebody deletes them
+wrong:
+  - They disappear after the next scrape
+  - They disappear after five minutes
+  - They go back to zero after one hour
+explanation:
+  en: The gateway does not know that the job ended. Prometheus keeps reading the last values, so you must delete the old ones with its API.
+  pt: O gateway não sabe que o job acabou. O Prometheus continua a ler os últimos valores, por isso tens de apagar os antigos com a sua API.
+source: https://prometheus.io/docs/practices/pushing/
+reviewedBy: []

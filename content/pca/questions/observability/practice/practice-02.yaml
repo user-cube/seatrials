@@ -1,0 +1,12 @@
+topic: metrics
+question: The average latency is 100 ms, but some users complain. What should you look at?
+correct: A high percentile, such as the 99th
+wrong:
+  - The average of a longer period of time
+  - The number of requests per second
+  - The smallest latency of the last day
+explanation:
+  en: An average hides the slow requests, because the fast ones are many more. The 99th percentile shows the limit of the slowest 1%.
+  pt: Uma média esconde os pedidos lentos, porque os rápidos são muitos mais. O percentil 99 mostra o limite do 1% mais lento.
+source: https://sre.google/sre-book/monitoring-distributed-systems/
+reviewedBy: []

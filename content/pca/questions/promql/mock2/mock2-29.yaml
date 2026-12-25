@@ -1,0 +1,16 @@
+topic: rates-and-derivatives
+question: Which query warns that a disk will be full in 4 hours, if it continues like in the last hour?
+correct: predict_linear(disk_free_bytes[1h], 4 * 3600) < 0
+wrong:
+  - predict_linear(disk_free_bytes[4h], 3600) < 0
+  - rate(disk_free_bytes[1h]) * 4 < 0
+  - disk_free_bytes offset 4h < 0
+explanation:
+  en: predict_linear draws a line with the samples of the range, and continues it for the number of seconds that you give. Below zero, there is no space left.
+  pt: predict_linear traça uma linha com as amostras do intervalo, e continua-a pelo número de segundos que deres. Abaixo de zero, já não há espaço.
+whyNot:
+  predict_linear(disk_free_bytes[4h], 3600) < 0:
+    en: This one looks at the last 4 hours, and predicts only one hour.
+    pt: Esta olha para as últimas 4 horas, e prevê só uma hora.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

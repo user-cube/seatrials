@@ -1,0 +1,12 @@
+topic: aggregating-over-dimensions
+question: What does max by (region) (temperature) return?
+correct: The highest temperature now in each region
+wrong:
+  - The highest temperature of the day in each region
+  - The region that has the highest temperature now
+  - The highest temperature now, with all its labels
+explanation:
+  en: It compares the series of each region at one moment, and keeps only the label region. To know which series it is, use topk.
+  pt: Compara as séries de cada região num momento, e mantém só a label region. Para saber que série é, usa topk.
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

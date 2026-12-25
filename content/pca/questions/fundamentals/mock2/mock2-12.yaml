@@ -1,0 +1,12 @@
+topic: system-architecture
+question: What does remote write do?
+correct: It sends the samples of Prometheus to another system
+wrong:
+  - It lets a user change the old samples from the web page
+  - It writes the configuration on the other servers
+  - It sends the alerts to an email server
+explanation:
+  en: It is used for long-term storage, or to see the data of many servers in one place. The local database continues to work as before.
+  pt: Usa-se para guardar dados por muito tempo, ou para ver os dados de muitos servidores num só sítio. A base de dados local continua a funcionar como antes.
+source: https://prometheus.io/docs/prometheus/latest/storage/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: sum, avg, max, count and others join several series in fewer ones, at the same moment.
+  pt: sum, avg, max, count e outros juntam várias séries em menos, no mesmo momento.
+concepts:
+  - term:
+      en: by
+      pt: by
+    text:
+      en: "Keeps only these labels: sum by (job) (...)."
+      pt: "Mantém só estas labels: sum by (job) (...)."
+  - term:
+      en: without
+      pt: without
+    text:
+      en: Removes these labels and keeps the rest.
+      pt: Remove estas labels e mantém o resto.
+  - term:
+      en: topk and bottomk
+      pt: topk e bottomk
+    text:
+      en: Return the original series with the largest or smallest values.
+      pt: Devolvem as séries originais com os valores maiores ou menores.
+  - term:
+      en: count
+      pt: count
+    text:
+      en: "The number of series: count by (job) (up == 0)."
+      pt: "O número de séries: count by (job) (up == 0)."
+exam:
+  - en: Without by or without, the result has no labels.
+    pt: Sem by nem without, o resultado não tem labels.
+  - en: sum(up == 0) is always 0. To count the targets that are down, use count.
+    pt: sum(up == 0) é sempre 0. Para contar os targets em baixo, usa count.

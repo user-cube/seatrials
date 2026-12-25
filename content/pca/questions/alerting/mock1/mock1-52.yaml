@@ -1,0 +1,12 @@
+topic: alerting-rules
+question: 'What does "for: 10m" do in an alerting rule?'
+correct: The alert fires only if the condition is true for 10 minutes
+wrong:
+  - The alert stops by itself after 10 minutes
+  - The rule is evaluated once every 10 minutes
+  - The notification is sent again every 10 minutes, until it ends
+explanation:
+  en: Until then the alert is pending. This avoids notifications about problems that end by themselves.
+  pt: Até lá o alerta está pending. Isto evita notificações sobre problemas que acabam sozinhos.
+source: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+reviewedBy: []

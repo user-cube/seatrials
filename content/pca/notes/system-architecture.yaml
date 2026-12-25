@@ -1,0 +1,33 @@
+summary:
+  en: The server scrapes, stores and evaluates rules. The Alertmanager notifies. Grafana shows the graphs.
+  pt: O servidor lê, guarda e avalia regras. O Alertmanager notifica. O Grafana mostra os gráficos.
+concepts:
+  - term:
+      en: TSDB
+      pt: TSDB
+    text:
+      en: The database on the local disk. It keeps 15 days by default.
+      pt: A base de dados no disco local. Guarda 15 dias por omissão.
+  - term:
+      en: WAL
+      pt: WAL
+    text:
+      en: A log of the newest samples on disk, to recover them after a crash.
+      pt: Um registo das amostras mais recentes em disco, para as recuperar depois de uma falha.
+  - term:
+      en: Remote write
+      pt: Remote write
+    text:
+      en: Sends the samples to another system, for example for long-term storage.
+      pt: Envia as amostras para outro sistema, por exemplo para as guardar por muito tempo.
+  - term:
+      en: Job and instance
+      pt: Job e instância
+    text:
+      en: An instance is one endpoint. A job is a group of them with the same purpose.
+      pt: Uma instância é um endpoint. Um job é um grupo delas com o mesmo fim.
+exam:
+  - en: The server decides that an alert is firing. The Alertmanager sends the message.
+    pt: O servidor decide que um alerta está ativo. O Alertmanager envia a mensagem.
+  - en: "Ports: 9090 Prometheus, 9093 Alertmanager, 9100 Node Exporter, 9091 Pushgateway."
+    pt: "Portas: 9090 Prometheus, 9093 Alertmanager, 9100 Node Exporter, 9091 Pushgateway."

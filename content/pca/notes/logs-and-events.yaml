@@ -1,0 +1,27 @@
+summary:
+  en: A log is the record of one event, with its time. It has the details that a metric loses.
+  pt: Um log é o registo de um evento, com a sua hora. Tem os detalhes que uma métrica perde.
+concepts:
+  - term:
+      en: Structured log
+      pt: Log estruturado
+    text:
+      en: Each part has a name, usually in JSON, so a tool can filter by field.
+      pt: Cada parte tem um nome, normalmente em JSON, por isso uma ferramenta pode filtrar por campo.
+  - term:
+      en: Cost
+      pt: Custo
+    text:
+      en: Logs grow with the traffic. Metrics grow with the number of series.
+      pt: Os logs crescem com o tráfego. As métricas crescem com o número de séries.
+  - term:
+      en: Trace ID
+      pt: Trace ID
+    text:
+      en: Write it in the log, to go from a trace to its lines.
+      pt: Escreve-o no log, para ir de um trace às suas linhas.
+exam:
+  - en: Prometheus does not store logs or text. It stores only numbers.
+    pt: O Prometheus não guarda logs nem texto. Guarda só números.
+  - en: To find the message of one failed request, go to the logs.
+    pt: Para encontrar a mensagem de um pedido falhado, vai aos logs.

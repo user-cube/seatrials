@@ -1,0 +1,12 @@
+topic: histograms
+question: What is an advantage of native histograms over classic ones?
+correct: More precision, with one series in place of one for each bucket
+wrong:
+  - Exact percentiles, because every observation is kept on the disk
+  - Less work for the user, who writes only the limits of the buckets
+  - No need of the server, because the application draws the graph
+explanation:
+  en: The buckets are inside the sample, and their limits follow a formula. You do not have to choose them before you know the latency.
+  pt: Os buckets estão dentro da amostra, e os seus limites seguem uma fórmula. Não tens de os escolher antes de conheceres a latência.
+source: https://prometheus.io/docs/specs/native_histograms/
+reviewedBy: []

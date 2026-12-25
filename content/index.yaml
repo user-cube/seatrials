@@ -31,3 +31,7 @@
   title: Istio Certified Associate
   lab: true
   maturity: alpha
+- id: pca
+  name: PCA
+  title: Prometheus Certified Associate
+  maturity: alpha

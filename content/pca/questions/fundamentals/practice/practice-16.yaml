@@ -1,0 +1,12 @@
+topic: configuration-and-scraping
+question: An application has its metrics in /internal/metrics. Which field do you change in the job?
+correct: metrics_path
+wrong:
+  - scheme
+  - job_name
+  - params
+explanation:
+  en: The default is /metrics. scheme chooses between http and https, and params adds values to the address.
+  pt: O valor por omissão é /metrics. scheme escolhe entre http e https, e params acrescenta valores ao endereço.
+source: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+reviewedBy: []

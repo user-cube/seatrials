@@ -1,0 +1,33 @@
+summary:
+  en: The name of the metric and its labels identify a series. Each sample is a value and a time.
+  pt: O nome da métrica e as suas labels identificam uma série. Cada amostra é um valor e uma hora.
+concepts:
+  - term:
+      en: Labels
+      pt: Labels
+    text:
+      en: Change one value, and it is another series.
+      pt: Muda um valor, e é outra série.
+  - term:
+      en: __name__
+      pt: __name__
+    text:
+      en: The name of the metric is also a label.
+      pt: O nome da métrica também é uma label.
+  - term:
+      en: job and instance
+      pt: job e instance
+    text:
+      en: Prometheus adds them to each series that it scrapes.
+      pt: O Prometheus acrescenta-as a cada série que lê.
+  - term:
+      en: Types
+      pt: Tipos
+    text:
+      en: Counter, gauge, histogram and summary.
+      pt: Counter, gauge, histogram e summary.
+exam:
+  - en: "Series multiply: 4 methods x 5 statuses = 20 series for each instance."
+    pt: "As séries multiplicam-se: 4 métodos x 5 status = 20 séries por cada instância."
+  - en: Labels that start with __ are for the internal use of Prometheus.
+    pt: As labels que começam por __ são para uso interno do Prometheus.

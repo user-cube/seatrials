@@ -1,0 +1,12 @@
+topic: system-architecture
+question: If you do not configure it, for how long does Prometheus keep its data?
+correct: 15 days
+wrong:
+  - 24 hours
+  - 90 days
+  - 1 year
+explanation:
+  en: You can change it with --storage.tsdb.retention.time, or set a limit in size with --storage.tsdb.retention.size.
+  pt: Podes mudar com --storage.tsdb.retention.time, ou pôr um limite de tamanho com --storage.tsdb.retention.size.
+source: https://prometheus.io/docs/prometheus/latest/storage/
+reviewedBy: []

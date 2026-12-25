@@ -1,0 +1,12 @@
+topic: logs-and-events
+question: What do you lose when you turn events into a metric?
+correct: The details of each event
+wrong:
+  - The number of events
+  - The time when they increased
+  - The possibility of an alert
+explanation:
+  en: A counter knows that there were 40 errors in a minute, but not which users had them. This is the price of a small and fast number.
+  pt: Um counter sabe que houve 40 erros num minuto, mas não que utilizadores os tiveram. É o preço de um número pequeno e rápido.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

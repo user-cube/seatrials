@@ -1,0 +1,27 @@
+summary:
+  en: The functions with _over_time join the samples of one series in a period. The series stay separate.
+  pt: As funções com _over_time juntam as amostras de uma série num período. As séries continuam separadas.
+concepts:
+  - term:
+      en: avg, min, max, sum, count
+      pt: avg, min, max, sum, count
+    text:
+      en: max_over_time(node_load1[1d]) is the highest value of the day.
+      pt: max_over_time(node_load1[1d]) é o valor mais alto do dia.
+  - term:
+      en: Subquery
+      pt: Subquery
+    text:
+      en: "[1h:1m] evaluates the query over one hour, once per minute."
+      pt: "[1h:1m] avalia a consulta durante uma hora, uma vez por minuto."
+  - term:
+      en: absent_over_time
+      pt: absent_over_time
+    text:
+      en: Returns 1 if there was no sample in the range.
+      pt: Devolve 1 se não houve nenhuma amostra no intervalo.
+exam:
+  - en: avg_over_time(up[1d]) is the part of the day in which the target was up.
+    pt: avg_over_time(up[1d]) é a parte do dia em que o target esteve em cima.
+  - en: max is over series at one moment. max_over_time is over time in one series.
+    pt: max é sobre séries num momento. max_over_time é sobre o tempo numa série.

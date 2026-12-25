@@ -1,0 +1,12 @@
+topic: aggregating-over-time
+question: Which query returns the highest value of each series in the last day?
+correct: max_over_time(node_load1[1d])
+wrong:
+  - max(node_load1[1d])
+  - max(node_load1) offset 1d
+  - topk(1, node_load1)
+explanation:
+  en: The functions with _over_time look at the samples of one series in time. max alone compares different series at the same moment.
+  pt: As funções com _over_time olham para as amostras de uma série no tempo. max sozinho compara séries diferentes no mesmo momento.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: naming-metrics
+question: What is the first word of the name of a metric, such as in prometheus_notifications_total?
+correct: The application that the metric is from
+wrong:
+  - The type of the metric, such as counter
+  - The unit of the metric, such as bytes
+  - The team that has to read the metric
+explanation:
+  en: The prefix shows where the metric is from, and avoids two metrics with the same name. Some, such as process_, are used by all the libraries.
+  pt: O prefixo mostra de onde é a métrica, e evita duas métricas com o mesmo nome. Alguns, como process_, são usados por todas as bibliotecas.
+source: https://prometheus.io/docs/practices/naming/
+reviewedBy: []

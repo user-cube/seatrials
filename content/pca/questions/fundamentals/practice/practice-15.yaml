@@ -1,0 +1,12 @@
+topic: configuration-and-scraping
+question: Which command checks a configuration file before you use it?
+correct: promtool check config prometheus.yml
+wrong:
+  - prometheus --validate prometheus.yml
+  - amtool check-config prometheus.yml
+  - promtool test rules prometheus.yml
+explanation:
+  en: It also checks the rule files that the configuration names. promtool comes with Prometheus, and amtool is the tool of the Alertmanager.
+  pt: Verifica também os ficheiros de regras que a configuração indica. O promtool vem com o Prometheus, e o amtool é a ferramenta do Alertmanager.
+source: https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/
+reviewedBy: []

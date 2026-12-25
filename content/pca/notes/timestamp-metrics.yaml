@@ -1,0 +1,27 @@
+summary:
+  en: Export the time when something happened, in seconds since 1970. The query calculates how long ago it was.
+  pt: Exporta a hora em que algo aconteceu, em segundos desde 1970. A consulta calcula há quanto tempo foi.
+concepts:
+  - term:
+      en: time()
+      pt: time()
+    text:
+      en: The time of the evaluation, in seconds.
+      pt: A hora da avaliação, em segundos.
+  - term:
+      en: Age
+      pt: Idade
+    text:
+      en: time() - backup_last_success_timestamp_seconds
+      pt: time() - backup_last_success_timestamp_seconds
+  - term:
+      en: timestamp(v)
+      pt: timestamp(v)
+    text:
+      en: The time of the sample, and not its value.
+      pt: A hora da amostra, e não o seu valor.
+exam:
+  - en: "Older than one day: ... > 24 * 3600."
+    pt: "Com mais de um dia: ... > 24 * 3600."
+  - en: 'Do not export "seconds since": it stays the same if the program stops.'
+    pt: 'Não exportes "segundos desde": fica igual se o programa parar.'

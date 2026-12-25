@@ -1,0 +1,33 @@
+summary:
+  en: An alerting rule is a query. Each series in its result is an alert.
+  pt: Uma regra de alerta é uma consulta. Cada série no resultado é um alerta.
+concepts:
+  - term:
+      en: for
+      pt: for
+    text:
+      en: How long the condition must be true before the alert fires.
+      pt: Quanto tempo a condição tem de ser verdadeira antes de o alerta ficar ativo.
+  - term:
+      en: States
+      pt: Estados
+    text:
+      en: Inactive, pending and firing.
+      pt: Inactive, pending e firing.
+  - term:
+      en: labels
+      pt: labels
+    text:
+      en: Identify and route the alert, such as severity.
+      pt: Identificam e encaminham o alerta, como severity.
+  - term:
+      en: annotations
+      pt: annotations
+    text:
+      en: "Text for people, with templates: {{ $labels.instance }}, {{ $value }}."
+      pt: "Texto para pessoas, com templates: {{ $labels.instance }}, {{ $value }}."
+exam:
+  - en: up == 0 does not see a job without targets. For that, use absent().
+    pt: up == 0 não vê um job sem targets. Para isso, usa absent().
+  - en: Recording rules are named level:metric:operations, such as job:http_requests:rate5m.
+    pt: As recording rules chamam-se nível:métrica:operações, como job:http_requests:rate5m.

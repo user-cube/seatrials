@@ -1,0 +1,12 @@
+topic: tracing-and-spans
+question: What is an attribute of a span?
+correct: A name and a value with a detail about the operation
+wrong:
+  - A limit for the time that the operation can take
+  - A link from this trace to the dashboard of the service
+  - A copy of the span in another tracing system
+explanation:
+  en: For example, the HTTP method or the name of the database. You can search the traces by these values.
+  pt: Por exemplo, o método HTTP ou o nome da base de dados. Podes procurar os traces por estes valores.
+source: https://opentelemetry.io/docs/concepts/signals/traces/
+reviewedBy: []
