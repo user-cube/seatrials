@@ -4,12 +4,12 @@
   import CodeBlock from '../components/CodeBlock.svelte';
   import { LAB } from '../config';
   import { app } from '../lib/app.svelte';
-  import { openLab, SETS, TOOLS, WORKERS, type Tool } from '../lib/openlab';
+  import { openLab, SETS, TOOLS, VERSIONS, WORKERS, type Tool } from '../lib/openlab';
 
-  let masters = $state(1), workers = $state(1), empty = $state(false), set = $state(''), own = $state<Tool[]>([]);
+  let masters = $state(1), workers = $state(1), empty = $state(false), version = $state(VERSIONS[0]), set = $state(''), own = $state<Tool[]>([]);
   const OWN = 'own', all = Object.keys(TOOLS) as Tool[], choices = ['', ...Object.keys(SETS), OWN];
   const tools = $derived(set === OWN ? all.filter(id => own.includes(id)) : (SETS[set] ?? []));
-  const lab = $derived(openLab(masters, workers, empty, set === OWN ? tools.join() : set));
+  const lab = $derived(openLab(masters, workers, empty, set === OWN ? tools.join() : set, version));
   /** The own choice starts with the tools that were on screen. */
   function choose(id: string) { if (id === OWN && set !== OWN) own = [...tools]; set = id; }
   const toggle = (id: Tool) => { own = own.includes(id) ? own.filter(x => x !== id) : [...own, id]; };
@@ -28,6 +28,7 @@
           <button aria-label={app.t.olless} disabled={!workers} onclick={() => workers--}>−</button><output>{workers}</output><button aria-label={app.t.olmore} disabled={workers === WORKERS} onclick={() => workers++}>+</button>
         </div></div>
         <div><h2 id="l-c">{app.t.olcluster}</h2><div class="seg" role="group" aria-labelledby="l-c"><button aria-pressed={!empty} onclick={() => (empty = false)}>{app.t.olready}</button><button aria-pressed={empty} onclick={() => (empty = true)}>{app.t.olempty}</button></div></div>
+        <div><h2 id="l-v">{app.t.olversion}</h2><div class="seg" role="group" aria-labelledby="l-v">{#each VERSIONS as v (v)}<button aria-pressed={!empty && version === v} disabled={empty} onclick={() => (version = v)}>{v}</button>{/each}</div></div>
         <div><h2 id="l-t">{app.t.oltools}</h2><div class="seg" role="group" aria-labelledby="l-t">{#each choices as id (id)}<button aria-pressed={!empty && set === id} disabled={empty} onclick={() => choose(id)}>{id === OWN ? app.t.olown : id ? id.toUpperCase() : app.t.olnone}</button>{/each}</div></div>
       </div>
       <div class="dock" lang="en">
