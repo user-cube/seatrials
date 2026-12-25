@@ -49,7 +49,7 @@ seatrials cka --exam             # a mock exam, against the clock
 
 ### Open labs
 
-The tool also makes machines without a task. Choose the number of masters and workers, a cluster or empty machines, and the tools, and [the Open labs page](https://seatrials.ruicoelho.dev/labs) gives you the command.
+The tool also makes machines without a task. Choose the number of masters and workers, a cluster or empty machines, the version of Kubernetes and the tools, and [the Open labs page](https://seatrials.ruicoelho.dev/labs) gives you the command.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/labs-dark.png">
@@ -58,6 +58,12 @@ The tool also makes machines without a task. Choose the number of masters and wo
 
 ```sh
 seatrials open --masters 3 --workers 2 --tools cks
+```
+
+Start with an older version to practice an upgrade:
+
+```sh
+seatrials open --kubernetes 1.36
 ```
 
 Keep a copy before something risky, and go back to it with `--restore`:

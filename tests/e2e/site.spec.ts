@@ -461,6 +461,9 @@ test('the open labs page draws the machines and gives their command', async ({ p
   await page.getByRole('button', { name: 'CKS', exact: true }).click();
   await expect(command).toHaveText('seatrials open --masters 3 --workers 2 --tools cks');
   await expect(page.locator('.has li')).toHaveText(['Falco', 'gVisor', 'kube-bench', 'Trivy', 'bom']);
+  await page.getByRole('button', { name: '1.36', exact: true }).click();
+  await expect(command).toHaveText('seatrials open --masters 3 --workers 2 --kubernetes 1.36 --tools cks');
+  await page.getByRole('button', { name: '1.37', exact: true }).click();
   // The own choice starts with the tools of the exam.
   await page.getByRole('button', { name: 'My own' }).click();
   await expect(page.locator('.has [aria-pressed=true]')).toHaveCount(5);

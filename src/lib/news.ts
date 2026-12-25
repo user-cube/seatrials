@@ -6,6 +6,9 @@ export interface NewsEntry { date: string; exam?: string; page: Page; text: Reco
 // The newest first. Only what matters to people who study here, in one sentence: every other change is in the releases on GitHub.
 export const NEWS: NewsEntry[] = [
   { date: '2026-12-25', page: 'labs', text: {
+    en: ['Choose the version of Kubernetes', 'Start an open lab with Kubernetes 1.36 or 1.35, and practice the upgrade to the next version.'],
+    pt: ['Escolhe a versão do Kubernetes', 'Começa um lab livre com o Kubernetes 1.36 ou 1.35, e treina a atualização para a versão seguinte.'] } },
+  { date: '2026-12-25', page: 'labs', text: {
     en: ['Go back in your open lab', 'Keep a copy of your cluster before an upgrade or an etcd restore, and go back to it as many times as you want.'],
     pt: ['Volta atrás no teu lab livre', 'Guarda uma cópia do cluster antes de um upgrade ou de um restauro do etcd, e volta a ela as vezes que quiseres.'] } },
   { date: '2026-12-25', page: 'labs', text: {
