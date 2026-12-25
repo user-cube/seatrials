@@ -60,6 +60,12 @@ The tool also makes machines without a task. Choose the number of masters and wo
 seatrials open --masters 3 --workers 2 --tools cks
 ```
 
+Keep a copy before something risky, and go back to it with `--restore`:
+
+```sh
+seatrials open --save before-upgrade
+```
+
 The tool has its own repository, with other ways to install it: [seatrials-lab](https://github.com/user-cube/seatrials-lab).
 
 ## Features
