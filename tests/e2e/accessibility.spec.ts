@@ -1,5 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { existsSync, readFileSync } from 'node:fs';
+import { parse } from 'yaml';
 
 // Contrast, names for screen readers, headings, form labels and more, by the WCAG 2.2 AA rules that a program can check.
 async function check(page: Page) {
@@ -9,11 +11,16 @@ async function check(page: Page) {
   expect(violations.map(v => ({ rule: v.id, help: v.help, where: v.nodes.slice(0, 4).map(n => `${n.target.join(' ')} ${n.any[0]?.message ?? ''}`) }))).toEqual([]);
 }
 
+// The pages of each exam, from the list of the site, so a new exam is checked without a change here.
+const exams = (parse(readFileSync('content/index.yaml', 'utf8')) as { id: string }[]).map(({ id }) => id);
+const parts = (id: string) => ['', ...(existsSync(`content/${id}/lab.json`) ? ['-tasks'] : ['-mocks', '-topics']), '-notes', '-reference', '-exam'];
+const groups: Record<string, string[]> = { site: ['', 'kubestronaut', 'map', 'labs', 'news', 'about', '404.html'], ...Object.fromEntries(exams.map(id => [id, parts(id).map(part => id + part)])) };
+
 for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme });
 
-  test('pages', async ({ page }) => {
-    for (const address of ['', 'kubestronaut', 'map', 'labs', 'news', 'about', 'kcna', 'kcna-mocks', 'kcna-topics', 'kcna-notes', 'kcna-reference', 'kcna-exam', 'kcsa', 'kcsa-topics', 'kcsa-notes', 'kcsa-reference', 'kcsa-exam', 'cka', 'cka-tasks', 'cka-notes', 'cka-reference', 'cka-exam', 'ckad', 'ckad-tasks', 'ckad-notes', 'ckad-reference', 'ckad-exam', 'cks', 'cks-notes', 'cks-exam', 'ckne', 'ckne-notes', 'ckne-exam', '404.html']) {
+  for (const [name, pages] of Object.entries(groups)) test(`pages: ${name}`, async ({ page }) => {
+    for (const address of pages) {
       await page.goto('/' + address);
       await expect(page.locator('h1:visible')).toBeVisible();
       await check(page);
