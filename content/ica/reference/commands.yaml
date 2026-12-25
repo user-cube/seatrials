@@ -1,0 +1,116 @@
+sources:
+  - - istioctl
+    - https://istio.io/latest/docs/reference/commands/istioctl/
+  - - Debugging Envoy and Istiod
+    - https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  - - Troubleshoot connectivity issues with ztunnel
+    - https://istio.io/latest/docs/ambient/usage/troubleshoot-ztunnel/
+items:
+  - title:
+      en: Install and upgrade
+      pt: Instalar e atualizar
+    items:
+      - run: istioctl x precheck
+        text:
+          en: Looks for problems before you install or upgrade
+          pt: Procura problemas antes de instalares ou atualizares
+      - run: istioctl install -f <file> -y
+        text:
+          en: Installs, or changes what is different
+          pt: Instala, ou muda o que é diferente
+      - run: istioctl install --set profile=ambient -y
+        text:
+          en: Installs the ambient mode
+          pt: Instala o modo ambient
+      - run: istioctl version
+        text:
+          en: The versions of istioctl, istiod and the proxies
+          pt: As versões do istioctl, do istiod e dos proxies
+      - run: istioctl uninstall --revision <revision>
+        text:
+          en: Removes one control plane
+          pt: Remove um control plane
+  - title:
+      en: Put Pods in the mesh
+      pt: Pôr Pods na mesh
+    items:
+      - run: kubectl label namespace shop istio-injection=enabled
+        text:
+          en: Sidecar mode, for new Pods
+          pt: Modo sidecar, para Pods novos
+      - run: kubectl label namespace shop istio.io/rev=1-31-6
+        text:
+          en: Sidecar mode, with one revision
+          pt: Modo sidecar, com uma revisão
+      - run: kubectl label namespace shop istio.io/dataplane-mode=ambient
+        text:
+          en: Ambient mode, with no restart
+          pt: Modo ambient, sem reiniciar
+      - run: kubectl rollout restart deployment -n shop
+        text:
+          en: Makes the Pods again, with the new proxy
+          pt: Volta a criar os Pods, com o proxy novo
+  - title:
+      en: Find mistakes
+      pt: Encontrar erros
+    items:
+      - run: istioctl analyze -A
+        text:
+          en: Mistakes in the objects of all the namespaces
+          pt: Erros nos objetos de todos os namespaces
+      - run: istioctl x describe pod <pod> -n shop
+        text:
+          en: The rules and the protocols of a Pod
+          pt: As regras e os protocolos de um Pod
+      - run: istioctl x authz check <pod> -n shop
+        text:
+          en: The authorization rules that a proxy has
+          pt: As regras de autorização que um proxy tem
+      - run: istioctl proxy-status
+        text:
+          en: The proxies connected to istiod
+          pt: Os proxies ligados ao istiod
+  - title:
+      en: Ask a proxy
+      pt: Perguntar a um proxy
+    items:
+      - run: istioctl proxy-config listeners deploy/web -n shop
+        text:
+          en: The ports that it opens
+          pt: As portas que abre
+      - run: istioctl proxy-config routes deploy/web -n shop
+        text:
+          en: Where each host and path goes
+          pt: Para onde vai cada host e caminho
+      - run: istioctl proxy-config clusters deploy/web -n shop
+        text:
+          en: The services and the subsets that it knows
+          pt: Os serviços e os subsets que conhece
+      - run: istioctl proxy-config endpoints deploy/web -n shop
+        text:
+          en: The Pods of each service, and which ones are out
+          pt: Os Pods de cada serviço, e quais estão fora
+      - run: istioctl proxy-config secret deploy/web -n shop
+        text:
+          en: Its certificates, and when they end
+          pt: Os seus certificados, e quando acabam
+  - title:
+      en: Logs
+      pt: Logs
+    items:
+      - run: kubectl logs deploy/web -c istio-proxy -n shop
+        text:
+          en: The access log of a proxy
+          pt: O access log de um proxy
+      - run: istioctl proxy-config log deploy/web -n shop --level rbac:debug
+        text:
+          en: More detail in one proxy
+          pt: Mais detalhe num proxy
+      - run: kubectl logs deploy/istiod -n istio-system
+        text:
+          en: The log of the control plane
+          pt: O log do control plane
+      - run: istioctl ztunnel-config workloads
+        text:
+          en: What ambient knows of each Pod
+          pt: O que o ambient sabe de cada Pod

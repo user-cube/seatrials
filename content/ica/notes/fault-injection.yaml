@@ -1,0 +1,33 @@
+summary:
+  en: The proxy makes the fault, so you test the clients without changing the service.
+  pt: É o proxy que cria a falha, por isso testas os clientes sem mudar o serviço.
+concepts:
+  - term:
+      en: delay
+      pt: delay
+    text:
+      en: fixedDelay is how long the request waits.
+      pt: fixedDelay é quanto tempo o pedido espera.
+  - term:
+      en: abort
+      pt: abort
+    text:
+      en: httpStatus is the error that the client gets. The request never reaches the service.
+      pt: httpStatus é o erro que o cliente recebe. O pedido nunca chega ao serviço.
+  - term:
+      en: percentage
+      pt: percentage
+    text:
+      en: The part of the requests with the fault, in value.
+      pt: A parte dos pedidos com a falha, em value.
+  - term:
+      en: For a few users
+      pt: Para poucos utilizadores
+    text:
+      en: Put the fault in a rule with match, such as a header. The others do not feel it.
+      pt: Põe a falha numa regra com match, como um header. Os outros não a sentem.
+exam:
+  - en: The rule with the fault goes before the general one, and still needs its route.
+    pt: A regra com a falha vai antes da geral, e continua a precisar de route.
+  - en: The timeout and the retries of the same rule do not work with a fault.
+    pt: O timeout e as repetições da mesma regra não funcionam com uma falha.

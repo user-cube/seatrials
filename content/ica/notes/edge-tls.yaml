@@ -1,0 +1,35 @@
+summary:
+  en: At the entrance, the Gateway opens the TLS with a certificate from a Secret. At the exit, a DestinationRule can start it.
+  pt: À entrada, o Gateway abre o TLS com um certificado de um Secret. À saída, uma DestinationRule pode iniciá-lo.
+concepts:
+  - term:
+      en: SIMPLE
+      pt: SIMPLE
+    text:
+      en: "Normal HTTPS, with credentialName: the name of the Secret."
+      pt: "HTTPS normal, com credentialName: o nome do Secret."
+  - term:
+      en: MUTUAL
+      pt: MUTUAL
+    text:
+      en: Also asks for the certificate of the client. The Secret needs the CA too.
+      pt: Também pede o certificado do cliente. O Secret precisa também da CA.
+  - term:
+      en: PASSTHROUGH
+      pt: PASSTHROUGH
+    text:
+      en: The application opens the TLS. The VirtualService uses tls and sniHosts.
+      pt: É a aplicação que abre o TLS. O VirtualService usa tls e sniHosts.
+  - term:
+      en: TLS origination
+      pt: TLS origination
+    text:
+      en: "The application sends HTTP, and the proxy sends HTTPS to the outside: tls mode SIMPLE in a DestinationRule."
+      pt: "A aplicação envia HTTP, e o proxy envia HTTPS para fora: tls mode SIMPLE numa DestinationRule."
+exam:
+  - en: The Secret must be in the namespace of the gateway Pods, usually istio-system.
+    pt: O Secret tem de estar no namespace dos Pods do gateway, normalmente istio-system.
+  - en: "httpsRedirect: true in the HTTP server answers with a 301."
+    pt: "httpsRedirect: true no servidor HTTP responde com um 301."
+  - en: Test with curl --resolve <host>:443:<ip> --cacert <file> https://<host>.
+    pt: Testa com curl --resolve <host>:443:<ip> --cacert <ficheiro> https://<host>.

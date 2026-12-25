@@ -1,0 +1,33 @@
+summary:
+  en: "Ask three questions: is there a proxy, does it have the last configuration, and what does it do with the request?"
+  pt: "Faz três perguntas: há proxy, tem a última configuração, e o que faz com o pedido?"
+concepts:
+  - term:
+      en: istioctl proxy-status
+      pt: istioctl proxy-status
+    text:
+      en: Lists the proxies connected to istiod. One that is missing is not connected.
+      pt: Lista os proxies ligados ao istiod. Um que falte não está ligado.
+  - term:
+      en: istioctl proxy-config
+      pt: istioctl proxy-config
+    text:
+      en: "What the proxy has, in the order of a request: listeners, routes, clusters, endpoints."
+      pt: "O que o proxy tem, pela ordem de um pedido: listeners, routes, clusters, endpoints."
+  - term:
+      en: Access log
+      pt: Access log
+    text:
+      en: kubectl logs <pod> -c istio-proxy. Turn it on with meshConfig.accessLogFile or a Telemetry.
+      pt: kubectl logs <pod> -c istio-proxy. Liga-o com meshConfig.accessLogFile ou um Telemetry.
+  - term:
+      en: Sidecar
+      pt: Sidecar
+    text:
+      en: This object limits what a proxy knows. A service that it does not list is unknown.
+      pt: Este objeto limita o que um proxy conhece. Um serviço que não esteja na lista é desconhecido.
+exam:
+  - en: "Response flags: NR no route, UH no healthy Pod, UF the connection failed, UO too many requests."
+    pt: "Response flags: NR sem rota, UH nenhum Pod saudável, UF a ligação falhou, UO demasiados pedidos."
+  - en: For ambient, use istioctl ztunnel-config workloads, and the log of the ztunnel on the node.
+    pt: Para o ambient, usa istioctl ztunnel-config workloads, e o log do ztunnel no nó.

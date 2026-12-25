@@ -1,0 +1,33 @@
+summary:
+  en: In the sidecar mode, each Pod has its own proxy. In the ambient mode, one proxy on each node takes the traffic of all the Pods.
+  pt: No modo sidecar, cada Pod tem o seu proxy. No modo ambient, um proxy em cada nó trata do tráfego de todos os Pods.
+concepts:
+  - term:
+      en: Sidecar
+      pt: Sidecar
+    text:
+      en: The label istio-injection=enabled on the namespace. Only new Pods get the proxy, so restart the others.
+      pt: A label istio-injection=enabled no namespace. Só os Pods novos recebem o proxy, por isso reinicia os outros.
+  - term:
+      en: Ambient
+      pt: Ambient
+    text:
+      en: The label istio.io/dataplane-mode=ambient on the namespace. The Pods do not restart.
+      pt: A label istio.io/dataplane-mode=ambient no namespace. Os Pods não reiniciam.
+  - term:
+      en: ztunnel
+      pt: ztunnel
+    text:
+      en: Runs on each node. It gives mutual TLS and rules by identity and port, but does not read HTTP.
+      pt: Corre em cada nó. Dá mutual TLS e regras por identidade e porta, mas não lê HTTP.
+  - term:
+      en: Waypoint
+      pt: Waypoint
+    text:
+      en: "A proxy for HTTP rules in the ambient mode: routes, methods, paths."
+      pt: "Um proxy para regras de HTTP no modo ambient: rotas, métodos, caminhos."
+exam:
+  - en: 'One Pod can stay out of the sidecar mode, with the label sidecar.istio.io/inject: "false" in its template.'
+    pt: 'Um Pod pode ficar fora do modo sidecar, com a label sidecar.istio.io/inject: "false" no template.'
+  - en: "Create a waypoint and use it: istioctl waypoint apply -n <namespace> --enroll-namespace. It needs the Gateway API."
+    pt: "Cria um waypoint e usa-o: istioctl waypoint apply -n <namespace> --enroll-namespace. Precisa da Gateway API."

@@ -4,11 +4,11 @@
 [![Release](https://img.shields.io/github/v/release/user-cube/seatrials)](https://github.com/user-cube/seatrials/releases)
 [![License: MIT](https://img.shields.io/github/license/user-cube/seatrials)](LICENSE)
 
-Free, open source practice for the six Kubernetes certifications of the CNCF, the ones that make you a [Kubestronaut](https://seatrials.ruicoelho.dev/kubestronaut). No account, no cookies, and it works offline.
+Free, open source practice for the six Kubernetes certifications of the CNCF, the ones that make you a [Kubestronaut](https://seatrials.ruicoelho.dev/kubestronaut), and for the first exam of the Golden Kubestronaut. No account, no cookies, and it works offline.
 
 **[Open the site: seatrials.ruicoelho.dev](https://seatrials.ruicoelho.dev)**
 
-<a href="https://seatrials.ruicoelho.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png"><img src="docs/images/home-light.png" alt="The first page of the site, with a card for each exam: KCNA, KCSA, CKA, CKAD, CKS and CKNE"></picture></a>
+<a href="https://seatrials.ruicoelho.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png"><img src="docs/images/home-light.png" alt="The first page of the site, with a card for each exam: KCNA, KCSA, CKA, CKAD, CKS, CKNE and ICA"></picture></a>
 
 ## Exams
 
@@ -20,6 +20,7 @@ Free, open source practice for the six Kubernetes certifications of the CNCF, th
 | <a href="https://seatrials.ruicoelho.dev/ckad"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-ckad-dark.png"><img src="docs/images/exam-ckad-light.png" width="400" alt="The CKAD page, with a cargo ship that fills up as you practise"></picture></a> | **[CKAD](https://seatrials.ruicoelho.dev/ckad)**<br>Certified Kubernetes Application Developer<br><br>**Alpha** | 30 hands-on tasks<br>Mock exams on your computer<br>Notes and quick reference |
 | <a href="https://seatrials.ruicoelho.dev/cks"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-cks-dark.png"><img src="docs/images/exam-cks-light.png" width="400" alt="The CKS page, with a cargo ship that fills up as you practise"></picture></a> | **[CKS](https://seatrials.ruicoelho.dev/cks)**<br>Certified Kubernetes Security Specialist<br><br>**Alpha** | 29 hands-on tasks<br>Mock exams on your computer<br>Notes and quick reference |
 | <a href="https://seatrials.ruicoelho.dev/ckne"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-ckne-dark.png"><img src="docs/images/exam-ckne-light.png" width="400" alt="The CKNE page, with a cargo ship that fills up as you practise"></picture></a> | **[CKNE](https://seatrials.ruicoelho.dev/ckne)**<br>Certified Kubernetes Network Engineer<br><br>**Alpha** | 22 hands-on tasks<br>Mock exams on your computer<br>Notes and quick reference |
+| <a href="https://seatrials.ruicoelho.dev/ica"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-ica-dark.png"><img src="docs/images/exam-ica-light.png" width="400" alt="The ICA page, with a cargo ship that fills up as you practise"></picture></a> | **[ICA](https://seatrials.ruicoelho.dev/ica)**<br>Istio Certified Associate<br><br>**Alpha** | 20 hands-on tasks<br>Mock exams on your computer<br>Notes and quick reference |
 
 Each exam follows the domains and weights of its official curriculum, with links to the official pages of each topic and the rules of the exam.
 
@@ -36,7 +37,7 @@ I built it to test myself while I study for Kubestronaut. It helped me pass the 
 
 ## Hands-on exams
 
-The CKA, CKAD, CKS and CKNE are all on the command line, so they have tasks in place of questions. The site shows them, and the `seatrials` tool prepares each problem in virtual machines on your computer (macOS or Linux) and checks your result.
+The CKA, CKAD, CKS, CKNE and ICA are all on the command line, so they have tasks in place of questions. The site shows them, and the `seatrials` tool prepares each problem in virtual machines on your computer (macOS or Linux) and checks your result.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/cka-dark.png">

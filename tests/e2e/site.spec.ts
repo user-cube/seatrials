@@ -406,7 +406,7 @@ test.describe('an exam that is coming soon', () => {
     await expect(card).toContainText('Coming soon');
     await expect(card.locator('a')).toHaveCount(0);
     await expect(page.locator('h2.group')).toHaveText(['Kubestronaut', 'Golden Kubestronaut']);
-    await expect(page.locator('a.examcard')).toHaveCount(6);
+    await expect(page.locator('a.examcard')).toHaveCount(7);
     await page.goto('/later');
     await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
   });
@@ -635,7 +635,7 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await expect(page.locator('a.examcard[href$=cka]')).toContainText('2 tasks solved');
 });
 
-for (const [id, name, stage, topics, domains, pass] of [['ckad', 'CKAD', 'Alpha', 23, 5, '66%'], ['cks', 'CKS', 'Alpha', 26, 6, '67%'], ['ckne', 'CKNE', 'Alpha', 22, 5, '67%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
+for (const [id, name, stage, topics, domains, pass] of [['ckad', 'CKAD', 'Alpha', 23, 5, '66%'], ['cks', 'CKS', 'Alpha', 26, 6, '67%'], ['ckne', 'CKNE', 'Alpha', 22, 5, '67%'], ['ica', 'ICA', 'Alpha', 19, 4, '68%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
   await page.goto('/' + id);
   await expect(page.locator('#switch .maturity')).toHaveText(stage);
   await openPage(page, 'exam');
@@ -685,15 +685,15 @@ test('a hands-on exam at an early stage has its topics, and says what is still t
 });
 
 test('an exam with tasks and no notes yet says so, and opens its tasks', async ({ page }) => {
-  test.skip(Object.keys(JSON.parse(readFileSync('public/exams/ckne/notes.json', 'utf8'))).length > 0, 'every hands-on exam has notes');
-  await page.goto('/ckne');
+  test.skip(Object.keys(JSON.parse(readFileSync('public/exams/ica/notes.json', 'utf8'))).length > 0, 'every hands-on exam has notes');
+  await page.goto('/ica');
   await expect(page.locator('#maturitynote')).toContainText('hands-on tasks. Notes and the quick reference are still to come');
   await expect(page.locator('#nav-main a')).toHaveText(['Home', 'Tasks', 'Exam']);
   await openPage(page, 'tasks');
-  const tasks = JSON.parse(readFileSync('public/exams/ckne/lab.json', 'utf8')).tasks.length;
+  const tasks = JSON.parse(readFileSync('public/exams/ica/lab.json', 'utf8')).tasks.length;
   await expect(page.locator('#picker button')).toHaveCount(tasks + 1); // and how to start
-  await page.locator('#picker [data-t=network-policy]').click();
-  await expect(page.locator('#shown .domain')).toHaveText('Network Security and Policy');
+  await page.locator('#picker [data-t=mesh-mtls]').click();
+  await expect(page.locator('#shown .domain')).toHaveText('Securing Workloads');
 });
 
 test('the CKAD has the tasks that it shares with the CKA, in its own domains', async ({ page }) => {

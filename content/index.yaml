@@ -26,3 +26,8 @@
   title: Certified Kubernetes Network Engineer
   lab: true
   maturity: alpha
+- id: ica
+  name: ICA
+  title: Istio Certified Associate
+  lab: true
+  maturity: alpha

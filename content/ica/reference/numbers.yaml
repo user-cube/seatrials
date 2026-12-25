@@ -1,0 +1,50 @@
+sources:
+  - - Application Requirements
+    - https://istio.io/latest/docs/ops/deployment/application-requirements/
+  - - "Destination Rule: OutlierDetection"
+    - https://istio.io/latest/docs/reference/config/networking/destination-rule/#OutlierDetection
+  - - Canary Upgrades
+    - https://istio.io/latest/docs/setup/upgrade/canary/
+  - - In-place Upgrades
+    - https://istio.io/latest/docs/setup/upgrade/in-place/
+items:
+  - value: 15001, 15006
+    text:
+      en: "the sidecar: traffic that leaves, and that enters"
+      pt: "o sidecar: tráfego que sai, e que entra"
+  - value: "15008"
+    text:
+      en: HBONE, the tunnel of the ambient mode
+      pt: HBONE, o túnel do modo ambient
+  - value: "15012"
+    text:
+      en: "istiod: configuration and certificates"
+      pt: "istiod: configuração e certificados"
+  - value: "15017"
+    text:
+      en: "istiod: webhooks, behind the port 443 of the Service"
+      pt: "istiod: webhooks, atrás da porta 443 do Service"
+  - value: "15021"
+    text:
+      en: health check of the proxies
+      pt: health check dos proxies
+  - value: "15000"
+    text:
+      en: admin page of Envoy, only inside the Pod
+      pt: página de administração do Envoy, só dentro do Pod
+  - value: "1337"
+    text:
+      en: the user of the sidecar. Do not use it in your application
+      pt: o utilizador do sidecar. Não o uses na tua aplicação
+  - value: 5, 10 s, 30 s
+    text:
+      en: "outlierDetection by default: errors in a row, interval, time out"
+      pt: "outlierDetection por omissão: erros seguidos, intervalo, tempo fora"
+  - value: 10%
+    text:
+      en: of the Pods can be out, by default
+      pt: dos Pods podem estar fora, por omissão
+  - value: 2 / 1
+    text:
+      en: minor versions that a canary upgrade can jump / an upgrade in place
+      pt: versões minor que um upgrade canary pode saltar / um upgrade no lugar

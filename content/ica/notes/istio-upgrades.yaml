@@ -1,0 +1,35 @@
+summary:
+  en: A canary upgrade runs two control planes, and moves the namespaces one by one. An upgrade in place changes everything at the same time.
+  pt: Um upgrade canary corre dois control planes, e muda os namespaces um a um. Um upgrade no lugar muda tudo ao mesmo tempo.
+concepts:
+  - term:
+      en: Revision
+      pt: Revisão
+    text:
+      en: "The name of a control plane: istioctl install --revision=1-31-6. It can not have dots."
+      pt: "O nome de um control plane: istioctl install --revision=1-31-6. Não pode ter pontos."
+  - term:
+      en: Move a namespace
+      pt: Mudar um namespace
+    text:
+      en: Change the label istio.io/rev, and restart the Pods. To go back, do the same with the old revision.
+      pt: Muda a label istio.io/rev, e reinicia os Pods. Para voltar atrás, faz o mesmo com a revisão antiga.
+  - term:
+      en: Tag
+      pt: Tag
+    text:
+      en: A fixed name, such as prod, that points to a revision. The namespaces keep the label istio.io/rev=prod.
+      pt: Um nome fixo, como prod, que aponta para uma revisão. Os namespaces mantêm a label istio.io/rev=prod.
+  - term:
+      en: In place
+      pt: No lugar
+    text:
+      en: istioctl upgrade, and then restart the Pods. One minor version at a time.
+      pt: istioctl upgrade, e depois reinicia os Pods. Uma versão minor de cada vez.
+exam:
+  - en: "istio-injection wins over istio.io/rev. Remove it first: kubectl label namespace <ns> istio-injection-."
+    pt: "istio-injection ganha a istio.io/rev. Tira-a primeiro: kubectl label namespace <ns> istio-injection-."
+  - en: Check the version of each proxy with istioctl proxy-status --revision <revision>.
+    pt: Confirma a versão de cada proxy com istioctl proxy-status --revision <revisão>.
+  - en: At the end, istioctl uninstall --revision <old> removes the old control plane.
+    pt: No fim, istioctl uninstall --revision <antiga> remove o control plane antigo.

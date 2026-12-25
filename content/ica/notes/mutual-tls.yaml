@@ -1,0 +1,33 @@
+summary:
+  en: Between Pods of the mesh, mutual TLS is automatic. PeerAuthentication decides if a Pod still accepts traffic without it.
+  pt: Entre Pods da mesh, o mutual TLS é automático. O PeerAuthentication decide se um Pod ainda aceita tráfego sem ele.
+concepts:
+  - term:
+      en: PERMISSIVE
+      pt: PERMISSIVE
+    text:
+      en: Accepts both. It is the default, and helps while you move applications to the mesh.
+      pt: Aceita os dois. É o valor por omissão, e ajuda enquanto passas aplicações para a mesh.
+  - term:
+      en: STRICT
+      pt: STRICT
+    text:
+      en: Accepts only mutual TLS.
+      pt: Só aceita mutual TLS.
+  - term:
+      en: Where
+      pt: Onde
+    text:
+      en: In istio-system, the whole mesh. In a namespace, only there. With selector, some Pods. The most specific wins.
+      pt: Em istio-system, a mesh toda. Num namespace, só lá. Com selector, alguns Pods. Ganha o mais específico.
+  - term:
+      en: portLevelMtls
+      pt: portLevelMtls
+    text:
+      en: Another mode for one port. It needs a selector.
+      pt: Outro modo para uma porta. Precisa de um selector.
+exam:
+  - en: Before STRICT, make sure that every client has a proxy.
+    pt: Antes de STRICT, garante que todos os clientes têm proxy.
+  - en: PeerAuthentication is what the server accepts. The tls of a DestinationRule is what the client sends.
+    pt: PeerAuthentication é o que o servidor aceita. O tls de uma DestinationRule é o que o cliente envia.

@@ -1,0 +1,33 @@
+summary:
+  en: Timeouts and retries are about one request, in the VirtualService. Limits and bad Pods are about the service, in the DestinationRule.
+  pt: Os timeouts e as repetições são sobre um pedido, no VirtualService. Os limites e os Pods maus são sobre o serviço, na DestinationRule.
+concepts:
+  - term:
+      en: timeout
+      pt: timeout
+    text:
+      en: For the whole request, with the retries inside. There is none by default. The client gets a 504.
+      pt: Para o pedido todo, com as repetições incluídas. Por omissão não há. O cliente recebe um 504.
+  - term:
+      en: retries
+      pt: retries
+    text:
+      en: attempts, perTryTimeout and retryOn. For a 500, retryOn needs 5xx.
+      pt: attempts, perTryTimeout e retryOn. Para um 500, o retryOn precisa de 5xx.
+  - term:
+      en: connectionPool
+      pt: connectionPool
+    text:
+      en: Limits, such as maxConnections and http1MaxPendingRequests. What is too much gets a 503.
+      pt: Limites, como maxConnections e http1MaxPendingRequests. O que passa do limite recebe um 503.
+  - term:
+      en: outlierDetection
+      pt: outlierDetection
+    text:
+      en: "Takes out a Pod after some errors in a row: consecutive5xxErrors, interval, baseEjectionTime."
+      pt: "Tira um Pod depois de alguns erros seguidos: consecutive5xxErrors, interval, baseEjectionTime."
+exam:
+  - en: Failover to another region or zone needs outlierDetection too. Without it, Istio does not know that the Pods fail.
+    pt: O failover para outra região ou zona também precisa de outlierDetection. Sem ele, o Istio não sabe que os Pods falham.
+  - en: Each proxy counts by itself. The limits are for each client, not for the whole service.
+    pt: Cada proxy conta sozinho. Os limites são por cliente, não para o serviço inteiro.

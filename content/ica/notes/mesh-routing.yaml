@@ -1,0 +1,35 @@
+summary:
+  en: A VirtualService has a list of rules for a host. The proxy reads them in order, and the first one that matches wins.
+  pt: Um VirtualService tem uma lista de regras para um host. O proxy lê-as por ordem, e ganha a primeira que corresponde.
+concepts:
+  - term:
+      en: match
+      pt: match
+    text:
+      en: By uri, headers, method, queryParams or sourceLabels, with exact, prefix or regex.
+      pt: Por uri, headers, method, queryParams ou sourceLabels, com exact, prefix ou regex.
+  - term:
+      en: AND and OR
+      pt: E e OU
+    text:
+      en: Conditions in the same item must all match. With several items, one is enough.
+      pt: As condições do mesmo item têm de corresponder todas. Com vários itens, basta um.
+  - term:
+      en: route
+      pt: route
+    text:
+      en: "The destination: a host, and maybe a subset and a port."
+      pt: "O destino: um host, e talvez um subset e uma porta."
+  - term:
+      en: rewrite, redirect
+      pt: rewrite, redirect
+    text:
+      en: rewrite changes the path before the application. redirect answers with a new address.
+      pt: rewrite muda o caminho antes da aplicação. redirect responde com um novo endereço.
+exam:
+  - en: Put the most specific rule first, and end with one without match.
+    pt: Põe a regra mais específica primeiro, e acaba com uma sem match.
+  - en: hosts is what the client asks for. destination.host is where the request goes.
+    pt: hosts é o que o cliente pede. destination.host é para onde vai o pedido.
+  - en: Without gateways, the rules are for the traffic inside the mesh. For both, write mesh and the name of the Gateway.
+    pt: Sem gateways, as regras são para o tráfego dentro da mesh. Para os dois, escreve mesh e o nome do Gateway.

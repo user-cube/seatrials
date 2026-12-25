@@ -1,0 +1,33 @@
+summary:
+  en: Weights send a part of the requests to a new version, with any number of Pods. A mirror sends it only copies.
+  pt: Os pesos enviam uma parte dos pedidos para uma versão nova, com qualquer número de Pods. Um mirror só lhe envia cópias.
+concepts:
+  - term:
+      en: weight
+      pt: weight
+    text:
+      en: One for each destination of the same route. Use numbers that add up to 100.
+      pt: Um para cada destino da mesma rota. Usa números que somem 100.
+  - term:
+      en: TCP
+      pt: TCP
+    text:
+      en: The same weights, under tcp in place of http. They divide connections.
+      pt: Os mesmos pesos, em tcp em vez de http. Dividem ligações.
+  - term:
+      en: mirror
+      pt: mirror
+    text:
+      en: Sends a copy of each request, and throws the answer away. mirrorPercentage is how many.
+      pt: Envia uma cópia de cada pedido, e deita fora a resposta. mirrorPercentage é a quantidade.
+  - term:
+      en: Canary
+      pt: Canary
+    text:
+      en: Raise the weight little by little. To go back, change it again.
+      pt: Aumenta o peso aos poucos. Para voltar atrás, volta a mudá-lo.
+exam:
+  - en: Weights need subsets in a DestinationRule, or two different Services.
+    pt: Os pesos precisam de subsets numa DestinationRule, ou de dois Services diferentes.
+  - en: "Test with many requests, and count: sort | uniq -c."
+    pt: "Testa com muitos pedidos, e conta: sort | uniq -c."

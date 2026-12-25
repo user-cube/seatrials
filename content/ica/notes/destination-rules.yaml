@@ -1,0 +1,33 @@
+summary:
+  en: "A DestinationRule says how to connect to a service, after the route is chosen: groups of Pods, load balancing, limits and TLS."
+  pt: "Uma DestinationRule diz como ligar a um serviço, depois de escolhida a rota: grupos de Pods, balanceamento, limites e TLS."
+concepts:
+  - term:
+      en: subsets
+      pt: subsets
+    text:
+      en: "Give a name to the Pods with some labels, such as version: v1. The VirtualService uses the name."
+      pt: "Dão um nome aos Pods com certas labels, como version: v1. O VirtualService usa o nome."
+  - term:
+      en: loadBalancer
+      pt: loadBalancer
+    text:
+      en: LEAST_REQUEST is the default. Others are ROUND_ROBIN and RANDOM.
+      pt: LEAST_REQUEST é o valor por omissão. Outros são ROUND_ROBIN e RANDOM.
+  - term:
+      en: consistentHash
+      pt: consistentHash
+    text:
+      en: The same header, cookie or address always goes to the same Pod.
+      pt: O mesmo header, cookie ou endereço vai sempre para o mesmo Pod.
+  - term:
+      en: tls
+      pt: tls
+    text:
+      en: ISTIO_MUTUAL uses the certificates of the mesh. SIMPLE starts normal TLS. DISABLE uses none.
+      pt: ISTIO_MUTUAL usa os certificados da mesh. SIMPLE inicia TLS normal. DISABLE não usa nenhum.
+exam:
+  - en: Create the DestinationRule before the VirtualService that uses its subsets. A subset that does not exist gives a 503.
+    pt: Cria a DestinationRule antes do VirtualService que usa os subsets. Um subset que não existe dá um 503.
+  - en: The trafficPolicy of a subset wins over the one of the rule.
+    pt: A trafficPolicy de um subset ganha à da regra.

@@ -1,0 +1,214 @@
+id: ica
+name: ICA
+title: Istio Certified Associate
+minutes: 120
+pass: 68
+price: 250
+# What the browser of the exam can open, from https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed
+docs:
+  - - Istio
+    - https://istio.io/latest/docs/
+  - - Istio Blog
+    - https://istio.io/latest/blog/
+  - - Kubernetes
+    - https://kubernetes.io/docs/
+domains:
+  - id: I
+    name: Installation, Upgrade and Configuration
+    weight: 20
+    topics:
+      - istio-installation
+      - sidecar-and-ambient
+      - custom-installation
+      - istio-upgrades
+  - id: T
+    name: Traffic Management
+    weight: 35
+    topics:
+      - ingress-traffic
+      - egress-traffic
+      - mesh-routing
+      - destination-rules
+      - traffic-shifting
+      - external-workloads
+      - resilience
+      - fault-injection
+  - id: S
+    name: Securing Workloads
+    weight: 25
+    topics:
+      - authorization
+      - mutual-tls
+      - jwt-authentication
+      - edge-tls
+  - id: P
+    name: Troubleshooting
+    weight: 20
+    topics:
+      - configuration-problems
+      - control-plane-problems
+      - data-plane-problems
+labs:
+  - |-
+    istioctl install --set profile=default --set meshConfig.accessLogFile=/dev/stdout -y
+    kubectl create ns ica && kubectl label ns ica istio-injection=enabled
+    kubectl config set-context --current --namespace=ica
+    kubectl create deploy v1 --image=nginx:1.30 && kubectl create deploy v2 --image=httpd:2.4
+    kubectl create deploy client --image=nginx:1.30
+    kubectl rollout status deploy/v1 && kubectl rollout status deploy/v2 && kubectl rollout status deploy/client
+    kubectl get pods
+  - |-
+    kubectl expose deploy v1 --port=80 --name=v1 && kubectl expose deploy v2 --port=80 --name=v2
+    kubectl create svc clusterip web --tcp=80:80
+    kubectl apply -f - <<EOF
+    apiVersion: networking.istio.io/v1
+    kind: VirtualService
+    metadata:
+      name: web
+    spec:
+      hosts: [web]
+      http:
+        - route:
+            - destination: {host: v1}
+              weight: 80
+            - destination: {host: v2}
+              weight: 20
+    EOF
+    sleep 5
+    kubectl exec deploy/client -c nginx -- sh -c 'for i in $(seq 50); do curl -s -o /dev/null http://web; done'
+    sleep 15
+    kubectl logs deploy/client -c istio-proxy --tail=50 | grep -oE 'outbound\|80\|\|v[12]' | sort | uniq -c
+  - |-
+    istioctl proxy-config routes deploy/client --name 80 | grep web
+    istioctl proxy-config endpoints deploy/client | grep ica
+    istioctl analyze
+  - |-
+    kubectl apply -f - <<EOF
+    apiVersion: security.istio.io/v1
+    kind: PeerAuthentication
+    metadata:
+      name: default
+    spec:
+      mtls:
+        mode: STRICT
+    EOF
+    sleep 5
+    kubectl exec deploy/client -c nginx -- curl -s -o /dev/null -w '%{http_code}\n' http://v1
+    kubectl run outside -n default --rm -i --restart=Never --image=busybox -- wget -qO- -T 3 http://v1.ica
+  - |-
+    kubectl apply -f - <<EOF
+    apiVersion: security.istio.io/v1
+    kind: AuthorizationPolicy
+    metadata:
+      name: nothing
+    spec: {}
+    EOF
+    sleep 5
+    kubectl exec deploy/client -c nginx -- curl -s http://v1
+    kubectl delete authorizationpolicy nothing
+  - |-
+    kubectl config set-context --current --namespace=default
+    kubectl delete ns ica
+    istioctl uninstall --purge -y && kubectl delete ns istio-system
+study:
+  istio-installation:
+    - - Install with Istioctl
+      - https://istio.io/latest/docs/setup/install/istioctl/
+    - - Install with Helm
+      - https://istio.io/latest/docs/setup/install/helm/
+  sidecar-and-ambient:
+    - - Sidecar or ambient?
+      - https://istio.io/latest/docs/overview/dataplane-modes/
+    - - Installing the Sidecar
+      - https://istio.io/latest/docs/setup/additional-setup/sidecar-injection/
+    - - Getting Started with Ambient Mode
+      - https://istio.io/latest/docs/ambient/getting-started/
+  custom-installation:
+    - - Installation Configuration Profiles
+      - https://istio.io/latest/docs/setup/additional-setup/config-profiles/
+    - - Customizing the installation configuration
+      - https://istio.io/latest/docs/setup/additional-setup/customize-installation/
+  istio-upgrades:
+    - - Canary Upgrades
+      - https://istio.io/latest/docs/setup/upgrade/canary/
+    - - In-place Upgrades
+      - https://istio.io/latest/docs/setup/upgrade/in-place/
+  ingress-traffic:
+    - - Ingress Gateways
+      - https://istio.io/latest/docs/tasks/traffic-management/ingress/ingress-control/
+    - - Kubernetes Gateway API
+      - https://istio.io/latest/docs/tasks/traffic-management/ingress/gateway-api/
+  egress-traffic:
+    - - Accessing External Services
+      - https://istio.io/latest/docs/tasks/traffic-management/egress/egress-control/
+    - - Egress Gateways
+      - https://istio.io/latest/docs/tasks/traffic-management/egress/egress-gateway/
+  mesh-routing:
+    - - Request Routing
+      - https://istio.io/latest/docs/tasks/traffic-management/request-routing/
+    - - Virtual Service
+      - https://istio.io/latest/docs/reference/config/networking/virtual-service/
+  destination-rules:
+    - - Traffic Management
+      - https://istio.io/latest/docs/concepts/traffic-management/
+    - - Destination Rule
+      - https://istio.io/latest/docs/reference/config/networking/destination-rule/
+  traffic-shifting:
+    - - Traffic Shifting
+      - https://istio.io/latest/docs/tasks/traffic-management/traffic-shifting/
+    - - TCP Traffic Shifting
+      - https://istio.io/latest/docs/tasks/traffic-management/tcp-traffic-shifting/
+    - - Mirroring
+      - https://istio.io/latest/docs/tasks/traffic-management/mirroring/
+  external-workloads:
+    - - Service Entry
+      - https://istio.io/latest/docs/reference/config/networking/service-entry/
+    - - Workload Entry
+      - https://istio.io/latest/docs/reference/config/networking/workload-entry/
+  resilience:
+    - - Circuit Breaking
+      - https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/
+    - - Request Timeouts
+      - https://istio.io/latest/docs/tasks/traffic-management/request-timeouts/
+    - - Locality failover
+      - https://istio.io/latest/docs/tasks/traffic-management/locality-load-balancing/failover/
+  fault-injection:
+    - - Fault Injection
+      - https://istio.io/latest/docs/tasks/traffic-management/fault-injection/
+  authorization:
+    - - HTTP Traffic
+      - https://istio.io/latest/docs/tasks/security/authorization/authz-http/
+    - - Authorization Policy
+      - https://istio.io/latest/docs/reference/config/security/authorization-policy/
+  mutual-tls:
+    - - Mutual TLS Migration
+      - https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/
+    - - Security
+      - https://istio.io/latest/docs/concepts/security/
+  jwt-authentication:
+    - - JWT Token
+      - https://istio.io/latest/docs/tasks/security/authorization/authz-jwt/
+    - - RequestAuthentication
+      - https://istio.io/latest/docs/reference/config/security/request_authentication/
+  edge-tls:
+    - - Secure Gateways
+      - https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/
+    - - Egress TLS Origination
+      - https://istio.io/latest/docs/tasks/traffic-management/egress/egress-tls-origination/
+  configuration-problems:
+    - - Diagnose your Configuration with Istioctl Analyze
+      - https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/
+    - - Traffic Management Problems
+      - https://istio.io/latest/docs/ops/common-problems/network-issues/
+  control-plane-problems:
+    - - Configuration Validation Problems
+      - https://istio.io/latest/docs/ops/common-problems/validation/
+    - - Sidecar Injection Problems
+      - https://istio.io/latest/docs/ops/common-problems/injection/
+    - - Component Logging
+      - https://istio.io/latest/docs/ops/diagnostic-tools/component-logging/
+  data-plane-problems:
+    - - Debugging Envoy and Istiod
+      - https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+    - - Envoy Access Logs
+      - https://istio.io/latest/docs/tasks/observability/logs/access-log/
