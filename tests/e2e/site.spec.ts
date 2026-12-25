@@ -595,12 +595,13 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await expect(page).toHaveTitle('CKA: Hands-on tasks · Sea Trials');
   await expect(page.locator('#shown .note h2')).toHaveText('How to start');
   // It suggests the first task of the index that is not solved yet.
-  await expect(page.locator('#shown [data-next]')).toHaveAttribute('data-next', 'cluster-upgrade');
-  await page.locator('[data-t=cluster-upgrade]').click();
+  const [first, second] = await page.locator('[data-t]:not([data-t=start])').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.t!));
+  await expect(page.locator('#shown [data-next]')).toHaveAttribute('data-next', first);
+  await page.locator(`[data-t=${first}]`).click();
   await page.getByLabel('I solved this task').check();
   await page.locator('[data-t=start]').click();
-  await expect(page.locator('#shown [data-next]')).toHaveAttribute('data-next', 'etcd-restore');
-  await expect(page.locator('#shown .cmd code').nth(2)).toHaveText('seatrials start etcd-restore');
+  await expect(page.locator('#shown [data-next]')).toHaveAttribute('data-next', second);
+  await expect(page.locator('#shown .cmd code').nth(2)).toHaveText(`seatrials start ${second}`);
   await page.locator('[data-t=node-not-ready]').click();
   await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
   await expect(page.locator('.task .checks li').first()).toBeVisible();
