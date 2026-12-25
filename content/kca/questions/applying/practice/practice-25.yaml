@@ -1,0 +1,12 @@
+topic: policy-settings
+question: "What is the older name of failureAction: Enforce, at the level of the whole policy?"
+correct: validationFailureAction
+wrong:
+  - webhookTimeoutSeconds
+  - schemaValidation
+  - emitWarning
+explanation:
+  en: "You still find it in many examples. In a ValidatingPolicy, the same idea is validationActions: [Deny]."
+  pt: "Ainda o encontras em muitos exemplos. Numa ValidatingPolicy, a mesma ideia é validationActions: [Deny]."
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/policy-settings/
+reviewedBy: []

@@ -1,0 +1,324 @@
+id: kca
+name: KCA
+title: Kyverno Certified Associate
+questions: 60
+minutes: 90
+pass: 75
+price: 250
+domains:
+  - id: F
+    name: Fundamentals of Kyverno
+    weight: 18
+    perMock: 11
+    file: fundamentals
+    topics:
+      - policies-and-rules
+      - yaml-manifests
+      - admission-controllers
+      - oci-images
+  - id: I
+    name: Installation, Configuration, and Upgrades
+    weight: 18
+    perMock: 11
+    file: installation
+    topics:
+      - helm-installation
+      - custom-resources
+      - controller-flags
+      - permissions
+      - high-availability
+      - upgrades
+  - id: C
+    name: Kyverno CLI
+    weight: 12
+    perMock: 7
+    file: cli
+    topics:
+      - installing-the-cli
+      - cli-apply
+      - cli-test
+      - cli-jp
+  - id: A
+    name: Applying Policies
+    weight: 10
+    perMock: 6
+    file: applying
+    topics:
+      - policies-in-a-cluster
+      - resource-selection
+      - policy-settings
+  - id: W
+    name: Writing Policies
+    weight: 32
+    perMock: 19
+    file: writing
+    topics:
+      - validation-rules
+      - preconditions
+      - background-scans
+      - mutation-rules
+      - generation-rules
+      - image-verification
+      - variables-and-api-calls
+      - autogen-rules
+      - cleanup-policies
+      - cel-expressions
+  - id: M
+    name: Policy Management
+    weight: 10
+    perMock: 6
+    file: management
+    topics:
+      - policy-reports
+      - policy-exceptions
+      - metrics
+labs:
+  - |-
+    kind create cluster
+    helm repo add kyverno https://kyverno.github.io/kyverno/
+    helm repo update
+    helm install kyverno kyverno/kyverno -n kyverno --create-namespace
+    kubectl wait -n kyverno --for=condition=Available deployment --all --timeout=300s
+    sleep 30
+    kubectl get deployments -n kyverno
+  - |-
+    cat > require-team.yaml <<EOF
+    apiVersion: policies.kyverno.io/v1
+    kind: ValidatingPolicy
+    metadata: {name: require-team}
+    spec:
+      validationActions: [Audit]
+      matchConstraints:
+        resourceRules:
+        - {apiGroups: [""], apiVersions: [v1], operations: [CREATE, UPDATE], resources: [pods]}
+      validations:
+      - expression: "'team' in object.metadata.?labels.orValue({})"
+        message: The label team is required.
+    EOF
+    kubectl apply -f require-team.yaml
+    sleep 15
+    kubectl run no-team --image=nginx:1.29-alpine
+    sleep 45
+    kubectl get policyreport
+  - |-
+    kubectl patch validatingpolicy require-team --type merge -p '{"spec":{"validationActions":["Deny"]}}'
+    sleep 15
+    kubectl run second --image=nginx:1.29-alpine
+    kubectl run third --image=nginx:1.29-alpine --labels=team=blue
+    kubectl create deployment web --image=nginx:1.29-alpine
+    kubectl get pods,deployments
+  - |-
+    kubectl apply -f - <<EOF
+    apiVersion: policies.kyverno.io/v1
+    kind: MutatingPolicy
+    metadata: {name: add-owner}
+    spec:
+      matchConstraints:
+        resourceRules:
+        - {apiGroups: [""], apiVersions: [v1], operations: [CREATE], resources: [configmaps]}
+      matchConditions:
+      - {name: only-default, expression: "object.metadata.namespace == 'default'"}
+      mutations:
+      - patchType: ApplyConfiguration
+        applyConfiguration:
+          expression: >-
+            Object{metadata: Object.metadata{labels: Object.metadata.labels{owner: "kyverno"}}}
+    EOF
+    sleep 15
+    kubectl create configmap settings --from-literal=color=blue
+    kubectl get configmap settings --show-labels
+  - |-
+    kubectl apply -f - <<EOF
+    apiVersion: policies.kyverno.io/v1
+    kind: GeneratingPolicy
+    metadata: {name: default-config}
+    spec:
+      evaluation: {synchronize: {enabled: true}}
+      matchConstraints:
+        resourceRules:
+        - {apiGroups: [""], apiVersions: [v1], operations: [CREATE], resources: [namespaces]}
+      variables:
+      - {name: ns, expression: object.metadata.name}
+      - name: copy
+        expression: >-
+          [{"apiVersion": dyn("v1"), "kind": dyn("ConfigMap"),
+            "metadata": dyn({"name": "company", "namespace": string(variables.ns)}),
+            "data": dyn({"region": "europe"})}]
+      generate:
+      - expression: generator.Apply(variables.ns, variables.copy)
+    EOF
+    sleep 15
+    kubectl create namespace shop
+    sleep 15
+    kubectl get configmap company -n shop
+    kubectl delete configmap company -n shop
+    sleep 15
+    kubectl get configmap company -n shop
+  - |-
+    cat > pods.yaml <<EOF
+    apiVersion: v1
+    kind: Pod
+    metadata: {name: good, labels: {team: blue}}
+    spec: {containers: [{name: web, image: "nginx:1.29-alpine"}]}
+    ---
+    apiVersion: v1
+    kind: Pod
+    metadata: {name: bad}
+    spec: {containers: [{name: web, image: "nginx:1.29-alpine"}]}
+    EOF
+    cat > kyverno-test.yaml <<EOF
+    apiVersion: cli.kyverno.io/v1alpha1
+    kind: Test
+    metadata: {name: require-team}
+    policies: [require-team.yaml]
+    resources: [pods.yaml]
+    results:
+    - {isValidatingPolicy: true, policy: require-team, kind: Pod, resources: [good], result: pass}
+    - {isValidatingPolicy: true, policy: require-team, kind: Pod, resources: [bad], result: fail}
+    EOF
+    kyverno apply require-team.yaml --resource pods.yaml
+    kyverno test .
+  - kind delete cluster
+study:
+  policies-and-rules:
+    - - Policy types
+      - https://kyverno.io/docs/policy-types/overview/
+    - - ClusterPolicy (1.18)
+      - https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/overview/
+  yaml-manifests:
+    - - Resource definitions
+      - https://kyverno.io/docs/crds/
+    - - "Kubernetes: Objects"
+      - https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  admission-controllers:
+    - - Admission controllers
+      - https://kyverno.io/docs/guides/admission-controllers/
+    - - How Kyverno works
+      - https://kyverno.io/docs/introduction/how-kyverno-works/
+  oci-images:
+    - - "Kubernetes: Images"
+      - https://kubernetes.io/docs/concepts/containers/images/
+    - - ImageValidatingPolicy
+      - https://kyverno.io/docs/policy-types/image-validating-policy/
+  helm-installation:
+    - - Installation
+      - https://kyverno.io/docs/installation/installation/
+    - - Uninstalling
+      - https://kyverno.io/docs/installation/uninstallation/
+  custom-resources:
+    - - Policy types
+      - https://kyverno.io/docs/policy-types/overview/
+    - - Resource definitions
+      - https://kyverno.io/docs/crds/
+  controller-flags:
+    - - Customization
+      - https://kyverno.io/docs/installation/customization/
+  permissions:
+    - - "Customization: RBAC"
+      - https://kyverno.io/docs/installation/customization/
+    - - "Kubernetes: RBAC"
+      - https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  high-availability:
+    - - High availability
+      - https://kyverno.io/docs/guides/high-availability/
+    - - Scaling
+      - https://kyverno.io/docs/installation/scaling/
+  upgrades:
+    - - Upgrading
+      - https://kyverno.io/docs/installation/upgrading/
+    - - Migrating to CEL policies
+      - https://kyverno.io/docs/guides/migration-to-cel/
+  installing-the-cli:
+    - - Kyverno CLI
+      - https://kyverno.io/docs/subprojects/kyverno-cli/
+  cli-apply:
+    - - kyverno apply
+      - https://kyverno.io/docs/kyverno-cli/reference/kyverno_apply/
+  cli-test:
+    - - kyverno test
+      - https://kyverno.io/docs/kyverno-cli/reference/kyverno_test/
+    - - Testing policies
+      - https://kyverno.io/docs/guides/testing-policies/
+  cli-jp:
+    - - kyverno jp (1.18)
+      - https://release-1-18-0.kyverno.io/docs/kyverno-cli/reference/kyverno_jp/
+    - - JMESPath (1.18)
+      - https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/jmespath/
+  policies-in-a-cluster:
+    - - Applying policies
+      - https://kyverno.io/docs/guides/applying-policies/
+    - - Quick start
+      - https://kyverno.io/docs/introduction/quick-start/
+  resource-selection:
+    - - Selecting resources (1.18)
+      - https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/match-exclude/
+    - - ValidatingPolicy
+      - https://kyverno.io/docs/policy-types/validating-policy/
+  policy-settings:
+    - - Policy settings (1.18)
+      - https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/policy-settings/
+    - - Migrating to CEL policies
+      - https://kyverno.io/docs/guides/migration-to-cel/
+  validation-rules:
+    - - Validate rules (1.18)
+      - https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/
+    - - ValidatingPolicy
+      - https://kyverno.io/docs/policy-types/validating-policy/
+  preconditions:
+    - - Preconditions (1.18)
+      - https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/preconditions/
+    - - Migrating to CEL policies
+      - https://kyverno.io/docs/guides/migration-to-cel/
+  background-scans:
+    - - Policy reports
+      - https://kyverno.io/docs/guides/reports/
+  mutation-rules:
+    - - Mutate rules (1.18)
+      - https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/mutate/
+    - - MutatingPolicy
+      - https://kyverno.io/docs/policy-types/mutating-policy/
+  generation-rules:
+    - - Generate rules (1.18)
+      - https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/generate/
+    - - GeneratingPolicy
+      - https://kyverno.io/docs/policy-types/generating-policy/
+  image-verification:
+    - - Verify images (1.18)
+      - https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/verify-images/overview/
+    - - ImageValidatingPolicy
+      - https://kyverno.io/docs/policy-types/image-validating-policy/
+  variables-and-api-calls:
+    - - Variables (1.18)
+      - https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/variables/
+    - - External data (1.18)
+      - https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/external-data-sources/
+    - - CEL libraries
+      - https://kyverno.io/docs/policy-types/cel-libraries/
+  autogen-rules:
+    - - Auto-gen rules (1.18)
+      - https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/autogen/
+    - - ValidatingPolicy
+      - https://kyverno.io/docs/policy-types/validating-policy/
+  cleanup-policies:
+    - - DeletingPolicy
+      - https://kyverno.io/docs/policy-types/deleting-policy/
+    - - TTL cleanup
+      - https://kyverno.io/docs/guides/ttl-cleanup/
+  cel-expressions:
+    - - "Kubernetes: CEL"
+      - https://kubernetes.io/docs/reference/using-api/cel/
+    - - CEL libraries
+      - https://kyverno.io/docs/policy-types/cel-libraries/
+    - - JMESPath to CEL
+      - https://kyverno.io/docs/guides/jmespath-to-cel/
+  policy-reports:
+    - - Policy reports
+      - https://kyverno.io/docs/guides/reports/
+  policy-exceptions:
+    - - Policy exceptions
+      - https://kyverno.io/docs/guides/exceptions/
+  metrics:
+    - - Monitoring
+      - https://kyverno.io/docs/guides/monitoring/
+    - - Metrics
+      - https://kyverno.io/docs/reference/metrics/

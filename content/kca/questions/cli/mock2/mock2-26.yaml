@@ -1,0 +1,12 @@
+topic: cli-test
+question: What is the main difference between kyverno apply and kyverno test?
+correct: test knows which results are expected
+wrong:
+  - test needs a cluster, and apply does not
+  - test changes the cluster, and apply does not
+  - test is only for the images of the containers
+explanation:
+  en: Use apply to check resources. Use test to check that the policies work as you want.
+  pt: Usa apply para verificar recursos. Usa test para verificar que as políticas funcionam como queres.
+source: https://kyverno.io/docs/guides/testing-policies/
+reviewedBy: []

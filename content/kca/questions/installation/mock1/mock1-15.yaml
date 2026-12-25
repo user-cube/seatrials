@@ -1,0 +1,12 @@
+topic: custom-resources
+question: What is an UpdateRequest?
+correct: An internal object, for background generate and mutate work
+wrong:
+  - A request of a user, to install the newest Kyverno version
+  - A policy type, to change the images of all Deployments
+  - A report, with the policies that somebody has updated
+explanation:
+  en: The admission controller creates it, and the background controller does the work. Look at it when a generate rule fails.
+  pt: O admission controller cria-o, e o background controller faz o trabalho. Vê-o quando uma regra de generate falha.
+source: https://kyverno.io/docs/policy-types/overview/
+reviewedBy: []

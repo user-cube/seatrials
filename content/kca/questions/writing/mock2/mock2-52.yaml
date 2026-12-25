@@ -1,0 +1,12 @@
+topic: cleanup-policies
+question: What does a cleanup policy need, that a validate policy does not have?
+correct: A schedule in the cron format
+wrong:
+  - A message for the user who asks
+  - A list of keys for the images
+  - A webhook with a longer timeout
+explanation:
+  en: It does not wait for a request. The newer type is DeletingPolicy, and both use the cleanup controller.
+  pt: Não espera por um pedido. O tipo mais novo é DeletingPolicy, e ambos usam o cleanup controller.
+source: https://kyverno.io/docs/policy-types/deleting-policy/
+reviewedBy: []

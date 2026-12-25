@@ -1,0 +1,12 @@
+topic: high-availability
+question: More Pods are created than Kyverno can check. Which change gives more capacity for the requests?
+correct: More replicas of the admission controller
+wrong:
+  - More replicas of the reports controller
+  - More replicas of the background controller
+  - More policies with a wildcard as the kind
+explanation:
+  en: Its replicas share the requests. The other two have a leader, and a wildcard makes much more work.
+  pt: As suas réplicas dividem os pedidos. Os outros dois têm um líder, e um wildcard dá muito mais trabalho.
+source: https://kyverno.io/docs/guides/high-availability/
+reviewedBy: []

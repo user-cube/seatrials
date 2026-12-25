@@ -1,0 +1,12 @@
+topic: policy-settings
+question: Kyverno does not answer, and the failurePolicy is Fail. What happens to a request that matches?
+correct: The API server refuses it
+wrong:
+  - The API server accepts it
+  - The API server keeps it, and tries again later
+  - The API server sends it to the reports
+explanation:
+  en: Fail is the default, and it is the safer choice. Ignore accepts the request without the check.
+  pt: Fail é o valor por omissão, e é a escolha mais segura. Ignore aceita o pedido sem a verificação.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/policy-settings/
+reviewedBy: []

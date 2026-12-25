@@ -1,0 +1,12 @@
+topic: oci-images
+question: "A Pod has image: nginx, without a tag. Which one is used?"
+correct: nginx:latest
+wrong:
+  - The oldest tag of nginx
+  - The last one that this node has used
+  - None, because the Pod is refused
+explanation:
+  en: A policy that forbids latest must also find the images without a tag.
+  pt: Uma política que proíbe latest também tem de encontrar as imagens sem tag.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

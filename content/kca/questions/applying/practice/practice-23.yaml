@@ -1,0 +1,12 @@
+topic: resource-selection
+question: "A rule must only check the namespaces with the label env: production. What do you use?"
+correct: A namespaceSelector
+wrong:
+  - A podSelector
+  - A nodeSelector
+  - A fieldSelector
+explanation:
+  en: So a new namespace with this label is included, without a change in the policy.
+  pt: Assim, um namespace novo com esta label é incluído, sem mudar a política.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/match-exclude/
+reviewedBy: []

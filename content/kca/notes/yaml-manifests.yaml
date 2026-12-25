@@ -1,0 +1,27 @@
+summary:
+  en: A policy is a manifest like any other, with four parts.
+  pt: Uma política é um manifesto como qualquer outro, com quatro partes.
+concepts:
+  - term:
+      en: apiVersion, kind, metadata, spec
+      pt: apiVersion, kind, metadata, spec
+    text:
+      en: Which API, which type, which name, and what you want.
+      pt: Que API, que tipo, que nome, e o que queres.
+  - term:
+      en: ---
+      pt: ---
+    text:
+      en: Starts another object in the same file.
+      pt: Começa outro objeto no mesmo ficheiro.
+  - term:
+      en: Label
+      pt: Label
+    text:
+      en: You can select by it. An annotation is only information.
+      pt: Podes selecionar por ela. Uma anotação é só informação.
+exam:
+  - en: 'Quotes make text: "true" and "1.20" need them in a label.'
+    pt: 'As aspas fazem texto: "true" e "1.20" precisam delas numa label.'
+  - en: The containers of a Deployment are in spec.template.spec.
+    pt: Os containers de um Deployment estão em spec.template.spec.

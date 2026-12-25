@@ -1,0 +1,12 @@
+topic: mutation-rules
+question: Which two ways to write a mutate rule does a ClusterPolicy have?
+correct: patchStrategicMerge and patchesJson6902
+wrong:
+  - patchOverlay and patchInline
+  - patchTemplate and patchValues
+  - patchServerSide and patchReplace
+explanation:
+  en: The first one looks like a part of the resource. The second one is a list of precise operations.
+  pt: A primeira parece uma parte do recurso. A segunda é uma lista de operações precisas.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/mutate/
+reviewedBy: []

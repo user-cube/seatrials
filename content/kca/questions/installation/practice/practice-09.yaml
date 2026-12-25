@@ -1,0 +1,12 @@
+topic: helm-installation
+question: Which command shows the options that you can change in the Helm chart of Kyverno?
+correct: helm show values kyverno/kyverno
+wrong:
+  - helm list --values kyverno/kyverno
+  - helm history kyverno --options
+  - helm status kyverno --settings
+explanation:
+  en: Put your changes in a file, and give it with -f. So the upgrade uses the same values.
+  pt: Põe as tuas mudanças num ficheiro, e dá-o com -f. Assim, a atualização usa os mesmos values.
+source: https://helm.sh/docs/helm/helm_show_values/
+reviewedBy: []

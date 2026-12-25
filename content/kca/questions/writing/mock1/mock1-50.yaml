@@ -1,0 +1,12 @@
+topic: variables-and-api-calls
+question: A rule needs a list of allowed values from a ConfigMap. Where do you declare it?
+correct: In the context of the rule
+wrong:
+  - In the match of the rule
+  - In the message of the rule
+  - In the metadata of the policy
+explanation:
+  en: Then {{ name.data.key }} has the value. A context can also have an apiCall or data about an image.
+  pt: Depois, {{ name.data.key }} tem o valor. Um context também pode ter um apiCall ou dados sobre uma imagem.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/external-data-sources/
+reviewedBy: []

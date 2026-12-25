@@ -1,0 +1,12 @@
+topic: cli-jp
+question: What was the command kyverno jp for?
+correct: To try JMESPath expressions
+wrong:
+  - To join policies in one file
+  - To print the JSON of a Secret
+  - To jump to another cluster
+explanation:
+  en: It is in the curriculum, and in the CLI until the last versions with ClusterPolicy. The newer policies use CEL, and not JMESPath.
+  pt: Está no currículo, e no CLI até às últimas versões com ClusterPolicy. As políticas mais novas usam CEL, e não JMESPath.
+source: https://release-1-18-0.kyverno.io/docs/kyverno-cli/reference/kyverno_jp/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: image-verification
+question: What is a keyless signature?
+correct: A signature tied to an identity, with a short certificate
+wrong:
+  - A signature without any check, which everybody can make
+  - A signature with the password of the registry as its key
+  - A signature that has no date, and that works for all images
+explanation:
+  en: The policy says which issuer and which subject are right, for example one workflow of GitHub Actions.
+  pt: A política diz qual issuer e qual subject estão certos, por exemplo um workflow do GitHub Actions.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/verify-images/sigstore/
+reviewedBy: []

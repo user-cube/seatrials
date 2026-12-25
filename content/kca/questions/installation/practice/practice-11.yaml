@@ -1,0 +1,12 @@
+topic: custom-resources
+question: Which API group have the newer policy types, such as MutatingPolicy?
+correct: policies.kyverno.io
+wrong:
+  - kyverno.io
+  - admissionregistration.k8s.io
+  - wgpolicyk8s.io
+explanation:
+  en: ClusterPolicy is in kyverno.io, and the policy reports are in wgpolicyk8s.io.
+  pt: ClusterPolicy está em kyverno.io, e os policy reports estão em wgpolicyk8s.io.
+source: https://kyverno.io/docs/policy-types/overview/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: high-availability
+question: Which controllers of Kyverno use a leader for their main work?
+correct: Reports and background
+wrong:
+  - Admission and reports
+  - Only the admission
+  - None of the controllers
+explanation:
+  en: They keep a state, so only one replica can work. The webhooks of the admission controller have no leader.
+  pt: Mantêm um estado, por isso só uma réplica pode trabalhar. Os webhooks do admission controller não têm líder.
+source: https://kyverno.io/docs/guides/high-availability/
+reviewedBy: []

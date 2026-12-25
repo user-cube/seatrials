@@ -1,0 +1,12 @@
+topic: custom-resources
+question: You uninstall Kyverno and its CRDs. What happens to your policies?
+correct: They are deleted with the CRDs
+wrong:
+  - They stay, but only in the namespace kyverno
+  - They stay, and Kubernetes uses them alone
+  - They are changed to RBAC roles of the cluster
+explanation:
+  en: An object cannot exist without its definition. Keep the policies in Git.
+  pt: Um objeto não pode existir sem a sua definição. Guarda as políticas em Git.
+source: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+reviewedBy: []

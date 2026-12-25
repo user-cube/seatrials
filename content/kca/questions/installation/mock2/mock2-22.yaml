@@ -1,0 +1,12 @@
+topic: upgrades
+question: What happens to a ClusterPolicy after the upgrade to Kyverno 1.20?
+correct: It can still be read, but it is not enforced
+wrong:
+  - It works as before, but it is a little slower
+  - It is changed automatically to a ValidatingPolicy
+  - It is deleted, together with all of its reports
+explanation:
+  en: First migrate to the types of policies.kyverno.io. The Helm chart stops the upgrade if it finds old policies.
+  pt: Primeiro migra para os tipos de policies.kyverno.io. O chart do Helm para a atualização se encontrar políticas antigas.
+source: https://kyverno.io/docs/installation/upgrading/
+reviewedBy: []

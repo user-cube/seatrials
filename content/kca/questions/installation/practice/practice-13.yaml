@@ -1,0 +1,12 @@
+topic: permissions
+question: How do you see the roles that belong to Kyverno?
+correct: kubectl get clusterroles,roles -A | grep kyverno
+wrong:
+  - kubectl auth can-i --list --namespace kyverno
+  - kubectl get policyreport -A | grep kyverno
+  - kubectl describe namespace kyverno --roles
+explanation:
+  en: Each controller has its own. With kubectl auth can-i --as, you can test one ServiceAccount.
+  pt: Cada controller tem a sua. Com kubectl auth can-i --as, podes testar uma ServiceAccount.
+source: https://kyverno.io/docs/installation/customization/
+reviewedBy: []

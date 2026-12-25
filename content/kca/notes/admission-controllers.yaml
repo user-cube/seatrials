@@ -1,0 +1,29 @@
+summary:
+  en: An admission controller can change or refuse a request, before the object is stored.
+  pt: Um admission controller pode mudar ou recusar um pedido, antes de o objeto ser guardado.
+concepts:
+  - term:
+      en: The order
+      pt: A ordem
+    text:
+      en: Authentication, authorization, mutating, validating, etcd.
+      pt: Autenticação, autorização, mutating, validating, etcd.
+  - term:
+      en: Webhook
+      pt: Webhook
+    text:
+      en: Tells the API server which requests to send, and where.
+      pt: Diz ao API server que pedidos enviar, e para onde.
+  - term:
+      en: AdmissionReview
+      pt: AdmissionReview
+    text:
+      en: The question of the API server, and the answer of Kyverno.
+      pt: A pergunta do API server, e a resposta do Kyverno.
+exam:
+  - en: Mutating comes before validating.
+    pt: Mutating vem antes de validating.
+  - en: get and list never reach admission. RBAC limits them.
+    pt: get e list nunca chegam à admissão. O RBAC limita-os.
+  - en: Kyverno creates its webhooks from the policies that exist.
+    pt: O Kyverno cria os seus webhooks a partir das políticas que existem.

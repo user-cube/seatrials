@@ -1,0 +1,12 @@
+topic: validation-rules
+question: In a pattern, what does the value "?*" ask for?
+correct: The field must exist, and must not be empty
+wrong:
+  - The field can have any value, or be missing
+  - The field must have exactly one character
+  - The field must have a question mark in it
+explanation:
+  en: '"*" also accepts an empty value, and "?" is exactly one character.'
+  pt: '"*" também aceita um valor vazio, e "?" é exatamente um caráter.'
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/
+reviewedBy: []

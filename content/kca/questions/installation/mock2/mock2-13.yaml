@@ -1,0 +1,12 @@
+topic: helm-installation
+question: Which of these is a valid command to install Kyverno, when the Helm repository is already added?
+correct: helm install kyverno kyverno/kyverno -n kyverno --create-namespace
+wrong:
+  - helm create kyverno kyverno/kyverno -n kyverno --all-controllers
+  - helm template kyverno kyverno/kyverno -n kyverno --in-cluster
+  - helm pull kyverno kyverno/kyverno -n kyverno --with-namespace
+explanation:
+  en: Give also --version, so that you know what you install. Kyverno should have its own namespace.
+  pt: Dá também --version, para saberes o que instalas. O Kyverno deve ter o seu próprio namespace.
+source: https://kyverno.io/docs/installation/installation/
+reviewedBy: []

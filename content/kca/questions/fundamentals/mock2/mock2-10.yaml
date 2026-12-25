@@ -1,0 +1,12 @@
+topic: oci-images
+question: What is the OCI?
+correct: An organization that defines standards for images and registries
+wrong:
+  - A company that sells the servers for the largest public registry
+  - A command that builds the images from the files of a repository
+  - A Kubernetes object that has the password of a private registry
+explanation:
+  en: Open Container Initiative. With its formats, an image works with different tools and runtimes.
+  pt: Open Container Initiative. Com os seus formatos, uma imagem funciona com ferramentas e runtimes diferentes.
+source: https://opencontainers.org/about/overview/
+reviewedBy: []

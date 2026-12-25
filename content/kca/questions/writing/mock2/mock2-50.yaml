@@ -1,0 +1,12 @@
+topic: variables-and-api-calls
+question: A rule must know how many Services exist in a namespace. What do you use in a ClusterPolicy?
+correct: An apiCall in the context, to the Kubernetes API
+wrong:
+  - A ConfigMap in the context, which kubectl fills
+  - A second rule, which counts each new Service
+  - A policy report, which has the number of Services
+explanation:
+  en: urlPath has the path, and jmesPath takes the part that you need. In CEL, it is resource.List().
+  pt: O urlPath tem o caminho, e o jmesPath escolhe a parte de que precisas. Em CEL, é resource.List().
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/external-data-sources/
+reviewedBy: []

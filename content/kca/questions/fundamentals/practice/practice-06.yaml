@@ -1,0 +1,12 @@
+topic: admission-controllers
+question: A cluster looks blocked, because Kyverno is down and its webhooks fail. What does the documentation tell you to do?
+correct: Delete the resource webhook configurations of Kyverno
+wrong:
+  - Delete all of the policies and reports in the cluster
+  - Restart each one of the nodes, one after the other
+  - Turn off the authentication of the API server
+explanation:
+  en: When Kyverno works again, it creates them again. Three replicas make this problem less probable.
+  pt: Quando o Kyverno voltar a funcionar, cria-as outra vez. Três réplicas tornam este problema menos provável.
+source: https://kyverno.io/docs/guides/troubleshooting/
+reviewedBy: []

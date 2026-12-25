@@ -1,0 +1,12 @@
+topic: policies-and-rules
+question: What is Kyverno?
+correct: A policy engine, made for Kubernetes and cloud native tools
+wrong:
+  - A package manager, made for the charts of a Kubernetes cluster
+  - A service mesh, made to encrypt the traffic between the Pods
+  - A container runtime, made to start the images on each of the nodes
+explanation:
+  en: It can validate, mutate, generate and delete resources, and verify images. The policies are Kubernetes objects.
+  pt: Pode validar, mudar, gerar e apagar recursos, e verificar imagens. As políticas são objetos do Kubernetes.
+source: https://kyverno.io/docs/introduction/
+reviewedBy: []

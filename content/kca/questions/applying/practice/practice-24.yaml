@@ -1,0 +1,12 @@
+topic: resource-selection
+question: "What does operations: [CREATE, UPDATE] do in a rule?"
+correct: It uses the rule only for these two requests
+wrong:
+  - It allows the users to make only these requests
+  - It makes the two requests, one after the other
+  - It checks the rule two times for each request
+explanation:
+  en: So a delete is not checked. This is useful when the rule needs the new object.
+  pt: Assim, um delete não é verificado. Isto é útil quando a regra precisa do objeto novo.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/match-exclude/
+reviewedBy: []

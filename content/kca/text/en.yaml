@@ -1,0 +1,112 @@
+intro: Practice exams and questions by topic about Kyverno and its policies. Study first, then test yourself here.
+mockp: 60 questions in 90 minutes, fully in English, like the real one. You can save and continue later.
+topicp: The curriculum in 30 topics, with instant answers. Each block is a question and fills in when you get it right.
+mocks:
+  mock1:
+    - "Mock 1: diagnostic"
+    - See where you stand once you have studied
+  mock2:
+    - "Mock 2: dress rehearsal"
+    - Another 60 new ones. Save it for the final days
+  mix:
+    - "Final mock: mixed"
+    - 60 with the same weights, starting with the ones you missed
+  all:
+    - "Final boss: every question"
+    - All the questions on the site, mocks and practice, with no clock. Save and continue whenever you want
+conf:
+  - - ClusterPolicy / Policy
+    - The whole cluster / one namespace.
+  - - ClusterPolicy / ValidatingPolicy
+    - Older, with JMESPath and many rules / newer, with CEL and one action.
+  - - failureAction / failurePolicy
+    - The resource is bad / Kyverno does not answer.
+  - - match / preconditions
+    - By kind, name and label / by any field.
+  - - exclude / PolicyException
+    - In the policy / in its own object.
+  - - pattern / deny
+    - What is good / what is bad.
+  - - ( ) / =( )
+    - If the value is this, check the others / if it exists, check inside.
+  - - data / clone
+    - The content is in the policy / a copy of another resource.
+  - - synchronize / generateExisting
+    - Keeps the copy equal / also for old triggers.
+  - - Background scan / background controller
+    - The reports controller does it / it generates and mutates.
+  - - kyverno apply / kyverno test
+    - Checks resources / checks the policies.
+  - - "| / ||"
+    - "In JMESPath: the next step / a default value."
+  - - fail / error
+    - The resource is bad / the policy could not be evaluated.
+  - - Attestor / attestation
+    - Who signs / what the signature says about the image.
+labs:
+  - Install Kyverno with Helm. You see its four controllers. The webhooks need some seconds more than the Pods.
+  - A policy in Audit. The Pod without the label is created, and the report has a fail.
+  - "Now with Deny. Kyverno refuses the second Pod, but the first one continues to run. The Deployment has no label either: look at what happens to it."
+  - Kyverno adds a label that you did not write.
+  - Each new namespace gets a ConfigMap. You delete it, and Kyverno creates it again.
+  - Now without the cluster, with the Kyverno CLI (brew install kyverno). apply finds the bad Pod, and test is successful, because you expected it.
+  - Clean everything up.
+facts:
+  - - "60"
+    - multiple-choice questions
+  - - 90 min
+    - online, with a remote proctor
+  - - 75%
+    - to pass, or 45 correct
+  - - $250
+    - exam only, two attempts included
+  - - 12 months
+    - to schedule and take it
+  - - 2 years
+    - of validity
+rules:
+  - - Identification
+    - - Original, physical and unexpired document issued by a government, such as a passport, national ID card or driver's license.
+      - It must show your name, photo and signature. Biometric IDs without a signature are accepted.
+      - Photocopies, digital versions and temporary documents are not accepted.
+      - First and last name must match your Linux Foundation account exactly. You cannot change them once check-in starts.
+  - - Computer
+    - - Use a personal computer. Work computers are discouraged and virtual machines are not allowed.
+      - One active monitor only, a working microphone and a webcam you can move.
+      - Run the PSI system check some days before, and restart the computer before the exam.
+      - Close everything else. Turn off the firewall and antivirus scans if you can, and turn them on again afterwards.
+  - - Room and desk
+    - - A quiet, private and well-lit room, with the door closed and nobody else in it.
+      - Nothing on or under the desk, and no papers on the walls.
+      - No window or bright light behind you.
+  - - Check-in
+    - - '"Take Exam" opens 30 minutes before the scheduled time.'
+      - You photograph your ID, take a selfie and show the room with the webcam.
+      - Start no later than 30 minutes after the scheduled time. After that you lose the attempt, with no refund.
+      - You can cancel or reschedule only until 24 hours before.
+  - - During the exam
+    - - No notes, websites, phone, smart watch or second device.
+      - Do not read the questions aloud or leave the webcam view without permission.
+      - No food or gum. Clear liquids are fine in a clear bottle or glass without a label.
+  - - Afterwards
+    - - The result arrives by email within 24 hours.
+      - Never share exam questions, not even from memory. You can lose your certifications.
+      - To renew, pass KCA again before it expires.
+links:
+  - - KCA exam page
+    - https://training.linuxfoundation.org/certification/kyverno-certified-associate-kca/
+  - - Curriculum (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Candidate handbook
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - Instructions for multiple-choice exams
+    - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
+  - - PSI system check
+    - https://syscheck.bridge.psiexams.com/
+checked: Checked against the official pages on 25 December 2026. Rules and prices change, so confirm them there before your exam.
+courses:
+  - - "Kyverno: Migrating to CEL policies"
+    - https://kyverno.io/docs/guides/migration-to-cel/
+    - Kyverno 1.20 no longer runs ClusterPolicy, but the curriculum still uses its words. This page has the two forms next to each other.
+refhint: kyverno apply, PolicyReport…
+noteshint: Mutate, autogen, CEL…

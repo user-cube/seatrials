@@ -1,0 +1,12 @@
+topic: validation-rules
+question: A Pod must have the label team or the label owner. What do you use in a ClusterPolicy?
+correct: anyPattern, with one pattern for each label
+wrong:
+  - pattern, with both of the labels in the list
+  - foreach, with one step for each of the labels
+  - deny, with the names of the two labels in it
+explanation:
+  en: One right pattern is enough. In CEL, you write the two conditions with ||.
+  pt: Um pattern certo chega. Em CEL, escreves as duas condições com ||.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/
+reviewedBy: []

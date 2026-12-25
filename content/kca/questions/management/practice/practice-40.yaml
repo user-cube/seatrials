@@ -1,0 +1,12 @@
+topic: policy-reports
+question: A Pod was deleted. What happens to its policy report?
+correct: It is deleted too
+wrong:
+  - It stays for one year
+  - It moves to the namespace kyverno
+  - It gets the result skip
+explanation:
+  en: The report has the Pod as its owner. For a history, send the data to another system.
+  pt: O relatório tem o Pod como dono. Para um histórico, envia os dados para outro sistema.
+source: https://kyverno.io/docs/guides/reports/
+reviewedBy: []

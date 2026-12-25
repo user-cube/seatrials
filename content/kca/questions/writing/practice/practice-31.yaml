@@ -1,0 +1,12 @@
+topic: mutation-rules
+question: Which three operations does patchesJson6902 support?
+correct: add, replace and remove
+wrong:
+  - get, list and watch
+  - create, update and delete
+  - match, exclude and any
+explanation:
+  en: Each one has a path, and add and replace also have a value.
+  pt: Cada uma tem um path, e add e replace têm também um value.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/mutate/
+reviewedBy: []

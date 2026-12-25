@@ -1,0 +1,12 @@
+topic: policies-in-a-cluster
+question: A Pod breaks the rules, and it was running before you created a policy with Enforce. What happens to it?
+correct: It continues to run, and a report shows the failure
+wrong:
+  - It is deleted, as soon as the policy is ready to work
+  - It is restarted, with the values that the policy wants
+  - It continues to run, and nobody can see the problem
+explanation:
+  en: The admission works only for new requests. A background scan finds the old resources, but never deletes them.
+  pt: A admissão só funciona para pedidos novos. Um background scan encontra os recursos antigos, mas nunca os apaga.
+source: https://kyverno.io/docs/guides/reports/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: oci-images
+question: Why do many policies forbid the tag latest?
+correct: The same name can be different content tomorrow
+wrong:
+  - The images with this tag are never scanned
+  - The registries delete this tag after one day
+  - The kubelet cannot download an image with it
+explanation:
+  en: You do not know what is running, and a rollback is difficult. A digest never changes.
+  pt: Não sabes o que está a correr, e voltar atrás é difícil. Um digest nunca muda.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

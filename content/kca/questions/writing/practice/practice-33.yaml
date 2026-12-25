@@ -1,0 +1,12 @@
+topic: image-verification
+question: What is an attestor?
+correct: Who or what you trust to sign, such as a key
+wrong:
+  - The person who downloads the image to a node
+  - The registry where the signature is stored
+  - The report that a scanner made about an image
+explanation:
+  en: It can be a public key, a certificate or a keyless identity.
+  pt: Pode ser uma chave pública, um certificado ou uma identidade keyless.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/verify-images/overview/
+reviewedBy: []

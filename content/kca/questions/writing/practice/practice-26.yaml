@@ -1,0 +1,12 @@
+topic: validation-rules
+question: 'What does the anchor X(hostPath): "null" say in a pattern?'
+correct: The field hostPath must not exist
+wrong:
+  - The field hostPath must be empty
+  - The field hostPath can be ignored
+  - The field hostPath must have an X
+explanation:
+  en: It is the negation anchor. The text in it does not matter, but by convention it is "null".
+  pt: É a âncora de negação. O texto nela não importa, mas por convenção é "null".
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/
+reviewedBy: []

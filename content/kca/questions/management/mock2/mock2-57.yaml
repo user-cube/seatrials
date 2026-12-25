@@ -1,0 +1,12 @@
+topic: policy-exceptions
+question: What does a PolicyException need to say?
+correct: Which policies, and which resources they should skip
+wrong:
+  - Which users, and on which days they can work
+  - Which controller, and how long it must stop
+  - Which cluster, and which version it must have
+explanation:
+  en: In the newer API, these are policyRefs and matchConditions. In the older one, exceptions and match.
+  pt: Na API mais nova, são policyRefs e matchConditions. Na antiga, exceptions e match.
+source: https://kyverno.io/docs/guides/exceptions/
+reviewedBy: []

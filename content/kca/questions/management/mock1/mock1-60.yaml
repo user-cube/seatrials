@@ -1,0 +1,12 @@
+topic: metrics
+question: You want to know if Kyverno makes the creation of resources slow. Which metric do you look at?
+correct: kyverno_admission_review_duration_seconds
+wrong:
+  - kyverno_controller_reconcile_total
+  - kyverno_client_queries_total
+  - kyverno_controller_drop_total
+explanation:
+  en: It is a histogram of the time of each admission review. kyverno_admission_requests_total has the number of requests.
+  pt: É um histograma do tempo de cada admission review. O kyverno_admission_requests_total tem o número de pedidos.
+source: https://kyverno.io/docs/reference/metrics/
+reviewedBy: []

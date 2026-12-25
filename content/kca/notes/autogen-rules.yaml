@@ -1,0 +1,27 @@
+summary:
+  en: You write a rule for Pods. Kyverno makes the same for Deployments and others.
+  pt: Escreves uma regra para Pods. O Kyverno faz a mesma para Deployments e outros.
+concepts:
+  - term:
+      en: Which kinds
+      pt: Que kinds
+    text:
+      en: Deployment, StatefulSet, DaemonSet, Job, CronJob, ReplicaSet, ReplicationController.
+      pt: Deployment, StatefulSet, DaemonSet, Job, CronJob, ReplicaSet, ReplicationController.
+  - term:
+      en: The annotation
+      pt: A anotação
+    text:
+      en: pod-policies.kyverno.io/autogen-controllers. With none, there are no such rules.
+      pt: pod-policies.kyverno.io/autogen-controllers. Com none, não há estas regras.
+  - term:
+      en: In the newer types
+      pt: Nos tipos mais novos
+    text:
+      en: spec.autogen.podControllers
+      pt: spec.autogen.podControllers
+exam:
+  - en: The new rules are in the status, with autogen- in the name.
+    pt: As novas regras estão no status, com autogen- no nome.
+  - en: "The path changes: spec becomes spec.template.spec."
+    pt: "O caminho muda: spec passa a spec.template.spec."

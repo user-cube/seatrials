@@ -1,0 +1,12 @@
+topic: policy-reports
+question: Which project shows the policy reports in a web page?
+correct: Policy Reporter
+wrong:
+  - Argo Rollouts
+  - Metrics Server
+  - External Secrets
+explanation:
+  en: It can also send the results to other systems, such as a chat.
+  pt: Também pode enviar os resultados para outros sistemas, como um chat.
+source: https://kyverno.io/docs/subprojects/policy-reporter/
+reviewedBy: []

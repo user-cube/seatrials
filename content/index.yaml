@@ -47,3 +47,7 @@
   name: CAPA
   title: Certified Argo Project Associate
   maturity: alpha
+- id: kca
+  name: KCA
+  title: Kyverno Certified Associate
+  maturity: alpha

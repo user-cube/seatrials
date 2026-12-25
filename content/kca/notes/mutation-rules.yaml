@@ -1,0 +1,33 @@
+summary:
+  en: Kyverno changes the resource before the validation sees it.
+  pt: O Kyverno muda o recurso antes de a validação o ver.
+concepts:
+  - term:
+      en: patchStrategicMerge
+      pt: patchStrategicMerge
+    text:
+      en: 'Looks like the resource. (name): "*" is every container.'
+      pt: 'Parece o recurso. (name): "*" é cada container.'
+  - term:
+      en: patchesJson6902
+      pt: patchesJson6902
+    text:
+      en: "op, path and value: add, replace, remove."
+      pt: "op, path e value: add, replace, remove."
+  - term:
+      en: +( )
+      pt: +( )
+    text:
+      en: Add only if it is missing.
+      pt: Acrescentar só se faltar.
+  - term:
+      en: mutate existing
+      pt: mutate existing
+    text:
+      en: Changes old resources, in targets. Background controller.
+      pt: Muda recursos antigos, em targets. Background controller.
+exam:
+  - en: In a JSON path, / is ~1 and ~ is ~0.
+    pt: Num path JSON, / é ~1 e ~ é ~0.
+  - en: In a MutatingPolicy, the types are ApplyConfiguration and JSONPatch.
+    pt: Numa MutatingPolicy, os tipos são ApplyConfiguration e JSONPatch.

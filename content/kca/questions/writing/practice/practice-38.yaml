@@ -1,0 +1,12 @@
+topic: cel-expressions
+question: 'What does this CEL do: object.spec.containers.exists(c, c.image.contains("nginx"))?'
+correct: It is true if at least one container uses nginx
+wrong:
+  - It is true only if all the containers use nginx
+  - It adds a container with the image nginx
+  - It gives the list of the containers with nginx
+explanation:
+  en: c is each element of the list. filter() gives the list, and all() asks for all of them.
+  pt: c é cada elemento da lista. filter() dá a lista, e all() pede todos.
+source: https://kubernetes.io/docs/reference/using-api/cel/
+reviewedBy: []

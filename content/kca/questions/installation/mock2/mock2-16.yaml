@@ -1,0 +1,12 @@
+topic: controller-flags
+question: Where do you set a flag, such as backgroundScanInterval?
+correct: In the arguments of the container of the controller
+wrong:
+  - In the labels of the namespace where Kyverno runs
+  - In the spec of each policy that needs the new value
+  - In the kubeconfig file of the user who installs it
+explanation:
+  en: Each flag belongs to some of the controllers. With Helm, use the values of the chart, so that an upgrade keeps it.
+  pt: Cada flag pertence a alguns dos controllers. Com o Helm, usa os values do chart, para uma atualização a manter.
+source: https://kyverno.io/docs/installation/customization/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: yaml-manifests
+question: In a Deployment, where is the list of containers?
+correct: spec.template.spec.containers
+wrong:
+  - spec.containers
+  - metadata.template.containers
+  - spec.replicas.containers
+explanation:
+  en: In a Pod it is spec.containers, and in a CronJob it is one level deeper. Autogen does this change for you.
+  pt: Num Pod é spec.containers, e num CronJob está um nível abaixo. O autogen faz esta mudança por ti.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

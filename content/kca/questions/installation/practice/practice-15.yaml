@@ -1,0 +1,12 @@
+topic: upgrades
+question: You installed Kyverno with the YAML manifest. How do you upgrade it?
+correct: Remove the old version, and then install the new one
+wrong:
+  - Apply the new manifest over the version that is there
+  - Change the image of each Deployment, one after another
+  - Run helm upgrade, with the name of the old manifest
+explanation:
+  en: A direct upgrade is supported only with Helm. Save your policies first.
+  pt: Uma atualização direta só é suportada com o Helm. Guarda primeiro as tuas políticas.
+source: https://kyverno.io/docs/installation/upgrading/
+reviewedBy: []

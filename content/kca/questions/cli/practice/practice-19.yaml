@@ -1,0 +1,12 @@
+topic: cli-apply
+question: A policy uses a variable that exists only in a real request. How do you give it to kyverno apply?
+correct: With --set, or with a file of values
+wrong:
+  - With --cluster, or with a new policy
+  - With --table, or with a longer name
+  - With --stdin, or with a second resource
+explanation:
+  en: For example, --set request.operation=CREATE. The file is given with -f.
+  pt: Por exemplo, --set request.operation=CREATE. O ficheiro é dado com -f.
+source: https://kyverno.io/docs/kyverno-cli/reference/kyverno_apply/
+reviewedBy: []

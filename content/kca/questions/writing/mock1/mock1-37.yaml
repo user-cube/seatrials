@@ -1,0 +1,12 @@
+topic: validation-rules
+question: Which part of a validate rule can use conditions with key, operator and value, to refuse a request?
+correct: deny
+wrong:
+  - pattern
+  - anyPattern
+  - message
+explanation:
+  en: "The request is refused if the conditions are true. A pattern describes the opposite: what a good resource looks like."
+  pt: "O pedido é recusado se as condições forem verdadeiras. Um pattern descreve o contrário: como é um recurso bom."
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/
+reviewedBy: []

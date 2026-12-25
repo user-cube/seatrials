@@ -1,0 +1,12 @@
+topic: preconditions
+question: A resource matches a rule, but its preconditions are false. What is the result in the report?
+correct: skip
+wrong:
+  - fail
+  - pass
+  - error
+explanation:
+  en: The rule was not used for this resource. With exclude, there is no result at all.
+  pt: A regra não foi usada para este recurso. Com exclude, não há nenhum resultado.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/preconditions/
+reviewedBy: []

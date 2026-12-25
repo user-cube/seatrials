@@ -1,0 +1,12 @@
+topic: cli-jp
+question: Which command shows the JMESPath functions that Kyverno adds?
+correct: kyverno jp function
+wrong:
+  - kyverno jp list
+  - kyverno apply --functions
+  - kyverno version --jp
+explanation:
+  en: With a name after it, you see one function. Examples are semver_compare, time_since and parse_json.
+  pt: Com um nome a seguir, vês uma função. Exemplos são semver_compare, time_since e parse_json.
+source: https://release-1-18-0.kyverno.io/docs/kyverno-cli/reference/kyverno_jp_function/
+reviewedBy: []

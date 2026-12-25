@@ -1,0 +1,12 @@
+topic: permissions
+question: Which built-in ClusterRole do the admission, background and reports controllers get, to read most of the resources?
+correct: view
+wrong:
+  - edit
+  - admin
+  - cluster-admin
+explanation:
+  en: It does not include Secrets. For more, add your own ClusterRole with the aggregation label.
+  pt: Não inclui Secrets. Para mais, acrescenta o teu próprio ClusterRole com a label de agregação.
+source: https://kyverno.io/docs/installation/customization/
+reviewedBy: []

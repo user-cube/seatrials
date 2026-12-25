@@ -1,0 +1,12 @@
+topic: policies-in-a-cluster
+question: You are not sure about the effect of a new validation policy in production. How do you start?
+correct: In audit mode, and look at the reports
+wrong:
+  - In enforce mode, and wait for the complaints
+  - In enforce mode, but only during the night
+  - In audit mode, and delete the old resources
+explanation:
+  en: "In a ClusterPolicy it is failureAction: Audit, and in a ValidatingPolicy it is validationActions: [Audit]."
+  pt: "Numa ClusterPolicy é failureAction: Audit, e numa ValidatingPolicy é validationActions: [Audit]."
+source: https://kyverno.io/docs/guides/reports/
+reviewedBy: []

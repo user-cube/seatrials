@@ -1,0 +1,12 @@
+topic: generation-rules
+question: What is the difference between data and clone in a generate rule?
+correct: data has the content in the policy, clone copies a resource
+wrong:
+  - data copies a resource, clone has the content in the policy
+  - data is for a ConfigMap, clone is only for a Deployment
+  - data is made one time, clone is made again every hour
+explanation:
+  en: Use clone for a Secret, so that its content is not in the policy.
+  pt: Usa clone para um Secret, para o conteúdo não ficar na política.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/generate/
+reviewedBy: []

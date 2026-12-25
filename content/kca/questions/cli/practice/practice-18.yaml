@@ -1,0 +1,12 @@
+topic: cli-apply
+question: kyverno apply finds one resource that fails the policy. What happens in a CI pipeline?
+correct: The command ends with an error, and the job fails
+wrong:
+  - The command corrects the file, and the job continues
+  - The command waits, until a person accepts the result
+  - The command deletes the file, and starts one more time
+explanation:
+  en: With --audit-warn, the failures of audit policies are only warnings.
+  pt: Com --audit-warn, as falhas de políticas em audit são só avisos.
+source: https://kyverno.io/docs/kyverno-cli/reference/kyverno_apply/
+reviewedBy: []

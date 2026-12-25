@@ -1,0 +1,12 @@
+topic: upgrades
+question: What should you do before you upgrade over several minor versions?
+correct: Read the release notes of each version in between
+wrong:
+  - Delete the policy reports of each one of the namespaces
+  - Change only the tag of the image in each Deployment
+  - Stop the API server, until the new version is ready
+explanation:
+  en: The CRDs and other objects also change, so a new image tag is not enough. Test the upgrade in another cluster first.
+  pt: Os CRDs e outros objetos também mudam, por isso uma nova tag da imagem não chega. Testa primeiro noutro cluster.
+source: https://kyverno.io/docs/installation/upgrading/
+reviewedBy: []

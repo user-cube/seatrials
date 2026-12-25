@@ -1,0 +1,33 @@
+summary:
+  en: Settings for all the rules of one policy.
+  pt: Definições para todas as regras de uma política.
+concepts:
+  - term:
+      en: failureAction
+      pt: failureAction
+    text:
+      en: Audit by default, or Enforce. Now validationActions.
+      pt: Audit por omissão, ou Enforce. Agora validationActions.
+  - term:
+      en: failurePolicy
+      pt: failurePolicy
+    text:
+      en: "Kyverno does not answer: Fail refuses, Ignore accepts."
+      pt: "O Kyverno não responde: Fail recusa, Ignore aceita."
+  - term:
+      en: applyRules
+      pt: applyRules
+    text:
+      en: "All, or One: stop after the first that matches."
+      pt: "All, ou One: parar depois da primeira que corresponde."
+  - term:
+      en: background, admission
+      pt: background, admission
+    text:
+      en: Scan what exists, check new requests.
+      pt: Examinar o que existe, verificar pedidos novos.
+exam:
+  - en: "failureAction and failurePolicy are different: a bad resource, and a Kyverno that is down."
+    pt: "failureAction e failurePolicy são diferentes: um recurso mau, e um Kyverno em baixo."
+  - en: The webhook timeout is 10 seconds, and at most 30.
+    pt: O timeout do webhook é 10 segundos, e no máximo 30.

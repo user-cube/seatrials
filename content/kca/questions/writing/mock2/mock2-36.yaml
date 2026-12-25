@@ -1,0 +1,12 @@
+topic: validation-rules
+question: What does the anchor =(hostPath) mean in a pattern?
+correct: If hostPath exists, its content must follow the pattern
+wrong:
+  - The field hostPath must exist in at least one of the volumes
+  - The field hostPath must never exist in any of the volumes
+  - If hostPath is missing, Kyverno writes it in the resource
+explanation:
+  en: This is the equality anchor. ^( ) asks for at least one, and X( ) says that a field must not exist.
+  pt: Esta é a âncora equality. ^( ) pede pelo menos um, e X( ) diz que um campo não pode existir.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/
+reviewedBy: []

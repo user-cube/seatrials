@@ -1,0 +1,27 @@
+summary:
+  en: Each controller has its own ServiceAccount. Give the permission to the right one.
+  pt: Cada controller tem a sua ServiceAccount. Dá a permissão à certa.
+concepts:
+  - term:
+      en: Aggregation
+      pt: Agregação
+    text:
+      en: A ClusterRole with a label is added to the role of the controller.
+      pt: Um ClusterRole com uma label é acrescentado à role do controller.
+  - term:
+      en: The label
+      pt: A label
+    text:
+      en: 'rbac.kyverno.io/aggregate-to-background-controller: "true", and one for each of the others.'
+      pt: 'rbac.kyverno.io/aggregate-to-background-controller: "true", e uma para cada um dos outros.'
+  - term:
+      en: view
+      pt: view
+    text:
+      en: What three of the controllers can read from the start.
+      pt: O que três dos controllers podem ler desde o início.
+exam:
+  - en: "generate and mutate existing: background. Delete: cleanup."
+    pt: "generate e mutate existing: background. Apagar: cleanup."
+  - en: Do not change the ClusterRoles of the chart. An upgrade writes them again.
+    pt: Não mudes os ClusterRoles do chart. Uma atualização volta a escrevê-los.

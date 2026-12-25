@@ -1,0 +1,12 @@
+topic: generation-rules
+question: What is a typical use of a generate rule?
+correct: A default NetworkPolicy in each new namespace
+wrong:
+  - A new node, when the cluster has no more memory
+  - A new version of the image, after each commit
+  - A chart of the CPU, for each of the namespaces
+explanation:
+  en: Other examples are a ResourceQuota, a RoleBinding, or a copy of a Secret.
+  pt: Outros exemplos são uma ResourceQuota, um RoleBinding, ou uma cópia de um Secret.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/generate/
+reviewedBy: []

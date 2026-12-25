@@ -1,0 +1,12 @@
+topic: background-scans
+question: Which controller scans the resources that already exist, and how often by default?
+correct: The reports controller, every hour
+wrong:
+  - The background controller, every hour
+  - The admission controller, every minute
+  - The cleanup controller, every day
+explanation:
+  en: "The name is confusing: the background controller is for generate and for the mutation of existing resources."
+  pt: "O nome confunde: o background controller é para generate e para a mutação de recursos existentes."
+source: https://kyverno.io/docs/guides/reports/
+reviewedBy: []

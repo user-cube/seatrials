@@ -1,0 +1,12 @@
+topic: cli-jp
+question: Which characters divide the steps of a JMESPath expression, so that the result of one goes to the next?
+correct: One pipe |
+wrong:
+  - Two pipes ||
+  - One dollar $
+  - Two dots ..
+explanation:
+  en: "|| is different: it gives a default value. For example, spec.containers[].name | length(@)."
+  pt: "|| é diferente: dá um valor por omissão. Por exemplo, spec.containers[].name | length(@)."
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/jmespath/
+reviewedBy: []

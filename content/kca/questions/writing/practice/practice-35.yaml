@@ -1,0 +1,12 @@
+topic: variables-and-api-calls
+question: A Helm chart has a Kyverno policy with {{ request.namespace }}, and Helm gives an error. Why?
+correct: Helm uses the same two braces for its templates
+wrong:
+  - Helm cannot install the resources of a CRD
+  - Helm needs the name of the namespace in a file
+  - Helm accepts only policies in the JSON format
+explanation:
+  en: Write {{`{{ request.namespace }}`}}, and Helm leaves the inner part as it is.
+  pt: Escreve {{`{{ request.namespace }}`}}, e o Helm deixa a parte de dentro como está.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/variables/
+reviewedBy: []

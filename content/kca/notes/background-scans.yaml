@@ -1,0 +1,21 @@
+summary:
+  en: The reports controller checks what already exists. It never blocks or deletes.
+  pt: O reports controller verifica o que já existe. Nunca bloqueia nem apaga.
+concepts:
+  - term:
+      en: "background: true"
+      pt: "background: true"
+    text:
+      en: The default. Now evaluation.background.enabled.
+      pt: O valor por omissão. Agora evaluation.background.enabled.
+  - term:
+      en: Every hour
+      pt: A cada hora
+    text:
+      en: And also after a change in a policy.
+      pt: E também depois de uma mudança numa política.
+exam:
+  - en: "User, roles and groups do not exist in a scan: turn it off for these rules."
+    pt: "Utilizador, roles e grupos não existem num scan: desliga-o para estas regras."
+  - en: The background controller does not do the background scan.
+    pt: O background controller não faz o background scan.

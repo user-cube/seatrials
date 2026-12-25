@@ -1,0 +1,12 @@
+topic: preconditions
+question: A precondition has two conditions under any. When does the rule run?
+correct: When at least one of them is true
+wrong:
+  - When the two of them are true
+  - When the two of them are false
+  - When the first one of them is true
+explanation:
+  en: Under all, both must be true. You can use the two blocks together.
+  pt: Em all, ambas têm de ser verdadeiras. Podes usar os dois blocos juntos.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/preconditions/
+reviewedBy: []

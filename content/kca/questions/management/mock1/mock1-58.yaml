@@ -1,0 +1,12 @@
+topic: policy-exceptions
+question: You create a PolicyException, and it has no effect. What do you check first?
+correct: If the feature is turned on, and for which namespaces
+wrong:
+  - If the exception is older than the policy that it names
+  - If the resource has more than one container inside it
+  - If the reports controller has at least three replicas
+explanation:
+  en: The flags are enablePolicyException, which is false by default, and exceptionNamespace.
+  pt: As flags são enablePolicyException, que é false por omissão, e exceptionNamespace.
+source: https://kyverno.io/docs/guides/exceptions/
+reviewedBy: []

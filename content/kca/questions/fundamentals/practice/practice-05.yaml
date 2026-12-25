@@ -1,0 +1,12 @@
+topic: admission-controllers
+question: Which of these is an admission controller that is inside Kubernetes?
+correct: ResourceQuota
+wrong:
+  - Prometheus
+  - CoreDNS
+  - Kustomize
+explanation:
+  en: Others are LimitRanger and PodSecurity. You cannot change their logic, and this is why webhooks exist.
+  pt: Outros são LimitRanger e PodSecurity. Não podes mudar a lógica deles, e é por isso que existem webhooks.
+source: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: A rule can use data from the request, from the cluster and from outside.
+  pt: Uma regra pode usar dados do pedido, do cluster e de fora.
+concepts:
+  - term:
+      en: "{{ request.object… }}"
+      pt: "{{ request.object… }}"
+    text:
+      en: The resource. oldObject is the one from before.
+      pt: O recurso. oldObject é o de antes.
+  - term:
+      en: "{{ request.userInfo… }}"
+      pt: "{{ request.userInfo… }}"
+    text:
+      en: Who sent the request.
+      pt: Quem enviou o pedido.
+  - term:
+      en: context
+      pt: context
+    text:
+      en: configMap, apiCall, imageRegistry, variable, globalReference.
+      pt: configMap, apiCall, imageRegistry, variable, globalReference.
+  - term:
+      en: In CEL
+      pt: Em CEL
+    text:
+      en: variables, resource.Get(), resource.List(), http.Get().
+      pt: variables, resource.Get(), resource.List(), http.Get().
+exam:
+  - en: "A missing field is an error: write || 'default'."
+    pt: "Um campo em falta é um erro: escreve || 'default'."
+  - en: In a Helm chart, protect the braces of Kyverno.
+    pt: Num chart do Helm, protege as chavetas do Kyverno.

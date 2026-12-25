@@ -1,0 +1,12 @@
+topic: validation-rules
+question: 'A pattern has containers with one element, - image: "registry.example.com/*". Which containers are checked?'
+correct: All the containers in the list
+wrong:
+  - Only the first container of the list
+  - Only a container with the name image
+  - At least one container of the list
+explanation:
+  en: For at least one, use the existence anchor ^(containers).
+  pt: Para pelo menos um, usa a âncora de existência ^(containers).
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/
+reviewedBy: []

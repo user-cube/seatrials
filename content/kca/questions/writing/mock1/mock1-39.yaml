@@ -1,0 +1,12 @@
+topic: preconditions
+question: Why would you use a precondition, and not only match?
+correct: It can look at any field of the resource
+wrong:
+  - It can choose the kind of the resource
+  - It can run before the match block does
+  - It can change the fields of the resource
+explanation:
+  en: For example, only the Services with the type NodePort. In the newer policies, this is matchConditions.
+  pt: Por exemplo, só os Services com o tipo NodePort. Nas políticas mais novas, isto é matchConditions.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/preconditions/
+reviewedBy: []

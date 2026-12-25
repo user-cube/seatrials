@@ -1,0 +1,12 @@
+topic: image-verification
+question: "What does mutateDigest: true, the default, do in a verifyImages rule?"
+correct: It replaces the tag with the digest of the image
+wrong:
+  - It signs the image, and then writes a new digest
+  - It removes the digest, and leaves only the tag
+  - It downloads the image, and builds it another time
+explanation:
+  en: The content that was verified is then the content that runs, also if somebody moves the tag.
+  pt: O conteúdo verificado é então o conteúdo que corre, mesmo que alguém mova a tag.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/verify-images/overview/
+reviewedBy: []

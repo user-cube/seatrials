@@ -1,0 +1,12 @@
+topic: cel-expressions
+question: What does the CEL expression object.spec.replicas >= 2 mean in a ValidatingPolicy?
+correct: The object must have two replicas or more
+wrong:
+  - The object must have fewer than two replicas
+  - The object is changed to have two replicas
+  - The object is checked two times or more
+explanation:
+  en: object is the resource in the request. The expression must give true or false.
+  pt: object é o recurso no pedido. A expressão tem de dar true ou false.
+source: https://kyverno.io/docs/policy-types/validating-policy/
+reviewedBy: []

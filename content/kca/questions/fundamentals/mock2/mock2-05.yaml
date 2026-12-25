@@ -1,0 +1,12 @@
+topic: yaml-manifests
+question: 'In YAML, why do you write version: "1.20" with quotes?'
+correct: Without them, it is a number, and becomes 1.2
+wrong:
+  - Without them, it is a list, with 1 and 20 in it
+  - Without them, the file cannot have any comments
+  - Without them, Kubernetes looks for a Secret
+explanation:
+  en: Labels must be text, too. true, yes and numbers need quotes there.
+  pt: As labels também têm de ser texto. true, yes e números precisam de aspas aí.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+reviewedBy: []

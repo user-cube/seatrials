@@ -1,0 +1,12 @@
+topic: variables-and-api-calls
+question: Which variable has the name of the user who sent the request?
+correct: request.userInfo.username
+wrong:
+  - request.object.metadata.user
+  - serviceAccountNamespace
+  - images.containers.user
+explanation:
+  en: It does not exist in a background scan. serviceAccountName has the short name of a ServiceAccount.
+  pt: Não existe num background scan. serviceAccountName tem o nome curto de uma ServiceAccount.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/variables/
+reviewedBy: []

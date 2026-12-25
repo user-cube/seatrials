@@ -1,0 +1,12 @@
+topic: oci-images
+question: What is an image digest?
+correct: A hash that is calculated from the content
+wrong:
+  - A name that the author of the image chooses
+  - A number that grows with each new version
+  - A summary of the changes in the last build
+explanation:
+  en: It looks like @sha256:… and always means the same image. A tag is only a name.
+  pt: Tem a forma @sha256:… e significa sempre a mesma imagem. Uma tag é só um nome.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

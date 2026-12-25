@@ -1,0 +1,42 @@
+sources:
+  - - "Kyverno: Customization"
+    - https://kyverno.io/docs/installation/customization/
+  - - "Kyverno: High availability"
+    - https://kyverno.io/docs/guides/high-availability/
+  - - "Kyverno: Monitoring"
+    - https://kyverno.io/docs/guides/monitoring/
+  - - "Kyverno: Upgrading"
+    - https://kyverno.io/docs/installation/upgrading/
+items:
+  - value: 32%
+    text:
+      en: of the exam is writing policies
+      pt: do exame é escrever políticas
+  - value: "4"
+    text:
+      en: "controllers: admission, background, reports and cleanup"
+      pt: "controllers: admission, background, reports e cleanup"
+  - value: 3+
+    text:
+      en: replicas of the admission controller, for high availability
+      pt: réplicas do admission controller, para alta disponibilidade
+  - value: 1 h
+    text:
+      en: between two background scans, by default
+      pt: entre dois background scans, por omissão
+  - value: 10 s
+    text:
+      en: the webhook timeout by default. The maximum is 30
+      pt: o timeout do webhook por omissão. O máximo é 30
+  - value: 1 min
+    text:
+      en: between two checks of the TTL labels
+      pt: entre duas verificações das labels de TTL
+  - value: "8000"
+    text:
+      en: the port of the metrics
+      pt: a porta das métricas
+  - value: "1.20"
+    text:
+      en: the first version that does not run ClusterPolicy
+      pt: a primeira versão que não executa ClusterPolicy

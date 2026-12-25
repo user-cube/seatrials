@@ -1,0 +1,33 @@
+summary:
+  en: Only images that somebody you trust has signed.
+  pt: Só imagens que alguém em quem confias assinou.
+concepts:
+  - term:
+      en: Attestor
+      pt: Attestor
+    text:
+      en: "Who can sign: a key, a certificate, or an identity."
+      pt: "Quem pode assinar: uma chave, um certificado, ou uma identidade."
+  - term:
+      en: Attestation
+      pt: Attestation
+    text:
+      en: Signed information about the image, such as an SBOM.
+      pt: Informação assinada sobre a imagem, como um SBOM.
+  - term:
+      en: Keyless
+      pt: Keyless
+    text:
+      en: An identity (issuer and subject), and no key to keep.
+      pt: Uma identidade (issuer e subject), e nenhuma chave para guardar.
+  - term:
+      en: imageReferences
+      pt: imageReferences
+    text:
+      en: Which images. Now matchImageReferences.
+      pt: Que imagens. Agora matchImageReferences.
+exam:
+  - en: mutateDigest changes the tag to the digest that was verified.
+    pt: mutateDigest muda a tag para o digest que foi verificado.
+  - en: It works with Cosign and Notary.
+    pt: Funciona com Cosign e Notary.

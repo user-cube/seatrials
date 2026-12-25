@@ -1,0 +1,12 @@
+topic: policies-in-a-cluster
+question: A policy in Audit mode finds a bad Deployment in a new request. What happens?
+correct: It is created, and the failure is in a report
+wrong:
+  - It is refused, and the user sees a message
+  - It is created, but with no replicas at first
+  - It is refused, but only outside of production
+explanation:
+  en: Audit never blocks. Change to Enforce or Deny when the reports are clean.
+  pt: Audit nunca bloqueia. Muda para Enforce ou Deny quando os relatórios estiverem limpos.
+source: https://kyverno.io/docs/guides/reports/
+reviewedBy: []

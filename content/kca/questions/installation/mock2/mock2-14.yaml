@@ -1,0 +1,12 @@
+topic: custom-resources
+question: What is a GlobalContextEntry for?
+correct: It keeps data in a cache, for the policies that need it
+wrong:
+  - It joins the policies of all the clusters of a company
+  - It has the passwords that the policies need for a registry
+  - It gives one name to a group of many different policies
+explanation:
+  en: It can have Kubernetes resources, or the answer of another API. So the policies make fewer calls.
+  pt: Pode ter recursos do Kubernetes, ou a resposta de outra API. Assim, as políticas fazem menos chamadas.
+source: https://kyverno.io/docs/policy-types/global-context-caching/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: permissions
+question: A policy must generate Deployments, but Kyverno has no permission. What is the best solution?
+correct: A ClusterRole with a label that Kyverno aggregates
+wrong:
+  - A binding of cluster-admin for each of the controllers
+  - A change by hand in the ClusterRole of the Helm chart
+  - A new user account, with its password in the policy
+explanation:
+  en: 'The label rbac.kyverno.io/aggregate-to-background-controller: "true" adds the permissions. An upgrade does not delete your own ClusterRole.'
+  pt: 'A label rbac.kyverno.io/aggregate-to-background-controller: "true" acrescenta as permissões. Uma atualização não apaga o teu próprio ClusterRole.'
+source: https://kyverno.io/docs/installation/customization/
+reviewedBy: []

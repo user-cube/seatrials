@@ -1,0 +1,27 @@
+summary:
+  en: A place to try JMESPath, the language of ClusterPolicy.
+  pt: Um sítio para experimentar JMESPath, a linguagem da ClusterPolicy.
+concepts:
+  - term:
+      en: kyverno jp query
+      pt: kyverno jp query
+    text:
+      en: "Runs an expression on a file: -i pod.yaml."
+      pt: "Corre uma expressão num ficheiro: -i pod.yaml."
+  - term:
+      en: kyverno jp function
+      pt: kyverno jp function
+    text:
+      en: Shows the functions, such as time_since.
+      pt: Mostra as funções, como time_since.
+  - term:
+      en: kyverno jp parse
+      pt: kyverno jp parse
+    text:
+      en: Shows how an expression is read.
+      pt: Mostra como uma expressão é lida.
+exam:
+  - en: "| gives the result to the next step. || gives a default value."
+    pt: "| dá o resultado ao passo seguinte. || dá um valor por omissão."
+  - en: The CLI of 1.20 does not have jp. The policies use CEL now.
+    pt: O CLI do 1.20 não tem jp. As políticas usam agora CEL.

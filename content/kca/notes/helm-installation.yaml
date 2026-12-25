@@ -1,0 +1,33 @@
+summary:
+  en: Helm is the recommended way for production.
+  pt: O Helm é a forma recomendada para produção.
+concepts:
+  - term:
+      en: Admission controller
+      pt: Admission controller
+    text:
+      en: Answers the webhooks. The only one that is required.
+      pt: Responde aos webhooks. O único obrigatório.
+  - term:
+      en: Background controller
+      pt: Background controller
+    text:
+      en: Generates, and changes existing resources.
+      pt: Gera, e muda recursos existentes.
+  - term:
+      en: Reports controller
+      pt: Reports controller
+    text:
+      en: Scans what exists, and writes the reports.
+      pt: Examina o que existe, e escreve os relatórios.
+  - term:
+      en: Cleanup controller
+      pt: Cleanup controller
+    text:
+      en: Deletes by a schedule or by a TTL label.
+      pt: Apaga por um horário ou por uma label de TTL.
+exam:
+  - en: The version of the chart is not the version of Kyverno.
+    pt: A versão do chart não é a versão do Kyverno.
+  - en: After an uninstall, a webhook left behind can block the cluster.
+    pt: Depois de desinstalar, um webhook que ficou pode bloquear o cluster.

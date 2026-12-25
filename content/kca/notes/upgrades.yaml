@@ -1,0 +1,27 @@
+summary:
+  en: Read the notes of each version, test, and upgrade with Helm.
+  pt: Lê as notas de cada versão, testa, e atualiza com o Helm.
+concepts:
+  - term:
+      en: To 1.20
+      pt: Para 1.20
+    text:
+      en: ClusterPolicy and CleanupPolicy stay in the cluster, but do nothing. Migrate first.
+      pt: ClusterPolicy e CleanupPolicy ficam no cluster, mas não fazem nada. Migra primeiro.
+  - term:
+      en: YAML manifest
+      pt: Manifesto YAML
+    text:
+      en: "No direct upgrade: remove it, and install the new one."
+      pt: "Sem atualização direta: remove-o, e instala o novo."
+  - term:
+      en: kyverno migrate
+      pt: kyverno migrate
+    text:
+      en: Writes the objects in the new API version. It does not translate policies.
+      pt: Escreve os objetos na nova versão da API. Não traduz políticas.
+exam:
+  - en: "A new image tag is not an upgrade: the CRDs change too."
+    pt: "Uma nova tag da imagem não é uma atualização: os CRDs também mudam."
+  - en: Helm stops the upgrade to 1.20 if there are old policies.
+    pt: O Helm para a atualização para 1.20 se houver políticas antigas.

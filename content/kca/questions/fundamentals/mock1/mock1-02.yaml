@@ -1,0 +1,12 @@
+topic: policies-and-rules
+question: How many actions, such as validate or mutate, can one rule of a ClusterPolicy have?
+correct: Only one, so you need one rule for each action
+wrong:
+  - Two, but only if one of the two is a validate
+  - All of them, and they run in alphabetical order
+  - None, because the action is set for the policy
+explanation:
+  en: A policy can have many rules. The newer types have one kind for each action, such as ValidatingPolicy.
+  pt: Uma política pode ter muitas regras. Os tipos mais novos têm um kind para cada ação, como ValidatingPolicy.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/overview/
+reviewedBy: []

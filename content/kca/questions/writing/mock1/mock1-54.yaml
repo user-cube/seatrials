@@ -1,0 +1,12 @@
+topic: cel-expressions
+question: Every container must have an image from registry.example.com. Which CEL function do you use on the list of containers?
+correct: all()
+wrong:
+  - exists()
+  - size()
+  - map()
+explanation:
+  en: all() is true only if the condition is true for each element. exists() needs only one.
+  pt: all() só é verdadeiro se a condição for verdadeira para cada elemento. exists() só precisa de um.
+source: https://kubernetes.io/docs/reference/using-api/cel/
+reviewedBy: []

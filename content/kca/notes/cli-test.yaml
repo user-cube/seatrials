@@ -1,0 +1,27 @@
+summary:
+  en: Does the policy give the result that I expect?
+  pt: A política dá o resultado que espero?
+concepts:
+  - term:
+      en: kyverno-test.yaml
+      pt: kyverno-test.yaml
+    text:
+      en: policies, resources and results.
+      pt: policies, resources e results.
+  - term:
+      en: result
+      pt: result
+    text:
+      en: pass, fail or skip, for each resource.
+      pt: pass, fail ou skip, para cada recurso.
+  - term:
+      en: --test-case-selector
+      pt: --test-case-selector
+    text:
+      en: Only some of the tests.
+      pt: Só alguns dos testes.
+exam:
+  - en: "A bad resource has result: fail, and then the test is good."
+    pt: "Um recurso mau tem result: fail, e então o teste está bom."
+  - en: apply finds bad resources. test finds bad policies.
+    pt: apply encontra recursos maus. test encontra políticas más.

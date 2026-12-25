@@ -1,0 +1,12 @@
+topic: controller-flags
+question: What do you need, so that Kyverno receives no request at all from the namespace kube-system?
+correct: A namespaceSelector in the webhooks of its ConfigMap
+wrong:
+  - An exclude block in one of the validate policies
+  - A flag with a longer time for the background scan
+  - A PolicyException in the namespace kube-system
+explanation:
+  en: The API server then does not call Kyverno. An exclude is evaluated only after the call.
+  pt: O API server não chama então o Kyverno. Um exclude só é avaliado depois da chamada.
+source: https://kyverno.io/docs/installation/customization/
+reviewedBy: []

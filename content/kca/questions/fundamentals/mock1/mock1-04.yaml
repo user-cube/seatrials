@@ -1,0 +1,12 @@
+topic: yaml-manifests
+question: Which four fields do you find at the top level of almost every Kubernetes manifest?
+correct: apiVersion, kind, metadata and spec
+wrong:
+  - name, image, ports and volumes
+  - version, type, labels and status
+  - group, resource, rules and verbs
+explanation:
+  en: A Kyverno policy has the same form. Kubernetes writes the status, and not you.
+  pt: Uma política do Kyverno tem a mesma forma. O status é escrito pelo Kubernetes, e não por ti.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+reviewedBy: []

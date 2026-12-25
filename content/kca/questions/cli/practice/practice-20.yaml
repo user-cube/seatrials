@@ -1,0 +1,12 @@
+topic: cli-test
+question: How do you run only the tests of one policy, in a folder with many?
+correct: With --test-case-selector "policy=name"
+wrong:
+  - With --fail-only and the name of the policy
+  - With --require-tests and the name of the file
+  - With --git-branch and the name of the policy
+explanation:
+  en: You can also choose a rule or a resource. --fail-only shows only the tests that failed.
+  pt: Também podes escolher uma regra ou um recurso. --fail-only mostra só os testes que falharam.
+source: https://kyverno.io/docs/kyverno-cli/reference/kyverno_test/
+reviewedBy: []

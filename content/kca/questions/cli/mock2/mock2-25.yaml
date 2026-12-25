@@ -1,0 +1,12 @@
+topic: cli-apply
+question: How can kyverno apply use policies that are in a Git repository?
+correct: You give the URL, and the branch with --git-branch
+wrong:
+  - You give the URL, and the password in the policy file
+  - It cannot, so you must always clone the repository first
+  - You give the name, and the CLI looks for it in GitHub
+explanation:
+  en: It is useful to try the public library of Kyverno policies.
+  pt: É útil para experimentar a biblioteca pública de políticas do Kyverno.
+source: https://kyverno.io/docs/kyverno-cli/reference/kyverno_apply/
+reviewedBy: []

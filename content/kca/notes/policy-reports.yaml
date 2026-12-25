@@ -1,0 +1,27 @@
+summary:
+  en: A report is the state now, and not a history.
+  pt: Um relatório é o estado agora, e não um histórico.
+concepts:
+  - term:
+      en: pass, fail, skip
+      pt: pass, fail, skip
+    text:
+      en: Good / bad / the rule was not used.
+      pt: Bom / mau / a regra não foi usada.
+  - term:
+      en: warn, error
+      pt: warn, error
+    text:
+      en: Only a warning / the evaluation had a problem.
+      pt: Só um aviso / a avaliação teve um problema.
+  - term:
+      en: Policy Reporter
+      pt: Policy Reporter
+    text:
+      en: A web page for the reports.
+      pt: Uma página web para os relatórios.
+exam:
+  - en: A blocked resource has no report, because it does not exist.
+    pt: Um recurso bloqueado não tem relatório, porque não existe.
+  - en: The report is deleted with its resource.
+    pt: O relatório é apagado com o seu recurso.

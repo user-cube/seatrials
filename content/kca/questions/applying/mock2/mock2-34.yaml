@@ -1,0 +1,12 @@
+topic: policy-settings
+question: What is the default timeout of a policy webhook, and its maximum?
+correct: 10 seconds, and at most 30
+wrong:
+  - 1 second, and at most 10
+  - 30 seconds, and at most 60
+  - 60 seconds, and no maximum
+explanation:
+  en: You change it with webhookConfiguration.timeoutSeconds. A call to an external service can need more time.
+  pt: Mudas isto com webhookConfiguration.timeoutSeconds. Uma chamada a um serviço externo pode precisar de mais tempo.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/policy-settings/
+reviewedBy: []

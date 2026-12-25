@@ -1,0 +1,12 @@
+topic: preconditions
+question: 'A precondition has key: "{{ request.operation }}", operator: Equals, value: DELETE. When does the rule run?'
+correct: Only when somebody deletes the resource
+wrong:
+  - Only when the resource was deleted before
+  - Always, but not when somebody deletes it
+  - Only when Kyverno itself deletes something
+explanation:
+  en: Then use request.oldObject, because request.object is empty for a delete.
+  pt: Depois usa request.oldObject, porque request.object está vazio num delete.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/preconditions/
+reviewedBy: []

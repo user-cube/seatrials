@@ -1,0 +1,12 @@
+topic: policy-reports
+question: Why can a team read the results of the policies, and not change the policies?
+correct: Reports are separate resources, with their own permissions
+wrong:
+  - Reports are only files, which Kyverno sends by e-mail to them
+  - Policies cannot be changed by anybody after they are created
+  - Policies are encrypted, and only the reports are plain text
+explanation:
+  en: With RBAC, give only get and list on policyreports. The report is in the namespace of the team.
+  pt: Com RBAC, dá só get e list em policyreports. O relatório está no namespace da equipa.
+source: https://kyverno.io/docs/guides/reports/
+reviewedBy: []
