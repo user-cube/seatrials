@@ -1,0 +1,12 @@
+topic: material-ui
+question: How do you write a title with the style of the theme, in Material UI?
+correct: <Typography variant="h5">
+wrong:
+  - <Title size="5" theme>
+  - <Text style="theme-h5">
+  - <Grid title="h5" item>
+explanation:
+  en: The theme decides the font and the size of each variant.
+  pt: O tema decide a fonte e o tamanho de cada variant.
+source: https://v4.mui.com/components/typography/
+reviewedBy: []

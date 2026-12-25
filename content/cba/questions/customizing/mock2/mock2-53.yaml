@@ -1,0 +1,12 @@
+topic: react-code
+question: What does {error && <Alert />} show in JSX?
+correct: The Alert, only when there is an error
+wrong:
+  - The Alert, always, with the error in it
+  - The error, and then the Alert below it
+  - The Alert, only when there is no error
+explanation:
+  en: When the left side is false, React shows nothing.
+  pt: Quando o lado esquerdo é false, o React não mostra nada.
+source: https://react.dev/learn/conditional-rendering
+reviewedBy: []

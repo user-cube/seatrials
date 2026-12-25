@@ -1,0 +1,12 @@
+topic: local-projects
+question: You clone a Backstage project from Git. What do you run first, before yarn start?
+correct: yarn install
+wrong:
+  - yarn new --all-the-packages
+  - yarn build:backend
+  - npx @backstage/create-app
+explanation:
+  en: The dependencies are not in Git. create-app is only for a new project.
+  pt: As dependências não estão no Git. O create-app é só para um projeto novo.
+source: https://backstage.io/docs/getting-started/
+reviewedBy: []

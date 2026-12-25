@@ -1,0 +1,12 @@
+topic: typescript
+question: yarn start works, but yarn tsc gives errors. How is this possible?
+correct: The development server does not check the types
+wrong:
+  - The errors of tsc are only a matter of code style
+  - The command tsc reads the files of another project
+  - The development server corrects the types by itself
+explanation:
+  en: Each step does one thing. So run yarn tsc before a commit, and in CI.
+  pt: Cada passo faz uma coisa. Por isso, corre yarn tsc antes de um commit, e no CI.
+source: https://backstage.io/docs/tooling/cli/build-system/#type-checking
+reviewedBy: []

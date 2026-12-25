@@ -1,0 +1,12 @@
+topic: local-development
+question: Which command finds probable mistakes in the code, with ESLint?
+correct: yarn lint:all
+wrong:
+  - yarn tsc:full
+  - yarn prettier:check
+  - yarn build:all
+explanation:
+  en: yarn lint only looks at what changed since the main branch.
+  pt: yarn lint só vê o que mudou desde o branch principal.
+source: https://backstage.io/docs/tooling/cli/build-system/
+reviewedBy: []

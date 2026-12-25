@@ -1,0 +1,12 @@
+topic: customizing-plugins
+question: A card is only useful for entities with one annotation. How do you show it only there, in the older system?
+correct: With EntitySwitch and a condition
+wrong:
+  - With a new kind for these entities
+  - With a second page for each entity
+  - With a style that hides the others
+explanation:
+  en: "For example: <EntitySwitch.Case if={isGithubActionsAvailable}>."
+  pt: "Por exemplo: <EntitySwitch.Case if={isGithubActionsAvailable}>."
+source: https://backstage.io/docs/features/software-catalog/catalog-customization--old/
+reviewedBy: []

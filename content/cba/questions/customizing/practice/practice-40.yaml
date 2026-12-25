@@ -1,0 +1,12 @@
+topic: material-ui
+question: The style of one plugin does not change with your Material UI theme. What can be the reason?
+correct: The plugin uses Backstage UI
+wrong:
+  - The plugin has no backend part
+  - The plugin has a page of its own
+  - The plugin is not in the catalog
+explanation:
+  en: Backstage UI has its own CSS variables. During the change, you keep two themes.
+  pt: O Backstage UI tem as suas próprias variáveis CSS. Durante a mudança, manténs dois temas.
+source: https://backstage.io/docs/conf/user-interface/
+reviewedBy: []

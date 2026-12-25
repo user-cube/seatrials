@@ -1,0 +1,12 @@
+topic: react-code
+question: You write count = count + 1 in a component, and the screen does not change. Why?
+correct: React renders again only when you call the setter
+wrong:
+  - React renders again only when the page is reloaded
+  - React shows numbers only when they are inside a string
+  - React shows new values only when there is a useEffect
+explanation:
+  en: Use const [count, setCount] = useState(0), and setCount(count + 1).
+  pt: Usa const [count, setCount] = useState(0), e setCount(count + 1).
+source: https://react.dev/learn/state-a-components-memory
+reviewedBy: []

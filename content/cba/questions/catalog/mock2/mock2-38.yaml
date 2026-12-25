@@ -1,0 +1,12 @@
+topic: manual-locations
+question: "When is type: file a good choice for a location?"
+correct: For local development and examples
+wrong:
+  - For the production, because it is faster
+  - For the repositories that are private
+  - For the files that change many times
+explanation:
+  en: "In production, use type: url. A container does not have your files."
+  pt: "Em produção, usa type: url. Um container não tem os teus ficheiros."
+source: https://backstage.io/docs/features/software-catalog/configuration/
+reviewedBy: []

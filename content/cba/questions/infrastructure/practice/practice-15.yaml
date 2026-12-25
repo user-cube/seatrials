@@ -1,0 +1,12 @@
+topic: production
+question: You split the backend into two deployments, with different plugins. What must you change?
+correct: How the plugins find each other
+wrong:
+  - The language of all the plugins
+  - The number of the main release
+  - The names of all the entities
+explanation:
+  en: The discovery service must return the right address for each plugin.
+  pt: O discovery service tem de devolver o endereço certo para cada plugin.
+source: https://backstage.io/docs/deployment/scaling/
+reviewedBy: []

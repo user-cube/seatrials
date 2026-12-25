@@ -1,0 +1,12 @@
+topic: customizing-plugins
+question: In the new frontend system, how do you turn off one page of a plugin?
+correct: In app.extensions, with its ID and false
+wrong:
+  - In backend.plugins, with its name and null
+  - In package.json, with a line that removes it
+  - In catalog.rules, with an empty list of pages
+explanation:
+  en: "For example: - page:tech-radar: false. An extension can also have config."
+  pt: "Por exemplo: - page:tech-radar: false. Uma extensão também pode ter config."
+source: https://backstage.io/docs/frontend-system/building-apps/configuring-extensions/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: annotations
+question: What does backstage.io/source-location give to a component?
+correct: The address of its source code
+wrong:
+  - The city where its owner works
+  - The cluster where it now runs
+  - The page where it was registered
+explanation:
+  en: The page shows it as the link View Source. For GitHub files, the catalog adds it alone.
+  pt: A página mostra-o como a ligação View Source. Para ficheiros do GitHub, o catálogo acrescenta-o sozinho.
+source: https://backstage.io/docs/features/software-catalog/well-known-annotations/
+reviewedBy: []

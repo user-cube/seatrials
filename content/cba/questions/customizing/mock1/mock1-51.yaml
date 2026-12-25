@@ -1,0 +1,12 @@
+topic: react-code
+question: What are props in React?
+correct: The values that a parent gives to a component
+wrong:
+  - The values that a component keeps and changes
+  - The files that a component needs in the build
+  - The tests that a component must always pass
+explanation:
+  en: What a component keeps itself is its state.
+  pt: O que um componente guarda ele próprio é o seu estado.
+source: https://react.dev/learn/passing-props-to-a-component
+reviewedBy: []

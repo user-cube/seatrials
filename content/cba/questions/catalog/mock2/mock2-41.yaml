@@ -1,0 +1,12 @@
+topic: automated-ingestion
+question: You installed the GitHub module for the catalog, but it finds nothing. What else does it need?
+correct: Its configuration, under catalog.providers.github
+wrong:
+  - Its own page, under the routes of the frontend
+  - Its own copy of the catalog, in a new database
+  - Its own annotation, in every one of the files
+explanation:
+  en: It needs the organization, the path of the file and a schedule. It uses the token of the integration.
+  pt: Precisa da organização, do caminho do ficheiro e de um horário. Usa o token da integração.
+source: https://backstage.io/docs/integrations/github/discovery/
+reviewedBy: []

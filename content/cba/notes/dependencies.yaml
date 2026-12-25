@@ -1,0 +1,33 @@
+summary:
+  en: One repository, many packages. Yarn connects them with workspaces.
+  pt: Um repositório, muitos pacotes. O Yarn liga-os com workspaces.
+concepts:
+  - term:
+      en: Frontend plugin
+      pt: Plugin de frontend
+    text:
+      en: yarn --cwd packages/app add …
+      pt: yarn --cwd packages/app add …
+  - term:
+      en: Backend plugin
+      pt: Plugin de backend
+    text:
+      en: yarn --cwd packages/backend add …
+      pt: yarn --cwd packages/backend add …
+  - term:
+      en: yarn.lock
+      pt: yarn.lock
+    text:
+      en: The exact versions. It goes to Git.
+      pt: As versões exatas. Vai para o Git.
+  - term:
+      en: versions:bump
+      pt: versions:bump
+    text:
+      en: Moves all the @backstage packages together.
+      pt: Muda todos os pacotes @backstage em conjunto.
+exam:
+  - en: Do not add dependencies of a package to the root.
+    pt: Não ponhas as dependências de um pacote na raiz.
+  - en: Two versions of React break the hooks.
+    pt: Duas versões do React partem os hooks.

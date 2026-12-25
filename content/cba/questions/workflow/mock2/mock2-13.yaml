@@ -1,0 +1,12 @@
+topic: dependencies
+question: The page shows errors about hooks, after a new plugin. yarn why react shows two versions. What is the problem?
+correct: There must be only one React in the app
+wrong:
+  - The plugin has no page in the sidebar
+  - The backend needs a React of its own
+  - The version of Yarn is not the latest one
+explanation:
+  en: Hooks only work with one copy of React. Align the versions of the packages.
+  pt: Os hooks só funcionam com uma cópia do React. Alinha as versões dos pacotes.
+source: https://react.dev/warnings/invalid-hook-call-warning
+reviewedBy: []

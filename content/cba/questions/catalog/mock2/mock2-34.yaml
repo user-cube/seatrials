@@ -1,0 +1,12 @@
+topic: populating-the-catalog
+question: "An entity has spec.owner: payments. Which entity does this mean by default?"
+correct: group:default/payments
+wrong:
+  - user:default/payments
+  - system:default/payments
+  - component:payments/owner
+explanation:
+  en: For the owner, the default kind is Group. For a person, write user:ana.
+  pt: Para o owner, o kind por omissão é Group. Para uma pessoa, escreve user:ana.
+source: https://backstage.io/docs/features/software-catalog/descriptor-format/
+reviewedBy: []

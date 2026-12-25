@@ -1,0 +1,12 @@
+topic: production
+question: How can you run more than one copy of the Backstage backend?
+correct: Identical copies, with the same database
+wrong:
+  - Identical copies, each with its database
+  - Only one copy can run, in any situation
+  - One copy for each user that is signed in
+explanation:
+  en: The backend keeps its state in the database, and the copies coordinate through it.
+  pt: O backend guarda o estado na base de dados, e as cópias coordenam-se através dela.
+source: https://backstage.io/docs/deployment/scaling/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: react-code
+question: What is useEffect for?
+correct: To work with something outside React, such as a timer
+wrong:
+  - To add an animation to a component, such as a fade
+  - To keep a value between two renders, such as a name
+  - To give a style to a component, such as a new color
+explanation:
+  en: It runs after the render. The array at the end says which values make it run again.
+  pt: Corre depois de desenhar. O array no fim diz que valores o fazem correr de novo.
+source: https://react.dev/reference/react/useEffect
+reviewedBy: []

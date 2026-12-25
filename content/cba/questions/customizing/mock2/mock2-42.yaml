@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: A plugin has the packages todo, todo-backend and todo-common. What is in todo-common?
+correct: Code that both of the others can use
+wrong:
+  - The pages that all the users can see
+  - The tests that all the plugins must run
+  - The settings that a user can change
+explanation:
+  en: For example, types. It must work in the browser and in Node.js.
+  pt: Por exemplo, tipos. Tem de funcionar no browser e no Node.js.
+source: https://backstage.io/docs/overview/architecture-overview/
+reviewedBy: []

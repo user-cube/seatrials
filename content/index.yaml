@@ -55,3 +55,7 @@
   name: OTCA
   title: OpenTelemetry Certified Associate
   maturity: alpha
+- id: cba
+  name: CBA
+  title: Certified Backstage Associate
+  maturity: alpha

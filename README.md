@@ -8,7 +8,7 @@ Free, open source practice for the six Kubernetes certifications of the CNCF, th
 
 **[Open the site: seatrials.ruicoelho.dev](https://seatrials.ruicoelho.dev)**
 
-<a href="https://seatrials.ruicoelho.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png"><img src="docs/images/home-light.png" alt="The first page of the site, with a card for each exam: KCNA, KCSA, CKA, CKAD, CKS, CKNE, ICA, PCA, CCA, CGOA, CAPA, KCA and OTCA"></picture></a>
+<a href="https://seatrials.ruicoelho.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png"><img src="docs/images/home-light.png" alt="The first page of the site, with a card for each exam: KCNA, KCSA, CKA, CKAD, CKS, CKNE, ICA, PCA, CCA, CGOA, CAPA, KCA, OTCA and CBA"></picture></a>
 
 ## Exams
 
@@ -27,6 +27,7 @@ Free, open source practice for the six Kubernetes certifications of the CNCF, th
 | <a href="https://seatrials.ruicoelho.dev/capa"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-capa-dark.png"><img src="docs/images/exam-capa-light.png" width="400" alt="The CAPA page, with a cargo ship that fills up as you practise"></picture></a> | **[CAPA](https://seatrials.ruicoelho.dev/capa)**<br>Certified Argo Project Associate<br><br>**Alpha** | 168 questions<br>2 mock exams<br>Notes and quick reference |
 | <a href="https://seatrials.ruicoelho.dev/kca"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-kca-dark.png"><img src="docs/images/exam-kca-light.png" width="400" alt="The KCA page, with a cargo ship that fills up as you practise"></picture></a> | **[KCA](https://seatrials.ruicoelho.dev/kca)**<br>Kyverno Certified Associate<br><br>**Alpha** | 163 questions<br>2 mock exams<br>Notes and quick reference |
 | <a href="https://seatrials.ruicoelho.dev/otca"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-otca-dark.png"><img src="docs/images/exam-otca-light.png" width="400" alt="The OTCA page, with a cargo ship that fills up as you practise"></picture></a> | **[OTCA](https://seatrials.ruicoelho.dev/otca)**<br>OpenTelemetry Certified Associate<br><br>**Alpha** | 157 questions<br>2 mock exams<br>Notes and quick reference |
+| <a href="https://seatrials.ruicoelho.dev/cba"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-cba-dark.png"><img src="docs/images/exam-cba-light.png" width="400" alt="The CBA page, with a cargo ship that fills up as you practise"></picture></a> | **[CBA](https://seatrials.ruicoelho.dev/cba)**<br>Certified Backstage Associate<br><br>**Alpha** | 160 questions<br>2 mock exams<br>Notes and quick reference |
 
 Each exam follows the domains and weights of its official curriculum, with links to the official pages of each topic and the rules of the exam.
 

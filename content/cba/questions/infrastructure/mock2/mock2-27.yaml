@@ -1,0 +1,12 @@
+topic: client-and-server
+question: Which path does the browser call for proxy.endpoints./builds in the default setup?
+correct: /api/proxy/builds
+wrong:
+  - /builds/proxy
+  - /proxy/api/builds
+  - /api/builds
+explanation:
+  en: The backend sends the request to the target, with the headers of the configuration.
+  pt: O backend envia o pedido para o target, com os cabeçalhos da configuração.
+source: https://backstage.io/docs/plugins/proxying/
+reviewedBy: []

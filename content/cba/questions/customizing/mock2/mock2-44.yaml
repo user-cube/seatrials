@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: Your backend plugin needs a logger and a database. How does it get them?
+correct: It declares them in deps, and Backstage gives them
+wrong:
+  - It creates them, with a new object for each request
+  - It imports them, from the code of the catalog plugin
+  - It reads them, from the browser of the current user
+explanation:
+  en: "These are core services: coreServices.logger, coreServices.database."
+  pt: "São core services: coreServices.logger, coreServices.database."
+source: https://backstage.io/docs/backend-system/building-plugins-and-modules/index/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: local-projects
+question: What does the file catalog-info.yaml in the root of a new Backstage project describe?
+correct: The project itself, as an entity
+wrong:
+  - The colors and the logo of the portal
+  - The packages that Yarn must install
+  - The port and the address of the backend
+explanation:
+  en: The portal can be in its own catalog, as any other software.
+  pt: O portal pode estar no seu próprio catálogo, como qualquer outro software.
+source: https://backstage.io/docs/getting-started/
+reviewedBy: []

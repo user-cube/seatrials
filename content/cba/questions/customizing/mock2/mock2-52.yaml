@@ -1,0 +1,12 @@
+topic: react-code
+question: Where can you call a hook, such as useState?
+correct: At the top level of a component
+wrong:
+  - Inside an if, or inside a loop
+  - In a file of the backend
+  - In any function of the app
+explanation:
+  en: React needs the same order of hooks in each render. Your own hooks can call others too.
+  pt: O React precisa da mesma ordem de hooks em cada render. Os teus próprios hooks também podem chamar outros.
+source: https://react.dev/reference/rules/rules-of-hooks
+reviewedBy: []

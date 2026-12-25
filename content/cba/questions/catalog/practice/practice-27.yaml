@@ -1,0 +1,12 @@
+topic: ingestion-problems
+question: "You write catalog.rules with only allow: [Template]. The components are rejected now. Why?"
+correct: Your rule replaces the default rule
+wrong:
+  - A Template must be written before a rule
+  - A rule can never have only one of the kinds
+  - The components need the kind Template too
+explanation:
+  en: "Write all the kinds that you need: [Component, API, Location, Template]."
+  pt: "Escreve todos os kinds de que precisas: [Component, API, Location, Template]."
+source: https://backstage.io/docs/features/software-catalog/configuration/
+reviewedBy: []

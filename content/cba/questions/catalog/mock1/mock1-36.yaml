@@ -1,0 +1,12 @@
+topic: manual-locations
+question: How does a user add an existing component in the portal?
+correct: With the URL of its catalog file, in Register existing component
+wrong:
+  - With an email to the administrator, who changes the database
+  - With a new template, which copies the code of the component
+  - With a restart of the backend, which reads all of the disks
+explanation:
+  en: Backstage analyzes the URL and shows what it found. Then you import it.
+  pt: O Backstage analisa o URL e mostra o que encontrou. Depois importas.
+source: https://backstage.io/docs/getting-started/register-a-component/
+reviewedBy: []

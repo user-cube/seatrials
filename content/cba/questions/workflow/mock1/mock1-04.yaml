@@ -1,0 +1,12 @@
+topic: local-projects
+question: What is in packages/app of a Backstage project?
+correct: The frontend, a React application
+wrong:
+  - The backend, a Node.js application
+  - The plugins that your team writes
+  - The files that describe the entities
+explanation:
+  en: packages/backend has the backend. Your plugins go to the plugins folder.
+  pt: packages/backend tem o backend. Os teus plugins vão para a pasta plugins.
+source: https://backstage.io/docs/getting-started/
+reviewedBy: []

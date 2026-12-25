@@ -1,0 +1,12 @@
+topic: dependencies
+question: How do you add a package to the backend, from the root of the project?
+correct: yarn --cwd packages/backend add <package>
+wrong:
+  - yarn install <package> --only-backend
+  - npm install <package> in the root folder
+  - yarn new <package> --backend --from-root
+explanation:
+  en: The same with yarn workspace backend add <package>.
+  pt: O mesmo com yarn workspace backend add <package>.
+source: https://backstage.io/docs/getting-started/configure-app-with-plugins/
+reviewedBy: []

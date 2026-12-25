@@ -1,0 +1,33 @@
+summary:
+  en: There are two frontend systems. Know both.
+  pt: Há dois sistemas de frontend. Conhece os dois.
+concepts:
+  - term:
+      en: "Older: App.tsx"
+      pt: "Antigo: App.tsx"
+    text:
+      en: A Route for each page.
+      pt: Uma Route para cada página.
+  - term:
+      en: "Older: Root.tsx"
+      pt: "Antigo: Root.tsx"
+    text:
+      en: The sidebar.
+      pt: A barra lateral.
+  - term:
+      en: "Older: EntityPage.tsx"
+      pt: "Antigo: EntityPage.tsx"
+    text:
+      en: The tabs and the cards of an entity.
+      pt: Os separadores e os cartões de uma entidade.
+  - term:
+      en: "New: app.extensions"
+      pt: "Novo: app.extensions"
+    text:
+      en: In app-config.yaml. On, off, or with config.
+      pt: Em app-config.yaml. Ligar, desligar, ou com config.
+exam:
+  - en: "app.packages: all finds the installed plugins."
+    pt: "app.packages: all encontra os plugins instalados."
+  - en: "Do not change node_modules: the next install removes it."
+    pt: "Não mudes node_modules: a próxima instalação remove a mudança."

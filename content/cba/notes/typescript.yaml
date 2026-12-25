@@ -1,0 +1,27 @@
+summary:
+  en: yarn tsc checks the types. yarn start does not.
+  pt: yarn tsc verifica os tipos. yarn start não.
+concepts:
+  - term:
+      en: yarn tsc
+      pt: yarn tsc
+    text:
+      en: Fast. Writes the definitions to dist-types.
+      pt: Rápido. Escreve as definições em dist-types.
+  - term:
+      en: yarn tsc:full
+      pt: yarn tsc:full
+    text:
+      en: Also the libraries. For CI.
+      pt: Também as bibliotecas. Para o CI.
+  - term:
+      en: .tsx
+      pt: .tsx
+    text:
+      en: TypeScript with React elements.
+      pt: TypeScript com elementos React.
+exam:
+  - en: "Run tsc before the build: the build needs dist-types."
+    pt: "Corre o tsc antes do build: o build precisa de dist-types."
+  - en: "title?: string is an optional property."
+    pt: "title?: string é uma propriedade opcional."

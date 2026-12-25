@@ -1,0 +1,12 @@
+topic: populating-the-catalog
+question: What is the usual name of the file that describes an entity?
+correct: catalog-info.yaml
+wrong:
+  - app-config.yaml
+  - entity.json
+  - backstage.json
+explanation:
+  en: It lives in the repository, next to the code. The team changes it with a normal commit.
+  pt: Vive no repositório, ao lado do código. A equipa muda-o com um commit normal.
+source: https://backstage.io/docs/features/software-catalog/descriptor-format/
+reviewedBy: []

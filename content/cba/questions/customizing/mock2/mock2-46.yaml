@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: The plugin of a vendor shows the errors of an external service. It needs a secret token. What is the simplest design?
+correct: A frontend plugin, and the proxy of Backstage
+wrong:
+  - A frontend plugin, and the token in its code
+  - A backend plugin, and no part in the frontend
+  - A new portal, and a link to it in the sidebar
+explanation:
+  en: A backend plugin is better when you need a cache, a database or more logic.
+  pt: Um plugin de backend é melhor quando precisas de cache, de base de dados ou de mais lógica.
+source: https://backstage.io/docs/plugins/proxying/
+reviewedBy: []

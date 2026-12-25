@@ -1,0 +1,12 @@
+topic: production
+question: What does a cache such as Redis give to a Backstage with several copies?
+correct: All the copies share the same cached data
+wrong:
+  - The copies do not need a database anymore
+  - The users stay signed in for a whole year
+  - The images of the copies become smaller
+explanation:
+  en: The default cache is in the memory of each process. It is good for local development.
+  pt: A cache por omissão está na memória de cada processo. É boa para desenvolvimento local.
+source: https://backstage.io/docs/overview/architecture-overview/
+reviewedBy: []

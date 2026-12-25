@@ -1,0 +1,12 @@
+topic: manual-locations
+question: "You add a kind: Location with three targets. What is it for?"
+correct: One entity points to many other files
+wrong:
+  - Three users can see one entity together
+  - One service runs in three data centers
+  - The catalog keeps three copies of a file
+explanation:
+  en: You register one address, and the catalog reads all of the targets.
+  pt: Registas um só endereço, e o catálogo lê todos os targets.
+source: https://backstage.io/docs/features/software-catalog/descriptor-format/
+reviewedBy: []

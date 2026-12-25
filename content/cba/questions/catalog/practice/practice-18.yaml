@@ -1,0 +1,12 @@
+topic: why-the-catalog
+question: A new developer wants to know who can answer questions about a service. Where is this in Backstage?
+correct: In the owner of the entity
+wrong:
+  - In the tags of the entity
+  - In the lifecycle of the entity
+  - In the namespace of the entity
+explanation:
+  en: The page has a link to the group, with its members.
+  pt: A página tem uma ligação para o grupo, com os seus membros.
+source: https://backstage.io/docs/features/software-catalog/
+reviewedBy: []

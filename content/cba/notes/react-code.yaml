@@ -1,0 +1,35 @@
+summary:
+  en: A component is a function that returns JSX.
+  pt: Um componente é uma função que devolve JSX.
+concepts:
+  - term:
+      en: props
+      pt: props
+    text:
+      en: Come from the parent.
+      pt: Vêm do pai.
+  - term:
+      en: useState
+      pt: useState
+    text:
+      en: A value that changes. Use the setter.
+      pt: Um valor que muda. Usa o setter.
+  - term:
+      en: useEffect
+      pt: useEffect
+    text:
+      en: Work outside React, after the render.
+      pt: Trabalho fora do React, depois do render.
+  - term:
+      en: useApi, useEntity
+      pt: useApi, useEntity
+    text:
+      en: "From Backstage: an API, and the current entity."
+      pt: "Do Backstage: uma API, e a entidade atual."
+exam:
+  - en: Hooks only at the top level of a component. Never in an if.
+    pt: Hooks só no nível de topo de um componente. Nunca num if.
+  - en: onClick={save}, and not onClick={save()}.
+    pt: onClick={save}, e não onClick={save()}.
+  - en: Each element of a list needs a key.
+    pt: Cada elemento de uma lista precisa de uma key.

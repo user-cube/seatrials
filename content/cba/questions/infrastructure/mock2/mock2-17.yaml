@@ -1,0 +1,12 @@
+topic: framework
+question: Why do people say that Backstage is more a library than a finished application?
+correct: You own the code of your app, and update it
+wrong:
+  - You cannot run it without another program
+  - You can use only one part of it in a page
+  - You read its code, but you cannot change it
+explanation:
+  en: create-app gives you a start. After it, the project is yours.
+  pt: O create-app dá-te um começo. Depois, o projeto é teu.
+source: https://backstage.io/docs/getting-started/keeping-backstage-updated/
+reviewedBy: []

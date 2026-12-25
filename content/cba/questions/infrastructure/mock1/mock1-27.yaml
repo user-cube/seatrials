@@ -1,0 +1,12 @@
+topic: client-and-server
+question: A frontend plugin must call an API that needs a secret token. What do you use?
+correct: The proxy of the backend, which adds the token
+wrong:
+  - The local storage, which keeps the token safe
+  - A variable in the React code, with the token
+  - The catalog file, with the token as a label
+explanation:
+  en: The browser calls /api/proxy/…, and the backend adds the header. It also solves problems with CORS.
+  pt: O browser chama /api/proxy/…, e o backend acrescenta o cabeçalho. Também resolve problemas de CORS.
+source: https://backstage.io/docs/plugins/proxying/
+reviewedBy: []

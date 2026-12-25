@@ -1,0 +1,27 @@
+summary:
+  en: The frontend runs in the browser, and the backend in Node.js.
+  pt: O frontend corre no browser, e o backend no Node.js.
+concepts:
+  - term:
+      en: /api/<plugin>
+      pt: /api/<plugin>
+    text:
+      en: Each backend plugin has its path.
+      pt: Cada plugin de backend tem o seu caminho.
+  - term:
+      en: Proxy
+      pt: Proxy
+    text:
+      en: /api/proxy/… adds the secret, and avoids CORS.
+      pt: /api/proxy/… acrescenta o segredo, e evita o CORS.
+  - term:
+      en: Database
+      pt: Base de dados
+    text:
+      en: One for each plugin.
+      pt: Uma para cada plugin.
+exam:
+  - en: "No secrets in the frontend: users can read them."
+    pt: "Sem segredos no frontend: os utilizadores podem lê-los."
+  - en: Backend plugins speak over HTTP, and not with function calls.
+    pt: Os plugins de backend falam por HTTP, e não com chamadas de funções.

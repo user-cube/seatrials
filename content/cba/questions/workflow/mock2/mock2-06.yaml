@@ -1,0 +1,12 @@
+topic: local-development
+question: Which tool runs the tests in a Backstage project?
+correct: Jest
+wrong:
+  - Webpack
+  - Prettier
+  - Rollup
+explanation:
+  en: You start it with yarn test. Webpack and Rollup build, and Prettier formats.
+  pt: Arranca-lo com yarn test. O Webpack e o Rollup constroem, e o Prettier formata.
+source: https://backstage.io/docs/tooling/cli/build-system/
+reviewedBy: []

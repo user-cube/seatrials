@@ -1,0 +1,12 @@
+topic: why-the-catalog
+question: What is the lifecycle of a Component?
+correct: How mature it is, such as production
+wrong:
+  - How long it runs, before the restart
+  - When it was created, and by which person
+  - How many versions of it can be used
+explanation:
+  en: The usual values are experimental, production and deprecated.
+  pt: Os valores habituais são experimental, production e deprecated.
+source: https://backstage.io/docs/features/software-catalog/descriptor-format/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: configuration
+question: Which one has the highest priority for app.title?
+correct: The variable APP_CONFIG_app_title
+wrong:
+  - The file app-config.yaml
+  - The file app-config.local.yaml
+  - The last file of the --config flags
+explanation:
+  en: Environment variables with this prefix come before all the files. Use them only for small changes.
+  pt: As variáveis de ambiente com este prefixo ganham a todos os ficheiros. Usa-as só para mudanças pequenas.
+source: https://backstage.io/docs/conf/writing/
+reviewedBy: []

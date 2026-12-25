@@ -1,0 +1,12 @@
+topic: annotations
+question: Which annotation tells TechDocs where the documentation is?
+correct: backstage.io/techdocs-ref
+wrong:
+  - backstage.io/docs-folder
+  - backstage.io/source-location
+  - backstage.io/view-url
+explanation:
+  en: The usual value is dir:. — the same folder as the catalog file.
+  pt: O valor habitual é dir:. — a mesma pasta do ficheiro do catálogo.
+source: https://backstage.io/docs/features/software-catalog/well-known-annotations/
+reviewedBy: []

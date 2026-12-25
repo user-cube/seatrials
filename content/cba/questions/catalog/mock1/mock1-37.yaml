@@ -1,0 +1,12 @@
+topic: manual-locations
+question: Where do you write a location that must always be in the catalog?
+correct: In app-config.yaml, under catalog.locations
+wrong:
+  - In package.json, under backstage.catalog
+  - In App.tsx, under the routes of the app
+  - In catalog-info.yaml, under spec.owner
+explanation:
+  en: Users cannot remove these from the portal. You must remove them from the configuration.
+  pt: Os utilizadores não as podem remover no portal. Tens de as tirar da configuração.
+source: https://backstage.io/docs/features/software-catalog/configuration/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: populating-the-catalog
+question: Which fields does the spec of a Component need?
+correct: type, lifecycle and owner
+wrong:
+  - name, version and image
+  - system, domain and tags
+  - title, links and labels
+explanation:
+  en: The name is in metadata. The system is optional.
+  pt: O nome está em metadata. O system é opcional.
+source: https://backstage.io/docs/features/software-catalog/descriptor-format/
+reviewedBy: []

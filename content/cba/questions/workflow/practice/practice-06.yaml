@@ -1,0 +1,12 @@
+topic: typescript
+question: What does an interface do in TypeScript?
+correct: It gives a name to the shape of an object
+wrong:
+  - It draws the page that the user can see
+  - It opens a connection to another service
+  - It creates an object when the code starts
+explanation:
+  en: For example, the props of a component. It does not exist when the code runs.
+  pt: Por exemplo, as props de um componente. Não existe quando o código corre.
+source: https://www.typescriptlang.org/docs/handbook/2/objects.html
+reviewedBy: []

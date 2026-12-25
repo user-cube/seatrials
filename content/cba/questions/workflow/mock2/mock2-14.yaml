@@ -1,0 +1,12 @@
+topic: docker-image
+question: When do you use the multi-stage build instead of the host build?
+correct: When all the steps must happen inside Docker
+wrong:
+  - When the image must be as fast as it can to build
+  - When the app has a frontend, and also a backend
+  - When you want to use a base image without Node.js
+explanation:
+  en: The host build is usually faster, and its cache is simpler.
+  pt: O host build é normalmente mais rápido, e a sua cache é mais simples.
+source: https://backstage.io/docs/deployment/docker/
+reviewedBy: []

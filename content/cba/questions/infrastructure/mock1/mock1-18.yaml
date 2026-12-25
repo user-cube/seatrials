@@ -1,0 +1,12 @@
+topic: framework
+question: What does TechDocs do?
+correct: It shows Markdown files from the repository as a site
+wrong:
+  - It writes the documentation from the code, with an AI
+  - It keeps the documentation of Backstage up to date
+  - It sends the documentation to all of the new people
+explanation:
+  en: "This is docs like code: the documentation lives next to the code."
+  pt: "Isto é docs like code: a documentação vive ao lado do código."
+source: https://backstage.io/docs/features/techdocs/
+reviewedBy: []

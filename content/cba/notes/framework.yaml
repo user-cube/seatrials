@@ -1,0 +1,33 @@
+summary:
+  en: Backstage is a framework to build your own developer portal.
+  pt: O Backstage é um framework para construir o teu portal de developers.
+concepts:
+  - term:
+      en: Software Catalog
+      pt: Software Catalog
+    text:
+      en: What exists, and who owns it.
+      pt: O que existe, e de quem é.
+  - term:
+      en: Software Templates
+      pt: Software Templates
+    text:
+      en: Create a new project from a form.
+      pt: Criar um projeto novo a partir de um formulário.
+  - term:
+      en: TechDocs
+      pt: TechDocs
+    text:
+      en: Markdown from the repository, as a site.
+      pt: Markdown do repositório, como um site.
+  - term:
+      en: Search
+      pt: Search
+    text:
+      en: Finds all of this.
+      pt: Encontra tudo isto.
+exam:
+  - en: "Core, app, plugins: from the project, yours, features."
+    pt: "Core, app, plugins: do projeto, tua, funcionalidades."
+  - en: It shows other tools, and does not replace them.
+    pt: Mostra outras ferramentas, e não as substitui.

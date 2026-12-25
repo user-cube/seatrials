@@ -1,0 +1,12 @@
+topic: populating-the-catalog
+question: In a Component, how do you say that another team can call its API?
+correct: providesApis, with the name of an API entity
+wrong:
+  - consumesApis, with the name of the other team
+  - dependsOn, with the address of the API server
+  - subcomponentOf, with the name of an API entity
+explanation:
+  en: The API is an entity of its own, with the definition, such as OpenAPI.
+  pt: A API é uma entidade própria, com a definição, como OpenAPI.
+source: https://backstage.io/docs/features/software-catalog/descriptor-format/
+reviewedBy: []

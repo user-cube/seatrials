@@ -1,0 +1,12 @@
+topic: local-development
+question: You change a React component while yarn start runs. What do you do to see the change?
+correct: "Nothing: the browser shows it after you save"
+wrong:
+  - Run yarn tsc, and then start the app again
+  - Build the image, and then start a container
+  - Run yarn install, and then clear the cache
+explanation:
+  en: The development server reloads the code on save.
+  pt: O servidor de desenvolvimento recarrega o código quando gravas.
+source: https://backstage.io/docs/tooling/cli/build-system/
+reviewedBy: []

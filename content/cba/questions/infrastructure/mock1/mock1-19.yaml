@@ -1,0 +1,12 @@
+topic: configuration
+question: What is the main configuration file of a Backstage app?
+correct: app-config.yaml
+wrong:
+  - catalog-info.yaml
+  - package.json
+  - backstage.json
+explanation:
+  en: The frontend and the backend share it.
+  pt: O frontend e o backend partilham-no.
+source: https://backstage.io/docs/conf/
+reviewedBy: []

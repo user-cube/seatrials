@@ -1,0 +1,12 @@
+topic: react-code
+question: How does a component of Backstage get a utility API, such as the catalog client?
+correct: useApi(catalogApiRef)
+wrong:
+  - new CatalogApi(window)
+  - fetchApi("catalog")
+  - import catalogApi from "api"
+explanation:
+  en: The reference has the type, and the app decides the implementation.
+  pt: A referência tem o tipo, e a aplicação decide a implementação.
+source: https://backstage.io/docs/api/utility-apis/
+reviewedBy: []

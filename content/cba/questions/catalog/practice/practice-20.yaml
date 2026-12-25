@@ -1,0 +1,12 @@
+topic: populating-the-catalog
+question: Which three values together identify an entity?
+correct: kind, namespace and name
+wrong:
+  - name, owner and system
+  - type, title and tags
+  - apiVersion, kind and spec
+explanation:
+  en: So a Component and an API can have the same name.
+  pt: Por isso, um Component e uma API podem ter o mesmo nome.
+source: https://backstage.io/docs/features/software-catalog/references/
+reviewedBy: []

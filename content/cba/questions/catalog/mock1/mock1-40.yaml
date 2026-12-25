@@ -1,0 +1,12 @@
+topic: automated-ingestion
+question: A company has 800 repositories with a catalog file. How do you add them all?
+correct: With an entity provider, which finds the files
+wrong:
+  - With 800 locations, which one person writes
+  - With a template, which creates them all again
+  - With a label, which each repository must have
+explanation:
+  en: The provider for GitHub scans the organization on a schedule.
+  pt: O provider para GitHub percorre a organização de tempos a tempos.
+source: https://backstage.io/docs/integrations/github/discovery/
+reviewedBy: []

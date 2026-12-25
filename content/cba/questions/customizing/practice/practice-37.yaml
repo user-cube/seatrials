@@ -1,0 +1,12 @@
+topic: react-code
+question: How do you run a function when the user presses a button?
+correct: onClick={save}
+wrong:
+  - onClick={save()}
+  - click="save"
+  - onPress="save()"
+explanation:
+  en: With save(), the function runs at once, during the render.
+  pt: Com save(), a função corre logo, durante o render.
+source: https://react.dev/learn/responding-to-events
+reviewedBy: []

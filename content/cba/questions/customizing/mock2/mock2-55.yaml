@@ -1,0 +1,12 @@
+topic: react-code
+question: Your component gets data from the backend. What should it show before the data comes?
+correct: A sign of progress, such as <Progress />
+wrong:
+  - An empty page, so that nobody is confused
+  - The data of another entity, as an example
+  - An error, which goes away with the data
+explanation:
+  en: "And an error panel when the call fails. Think of three states: loading, error and data."
+  pt: "E um painel de erro quando a chamada falha. Pensa em três estados: a carregar, erro e dados."
+source: https://backstage.io/docs/plugins/structure-of-a-plugin/
+reviewedBy: []

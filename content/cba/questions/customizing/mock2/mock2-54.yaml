@@ -1,0 +1,12 @@
+topic: react-code
+question: A component on the page of an entity needs this entity. What does it use?
+correct: useEntity()
+wrong:
+  - useState(entity)
+  - useEffect(entity)
+  - getEntity(window)
+explanation:
+  en: It comes from @backstage/plugin-catalog-react.
+  pt: Vem de @backstage/plugin-catalog-react.
+source: https://backstage.io/docs/plugins/integrating-plugin-into-software-catalog/
+reviewedBy: []

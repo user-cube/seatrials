@@ -1,0 +1,12 @@
+topic: typescript
+question: The build says that a type definition is missing in dist-types. What did you forget?
+correct: yarn tsc
+wrong:
+  - yarn lint
+  - yarn new
+  - yarn test
+explanation:
+  en: The build of a package reads the definitions that tsc wrote.
+  pt: O build de um pacote lê as definições que o tsc escreveu.
+source: https://backstage.io/docs/tooling/cli/build-system/
+reviewedBy: []

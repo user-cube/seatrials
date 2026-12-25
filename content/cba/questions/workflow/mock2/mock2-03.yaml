@@ -1,0 +1,12 @@
+topic: local-projects
+question: The page opens at port 3000, but every list is empty and there are network errors. What do you check first?
+correct: That the backend runs, on port 7007
+wrong:
+  - That the image was pushed to a registry
+  - That the plugin has a page of its own
+  - That the theme of the app is the default
+explanation:
+  en: The frontend gets all of its data from the backend. Look at the logs of yarn start.
+  pt: O frontend obtém todos os dados do backend. Vê os logs do yarn start.
+source: https://backstage.io/docs/overview/architecture-overview/
+reviewedBy: []

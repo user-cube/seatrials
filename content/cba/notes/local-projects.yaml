@@ -1,0 +1,33 @@
+summary:
+  en: One command creates the app, and one command runs it.
+  pt: Um comando cria a aplicação, e outro corre-a.
+concepts:
+  - term:
+      en: create-app
+      pt: create-app
+    text:
+      en: npx @backstage/create-app@latest. Only once, for a new project.
+      pt: npx @backstage/create-app@latest. Só uma vez, para um projeto novo.
+  - term:
+      en: yarn start
+      pt: yarn start
+    text:
+      en: Frontend on 3000, backend on 7007.
+      pt: Frontend na 3000, backend na 7007.
+  - term:
+      en: packages/app
+      pt: packages/app
+    text:
+      en: The frontend, in React.
+      pt: O frontend, em React.
+  - term:
+      en: packages/backend
+      pt: packages/backend
+    text:
+      en: The backend, in Node.js.
+      pt: O backend, em Node.js.
+exam:
+  - en: "After git clone: yarn install, then yarn start."
+    pt: "Depois do git clone: yarn install, depois yarn start."
+  - en: "An empty page with network errors: the backend is not running."
+    pt: "Uma página vazia com erros de rede: o backend não está a correr."

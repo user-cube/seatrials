@@ -1,0 +1,12 @@
+topic: production
+question: Which database does Backstage prefer in production?
+correct: PostgreSQL
+wrong:
+  - SQLite
+  - MongoDB
+  - etcd
+explanation:
+  en: "SQLite in memory is for tests: a restart loses the data."
+  pt: "SQLite em memória é para testes: um reinício perde os dados."
+source: https://backstage.io/docs/overview/architecture-overview/
+reviewedBy: []

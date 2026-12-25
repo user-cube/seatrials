@@ -1,0 +1,12 @@
+topic: material-ui
+question: What is Material UI?
+correct: A library of React components
+wrong:
+  - A design tool for the browser
+  - A CSS file from the CNCF
+  - A test tool for the pages
+explanation:
+  en: It has buttons, cards, tables and a grid. Most of the plugins of Backstage use it.
+  pt: Tem botões, cartões, tabelas e uma grelha. A maioria dos plugins do Backstage usa-a.
+source: https://backstage.io/docs/conf/user-interface/
+reviewedBy: []

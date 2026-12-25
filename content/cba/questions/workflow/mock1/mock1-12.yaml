@@ -1,0 +1,12 @@
+topic: dependencies
+question: You install a frontend plugin. Where does its dependency go?
+correct: In packages/app/package.json
+wrong:
+  - In packages/backend/package.json
+  - In package.json, in the root
+  - In app-config.yaml, in the root
+explanation:
+  en: "For example: yarn --cwd packages/app add <plugin>. A backend plugin goes to packages/backend."
+  pt: "Por exemplo: yarn --cwd packages/app add <plugin>. Um plugin de backend vai para packages/backend."
+source: https://backstage.io/docs/getting-started/configure-app-with-plugins/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: docker-image
+question: You run the default image with port 7007 open. Where is the frontend?
+correct: On port 7007 too, because the backend serves it
+wrong:
+  - On port 3000, in a second process of the image
+  - It is missing, and needs an image of its own
+  - On port 80, with the web server of the image
+explanation:
+  en: The plugin app-backend serves the files of the frontend. You can also put them on another server.
+  pt: O plugin app-backend serve os ficheiros do frontend. Também os podes pôr noutro servidor.
+source: https://backstage.io/docs/deployment/docker/
+reviewedBy: []

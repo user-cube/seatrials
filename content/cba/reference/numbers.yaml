@@ -1,0 +1,40 @@
+sources:
+  - - "Backstage: Standalone installation"
+    - https://backstage.io/docs/getting-started/
+  - - "Backstage: Versioning policy"
+    - https://backstage.io/docs/overview/versioning-policy/
+  - - "Material UI v4: Grid"
+    - https://v4.mui.com/components/grid/
+items:
+  - value: 32%
+    text:
+      en: of the exam is customizing Backstage
+      pt: do exame é personalizar o Backstage
+  - value: "3000"
+    text:
+      en: the frontend, in development
+      pt: o frontend, em desenvolvimento
+  - value: "7007"
+    text:
+      en: the backend. In the image, the frontend too
+      pt: o backend. Na imagem, o frontend também
+  - value: "5432"
+    text:
+      en: PostgreSQL
+      pt: PostgreSQL
+  - value: "3"
+    text:
+      en: "kinds are allowed by default: Component, API and Location"
+      pt: "kinds são permitidos por omissão: Component, API e Location"
+  - value: "12"
+    text:
+      en: columns in the Grid of Material UI
+      pt: colunas na Grid do Material UI
+  - value: 8 px
+    text:
+      en: is one unit of theme.spacing
+      pt: é uma unidade de theme.spacing
+  - value: 1 month
+    text:
+      en: between two main releases
+      pt: entre duas releases principais

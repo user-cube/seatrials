@@ -1,0 +1,12 @@
+topic: configuration
+question: Two files are loaded, and both have a list at the same path. What is the result?
+correct: Only the list of the last file
+wrong:
+  - The two lists, one after the other
+  - An error, and the app does not start
+  - Only the list of the first file
+explanation:
+  en: Objects are merged, but arrays and simple values are replaced.
+  pt: Os objetos são combinados, mas os arrays e os valores simples são substituídos.
+source: https://backstage.io/docs/conf/writing/
+reviewedBy: []

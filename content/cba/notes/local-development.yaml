@@ -1,0 +1,33 @@
+summary:
+  en: Change the code, save it, and the browser shows it.
+  pt: Muda o código, grava, e o browser mostra.
+concepts:
+  - term:
+      en: yarn new
+      pt: yarn new
+    text:
+      en: Creates a plugin or a module.
+      pt: Cria um plugin ou um módulo.
+  - term:
+      en: yarn test
+      pt: yarn test
+    text:
+      en: The tests, with Jest.
+      pt: Os testes, com o Jest.
+  - term:
+      en: yarn lint
+      pt: yarn lint
+    text:
+      en: Finds mistakes, with ESLint.
+      pt: Encontra erros, com o ESLint.
+  - term:
+      en: LOG_LEVEL=debug
+      pt: LOG_LEVEL=debug
+    text:
+      en: More detail in the logs of the backend.
+      pt: Mais detalhe nos logs do backend.
+exam:
+  - en: The dev folder runs one frontend plugin alone.
+    pt: A pasta dev corre um só plugin de frontend.
+  - en: backstage.role in package.json tells the CLI what the package is.
+    pt: backstage.role no package.json diz ao CLI o que é o pacote.

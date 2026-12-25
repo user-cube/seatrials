@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: What is a frontend plugin written with?
+correct: React and TypeScript
+wrong:
+  - Python and Flask
+  - Go templates and CSS
+  - YAML and a shell script
+explanation:
+  en: A backend plugin uses Node.js and TypeScript.
+  pt: Um plugin de backend usa Node.js e TypeScript.
+source: https://backstage.io/docs/getting-started/configure-app-with-plugins/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: local-development
+question: What does the dev folder of a frontend plugin do?
+correct: It lets you run the plugin alone
+wrong:
+  - It has the plugin for the production
+  - It keeps the old versions of the plugin
+  - It has the configuration of the backend
+explanation:
+  en: Run yarn start in the folder of the plugin. It starts faster than the whole app.
+  pt: Corre yarn start na pasta do plugin. Arranca mais depressa do que a aplicação toda.
+source: https://backstage.io/docs/frontend-system/building-plugins/index/
+reviewedBy: []

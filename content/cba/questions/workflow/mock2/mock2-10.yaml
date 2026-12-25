@@ -1,0 +1,12 @@
+topic: typescript
+question: "In TypeScript, what does the question mark mean in title?: string"
+correct: The property is optional
+wrong:
+  - The property is private
+  - The type is not known
+  - The value is a question
+explanation:
+  en: Its type is string or undefined, and the compiler makes you check it.
+  pt: O tipo é string ou undefined, e o compilador obriga-te a verificar.
+source: https://www.typescriptlang.org/docs/handbook/2/objects.html
+reviewedBy: []

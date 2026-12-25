@@ -1,0 +1,12 @@
+topic: docker-image
+question: In the host build, what do you run before docker image build?
+correct: yarn install, yarn tsc and yarn build:backend
+wrong:
+  - yarn new, yarn start and yarn test:all
+  - yarn start and docker login, on each host
+  - Nothing, because Docker does all of the steps
+explanation:
+  en: The Dockerfile only copies the result, and installs the production dependencies.
+  pt: O Dockerfile só copia o resultado, e instala as dependências de produção.
+source: https://backstage.io/docs/deployment/docker/
+reviewedBy: []

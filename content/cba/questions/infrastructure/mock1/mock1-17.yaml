@@ -1,0 +1,12 @@
+topic: framework
+question: Which feature creates a new project from a template?
+correct: Software Templates
+wrong:
+  - TechDocs
+  - Search
+  - Software Catalog
+explanation:
+  en: It is also called the scaffolder. It can create the repository, and register it in the catalog.
+  pt: Também se chama scaffolder. Pode criar o repositório, e registá-lo no catálogo.
+source: https://backstage.io/docs/features/software-templates/
+reviewedBy: []

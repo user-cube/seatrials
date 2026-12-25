@@ -1,0 +1,33 @@
+summary:
+  en: One list of all the software, with an owner for each thing.
+  pt: Uma lista de todo o software, com um dono para cada coisa.
+concepts:
+  - term:
+      en: Component
+      pt: Component
+    text:
+      en: A piece of software.
+      pt: Uma peça de software.
+  - term:
+      en: API
+      pt: API
+    text:
+      en: The border between components.
+      pt: A fronteira entre componentes.
+  - term:
+      en: Resource
+      pt: Resource
+    text:
+      en: A database, a bucket…
+      pt: Uma base de dados, um bucket…
+  - term:
+      en: System, Domain
+      pt: System, Domain
+    text:
+      en: A group of these, and a group of systems.
+      pt: Um grupo destes, e um grupo de systems.
+exam:
+  - en: The source of truth is the file in Git.
+    pt: A fonte da verdade é o ficheiro no Git.
+  - en: Group and User are the people.
+    pt: Group e User são as pessoas.

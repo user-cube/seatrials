@@ -1,0 +1,12 @@
+topic: dependencies
+question: A Backstage project has many packages in one repository. What connects them?
+correct: Yarn workspaces
+wrong:
+  - Git submodules
+  - Docker Compose
+  - Symbolic links that you make
+explanation:
+  en: The packages and plugins folders are workspaces, in the root package.json.
+  pt: As pastas packages e plugins são workspaces, no package.json da raiz.
+source: https://yarnpkg.com/concepts/workspaces
+reviewedBy: []

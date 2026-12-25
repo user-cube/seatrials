@@ -1,0 +1,12 @@
+topic: material-ui
+question: What does <Grid item xs={6}> mean in Material UI v4?
+correct: "The item uses half of the width: 6 of 12 columns"
+wrong:
+  - The item uses 6 pixels of the width in any screen
+  - The item is the number 6 in the order of the grid
+  - The item is shown only on 6 different screen sizes
+explanation:
+  en: The grid has 12 columns. It must be inside a <Grid container>.
+  pt: A grelha tem 12 colunas. Tem de estar dentro de um <Grid container>.
+source: https://v4.mui.com/components/grid/
+reviewedBy: []

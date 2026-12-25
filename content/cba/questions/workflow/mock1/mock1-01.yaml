@@ -1,0 +1,12 @@
+topic: local-projects
+question: Which command creates a new Backstage app?
+correct: npx @backstage/create-app@latest
+wrong:
+  - npm install --global backstage
+  - yarn backstage-cli package start
+  - docker run backstage/create-app
+explanation:
+  en: It asks for a name, writes the files and installs the dependencies.
+  pt: Pede um nome, escreve os ficheiros e instala as dependências.
+source: https://backstage.io/docs/getting-started/
+reviewedBy: []

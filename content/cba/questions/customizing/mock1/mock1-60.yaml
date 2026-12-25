@@ -1,0 +1,12 @@
+topic: material-ui
+question: What does makeStyles do in Material UI v4?
+correct: It creates CSS classes that can use the theme
+wrong:
+  - It creates a new page with the default style
+  - It removes the styles of all the other plugins
+  - It checks that the styles are easy to read
+explanation:
+  en: const classes = useStyles(), and then className={classes.root}.
+  pt: const classes = useStyles(), e depois className={classes.root}.
+source: https://v4.mui.com/styles/basics/
+reviewedBy: []

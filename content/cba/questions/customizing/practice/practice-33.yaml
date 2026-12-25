@@ -1,0 +1,12 @@
+topic: customizing-plugins
+question: An open source plugin has a page that you want to change a little. What do you try first?
+correct: Its configuration and its options
+wrong:
+  - A copy of the code in your project
+  - A change in the node_modules folder
+  - A new portal without this plugin
+explanation:
+  en: In the new frontend system you can also override one extension, and keep the rest.
+  pt: No novo sistema de frontend também podes substituir uma extensão, e manter o resto.
+source: https://backstage.io/docs/frontend-system/architecture/extension-overrides/
+reviewedBy: []

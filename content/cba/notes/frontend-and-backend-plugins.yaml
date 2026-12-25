@@ -1,0 +1,33 @@
+summary:
+  en: The frontend shows. The backend keeps data, secrets and slow jobs.
+  pt: O frontend mostra. O backend guarda dados, segredos e trabalhos lentos.
+concepts:
+  - term:
+      en: plugin-x
+      pt: plugin-x
+    text:
+      en: The frontend, in React.
+      pt: O frontend, em React.
+  - term:
+      en: plugin-x-backend
+      pt: plugin-x-backend
+    text:
+      en: The backend, at /api/x.
+      pt: O backend, em /api/x.
+  - term:
+      en: plugin-x-common
+      pt: plugin-x-common
+    text:
+      en: For both.
+      pt: Para os dois.
+  - term:
+      en: Module
+      pt: Módulo
+    text:
+      en: Adds to a plugin, by an extension point.
+      pt: Acrescenta a um plugin, por um extension point.
+exam:
+  - en: "Backend: backend.add(import('…')) in packages/backend/src/index.ts."
+    pt: "Backend: backend.add(import('…')) em packages/backend/src/index.ts."
+  - en: Update the backend part first, or both together.
+    pt: Atualiza primeiro a parte do backend, ou as duas juntas.

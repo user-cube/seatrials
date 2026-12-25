@@ -1,0 +1,12 @@
+topic: docker-image
+question: The Dockerfile is in packages/backend. From which folder do you build the image?
+correct: The root of the repository, with -f for the file
+wrong:
+  - The folder packages/backend, next to the file
+  - The folder packages/app, with the frontend
+  - Any folder, because Docker finds the project
+explanation:
+  en: "The build needs yarn.lock and package.json from the root: docker image build . -f packages/backend/Dockerfile."
+  pt: "O build precisa de yarn.lock e package.json da raiz: docker image build . -f packages/backend/Dockerfile."
+source: https://backstage.io/docs/deployment/docker/
+reviewedBy: []

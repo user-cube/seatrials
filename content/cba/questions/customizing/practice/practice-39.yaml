@@ -1,0 +1,12 @@
+topic: material-ui
+question: How do you add the space between the items of a Grid in Material UI v4?
+correct: <Grid container spacing={3}>
+wrong:
+  - <Grid item margin="3px">
+  - <Grid space="between-3">
+  - <Grid container columns={3}>
+explanation:
+  en: spacing goes on the container. One unit is 8 pixels in the default theme.
+  pt: spacing vai no container. Uma unidade são 8 píxeis no tema por omissão.
+source: https://v4.mui.com/components/grid/
+reviewedBy: []

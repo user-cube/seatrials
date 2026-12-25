@@ -1,0 +1,12 @@
+topic: local-development
+question: You need more detail in the logs of the backend, on your computer. What do you do?
+correct: LOG_LEVEL=debug yarn start
+wrong:
+  - yarn start --more-details
+  - yarn config set log debug
+  - DEBUG_PORT=7007 yarn start
+explanation:
+  en: The default level is info. With debug, you see for example each entity that is processed.
+  pt: O nível por omissão é info. Com debug, vês por exemplo cada entidade que é processada.
+source: https://backstage.io/docs/tooling/local-dev/debugging/
+reviewedBy: []

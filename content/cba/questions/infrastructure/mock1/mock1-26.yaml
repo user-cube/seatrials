@@ -1,0 +1,12 @@
+topic: client-and-server
+question: Where does the code of a frontend plugin run?
+correct: In the browser of the user
+wrong:
+  - In the backend, in Node.js
+  - In the database, as a query
+  - In a container of its own
+explanation:
+  en: "So it must not have secrets: a user can read them."
+  pt: "Por isso não pode ter segredos: um utilizador pode lê-los."
+source: https://backstage.io/docs/overview/architecture-overview/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: What is a backend module?
+correct: It adds something to a plugin that exists
+wrong:
+  - It is another name for a backend plugin
+  - It is the image that has all the plugins
+  - It is a plugin that works in the browser
+explanation:
+  en: For example, the GitHub provider is a module of the catalog plugin.
+  pt: Por exemplo, o provider do GitHub é um módulo do plugin do catálogo.
+source: https://backstage.io/docs/backend-system/architecture/modules/
+reviewedBy: []

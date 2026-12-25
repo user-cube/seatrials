@@ -1,0 +1,12 @@
+topic: customizing-plugins
+question: How does a plugin link to a page of another plugin, without knowing its path?
+correct: With a route reference
+wrong:
+  - With the full URL in the code
+  - With a query to the database
+  - With a new item in the sidebar
+explanation:
+  en: The app decides the paths. So a path can change, and the links still work.
+  pt: A aplicação decide os caminhos. Assim, um caminho pode mudar, e as ligações continuam a funcionar.
+source: https://backstage.io/docs/frontend-system/architecture/routes/
+reviewedBy: []

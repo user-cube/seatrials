@@ -1,0 +1,12 @@
+topic: local-projects
+question: Which address do you open to see a new app, after yarn start?
+correct: http://localhost:3000
+wrong:
+  - http://localhost:7007
+  - http://localhost:8080
+  - http://localhost:5432
+explanation:
+  en: This is the frontend. It calls the backend on port 7007.
+  pt: Este é o frontend. Ele chama o backend na porta 7007.
+source: https://backstage.io/docs/getting-started/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: The backend has no state. All of it is in PostgreSQL.
+  pt: O backend não tem estado. Está todo no PostgreSQL.
+concepts:
+  - term:
+      en: Database
+      pt: Base de dados
+    text:
+      en: PostgreSQL. In memory, a restart loses all.
+      pt: PostgreSQL. Em memória, um reinício perde tudo.
+  - term:
+      en: Sign-in
+      pt: Sign-in
+    text:
+      en: A real provider, and not guest.
+      pt: Um provider a sério, e não guest.
+  - term:
+      en: Copies
+      pt: Cópias
+    text:
+      en: Many, with the same database.
+      pt: Muitas, com a mesma base de dados.
+  - term:
+      en: Probes
+      pt: Probes
+    text:
+      en: /.backstage/health/v1/readiness and liveness.
+      pt: /.backstage/health/v1/readiness e liveness.
+exam:
+  - en: Change app.baseUrl and backend.baseUrl to the public address.
+    pt: Muda app.baseUrl e backend.baseUrl para o endereço público.
+  - en: "In Kubernetes: a Deployment, a Service and a Secret."
+    pt: "No Kubernetes: um Deployment, um Service e um Secret."

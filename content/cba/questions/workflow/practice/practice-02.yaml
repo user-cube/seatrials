@@ -1,0 +1,12 @@
+topic: local-projects
+question: yarn start says that port 7007 is in use. What is the probable cause?
+correct: Another copy of the backend still runs
+wrong:
+  - The catalog has two entities with one name
+  - The frontend needs the same port as the API
+  - The database accepts only one connection
+explanation:
+  en: Stop the old process, or change backend.listen.port.
+  pt: Para o processo antigo, ou muda backend.listen.port.
+source: https://backstage.io/docs/getting-started/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: What does backend.start() need to come after, in index.ts?
+correct: All the backend.add() lines
+wrong:
+  - All the tests of the plugins
+  - All the pages of the frontend
+  - All the entities of the catalog
+explanation:
+  en: First you say what the backend has, and then you start it.
+  pt: Primeiro dizes o que o backend tem, e depois arranca-lo.
+source: https://backstage.io/docs/backend-system/building-backends/index/
+reviewedBy: []

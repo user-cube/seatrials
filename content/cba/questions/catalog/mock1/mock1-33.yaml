@@ -1,0 +1,12 @@
+topic: populating-the-catalog
+question: What does the reference group:default/payments mean?
+correct: The Group with the name payments, in the namespace default
+wrong:
+  - The Component with the name group, in the domain payments
+  - The default Group of all the people with the role payments
+  - The Group with the name default, in the namespace payments
+explanation:
+  en: The form is kind:namespace/name.
+  pt: A forma é kind:namespace/name.
+source: https://backstage.io/docs/features/software-catalog/references/
+reviewedBy: []

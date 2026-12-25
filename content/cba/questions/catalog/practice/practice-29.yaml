@@ -1,0 +1,12 @@
+topic: automated-ingestion
+question: Your users and groups are in an identity system of the company. How do they come to the catalog?
+correct: With an org provider, such as LDAP or GitHub
+wrong:
+  - With a form, which each new person must fill in
+  - With a template, which one person runs each day
+  - With a copy of the passwords in app-config.yaml
+explanation:
+  en: Then the owners are real teams, and a user sees what their team owns.
+  pt: Assim, os donos são equipas reais, e um utilizador vê o que a sua equipa possui.
+source: https://backstage.io/docs/integrations/github/org/
+reviewedBy: []

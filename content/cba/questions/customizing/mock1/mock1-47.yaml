@@ -1,0 +1,12 @@
+topic: customizing-plugins
+question: In the older frontend system, where do you add the page of a plugin?
+correct: As a Route, in packages/app/src/App.tsx
+wrong:
+  - As a target, in the file app-config.yaml
+  - As a table, in the database of the plugin
+  - As an owner, in the file catalog-info.yaml
+explanation:
+  en: 'For example: <Route path="/tech-radar" element={<TechRadarPage />} />.'
+  pt: 'Por exemplo: <Route path="/tech-radar" element={<TechRadarPage />} />.'
+source: https://backstage.io/docs/getting-started/configure-app-with-plugins--old/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: An error keeps out one entity. The others continue.
+  pt: Um erro deixa de fora uma entidade. As outras continuam.
+concepts:
+  - term:
+      en: catalog.rules
+      pt: catalog.rules
+    text:
+      en: "Which kinds can enter. Default: Component, API, Location."
+      pt: "Que kinds podem entrar. Por omissão: Component, API, Location."
+  - term:
+      en: Unprocessed entities
+      pt: Entidades não processadas
+    text:
+      en: A page with the failed and the pending ones.
+      pt: Uma página com as que falharam e as pendentes.
+  - term:
+      en: Orphan
+      pt: Órfã
+    text:
+      en: No location refers to it. It is removed.
+      pt: Nenhuma location a refere. É removida.
+  - term:
+      en: Conflict
+      pt: Conflito
+    text:
+      en: Two entities with the same name.
+      pt: Duas entidades com o mesmo nome.
+exam:
+  - en: Your rules replace the default. Write all the kinds.
+    pt: As tuas regras substituem a predefinida. Escreve todos os kinds.
+  - en: Look at the log of the backend first.
+    pt: Vê primeiro o log do backend.

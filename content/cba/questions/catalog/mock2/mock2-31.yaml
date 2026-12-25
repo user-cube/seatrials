@@ -1,0 +1,12 @@
+topic: why-the-catalog
+question: Which three kinds are the core of the software model?
+correct: Component, API and Resource
+wrong:
+  - User, Group and Role
+  - Location, Template and Domain
+  - Pod, Service and Deployment
+explanation:
+  en: User and Group describe the people, and System and Domain group the software.
+  pt: User e Group descrevem as pessoas, e System e Domain agrupam o software.
+source: https://backstage.io/docs/features/software-catalog/system-model/
+reviewedBy: []
