@@ -413,7 +413,7 @@ test.describe('a slow connection', () => {
 test('the pages outside the exams have their own menu', async ({ page, request }) => {
   await page.goto('/');
   const menu = page.locator('#nav-main a');
-  await expect(menu).toHaveText(['Exams', 'Kubestronaut', 'News', 'About']);
+  await expect(menu).toHaveText(['Exams', 'Kubestronaut', 'Open labs', 'News', 'About']);
 
   await page.getByRole('link', { name: 'The path to Kubestronaut' }).click();
   await expect(page).toHaveURL(/\/kubestronaut$/);
@@ -428,15 +428,15 @@ test('the pages outside the exams have their own menu', async ({ page, request }
 
   for (const name of ['How long it lasts', 'How you get it', 'What you get']) await expect(page.getByRole('heading', { name })).toBeVisible();
 
-  await menu.nth(2).click();
+  await menu.nth(3).click();
   await expect(page).toHaveURL(/\/news$/);
   await expect(page.locator('.log time').first()).toHaveText(/^\d+ \w+ \d{4}$|^\w+ \d+, \d{4}$/);
   await page.getByRole('link', { name: 'The first 13 hands-on tasks' }).click();
   await expect(page).toHaveURL(/\/ckad-tasks$/);
   await page.goBack();
-  await expect(menu).toHaveCount(4);
+  await expect(menu).toHaveCount(5);
 
-  await menu.nth(3).click();
+  await menu.nth(4).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { name: 'Why I built this' })).toBeVisible();
   await expect(page.locator('.voyage li b')).toHaveText(['KCNA', 'CKA', 'CKAD', 'KCSA', 'CKS', 'CKNE']);
@@ -448,6 +448,33 @@ test('the pages outside the exams have their own menu', async ({ page, request }
   await expect(menu.first()).toHaveText('Home');
   await page.locator('.counts a').first().click();
   await expect(menu.nth(1)).toHaveAttribute('aria-current', 'page');
+});
+
+test('the open labs page draws the machines and gives their command', async ({ page }) => {
+  await page.goto('/labs');
+  await expect(page).toHaveTitle('Open labs · Sea Trials');
+  const command = page.locator('#shape .cmd code'), machines = page.locator('.vm b');
+  await expect(machines).toHaveText(['open-cp1', 'open-w1']);
+  await expect(command).toHaveText('seatrials open --masters 1 --workers 1');
+  await page.getByRole('button', { name: '3', exact: true }).click();
+  await page.getByRole('button', { name: 'One worker more' }).click();
+  await page.getByRole('button', { name: 'CKS', exact: true }).click();
+  await expect(command).toHaveText('seatrials open --masters 3 --workers 2 --tools cks');
+  await expect(page.locator('.has li')).toHaveText(['Falco', 'gVisor', 'kube-bench', 'Trivy', 'bom']);
+  // The own choice starts with the tools of the exam.
+  await page.getByRole('button', { name: 'My own' }).click();
+  await expect(page.locator('.has [aria-pressed=true]')).toHaveCount(5);
+  for (const name of ['gVisor', 'kube-bench', 'bom', 'Helm']) await page.locator('.has').getByRole('button', { name, exact: true }).click();
+  await expect(command).toHaveText('seatrials open --masters 3 --workers 2 --tools helm,falco,trivy');
+  await page.getByRole('button', { name: 'I create it' }).click();
+  await expect(page.getByRole('button', { name: 'CKS', exact: true })).toBeDisabled();
+  await expect(machines).toHaveText(['open-lb', 'open-cp1', 'open-cp2', 'open-cp3', 'open-w1', 'open-w2']);
+  await expect(command).toHaveText('seatrials open --masters 3 --workers 2 --empty');
+  await expect(page.locator('.cost')).toContainText('6 machines, up to 11 GB');
+  await page.getByRole('button', { name: '1', exact: true }).click();
+  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'One worker less' }).click();
+  await expect(page.getByRole('button', { name: 'One worker less' })).toBeDisabled();
+  await expect(machines).toHaveText(['open-cp1']);
 });
 
 test('each exam says what you can open, with the links', async ({ page }) => {

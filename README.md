@@ -47,6 +47,19 @@ seatrials start node-not-ready   # one task
 seatrials cka --exam             # a mock exam, against the clock
 ```
 
+### Open labs
+
+The tool also makes machines without a task. Choose the number of masters and workers, a cluster or empty machines, and the tools, and [the Open labs page](https://seatrials.ruicoelho.dev/labs) gives you the command.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/labs-dark.png">
+  <img src="docs/images/labs-light.png" alt="The Open labs page: three masters, two workers and a load balancer, with the tools of the CKS and the command that makes them">
+</picture>
+
+```sh
+seatrials open --masters 3 --workers 2 --tools cks
+```
+
 The tool has its own repository, with other ways to install it: [seatrials-lab](https://github.com/user-cube/seatrials-lab).
 
 ## Features

@@ -5,6 +5,9 @@ export interface NewsEntry { date: string; exam?: string; page: Page; text: Reco
 
 // The newest first. Only what matters to people who study here, in one sentence: every other change is in the releases on GitHub.
 export const NEWS: NewsEntry[] = [
+  { date: '2026-12-25', page: 'labs', text: {
+    en: ['Open labs', 'Machines without a task: choose the number of masters and workers, with a cluster or without one, and with the tools that you want.'],
+    pt: ['Labs livres', 'Máquinas sem tarefa: escolhe o número de masters e workers, com cluster ou sem ele, e com as ferramentas que quiseres.'] } },
   { date: '2026-12-24', exam: 'ckne', page: 'notes', text: {
     en: ['Notes and a quick reference', 'A short summary of each of the 22 topics, with the commands and the errors to know. The CKNE is now in beta.'],
     pt: ['Notas e referência rápida', 'Um resumo curto de cada um dos 22 temas, com os comandos e os erros a conhecer. O CKNE está agora em beta.'] } },
