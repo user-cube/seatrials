@@ -1,0 +1,12 @@
+topic: developer-portals
+question: What is a risk when a company starts with the portal, and has no automation behind it?
+correct: A nice page, and the same tickets and waiting
+wrong:
+  - A fast platform, and no page to look at it
+  - A cheap platform, and too many happy users
+  - A portal that has too much self-service in it
+explanation:
+  en: The value comes from the capabilities. The portal makes them easy to find.
+  pt: O valor vem das capacidades. O portal torna-as fáceis de encontrar.
+source: https://internaldeveloperplatform.org/what-is-an-internal-developer-platform/
+reviewedBy: []

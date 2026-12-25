@@ -1,0 +1,33 @@
+summary:
+  en: Know what is in an image, and who built it.
+  pt: Sabe o que está numa imagem, e quem a construiu.
+concepts:
+  - term:
+      en: SBOM
+      pt: SBOM
+    text:
+      en: The list of the parts.
+      pt: A lista das partes.
+  - term:
+      en: Signature
+      pt: Assinatura
+    text:
+      en: Cosign. Nobody changed it.
+      pt: Cosign. Ninguém a mudou.
+  - term:
+      en: Provenance
+      pt: Provenance
+    text:
+      en: Where and how it was built.
+      pt: Onde e como foi construída.
+  - term:
+      en: SLSA
+      pt: SLSA
+    text:
+      en: Levels for a secure build.
+      pt: Níveis para um build seguro.
+exam:
+  - en: Short-lived tokens by OIDC, and no permanent keys.
+    pt: Tokens curtos por OIDC, e sem chaves permanentes.
+  - en: "A password in Git: change it. To delete the line is not enough."
+    pt: "Uma password no Git: muda-a. Apagar a linha não chega."

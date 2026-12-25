@@ -1,0 +1,12 @@
+topic: continuous-integration
+question: The tests take 90 minutes. What usually happens?
+correct: Developers put more changes together, and wait less often
+wrong:
+  - Developers make smaller changes, and run them more often
+  - The tests find more problems, because they are longer
+  - The production becomes slower, because of the tests
+explanation:
+  en: Fast feedback is important. Run the short tests first, and many in parallel.
+  pt: O feedback rápido é importante. Corre os testes curtos primeiro, e muitos em paralelo.
+source: https://dora.dev/capabilities/continuous-integration/
+reviewedBy: []

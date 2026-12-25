@@ -1,0 +1,12 @@
+topic: infrastructure-provisioning
+question: What is a difference between Terraform and Crossplane?
+correct: Crossplane reconciles all the time, Terraform when you run it
+wrong:
+  - Crossplane works only on-premises, Terraform only in the cloud
+  - Crossplane is imperative, and Terraform is a declarative tool
+  - Crossplane needs no cluster, and Terraform needs Kubernetes
+explanation:
+  en: Both are declarative. With Terraform, drift stays until the next plan and apply.
+  pt: Os dois são declarativos. Com o Terraform, o drift fica até ao próximo plan e apply.
+source: https://docs.crossplane.io/latest/whats-crossplane/
+reviewedBy: []

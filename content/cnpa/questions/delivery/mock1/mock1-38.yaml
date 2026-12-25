@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: What does CI give to CD?
+correct: A tested artifact, such as an image with a tag
+wrong:
+  - A person, who does the deployment by hand
+  - A cluster, which is new for each release
+  - A branch, which has no tests at this point
+explanation:
+  en: CD takes the same artifact through the environments. It does not build it again.
+  pt: O CD leva o mesmo artefacto pelos ambientes. Não o volta a construir.
+source: https://dora.dev/capabilities/continuous-delivery/
+reviewedBy: []

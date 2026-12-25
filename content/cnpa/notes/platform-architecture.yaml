@@ -1,0 +1,27 @@
+summary:
+  en: Interfaces on top, capabilities behind. The platform is the thin layer between them.
+  pt: Interfaces em cima, capacidades por trás. A plataforma é a camada fina entre elas.
+concepts:
+  - term:
+      en: Interfaces
+      pt: Interfaces
+    text:
+      en: Portal, API, CLI, templates.
+      pt: Portal, API, CLI, templates.
+  - term:
+      en: Capabilities
+      pt: Capacidades
+    text:
+      en: Databases, pipelines, identity, observability…
+      pt: Bases de dados, pipelines, identidade, observabilidade…
+  - term:
+      en: Providers
+      pt: Fornecedores
+    text:
+      en: A cloud, or another team. Not always the platform team.
+      pt: Uma cloud, ou outra equipa. Nem sempre a equipa de plataforma.
+exam:
+  - en: Self-service, optional, composable, secure by default.
+    pt: Self-service, opcional, composta por partes, segura por omissão.
+  - en: Kubernetes is a common base, because you can extend its API.
+    pt: O Kubernetes é uma base comum, porque podes estender a API.

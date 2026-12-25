@@ -1,0 +1,12 @@
+topic: reconciliation-loop
+question: What does a controller do, again and again?
+correct: It compares the desired and the current state, and acts
+wrong:
+  - It copies the state of the cluster to an external backup
+  - It asks the user before each one of the changes it makes
+  - It deletes the objects that were created a long time ago
+explanation:
+  en: "As a thermostat: you set the temperature, and it works to reach it."
+  pt: "Como um termostato: defines a temperatura, e ele trabalha para lá chegar."
+source: https://kubernetes.io/docs/concepts/architecture/controller/
+reviewedBy: []

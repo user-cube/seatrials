@@ -1,0 +1,12 @@
+topic: devops-practices
+question: In Team Topologies, which type of team gives an internal product to the others?
+correct: The platform team
+wrong:
+  - The stream-aligned team
+  - The enabling team
+  - The complicated subsystem team
+explanation:
+  en: The stream-aligned teams use it, and deliver value to the customers.
+  pt: As equipas stream-aligned usam-no, e entregam valor aos clientes.
+source: https://teamtopologies.com/key-concepts
+reviewedBy: []

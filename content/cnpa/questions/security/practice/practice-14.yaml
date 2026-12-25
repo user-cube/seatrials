@@ -1,0 +1,12 @@
+topic: observability
+question: What is an SLO?
+correct: A target for the quality of a service
+wrong:
+  - A contract with a fine for the vendor
+  - A list of the people who are on call
+  - A tool that keeps logs for many years
+explanation:
+  en: For example, 99.9% of the requests are good. The error budget is the other 0.1%.
+  pt: Por exemplo, 99,9% dos pedidos estão bem. O error budget é o outro 0,1%.
+source: https://sre.google/sre-book/service-level-objectives/
+reviewedBy: []

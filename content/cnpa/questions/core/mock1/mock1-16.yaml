@@ -1,0 +1,12 @@
+topic: platform-goals
+question: A new platform team has a small budget. What does it build first?
+correct: A small platform, for the most common need
+wrong:
+  - A complete platform, for all the possible needs
+  - A new cloud, so that no vendor is necessary
+  - A long document, with the plan for five years
+explanation:
+  en: This is a minimum viable platform. It gives value early, and brings feedback.
+  pt: Isto é uma plataforma mínima viável. Dá valor cedo, e traz feedback.
+source: https://dora.dev/capabilities/platform-engineering/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: pipeline-security
+question: What does SLSA describe?
+correct: Levels of security for the way software is built
+wrong:
+  - Levels of severity for the vulnerabilities found
+  - Levels of support that a vendor sells to clients
+  - Levels of access that a user has in the cluster
+explanation:
+  en: Provenance says who built it, from which source and how.
+  pt: A provenance diz quem o construiu, a partir de que código e como.
+source: https://slsa.dev/spec/v1.2/build-track-basics
+reviewedBy: []

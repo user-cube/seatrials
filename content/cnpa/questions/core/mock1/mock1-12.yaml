@@ -1,0 +1,12 @@
+topic: platform-architecture
+question: Must the platform team build all the capabilities of the platform itself?
+correct: No, it can use managed services and other teams
+wrong:
+  - Yes, because the code must belong to one team only
+  - Yes, because the users do not accept external tools
+  - No, because the users must build all of them alone
+explanation:
+  en: The platform is the thinnest layer that gives consistency over them.
+  pt: A plataforma é a camada mais fina que lhes dá consistência.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: declarative-resources
+question: You run kubectl apply twice with the same file. What does the second time change?
+correct: Nothing
+wrong:
+  - It creates a second copy
+  - It restarts all the Pods
+  - It gives an error
+explanation:
+  en: This is idempotence. So a tool can apply the same files again and again.
+  pt: Isto é idempotência. Assim, uma ferramenta pode aplicar os mesmos ficheiros uma e outra vez.
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/
+reviewedBy: []

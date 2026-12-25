@@ -1,0 +1,12 @@
+topic: dora-metrics
+question: How should a team use its DORA metrics?
+correct: To see its own progress over time
+wrong:
+  - To compare its people with each other
+  - To decide who gets a higher salary
+  - To win against teams with other products
+explanation:
+  en: Each service has a different context, so a comparison can be wrong.
+  pt: Cada serviço tem um contexto diferente, por isso uma comparação pode estar errada.
+source: https://dora.dev/guides/dora-metrics/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: dora-metrics
+question: What does the DORA research say about speed and stability?
+correct: The best teams have both
+wrong:
+  - You must choose one of the two
+  - Stability is only for banks
+  - Speed always brings more failures
+explanation:
+  en: Small and frequent changes are easier to test and to correct.
+  pt: Mudanças pequenas e frequentes são mais fáceis de testar e de corrigir.
+source: https://dora.dev/guides/dora-metrics/
+reviewedBy: []

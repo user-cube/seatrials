@@ -1,0 +1,27 @@
+summary:
+  en: Small changes, into the main branch, each day, with tests.
+  pt: Mudanças pequenas, no branch principal, todos os dias, com testes.
+concepts:
+  - term:
+      en: Trunk-based
+      pt: Trunk-based
+    text:
+      en: Branches live for hours or a few days.
+      pt: Os branches vivem horas ou poucos dias.
+  - term:
+      en: Unit tests
+      pt: Testes unitários
+    text:
+      en: Many, and fast.
+      pt: Muitos, e rápidos.
+  - term:
+      en: Flaky test
+      pt: Teste flaky
+    text:
+      en: Fails sometimes, for no reason. Correct it.
+      pt: Falha às vezes, sem razão. Corrige-o.
+exam:
+  - en: "The main branch is broken: correct it before anything else."
+    pt: "O branch principal está partido: corrige-o antes de tudo."
+  - en: Slow tests make people put changes together.
+    pt: Testes lentos fazem as pessoas juntar mudanças.

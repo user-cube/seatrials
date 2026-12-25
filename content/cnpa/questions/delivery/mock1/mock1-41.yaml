@@ -1,0 +1,12 @@
+topic: gitops-workflows
+question: What is an advantage of pull, when you compare it with push?
+correct: CI does not need the credentials of the cluster
+wrong:
+  - CI does not need a registry for its images
+  - The cluster does not need a network at all
+  - The cluster does not need any controllers
+explanation:
+  en: The agent is inside, and reads from Git.
+  pt: O agente está lá dentro, e lê do Git.
+source: https://opengitops.dev/
+reviewedBy: []

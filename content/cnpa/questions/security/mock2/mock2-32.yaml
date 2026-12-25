@@ -1,0 +1,12 @@
+topic: pipeline-security
+question: A CI job needs access to a cloud account. What is better than a key that never expires?
+correct: A short-lived token, by OIDC
+wrong:
+  - The same key, in many repositories
+  - A key in the image of the job
+  - The password of an administrator
+explanation:
+  en: The cloud trusts the identity of the job, and there is nothing to steal later.
+  pt: A cloud confia na identidade do job, e não há nada para roubar depois.
+source: https://docs.github.com/en/actions/concepts/security/openid-connect
+reviewedBy: []

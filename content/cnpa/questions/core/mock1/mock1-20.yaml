@@ -1,0 +1,12 @@
+topic: continuous-delivery
+question: Which one is a principle of GitOps?
+correct: The state is versioned and immutable
+wrong:
+  - The state is kept only in the cluster
+  - The changes are made with kubectl edit
+  - The pipeline has the admin credentials
+explanation:
+  en: "The four: declarative, versioned and immutable, pulled automatically, continuously reconciled."
+  pt: "Os quatro: declarativo, com versões e imutável, puxado automaticamente, reconciliado continuamente."
+source: https://opengitops.dev/
+reviewedBy: []

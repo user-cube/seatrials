@@ -59,3 +59,7 @@
   name: CBA
   title: Certified Backstage Associate
   maturity: alpha
+- id: cnpa
+  name: CNPA
+  title: Certified Cloud Native Platform Engineering Associate
+  maturity: alpha

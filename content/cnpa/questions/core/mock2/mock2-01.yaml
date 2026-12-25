@@ -1,0 +1,12 @@
+topic: declarative-resources
+question: A colleague changed the replicas with kubectl scale. The file in Git has the old number. What happens at the next kubectl apply?
+correct: The number of the file comes back
+wrong:
+  - The number of the colleague stays
+  - The two numbers are added together
+  - The Deployment is deleted at once
+explanation:
+  en: So make the changes in the file. If an autoscaler sets the replicas, leave them out of the file.
+  pt: Por isso, faz as mudanças no ficheiro. Se um autoscaler define as réplicas, tira-as do ficheiro.
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/
+reviewedBy: []

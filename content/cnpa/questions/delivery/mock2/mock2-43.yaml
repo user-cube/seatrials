@@ -1,0 +1,12 @@
+topic: gitops-environments
+question: You need a secret in a GitOps repository. What is safe?
+correct: An encrypted version, or a reference to a secret store
+wrong:
+  - The same value in base64, because nobody can read this
+  - The normal value, because the repository is a private one
+  - The normal value, in a branch that has a different name
+explanation:
+  en: For example, Sealed Secrets, SOPS or the External Secrets Operator. base64 is not encryption.
+  pt: Por exemplo, Sealed Secrets, SOPS ou o External Secrets Operator. base64 não é cifra.
+source: https://fluxcd.io/flux/security/secrets-management/
+reviewedBy: []

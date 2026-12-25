@@ -1,0 +1,12 @@
+topic: observability
+question: What does OpenTelemetry give to a platform?
+correct: One standard for telemetry, for any backend
+wrong:
+  - One dashboard, which all the teams must use
+  - One database, for the metrics of all the time
+  - One agent, which corrects the slow requests
+explanation:
+  en: You can change the backend, and the applications stay the same.
+  pt: Podes mudar o backend, e as aplicações ficam iguais.
+source: https://opentelemetry.io/docs/what-is-opentelemetry/
+reviewedBy: []

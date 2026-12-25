@@ -1,0 +1,301 @@
+id: cnpa
+name: CNPA
+title: Certified Cloud Native Platform Engineering Associate
+questions: 60
+minutes: 120
+pass: 75
+price: 250
+domains:
+  - id: C
+    name: Platform Engineering Core Fundamentals
+    weight: 36
+    perMock: 21
+    file: core
+    topics:
+      - declarative-resources
+      - devops-practices
+      - environments-and-infrastructure
+      - platform-architecture
+      - platform-goals
+      - continuous-integration
+      - continuous-delivery
+  - id: S
+    name: Platform Observability, Security, and Conformance
+    weight: 20
+    perMock: 12
+    file: security
+    topics:
+      - observability
+      - secure-communication
+      - policy-engines
+      - kubernetes-security
+      - pipeline-security
+  - id: D
+    name: Continuous Delivery & Platform Engineering
+    weight: 16
+    perMock: 10
+    file: delivery
+    topics:
+      - ci-pipelines
+      - incident-response
+      - ci-and-cd
+      - gitops-workflows
+      - gitops-environments
+  - id: A
+    name: Platform APIs and Provisioning Infrastructure
+    weight: 12
+    perMock: 7
+    file: apis
+    topics:
+      - reconciliation-loop
+      - platform-apis
+      - infrastructure-provisioning
+      - operator-pattern
+  - id: P
+    name: IDPs and Developer Experience
+    weight: 8
+    perMock: 5
+    file: idps
+    topics:
+      - simplified-access
+      - service-catalogs
+      - developer-portals
+      - ai-in-platforms
+  - id: M
+    name: Measuring your Platform
+    weight: 8
+    perMock: 5
+    file: measuring
+    topics:
+      - efficiency-and-productivity
+      - dora-metrics
+labs:
+  - |-
+    kind create cluster
+    kubectl create deployment web --image=nginx:1.29-alpine --replicas=2 --dry-run=client -o yaml > web.yaml
+    kubectl apply -f web.yaml
+    kubectl rollout status deployment web --timeout=180s
+    kubectl scale deployment web --replicas=5
+    kubectl diff -f web.yaml
+    kubectl apply -f web.yaml
+    kubectl get deployment web
+  - |-
+    mkdir -p base overlays/dev overlays/production
+    mv web.yaml base/
+    cat > base/kustomization.yaml <<EOF
+    resources: [web.yaml]
+    EOF
+    cat > overlays/dev/kustomization.yaml <<EOF
+    namespace: dev
+    resources: [../../base]
+    replicas: [{name: web, count: 1}]
+    EOF
+    cat > overlays/production/kustomization.yaml <<EOF
+    namespace: production
+    resources: [../../base]
+    replicas: [{name: web, count: 3}]
+    EOF
+    diff <(kubectl kustomize overlays/dev) <(kubectl kustomize overlays/production)
+    kubectl create namespace dev
+    kubectl apply -k overlays/dev
+  - |-
+    kubectl apply -f - <<EOF
+    apiVersion: apiextensions.k8s.io/v1
+    kind: CustomResourceDefinition
+    metadata: {name: websites.platform.example.com}
+    spec:
+      group: platform.example.com
+      scope: Namespaced
+      names: {plural: websites, singular: website, kind: Website}
+      versions:
+      - name: v1
+        served: true
+        storage: true
+        schema:
+          openAPIV3Schema:
+            type: object
+            required: [spec]
+            properties:
+              spec:
+                type: object
+                required: [size]
+                properties:
+                  size: {type: string, enum: [small, large]}
+    EOF
+    kubectl wait --for=condition=Established crd/websites.platform.example.com
+    sleep 10; kubectl explain website.spec
+    for size in huge small; do kubectl apply -f - <<EOF
+    apiVersion: platform.example.com/v1
+    kind: Website
+    metadata: {name: blog}
+    spec: {size: $size}
+    EOF
+    done
+    kubectl get websites,deployments
+  - |-
+    cat > controller.sh <<'EOF'
+    while sleep 3; do
+      kubectl get websites -o jsonpath='{range .items[*]}{.metadata.name} {.spec.size} {.metadata.uid}{"\n"}{end}' | while read name size uid; do
+        replicas=1; [ $size = large ] && replicas=3
+        kubectl create deployment $name --image=nginx:1.29-alpine --replicas=$replicas --dry-run=client -o json |
+          kubectl patch --local -f - --type=merge -o json -p '{"metadata":{"ownerReferences":[{"apiVersion":"platform.example.com/v1","kind":"Website","name":"'$name'","uid":"'$uid'"}]}}' |
+          kubectl apply -f - | grep -v unchanged
+      done
+    done
+    EOF
+    timeout 60 bash controller.sh &
+    sleep 10; kubectl get deployment blog
+    kubectl delete deployment blog; sleep 10; kubectl get deployment blog
+    kubectl patch website blog --type=merge -p '{"spec":{"size":"large"}}'; sleep 10; kubectl get deployment blog
+    kubectl delete website blog; wait; kubectl get deployment blog
+  - |-
+    kubectl apply -f - <<EOF
+    apiVersion: admissionregistration.k8s.io/v1
+    kind: ValidatingAdmissionPolicy
+    metadata: {name: needs-owner}
+    spec:
+      matchConstraints:
+        resourceRules: [{apiGroups: [apps], apiVersions: [v1], operations: [CREATE, UPDATE], resources: [deployments]}]
+      validations:
+      - expression: "'owner' in object.metadata.?labels.orValue({})"
+        message: "Add the label owner, with the name of your team."
+    ---
+    apiVersion: admissionregistration.k8s.io/v1
+    kind: ValidatingAdmissionPolicyBinding
+    metadata: {name: needs-owner}
+    spec:
+      policyName: needs-owner
+      validationActions: [Deny]
+      matchResources: {namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: default}}}
+    EOF
+    sleep 10
+    kubectl create deployment api --image=nginx:1.29-alpine
+    kubectl create deployment api --image=nginx:1.29-alpine --dry-run=client -o yaml | kubectl label --local -f - owner=payments -o yaml | kubectl apply -f -
+  - |-
+    kubectl create namespace shop
+    kubectl label namespace shop pod-security.kubernetes.io/enforce=restricted
+    kubectl create quota small -n shop --hard=pods=2
+    kubectl create role dev -n shop --verb=get,list,create --resource=pods
+    kubectl create rolebinding ana -n shop --role=dev --user=ana
+    kubectl auth can-i create pods -n shop --as=ana
+    kubectl auth can-i create pods -n default --as=ana
+    kubectl run root -n shop --image=nginx:1.29-alpine --as=ana
+  - kind delete cluster
+study:
+  declarative-resources:
+    - - Declarative management
+      - https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/
+    - - Kustomize
+      - https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+  devops-practices:
+    - - DORA capabilities
+      - https://dora.dev/capabilities/
+    - - "Team Topologies: key concepts"
+      - https://teamtopologies.com/key-concepts
+  environments-and-infrastructure:
+    - - Namespaces
+      - https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+    - - Multi-tenancy
+      - https://kubernetes.io/docs/concepts/security/multi-tenancy/
+  platform-architecture:
+    - - CNCF Platforms White Paper
+      - https://tag-app-delivery.cncf.io/whitepapers/platforms/
+  platform-goals:
+    - - CNCF Platforms White Paper
+      - https://tag-app-delivery.cncf.io/whitepapers/platforms/
+    - - Platform Engineering Maturity Model
+      - https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/
+  continuous-integration:
+    - - "DORA: Continuous integration"
+      - https://dora.dev/capabilities/continuous-integration/
+  continuous-delivery:
+    - - "DORA: Continuous delivery"
+      - https://dora.dev/capabilities/continuous-delivery/
+    - - OpenGitOps
+      - https://opengitops.dev/
+  observability:
+    - - Observability primer
+      - https://opentelemetry.io/docs/concepts/observability-primer/
+  secure-communication:
+    - - "Istio: Security"
+      - https://istio.io/latest/docs/concepts/security/
+    - - SPIFFE overview
+      - https://spiffe.io/docs/latest/spiffe-about/overview/
+  policy-engines:
+    - - Open Policy Agent
+      - https://www.openpolicyagent.org/docs
+    - - Kyverno
+      - https://kyverno.io/docs/introduction/
+  kubernetes-security:
+    - - RBAC
+      - https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+    - - Pod Security Standards
+      - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  pipeline-security:
+    - - "SLSA: Build levels"
+      - https://slsa.dev/spec/v1.2/build-track-basics
+    - - Sigstore
+      - https://docs.sigstore.dev/about/overview/
+  ci-pipelines:
+    - - "DORA: Continuous integration"
+      - https://dora.dev/capabilities/continuous-integration/
+    - - Tekton
+      - https://tekton.dev/docs/concepts/overview/
+  incident-response:
+    - - "SRE Book: Managing incidents"
+      - https://sre.google/sre-book/managing-incidents/
+    - - "SRE Book: Postmortem culture"
+      - https://sre.google/sre-book/postmortem-culture/
+  ci-and-cd:
+    - - "DORA: Continuous delivery"
+      - https://dora.dev/capabilities/continuous-delivery/
+  gitops-workflows:
+    - - OpenGitOps
+      - https://opengitops.dev/
+    - - Argo CD
+      - https://argo-cd.readthedocs.io/en/stable/
+  gitops-environments:
+    - - Kustomize
+      - https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+    - - "Flux: Repository structure"
+      - https://fluxcd.io/flux/guides/repository-structure/
+  reconciliation-loop:
+    - - Controllers
+      - https://kubernetes.io/docs/concepts/architecture/controller/
+  platform-apis:
+    - - Custom resources
+      - https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+    - - Create a CRD
+      - https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+  infrastructure-provisioning:
+    - - What's Crossplane?
+      - https://docs.crossplane.io/latest/whats-crossplane/
+    - - Cluster API
+      - https://cluster-api.sigs.k8s.io/introduction
+  operator-pattern:
+    - - Operator pattern
+      - https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+  simplified-access:
+    - - "DORA: Platform engineering"
+      - https://dora.dev/capabilities/platform-engineering/
+    - - Score
+      - https://docs.score.dev/
+  service-catalogs:
+    - - "Backstage: Software Catalog"
+      - https://backstage.io/docs/features/software-catalog/
+  developer-portals:
+    - - What is Backstage?
+      - https://backstage.io/docs/overview/what-is-backstage/
+    - - Software Templates
+      - https://backstage.io/docs/features/software-templates/
+  ai-in-platforms:
+    - - "DORA: Platform engineering"
+      - https://dora.dev/capabilities/platform-engineering/
+  efficiency-and-productivity:
+    - - CNCF Platforms White Paper
+      - https://tag-app-delivery.cncf.io/whitepapers/platforms/
+    - - Platform Engineering Maturity Model
+      - https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/
+  dora-metrics:
+    - - DORA metrics
+      - https://dora.dev/guides/dora-metrics/

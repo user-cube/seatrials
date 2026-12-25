@@ -1,0 +1,31 @@
+summary:
+  en: Infrastructure as Kubernetes objects.
+  pt: Infraestrutura como objetos do Kubernetes.
+concepts:
+  - term:
+      en: Crossplane
+      pt: Crossplane
+    text:
+      en: Cloud resources, and your own APIs.
+      pt: Recursos de cloud, e as tuas APIs.
+  - term:
+      en: XRD
+      pt: XRD
+    text:
+      en: Defines the new API.
+      pt: Define a nova API.
+  - term:
+      en: Composition
+      pt: Composition
+    text:
+      en: What to create for it.
+      pt: O que criar para ela.
+  - term:
+      en: Cluster API
+      pt: Cluster API
+    text:
+      en: Creates and upgrades clusters.
+      pt: Cria e atualiza clusters.
+exam:
+  - en: Terraform acts when you run it. Crossplane, all the time.
+    pt: O Terraform age quando o corres. O Crossplane, a toda a hora.

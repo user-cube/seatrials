@@ -1,0 +1,12 @@
+topic: gitops-workflows
+question: How does a change go to the cluster with GitOps?
+correct: A merge in Git, and then an agent applies it
+wrong:
+  - A kubectl apply, from the laptop of a developer
+  - A click in the console, and then a note in Git
+  - An email to the operators, and then a night shift
+explanation:
+  en: The agent, such as Argo CD or Flux, runs in the cluster.
+  pt: O agente, como o Argo CD ou o Flux, corre no cluster.
+source: https://argo-cd.readthedocs.io/en/stable/
+reviewedBy: []

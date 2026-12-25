@@ -1,0 +1,25 @@
+summary:
+  en: "AI is an amplifier: of the good and of the bad."
+  pt: "A IA é um amplificador: do bom e do mau."
+concepts:
+  - term:
+      en: For the developers
+      pt: Para os developers
+    text:
+      en: Explain an error, write a first version.
+      pt: Explicar um erro, escrever uma primeira versão.
+  - term:
+      en: For AI teams
+      pt: Para equipas de IA
+    text:
+      en: GPUs and pipelines, by self-service.
+      pt: GPUs e pipelines, por self-service.
+  - term:
+      en: Guardrails
+      pt: Guardrails
+    text:
+      en: Identity, permissions and policies, as for people.
+      pt: Identidade, permissões e políticas, como para pessoas.
+exam:
+  - en: More code needs better tests and reviews.
+    pt: Mais código precisa de melhores testes e revisões.

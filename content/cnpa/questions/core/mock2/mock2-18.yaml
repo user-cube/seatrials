@@ -1,0 +1,12 @@
+topic: continuous-integration
+question: What starts a CI pipeline in most projects?
+correct: A push or a pull request in Git
+wrong:
+  - A new Pod in the cluster
+  - An alert of the monitoring
+  - A click of the end user
+explanation:
+  en: Git sends a webhook to the CI system.
+  pt: O Git envia um webhook ao sistema de CI.
+source: https://dora.dev/capabilities/continuous-integration/
+reviewedBy: []

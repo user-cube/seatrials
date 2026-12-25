@@ -1,0 +1,12 @@
+topic: operator-pattern
+question: What is an operator in Kubernetes?
+correct: A controller that knows how to run one application
+wrong:
+  - A person who has the password of all of the clusters
+  - A dashboard that shows the state of an application
+  - A script that installs Kubernetes on a new server
+explanation:
+  en: "It has the knowledge of a human operator: backups, upgrades, failover."
+  pt: "Tem o conhecimento de um operador humano: backups, upgrades, failover."
+source: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+reviewedBy: []

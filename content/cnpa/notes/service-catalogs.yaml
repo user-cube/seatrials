@@ -1,0 +1,19 @@
+summary:
+  en: What exists, and who owns it.
+  pt: O que existe, e de quem é.
+concepts:
+  - term:
+      en: Metadata
+      pt: Metadados
+    text:
+      en: Next to the code, in Git.
+      pt: Ao lado do código, no Git.
+  - term:
+      en: API-driven
+      pt: API-driven
+    text:
+      en: Other tools can read and write it.
+      pt: Outras ferramentas podem ler e escrever.
+exam:
+  - en: A catalog filled in by hand gets old.
+    pt: Um catálogo preenchido à mão fica velho.

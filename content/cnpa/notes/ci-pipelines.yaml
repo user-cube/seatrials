@@ -1,0 +1,27 @@
+summary:
+  en: Build, test, scan, publish. The fast steps first.
+  pt: Build, testes, scan, publicar. Os passos rápidos primeiro.
+concepts:
+  - term:
+      en: Trigger
+      pt: Trigger
+    text:
+      en: A push or a pull request.
+      pt: Um push ou um pull request.
+  - term:
+      en: Tag
+      pt: Tag
+    text:
+      en: The hash of the commit, and not latest.
+      pt: O hash do commit, e não latest.
+  - term:
+      en: Tekton
+      pt: Tekton
+    text:
+      en: Pipelines as Kubernetes objects.
+      pt: Pipelines como objetos do Kubernetes.
+exam:
+  - en: "Shared templates: correct a step once, for all the teams."
+    pt: "Templates partilhados: corrige um passo uma vez, para todas as equipas."
+  - en: The pipeline is in Git, next to the code.
+    pt: A pipeline está no Git, ao lado do código.

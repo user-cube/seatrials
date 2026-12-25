@@ -1,0 +1,33 @@
+summary:
+  en: The same files for each environment, with few differences.
+  pt: Os mesmos ficheiros para cada ambiente, com poucas diferenças.
+concepts:
+  - term:
+      en: Namespace
+      pt: Namespace
+    text:
+      en: The simplest separation. Add RBAC, quotas, network policies.
+      pt: A separação mais simples. Junta RBAC, quotas, network policies.
+  - term:
+      en: Cluster for each tenant
+      pt: Cluster por tenant
+    text:
+      en: The strongest. Costs more.
+      pt: A mais forte. Custa mais.
+  - term:
+      en: Ephemeral environment
+      pt: Ambiente efémero
+    text:
+      en: For one pull request, and then removed.
+      pt: Para um pull request, e depois removido.
+  - term:
+      en: Immutable
+      pt: Imutável
+    text:
+      en: Replace it. Do not change it.
+      pt: Substitui. Não mudes.
+exam:
+  - en: ResourceQuota is for the namespace, LimitRange for each container.
+    pt: ResourceQuota é para o namespace, LimitRange para cada container.
+  - en: Secrets come from a secret store, and not from the image.
+    pt: Os segredos vêm de um secret store, e não da imagem.

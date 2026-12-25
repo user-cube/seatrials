@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: In a GitOps setup, what does the CI pipeline do after it pushes the image?
+correct: It writes the new tag in the configuration repository
+wrong:
+  - It runs kubectl apply, with the credentials of an admin
+  - It logs in to each node, and starts the new container
+  - It deletes the old image, so that nobody can use it
+explanation:
+  en: The agent in the cluster sees the commit, and does the deployment.
+  pt: O agente no cluster vê o commit, e faz o deployment.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/ci_automation/
+reviewedBy: []

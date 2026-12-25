@@ -1,0 +1,12 @@
+topic: efficiency-and-productivity
+question: Before, a database took 5 days. Now, it takes 10 minutes by self-service. What did the platform improve?
+correct: The time from a request to its result
+wrong:
+  - The number of databases in the company
+  - The rate of changes that bring a failure
+  - The number of people in the platform team
+explanation:
+  en: It is easy to measure, and easy to explain to the management.
+  pt: É fácil de medir, e fácil de explicar à gestão.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

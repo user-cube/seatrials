@@ -1,0 +1,33 @@
+summary:
+  en: Each change can go to production at any time.
+  pt: Cada mudança pode ir para produção a qualquer momento.
+concepts:
+  - term:
+      en: Delivery / deployment
+      pt: Delivery / deployment
+    text:
+      en: A person decides / it is automatic.
+      pt: Uma pessoa decide / é automático.
+  - term:
+      en: Rolling
+      pt: Rolling
+    text:
+      en: Little by little.
+      pt: Pouco a pouco.
+  - term:
+      en: Canary
+      pt: Canary
+    text:
+      en: A few users first.
+      pt: Poucos utilizadores primeiro.
+  - term:
+      en: Blue-green
+      pt: Blue-green
+    text:
+      en: Two versions, and a switch.
+      pt: Duas versões, e uma troca.
+exam:
+  - en: "GitOps: declarative, versioned and immutable, pulled automatically, continuously reconciled."
+    pt: "GitOps: declarativo, com versões e imutável, puxado automaticamente, reconciliado continuamente."
+  - en: A feature flag separates the deployment from the release.
+    pt: Uma feature flag separa o deployment da release.

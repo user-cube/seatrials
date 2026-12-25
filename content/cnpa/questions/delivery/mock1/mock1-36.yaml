@@ -1,0 +1,12 @@
+topic: incident-response
+question: A release breaks production. What is the first goal?
+correct: Service for the users again
+wrong:
+  - The name of the guilty person
+  - The complete root cause
+  - A new version with more features
+explanation:
+  en: For example, go back to the last version. You look for the cause after it.
+  pt: Por exemplo, voltar à última versão. A causa procura-se depois.
+source: https://sre.google/sre-book/managing-incidents/
+reviewedBy: []

@@ -1,0 +1,27 @@
+summary:
+  en: Merge in Git, and an agent in the cluster does the rest.
+  pt: Merge no Git, e um agente no cluster faz o resto.
+concepts:
+  - term:
+      en: Pull
+      pt: Pull
+    text:
+      en: The agent reads Git. CI has no access to the cluster.
+      pt: O agente lê o Git. O CI não tem acesso ao cluster.
+  - term:
+      en: OutOfSync
+      pt: OutOfSync
+    text:
+      en: The cluster is different from Git.
+      pt: O cluster é diferente do Git.
+  - term:
+      en: Self-heal
+      pt: Self-heal
+    text:
+      en: Puts back a change by hand.
+      pt: Repõe uma mudança à mão.
+exam:
+  - en: Argo CD and Flux are the two agents of the CNCF.
+    pt: Argo CD e Flux são os dois agentes da CNCF.
+  - en: Sync is one thing, health is another.
+    pt: Sync é uma coisa, health é outra.

@@ -1,0 +1,12 @@
+topic: declarative-resources
+question: What does a Helm chart have?
+correct: Templates of manifests, and default values
+wrong:
+  - The logs of a release, and its alerts
+  - The image of a service, and its layers
+  - The users of a cluster, and their roles
+explanation:
+  en: You change the values for each environment with -f values.yaml.
+  pt: Mudas os valores para cada ambiente com -f values.yaml.
+source: https://helm.sh/docs/topics/charts/
+reviewedBy: []

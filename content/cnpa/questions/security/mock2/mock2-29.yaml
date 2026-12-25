@@ -1,0 +1,12 @@
+topic: kubernetes-security
+question: A Pod does not call the Kubernetes API. What is a good setting for its service account?
+correct: "automountServiceAccountToken: false"
+wrong:
+  - A ClusterRoleBinding to cluster-admin
+  - The same account as the control plane
+  - "privileged: true in the container"
+explanation:
+  en: Then there is no token to steal in the container.
+  pt: Assim, não há token para roubar no container.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+reviewedBy: []

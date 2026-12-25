@@ -1,0 +1,19 @@
+summary:
+  en: The portal is one door to the platform. It is not the platform.
+  pt: O portal é uma porta para a plataforma. Não é a plataforma.
+concepts:
+  - term:
+      en: Backstage
+      pt: Backstage
+    text:
+      en: The CNCF framework for portals.
+      pt: O framework da CNCF para portais.
+  - term:
+      en: Template
+      pt: Template
+    text:
+      en: A new project, with all the good practices.
+      pt: Um projeto novo, com todas as boas práticas.
+exam:
+  - en: A portal without automation is only a nice page.
+    pt: Um portal sem automação é só uma página bonita.

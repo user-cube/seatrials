@@ -1,0 +1,12 @@
+topic: gitops-environments
+question: You have dev, staging and production. How do you organize the manifests?
+correct: A common base, and a small overlay for each
+wrong:
+  - A full copy for each, changed by hand each time
+  - One file for all, with no differences at all
+  - One repository for each file and environment
+explanation:
+  en: With Kustomize, or with one Helm chart and three values files.
+  pt: Com Kustomize, ou com um chart de Helm e três ficheiros de values.
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+reviewedBy: []

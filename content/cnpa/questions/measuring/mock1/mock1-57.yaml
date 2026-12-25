@@ -1,0 +1,12 @@
+topic: efficiency-and-productivity
+question: What does the "time to the first deployment" of a new developer measure?
+correct: How good the onboarding is
+wrong:
+  - How stable production is
+  - How fast the network is
+  - How large the cluster is
+explanation:
+  en: With a good golden path, it is hours and not weeks.
+  pt: Com um bom golden path, são horas e não semanas.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

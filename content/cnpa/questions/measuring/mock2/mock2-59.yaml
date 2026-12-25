@@ -1,0 +1,12 @@
+topic: dora-metrics
+question: A deployment fails at 10:00, and the service is good again at 10:25. Which metric is this?
+correct: Failed deployment recovery time
+wrong:
+  - Change lead time
+  - Deployment frequency
+  - Deployment rework rate
+explanation:
+  en: Before, its name was MTTR. Now it is only about failures that a deployment caused.
+  pt: Antes chamava-se MTTR. Agora é só sobre falhas que um deployment causou.
+source: https://dora.dev/guides/dora-metrics/
+reviewedBy: []

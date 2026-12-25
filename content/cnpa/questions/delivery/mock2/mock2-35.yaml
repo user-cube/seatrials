@@ -1,0 +1,12 @@
+topic: ci-pipelines
+question: What is Tekton?
+correct: A framework for pipelines, with Kubernetes objects
+wrong:
+  - A registry for images, with a scan for each image
+  - A database for metrics, with its own language
+  - A tool for load tests, with thousands of users
+explanation:
+  en: Task, Pipeline, PipelineRun. Each step is a container.
+  pt: Task, Pipeline, PipelineRun. Cada passo é um container.
+source: https://tekton.dev/docs/concepts/overview/
+reviewedBy: []

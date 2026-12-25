@@ -1,0 +1,12 @@
+topic: developer-portals
+question: What does a software template in a portal do?
+correct: It creates a new project, with the good practices in it
+wrong:
+  - It writes the weekly report, with the data of the project
+  - It changes the colors of the portal, for one of the teams
+  - It moves an old project to another programming language
+explanation:
+  en: "Repository, pipeline, dashboards, catalog entry: ready in minutes."
+  pt: "Repositório, pipeline, dashboards, entrada no catálogo: prontos em minutos."
+source: https://backstage.io/docs/features/software-templates/
+reviewedBy: []

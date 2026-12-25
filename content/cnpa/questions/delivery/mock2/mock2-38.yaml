@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: Which task belongs to CD, and not to CI?
+correct: The promotion of a version to production
+wrong:
+  - The unit tests of a pull request
+  - The build of a new container image
+  - The check of the style of the code
+explanation:
+  en: CI ends with an artifact that you can trust. CD brings it to the users.
+  pt: O CI termina com um artefacto em que podes confiar. O CD leva-o aos utilizadores.
+source: https://dora.dev/capabilities/continuous-delivery/
+reviewedBy: []

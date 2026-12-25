@@ -1,0 +1,12 @@
+topic: environments-and-infrastructure
+question: What is the simplest way to separate two teams in one Kubernetes cluster?
+correct: A namespace for each team
+wrong:
+  - A label for each team
+  - A node for each team
+  - An image for each team
+explanation:
+  en: With RBAC, quotas and network policies. For a stronger separation, use another cluster.
+  pt: Com RBAC, quotas e network policies. Para uma separação mais forte, usa outro cluster.
+source: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+reviewedBy: []

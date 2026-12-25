@@ -1,0 +1,12 @@
+topic: continuous-delivery
+question: What does a rolling update in Kubernetes do?
+correct: It replaces the Pods little by little
+wrong:
+  - It stops all the Pods, and then starts
+  - It moves the Pods to a newer cluster
+  - It starts a full copy of the old Pods
+explanation:
+  en: maxSurge and maxUnavailable control how fast it is.
+  pt: maxSurge e maxUnavailable controlam a velocidade.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

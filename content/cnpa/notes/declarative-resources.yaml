@@ -1,0 +1,33 @@
+summary:
+  en: Say what you want. A tool makes it real, and keeps it so.
+  pt: Diz o que queres. Uma ferramenta torna-o real, e mantém-no assim.
+concepts:
+  - term:
+      en: Declarative
+      pt: Declarativo
+    text:
+      en: The result, in a file.
+      pt: O resultado, num ficheiro.
+  - term:
+      en: Imperative
+      pt: Imperativo
+    text:
+      en: The steps, as commands.
+      pt: Os passos, como comandos.
+  - term:
+      en: Idempotent
+      pt: Idempotente
+    text:
+      en: Two times gives the same as one time.
+      pt: Duas vezes dá o mesmo que uma vez.
+  - term:
+      en: Drift
+      pt: Drift
+    text:
+      en: The real state is not what the file says.
+      pt: O estado real não é o que o ficheiro diz.
+exam:
+  - en: kubectl diff shows the change before you apply it.
+    pt: kubectl diff mostra a mudança antes de a aplicares.
+  - en: A change by hand is lost at the next apply.
+    pt: Uma mudança à mão perde-se no próximo apply.

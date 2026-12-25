@@ -1,0 +1,12 @@
+topic: environments-and-infrastructure
+question: A team uses all the memory of a shared cluster. What stops this?
+correct: A ResourceQuota in each namespace
+wrong:
+  - A label in each Deployment
+  - A Service in each namespace
+  - A second replica for each Pod
+explanation:
+  en: "A LimitRange helps too: it gives default requests and limits to the containers."
+  pt: "Um LimitRange também ajuda: dá requests e limits por omissão aos containers."
+source: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+reviewedBy: []

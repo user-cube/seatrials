@@ -1,0 +1,12 @@
+topic: platform-goals
+question: What is the main goal of platform engineering for the development teams?
+correct: Less cognitive load
+wrong:
+  - Fewer releases
+  - More meetings
+  - Bigger servers
+explanation:
+  en: The teams think about their product, and not about each detail of the infrastructure.
+  pt: As equipas pensam no seu produto, e não em cada detalhe da infraestrutura.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

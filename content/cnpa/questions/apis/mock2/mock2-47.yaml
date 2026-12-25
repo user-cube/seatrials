@@ -1,0 +1,12 @@
+topic: platform-apis
+question: A platform offers a Database object with the fields size and engine. Why not all the options of the cloud?
+correct: The user decides what matters, and the platform does the rest
+wrong:
+  - The API of Kubernetes accepts only two fields for each object
+  - The cloud hides all of the other options from its customers
+  - The user must open a ticket for each one of the other options
+explanation:
+  en: A good abstraction is small. The platform team sets backups, encryption and the network.
+  pt: Uma boa abstração é pequena. A equipa de plataforma define backups, cifra e rede.
+source: https://docs.crossplane.io/latest/composition/composite-resource-definitions/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: observability
+question: One request goes through eight services, and is slow. Which signal shows where the time goes?
+correct: A trace
+wrong:
+  - A metric
+  - A log
+  - An event
+explanation:
+  en: Each step is a span, with its duration.
+  pt: Cada passo é um span, com a sua duração.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

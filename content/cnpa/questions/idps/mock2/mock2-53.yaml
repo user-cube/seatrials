@@ -1,0 +1,12 @@
+topic: service-catalogs
+question: A catalog is filled in by hand, and is often old. What is better?
+correct: Metadata next to the code, which the catalog reads
+wrong:
+  - A meeting each month, where all the teams read it
+  - One person, who writes the data of all the services
+  - A second catalog, to compare it with the first one
+explanation:
+  en: The team changes the file with the code. An API can also read data from other systems.
+  pt: A equipa muda o ficheiro com o código. Uma API também pode ler dados de outros sistemas.
+source: https://backstage.io/docs/features/software-catalog/
+reviewedBy: []

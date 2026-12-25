@@ -1,0 +1,12 @@
+topic: secure-communication
+question: What does SPIFFE give to a workload?
+correct: An identity, with short-lived certificates
+wrong:
+  - A static password, kept in a config file
+  - A public address, with a name in the DNS
+  - A place in the cluster, on a fixed node
+explanation:
+  en: The ID is a URI, such as spiffe://example.org/payments. SPIRE is an implementation.
+  pt: O ID é um URI, como spiffe://example.org/payments. O SPIRE é uma implementação.
+source: https://spiffe.io/docs/latest/spiffe-about/overview/
+reviewedBy: []

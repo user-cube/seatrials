@@ -1,0 +1,12 @@
+topic: continuous-delivery
+question: In a blue-green deployment, the new version has an error. What do you do?
+correct: Send the traffic back to the old version
+wrong:
+  - Build the old version again, from the start
+  - Delete the two versions, and create one
+  - Wait until all the users see the error
+explanation:
+  en: The old version still runs, so it takes seconds. It costs double the resources for a time.
+  pt: A versão antiga ainda corre, por isso demora segundos. Custa o dobro dos recursos durante algum tempo.
+source: https://argo-rollouts.readthedocs.io/en/stable/concepts/
+reviewedBy: []

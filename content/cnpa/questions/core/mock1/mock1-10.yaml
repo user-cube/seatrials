@@ -1,0 +1,12 @@
+topic: platform-architecture
+question: What is an internal platform?
+correct: A set of capabilities, presented for the needs of its users
+wrong:
+  - A set of servers, bought for the biggest team in a company
+  - A set of rules, written for the audit at the end of a year
+  - A set of websites, published for the customers of a company
+explanation:
+  en: Its users are the teams of the company. It gives them a consistent experience.
+  pt: Os utilizadores são as equipas da empresa. Dá-lhes uma experiência consistente.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

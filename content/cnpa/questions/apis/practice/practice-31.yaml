@@ -1,0 +1,12 @@
+topic: operator-pattern
+question: Which tool helps you to write an operator in Go?
+correct: Kubebuilder
+wrong:
+  - Kustomize
+  - Kubeadm
+  - Kubectl
+explanation:
+  en: Operator SDK is another one. Both use controller-runtime.
+  pt: O Operator SDK é outro. Os dois usam controller-runtime.
+source: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+reviewedBy: []

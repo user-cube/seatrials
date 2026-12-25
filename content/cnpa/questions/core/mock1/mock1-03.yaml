@@ -1,0 +1,12 @@
+topic: declarative-resources
+question: What is configuration drift?
+correct: The real state is not what the files say
+wrong:
+  - The files are in more than one repository
+  - The configuration is too long to read well
+  - The versions of two tools are not the same
+explanation:
+  en: It starts with a change by hand. A tool that compares all the time finds it.
+  pt: Começa com uma mudança à mão. Uma ferramenta que compara sempre encontra-o.
+source: https://opengitops.dev/
+reviewedBy: []

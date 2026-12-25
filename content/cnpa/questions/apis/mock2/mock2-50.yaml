@@ -1,0 +1,12 @@
+topic: operator-pattern
+question: Which two parts does an operator usually have?
+correct: Custom resources and a controller
+wrong:
+  - A portal and a database
+  - A pipeline and a registry
+  - A chart and a load balancer
+explanation:
+  en: The user writes the resource, and the controller does the work.
+  pt: O utilizador escreve o recurso, e o controller faz o trabalho.
+source: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+reviewedBy: []

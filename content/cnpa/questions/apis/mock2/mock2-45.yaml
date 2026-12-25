@@ -1,0 +1,12 @@
+topic: reconciliation-loop
+question: A controller was stopped for ten minutes, and missed some changes. What happens when it starts again?
+correct: It looks at the current state, and corrects it
+wrong:
+  - It asks the user for all the changes it missed
+  - It deletes the objects that changed without it
+  - It works only with the changes that come later
+explanation:
+  en: It works with the state, and not only with the events. So it recovers alone.
+  pt: Trabalha com o estado, e não só com os eventos. Por isso, recupera sozinho.
+source: https://kubernetes.io/docs/concepts/architecture/controller/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: reconciliation-loop
+question: In a Kubernetes object, which part is the desired state?
+correct: spec
+wrong:
+  - status
+  - metadata
+  - kind
+explanation:
+  en: You write spec, and the controller writes status.
+  pt: Tu escreves spec, e o controller escreve status.
+source: https://kubernetes.io/docs/concepts/architecture/controller/
+reviewedBy: []

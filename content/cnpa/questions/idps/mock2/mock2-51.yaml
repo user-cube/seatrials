@@ -1,0 +1,12 @@
+topic: simplified-access
+question: Developers write a small file that says "a web service with a database". The platform creates the manifests. What is the name of this kind of file?
+correct: A workload specification, such as Score
+wrong:
+  - A container runtime, such as containerd
+  - An admission webhook, such as Kyverno
+  - A service mesh policy, such as Istio
+explanation:
+  en: It is the same file for each environment. The platform team decides the details.
+  pt: É o mesmo ficheiro para cada ambiente. A equipa de plataforma decide os detalhes.
+source: https://docs.score.dev/
+reviewedBy: []

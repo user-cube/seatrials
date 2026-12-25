@@ -1,0 +1,12 @@
+topic: environments-and-infrastructure
+question: Why should staging be similar to production?
+correct: What works in one then probably works in the other
+wrong:
+  - The two can then share the same database and data
+  - The users can then choose the one that is faster
+  - The cost of the two environments is then the same
+explanation:
+  en: "Use the same files, with few differences: replicas, addresses, sizes."
+  pt: "Usa os mesmos ficheiros, com poucas diferenças: réplicas, endereços, tamanhos."
+source: https://dora.dev/capabilities/continuous-delivery/
+reviewedBy: []

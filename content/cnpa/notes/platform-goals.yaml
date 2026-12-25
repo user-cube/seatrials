@@ -1,0 +1,33 @@
+summary:
+  en: Less cognitive load for the teams, and faster delivery.
+  pt: Menos carga cognitiva para as equipas, e entrega mais rápida.
+concepts:
+  - term:
+      en: Platform as a product
+      pt: Plataforma como produto
+    text:
+      en: It has users, a roadmap and feedback.
+      pt: Tem utilizadores, um roadmap e feedback.
+  - term:
+      en: Golden path
+      pt: Golden path
+    text:
+      en: The easy and supported way. Not the only one.
+      pt: A forma fácil e suportada. Não a única.
+  - term:
+      en: Minimum viable platform
+      pt: Plataforma mínima viável
+    text:
+      en: Start with the most common need.
+      pt: Começa pela necessidade mais comum.
+  - term:
+      en: Maturity model
+      pt: Modelo de maturidade
+    text:
+      en: Investment, adoption, interfaces, operations, measurement.
+      pt: Investimento, adoção, interfaces, operações, medição.
+exam:
+  - en: "Nobody uses it: the team did not speak to the users."
+    pt: "Ninguém a usa: a equipa não falou com os utilizadores."
+  - en: Good adoption is a pull, and not a push.
+    pt: Uma boa adoção é um pull, e não um push.

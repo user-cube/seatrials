@@ -1,0 +1,12 @@
+topic: gitops-environments
+question: How do you go back to the last version with GitOps?
+correct: git revert
+wrong:
+  - kubectl delete
+  - docker pull
+  - helm create
+explanation:
+  en: The agent sees the old state in Git, and applies it. The history shows what happened.
+  pt: O agente vê o estado antigo no Git, e aplica-o. O histórico mostra o que aconteceu.
+source: https://argo-cd.readthedocs.io/en/stable/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: infrastructure-provisioning
+question: In Crossplane, which object defines a new API for the users?
+correct: CompositeResourceDefinition (XRD)
+wrong:
+  - ProviderConfig (PC)
+  - ManagedResource (MR)
+  - ControllerRevision (CR)
+explanation:
+  en: A Composition then says what to create for it.
+  pt: Uma Composition diz então o que criar para ela.
+source: https://docs.crossplane.io/latest/composition/composite-resource-definitions/
+reviewedBy: []

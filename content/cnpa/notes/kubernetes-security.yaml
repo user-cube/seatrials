@@ -1,0 +1,27 @@
+summary:
+  en: Give only what is needed.
+  pt: Dá só o que é preciso.
+concepts:
+  - term:
+      en: Role / ClusterRole
+      pt: Role / ClusterRole
+    text:
+      en: One namespace / all of the cluster.
+      pt: Um namespace / todo o cluster.
+  - term:
+      en: Pod Security Standards
+      pt: Pod Security Standards
+    text:
+      en: Privileged, baseline, restricted.
+      pt: Privileged, baseline, restricted.
+  - term:
+      en: Service account
+      pt: Service account
+    text:
+      en: The identity of a Pod.
+      pt: A identidade de um Pod.
+exam:
+  - en: "No call to the API? automountServiceAccountToken: false."
+    pt: "Não chama a API? automountServiceAccountToken: false."
+  - en: The Pod security level is a label on the namespace.
+    pt: O nível de segurança dos Pods é uma label no namespace.

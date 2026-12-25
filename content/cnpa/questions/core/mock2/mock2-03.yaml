@@ -1,0 +1,12 @@
+topic: declarative-resources
+question: Which one of these is an imperative way to work?
+correct: kubectl create deployment web --image=nginx
+wrong:
+  - A Helm chart, which Argo CD reads from Git
+  - A Kustomize overlay, which Flux reads from Git
+  - A Terraform file, with a network and a cluster
+explanation:
+  en: It is good for a quick test. After it, nobody knows what was done.
+  pt: É bom para um teste rápido. Depois, ninguém sabe o que foi feito.
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/imperative-command/
+reviewedBy: []

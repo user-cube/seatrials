@@ -1,0 +1,12 @@
+topic: platform-goals
+question: What is a golden path?
+correct: A supported and easy way to do a common task
+wrong:
+  - The only way that the company allows for a task
+  - The fastest network route between two clusters
+  - The list of the most expensive cloud services
+explanation:
+  en: For example, a template for a new service, with its pipeline and dashboards. It is optional.
+  pt: Por exemplo, um template para um serviço novo, com a pipeline e os dashboards. É opcional.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

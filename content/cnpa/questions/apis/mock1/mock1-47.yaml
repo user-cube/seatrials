@@ -1,0 +1,12 @@
+topic: platform-apis
+question: You create a CRD and one object of it, and nothing happens. Why?
+correct: There is no controller for it
+wrong:
+  - A CRD works only in the cloud
+  - The object needs an image
+  - The API server must restart
+explanation:
+  en: A CRD alone only stores data. A controller makes it do something.
+  pt: Um CRD sozinho só guarda dados. Um controller fá-lo fazer algo.
+source: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+reviewedBy: []

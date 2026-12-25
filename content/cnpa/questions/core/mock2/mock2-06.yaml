@@ -1,0 +1,12 @@
+topic: devops-practices
+question: Development wants more releases, and operations wants fewer. Which practice helps the two?
+correct: Small changes, with automatic tests and rollback
+wrong:
+  - One big release, with a long meeting before it
+  - A ticket for each change, with three signatures
+  - A freeze of all the changes, until next year
+explanation:
+  en: A small change has less risk, and is easy to undo.
+  pt: Uma mudança pequena tem menos risco, e é fácil de desfazer.
+source: https://dora.dev/capabilities/continuous-delivery/
+reviewedBy: []

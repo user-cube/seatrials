@@ -1,0 +1,12 @@
+topic: incident-response
+question: How does the platform help during an incident?
+correct: The same dashboards, logs and rollback for all services
+wrong:
+  - A different tool in each team, which only they can use
+  - A rule that says that no team can touch the production
+  - A list of the people who made the most of the errors
+explanation:
+  en: A person on call can then help with a service that they do not know well.
+  pt: Uma pessoa de serviço pode então ajudar num serviço que não conhece bem.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

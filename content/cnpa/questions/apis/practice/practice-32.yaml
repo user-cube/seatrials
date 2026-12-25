@@ -1,0 +1,12 @@
+topic: operator-pattern
+question: When is an operator a better choice than a Helm chart?
+correct: When the application needs work after the installation
+wrong:
+  - When the application has only one Deployment with no data
+  - When the application must be installed only one time
+  - When the application does not run in Kubernetes at all
+explanation:
+  en: Such as backups, failover, or a change of version in steps. Helm works only when you run it.
+  pt: Como backups, failover, ou uma mudança de versão por passos. O Helm só trabalha quando o corres.
+source: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+reviewedBy: []

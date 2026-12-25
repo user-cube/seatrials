@@ -1,0 +1,33 @@
+summary:
+  en: Encrypt, and check who is on the other side.
+  pt: Cifra, e verifica quem está do outro lado.
+concepts:
+  - term:
+      en: mTLS
+      pt: mTLS
+    text:
+      en: Both sides have a certificate.
+      pt: Os dois lados têm um certificado.
+  - term:
+      en: Service mesh
+      pt: Service mesh
+    text:
+      en: mTLS without a change in the code.
+      pt: mTLS sem mudar o código.
+  - term:
+      en: NetworkPolicy
+      pt: NetworkPolicy
+    text:
+      en: Who can speak to whom. Does not encrypt.
+      pt: Quem pode falar com quem. Não cifra.
+  - term:
+      en: SPIFFE
+      pt: SPIFFE
+    text:
+      en: An identity for each workload.
+      pt: Uma identidade para cada workload.
+exam:
+  - en: "Zero trust: the network is not a proof of identity."
+    pt: "Zero trust: a rede não é uma prova de identidade."
+  - en: cert-manager renews the certificates.
+    pt: O cert-manager renova os certificados.

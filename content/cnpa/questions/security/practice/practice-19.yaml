@@ -1,0 +1,12 @@
+topic: kubernetes-security
+question: Which setting stops a container from running as root?
+correct: "runAsNonRoot: true"
+wrong:
+  - "hostNetwork: true"
+  - "imagePullPolicy: Always"
+  - "restartPolicy: Never"
+explanation:
+  en: It goes in the securityContext. The restricted level needs it.
+  pt: Vai no securityContext. O nível restricted exige-o.
+source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+reviewedBy: []

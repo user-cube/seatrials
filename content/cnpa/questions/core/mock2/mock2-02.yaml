@@ -1,0 +1,12 @@
+topic: declarative-resources
+question: Which command shows what an apply will change, before you do it?
+correct: kubectl diff -f app.yaml
+wrong:
+  - kubectl get -f app.yaml
+  - kubectl wait -f app.yaml
+  - kubectl logs -f app.yaml
+explanation:
+  en: It compares the file with the cluster.
+  pt: Compara o ficheiro com o cluster.
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/
+reviewedBy: []

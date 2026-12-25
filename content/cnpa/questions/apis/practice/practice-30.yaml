@@ -1,0 +1,12 @@
+topic: infrastructure-provisioning
+question: What does a provider do in Crossplane?
+correct: It adds the resources of one external service
+wrong:
+  - It pays the bill of one external service
+  - It gives the users access to the portal
+  - It makes a backup of the control plane
+explanation:
+  en: For example, the AWS provider adds buckets and databases as objects.
+  pt: Por exemplo, o provider da AWS acrescenta buckets e bases de dados como objetos.
+source: https://docs.crossplane.io/latest/packages/providers/
+reviewedBy: []

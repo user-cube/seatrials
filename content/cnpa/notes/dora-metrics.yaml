@@ -1,0 +1,39 @@
+summary:
+  en: "Five numbers: three for throughput, two for instability."
+  pt: "Cinco números: três para throughput, dois para instabilidade."
+concepts:
+  - term:
+      en: Change lead time
+      pt: Change lead time
+    text:
+      en: From the commit to production.
+      pt: Do commit à produção.
+  - term:
+      en: Deployment frequency
+      pt: Deployment frequency
+    text:
+      en: How often.
+      pt: Com que frequência.
+  - term:
+      en: Failed deployment recovery time
+      pt: Failed deployment recovery time
+    text:
+      en: "How long to recover. Before: MTTR."
+      pt: "Quanto demora a recuperar. Antes: MTTR."
+  - term:
+      en: Change fail rate
+      pt: Change fail rate
+    text:
+      en: How many need an urgent correction.
+      pt: Quantos precisam de uma correção urgente.
+  - term:
+      en: Deployment rework rate
+      pt: Deployment rework rate
+    text:
+      en: How many were not planned.
+      pt: Quantos não estavam planeados.
+exam:
+  - en: The best teams have speed and stability.
+    pt: As melhores equipas têm velocidade e estabilidade.
+  - en: Compare a team with its past, and not with others.
+    pt: Compara uma equipa com o seu passado, e não com outras.

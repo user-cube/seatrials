@@ -1,0 +1,12 @@
+topic: ai-in-platforms
+question: Data scientists need GPUs for their models. How does the platform offer this?
+correct: As one more self-service capability, with quotas
+wrong:
+  - As an exception, which has no rules and no limits
+  - As a server under a desk, which one person repairs
+  - As a ticket, which takes some weeks for each model
+explanation:
+  en: A GPU is expensive, so sharing and limits are important.
+  pt: Uma GPU é cara, por isso partilhar e ter limites é importante.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

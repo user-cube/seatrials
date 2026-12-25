@@ -1,0 +1,12 @@
+topic: policy-engines
+question: A Pod violates a policy. When does the developer prefer to know this?
+correct: In the pull request, before the merge
+wrong:
+  - In production, after an incident
+  - In the audit, at the end of the year
+  - In the cluster, at the deployment
+explanation:
+  en: Run the same policies in CI, for example with the Kyverno CLI or Conftest.
+  pt: Corre as mesmas políticas no CI, por exemplo com o CLI do Kyverno ou o Conftest.
+source: https://kyverno.io/docs/introduction/
+reviewedBy: []

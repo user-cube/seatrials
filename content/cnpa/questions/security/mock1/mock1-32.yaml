@@ -1,0 +1,12 @@
+topic: pipeline-security
+question: What is an SBOM?
+correct: A list of what is inside a piece of software
+wrong:
+  - A signature that says who built the software
+  - A report with the results of all of the tests
+  - A plan for the next releases of the software
+explanation:
+  en: When a new vulnerability appears, it tells you which images have the library.
+  pt: Quando aparece uma vulnerabilidade nova, diz-te que imagens têm a biblioteca.
+source: https://slsa.dev/spec/v1.2/faq
+reviewedBy: []

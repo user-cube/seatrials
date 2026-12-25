@@ -1,0 +1,12 @@
+topic: platform-architecture
+question: Why is Kubernetes a common base for platforms?
+correct: It has a declarative API that you can extend
+wrong:
+  - It has a portal that all the developers know
+  - It has a price that is the same in all clouds
+  - It has a database that all the services can use
+explanation:
+  en: "Many tools use the same model: objects, controllers, RBAC."
+  pt: "Muitas ferramentas usam o mesmo modelo: objetos, controllers, RBAC."
+source: https://kubernetes.io/docs/concepts/extend-kubernetes/
+reviewedBy: []

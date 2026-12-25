@@ -1,0 +1,12 @@
+topic: platform-goals
+question: Which one is a sign of high cognitive load for a developer?
+correct: They need to know ten tools to release a small change
+wrong:
+  - They write tests for the code that they change each day
+  - They read the documentation of the language that they use
+  - They work with a colleague on a difficult part of the code
+explanation:
+  en: The platform hides the details that are not part of their product.
+  pt: A plataforma esconde os detalhes que não fazem parte do produto deles.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

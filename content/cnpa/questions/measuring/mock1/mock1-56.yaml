@@ -1,0 +1,12 @@
+topic: efficiency-and-productivity
+question: Which number shows best that developers like a platform that is optional?
+correct: How many teams choose to use it
+wrong:
+  - How many tools are installed in it
+  - How many people work on its team
+  - How many servers it has in total
+explanation:
+  en: And ask them too, with a short survey.
+  pt: E pergunta-lhes também, com um inquérito curto.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

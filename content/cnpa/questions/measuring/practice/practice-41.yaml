@@ -1,0 +1,12 @@
+topic: dora-metrics
+question: The lead time is 9 days, and the review takes 7 of them. What do you improve first?
+correct: The wait for the review
+wrong:
+  - The speed of the build
+  - The number of the nodes
+  - The size of the images
+explanation:
+  en: Look for the longest wait. Smaller changes are also faster to review.
+  pt: Procura a maior espera. Mudanças mais pequenas também são mais rápidas de rever.
+source: https://dora.dev/guides/dora-metrics/
+reviewedBy: []

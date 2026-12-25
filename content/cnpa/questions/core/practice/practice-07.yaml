@@ -1,0 +1,12 @@
+topic: platform-architecture
+question: Which attribute of a platform means that security needs no additional work from the user?
+correct: Secure by default
+wrong:
+  - Optional
+  - Composable
+  - Self-service
+explanation:
+  en: For example, the template already has a scan and a restricted security context.
+  pt: Por exemplo, o template já tem um scan e um security context restrito.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

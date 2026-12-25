@@ -1,0 +1,12 @@
+topic: pipeline-security
+question: Why do you sign container images?
+correct: To verify who built them, and that nobody changed them
+wrong:
+  - To make them smaller, and faster to download each time
+  - To hide what is inside them from the people outside
+  - To stop them after some months, when they are too old
+explanation:
+  en: Cosign does this. The cluster can then reject images without a signature.
+  pt: O Cosign faz isto. O cluster pode então rejeitar imagens sem assinatura.
+source: https://docs.sigstore.dev/about/overview/
+reviewedBy: []

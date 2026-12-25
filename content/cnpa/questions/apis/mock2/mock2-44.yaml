@@ -1,0 +1,12 @@
+topic: reconciliation-loop
+question: A Deployment has 3 replicas, and you delete one Pod. Who creates the new one?
+correct: The ReplicaSet controller
+wrong:
+  - The API server itself
+  - The user, with a new apply
+  - The Service of the Pods
+explanation:
+  en: It sees 2 where it wants 3. This is the reconciliation.
+  pt: Vê 2 onde quer 3. Isto é a reconciliação.
+source: https://kubernetes.io/docs/concepts/architecture/controller/
+reviewedBy: []

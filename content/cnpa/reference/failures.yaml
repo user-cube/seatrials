@@ -1,0 +1,48 @@
+sources:
+  - - "Kubernetes: Custom resources"
+    - https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+  - - "Kubernetes: Resource quotas"
+    - https://kubernetes.io/docs/concepts/policy/resource-quotas/
+  - - "Kubernetes: Pod Security Standards"
+    - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+items:
+  - sign: A custom resource does nothing
+    run: kubectl get crd,pods -A
+    text:
+      en: There is no controller for it, or it does not run.
+      pt: Não há controller para ela, ou não está a correr.
+  - sign: A change by hand disappears
+    run: kubectl get app -A
+    text:
+      en: An agent puts back what is in Git. Change it in Git.
+      pt: Um agente repõe o que está no Git. Muda no Git.
+  - sign: Forbidden
+    run: kubectl auth can-i create deployments --as=ana -n shop
+    text:
+      en: A Role or a RoleBinding is missing.
+      pt: Falta um Role ou um RoleBinding.
+  - sign: Exceeded quota
+    run: kubectl describe quota -n shop
+    text:
+      en: The namespace is full, or the container has no requests.
+      pt: O namespace está cheio, ou o container não tem requests.
+  - sign: Violates PodSecurity
+    run: kubectl get ns shop --show-labels
+    text:
+      en: Correct the securityContext. Do not lower the level.
+      pt: Corrige o securityContext. Não baixes o nível.
+  - sign: Denied by a policy
+    run: kubectl get validatingadmissionpolicy
+    text:
+      en: Read the message. Run the same policy in CI.
+      pt: Lê a mensagem. Corre a mesma política no CI.
+  - sign: The new version is bad
+    run: kubectl rollout undo deployment web
+    text:
+      en: "With GitOps: git revert."
+      pt: "Com GitOps: git revert."
+  - sign: OutOfSync
+    run: argocd app diff shop
+    text:
+      en: Git and the cluster are different. See what, and then sync.
+      pt: O Git e o cluster são diferentes. Vê o quê, e depois faz sync.

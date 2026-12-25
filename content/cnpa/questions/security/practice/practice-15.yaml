@@ -1,0 +1,12 @@
+topic: secure-communication
+question: What does zero trust mean?
+correct: No request is trusted only for where it comes from
+wrong:
+  - No user can enter without the help of an operator
+  - No service can speak to any of the other services
+  - No certificate can be used in the internal network
+explanation:
+  en: Check the identity each time, also inside the cluster.
+  pt: Verifica a identidade de cada vez, também dentro do cluster.
+source: https://spiffe.io/docs/latest/spiffe-about/overview/
+reviewedBy: []

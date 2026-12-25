@@ -1,0 +1,25 @@
+summary:
+  en: Get it in minutes, without a ticket.
+  pt: Tem-no em minutos, sem um ticket.
+concepts:
+  - term:
+      en: Self-service
+      pt: Self-service
+    text:
+      en: A form, a command, or a file.
+      pt: Um formulário, um comando, ou um ficheiro.
+  - term:
+      en: Score
+      pt: Score
+    text:
+      en: One file that says what the workload needs.
+      pt: Um ficheiro que diz do que o workload precisa.
+  - term:
+      en: One API
+      pt: Uma API
+    text:
+      en: Portal and CLI use the same one.
+      pt: O portal e o CLI usam a mesma.
+exam:
+  - en: Clear feedback matters most when something fails.
+    pt: O feedback claro importa mais quando algo falha.

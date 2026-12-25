@@ -1,0 +1,12 @@
+topic: infrastructure-provisioning
+question: Which project creates and upgrades Kubernetes clusters with Kubernetes objects?
+correct: Cluster API
+wrong:
+  - Gateway API
+  - Metrics API
+  - Network Policy API
+explanation:
+  en: "A management cluster has the objects: Cluster, Machine, MachineDeployment."
+  pt: "Um cluster de gestão tem os objetos: Cluster, Machine, MachineDeployment."
+source: https://cluster-api.sigs.k8s.io/introduction
+reviewedBy: []

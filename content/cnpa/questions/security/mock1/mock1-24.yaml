@@ -1,0 +1,12 @@
+topic: observability
+question: Why should the platform give observability by default?
+correct: Each team then has it, without a setup of its own
+wrong:
+  - Each team then pays for it, with a budget of its own
+  - The teams then cannot see the data of their services
+  - The teams then do not need any tests for the services
+explanation:
+  en: For example, dashboards in the template of a new service.
+  pt: Por exemplo, dashboards no template de um serviço novo.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

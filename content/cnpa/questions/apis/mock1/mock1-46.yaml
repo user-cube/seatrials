@@ -1,0 +1,12 @@
+topic: platform-apis
+question: What does a CustomResourceDefinition do?
+correct: It adds a new type of object to the Kubernetes API
+wrong:
+  - It adds a new type of node to the Kubernetes cluster
+  - It changes the source code of the Kubernetes API server
+  - It creates a new web page for the Kubernetes dashboard
+explanation:
+  en: For example, Database. Then kubectl get databases works.
+  pt: Por exemplo, Database. Depois, kubectl get databases funciona.
+source: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+reviewedBy: []

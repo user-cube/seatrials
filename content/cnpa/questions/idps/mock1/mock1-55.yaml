@@ -1,0 +1,12 @@
+topic: ai-in-platforms
+question: What do the DORA studies say about AI in a company with a bad platform?
+correct: It makes the existing problems bigger too
+wrong:
+  - It corrects the platform without any work
+  - It has the same effect as in all the others
+  - It makes the operations team unnecessary
+explanation:
+  en: AI is an amplifier. More code goes through the same slow tests and reviews.
+  pt: A IA é um amplificador. Mais código passa pelos mesmos testes e revisões lentos.
+source: https://dora.dev/capabilities/platform-engineering/
+reviewedBy: []

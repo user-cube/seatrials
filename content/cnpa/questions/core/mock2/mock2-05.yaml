@@ -1,0 +1,12 @@
+topic: devops-practices
+question: In Team Topologies, how does a mature platform team usually work with the other teams?
+correct: "X-as-a-Service: they use it, with little contact"
+wrong:
+  - "Collaboration: they work together every day"
+  - "Facilitation: it teaches them for many months"
+  - "Isolation: they do not know about each other"
+explanation:
+  en: Collaboration is good at the start, to discover what is needed.
+  pt: Collaboration é boa no início, para descobrir o que é preciso.
+source: https://teamtopologies.com/key-concepts
+reviewedBy: []

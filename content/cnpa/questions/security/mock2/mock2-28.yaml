@@ -1,0 +1,12 @@
+topic: policy-engines
+question: What can a mutating policy do, that a validating policy cannot?
+correct: Change the request
+wrong:
+  - Reject the request
+  - Read the request
+  - Write a message
+explanation:
+  en: For example, add a missing label. Mutation runs first, and validation sees the result.
+  pt: Por exemplo, acrescentar uma label em falta. A mutação corre primeiro, e a validação vê o resultado.
+source: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: secure-communication
+question: How does a service mesh add mTLS, without a change in the applications?
+correct: A proxy handles the traffic of each service
+wrong:
+  - A new image is built for each of the services
+  - A person installs a certificate in each of the Pods
+  - A firewall blocks the traffic between all of the nodes
+explanation:
+  en: The proxy is in the Pod or on the node. The mesh also renews the certificates.
+  pt: O proxy está no Pod ou no nó. A mesh também renova os certificados.
+source: https://istio.io/latest/docs/concepts/security/
+reviewedBy: []

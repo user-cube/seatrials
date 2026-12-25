@@ -1,0 +1,12 @@
+topic: observability
+question: What are metrics good for?
+correct: Trends and alerts, because they are numbers over time
+wrong:
+  - The full text of an error, because they keep all of it
+  - The path of one request, because they have a trace ID
+  - The code of a service, because they show each function
+explanation:
+  en: They are cheap to keep. For the details of one case, use traces and logs.
+  pt: São baratas de guardar. Para os detalhes de um caso, usa traces e logs.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

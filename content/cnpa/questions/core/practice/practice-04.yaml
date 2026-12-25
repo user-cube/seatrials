@@ -1,0 +1,12 @@
+topic: devops-practices
+question: What is toil?
+correct: Manual work that repeats, and that you can automate
+wrong:
+  - Creative work that has no plan, and no fixed end
+  - Work with the customers, which needs much time
+  - Work that only an expert can do, once in a year
+explanation:
+  en: A platform reduces it, for example by self-service.
+  pt: Uma plataforma reduz isto, por exemplo com self-service.
+source: https://sre.google/sre-book/eliminating-toil/
+reviewedBy: []

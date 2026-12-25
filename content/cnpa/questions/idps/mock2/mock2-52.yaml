@@ -1,0 +1,12 @@
+topic: simplified-access
+question: Some developers like a CLI, and others a web page. What does a good platform do?
+correct: It offers both, over the same API
+wrong:
+  - It offers the web page to all of them
+  - It offers the CLI, and a course on it
+  - It offers each one a different platform
+explanation:
+  en: Meet the users where they are. One API keeps the rules the same.
+  pt: Vai ter com os utilizadores onde estão. Uma só API mantém as regras iguais.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

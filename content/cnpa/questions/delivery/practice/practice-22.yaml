@@ -1,0 +1,12 @@
+topic: incident-response
+question: An alert comes ten times each night, and nobody needs to act. What do you do?
+correct: Change it or remove it
+wrong:
+  - Give it to a new person
+  - Send it to more people
+  - Make its sound louder
+explanation:
+  en: An alert must need an action. Many false alerts hide the real one.
+  pt: Um alerta tem de precisar de uma ação. Muitos alertas falsos escondem o verdadeiro.
+source: https://sre.google/sre-book/monitoring-distributed-systems/
+reviewedBy: []

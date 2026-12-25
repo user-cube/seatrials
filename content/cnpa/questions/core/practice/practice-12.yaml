@@ -1,0 +1,12 @@
+topic: continuous-integration
+question: Which tests should be the most numerous?
+correct: Unit tests
+wrong:
+  - End-to-end tests
+  - Manual tests
+  - Load tests
+explanation:
+  en: They are fast and exact. End-to-end tests are slower, so keep a few important ones.
+  pt: São rápidos e exatos. Os end-to-end são mais lentos, por isso mantém poucos e importantes.
+source: https://dora.dev/capabilities/test-automation/
+reviewedBy: []

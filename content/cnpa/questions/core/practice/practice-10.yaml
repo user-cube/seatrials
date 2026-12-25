@@ -1,0 +1,12 @@
+topic: platform-goals
+question: Who should decide what comes next in the roadmap of the platform?
+correct: A product owner, with the needs of the users
+wrong:
+  - The vendor with the lowest price this year
+  - The newest engineer, with a list of tools
+  - The user who writes the longest messages
+explanation:
+  en: "And with data: which capability is used, and where people wait."
+  pt: "E com dados: que capacidade é usada, e onde as pessoas esperam."
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

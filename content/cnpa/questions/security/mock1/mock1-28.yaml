@@ -1,0 +1,12 @@
+topic: policy-engines
+question: What is policy as code?
+correct: The rules are files in Git, which a tool can apply
+wrong:
+  - The rules are in a PDF, which each person signs
+  - The code has comments, which explain the rules
+  - The rules are known by one person in each team
+explanation:
+  en: You can review them, test them and see their history.
+  pt: Podes revê-las, testá-las e ver o seu histórico.
+source: https://www.openpolicyagent.org/docs
+reviewedBy: []

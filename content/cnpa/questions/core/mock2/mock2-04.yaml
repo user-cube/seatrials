@@ -1,0 +1,12 @@
+topic: devops-practices
+question: What is infrastructure as code?
+correct: The infrastructure is in files, with versions and reviews
+wrong:
+  - The infrastructure is written in Java, and has its own tests
+  - The code of the application has the passwords of the servers
+  - The servers are created by hand, and then written in a table
+explanation:
+  en: You can create the same environment again, and see who changed what.
+  pt: Podes criar o mesmo ambiente de novo, e ver quem mudou o quê.
+source: https://dora.dev/capabilities/
+reviewedBy: []

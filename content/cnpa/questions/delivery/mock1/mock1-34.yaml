@@ -1,0 +1,12 @@
+topic: ci-pipelines
+question: What is the usual order in a CI pipeline?
+correct: Build, test, scan, publish the image
+wrong:
+  - Publish the image, build, scan, test
+  - Deploy, publish the image, test, build
+  - Scan, deploy, publish the image, build
+explanation:
+  en: Fast steps come first, so a developer knows early about a mistake.
+  pt: Os passos rápidos vêm primeiro, para um developer saber cedo de um erro.
+source: https://dora.dev/capabilities/continuous-integration/
+reviewedBy: []

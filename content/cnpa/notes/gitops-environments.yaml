@@ -1,0 +1,31 @@
+summary:
+  en: One base, and a small overlay for each environment.
+  pt: Uma base, e um pequeno overlay para cada ambiente.
+concepts:
+  - term:
+      en: Promotion
+      pt: Promoção
+    text:
+      en: A pull request that changes the version.
+      pt: Um pull request que muda a versão.
+  - term:
+      en: Rollback
+      pt: Rollback
+    text:
+      en: git revert
+      pt: git revert
+  - term:
+      en: Secrets
+      pt: Segredos
+    text:
+      en: Encrypted, or only a reference.
+      pt: Cifrados, ou só uma referência.
+  - term:
+      en: ApplicationSet
+      pt: ApplicationSet
+    text:
+      en: One Application for each cluster.
+      pt: Uma Application para cada cluster.
+exam:
+  - en: base64 is not encryption.
+    pt: base64 não é cifra.

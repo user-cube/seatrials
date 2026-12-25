@@ -1,0 +1,12 @@
+topic: infrastructure-provisioning
+question: What does Crossplane do?
+correct: It manages cloud resources with Kubernetes objects
+wrong:
+  - It moves the Pods between two different clusters
+  - It shows the cost of each cloud in a dashboard
+  - It connects the networks of two cloud providers
+explanation:
+  en: A bucket or a database is an object, and a controller keeps it as you wrote it.
+  pt: Um bucket ou uma base de dados é um objeto, e um controller mantém-no como o escreveste.
+source: https://docs.crossplane.io/latest/whats-crossplane/
+reviewedBy: []

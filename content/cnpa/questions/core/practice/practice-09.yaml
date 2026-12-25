@@ -1,0 +1,12 @@
+topic: platform-goals
+question: Which benefit does the company get when controls are inside templates?
+correct: Compliance, with no additional step for the teams
+wrong:
+  - More control meetings, with all of the teams
+  - Fewer services, because the teams cannot create
+  - A platform that no team needs to learn or read
+explanation:
+  en: The good way is then also the easy way.
+  pt: A forma certa é então também a forma fácil.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

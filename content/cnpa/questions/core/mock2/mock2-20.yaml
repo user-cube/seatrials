@@ -1,0 +1,12 @@
+topic: continuous-delivery
+question: What does "pulled automatically" mean in GitOps?
+correct: An agent gets the desired state from its source
+wrong:
+  - A developer runs git pull on each of the servers
+  - The pipeline sends the files with an admin account
+  - The registry sends the image to all of the nodes
+explanation:
+  en: Nobody has to start it. The next step is to reconcile, all the time.
+  pt: Ninguém tem de o arrancar. O passo seguinte é reconciliar, a toda a hora.
+source: https://opengitops.dev/
+reviewedBy: []

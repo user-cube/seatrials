@@ -1,0 +1,12 @@
+topic: kubernetes-security
+question: Which Pod Security Standard is the most strict?
+correct: Restricted
+wrong:
+  - Baseline
+  - Privileged
+  - Default
+explanation:
+  en: You set the level with a label on the namespace.
+  pt: Defines o nível com uma label no namespace.
+source: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+reviewedBy: []
