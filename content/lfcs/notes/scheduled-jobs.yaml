@@ -1,0 +1,33 @@
+summary:
+  en: cron for a simple job. A timer when you want a log, or a job that it missed.
+  pt: cron para um trabalho simples. Um timer quando queres um log, ou um trabalho que falhou a hora.
+concepts:
+  - term:
+      en: crontab
+      pt: crontab
+    text:
+      en: "minute, hour, day, month, day of the week: 30 2 * * 1-5"
+      pt: "minuto, hora, dia, mês, dia da semana: 30 2 * * 1-5"
+  - term:
+      en: Another user
+      pt: Outro utilizador
+    text:
+      en: crontab -e -u <user>
+      pt: crontab -e -u <utilizador>
+  - term:
+      en: Timer
+      pt: Timer
+    text:
+      en: OnCalendar=*:00/15, and a service with the same name.
+      pt: OnCalendar=*:00/15, e um service com o mesmo nome.
+  - term:
+      en: at
+      pt: at
+    text:
+      en: "Only one time: at 22:00"
+      pt: "Só uma vez: at 22:00"
+exam:
+  - en: Enable the timer, and not the service.
+    pt: Ativa o timer, e não o service.
+  - en: Test the time with systemd-analyze calendar.
+    pt: Testa a hora com systemd-analyze calendar.

@@ -1,0 +1,68 @@
+sources:
+  - - systemd.exec(5)
+    - https://manpages.ubuntu.com/manpages/noble/man5/systemd.exec.5.html
+  - - fstab(5)
+    - https://manpages.ubuntu.com/manpages/noble/man5/fstab.5.html
+  - - ss(8)
+    - https://manpages.ubuntu.com/manpages/noble/man8/ss.8.html
+items:
+  - sign: "Unit: 203/EXEC"
+    run: systemctl cat <service>
+    text:
+      en: The program of ExecStart does not exist, or can not run.
+      pt: O programa de ExecStart não existe, ou não pode correr.
+  - sign: "Unit: 217/USER"
+    run: getent passwd <user>
+    text:
+      en: The user of the unit does not exist.
+      pt: O utilizador da unit não existe.
+  - sign: oom-kill
+    run: systemctl show <service> -p MemoryMax
+    text:
+      en: The service needs more memory than its limit.
+      pt: O serviço precisa de mais memória do que o seu limite.
+  - sign: Address already in use
+    run: ss -ltnp
+    text:
+      en: Another process has the port.
+      pt: Outro processo tem a porta.
+  - sign: Connection refused
+    run: ss -ltn
+    text:
+      en: Nobody listens there, or only on 127.0.0.1.
+      pt: Ninguém escuta ali, ou só em 127.0.0.1.
+  - sign: Connection timed out
+    run: nft list ruleset
+    text:
+      en: A firewall drops it, or there is no route.
+      pt: Uma firewall descarta-o, ou não há rota.
+  - sign: Permission denied (publickey)
+    run: journalctl -u ssh -n 20
+    text:
+      en: The key is not on the server, or the folder is open to others.
+      pt: A chave não está no servidor, ou a pasta está aberta a outros.
+  - sign: No space left on device
+    run: df -h; df -i; lsof +L1
+    text:
+      en: Big files, no inodes, or a deleted file that is still open.
+      pt: Ficheiros grandes, falta de inodes, ou um ficheiro apagado ainda aberto.
+  - sign: wrong fs type, bad superblock
+    run: blkid <disk>
+    text:
+      en: No filesystem there, another type, or a lost superblock.
+      pt: Não há sistema de ficheiros, é outro tipo, ou perdeu-se o superblock.
+  - sign: Emergency mode at the start
+    run: findmnt --verify
+    text:
+      en: Almost always a wrong line in /etc/fstab.
+      pt: Quase sempre uma linha errada em /etc/fstab.
+  - sign: target is busy
+    run: fuser -vm <folder>
+    text:
+      en: Somebody uses the folder. Maybe your own shell.
+      pt: Alguém usa a pasta. Talvez a tua própria shell.
+  - sign: certificate verify failed
+    run: openssl s_client -connect <host>:443
+    text:
+      en: The CA is not trusted, or the name is not in the certificate.
+      pt: A CA não é de confiança, ou o nome não está no certificado.

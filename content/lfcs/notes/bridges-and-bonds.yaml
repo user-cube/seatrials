@@ -1,0 +1,33 @@
+summary:
+  en: A bond is two cards as one. A bridge is a switch.
+  pt: Um bond são duas placas como uma. Um bridge é um switch.
+concepts:
+  - term:
+      en: active-backup
+      pt: active-backup
+    text:
+      en: One works, the other waits. Any switch.
+      pt: Uma trabalha, a outra espera. Qualquer switch.
+  - term:
+      en: 802.3ad
+      pt: 802.3ad
+    text:
+      en: Both together. The switch must know LACP.
+      pt: As duas juntas. O switch tem de conhecer LACP.
+  - term:
+      en: See a bond
+      pt: Ver um bond
+    text:
+      en: cat /proc/net/bonding/bond0
+      pt: cat /proc/net/bonding/bond0
+  - term:
+      en: See a bridge
+      pt: Ver um bridge
+    text:
+      en: bridge link
+      pt: bridge link
+exam:
+  - en: The address goes in the bond or in the bridge, not in the cards.
+    pt: O endereço vai no bond ou no bridge, e não nas placas.
+  - en: Without miimon, a bond does not see a failure.
+    pt: Sem miimon, um bond não vê uma falha.

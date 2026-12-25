@@ -1,0 +1,33 @@
+summary:
+  en: "CPU, memory, disk: find which one is missing."
+  pt: "CPU, memória, disco: descobre qual falta."
+concepts:
+  - term:
+      en: Load
+      pt: Carga
+    text:
+      en: uptime. More than the number of CPUs means a queue.
+      pt: uptime. Mais do que o número de CPUs quer dizer uma fila.
+  - term:
+      en: Memory
+      pt: Memória
+    text:
+      en: "free -h: look at available, and not at free."
+      pt: "free -h: vê available, e não free."
+  - term:
+      en: Everything
+      pt: Tudo
+    text:
+      en: "vmstat 1: r waits for CPU, b waits for disk."
+      pt: "vmstat 1: r espera por CPU, b espera por disco."
+  - term:
+      en: Limit a service
+      pt: Limitar um serviço
+    text:
+      en: systemctl set-property <name> MemoryMax=300M CPUQuota=20%
+      pt: systemctl set-property <nome> MemoryMax=300M CPUQuota=20%
+exam:
+  - en: "oom-kill in the log: the memory limit is too low."
+    pt: "oom-kill no log: o limite de memória é baixo demais."
+  - en: nice for a new process, renice for one that runs.
+    pt: nice para um processo novo, renice para um que corre.

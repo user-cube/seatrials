@@ -406,7 +406,7 @@ test.describe('an exam that is coming soon', () => {
     await expect(card).toContainText('Coming soon');
     await expect(card.locator('a')).toHaveCount(0);
     await expect(page.locator('h2.group')).toHaveText(['Kubestronaut', 'Golden Kubestronaut']);
-    await expect(page.locator('a.examcard')).toHaveCount(16);
+    await expect(page.locator('a.examcard')).toHaveCount(17);
     await page.goto('/later');
     await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
   });
@@ -541,6 +541,13 @@ test('each exam says what you can open, with the links', async ({ page }) => {
   await expect(page.locator('.opens a', { hasText: 'Helm' })).toHaveAttribute('href', 'https://helm.sh/docs/');
   await page.goto('/kcna-exam');
   await expect(page.locator('#open')).toContainText('closed-book');
+  await page.goto('/lfcs-tasks');
+  await expect(page.locator('body')).toContainText('Tasks on real Linux machines');
+  await expect(page.locator('body')).not.toContainText('real Kubernetes cluster');
+  await page.goto('/lfcs-reference');
+  await expect(page.locator('#reference')).toContainText('only the manual pages');
+  await page.goto('/lfcs-exam');
+  await expect(page.locator('#open')).toContainText('manual pages');
   await expect(page.locator('.opens')).toHaveCount(0);
 });
 
@@ -635,7 +642,7 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await expect(page.locator('a.examcard[href$=cka]')).toContainText('2 tasks solved');
 });
 
-for (const [id, name, stage, topics, domains, pass] of [['ckad', 'CKAD', 'Alpha', 23, 5, '66%'], ['cks', 'CKS', 'Alpha', 26, 6, '67%'], ['ckne', 'CKNE', 'Alpha', 22, 5, '67%'], ['ica', 'ICA', 'Alpha', 19, 4, '68%'], ['cnpe', 'CNPE', 'Alpha', 18, 5, '64%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
+for (const [id, name, stage, topics, domains, pass] of [['ckad', 'CKAD', 'Alpha', 23, 5, '66%'], ['cks', 'CKS', 'Alpha', 26, 6, '67%'], ['ckne', 'CKNE', 'Alpha', 22, 5, '67%'], ['ica', 'ICA', 'Alpha', 19, 4, '68%'], ['cnpe', 'CNPE', 'Alpha', 18, 5, '64%'], ['lfcs', 'LFCS', 'Alpha', 32, 5, '67%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
   await page.goto('/' + id);
   await expect(page.locator('#switch .maturity')).toHaveText(stage);
   await openPage(page, 'exam');
@@ -699,7 +706,7 @@ test('an exam with tasks and no notes yet says so, and opens its tasks', async (
 test('the CKAD has the tasks that it shares with the CKA, in its own domains', async ({ page }) => {
   await page.goto('/');
   const card = page.locator('a.examcard', { hasText: 'CKAD' });
-  await expect(card).toContainText(/Hands-on.*\d+ tasks on a real cluster/s);
+  await expect(card).toContainText(/Hands-on.*\d+ hands-on tasks/s);
   await card.click();
   await openPage(page, 'tasks');
   const tasks = JSON.parse(readFileSync('public/exams/ckad/lab.json', 'utf8')).tasks.length;

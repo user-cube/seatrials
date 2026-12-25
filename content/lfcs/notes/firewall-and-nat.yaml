@@ -1,0 +1,39 @@
+summary:
+  en: "Filter: who enters. NAT: change the address or the port."
+  pt: "Filtrar: quem entra. NAT: mudar o endereço ou a porta."
+concepts:
+  - term:
+      en: nftables
+      pt: nftables
+    text:
+      en: A table, a chain with a hook, and rules. The file is /etc/nftables.conf.
+      pt: Uma table, uma chain com um hook, e regras. O ficheiro é /etc/nftables.conf.
+  - term:
+      en: Forward a port
+      pt: Encaminhar uma porta
+    text:
+      en: "prerouting: tcp dport 8080 dnat to 10.0.0.5:80"
+      pt: "prerouting: tcp dport 8080 dnat to 10.0.0.5:80"
+  - term:
+      en: Go out
+      pt: Sair
+    text:
+      en: "postrouting: masquerade"
+      pt: "postrouting: masquerade"
+  - term:
+      en: firewalld
+      pt: firewalld
+    text:
+      en: firewall-cmd --permanent --add-port=80/tcp, and then --reload.
+      pt: firewall-cmd --permanent --add-port=80/tcp, e depois --reload.
+  - term:
+      en: ufw
+      pt: ufw
+    text:
+      en: ufw allow 80/tcp
+      pt: ufw allow 80/tcp
+exam:
+  - en: Between two networks, you also need net.ipv4.ip_forward=1.
+    pt: Entre duas redes, também precisas de net.ipv4.ip_forward=1.
+  - en: Accept SSH before policy drop.
+    pt: Aceita o SSH antes de policy drop.

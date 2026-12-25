@@ -1,0 +1,33 @@
+summary:
+  en: Permissions for more users and groups than the owner and one group.
+  pt: Permissões para mais utilizadores e grupos do que o dono e um grupo.
+concepts:
+  - term:
+      en: Give
+      pt: Dar
+    text:
+      en: setfacl -R -m u:eva:rX <folder>
+      pt: setfacl -R -m u:eva:rX <pasta>
+  - term:
+      en: For new files
+      pt: Para ficheiros novos
+    text:
+      en: setfacl -d -m g:design:rwX <folder>
+      pt: setfacl -d -m g:design:rwX <pasta>
+  - term:
+      en: See
+      pt: Ver
+    text:
+      en: getfacl <file>, and the + in ls -l.
+      pt: getfacl <ficheiro>, e o + no ls -l.
+  - term:
+      en: Remove
+      pt: Tirar
+    text:
+      en: setfacl -b <file>
+      pt: setfacl -b <ficheiro>
+exam:
+  - en: The mask is the maximum. chmod can change it.
+    pt: A mask é o máximo. O chmod pode mudá-la.
+  - en: X only for folders and programs, x for everything.
+    pt: X só para pastas e programas, x para tudo.

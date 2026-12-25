@@ -1,0 +1,33 @@
+summary:
+  en: For everybody in /etc, for one person in the home folder.
+  pt: Para todos em /etc, para uma pessoa na sua pasta.
+concepts:
+  - term:
+      en: /etc/profile.d
+      pt: /etc/profile.d
+    text:
+      en: Scripts for each login.
+      pt: Scripts para cada login.
+  - term:
+      en: .profile and .bashrc
+      pt: .profile e .bashrc
+    text:
+      en: The login, and each new Bash.
+      pt: O login, e cada Bash novo.
+  - term:
+      en: /etc/environment
+      pt: /etc/environment
+    text:
+      en: NAME=value, and nothing else.
+      pt: NOME=valor, e mais nada.
+  - term:
+      en: /etc/skel
+      pt: /etc/skel
+    text:
+      en: What a new home folder gets.
+      pt: O que uma pasta nova recebe.
+exam:
+  - en: Without export, the programs do not see the variable.
+    pt: Sem export, os programas não veem a variável.
+  - en: Test with su - <user>. The - is important.
+    pt: Testa com su - <utilizador>. O - é importante.

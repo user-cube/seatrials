@@ -1,0 +1,106 @@
+sources:
+  - - man(1)
+    - https://manpages.ubuntu.com/manpages/noble/man1/man.1.html
+  - - systemctl(1)
+    - https://manpages.ubuntu.com/manpages/noble/man1/systemctl.1.html
+  - - netplan(8)
+    - https://manpages.ubuntu.com/manpages/noble/man8/netplan.8.html
+  - - lvextend(8)
+    - https://manpages.ubuntu.com/manpages/noble/man8/lvextend.8.html
+items:
+  - title:
+      en: Find help in the exam
+      pt: Encontrar ajuda no exame
+    items:
+      - run: man -k <word>
+        text:
+          en: Finds the page of a subject
+          pt: Encontra a página de um assunto
+      - run: man 5 <file>
+        text:
+          en: The format of a file, such as fstab
+          pt: O formato de um ficheiro, como o fstab
+      - run: ls /usr/share/doc/<package>/examples
+        text:
+          en: Examples to copy
+          pt: Exemplos para copiar
+  - title:
+      en: Services
+      pt: Serviços
+    items:
+      - run: systemctl enable --now <service>
+        text:
+          en: Starts now, and with the machine
+          pt: Arranca agora, e com a máquina
+      - run: journalctl -u <service> -n 50 --no-pager
+        text:
+          en: The last lines of the log
+          pt: As últimas linhas do log
+      - run: systemctl edit <service>
+        text:
+          en: Changes only some lines
+          pt: Muda só algumas linhas
+      - run: systemctl list-timers
+        text:
+          en: When each timer runs
+          pt: Quando corre cada timer
+  - title:
+      en: Network
+      pt: Rede
+    items:
+      - run: ip -br a; ip r
+        text:
+          en: Addresses and routes
+          pt: Endereços e rotas
+      - run: netplan try
+        text:
+          en: Applies, and goes back if you do not confirm
+          pt: Aplica, e volta atrás se não confirmares
+      - run: ss -ltnp
+        text:
+          en: The open ports, and their processes
+          pt: As portas abertas, e os seus processos
+      - run: tcpdump -ni any port 80
+        text:
+          en: The traffic of a port
+          pt: O tráfego de uma porta
+  - title:
+      en: Storage
+      pt: Armazenamento
+    items:
+      - run: lsblk -f
+        text:
+          en: Disks, partitions, filesystems and folders
+          pt: Discos, partições, sistemas de ficheiros e pastas
+      - run: lvextend -r -L +5G <volume>
+        text:
+          en: Grows the volume and its filesystem
+          pt: Faz crescer o volume e o seu sistema de ficheiros
+      - run: mount -a
+        text:
+          en: Mounts everything in /etc/fstab
+          pt: Monta tudo o que está em /etc/fstab
+      - run: exportfs -ra
+        text:
+          en: Reads /etc/exports again
+          pt: Lê /etc/exports outra vez
+  - title:
+      en: Users
+      pt: Utilizadores
+    items:
+      - run: usermod -aG <group> <user>
+        text:
+          en: Adds a group, and keeps the others
+          pt: Junta um grupo, e mantém os outros
+      - run: chage -l <user>
+        text:
+          en: The dates of the account
+          pt: As datas da conta
+      - run: getfacl <file>
+        text:
+          en: All the permissions
+          pt: Todas as permissões
+      - run: sudo -l -U <user>
+        text:
+          en: What sudo lets this user do
+          pt: O que o sudo deixa este utilizador fazer

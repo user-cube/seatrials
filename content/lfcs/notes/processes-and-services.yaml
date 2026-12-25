@@ -1,0 +1,33 @@
+summary:
+  en: systemctl says if it runs, and journalctl says why not.
+  pt: O systemctl diz se corre, e o journalctl diz porque não.
+concepts:
+  - term:
+      en: Now
+      pt: Agora
+    text:
+      en: start, stop, restart, reload
+      pt: start, stop, restart, reload
+  - term:
+      en: At the start
+      pt: No arranque
+    text:
+      en: enable, disable. With --now, both things.
+      pt: enable, disable. Com --now, as duas coisas.
+  - term:
+      en: Processes
+      pt: Processos
+    text:
+      en: ps aux, pgrep, top. kill asks, and kill -9 does not.
+      pt: ps aux, pgrep, top. kill pede, e kill -9 não.
+  - term:
+      en: The port is busy
+      pt: A porta está ocupada
+    text:
+      en: ss -ltnp shows which process has it.
+      pt: ss -ltnp mostra que processo a tem.
+exam:
+  - en: "After a change in a unit: systemctl daemon-reload."
+    pt: "Depois de mudares uma unit: systemctl daemon-reload."
+  - en: "203/EXEC: the program is wrong. 217/USER: the user is wrong."
+    pt: "203/EXEC: o programa está errado. 217/USER: o utilizador está errado."

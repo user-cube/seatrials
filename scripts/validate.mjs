@@ -26,7 +26,7 @@ for (const entry of index) {
     for (const t of tasks) if (![t.id, t.title, t.statement, t.solution].every(text) || !names.includes(t.domain) || !(t.minutes > 0) || t.checks.reduce((n, c) => n + c.points, 0) !== t.points) fail(`the task "${t.id}" is not complete, or its domain is not in exam.yaml`);
     for (const [topic, ids] of Object.entries(exam.practice ?? {})) { if (!topics.includes(topic)) fail(`practice: unknown topic "${topic}", in the topics of a task in lab.json`); for (const id of ids) if (!tasks.some(t => t.id === id)) fail(`practice.${topic}: unknown task "${id}"`); }
     for (const t of tasks) if (!Object.values(exam.practice ?? {}).flat().includes(t.id)) fail(`practice: the task "${t.id}" has no topics in lab.json`);
-    if (!exam.docs?.length || exam.docs.some(([name, url]) => !text(name) || !/^https:/.test(url))) fail('"docs" needs the sites that the exam can open, each with a name and an https address');
+    if (exam.offline ? exam.docs : !exam.docs?.length || exam.docs.some(([name, url]) => !text(name) || !/^https:/.test(url))) fail('"docs" needs the sites that the exam can open, each with a name and an https address, or only "offline: true"');
     if ('questions' in exam || exam.domains.some(d => 'perMock' in d || 'file' in d)) fail('a hands-on exam has no "questions", "perMock" or "file"');
   } else {
     if (exam.domains.reduce((n, d) => n + d.perMock, 0) !== exam.questions) fail(`"perMock" must add up to ${exam.questions}`);

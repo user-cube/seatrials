@@ -1,0 +1,33 @@
+summary:
+  en: ip changes it now. A file of Netplan or NetworkManager changes it at each start.
+  pt: ip muda agora. Um ficheiro do Netplan ou do NetworkManager muda em cada arranque.
+concepts:
+  - term:
+      en: See
+      pt: Ver
+    text:
+      en: ip -br a, ip r, resolvectl status
+      pt: ip -br a, ip r, resolvectl status
+  - term:
+      en: Netplan
+      pt: Netplan
+    text:
+      en: /etc/netplan/*.yaml, and then netplan apply.
+      pt: /etc/netplan/*.yaml, e depois netplan apply.
+  - term:
+      en: NetworkManager
+      pt: NetworkManager
+    text:
+      en: nmcli connection modify <name> ipv4.addresses <address>, and then nmcli connection up.
+      pt: nmcli connection modify <nome> ipv4.addresses <endereço>, e depois nmcli connection up.
+  - term:
+      en: Names
+      pt: Nomes
+    text:
+      en: /etc/hosts first, and then DNS. The order is in /etc/nsswitch.conf.
+      pt: Primeiro /etc/hosts, e depois DNS. A ordem está em /etc/nsswitch.conf.
+exam:
+  - en: getent hosts <name> tests the same as the programs. dig asks only DNS.
+    pt: getent hosts <nome> testa o mesmo que os programas. dig só pergunta ao DNS.
+  - en: "Name of the machine: hostnamectl set-hostname <name>."
+    pt: "Nome da máquina: hostnamectl set-hostname <nome>."

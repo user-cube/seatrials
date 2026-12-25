@@ -68,3 +68,8 @@
   title: Certified Cloud Native Platform Engineer
   lab: true
   maturity: alpha
+- id: lfcs
+  name: LFCS
+  title: Linux Foundation Certified System Administrator
+  lab: true
+  maturity: alpha

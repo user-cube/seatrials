@@ -1,0 +1,39 @@
+summary:
+  en: Each file and each process has a label. A rule says which can use which.
+  pt: Cada ficheiro e cada processo tem uma label. Uma regra diz quem pode usar o quê.
+concepts:
+  - term:
+      en: Mode
+      pt: Modo
+    text:
+      en: getenforce, setenforce 0 for now, /etc/selinux/config for always.
+      pt: getenforce, setenforce 0 para agora, /etc/selinux/config para sempre.
+  - term:
+      en: Labels
+      pt: Labels
+    text:
+      en: ls -Z, ps -eZ
+      pt: ls -Z, ps -eZ
+  - term:
+      en: Change a label
+      pt: Mudar uma label
+    text:
+      en: semanage fcontext -a -t <type> '/srv/web(/.*)?', and then restorecon -R /srv/web
+      pt: semanage fcontext -a -t <tipo> '/srv/web(/.*)?', e depois restorecon -R /srv/web
+  - term:
+      en: Booleans
+      pt: Booleans
+    text:
+      en: setsebool -P httpd_can_network_connect on
+      pt: setsebool -P httpd_can_network_connect on
+  - term:
+      en: Ports
+      pt: Portas
+    text:
+      en: semanage port -a -t http_port_t -p tcp 8081
+      pt: semanage port -a -t http_port_t -p tcp 8081
+exam:
+  - en: "Do not turn it off: ausearch -m avc says what it refused."
+    pt: "Não o desligues: ausearch -m avc diz o que recusou."
+  - en: chcon is lost with the next restorecon.
+    pt: chcon perde-se com o próximo restorecon.

@@ -1,0 +1,27 @@
+summary:
+  en: sysctl changes a parameter now. A file in /etc/sysctl.d changes it at each start.
+  pt: O sysctl muda um parâmetro agora. Um ficheiro em /etc/sysctl.d muda-o em cada arranque.
+concepts:
+  - term:
+      en: Now
+      pt: Agora
+    text:
+      en: sysctl -w vm.swappiness=10
+      pt: sysctl -w vm.swappiness=10
+  - term:
+      en: Always
+      pt: Sempre
+    text:
+      en: A line in /etc/sysctl.d/<name>.conf, and then sysctl --system.
+      pt: Uma linha em /etc/sysctl.d/<nome>.conf, e depois sysctl --system.
+  - term:
+      en: Modules
+      pt: Módulos
+    text:
+      en: modprobe <name> now, and /etc/modules-load.d for each start.
+      pt: modprobe <nome> agora, e /etc/modules-load.d para cada arranque.
+exam:
+  - en: The last file wins, in the order of the names.
+    pt: Ganha o último ficheiro, pela ordem dos nomes.
+  - en: 'Read a task well: "persistent" or only now?'
+    pt: "Lê bem a tarefa: persistente ou só agora?"

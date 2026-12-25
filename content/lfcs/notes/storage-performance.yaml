@@ -1,0 +1,27 @@
+summary:
+  en: First which disk, and then which process.
+  pt: Primeiro que disco, e depois que processo.
+concepts:
+  - term:
+      en: Disk
+      pt: Disco
+    text:
+      en: "iostat -xz 2: look at %util and await."
+      pt: "iostat -xz 2: vê %util e await."
+  - term:
+      en: Process
+      pt: Processo
+    text:
+      en: pidstat -d 2, or iotop -o
+      pt: pidstat -d 2, ou iotop -o
+  - term:
+      en: Limit
+      pt: Limite
+    text:
+      en: IOWriteBandwidthMax in the service
+      pt: IOWriteBandwidthMax no serviço
+exam:
+  - en: "From a process to its service: ps -o unit= -p <pid>."
+    pt: "De um processo ao seu serviço: ps -o unit= -p <pid>."
+  - en: The first numbers of iostat are since the start. Read the second ones.
+    pt: Os primeiros números do iostat são desde o arranque. Lê os segundos.

@@ -1,0 +1,39 @@
+summary:
+  en: Partition, filesystem, /etc/fstab, mount.
+  pt: Partição, sistema de ficheiros, /etc/fstab, mount.
+concepts:
+  - term:
+      en: Partition
+      pt: Partição
+    text:
+      en: fdisk or parted, and lsblk to see it.
+      pt: fdisk ou parted, e lsblk para ver.
+  - term:
+      en: Create
+      pt: Criar
+    text:
+      en: mkfs.ext4 -L <label>, mkfs.xfs
+      pt: mkfs.ext4 -L <label>, mkfs.xfs
+  - term:
+      en: /etc/fstab
+      pt: /etc/fstab
+    text:
+      en: UUID=<id> /srv/data ext4 defaults 0 2
+      pt: UUID=<id> /srv/data ext4 defaults 0 2
+  - term:
+      en: Options
+      pt: Opções
+    text:
+      en: ro, noexec, nosuid, noatime, nofail
+      pt: ro, noexec, nosuid, noatime, nofail
+  - term:
+      en: /proc and /sys
+      pt: /proc e /sys
+    text:
+      en: "Virtual files: the kernel, and not a disk."
+      pt: "Ficheiros virtuais: o kernel, e não um disco."
+exam:
+  - en: "Test before a restart: findmnt --verify, and mount -a."
+    pt: "Testa antes de reiniciar: findmnt --verify, e mount -a."
+  - en: UUID with blkid.
+    pt: O UUID vem do blkid.

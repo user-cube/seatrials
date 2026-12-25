@@ -1,0 +1,27 @@
+summary:
+  en: A route says through whom you reach a network.
+  pt: Uma rota diz por quem chegas a uma rede.
+concepts:
+  - term:
+      en: Now
+      pt: Agora
+    text:
+      en: ip route add 10.30.0.0/24 via 10.0.0.1
+      pt: ip route add 10.30.0.0/24 via 10.0.0.1
+  - term:
+      en: Always
+      pt: Sempre
+    text:
+      en: routes in Netplan, or +ipv4.routes in nmcli.
+      pt: routes no Netplan, ou +ipv4.routes no nmcli.
+  - term:
+      en: Default route
+      pt: Rota por omissão
+    text:
+      en: default via <address>
+      pt: default via <endereço>
+exam:
+  - en: "The most specific route wins: /24 before /16."
+    pt: "Ganha a rota mais específica: /24 antes de /16."
+  - en: The other side also needs a way back.
+    pt: O outro lado também precisa de um caminho de volta.

@@ -1,0 +1,261 @@
+id: lfcs
+name: LFCS
+title: Linux Foundation Certified System Administrator
+minutes: 120
+pass: 67
+price: 445
+# The exam has no browser: https://docs.linuxfoundation.org/tc-docs/certification/instructions-lfcs-and-lfce
+offline: true
+domains:
+  - id: O
+    name: Operations Deployment
+    weight: 25
+    topics:
+      - kernel-parameters
+      - processes-and-services
+      - scheduled-jobs
+      - package-management
+      - system-recovery
+      - virtual-machines
+      - linux-containers
+      - selinux
+  - id: N
+    name: Networking
+    weight: 25
+    topics:
+      - network-configuration
+      - time-synchronization
+      - network-troubleshooting
+      - openssh
+      - firewall-and-nat
+      - static-routing
+      - bridges-and-bonds
+      - load-balancing
+  - id: S
+    name: Storage
+    weight: 20
+    topics:
+      - logical-volumes
+      - filesystems
+      - network-storage
+      - swap-space
+      - automounters
+      - storage-performance
+  - id: E
+    name: Essential Commands
+    weight: 20
+    topics:
+      - git-basics
+      - service-units
+      - system-performance
+      - disk-space
+      - tls-certificates
+  - id: U
+    name: Users and Groups
+    weight: 10
+    topics:
+      - local-accounts
+      - environment-profiles
+      - resource-limits
+      - access-control-lists
+      - ldap-accounts
+labs:
+  - |-
+    sudo -i
+    printf '#!/bin/bash\nwhile true; do date; sleep 2; done\n' > /usr/local/bin/clock && chmod +x /usr/local/bin/clock
+    printf '[Service]\nExecStart=/usr/local/bin/clock\nRestart=always\n[Install]\nWantedBy=multi-user.target\n' > /etc/systemd/system/clock.service
+    systemctl daemon-reload && systemctl enable --now clock
+    sleep 5 && journalctl -u clock -n 2 --no-pager
+  - |-
+    systemctl set-property clock MemoryMax=50M CPUQuota=10%
+    systemctl show clock -p MemoryMax -p CPUQuotaPerSecUSec
+    systemctl kill --signal=KILL clock; sleep 1; systemctl is-active clock
+  - |-
+    apt-get install -y lvm2
+    truncate -s 500M /root/d1.img /root/d2.img
+    D1=$(losetup -f --show /root/d1.img); D2=$(losetup -f --show /root/d2.img)
+    vgcreate practice $D1 && lvcreate -n files -L 300M practice && mkfs.ext4 -q /dev/practice/files
+    mkdir -p /mnt/files && mount /dev/practice/files /mnt/files && df -h /mnt/files
+    vgextend practice $D2 && lvextend -r -L 800M practice/files && df -h /mnt/files
+  - |-
+    ip netns add other
+    ip link add near type veth peer name far netns other
+    ip addr add 10.99.0.1/24 dev near && ip link set near up
+    ip -n other addr add 10.99.0.2/24 dev far && ip -n other link set far up
+    sleep 2; ping -c 2 10.99.0.2
+    nft add table ip practice
+    nft add chain ip practice in '{ type filter hook input priority 0; }'
+    nft add rule ip practice in ip saddr 10.99.0.2 icmp type echo-request drop
+    ip netns exec other ping -c 2 -W 1 10.99.0.1
+  - |-
+    apt-get install -y acl
+    useradd -m eva; mkdir -p /srv/team && chmod 700 /srv/team && echo hello > /srv/team/note.txt
+    su eva -c 'cat /srv/team/note.txt'
+    setfacl -R -m u:eva:rX /srv/team && getfacl -p /srv/team
+    su eva -c 'cat /srv/team/note.txt'
+  - |-
+    umount /mnt/files && vgremove -f practice && losetup -D && rm /root/d1.img /root/d2.img
+    nft delete table ip practice && ip netns del other
+    userdel -r eva; rm -r /srv/team
+    systemctl disable --now clock && rm /etc/systemd/system/clock.service /usr/local/bin/clock && systemctl daemon-reload
+study:
+  kernel-parameters:
+    - - sysctl.d(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/sysctl.d.5.html
+    - - sysctl(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/sysctl.8.html
+  processes-and-services:
+    - - systemctl(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/systemctl.1.html
+    - - journalctl(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/journalctl.1.html
+  scheduled-jobs:
+    - - systemd.timer(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/systemd.timer.5.html
+    - - crontab(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/crontab.5.html
+  package-management:
+    - - sources.list(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/sources.list.5.html
+    - - apt-mark(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/apt-mark.8.html
+  system-recovery:
+    - - e2fsck(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/e2fsck.8.html
+    - - systemd.special(7)
+      - https://manpages.ubuntu.com/manpages/noble/man7/systemd.special.7.html
+  virtual-machines:
+    - - virsh(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/virsh.1.html
+    - - "Ubuntu Server: Virtualization"
+      - https://ubuntu.com/server/docs/how-to/virtualisation/
+  linux-containers:
+    - - podman-systemd.unit(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/podman-systemd.unit.5.html
+    - - podman-run(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/podman-run.1.html
+  selinux:
+    - - The SELinux Notebook
+      - https://github.com/SELinuxProject/selinux-notebook
+    - - semanage-fcontext(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/semanage-fcontext.8.html
+  network-configuration:
+    - - "Netplan: YAML configuration"
+      - https://netplan.readthedocs.io/en/stable/netplan-yaml/
+    - - resolvectl(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/resolvectl.1.html
+  time-synchronization:
+    - - chrony.conf(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/chrony.conf.5.html
+    - - timedatectl(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/timedatectl.1.html
+  network-troubleshooting:
+    - - ss(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/ss.8.html
+    - - tcpdump(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/tcpdump.8.html
+  openssh:
+    - - sshd_config(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/sshd_config.5.html
+    - - ssh_config(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/ssh_config.5.html
+  firewall-and-nat:
+    - - nft(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/nft.8.html
+    - - "nftables wiki: Network Address Translation"
+      - https://wiki.nftables.org/wiki-nftables/index.php/Performing_Network_Address_Translation_(NAT)
+  static-routing:
+    - - ip-route(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/ip-route.8.html
+    - - "Netplan: Examples"
+      - https://netplan.readthedocs.io/en/stable/examples/
+  bridges-and-bonds:
+    - - ip-link(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/ip-link.8.html
+    - - "Kernel: Ethernet Bonding Driver"
+      - https://docs.kernel.org/networking/bonding.html
+  load-balancing:
+    - - "nginx: HTTP Load Balancing"
+      - https://nginx.org/en/docs/http/load_balancing.html
+    - - "nginx: Module ngx_http_proxy_module"
+      - https://nginx.org/en/docs/http/ngx_http_proxy_module.html
+  logical-volumes:
+    - - lvm(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/lvm.8.html
+    - - lvextend(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/lvextend.8.html
+  filesystems:
+    - - fstab(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/fstab.5.html
+    - - mke2fs(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/mke2fs.8.html
+  network-storage:
+    - - exports(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/exports.5.html
+    - - nfs(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/nfs.5.html
+  swap-space:
+    - - swapon(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/swapon.8.html
+    - - mkswap(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/mkswap.8.html
+  automounters:
+    - - auto.master(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/auto.master.5.html
+    - - systemd.automount(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/systemd.automount.5.html
+  storage-performance:
+    - - iostat(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/iostat.1.html
+    - - pidstat(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/pidstat.1.html
+  git-basics:
+    - - "Git: Basic Branching and Merging"
+      - https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging
+    - - "Git: Undoing Things"
+      - https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things
+  service-units:
+    - - systemd.service(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/systemd.service.5.html
+    - - systemd.unit(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/systemd.unit.5.html
+  system-performance:
+    - - vmstat(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/vmstat.8.html
+    - - systemd.resource-control(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/systemd.resource-control.5.html
+  disk-space:
+    - - df(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/df.1.html
+    - - logrotate(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/logrotate.8.html
+  tls-certificates:
+    - - openssl-x509(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/openssl-x509.1ssl.html
+    - - openssl-req(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/openssl-req.1ssl.html
+  local-accounts:
+    - - useradd(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/useradd.8.html
+    - - sudoers(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/sudoers.5.html
+  environment-profiles:
+    - - bash(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html
+    - - pam_env(8)
+      - https://manpages.ubuntu.com/manpages/noble/man8/pam_env.8.html
+  resource-limits:
+    - - limits.conf(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/limits.conf.5.html
+    - - prlimit(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/prlimit.1.html
+  access-control-lists:
+    - - acl(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/acl.5.html
+    - - setfacl(1)
+      - https://manpages.ubuntu.com/manpages/noble/man1/setfacl.1.html
+  ldap-accounts:
+    - - sssd-ldap(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/sssd-ldap.5.html
+    - - nsswitch.conf(5)
+      - https://manpages.ubuntu.com/manpages/noble/man5/nsswitch.conf.5.html

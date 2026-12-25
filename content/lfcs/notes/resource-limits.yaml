@@ -1,0 +1,31 @@
+summary:
+  en: limits.conf is for the people who log in. A service has its own limits.
+  pt: limits.conf é para as pessoas que entram. Um serviço tem os seus limites.
+concepts:
+  - term:
+      en: Line
+      pt: Linha
+    text:
+      en: "@students hard nproc 100"
+      pt: "@students hard nproc 100"
+  - term:
+      en: soft and hard
+      pt: soft e hard
+    text:
+      en: The person can raise soft up to hard.
+      pt: A pessoa pode subir o soft até ao hard.
+  - term:
+      en: See
+      pt: Ver
+    text:
+      en: ulimit -a, or prlimit --pid <pid>
+      pt: ulimit -a, ou prlimit --pid <pid>
+  - term:
+      en: Service
+      pt: Serviço
+    text:
+      en: LimitNOFILE= in the unit
+      pt: LimitNOFILE= na unit
+exam:
+  - en: The limits are only for new sessions.
+    pt: Os limites são só para sessões novas.

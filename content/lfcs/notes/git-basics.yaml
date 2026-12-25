@@ -1,0 +1,33 @@
+summary:
+  en: Change, add, commit, push.
+  pt: Mudar, add, commit, push.
+concepts:
+  - term:
+      en: Branch
+      pt: Branch
+    text:
+      en: git switch -c <name>, and git merge <name>
+      pt: git switch -c <nome>, e git merge <nome>
+  - term:
+      en: Conflict
+      pt: Conflito
+    text:
+      en: Correct the file, git add, git commit.
+      pt: Corrige o ficheiro, git add, git commit.
+  - term:
+      en: Undo
+      pt: Desfazer
+    text:
+      en: git revert makes a new commit. git restore only the file.
+      pt: git revert faz um commit novo. git restore só o ficheiro.
+  - term:
+      en: See
+      pt: Ver
+    text:
+      en: git status, git diff, git log --oneline --graph
+      pt: git status, git diff, git log --oneline --graph
+exam:
+  - en: "git push does not send the tags: git push origin <tag>."
+    pt: "git push não envia as tags: git push origin <tag>."
+  - en: .gitignore does nothing for a file that Git already has.
+    pt: .gitignore não faz nada a um ficheiro que o Git já tem.

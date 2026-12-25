@@ -10,8 +10,8 @@ export function shuffle<T>(list: readonly T[]): T[] {
 }
 
 /** "core-concepts" -> "Core concepts", "ebpf-in-cilium" -> "eBPF in Cilium" */
-export const topicName = (topic: string) => (topic[0].toUpperCase() + topic.slice(1).replaceAll('-', ' ')).replace(/\b(ai|api|cd|cel|ci|cis|cli|cni|dag|dns|dora|ip|ipam|llm|oci|sbom|tls|ui|yaml)\b/gi, x => x.toUpperCase())
-  .replace(/\b(cilium|hubble|kubernetes|kustomize)\b/g, x => x[0].toUpperCase() + x.slice(1)).replace(/\bebpf\b/i, 'eBPF').replace(/\bapis\b/gi, 'APIs').replace(/\bgitops\b/gi, 'GitOps').replace(/\bsdk\b/gi, 'SDK').replace(/\btypescript\b/gi, 'TypeScript').replace(/\bdev(sec)?ops\b/gi, (_, sec) => (sec ? 'DevSecOps' : 'DevOps'));
+export const topicName = (topic: string) => (topic[0].toUpperCase() + topic.slice(1).replaceAll('-', ' ')).replace(/\b(ai|api|cd|cel|ci|cis|cli|cni|dag|dns|dora|ip|ipam|ldap|llm|nat|oci|sbom|tls|ui|yaml)\b/gi, x => x.toUpperCase())
+  .replace(/\b(cilium|hubble|kubernetes|kustomize)\b/g, x => x[0].toUpperCase() + x.slice(1)).replace(/\bebpf\b/i, 'eBPF').replace(/\bselinux\b/i, 'SELinux').replace(/\bopenssh\b/i, 'OpenSSH').replace(/\bapis\b/gi, 'APIs').replace(/\bgitops\b/gi, 'GitOps').replace(/\bsdk\b/gi, 'SDK').replace(/\btypescript\b/gi, 'TypeScript').replace(/\bdev(sec)?ops\b/gi, (_, sec) => (sec ? 'DevSecOps' : 'DevOps'));
 
 /** 84000 -> "1:24" */
 export function clock(ms: number) {

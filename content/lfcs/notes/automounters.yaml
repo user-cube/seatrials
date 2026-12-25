@@ -1,0 +1,27 @@
+summary:
+  en: The folder mounts when somebody enters, and not at the start.
+  pt: A pasta monta quando alguém entra, e não no arranque.
+concepts:
+  - term:
+      en: autofs
+      pt: autofs
+    text:
+      en: auto.master says the folder and the map. The map says what to mount.
+      pt: auto.master diz a pasta e o mapa. O mapa diz o que montar.
+  - term:
+      en: Line of a map
+      pt: Linha de um mapa
+    text:
+      en: docs -fstype=nfs4,ro <server>:/srv/docs
+      pt: docs -fstype=nfs4,ro <servidor>:/srv/docs
+  - term:
+      en: systemd
+      pt: systemd
+    text:
+      en: x-systemd.automount in /etc/fstab
+      pt: x-systemd.automount em /etc/fstab
+exam:
+  - en: ls shows nothing until you enter with the whole name.
+    pt: ls não mostra nada até entrares com o nome completo.
+  - en: Restart autofs after a change in auto.master.
+    pt: Reinicia o autofs depois de mudares auto.master.
