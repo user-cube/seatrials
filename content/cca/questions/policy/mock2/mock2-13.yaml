@@ -1,0 +1,12 @@
+topic: identities
+question: You change a label that is part of the identity of a running Pod. What happens?
+correct: The Pod gets another identity, and other rules can apply
+wrong:
+  - The Pod is deleted, and starts again with a new address
+  - Nothing, because the identity is set only when a Pod starts
+  - The Pod loses its network until the node is restarted
+explanation:
+  en: The identity comes from the labels, so it follows them. This is also why the people who can change labels can change the access.
+  pt: A identidade vem das labels, por isso acompanha-as. É também por isso que quem pode mudar labels pode mudar o acesso.
+source: https://docs.cilium.io/en/stable/security/network/identity/
+reviewedBy: []

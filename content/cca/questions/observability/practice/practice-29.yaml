@@ -1,0 +1,12 @@
+topic: hubble-command-and-ui
+question: The command "hubble status" on your computer says "connection refused". What do you do?
+correct: Run cilium hubble port-forward, and try again
+wrong:
+  - Run kubectl delete pod on each of the agents
+  - Install Prometheus in the cluster, and try again
+  - Open the port 80 in the firewall of each node
+explanation:
+  en: The hubble command talks to the Relay on localhost:4245, and the port-forward opens this way. The option -P does it for you.
+  pt: O comando hubble fala com o Relay em localhost:4245, e o port-forward abre este caminho. A opção -P fá-lo por ti.
+source: https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: sidecar-and-sidecarless
+question: A request needs only a layer 4 policy. Which way does it go in Cilium?
+correct: Only through eBPF, without a proxy
+wrong:
+  - Through the Envoy of the node, always
+  - Through a sidecar in each of the Pods
+  - Through the operator, and then the Pod
+explanation:
+  en: Cilium uses the proxy only when a rule needs to read the protocol. This keeps most of the traffic fast.
+  pt: O Cilium só usa o proxy quando uma regra precisa de ler o protocolo. Isto mantém rápida a maior parte do tráfego.
+source: https://docs.cilium.io/en/stable/network/servicemesh/
+reviewedBy: []

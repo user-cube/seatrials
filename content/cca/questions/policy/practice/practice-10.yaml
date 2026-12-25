@@ -1,0 +1,12 @@
+topic: identities
+question: How do you see the security identities that exist in a cluster?
+correct: kubectl get ciliumidentities
+wrong:
+  - kubectl get serviceaccounts
+  - kubectl get networkpolicies
+  - cilium config view
+explanation:
+  en: Each object has a number as its name, and the labels that it stands for. Use it to find what a number in Hubble means.
+  pt: Cada objeto tem um número como nome, e as labels que representa. Usa-o para descobrir o que significa um número no Hubble.
+source: https://docs.cilium.io/en/stable/security/network/identity/
+reviewedBy: []

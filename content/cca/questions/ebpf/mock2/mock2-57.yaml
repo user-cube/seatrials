@@ -1,0 +1,12 @@
+topic: ebpf-and-iptables
+question: With its socket load balancing, when does Cilium choose the Pod for a connection to a Service from inside the cluster?
+correct: When the application opens the connection
+wrong:
+  - When the packet arrives at the other node
+  - When the packet leaves through the router
+  - When the DNS server answers with the name
+explanation:
+  en: The eBPF program changes the address of the Service to the one of a Pod at once. No packet has to be translated later on its way.
+  pt: O programa eBPF muda logo o endereço do Service para o de um Pod. Nenhum pacote tem de ser traduzido depois pelo caminho.
+source: https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/
+reviewedBy: []

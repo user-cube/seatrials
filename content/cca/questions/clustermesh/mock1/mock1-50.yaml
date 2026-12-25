@@ -1,0 +1,12 @@
+topic: global-services
+question: A global Service should use the Pods of its own cluster, and the others only if these fail. What do you set?
+correct: 'service.cilium.io/affinity: "local"'
+wrong:
+  - 'service.cilium.io/affinity: "remote"'
+  - 'service.cilium.io/shared: "false"'
+  - 'service.cilium.io/global: "false"'
+explanation:
+  en: With local, the other clusters are used only when there is no healthy Pod in this one. This saves time and the cost of the traffic between regions.
+  pt: Com local, os outros clusters só são usados quando não há nenhum Pod saudável neste. Isto poupa tempo e o custo do tráfego entre regiões.
+source: https://docs.cilium.io/en/stable/network/clustermesh/affinity/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: global-services
+question: How do you make a Service use the Pods of several clusters?
+correct: The same name and namespace in each cluster, and the annotation global
+wrong:
+  - A Service of type ExternalName, with the address of the other cluster
+  - One Ingress in each cluster, with the same host and the same path
+  - A different name in each cluster, and one label that they all share
+explanation:
+  en: 'The annotation is service.cilium.io/global: "true". Then the traffic to the Service can go to the healthy Pods of any cluster.'
+  pt: 'A annotation é service.cilium.io/global: "true". Depois, o tráfego para o Service pode ir para os Pods saudáveis de qualquer cluster.'
+source: https://docs.cilium.io/en/stable/network/clustermesh/global-services/
+reviewedBy: []

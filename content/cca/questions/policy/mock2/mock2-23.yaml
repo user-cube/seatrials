@@ -1,0 +1,12 @@
+topic: kubernetes-and-cilium-policies
+question: How can a CiliumClusterwideNetworkPolicy protect the nodes, and not the Pods?
+correct: With nodeSelector in place of endpointSelector
+wrong:
+  - With the namespace kube-system in its metadata
+  - With the address of each node in fromCIDR
+  - With the label node=true in endpointSelector
+explanation:
+  en: This is the host firewall of Cilium, which must be turned on. The policy then applies to the traffic of the node itself.
+  pt: Isto é a host firewall do Cilium, que tem de estar ligada. A política aplica-se então ao tráfego do próprio nó.
+source: https://docs.cilium.io/en/stable/security/host-firewall/
+reviewedBy: []

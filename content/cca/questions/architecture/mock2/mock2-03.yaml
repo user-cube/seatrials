@@ -1,0 +1,12 @@
+topic: cilium-in-kubernetes
+question: How does Cilium keep its state in Kubernetes by default?
+correct: In custom resources, such as CiliumNode and CiliumIdentity
+wrong:
+  - In a PostgreSQL database that the operator creates
+  - In files on a volume that all of the nodes share
+  - In the labels and annotations of the kube-system namespace
+explanation:
+  en: The agents read and write these objects in the API. A separate etcd is optional, to help very large clusters.
+  pt: Os agentes leem e escrevem estes objetos na API. Um etcd separado é opcional, para ajudar clusters muito grandes.
+source: https://docs.cilium.io/en/stable/overview/component-overview/
+reviewedBy: []

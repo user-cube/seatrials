@@ -1,0 +1,16 @@
+topic: ip-addresses
+question: In the default IPAM mode of Cilium, cluster-pool, who gives a range of addresses to each node?
+correct: The Cilium operator
+wrong:
+  - The kube-controller-manager
+  - The DHCP server of the network
+  - The kubelet of each node
+explanation:
+  en: The operator writes the range in the CiliumNode object of the node. Then the agent there gives one address to each Pod.
+  pt: O operator escreve o intervalo no objeto CiliumNode do nó. Depois, o agente desse nó dá um endereço a cada Pod.
+whyNot:
+  The kube-controller-manager:
+    en: This is what happens in the kubernetes mode, with the podCIDR of each Node object.
+    pt: Isto é o que acontece no modo kubernetes, com o podCIDR de cada objeto Node.
+source: https://docs.cilium.io/en/stable/network/concepts/ipam/cluster-pool/
+reviewedBy: []

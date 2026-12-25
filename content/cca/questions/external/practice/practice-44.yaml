@@ -1,0 +1,12 @@
+topic: egress-traffic
+question: What does a CiliumEgressGatewayPolicy choose?
+correct: The Pods, the destinations and the gateway node
+wrong:
+  - The Pods, their images and their limits
+  - The users, their groups and their tokens
+  - The routers, their numbers and their keys
+explanation:
+  en: The fields are selectors, destinationCIDRs and egressGateway. Other traffic leaves through the node of each Pod, as usual.
+  pt: Os campos são selectors, destinationCIDRs e egressGateway. O resto do tráfego sai pelo nó de cada Pod, como habitual.
+source: https://docs.cilium.io/en/stable/network/egress-gateway/egress-gateway/
+reviewedBy: []

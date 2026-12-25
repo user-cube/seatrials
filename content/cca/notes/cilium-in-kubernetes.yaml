@@ -1,0 +1,27 @@
+summary:
+  en: Cilium is a CNI plugin. It connects the Pods, protects their traffic and shows it, with eBPF in the kernel.
+  pt: O Cilium é um plugin CNI. Liga os Pods, protege o seu tráfego e mostra-o, com eBPF no kernel.
+concepts:
+  - term:
+      en: CNI
+      pt: CNI
+    text:
+      en: The standard way for Kubernetes to ask for the network of a Pod.
+      pt: A forma padrão de o Kubernetes pedir a rede de um Pod.
+  - term:
+      en: kube-proxy replacement
+      pt: Substituição do kube-proxy
+    text:
+      en: With kubeProxyReplacement=true, eBPF does the load balancing of the Services.
+      pt: Com kubeProxyReplacement=true, o eBPF faz o load balancing dos Services.
+  - term:
+      en: Hubble
+      pt: Hubble
+    text:
+      en: The part that shows the traffic.
+      pt: A parte que mostra o tráfego.
+exam:
+  - en: Without a CNI plugin, the nodes stay NotReady.
+    pt: Sem um plugin CNI, os nós ficam NotReady.
+  - en: Without kube-proxy, set k8sServiceHost and k8sServicePort, so that the agents find the API server.
+    pt: Sem o kube-proxy, define k8sServiceHost e k8sServicePort, para os agentes encontrarem o API server.

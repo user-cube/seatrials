@@ -1,0 +1,12 @@
+topic: configuration
+question: Cilium was installed with Helm. What is the best way to change one option?
+correct: helm upgrade, with the new value and the ones already in use
+wrong:
+  - Delete Cilium and install it again with the new option
+  - Change the eBPF programs on each node by hand
+  - Restart all the nodes with a new kernel option
+explanation:
+  en: This way the chart and the cluster stay equal. --reuse-values keeps the values that you had set before.
+  pt: Assim, o chart e o cluster ficam iguais. --reuse-values mantém os valores que tinhas definido antes.
+source: https://docs.cilium.io/en/stable/installation/k8s-install-helm/
+reviewedBy: []

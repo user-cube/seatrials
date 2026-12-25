@@ -1,0 +1,27 @@
+summary:
+  en: Cilium knows a Pod by its labels, and not by its address. Pods with the same labels have the same identity.
+  pt: O Cilium conhece um Pod pelas suas labels, e não pelo seu endereço. Pods com as mesmas labels têm a mesma identidade.
+concepts:
+  - term:
+      en: Identity
+      pt: Identidade
+    text:
+      en: A number for a set of labels, the same in the whole cluster.
+      pt: Um número para um conjunto de labels, igual em todo o cluster.
+  - term:
+      en: Reserved identities
+      pt: Identidades reservadas
+    text:
+      en: host, remote-node, world, health and others, for what is not a Pod.
+      pt: host, remote-node, world, health e outras, para o que não é um Pod.
+  - term:
+      en: Endpoint
+      pt: Endpoint
+    text:
+      en: For Cilium, a Pod with its address and its identity.
+      pt: Para o Cilium, um Pod com o seu endereço e a sua identidade.
+exam:
+  - en: "New Pod, same labels: no rule has to change."
+    pt: "Pod novo, mesmas labels: nenhuma regra tem de mudar."
+  - en: Another label can give another identity, and other access.
+    pt: Outra label pode dar outra identidade, e outro acesso.

@@ -1,0 +1,12 @@
+topic: hubble-command-and-ui
+question: What does the Hubble UI show?
+correct: A map of the services and of the traffic between them
+wrong:
+  - A form to create virtual machines in the cluster
+  - A list of the images with known vulnerabilities
+  - An editor for the eBPF programs of each node
+explanation:
+  en: You choose a namespace and see which services talk to each other, with the flows and their verdict below.
+  pt: Escolhes um namespace e vês que serviços falam entre si, com os flows e o seu veredicto por baixo.
+source: https://docs.cilium.io/en/stable/observability/hubble/hubble-ui/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: ip-addresses
+question: Which IPAM mode can give addresses of different ranges to different Pods, chosen by an annotation?
+correct: multi-pool
+wrong:
+  - kubernetes
+  - cluster-pool
+  - eni
+explanation:
+  en: Each range is a CiliumPodIPPool, and the annotation ipam.cilium.io/ip-pool of the Pod or namespace chooses it.
+  pt: Cada intervalo é um CiliumPodIPPool, e a annotation ipam.cilium.io/ip-pool do Pod ou do namespace escolhe-o.
+source: https://docs.cilium.io/en/stable/network/concepts/ipam/multi-pool/
+reviewedBy: []

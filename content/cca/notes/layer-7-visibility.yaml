@@ -1,0 +1,27 @@
+summary:
+  en: To see HTTP paths or DNS names, the traffic must go through the proxy. A layer 7 policy does that.
+  pt: Para ver caminhos HTTP ou nomes DNS, o tráfego tem de passar pelo proxy. Uma política de camada 7 faz isso.
+concepts:
+  - term:
+      en: HTTP
+      pt: HTTP
+    text:
+      en: "toPorts with rules: http. [{}] accepts every request."
+      pt: "toPorts com rules: http. [{}] aceita todos os pedidos."
+  - term:
+      en: DNS
+      pt: DNS
+    text:
+      en: 'toPorts 53 with rules: dns, and matchPattern: "*".'
+      pt: 'toPorts 53 com rules: dns, e matchPattern: "*".'
+  - term:
+      en: Redact
+      pt: Redact
+    text:
+      en: Options that hide private data in the flows.
+      pt: Opções que escondem dados privados nos flows.
+exam:
+  - en: The policy also blocks. Allow the rest of the traffic that the Pod needs.
+    pt: A política também bloqueia. Permite o resto do tráfego de que o Pod precisa.
+  - en: With TLS between the Pods, the proxy sees nothing of the content.
+    pt: Com TLS entre os Pods, o proxy não vê nada do conteúdo.

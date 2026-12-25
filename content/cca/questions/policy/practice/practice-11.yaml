@@ -1,0 +1,17 @@
+topic: enforcement-modes
+question: |-
+  What does this policy do to the Pods of its namespace?
+
+  endpointSelector: {}
+  ingress:
+  - {}
+correct: It blocks all the traffic that comes in
+wrong:
+  - It allows all the traffic that comes in
+  - It blocks all the traffic in both directions
+  - It does nothing, because it has no rules
+explanation:
+  en: The policy selects all the Pods, and its empty rule allows no source. This is the default deny for ingress in the format of Cilium.
+  pt: A política seleciona todos os Pods, e a sua regra vazia não permite nenhuma origem. É o default deny para ingress no formato do Cilium.
+source: https://docs.cilium.io/en/stable/security/policy-creation/
+reviewedBy: []

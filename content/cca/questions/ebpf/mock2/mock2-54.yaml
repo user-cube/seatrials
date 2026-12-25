@@ -1,0 +1,12 @@
+topic: ebpf-in-cilium
+question: What does the JIT compiler of eBPF do?
+correct: It turns the program into native instructions of the processor
+wrong:
+  - It turns the network policies into a graph for the web page of Hubble
+  - It turns the rules of iptables into objects of Kubernetes
+  - It turns the logs of the kernel into metrics for Prometheus
+explanation:
+  en: After the check of the verifier, the program runs almost as fast as the code of the kernel itself.
+  pt: Depois da verificação do verifier, o programa corre quase tão depressa como o próprio código do kernel.
+source: https://ebpf.io/what-is-ebpf/
+reviewedBy: []

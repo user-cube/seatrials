@@ -1,0 +1,12 @@
+topic: global-services
+question: A global Service exists in the clusters A and B. In A it has no Pods. What do the clients in A get?
+correct: Answers from the Pods in B
+wrong:
+  - An error, until A has Pods
+  - Answers from the cache of A
+  - A redirect to the address of B
+explanation:
+  en: The Service must exist in A, with the annotation, but does not need Pods there. This is how shared services work.
+  pt: O Service tem de existir em A, com a annotation, mas não precisa de Pods aí. É assim que funcionam os serviços partilhados.
+source: https://docs.cilium.io/en/stable/network/clustermesh/global-services/
+reviewedBy: []

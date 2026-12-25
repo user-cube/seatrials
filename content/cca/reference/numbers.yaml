@@ -1,0 +1,50 @@
+sources:
+  - - System requirements
+    - https://docs.cilium.io/en/stable/operations/system_requirements/
+  - - Routing
+    - https://docs.cilium.io/en/stable/network/concepts/routing/
+  - - Cluster Mesh
+    - https://docs.cilium.io/en/stable/network/clustermesh/setup/
+  - - Layer 7 policies
+    - https://docs.cilium.io/en/stable/security/policy/layer7/
+items:
+  - value: "8472"
+    text:
+      en: UDP port of VXLAN
+      pt: porta UDP do VXLAN
+  - value: "6081"
+    text:
+      en: UDP port of Geneve
+      pt: porta UDP do Geneve
+  - value: "51871"
+    text:
+      en: UDP port of WireGuard
+      pt: porta UDP do WireGuard
+  - value: "4240"
+    text:
+      en: TCP port of the health checks between nodes
+      pt: porta TCP das verificações de saúde entre nós
+  - value: 4244 / 4245
+    text:
+      en: port of the Hubble server / of the Relay on your computer
+      pt: porta do servidor Hubble / do Relay no teu computador
+  - value: 9962 / 9963
+    text:
+      en: metrics of the agent / of the operator
+      pt: métricas do agente / do operator
+  - value: "50"
+    text:
+      en: bytes that VXLAN adds to each packet
+      pt: bytes que o VXLAN acrescenta a cada pacote
+  - value: 1–255
+    text:
+      en: the ID of a cluster in a Cluster Mesh
+      pt: o ID de um cluster num Cluster Mesh
+  - value: "5.10"
+    text:
+      en: the oldest Linux kernel for Cilium 1.20
+      pt: o kernel Linux mais antigo para o Cilium 1.20
+  - value: "403"
+    text:
+      en: the answer when a layer 7 rule blocks a request
+      pt: a resposta quando uma regra de camada 7 bloqueia um pedido

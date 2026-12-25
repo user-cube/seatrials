@@ -1,0 +1,12 @@
+topic: encryption
+question: WireGuard is on, but nodes in different networks cannot talk. Which port must the firewall allow?
+correct: UDP 51871
+wrong:
+  - TCP 443
+  - UDP 53
+  - TCP 10250
+explanation:
+  en: Each node has its WireGuard endpoint on this port. With tunnels, the VXLAN packets travel inside the WireGuard ones.
+  pt: Cada nó tem o seu endpoint WireGuard nesta porta. Com túneis, os pacotes VXLAN viajam dentro dos do WireGuard.
+source: https://docs.cilium.io/en/stable/security/network/encryption-wireguard/
+reviewedBy: []

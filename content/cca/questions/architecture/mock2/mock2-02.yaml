@@ -1,0 +1,12 @@
+topic: cilium-in-kubernetes
+question: You install a cluster with kubeadm, and Cilium will replace kube-proxy. What do you add to kubeadm init?
+correct: --skip-phases=addon/kube-proxy
+wrong:
+  - --pod-network=cilium
+  - --feature-gates=NoProxy=true
+  - --ignore-preflight-errors=kube-proxy
+explanation:
+  en: Without kube-proxy, the agents cannot use the Service of the API server at the start. This is why Cilium also needs k8sServiceHost and k8sServicePort.
+  pt: Sem o kube-proxy, os agentes não podem usar o Service do API server no arranque. É por isso que o Cilium precisa também de k8sServiceHost e k8sServicePort.
+source: https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: hubble
+question: What is Hubble?
+correct: The observability part of Cilium, which shows the network flows
+wrong:
+  - The load balancer of Cilium, which receives external traffic
+  - The database of Cilium, which stores the network policies
+  - The installer of Cilium, which checks the version of the kernel
+explanation:
+  en: "It uses the data that eBPF sees in the kernel: who talks to whom, on which port, and if the traffic was forwarded or dropped."
+  pt: "Usa os dados que o eBPF vê no kernel: quem fala com quem, em que porta, e se o tráfego foi encaminhado ou descartado."
+source: https://docs.cilium.io/en/stable/observability/hubble/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: kubernetes-and-cilium-policies
+question: Does a NetworkPolicy of Kubernetes work in a cluster with Cilium?
+correct: Yes, and it can be used together with the ones of Cilium
+wrong:
+  - Yes, but only after it is translated by hand to another object
+  - No, Cilium reads only the objects of its own API group
+  - No, because the standard policies need kube-proxy to work
+explanation:
+  en: Cilium applies both types. The rules that allow are added together, so check all the policies that select a Pod.
+  pt: O Cilium aplica os dois tipos. As regras que permitem somam-se, por isso verifica todas as políticas que selecionam um Pod.
+source: https://docs.cilium.io/en/stable/network/kubernetes/policy/
+reviewedBy: []

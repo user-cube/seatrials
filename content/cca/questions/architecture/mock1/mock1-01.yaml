@@ -1,0 +1,12 @@
+topic: cilium-in-kubernetes
+question: What is the main role of Cilium in a Kubernetes cluster?
+correct: "It is the CNI plugin: it connects the Pods and protects their traffic"
+wrong:
+  - "It is the scheduler: it chooses the best node for each new Pod"
+  - "It is the container runtime: it downloads images and starts containers"
+  - "It is the package manager: it installs applications from charts"
+explanation:
+  en: Cilium gives each Pod its network, and also load balancing, network policies and visibility. It does this with eBPF programs in the Linux kernel.
+  pt: O Cilium dá a cada Pod a sua rede, e também load balancing, network policies e visibilidade. Faz isto com programas eBPF no kernel do Linux.
+source: https://docs.cilium.io/en/stable/overview/intro/
+reviewedBy: []

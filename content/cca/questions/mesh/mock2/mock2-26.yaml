@@ -1,0 +1,12 @@
+topic: ingress-and-gateway-api
+question: With Ingress, how do you usually ask for features such as a weight or a header change?
+correct: With annotations, which are different in each controller
+wrong:
+  - With fields of the standard object, equal in all of them
+  - With one more Service for each feature and each path
+  - With labels on the Pods that receive the requests
+explanation:
+  en: This makes it hard to change to another product. In the Gateway API, these features are fields of the routes.
+  pt: Isto torna difícil mudar para outro produto. Na Gateway API, estas funcionalidades são campos das rotas.
+source: https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: ip-addresses
+question: What does the documentation say about changing the IPAM mode of a cluster that is in use?
+correct: Avoid it, because it can cut the connections of the workloads
+wrong:
+  - It is safe, because each Pod keeps its address in every mode
+  - It is needed at each upgrade of Cilium to a new minor version
+  - It works only if there are no network policies in the cluster
+explanation:
+  en: The safest way is a new cluster with the other mode. The only online path that is supported is from cluster-pool to multi-pool.
+  pt: O caminho mais seguro é um cluster novo com o outro modo. O único caminho suportado sem parar é de cluster-pool para multi-pool.
+source: https://docs.cilium.io/en/stable/network/concepts/ipam/
+reviewedBy: []

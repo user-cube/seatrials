@@ -1,0 +1,12 @@
+topic: egress-traffic
+question: An external firewall accepts only one source address. How do some Pods always leave the cluster with it?
+correct: With an egress gateway, on a node that has this address
+wrong:
+  - With a network policy that has this address in toCIDR
+  - With a Service of type NodePort for the Pods
+  - With a larger range of addresses for the Pods
+explanation:
+  en: A CiliumEgressGatewayPolicy sends the traffic of the selected Pods through a gateway node, which uses a fixed source address.
+  pt: Uma CiliumEgressGatewayPolicy envia o tráfego dos Pods selecionados por um nó gateway, que usa um endereço de origem fixo.
+source: https://docs.cilium.io/en/stable/network/egress-gateway/egress-gateway/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: "Install, wait for the status, and run the test: three commands of the Cilium CLI."
+  pt: "Instalar, esperar pelo estado, e correr o teste: três comandos da CLI do Cilium."
+concepts:
+  - term:
+      en: cilium install
+      pt: cilium install
+    text:
+      en: Looks at the cluster and chooses good values. --set changes them.
+      pt: Olha para o cluster e escolhe bons valores. --set muda-os.
+  - term:
+      en: cilium status --wait
+      pt: cilium status --wait
+    text:
+      en: Waits until everything is ready.
+      pt: Espera até estar tudo pronto.
+  - term:
+      en: cilium connectivity test
+      pt: cilium connectivity test
+    text:
+      en: Creates Pods and tests many kinds of traffic.
+      pt: Cria Pods e testa muitos tipos de tráfego.
+  - term:
+      en: cilium-dbg
+      pt: cilium-dbg
+    text:
+      en: "Inside the agent, for one node: endpoints, identities, maps."
+      pt: "Dentro do agente, para um nó: endpoints, identidades, mapas."
+exam:
+  - en: Restart the Pods that started before Cilium.
+    pt: Reinicia os Pods que arrancaram antes do Cilium.
+  - en: "For a bug report: cilium sysdump."
+    pt: "Para reportar um bug: cilium sysdump."

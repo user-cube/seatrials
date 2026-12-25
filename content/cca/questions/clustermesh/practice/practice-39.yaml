@@ -1,0 +1,12 @@
+topic: global-services
+question: Why does a global Service not work when its namespace is different in the two clusters?
+correct: Cilium joins Services with the same name and namespace
+wrong:
+  - Cilium allows only the namespace default in a mesh
+  - Cilium copies the namespace with all of its objects
+  - Cilium needs one namespace for each of the clusters
+explanation:
+  en: The same namespace name should mean the same thing in all the clusters. This rule is often called namespace sameness.
+  pt: O mesmo nome de namespace deve significar o mesmo em todos os clusters. A esta regra chama-se muitas vezes namespace sameness.
+source: https://docs.cilium.io/en/stable/network/clustermesh/global-services/
+reviewedBy: []

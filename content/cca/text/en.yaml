@@ -1,0 +1,114 @@
+intro: Practice exams and questions by topic about Cilium, eBPF and Hubble. Study first, then test yourself here.
+mockp: 60 questions in 90 minutes, fully in English, like the real one. You can save and continue later.
+topicp: The curriculum in 23 topics, with instant answers. Each block is a question and fills in when you get it right.
+mocks:
+  mock1:
+    - "Mock 1: diagnostic"
+    - See where you stand once you have studied
+  mock2:
+    - "Mock 2: dress rehearsal"
+    - Another 60 new ones. Save it for the final days
+  mix:
+    - "Final mock: mixed"
+    - 60 with the same weights, starting with the ones you missed
+  all:
+    - "Final boss: every question"
+    - All the questions on the site, mocks and practice, with no clock. Save and continue whenever you want
+conf:
+  - - Agent / operator
+    - Each node / once for the cluster.
+  - - cilium / cilium-dbg
+    - The whole cluster, from your computer / one node, inside the agent.
+  - - cluster-pool / kubernetes
+    - The Cilium operator gives the ranges / Kubernetes does.
+  - - Encapsulation / native routing
+    - The network sees only nodes / the network must know the Pods.
+  - - Identity / address
+    - From the labels, shared by equal Pods / one for each Pod.
+  - - default / always / never
+    - Selected Pods / all the Pods / no Pods are restricted.
+  - - CiliumNetworkPolicy / CiliumClusterwideNetworkPolicy
+    - One namespace / the whole cluster, and nodes.
+  - - cluster / world / all
+    - Inside / outside / both.
+  - - toCIDR / toFQDNs
+    - Fixed addresses / DNS names, only in egress.
+  - - WireGuard / IPsec
+    - Automatic keys / a Secret that you create and rotate.
+  - - Gateway / HTTPRoute
+    - Ports and certificates / paths to the Services.
+  - - Hubble server / Relay / UI
+    - One node / all the nodes / the map in the browser.
+  - - 'affinity: local / shared: "false"'
+    - I prefer my Pods / the others cannot use my Pods.
+  - - LB IPAM / BGP / L2 announcements
+    - Gives the address / tells the routers / tells the local network.
+  - - Ingress / egress gateway
+    - Traffic that enters / a fixed address for what leaves.
+labs:
+  - Create a cluster without a CNI plugin. The nodes stay NotReady.
+  - Install Cilium. Now the nodes are Ready.
+  - Create two applications, and see their identities.
+  - Allow only GET /. The first request gets 200, and the second one 403.
+  - "Another Pod gets no answer: layer 3 drops the packets."
+  - See the endpoints of one node, and then the HTTP requests in each node.
+  - Clean everything up.
+facts:
+  - - "60"
+    - multiple-choice questions
+  - - 90 min
+    - online, with a remote proctor
+  - - 75%
+    - to pass, or 45 correct
+  - - $250
+    - exam only, two attempts included
+  - - 12 months
+    - to schedule and take it
+  - - 2 years
+    - of validity
+rules:
+  - - Identification
+    - - Original, physical and unexpired document issued by a government, such as a passport, national ID card or driver's license.
+      - It must show your name, photo and signature. Biometric IDs without a signature are accepted.
+      - Photocopies, digital versions and temporary documents are not accepted.
+      - First and last name must match your Linux Foundation account exactly. You cannot change them once check-in starts.
+  - - Computer
+    - - Use a personal computer. Work computers are discouraged and virtual machines are not allowed.
+      - One active monitor only, a working microphone and a webcam you can move.
+      - Run the PSI system check some days before, and restart the computer before the exam.
+      - Close everything else. Turn off the firewall and antivirus scans if you can, and turn them on again afterwards.
+  - - Room and desk
+    - - A quiet, private and well-lit room, with the door closed and nobody else in it.
+      - Nothing on or under the desk, and no papers on the walls.
+      - No window or bright light behind you.
+  - - Check-in
+    - - '"Take Exam" opens 30 minutes before the scheduled time.'
+      - You photograph your ID, take a selfie and show the room with the webcam.
+      - Start no later than 30 minutes after the scheduled time. After that you lose the attempt, with no refund.
+      - You can cancel or reschedule only until 24 hours before.
+  - - During the exam
+    - - No notes, websites, phone, smart watch or second device.
+      - Do not read the questions aloud or leave the webcam view without permission.
+      - No food or gum. Clear liquids are fine in a clear bottle or glass without a label.
+  - - Afterwards
+    - - The result arrives by email within 24 hours.
+      - Never share exam questions, not even from memory. You can lose your certifications.
+      - To renew, pass CCA again before it expires.
+links:
+  - - CCA exam page
+    - https://training.linuxfoundation.org/certification/cilium-certified-associate-cca/
+  - - Curriculum (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Candidate handbook
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - Instructions for multiple-choice exams
+    - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
+  - - PSI system check
+    - https://syscheck.bridge.psiexams.com/
+checked: Checked against the official pages on 25 December 2026. Rules and prices change, so confirm them there before your exam.
+courses:
+  - - Cilium documentation
+    - https://docs.cilium.io/en/stable/overview/intro/
+    - The best source for this exam. The content here follows version 1.20.
+refhint: hubble, identity, DROPPED…
+noteshint: Identity, eBPF, BGP…

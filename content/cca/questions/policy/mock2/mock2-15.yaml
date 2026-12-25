@@ -1,0 +1,12 @@
+topic: enforcement-modes
+question: Which setting changes the enforcement mode of the policies?
+correct: policyEnforcementMode, with default, always or never
+wrong:
+  - networkPolicyClass, with cilium, calico or none
+  - policyTypes, with Ingress, Egress or both
+  - enableDefaultDeny, with allow, drop or reject
+explanation:
+  en: It is the Helm value, and enable-policy is the option of the agent. In most clusters, default is the right one.
+  pt: É o valor do Helm, e enable-policy é a opção do agente. Na maior parte dos clusters, default é o certo.
+source: https://docs.cilium.io/en/stable/security/policy/intro/
+reviewedBy: []

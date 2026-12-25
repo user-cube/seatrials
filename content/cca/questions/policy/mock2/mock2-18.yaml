@@ -1,0 +1,17 @@
+topic: policy-rules
+question: |-
+  What does this rule allow to the selected Pods?
+
+  ingress:
+  - fromEndpoints:
+    - {}
+correct: Traffic from all the Pods of the same namespace
+wrong:
+  - Traffic from all the addresses on the internet
+  - No traffic, because the selector is empty
+  - Traffic only from the Pods without labels
+explanation:
+  en: An empty selector matches every Pod, and a CiliumNetworkPolicy looks only in its own namespace unless you say another one.
+  pt: Um seletor vazio corresponde a todos os Pods, e uma CiliumNetworkPolicy olha só para o seu namespace, a não ser que indiques outro.
+source: https://docs.cilium.io/en/stable/security/policy/layer3/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: ebpf-in-cilium
+question: What does the eBPF verifier do?
+correct: It refuses a program that is not safe, before it runs
+wrong:
+  - It compares the program with the one on the other nodes
+  - It measures how fast the program is after each run
+  - It checks the signature of the company that wrote it
+explanation:
+  en: For example, a program must always end, and can read only valid memory. This is why an eBPF program does not crash the kernel.
+  pt: Por exemplo, um programa tem de acabar sempre, e só pode ler memória válida. É por isso que um programa eBPF não faz cair o kernel.
+source: https://ebpf.io/what-is-ebpf/
+reviewedBy: []

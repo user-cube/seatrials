@@ -1,0 +1,12 @@
+topic: connecting-clusters
+question: You apply a CiliumNetworkPolicy in one cluster of the mesh. What about the other clusters?
+correct: Nothing changes there, you must apply it in each one
+wrong:
+  - The policy is copied to all of them after some seconds
+  - The policy applies to them, but only for ingress
+  - The policy blocks all the traffic from them
+explanation:
+  en: Identities are shared in the mesh, and policy objects are not. A rule can select Pods of another cluster with the label io.cilium.k8s.policy.cluster.
+  pt: As identidades são partilhadas na mesh, e os objetos de política não. Uma regra pode selecionar Pods de outro cluster com a label io.cilium.k8s.policy.cluster.
+source: https://docs.cilium.io/en/stable/network/clustermesh/policy/
+reviewedBy: []

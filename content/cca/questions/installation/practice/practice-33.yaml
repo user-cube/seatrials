@@ -1,0 +1,12 @@
+topic: install-and-check
+question: Which command creates a file with the state of Cilium, to send with a bug report?
+correct: cilium sysdump
+wrong:
+  - cilium version
+  - cilium upgrade
+  - cilium context
+explanation:
+  en: It joins the logs, the objects and the configuration of all the nodes in one zip file. Check it for private data before you share it.
+  pt: Junta os logs, os objetos e a configuração de todos os nós num ficheiro zip. Verifica se tem dados privados antes de o partilhares.
+source: https://docs.cilium.io/en/stable/operations/troubleshooting/
+reviewedBy: []

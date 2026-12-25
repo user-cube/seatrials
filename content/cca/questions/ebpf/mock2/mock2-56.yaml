@@ -1,0 +1,12 @@
+topic: ebpf-and-iptables
+question: Compared with a kernel module, what is an advantage of an eBPF program?
+correct: It is checked before it runs, so it cannot crash the kernel
+wrong:
+  - It can use all the memory of the kernel, without any limit
+  - It runs in the container, so it does not need the kernel
+  - It stays in the kernel after the machine is turned off
+explanation:
+  en: A module has full access, and one mistake can stop the machine. eBPF programs run in a sandbox, with limits.
+  pt: Um módulo tem acesso total, e um erro pode parar a máquina. Os programas eBPF correm numa sandbox, com limites.
+source: https://ebpf.io/what-is-ebpf/
+reviewedBy: []

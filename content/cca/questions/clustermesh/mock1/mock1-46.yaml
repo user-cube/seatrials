@@ -1,0 +1,12 @@
+topic: connecting-clusters
+question: What does Cluster Mesh do?
+correct: It connects the Pod networks of several clusters
+wrong:
+  - It joins several clusters under one API server
+  - It copies all the Pods of a cluster to another
+  - It divides one cluster in several smaller ones
+explanation:
+  en: Pods can talk across clusters, and Services and policies can include Pods of the others. Each cluster keeps its own control plane.
+  pt: Os Pods podem falar entre clusters, e os Services e as políticas podem incluir Pods dos outros. Cada cluster mantém o seu control plane.
+source: https://docs.cilium.io/en/stable/network/clustermesh/setup/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: datapath-models
+question: All the nodes are in the same layer 2 network, with native routing. How do they learn the routes of the others without BGP?
+correct: "With auto-direct-node-routes: true"
+wrong:
+  - "With tunnel-protocol: geneve"
+  - "With enable-policy: always"
+  - "With hubble.relay.enabled: true on all of them"
+explanation:
+  en: Each agent then writes in the routing table of its node where the Pod ranges of the others are. In different networks, a router or BGP must do it.
+  pt: Cada agente escreve então na tabela de rotas do seu nó onde estão os intervalos de Pods dos outros. Em redes diferentes, tem de ser um router ou o BGP.
+source: https://docs.cilium.io/en/stable/network/concepts/routing/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: install-and-check
+question: What is the difference between cilium and cilium-dbg?
+correct: cilium works with the whole cluster, and cilium-dbg with the agent of one node
+wrong:
+  - cilium is for the operator, and cilium-dbg is for the applications
+  - cilium is the old name, and cilium-dbg is the new name of the same tool
+  - cilium only reads data, and cilium-dbg is the only one that installs
+explanation:
+  en: cilium runs on your computer and uses the kubeconfig. cilium-dbg is inside the agent Pod, and shows endpoints, identities and eBPF maps.
+  pt: O cilium corre no teu computador e usa o kubeconfig. O cilium-dbg está dentro do Pod do agente, e mostra endpoints, identidades e mapas eBPF.
+source: https://docs.cilium.io/en/stable/overview/component-overview/
+reviewedBy: []

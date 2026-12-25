@@ -1,0 +1,27 @@
+summary:
+  en: "Two steps: give an address to the Service, and then tell the network where it is."
+  pt: "Dois passos: dar um endereço ao Service, e depois dizer à rede onde ele está."
+concepts:
+  - term:
+      en: LB IPAM
+      pt: LB IPAM
+    text:
+      en: Gives the address, from a CiliumLoadBalancerIPPool.
+      pt: Dá o endereço, a partir de um CiliumLoadBalancerIPPool.
+  - term:
+      en: BGP
+      pt: BGP
+    text:
+      en: Tells the routers the routes to Pods and Services.
+      pt: Diz aos routers as rotas para Pods e Services.
+  - term:
+      en: L2 announcements
+      pt: Anúncios L2
+    text:
+      en: Answers to ARP in the local network. Needs no router with BGP.
+      pt: Responde a ARP na rede local. Não precisa de router com BGP.
+exam:
+  - en: CiliumBGPClusterConfig is who to talk to. CiliumBGPAdvertisement is what to say.
+    pt: CiliumBGPClusterConfig é com quem falar. CiliumBGPAdvertisement é o que dizer.
+  - en: With L2, one node receives all the traffic of a Service. With BGP, several can.
+    pt: Com L2, um nó recebe todo o tráfego de um Service. Com BGP, podem ser vários.

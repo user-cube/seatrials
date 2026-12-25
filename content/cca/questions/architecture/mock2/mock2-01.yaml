@@ -1,0 +1,12 @@
+topic: cilium-in-kubernetes
+question: Besides the network of the Pods, what else does Cilium give to a cluster?
+correct: Network policies, load balancing and visibility
+wrong:
+  - Image builds, a private registry and a scanner of images
+  - Backups, storage classes and snapshots
+  - User accounts, passwords and roles
+explanation:
+  en: All of them use the same eBPF programs in the kernel. Hubble gives the visibility, on top of the same data.
+  pt: Todos usam os mesmos programas eBPF no kernel. O Hubble dá a visibilidade, sobre os mesmos dados.
+source: https://docs.cilium.io/en/stable/overview/intro/
+reviewedBy: []

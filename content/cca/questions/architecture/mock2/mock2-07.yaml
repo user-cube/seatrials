@@ -1,0 +1,12 @@
+topic: ip-addresses
+question: What does the IPAM mode kubernetes do?
+correct: It uses the Pod range that Kubernetes wrote in each Node object
+wrong:
+  - It uses addresses from the network interfaces of the AWS instances
+  - It uses the same address range for the Pods of all the nodes
+  - It uses the addresses that a user writes in each of the Pods
+explanation:
+  en: The range is in spec.podCIDR, and the controller manager creates it. In cluster-pool, the Cilium operator does this work.
+  pt: O intervalo está em spec.podCIDR, e é o controller manager que o cria. Em cluster-pool, é o operator do Cilium que faz este trabalho.
+source: https://docs.cilium.io/en/stable/network/concepts/ipam/kubernetes/
+reviewedBy: []

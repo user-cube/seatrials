@@ -1,0 +1,12 @@
+topic: enforcement-modes
+question: "What is enableDefaultDeny: {ingress: false} for, in a policy?"
+correct: To add a rule without blocking the rest of the traffic
+wrong:
+  - To delete all the other policies of the same namespace
+  - To allow the traffic only while the policy is being tested
+  - To block the ingress traffic, without writing any log line
+explanation:
+  en: It is useful for a policy for the whole cluster that only denies something, or that only gives visibility.
+  pt: É útil para uma política de todo o cluster que só nega algo, ou que só dá visibilidade.
+source: https://docs.cilium.io/en/stable/security/policy/intro/
+reviewedBy: []

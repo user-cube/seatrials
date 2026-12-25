@@ -1,0 +1,12 @@
+topic: external-networks
+question: Which object says to which routers Cilium connects with BGP?
+correct: CiliumBGPClusterConfig
+wrong:
+  - CiliumLoadBalancerIPPool
+  - CiliumEgressGatewayPolicy
+  - CiliumLocalRedirectPolicy
+explanation:
+  en: It has the nodes and the peers, with their numbers and addresses. CiliumBGPAdvertisement says what to announce, such as the Pod ranges.
+  pt: Tem os nós e os peers, com os seus números e endereços. O CiliumBGPAdvertisement diz o que anunciar, como os intervalos de Pods.
+source: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-configuration/
+reviewedBy: []

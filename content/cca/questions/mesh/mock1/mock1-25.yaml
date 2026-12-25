@@ -1,0 +1,12 @@
+topic: ingress-and-gateway-api
+question: What is a benefit of the Gateway API over Ingress?
+correct: Different teams can own the gateway and the routes
+wrong:
+  - It works without a controller in the cluster
+  - It needs only one object, with no references
+  - It hides the addresses of the Pods from the nodes
+explanation:
+  en: The Gateway is for the people who run the cluster, and an HTTPRoute is for each application team. Weights and headers are also fields, and not annotations of each product.
+  pt: O Gateway é para quem gere o cluster, e um HTTPRoute é para cada equipa de aplicações. Pesos e headers são também campos, e não annotations de cada produto.
+source: https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/
+reviewedBy: []

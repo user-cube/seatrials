@@ -1,0 +1,12 @@
+topic: ingress-and-gateway-api
+question: Which ingressClassName does an Ingress need to use the controller of Cilium?
+correct: cilium
+wrong:
+  - nginx
+  - envoy
+  - hubble
+explanation:
+  en: The controller creates a Service of type LoadBalancer, and the Envoy proxy of Cilium applies the rules.
+  pt: O controlador cria um Service do tipo LoadBalancer, e o proxy Envoy do Cilium aplica as regras.
+source: https://docs.cilium.io/en/stable/network/servicemesh/ingress/
+reviewedBy: []

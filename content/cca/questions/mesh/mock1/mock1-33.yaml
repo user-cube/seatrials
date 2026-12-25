@@ -1,0 +1,12 @@
+topic: sidecar-and-sidecarless
+question: What is an advantage of a mesh without sidecars?
+correct: Fewer proxies, so less memory and no change in the Pods
+wrong:
+  - A separate proxy for each application, with its own limits
+  - Layer 7 rules that work without any proxy in the cluster
+  - Encryption that also works when the nodes have no network
+explanation:
+  en: With sidecars, each Pod has one more container, and must restart to update it. A proxy for each node avoids both.
+  pt: Com sidecars, cada Pod tem mais um container, e tem de reiniciar para o atualizar. Um proxy por nó evita as duas coisas.
+source: https://docs.cilium.io/en/stable/network/servicemesh/
+reviewedBy: []

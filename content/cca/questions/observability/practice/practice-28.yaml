@@ -1,0 +1,12 @@
+topic: layer-7-visibility
+question: The Pods use HTTPS between them. What does Hubble show in layer 7 with a normal http rule?
+correct: Nothing useful, because the content is encrypted
+wrong:
+  - All the paths, because eBPF can always read TLS
+  - Only the passwords, which are outside of TLS
+  - The certificates, and the private key of each one
+explanation:
+  en: The proxy sees only encrypted bytes. For more, Cilium must end the TLS connection itself, with certificates that you give it.
+  pt: O proxy só vê bytes encriptados. Para mais, o Cilium tem de terminar ele próprio a ligação TLS, com certificados que lhe dás.
+source: https://docs.cilium.io/en/stable/security/tls-visibility/
+reviewedBy: []

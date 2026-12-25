@@ -1,0 +1,12 @@
+topic: ebpf-in-cilium
+question: Which eBPF hook is the first one to see a packet that arrives, in the network driver?
+correct: XDP
+wrong:
+  - tc ingress
+  - A socket hook
+  - A kprobe
+explanation:
+  en: It runs before the network stack of the kernel, so it is very fast. It is good to drop bad traffic and for load balancing.
+  pt: Corre antes da pilha de rede do kernel, por isso é muito rápido. É bom para descartar tráfego mau e para load balancing.
+source: https://docs.cilium.io/en/stable/network/ebpf/intro/
+reviewedBy: []

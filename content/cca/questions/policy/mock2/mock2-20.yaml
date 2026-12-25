@@ -1,0 +1,12 @@
+topic: policy-rules
+question: A policy uses toFQDNs, but the connection never works. What is often missing?
+correct: A rule that allows DNS, with a dns section
+wrong:
+  - A rule that allows the traffic from the internet
+  - A Service with the same name in the cluster
+  - A certificate for the name in a Secret
+explanation:
+  en: Cilium must see the DNS answers to know the addresses. Without the rule to the DNS server, the Pod also cannot ask for the name.
+  pt: O Cilium tem de ver as respostas de DNS para saber os endereços. Sem a regra para o servidor DNS, o Pod também não consegue perguntar pelo nome.
+source: https://docs.cilium.io/en/stable/security/policy/layer3/
+reviewedBy: []

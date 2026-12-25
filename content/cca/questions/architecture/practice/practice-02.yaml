@@ -1,0 +1,12 @@
+topic: cilium-in-kubernetes
+question: Which Services can Cilium balance when it replaces kube-proxy?
+correct: All the types, such as ClusterIP, NodePort and LoadBalancer
+wrong:
+  - Only the ClusterIP type, because it stays inside the cluster
+  - Only the Services that have the annotation of Cilium
+  - Only the Services of the namespace where Cilium runs
+explanation:
+  en: The replacement is complete, and also has the external IPs and the host ports. Without it, kube-proxy must do this work.
+  pt: A substituição é completa, e tem também os external IPs e os host ports. Sem ela, é o kube-proxy que tem de fazer este trabalho.
+source: https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/
+reviewedBy: []

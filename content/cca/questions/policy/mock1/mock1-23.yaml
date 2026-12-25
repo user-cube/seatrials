@@ -1,0 +1,12 @@
+topic: kubernetes-and-cilium-policies
+question: You want one policy that applies to Pods in all the namespaces. Which object do you use?
+correct: CiliumClusterwideNetworkPolicy
+wrong:
+  - CiliumNetworkPolicy
+  - NetworkPolicy
+  - CiliumEndpoint
+explanation:
+  en: It has the same rules as a CiliumNetworkPolicy, but does not belong to a namespace. It can also protect the nodes, with nodeSelector.
+  pt: Tem as mesmas regras que uma CiliumNetworkPolicy, mas não pertence a um namespace. Pode também proteger os nós, com nodeSelector.
+source: https://docs.cilium.io/en/stable/network/kubernetes/policy/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: Both bring HTTP traffic into the cluster. The Gateway API is newer, and divides the work between teams.
+  pt: Ambos trazem tráfego HTTP para o cluster. A Gateway API é mais recente, e divide o trabalho entre equipas.
+concepts:
+  - term:
+      en: Ingress
+      pt: Ingress
+    text:
+      en: "With ingressClassName: cilium. Extra features need annotations."
+      pt: "Com ingressClassName: cilium. Funcionalidades extra precisam de annotations."
+  - term:
+      en: Gateway
+      pt: Gateway
+    text:
+      en: The ports, hosts and certificates. Owned by the cluster team.
+      pt: As portas, hosts e certificados. É da equipa do cluster.
+  - term:
+      en: HTTPRoute
+      pt: HTTPRoute
+    text:
+      en: Paths, headers and weights to each Service. Owned by the application team.
+      pt: Caminhos, headers e pesos para cada Service. É da equipa da aplicação.
+  - term:
+      en: Load balancer mode
+      pt: Modo do load balancer
+    text:
+      en: "dedicated: one for each Ingress. shared: one for all."
+      pt: "dedicated: um para cada Ingress. shared: um para todos."
+exam:
+  - en: Both need the kube-proxy replacement. The Gateway API also needs its CRDs.
+    pt: Ambos precisam da substituição do kube-proxy. A Gateway API precisa também dos seus CRDs.
+  - en: No address in the Gateway? Something must give it to the LoadBalancer Service.
+    pt: O Gateway não tem endereço? Algo tem de o dar ao Service LoadBalancer.

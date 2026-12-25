@@ -1,0 +1,12 @@
+topic: global-services
+question: 'What does service.cilium.io/shared: "false" do in a global Service?'
+correct: The Pods of this cluster are not used by the other clusters
+wrong:
+  - The Pods of the other clusters are not used by this cluster
+  - The Service is deleted from all the other clusters
+  - The Service has a different address in each request
+explanation:
+  en: This cluster can still send traffic to the others. It is useful to stop the external use before a maintenance.
+  pt: Este cluster pode continuar a enviar tráfego para os outros. É útil para parar o uso externo antes de uma manutenção.
+source: https://docs.cilium.io/en/stable/network/clustermesh/global-services/
+reviewedBy: []

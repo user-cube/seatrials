@@ -1,0 +1,12 @@
+topic: identities
+question: How does Cilium decide which Pods have the same security identity?
+correct: By their labels
+wrong:
+  - By their IP addresses
+  - By the node where they run
+  - By the name of their image
+explanation:
+  en: Pods with the same relevant labels share one identity, a number. The policies use it, so they do not change when a Pod gets a new address.
+  pt: Os Pods com as mesmas labels relevantes partilham uma identidade, um número. As políticas usam-na, por isso não mudam quando um Pod recebe um novo endereço.
+source: https://docs.cilium.io/en/stable/security/network/identity/
+reviewedBy: []

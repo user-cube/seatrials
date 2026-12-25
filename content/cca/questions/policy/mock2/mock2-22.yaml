@@ -1,0 +1,12 @@
+topic: kubernetes-and-cilium-policies
+question: Which of these rules can only be written in a CiliumNetworkPolicy?
+correct: Block one source, even if another rule allows it
+wrong:
+  - Allow the Pods with the label app=web
+  - Allow a range of addresses, except a part
+  - Allow all the Pods of another namespace
+explanation:
+  en: The standard NetworkPolicy has only rules that allow. Cilium adds ingressDeny and egressDeny, which always win.
+  pt: A NetworkPolicy padrão só tem regras que permitem. O Cilium acrescenta ingressDeny e egressDeny, que ganham sempre.
+source: https://docs.cilium.io/en/stable/security/policy/deny/
+reviewedBy: []

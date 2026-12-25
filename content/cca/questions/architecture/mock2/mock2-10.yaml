@@ -1,0 +1,12 @@
+topic: datapath-models
+question: Which protocols can Cilium use for the tunnels between nodes?
+correct: VXLAN and Geneve
+wrong:
+  - GRE, L2TP and PPTP
+  - OpenVPN and SSH
+  - HTTP/2 and QUIC
+explanation:
+  en: VXLAN is the default, on UDP port 8472. Geneve uses 6081. The firewalls between the nodes must allow the one in use.
+  pt: O VXLAN é o valor por omissão, na porta UDP 8472. O Geneve usa a 6081. As firewalls entre os nós têm de permitir o que estiver em uso.
+source: https://docs.cilium.io/en/stable/network/concepts/routing/
+reviewedBy: []

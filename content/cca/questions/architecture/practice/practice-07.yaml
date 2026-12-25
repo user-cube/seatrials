@@ -1,0 +1,12 @@
+topic: datapath-models
+question: Which extra information about the sender can travel in the tunnel packets?
+correct: Its security identity
+wrong:
+  - Its container image
+  - Its CPU limit
+  - Its DNS name
+explanation:
+  en: The node that receives the packet knows at once who sent it, and can apply the policy without looking for the address.
+  pt: O nó que recebe o pacote sabe logo quem o enviou, e pode aplicar a política sem procurar o endereço.
+source: https://docs.cilium.io/en/stable/network/concepts/routing/
+reviewedBy: []

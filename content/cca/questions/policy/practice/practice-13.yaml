@@ -1,0 +1,12 @@
+topic: policy-rules
+question: A policy allows only TCP port 80 to a Pod. Why does ping stop working?
+correct: Ping uses ICMP, which no rule allows
+wrong:
+  - Ping uses TCP port 7, which is closed
+  - Ping needs a DNS name for each Pod
+  - Ping works only between the nodes
+explanation:
+  en: With a rule about ports, everything else is blocked, also ICMP. To allow it, add a rule with icmps.
+  pt: Com uma regra sobre portas, tudo o resto fica bloqueado, também o ICMP. Para o permitir, acrescenta uma regra com icmps.
+source: https://docs.cilium.io/en/stable/security/policy/layer4/
+reviewedBy: []

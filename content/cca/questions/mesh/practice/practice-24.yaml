@@ -1,0 +1,12 @@
+topic: sidecar-and-sidecarless
+question: You update the proxy of a mesh with sidecars. What must happen to the applications?
+correct: Their Pods must restart, to get the new proxy
+wrong:
+  - Their code must be compiled with the new proxy
+  - Their Services must be created again, one by one
+  - Their nodes must be replaced by newer machines
+explanation:
+  en: The proxy is a container of the Pod. With one proxy for each node, the platform team updates it without touching the applications.
+  pt: O proxy é um container do Pod. Com um proxy por nó, a equipa da plataforma atualiza-o sem tocar nas aplicações.
+source: https://docs.cilium.io/en/stable/network/servicemesh/
+reviewedBy: []

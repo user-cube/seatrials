@@ -1,0 +1,12 @@
+topic: ingress-and-gateway-api
+question: You create a Gateway with the class cilium, and it never gets an address. The cluster is in your data center. What is missing?
+correct: Something that gives addresses to LoadBalancer Services
+wrong:
+  - Something that gives a certificate to all the Pods
+  - A second Gateway with the same name in each namespace
+  - An Ingress object with the same host as the Gateway
+explanation:
+  en: Cilium creates a Service of type LoadBalancer for the Gateway. Outside a cloud, use LB IPAM, or the host network mode.
+  pt: O Cilium cria um Service do tipo LoadBalancer para o Gateway. Fora de uma cloud, usa o LB IPAM, ou o modo host network.
+source: https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: connecting-clusters
+question: Which command connects two clusters that already have Cluster Mesh turned on?
+correct: cilium clustermesh connect
+wrong:
+  - cilium connectivity test
+  - cilium install --mesh
+  - kubectl config use-context
+explanation:
+  en: You give it the two contexts, with --context and --destination-context. cilium clustermesh status --wait shows when they are ready.
+  pt: Dás-lhe os dois contextos, com --context e --destination-context. cilium clustermesh status --wait mostra quando estão prontos.
+source: https://docs.cilium.io/en/stable/network/clustermesh/setup/
+reviewedBy: []

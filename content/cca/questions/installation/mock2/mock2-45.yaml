@@ -1,0 +1,12 @@
+topic: configuration
+question: What is a safe way to upgrade Cilium to a new minor version?
+correct: One minor version at a time, after the upgrade notes
+wrong:
+  - Directly to the newest version, whatever the current one
+  - By deleting the CRDs first, and then the agents
+  - By upgrading the nodes with fewer Pods on them only
+explanation:
+  en: Tests are made only between versions that follow each other. The notes say which options changed, and a preflight check can download the images before.
+  pt: Os testes são feitos só entre versões seguidas. As notas dizem que opções mudaram, e uma verificação preflight pode descarregar as imagens antes.
+source: https://docs.cilium.io/en/stable/operations/upgrade/
+reviewedBy: []

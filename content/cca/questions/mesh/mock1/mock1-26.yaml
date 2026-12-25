@@ -1,0 +1,12 @@
+topic: ingress-and-gateway-api
+question: Which object of the Gateway API says that /shop goes to the Service shop?
+correct: HTTPRoute
+wrong:
+  - Gateway
+  - GatewayClass
+  - ReferenceGrant
+explanation:
+  en: The HTTPRoute connects to a Gateway with parentRefs, and sends the requests to Services with backendRefs. The Gateway has the ports, the hosts and the certificates.
+  pt: O HTTPRoute liga-se a um Gateway com parentRefs, e envia os pedidos para Services com backendRefs. O Gateway tem as portas, os hosts e os certificados.
+source: https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: ebpf-and-iptables
+question: A Service changes one of its Pods. What must a platform based on iptables do that eBPF avoids?
+correct: Write large sets of rules again
+wrong:
+  - Restart all the nodes of the cluster
+  - Give a new address to the Service
+  - Ask each client to connect again
+explanation:
+  en: With eBPF, only one entry of a map changes. In clusters where Pods change all the time, this makes a big difference.
+  pt: Com eBPF, muda só uma entrada de um mapa. Em clusters onde os Pods mudam constantemente, isto faz uma grande diferença.
+source: https://docs.cilium.io/en/stable/overview/intro/
+reviewedBy: []

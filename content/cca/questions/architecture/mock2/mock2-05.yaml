@@ -1,0 +1,12 @@
+topic: components
+question: Which component loads the eBPF programs into the kernel of a node?
+correct: The Cilium agent
+wrong:
+  - The Cilium operator
+  - The Hubble Relay
+  - The kube-proxy
+explanation:
+  en: The agent listens to the API server, translates the Pods, Services and policies, and updates the programs and maps of its node.
+  pt: O agente escuta o API server, traduz os Pods, Services e políticas, e atualiza os programas e mapas do seu nó.
+source: https://docs.cilium.io/en/stable/overview/component-overview/
+reviewedBy: []

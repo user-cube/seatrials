@@ -1,0 +1,12 @@
+topic: ebpf-and-iptables
+question: What is another benefit of eBPF for a platform team?
+correct: New features without a new kernel or a restart
+wrong:
+  - Programs that work the same on any operating system
+  - Programs with no limit in their size or in their time
+  - Applications that do not need any container image
+explanation:
+  en: The programs are loaded while the system runs. Before, a new function in the network needed a kernel module or a wait of years.
+  pt: Os programas são carregados com o sistema a correr. Antes, uma nova função na rede precisava de um módulo do kernel ou de uma espera de anos.
+source: https://ebpf.io/what-is-ebpf/
+reviewedBy: []

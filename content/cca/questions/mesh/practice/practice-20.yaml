@@ -1,0 +1,12 @@
+topic: service-mesh-use-cases
+question: Why does gRPC need load balancing in layer 7?
+correct: It sends many requests in one long connection
+wrong:
+  - It uses UDP, which has no connections at all
+  - It accepts only one client for each server
+  - It hides the address of the client from the kernel
+explanation:
+  en: In layer 4, the whole connection goes to one Pod, so the others do nothing. A layer 7 proxy chooses a Pod for each request.
+  pt: Na camada 4, a ligação inteira vai para um Pod, por isso os outros não fazem nada. Um proxy de camada 7 escolhe um Pod para cada pedido.
+source: https://docs.cilium.io/en/stable/network/servicemesh/envoy-load-balancing/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: install-and-check
+question: Which command removes the Cilium that was installed with the Cilium CLI?
+correct: cilium uninstall
+wrong:
+  - cilium delete --all
+  - cilium config delete
+  - cilium hubble disable
+explanation:
+  en: The Pods then have no network plugin until you install another one, so do it only in a test cluster.
+  pt: Os Pods ficam sem plugin de rede até instalares outro, por isso faz isto só num cluster de teste.
+source: https://github.com/cilium/cilium/tree/main/cilium-cli
+reviewedBy: []

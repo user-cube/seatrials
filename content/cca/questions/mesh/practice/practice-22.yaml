@@ -1,0 +1,12 @@
+topic: encryption
+question: What does transparent encryption between the nodes not do?
+correct: Show to a Pod who the application on the other side is
+wrong:
+  - Protect the packets on the cables between the nodes
+  - Work without any change in the code of the applications
+  - Protect protocols that have no encryption of their own
+explanation:
+  en: The keys belong to the nodes, and not to the applications. For the identity of a workload, use mutual TLS.
+  pt: As chaves pertencem aos nós, e não às aplicações. Para a identidade de um workload, usa mutual TLS.
+source: https://docs.cilium.io/en/stable/security/network/encryption/
+reviewedBy: []

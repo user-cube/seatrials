@@ -1,0 +1,12 @@
+topic: global-services
+question: Which standard of Kubernetes can Cilium also use for Services across clusters?
+correct: The Multi-Cluster Services API, with ServiceExport
+wrong:
+  - The Container Storage Interface, with VolumeAttachment
+  - The Cluster API, with MachineDeployment
+  - The Aggregation Layer, with APIService
+explanation:
+  en: You export a Service with a ServiceExport, and it gets a name in clusterset.local. Global Services are the option that is specific to Cilium.
+  pt: Exportas um Service com um ServiceExport, e ele recebe um nome em clusterset.local. Os Global Services são a opção própria do Cilium.
+source: https://docs.cilium.io/en/stable/network/clustermesh/load-balancing/
+reviewedBy: []

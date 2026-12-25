@@ -1,0 +1,27 @@
+summary:
+  en: iptables reads a list of rules. eBPF looks in a table, so the size of the cluster matters much less.
+  pt: O iptables lê uma lista de regras. O eBPF procura numa tabela, por isso o tamanho do cluster conta muito menos.
+concepts:
+  - term:
+      en: Lookup
+      pt: Procura
+    text:
+      en: "iptables: rule by rule. eBPF: one search in a hash table."
+      pt: "iptables: regra a regra. eBPF: uma procura numa hash table."
+  - term:
+      en: Update
+      pt: Atualização
+    text:
+      en: "iptables: large sets of rules. eBPF: one entry."
+      pt: "iptables: grandes conjuntos de regras. eBPF: uma entrada."
+  - term:
+      en: Socket load balancing
+      pt: Socket load balancing
+    text:
+      en: Chooses the Pod when the connection opens, not for each packet.
+      pt: Escolhe o Pod quando a ligação abre, e não em cada pacote.
+exam:
+  - en: eBPF is safer than a kernel module, and needs no restart.
+    pt: O eBPF é mais seguro do que um módulo do kernel, e não precisa de reinício.
+  - en: Rules with addresses are bad for Pods, because the addresses change.
+    pt: Regras com endereços são más para Pods, porque os endereços mudam.

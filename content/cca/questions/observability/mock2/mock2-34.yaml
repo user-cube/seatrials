@@ -1,0 +1,12 @@
+topic: hubble
+question: Where does the Hubble server run?
+correct: Inside the Cilium agent, on each node
+wrong:
+  - Inside each Pod, as one more container
+  - Outside the cluster, in a separate machine
+  - Inside the API server, as a plugin
+explanation:
+  en: It is close to the eBPF data, so the cost is low. By default, it knows only the traffic of its own node.
+  pt: Está perto dos dados do eBPF, por isso o custo é baixo. Por omissão, só conhece o tráfego do seu próprio nó.
+source: https://docs.cilium.io/en/stable/overview/component-overview/
+reviewedBy: []

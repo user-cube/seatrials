@@ -1,0 +1,12 @@
+topic: components
+question: The Cilium operator stops for a few minutes. What happens to the traffic between the existing Pods?
+correct: It continues, because the operator does not forward packets
+wrong:
+  - It stops, because each packet goes through the operator
+  - It continues, but without any of the network policies
+  - It stops only between Pods that are on different nodes
+explanation:
+  en: The agents and the eBPF programs on each node do the work. A long failure of the operator can delay new addresses, and so new Pods.
+  pt: Os agentes e os programas eBPF em cada nó fazem o trabalho. Uma falha longa do operator pode atrasar novos endereços, e assim novos Pods.
+source: https://docs.cilium.io/en/stable/overview/component-overview/
+reviewedBy: []

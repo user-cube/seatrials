@@ -1,0 +1,33 @@
+summary:
+  en: eBPF runs small safe programs in the kernel, when something happens. Cilium uses them for each packet.
+  pt: O eBPF corre pequenos programas seguros no kernel, quando algo acontece. O Cilium usa-os em cada pacote.
+concepts:
+  - term:
+      en: Hook
+      pt: Hook
+    text:
+      en: "The point where a program runs: XDP, tc or a socket."
+      pt: "O ponto onde um programa corre: XDP, tc ou um socket."
+  - term:
+      en: Verifier
+      pt: Verifier
+    text:
+      en: Refuses the programs that are not safe.
+      pt: Recusa os programas que não são seguros.
+  - term:
+      en: JIT
+      pt: JIT
+    text:
+      en: Turns the program into code of the processor.
+      pt: Transforma o programa em código do processador.
+  - term:
+      en: Maps
+      pt: Mapas
+    text:
+      en: Tables in the kernel, with identities, Services and connections.
+      pt: Tabelas no kernel, com identidades, Services e ligações.
+exam:
+  - en: XDP is the first hook, in the network driver.
+    pt: XDP é o primeiro hook, no driver de rede.
+  - en: The programs stay in the kernel when the agent restarts.
+    pt: Os programas ficam no kernel quando o agente reinicia.

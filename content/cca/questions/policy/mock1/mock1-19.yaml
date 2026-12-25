@@ -1,0 +1,16 @@
+topic: policy-rules
+question: Which field allows a Pod to connect only to api.example.com, outside the cluster?
+correct: toFQDNs
+wrong:
+  - toCIDR
+  - toServices
+  - toEndpoints
+explanation:
+  en: Cilium learns the addresses of the name from the DNS answers. For this, the policy must also have a rule that allows DNS and sends it through the DNS proxy.
+  pt: O Cilium aprende os endereços do nome a partir das respostas de DNS. Para isso, a política tem de ter também uma regra que permita DNS e o passe pelo DNS proxy.
+whyNot:
+  toCIDR:
+    en: It needs the addresses, which can change at any time for an external name.
+    pt: Precisa dos endereços, que podem mudar a qualquer momento num nome externo.
+source: https://docs.cilium.io/en/stable/security/policy/layer3/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: policy-rules
+question: Which part of a rule limits the traffic to TCP port 443?
+correct: toPorts
+wrong:
+  - toEntities
+  - endpointSelector
+  - toServices
+explanation:
+  en: It has a list of ports, each with a protocol. The layer 7 rules, such as http, are inside the same block.
+  pt: Tem uma lista de portas, cada uma com um protocolo. As regras de camada 7, como http, ficam dentro do mesmo bloco.
+source: https://docs.cilium.io/en/stable/security/policy/layer4/
+reviewedBy: []

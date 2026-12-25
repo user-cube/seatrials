@@ -1,0 +1,12 @@
+topic: hubble
+question: You want graphs of the dropped packets in Grafana for the last month. What do you use?
+correct: The metrics of Hubble, stored in Prometheus
+wrong:
+  - The command hubble observe, open all the time
+  - The page of the Hubble UI, with a longer range
+  - The log of the operator, copied to a file
+explanation:
+  en: Hubble keeps only the most recent flows in memory. For the history, turn on its metrics, and let Prometheus store them.
+  pt: O Hubble guarda só os flows mais recentes em memória. Para o histórico, liga as suas métricas, e deixa o Prometheus guardá-las.
+source: https://docs.cilium.io/en/stable/observability/metrics/
+reviewedBy: []

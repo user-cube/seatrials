@@ -1,0 +1,12 @@
+topic: ebpf-in-cilium
+question: When does an eBPF program run?
+correct: When an event happens at the hook where it is attached
+wrong:
+  - When the scheduler of Kubernetes starts a container for it
+  - When a user logs in to the node and starts it by hand
+  - When the kernel is compiled again with the program inside
+explanation:
+  en: A hook is a point in the kernel, such as a packet in an interface or a system call. Without events, the program uses no CPU.
+  pt: Um hook é um ponto no kernel, como um pacote numa interface ou uma system call. Sem eventos, o programa não usa CPU.
+source: https://ebpf.io/what-is-ebpf/
+reviewedBy: []

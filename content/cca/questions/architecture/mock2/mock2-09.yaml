@@ -1,0 +1,12 @@
+topic: ip-addresses
+question: Which option says for which addresses Cilium must not masquerade the traffic?
+correct: ipv4-native-routing-cidr
+wrong:
+  - cluster-pool-ipv4-mask-size
+  - tunnel-protocol
+  - enable-policy
+explanation:
+  en: The traffic to this range keeps the address of the Pod, because the network knows how to route it.
+  pt: O tráfego para este intervalo mantém o endereço do Pod, porque a rede sabe como o encaminhar.
+source: https://docs.cilium.io/en/stable/network/concepts/masquerading/
+reviewedBy: []

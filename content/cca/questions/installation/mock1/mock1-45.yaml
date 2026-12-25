@@ -1,0 +1,12 @@
+topic: configuration
+question: What must you check on the nodes before you install Cilium?
+correct: The version of the Linux kernel
+wrong:
+  - The version of the Java runtime
+  - The number of namespaces
+  - The language of the system
+explanation:
+  en: Cilium depends on the eBPF features of the kernel. Version 1.20 needs Linux 5.10 or later, or an equivalent such as 4.18 on RHEL 8.10.
+  pt: O Cilium depende das funcionalidades eBPF do kernel. A versão 1.20 precisa do Linux 5.10 ou posterior, ou equivalente, como o 4.18 no RHEL 8.10.
+source: https://docs.cilium.io/en/stable/operations/system_requirements/
+reviewedBy: []

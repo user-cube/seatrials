@@ -1,0 +1,12 @@
+topic: hubble
+question: Which of these questions can Hubble answer?
+correct: Which Pods tried to connect to the database, and were blocked
+wrong:
+  - Which lines of the code of the application use the most memory
+  - Which images in the registry have a known vulnerability
+  - Which user changed a Deployment in the API yesterday
+explanation:
+  en: It knows the source, the destination, the port and the verdict of each flow. The other questions need a profiler, a scanner and the audit log.
+  pt: Conhece a origem, o destino, a porta e o veredicto de cada flow. As outras perguntas precisam de um profiler, de um scanner e do audit log.
+source: https://docs.cilium.io/en/stable/observability/hubble/
+reviewedBy: []

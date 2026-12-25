@@ -9,8 +9,9 @@ export function shuffle<T>(list: readonly T[]): T[] {
   return a;
 }
 
-/** "core-concepts" -> "Core concepts" */
-export const topicName = (topic: string) => (topic[0].toUpperCase() + topic.slice(1).replaceAll('-', ' ')).replace(/\b(api|cis|cni|dns|ipam|llm|sbom|tls)\b/gi, x => x.toUpperCase());
+/** "core-concepts" -> "Core concepts", "ebpf-in-cilium" -> "eBPF in Cilium" */
+export const topicName = (topic: string) => (topic[0].toUpperCase() + topic.slice(1).replaceAll('-', ' ')).replace(/\b(api|cis|cni|dns|ip|ipam|llm|sbom|tls|ui)\b/gi, x => x.toUpperCase())
+  .replace(/\b(cilium|hubble|kubernetes)\b/g, x => x[0].toUpperCase() + x.slice(1)).replace(/\bebpf\b/i, 'eBPF');
 
 /** 84000 -> "1:24" */
 export function clock(ms: number) {

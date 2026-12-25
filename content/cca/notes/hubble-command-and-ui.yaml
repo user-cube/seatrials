@@ -1,0 +1,27 @@
+summary:
+  en: hubble observe lists the flows. The UI draws a map of the services.
+  pt: hubble observe lista os flows. A UI desenha um mapa dos serviços.
+concepts:
+  - term:
+      en: Filters
+      pt: Filtros
+    text:
+      en: --pod, --namespace, --protocol, --verdict and -f to follow.
+      pt: --pod, --namespace, --protocol, --verdict e -f para seguir.
+  - term:
+      en: Verdict
+      pt: Veredicto
+    text:
+      en: FORWARDED passed, and DROPPED was stopped.
+      pt: FORWARDED passou, e DROPPED foi parado.
+  - term:
+      en: Turn on
+      pt: Ligar
+    text:
+      en: cilium hubble enable --ui, and then cilium hubble ui.
+      pt: cilium hubble enable --ui, e depois cilium hubble ui.
+exam:
+  - en: "connection refused on port 4245: run cilium hubble port-forward, or use -P."
+    pt: "connection refused na porta 4245: corre cilium hubble port-forward, ou usa -P."
+  - en: Something does not connect? Start with --verdict DROPPED.
+    pt: Algo não liga? Começa por --verdict DROPPED.

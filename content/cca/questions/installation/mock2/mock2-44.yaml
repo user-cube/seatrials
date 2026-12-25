@@ -1,0 +1,12 @@
+topic: configuration
+question: Which Helm option turns on the encryption with WireGuard, together with encryption.enabled=true?
+correct: encryption.type=wireguard
+wrong:
+  - wireguard.install=true
+  - tunnelProtocol=wireguard
+  - hubble.encryption=wireguard
+explanation:
+  en: The same options work with cilium install and --set. The nodes need WireGuard in their kernel.
+  pt: As mesmas opções funcionam com cilium install e --set. Os nós precisam do WireGuard no kernel.
+source: https://docs.cilium.io/en/stable/security/network/encryption-wireguard/
+reviewedBy: []

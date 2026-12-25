@@ -1,0 +1,12 @@
+topic: ebpf-and-iptables
+question: Does Cilium never use iptables?
+correct: It can still use a few rules, which depend on the options
+wrong:
+  - It never does, because the two cannot be on one node
+  - It always does, one rule for each Pod and each Service
+  - It only does on the nodes that are in the control plane
+explanation:
+  en: For example, without eBPF masquerading the source address is changed with iptables. With kube-proxy, its own rules also stay.
+  pt: Por exemplo, sem o masquerading em eBPF, o endereço de origem é mudado com iptables. Com o kube-proxy, as regras dele também ficam.
+source: https://docs.cilium.io/en/stable/network/concepts/masquerading/
+reviewedBy: []

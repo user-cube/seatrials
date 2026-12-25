@@ -1,0 +1,12 @@
+topic: layer-7-visibility
+question: What is a risk of the layer 7 visibility?
+correct: Hubble can show private data, such as a token in an address
+wrong:
+  - Hubble can change the answers that the applications send
+  - Hubble can stop the traffic when its disk has no space
+  - Hubble can give the flows to all of the users of the internet
+explanation:
+  en: By default nothing is hidden. The redact options remove parts such as the query of the address, passwords and headers.
+  pt: Por omissão nada é escondido. As opções de redact removem partes como a query do endereço, passwords e headers.
+source: https://docs.cilium.io/en/stable/observability/visibility/
+reviewedBy: []

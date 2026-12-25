@@ -1,0 +1,56 @@
+sources:
+  - - Troubleshooting
+    - https://docs.cilium.io/en/stable/operations/troubleshooting/
+  - - Network policy
+    - https://docs.cilium.io/en/stable/security/policy/
+items:
+  - sign: Node NotReady, "cni plugin not initialized"
+    run: cilium status --wait
+    text:
+      en: The network plugin is missing, or its agent does not start on this node.
+      pt: Falta o plugin de rede, ou o seu agente não arranca neste nó.
+  - sign: Policy denied DROPPED
+    run: hubble observe --verdict DROPPED
+    text:
+      en: A policy blocks the flow. Check the egress of the source and the ingress of the destination.
+      pt: Uma política bloqueia o flow. Verifica o egress da origem e o ingress do destino.
+  - sign: HTTP 403, Access denied
+    run: hubble observe --protocol http
+    text:
+      en: A layer 7 rule does not allow this method or path.
+      pt: Uma regra de camada 7 não permite este método ou caminho.
+  - sign: Names do not resolve after a policy
+    run: hubble observe --port 53 --verdict DROPPED
+    text:
+      en: The Pod has an egress policy without a rule for DNS.
+      pt: O Pod tem uma política de egress sem uma regra para DNS.
+  - sign: Only traffic between nodes fails
+    run: kubectl -n kube-system exec ds/cilium -- cilium-health status
+    text:
+      en: "A firewall blocks the tunnel: UDP 8472 for VXLAN, or 6081 for Geneve."
+      pt: "Uma firewall bloqueia o túnel: UDP 8472 no VXLAN, ou 6081 no Geneve."
+  - sign: connection refused on port 4245
+    run: cilium hubble port-forward
+    text:
+      en: The hubble command cannot reach the Relay.
+      pt: O comando hubble não consegue chegar ao Relay.
+  - sign: A policy does not apply to an old Pod
+    run: kubectl get ciliumendpoints -A
+    text:
+      en: The Pod started before Cilium, so it is not in this list. Restart it.
+      pt: O Pod arrancou antes do Cilium, por isso não está nesta lista. Reinicia-o.
+  - sign: EXTERNAL-IP <pending>
+    run: kubectl get ciliumloadbalancerippools
+    text:
+      en: Nothing gives addresses to the Service. Create a pool.
+      pt: Nada dá endereços ao Service. Cria um pool.
+  - sign: A global Service uses only one cluster
+    run: cilium clustermesh status
+    text:
+      en: Check the connection, and that the name, the namespace and the annotation are equal in both.
+      pt: Verifica a ligação, e se o nome, o namespace e a annotation são iguais nos dois.
+  - sign: The option did not change
+    run: kubectl -n kube-system rollout restart ds/cilium
+    text:
+      en: The agents read the ConfigMap only when they start.
+      pt: Os agentes só leem o ConfigMap quando arrancam.
