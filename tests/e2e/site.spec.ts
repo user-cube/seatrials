@@ -564,14 +564,15 @@ test('an exam says which titles it counts for', async ({ page }) => {
 
 test('an exam that is not complete says how far it is', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('a.examcard', { hasText: 'KCSA' }).locator('.maturity')).toHaveText('Beta');
-  await expect(page.locator('a.examcard', { hasText: 'KCSA' }).locator('.inreview')).toHaveText('In review');
-  await expect(page.locator('a.examcard', { hasText: 'KCNA' }).locator('.inreview')).toHaveCount(0);
+  await expect(page.locator('a.examcard', { hasText: 'KCSA' }).locator('.maturity')).toHaveText('Alpha');
+  await expect(page.locator('a.examcard .inreview')).toHaveText(['In review']);
+  await expect(page.locator('a.examcard', { hasText: 'Certified Kubernetes Administrator' }).locator('.inreview')).toBeVisible();
   await expect(page.locator('a.examcard', { hasText: 'KCNA' }).locator('.maturity')).toHaveCount(0);
+  await expect(page.locator('#ready')).toContainText('Ready to use: KCNA. In review now: CKA.');
   await page.locator('a.examcard', { hasText: 'KCSA' }).click();
   await expect(page).toHaveURL(/\/kcsa$/);
   await expect(page.locator('#switch .maturity')).toBeVisible();
-  await expect(page.locator('#maturitynote')).toContainText('still in review');
+  await expect(page.locator('#maturitynote')).toContainText('several mistakes');
   await openPage(page, 'mocks');
   await page.locator('[data-go=mock2]').click();
   await expect(page.locator('#pos')).toHaveText('1 of 60');
@@ -634,7 +635,7 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await expect(page.locator('a.examcard[href$=cka]')).toContainText('2 tasks solved');
 });
 
-for (const [id, name, stage, topics, domains, pass] of [['ckad', 'CKAD', 'Beta', 23, 5, '66%'], ['cks', 'CKS', 'Beta', 26, 6, '67%'], ['ckne', 'CKNE', 'Beta', 22, 5, '67%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
+for (const [id, name, stage, topics, domains, pass] of [['ckad', 'CKAD', 'Alpha', 23, 5, '66%'], ['cks', 'CKS', 'Alpha', 26, 6, '67%'], ['ckne', 'CKNE', 'Alpha', 22, 5, '67%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
   await page.goto('/' + id);
   await expect(page.locator('#switch .maturity')).toHaveText(stage);
   await openPage(page, 'exam');

@@ -102,7 +102,7 @@ This works for multiple-choice exams, such as the KCNA and the KCSA. Hands-on ex
    - `study`: at least one official page for each topic.
    - `text/<language>.yaml`: everything written about the exam, one file for each language.
 3. Write the notes, the quick reference and the questions. Each mock needs the exact number in `perMock`, and all the questions must be new.
-4. Add the exam to `content/index.yaml` (if it is already there with `soon: true`, remove that line). While it is not complete, add `maturity: alpha` (nobody has reviewed it) or `maturity: beta` (good to use, but still growing): the site shows a label and a note. Add `review: true` for a second label, "In review", while somebody checks the content.
+4. Add the exam to `content/index.yaml` (if it is already there with `soon: true`, remove that line). While it is not complete, add `maturity: alpha` (at an early stage: it can contain several mistakes) or `maturity: beta` (good to use, but still growing): the site shows a label and a note. Add `review: true` for a second label, "In review", while somebody checks the content.
 5. Add `public/og-<exam>.png`, 1200 by 630 pixels: the picture of shared links.
 6. Run `npm run questions`. It tells you what is missing.
 

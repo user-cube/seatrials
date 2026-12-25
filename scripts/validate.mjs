@@ -17,8 +17,8 @@ for (const entry of index) {
   if (!(exam.price > 0)) fail('"price" must be the price in dollars of the exam alone');
   const mocks = Object.keys(exam.text.en.mocks).filter(m => m !== 'mix' && m !== 'all');
   if (exam.domains.reduce((n, d) => n + d.weight, 0) !== 100) fail('domain weights must add up to 100');
-  // A hands-on exam in alpha can start with only its topics. What it has is still checked.
-  const early = entry.lab && entry.maturity === 'alpha';
+  // A hands-on exam in alpha can start with only its topics, and get its tasks and its notes later. What it has is still checked.
+  const early = entry.lab && entry.maturity === 'alpha' && (!read(`exams/${entry.id}/lab.json`).tasks.length || !Object.keys(read(`exams/${entry.id}/notes.json`)).length);
   if (entry.lab) {
     // Hands-on exams: the tasks come from lab.json, which the seatrials tool exports. "practice" says which tasks go with each topic.
     const { tasks } = read(`exams/${entry.id}/lab.json`), names = exam.domains.map(d => d.name), topics = exam.domains.flatMap(d => d.topics);

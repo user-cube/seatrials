@@ -6,12 +6,15 @@
   import { lastNew } from '../lib/engine';
   import { loadProgress } from '../lib/storage';
   import { REQUIRED } from '../lib/titles';
+  import type { ExamEntry } from '../lib/types';
   import { pct } from '../lib/util';
 
   const cards = app.exams.map((exam, i) => {
     const { answers, tries, steps } = loadProgress(exam.id), list = Object.values(answers);
     return { exam, colour: colour(i), answered: list.length, right: pct(list.filter(Boolean).length, list.length), last: lastNew(tries), solved: Object.entries(steps).filter(([step, done]) => done && step !== 'last').length };
   });
+  const names = (fits: (exam: ExamEntry) => boolean | undefined) => app.exams.filter(exam => !exam.soon && fits(exam)).map(exam => exam.name).join(', ');
+  const ready = names(exam => !exam.maturity), reviewing = names(exam => exam.review);
   // One group for each title of the CNCF. The headings only show when there is more than one group.
   const groups = [
     { id: 'kubestronaut', title: 'Kubestronaut', cards: cards.filter(({ exam }) => REQUIRED.includes(exam.id)) },
@@ -23,6 +26,7 @@
     <a class="topath" href={app.address('kubestronaut')}><Helmet /> {app.t.kubeh}</a>
   </Banner>
   <div class="wrap page">
+    {#if ready && app.exams.some(exam => exam.maturity === 'alpha')}<p id="ready">{app.t.ready(ready, reviewing)}</p>{/if}
     {#each groups as { id, title, cards } (id)}
       <section>
         {#if groups.length > 1}<h2 class="group" class:gold={id === 'golden'}><Helmet /> {title}</h2>{/if}
