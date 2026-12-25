@@ -4,7 +4,7 @@
   import { isSitePage } from '../lib/plan';
   import type { Lang, Page } from '../lib/types';
 
-  type Link = [Page, 'nexams' | 'nkube' | 'nnews' | 'nabout' | 'nhome' | 'nmocks' | 'ntopics' | 'ntasks' | 'nnotes' | 'nreference' | 'nexam', string];
+  type Link = [Page, 'nexams' | 'nkube' | 'nlabs' | 'nnews' | 'nabout' | 'nhome' | 'nmocks' | 'ntopics' | 'ntasks' | 'nnotes' | 'nreference' | 'nexam', string];
   const langs = Object.keys(TEXT) as Lang[];
   const keys = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
   // On phones the menu is a bar at the bottom: the first links, then "More" with the rest, the language and the theme.
@@ -21,6 +21,7 @@
   const site: Link[] = [
     ['exams', 'nexams', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
     ['kubestronaut', 'nkube', 'M12 3a8.5 8.5 0 0 0-5.5 15v3h11v-3A8.5 8.5 0 0 0 12 3ZM8.5 11.5a3.5 3.5 0 0 1 7 0 3.5 3.5 0 0 1-7 0Z'],
+    ['labs', 'nlabs', 'M3 4h18v7H3zM3 13h18v7H3zM7 7.5h.01M7 16.5h.01'],
     ['news', 'nnews', 'M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4'],
     ['about', 'nabout', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.5h.01'],
   ];

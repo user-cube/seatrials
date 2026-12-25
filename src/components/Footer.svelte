@@ -4,7 +4,7 @@
   import { app } from '../lib/app.svelte';
   import { SITE_PAGES } from '../lib/plan';
 
-  const names = { exams: 'nexams', kubestronaut: 'nkube', news: 'nnews', about: 'nabout' } as const;
+  const names = { exams: 'nexams', kubestronaut: 'nkube', labs: 'nlabs', news: 'nnews', about: 'nabout' } as const;
 </script>
 
 <footer id="foot"><div class="wrap">
