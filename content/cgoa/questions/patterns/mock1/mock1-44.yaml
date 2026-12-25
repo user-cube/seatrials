@@ -1,0 +1,12 @@
+topic: progressive-delivery
+question: What is a canary release?
+correct: A small part of the traffic goes to the new version first
+wrong:
+  - All of the traffic goes to the new version at the same time
+  - The new version runs only on the computers of the developers
+  - The old version is stopped, and then the new version starts
+explanation:
+  en: If the numbers are good, the part grows until it is 100%. If they are not, only a few users saw the problem.
+  pt: Se os números forem bons, a parte cresce até 100%. Se não forem, só alguns utilizadores viram o problema.
+source: https://glossary.cncf.io/canary-deployment/
+reviewedBy: []

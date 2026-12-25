@@ -1,0 +1,12 @@
+topic: manifests-and-packaging
+question: What is the main difference between Helm and Kustomize?
+correct: Helm fills templates with values, and Kustomize changes plain YAML
+wrong:
+  - Helm is only for the cloud, and Kustomize is only for local clusters
+  - Helm stores the desired state, and Kustomize reads the actual state
+  - Helm works with containers, and Kustomize works with virtual machines
+explanation:
+  en: "A chart is also a package with a version, which is good to share. Kustomize has no templates: it puts changes over a base."
+  pt: "Um chart é também um pacote com versão, o que é bom para partilhar. O Kustomize não tem templates: põe mudanças sobre uma base."
+source: https://helm.sh/docs/topics/charts/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: other-tools
+question: What does a repository have, when the team uses the External Secrets Operator?
+correct: A reference to the secret, and not its value
+wrong:
+  - The value of the secret, in the base64 format
+  - The private key, which opens all of the secrets
+  - The password of the person who made the secret
+explanation:
+  en: The controller reads the value from a manager, such as Vault, and creates the Secret in the cluster.
+  pt: O controller lê o valor de um gestor, como o Vault, e cria o Secret no cluster.
+source: https://external-secrets.io/latest/
+reviewedBy: []

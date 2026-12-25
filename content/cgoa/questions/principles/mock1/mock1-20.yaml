@@ -1,0 +1,12 @@
+topic: versioned-and-immutable
+question: A manifest uses the image tag latest. Why is this a problem for GitOps?
+correct: The same commit can run different code on another day
+wrong:
+  - The tag latest is always slower to download than others
+  - The registry does not accept the tag latest in clusters
+  - The agent cannot read a manifest that has a tag in it
+explanation:
+  en: The content behind the tag changes, and the repository does not show it. Use a fixed version, or better, a digest.
+  pt: O conteúdo por trás da tag muda, e o repositório não o mostra. Usa uma versão fixa ou, melhor, um digest.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/
+reviewedBy: []

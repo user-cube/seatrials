@@ -1,0 +1,12 @@
+topic: devops-and-devsecops
+question: How is GitOps related to DevOps?
+correct: It is a way to put some ideas of DevOps into practice
+wrong:
+  - It is a replacement for DevOps, which is not used now
+  - It is the part of DevOps that belongs to the managers
+  - It is a tool that a company must buy before DevOps
+explanation:
+  en: DevOps is a culture and a way of working. GitOps gives concrete principles for operating the systems.
+  pt: DevOps é uma cultura e uma forma de trabalhar. O GitOps dá princípios concretos para operar os sistemas.
+source: https://glossary.cncf.io/devops/
+reviewedBy: []

@@ -1,0 +1,38 @@
+sources:
+  - - GitOps principles
+    - https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+  - - OpenGitOps glossary
+    - https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+  - - "Argo CD: Automated sync"
+    - https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  - - "Kubernetes: Deployments"
+    - https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+items:
+  - value: "4"
+    text:
+      en: "principles: declarative, versioned and immutable, pulled automatically, continuously reconciled"
+      pt: "princípios: declarativo, com versões e imutável, pull automático, reconciliado continuamente"
+  - value: 1.0.0
+    text:
+      en: the version of the OpenGitOps principles
+      pt: a versão dos princípios do OpenGitOps
+  - value: "3"
+    text:
+      en: "things that a state store needs: immutable versions, access control and audit"
+      pt: "coisas de que um state store precisa: versões imutáveis, controlo de acesso e auditoria"
+  - value: 3 min
+    text:
+      en: the longest wait of Argo CD for a new commit, by default
+      pt: a maior espera do Argo CD por um commit novo, por omissão
+  - value: 5 s
+    text:
+      en: the wait of Argo CD before it corrects drift, with selfHeal
+      pt: a espera do Argo CD antes de corrigir o drift, com selfHeal
+  - value: "2"
+    text:
+      en: environments that run together in blue-green
+      pt: ambientes que correm juntos em blue-green
+  - value: 25%
+    text:
+      en: maxSurge and maxUnavailable of a Deployment by default
+      pt: maxSurge e maxUnavailable de um Deployment por omissão

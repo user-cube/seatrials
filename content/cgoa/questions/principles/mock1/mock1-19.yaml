@@ -1,0 +1,12 @@
+topic: versioned-and-immutable
+question: What is a benefit of the complete history during an incident?
+correct: You see what changed before the problem started
+wrong:
+  - You see the requests of each user in real time
+  - You see which node has the most free memory
+  - You see the source code of the libraries in use
+explanation:
+  en: Each change has an author, a time and a reason. You also know which version worked, and can return to it.
+  pt: Cada mudança tem um autor, uma hora e uma razão. Sabes também que versão funcionava, e podes voltar a ela.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

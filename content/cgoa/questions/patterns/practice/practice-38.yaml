@@ -1,0 +1,12 @@
+topic: pull-and-event-driven
+question: Can events also come from the cluster, and not only from Git?
+correct: Yes, a controller can react as soon as an object changes
+wrong:
+  - Yes, but each event must be written in Git by a person
+  - No, the API of Kubernetes never tells anybody about changes
+  - No, only the CI system can receive events from a cluster
+explanation:
+  en: Argo CD watches the objects that it manages, so it sees most of the drift in seconds. Events and intervals work together.
+  pt: O Argo CD observa os objetos que gere, por isso vê a maior parte do drift em segundos. Eventos e intervalos trabalham juntos.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: infrastructure-as-code
+question: What does infrastructure as code describe in files?
+correct: Networks, machines and databases
+wrong:
+  - Meetings, tasks and deadlines
+  - Buttons, colors and text of a page
+  - Users, comments and photos of an app
+explanation:
+  en: The infrastructure can then be created again in the same way, and each change can be reviewed.
+  pt: A infraestrutura pode então ser criada outra vez da mesma forma, e cada mudança pode ser revista.
+source: https://glossary.cncf.io/infrastructure-as-code/
+reviewedBy: []

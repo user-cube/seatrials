@@ -1,0 +1,12 @@
+topic: versioned-and-immutable
+question: What does "immutable" mean for a version of the desired state?
+correct: It never changes after it is stored
+wrong:
+  - It can be changed only by the owner
+  - It is deleted when a new one arrives
+  - It cannot be read without a password
+explanation:
+  en: To correct a mistake, you store a new version. The same version always means the same content.
+  pt: Para corrigir um erro, guardas uma versão nova. A mesma versão significa sempre o mesmo conteúdo.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

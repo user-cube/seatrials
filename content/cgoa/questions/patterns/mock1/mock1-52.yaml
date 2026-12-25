@@ -1,0 +1,12 @@
+topic: architecture-patterns
+question: What is a good way to keep the differences between staging and production in Git?
+correct: A common base, and a folder of changes for each environment
+wrong:
+  - One long branch for each environment, which is never merged
+  - One file with both, and a comment that says which is in use
+  - A copy of the whole repository for each new version
+explanation:
+  en: You see all the environments in the same commit, and a promotion is a small change in a folder. Kustomize overlays work like this.
+  pt: Vês todos os ambientes no mesmo commit, e uma promoção é uma pequena mudança numa pasta. Os overlays do Kustomize funcionam assim.
+source: https://fluxcd.io/flux/guides/repository-structure/
+reviewedBy: []

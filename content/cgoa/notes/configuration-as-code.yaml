@@ -1,0 +1,27 @@
+summary:
+  en: Settings live in files with versions, and people review them like code.
+  pt: As definições vivem em ficheiros com versões, e as pessoas reveem-nas como código.
+concepts:
+  - term:
+      en: Separate repository
+      pt: Repositório separado
+    text:
+      en: "Configuration apart from the code: no new build, cleaner history, other permissions."
+      pt: "Configuração separada do código: sem novo build, histórico mais limpo, outras permissões."
+  - term:
+      en: Policy as code
+      pt: Policy as code
+    text:
+      en: Rules in files that a program checks.
+      pt: Regras em ficheiros que um programa verifica.
+  - term:
+      en: Secrets
+      pt: Segredos
+    text:
+      en: Encrypted, or only a reference to a secret manager.
+      pt: Encriptados, ou só uma referência a um gestor de segredos.
+exam:
+  - en: base64 is not encryption.
+    pt: base64 não é encriptação.
+  - en: It covers principles 1 and 2. GitOps adds the agent.
+    pt: Cobre os princípios 1 e 2. O GitOps acrescenta o agente.

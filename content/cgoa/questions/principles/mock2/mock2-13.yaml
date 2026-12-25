@@ -1,0 +1,12 @@
+topic: declarative
+question: What is the first GitOps principle about?
+correct: How the desired state is expressed
+wrong:
+  - Where the source code is compiled
+  - Who has permission to make a release
+  - When the agents are allowed to run
+explanation:
+  en: It must be expressed in a declarative way. The other three are about storing it, pulling it and applying it.
+  pt: Tem de ser expresso de forma declarativa. Os outros três são sobre guardá-lo, ir buscá-lo e aplicá-lo.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

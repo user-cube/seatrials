@@ -1,0 +1,12 @@
+topic: architecture-patterns
+question: What is the pattern "app of apps" in Argo CD?
+correct: One Application whose manifests are other Applications
+wrong:
+  - One Application that has all the microservices in one Pod
+  - One Application that copies itself to a second cluster
+  - One Application that starts when another one has failed
+explanation:
+  en: You create one object by hand, and it creates the rest from Git. It is useful to prepare a new cluster.
+  pt: Crias um objeto à mão, e ele cria o resto a partir do Git. É útil para preparar um cluster novo.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/cluster-bootstrapping/
+reviewedBy: []

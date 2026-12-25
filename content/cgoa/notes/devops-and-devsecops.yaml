@@ -1,0 +1,27 @@
+summary:
+  en: DevOps is a way of working. GitOps is one way to put it into practice.
+  pt: DevOps é uma forma de trabalhar. O GitOps é uma maneira de a pôr em prática.
+concepts:
+  - term:
+      en: DevOps
+      pt: DevOps
+    text:
+      en: One team owns the process, from the code to production.
+      pt: Uma equipa é dona do processo, do código à produção.
+  - term:
+      en: DevSecOps
+      pt: DevSecOps
+    text:
+      en: Security in each step, and not at the end.
+      pt: Segurança em cada passo, e não no fim.
+  - term:
+      en: Shift left
+      pt: Shift left
+    text:
+      en: Do the checks earlier, when a problem is cheaper to correct.
+      pt: Fazer as verificações mais cedo, quando um problema é mais barato de corrigir.
+exam:
+  - en: The pull request is the place for reviews and scans.
+    pt: O pull request é o sítio para revisões e scans.
+  - en: For an audit, the history shows who changed what and who approved it.
+    pt: Para uma auditoria, o histórico mostra quem mudou o quê e quem aprovou.

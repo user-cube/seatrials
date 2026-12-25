@@ -1,0 +1,12 @@
+topic: pulled-automatically
+question: An agent has access to the source only during the deployment. Which part of GitOps fails?
+correct: It cannot find drift between two deployments
+wrong:
+  - It cannot use the YAML format in its manifests
+  - It cannot have more than one version in the store
+  - It cannot send the logs of the application to a disk
+explanation:
+  en: The glossary asks for access at any time. This is the reason to pull, and not only a detail of the network.
+  pt: O glossário pede acesso a qualquer momento. Esta é a razão do pull, e não só um detalhe da rede.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

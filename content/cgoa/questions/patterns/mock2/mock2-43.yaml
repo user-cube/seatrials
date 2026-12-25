@@ -1,0 +1,12 @@
+topic: deployment-and-release
+question: What is a disadvantage of blue-green?
+correct: It needs the resources of two environments
+wrong:
+  - It needs several minutes to go back
+  - It needs a stop of the service
+  - It needs a service mesh in the cluster
+explanation:
+  en: In exchange, the change and the way back are fast. A canary needs fewer extra resources, but takes more time.
+  pt: Em troca, a mudança e o regresso são rápidos. Um canary precisa de menos recursos extra, mas demora mais.
+source: https://glossary.cncf.io/blue-green-deployment/
+reviewedBy: []

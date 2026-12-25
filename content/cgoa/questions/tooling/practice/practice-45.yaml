@@ -1,0 +1,12 @@
+topic: reconciliation-engines
+question: Which component of Argo CD compares the live state with the target state?
+correct: The application controller
+wrong:
+  - The repository server
+  - The API server
+  - The Dex server
+explanation:
+  en: The repository server creates the manifests from Git, and the API server is for the web page and the command line.
+  pt: O repository server cria os manifestos a partir do Git, e o API server serve a página web e a linha de comandos.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+reviewedBy: []

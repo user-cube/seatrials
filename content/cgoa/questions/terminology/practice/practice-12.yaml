@@ -1,0 +1,12 @@
+topic: rollback
+question: What is "roll forward"?
+correct: Correct the problem with a newer version
+wrong:
+  - Return to the version before the problem
+  - Skip the tests, to release much faster
+  - Move the traffic to another data center
+explanation:
+  en: It is useful when going back is not possible, for example after a change to the data. In GitOps, it is one more commit.
+  pt: É útil quando não é possível voltar atrás, por exemplo depois de uma mudança nos dados. No GitOps, é mais um commit.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

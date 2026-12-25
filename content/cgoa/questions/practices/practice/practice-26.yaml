@@ -1,0 +1,12 @@
+topic: configuration-as-code
+question: Is configuration as code the same as GitOps?
+correct: No, GitOps also needs agents that pull and reconcile
+wrong:
+  - No, GitOps does not let you store the configuration
+  - Yes, the two names mean exactly the same practice
+  - Yes, but only if the files are in the JSON format
+explanation:
+  en: It covers the first two principles. The other two are about what happens after the files are stored.
+  pt: Cobre os dois primeiros princípios. Os outros dois são sobre o que acontece depois de os ficheiros estarem guardados.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

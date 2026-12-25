@@ -1,0 +1,12 @@
+topic: pulled-automatically
+question: You add ten new clusters that pull the same repository. What changes in the CI pipeline?
+correct: Nothing, each cluster has its own agent
+wrong:
+  - It needs the credentials of the ten clusters
+  - It needs ten more steps, one for each cluster
+  - It must run ten times after each new commit
+explanation:
+  en: The pipeline ends at the repository. This is why pull works well with many clusters, also at the edge.
+  pt: O pipeline acaba no repositório. É por isso que o pull funciona bem com muitos clusters, também no edge.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

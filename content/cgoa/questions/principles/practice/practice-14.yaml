@@ -1,0 +1,12 @@
+topic: declarative
+question: A Helm template has a function that creates a random password at each rendering. Why is it bad for GitOps?
+correct: The desired state is different every time it is calculated
+wrong:
+  - The password is too long to be stored in a Git repository
+  - The function works only in the clusters of a cloud provider
+  - The template cannot have any other values in the same file
+explanation:
+  en: The agent sees a difference that never ends, and the same commit does not give the same result. Create the password outside, once.
+  pt: O agente vê uma diferença que nunca acaba, e o mesmo commit não dá o mesmo resultado. Cria a password fora, uma só vez.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/helm/
+reviewedBy: []

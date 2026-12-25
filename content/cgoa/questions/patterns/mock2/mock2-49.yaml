@@ -1,0 +1,12 @@
+topic: pull-and-event-driven
+question: With a webhook, from where does the agent get the new manifests?
+correct: From the source, as in a normal check
+wrong:
+  - From the body of the event itself
+  - From the memory of the Git server
+  - From the CI system that sent the event
+explanation:
+  en: The event only says that something changed. So a false event cannot bring a false configuration.
+  pt: O evento só diz que algo mudou. Assim, um evento falso não consegue trazer uma configuração falsa.
+source: https://fluxcd.io/flux/guides/webhook-receivers/
+reviewedBy: []

@@ -1,0 +1,48 @@
+sources:
+  - - "Argo CD: Core concepts"
+    - https://argo-cd.readthedocs.io/en/stable/core_concepts/
+  - - "Argo CD: Automated sync"
+    - https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  - - "Flux: FAQ"
+    - https://fluxcd.io/flux/faq/
+items:
+  - sign: OutOfSync
+    run: argocd app diff <app>
+    text:
+      en: The cluster is different from Git. See what changed, and who should be right.
+      pt: O cluster está diferente do Git. Vê o que mudou, e quem deve ter razão.
+  - sign: Synced, Degraded
+    run: kubectl get pods
+    text:
+      en: The state was applied, but the application fails. Look at the Pods, and then correct it in Git.
+      pt: O estado foi aplicado, mas a aplicação falha. Vê os Pods, e depois corrige em Git.
+  - sign: A manual fix disappears
+    run: flux suspend kustomization <name>
+    text:
+      en: The agent put back the state of Git. Pause it first, and write the fix in Git.
+      pt: O agente repôs o estado do Git. Pausa-o primeiro, e escreve a correção em Git.
+  - sign: The new commit is not in the cluster
+    run: argocd app get <app> --refresh
+    text:
+      en: Wait for the interval, or look at the webhook and at the revision that the application follows.
+      pt: Espera pelo intervalo, ou vê o webhook e a revisão que a aplicação segue.
+  - sign: CI is green, but nothing changes
+    run: git log -p -- <folder>
+    text:
+      en: Did CI write the new version in Git? If the tag is always the same, the agent sees no difference.
+      pt: O CI escreveu a versão nova em Git? Se a tag for sempre a mesma, o agente não vê diferença.
+  - sign: Deleted in Git, still in the cluster
+    run: argocd app sync <app> --prune
+    text:
+      en: Pruning is off. Delete it now, or turn on prune.
+      pt: O prune está desligado. Apaga agora, ou liga o prune.
+  - sign: OutOfSync again after each sync
+    run: argocd app diff <app>
+    text:
+      en: Something else writes the same field, such as an autoscaler. Take the field out of Git, or ignore it.
+      pt: Outra coisa escreve o mesmo campo, como um autoscaler. Tira o campo do Git, ou ignora-o.
+  - sign: The old version comes back after a rollback
+    run: git revert <commit>
+    text:
+      en: The rollback was only in the cluster. Do it in Git.
+      pt: O rollback foi só no cluster. Fá-lo em Git.

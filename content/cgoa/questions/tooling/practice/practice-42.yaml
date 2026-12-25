@@ -1,0 +1,12 @@
+topic: manifests-and-packaging
+question: What is an advantage of storing the final, rendered manifests in Git?
+correct: A review shows exactly what will change in the cluster
+wrong:
+  - A review is not needed, because the files are never read
+  - The repository is much smaller, because it has fewer files
+  - The manifests can have secrets, because nobody writes them
+explanation:
+  en: With templates, a small change of a value can change many objects. The price is one more step, which creates the files.
+  pt: Com templates, uma pequena mudança num value pode mudar muitos objetos. O preço é mais um passo, que cria os ficheiros.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/source-hydrator/
+reviewedBy: []

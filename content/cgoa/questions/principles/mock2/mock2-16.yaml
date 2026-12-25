@@ -1,0 +1,12 @@
+topic: declarative
+question: An autoscaler changes the replicas of a Deployment that is managed by GitOps. What do you write in Git?
+correct: No replicas, and the limits of the autoscaler
+wrong:
+  - The highest number of replicas of the last month
+  - A new number of replicas, after each change
+  - A script that turns off the autoscaler at night
+explanation:
+  en: If the number is in Git, the agent and the autoscaler fight. The desired state can leave a field to another controller.
+  pt: Se o número estiver em Git, o agente e o autoscaler lutam. O estado desejado pode deixar um campo para outro controller.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/
+reviewedBy: []

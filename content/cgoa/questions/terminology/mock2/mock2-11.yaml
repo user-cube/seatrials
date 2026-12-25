@@ -1,0 +1,12 @@
+topic: rollback
+question: Why is a rollback simple when the desired state has versions?
+correct: The previous version is complete, and still there
+wrong:
+  - The previous version always runs next to the new one
+  - The agent keeps a copy of the disks of every version
+  - The users decide by vote which version they prefer
+explanation:
+  en: You choose the earlier version, and the agent does the rest. No person has to remember how it was.
+  pt: Escolhes a versão anterior, e o agente faz o resto. Ninguém tem de se lembrar de como era.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

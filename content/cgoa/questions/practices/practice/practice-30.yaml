@@ -1,0 +1,12 @@
+topic: devops-and-devsecops
+question: How do you make sure that only images signed by your CI run in the cluster?
+correct: With a policy that checks the signature when a Pod is created
+wrong:
+  - With a comment in the manifest that says that it was signed
+  - With a longer name for the image, which has the word signed
+  - With a reconciler that is updated to its newest version each day
+explanation:
+  en: An admission policy, for example of Kyverno, refuses the others. It works also for objects that do not come from Git.
+  pt: Uma política de admissão, por exemplo do Kyverno, recusa as outras. Funciona também para objetos que não vêm do Git.
+source: https://kyverno.io/docs/introduction/
+reviewedBy: []

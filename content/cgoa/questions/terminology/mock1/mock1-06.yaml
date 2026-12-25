@@ -1,0 +1,12 @@
+topic: managed-software-system
+question: Can GitOps manage something that is not a Kubernetes cluster?
+correct: Yes, if it can be described and reconciled by an agent
+wrong:
+  - No, because the principles need the Kubernetes API
+  - No, because Git can store only YAML files for Kubernetes
+  - Yes, but only if it is a virtual machine in a public cloud
+explanation:
+  en: The principles speak about software systems, and never about Kubernetes. Many tools use Kubernetes because its controllers already work like this.
+  pt: Os princípios falam de sistemas de software, e nunca de Kubernetes. Muitas ferramentas usam Kubernetes porque os seus controllers já funcionam assim.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

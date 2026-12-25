@@ -1,0 +1,114 @@
+intro: Exames de treino e perguntas por tema sobre GitOps e as suas ferramentas. Primeiro estuda, depois testa-te aqui.
+mockp: 60 perguntas em 90 minutos, totalmente em inglês, como no exame real. Podes guardar e continuar depois.
+topicp: O currículo em 22 temas, com resposta imediata. Cada bloco é uma pergunta e fica preenchido quando a acertas.
+mocks:
+  mock1:
+    - "Mock 1: diagnóstico"
+    - Para veres em que ponto estás, depois de estudares
+  mock2:
+    - "Mock 2: ensaio geral"
+    - Outras 60 novas. Guarda-o para os últimos dias
+  mix:
+    - "Mock final: misto"
+    - 60 com os mesmos pesos, a começar pelas que erraste
+  all:
+    - "Boss final: todas as perguntas"
+    - Todas as perguntas do site, mocks e treino, sem relógio. Guarda e continua quando quiseres
+conf:
+  - - Estado desejado / estado real
+    - O que tem de existir, no store / o que existe agora, no sistema.
+  - - Drift / reconciliação
+    - O sistema afasta-se / o agente trá-lo de volta.
+  - - Declarativo / imperativo
+    - O estado / os passos.
+  - - Pull / push
+    - O agente lê a origem a qualquer momento / outro sistema envia a mudança.
+  - - Pipeline / reconciler
+    - Corre uma vez, depois de um evento / nunca para de comparar.
+  - - Contínuo / instantâneo
+    - Continua a acontecer / acontece logo. O GitOps pede o primeiro.
+  - - Continuous delivery / deployment
+    - Uma pessoa pode escolher o momento / tudo é automático.
+  - - Deployment / release
+    - A versão está instalada / os utilizadores têm-na.
+  - - Blue-green / canary
+    - O tráfego todo de uma vez / pouco a pouco.
+  - - Canary / teste A/B
+    - A versão nova funciona? / Qual preferem os utilizadores?
+  - - git revert / git reset
+    - Acrescenta um commit / remove commits.
+  - - Sync / saúde
+    - Está igual ao Git? / Funciona?
+  - - selfHeal / prune
+    - Corrige mudanças manuais / apaga o que já não está em Git.
+  - - Helm / Kustomize
+    - Templates com values / mudanças sobre YAML simples.
+  - - Sealed Secrets / External Secrets
+    - O Git tem o valor encriptado / o Git só tem uma referência.
+labs:
+  - Volta atrás da forma GitOps. O histórico guarda o erro e a correção.
+  - Instala o Argo CD num cluster novo.
+  - Dá um repositório ao Argo CD. Ele cria os objetos, e ninguém corre kubectl apply para eles.
+  - "Cria drift, com outra imagem. O estado é OutOfSync, mas ninguém o corrige: o automated sync sozinho espera por um commit."
+  - Liga o selfHeal. O drift desaparece.
+  - Apaga um Service à mão. O Argo CD volta a criá-lo.
+  - Limpa tudo.
+facts:
+  - - "60"
+    - perguntas de escolha múltipla
+  - - 90 min
+    - online, com vigilante remoto
+  - - 75%
+    - para passar, ou 45 certas
+  - - 250 USD
+    - só o exame, com duas tentativas
+  - - 12 meses
+    - para marcar e fazer
+  - - 2 anos
+    - de validade
+rules:
+  - - Identificação
+    - - Documento original, físico, dentro da validade e emitido pelo Estado, como passaporte, cartão de identificação nacional ou carta de condução.
+      - Tem de mostrar nome, fotografia e assinatura. Documentos biométricos sem assinatura são aceites.
+      - Fotocópias, versões digitais e documentos provisórios não são aceites.
+      - O primeiro e o último nome têm de ser exatamente iguais aos da conta Linux Foundation. Não os podes mudar depois de começar o check-in.
+  - - Computador
+    - - Usa um computador pessoal. Os de trabalho são desaconselhados e as máquinas virtuais não são permitidas.
+      - Um só monitor ativo, microfone a funcionar e uma webcam que possas mover.
+      - Faz o teste de sistema da PSI alguns dias antes e reinicia o computador antes do exame.
+      - Fecha tudo o resto. Desliga a firewall e a análise do antivírus se puderes, e volta a ligá-las no fim.
+  - - Sala e secretária
+    - - Sala sossegada, privada e bem iluminada, com a porta fechada e mais ninguém lá dentro.
+      - Nada em cima nem por baixo da secretária, e sem papéis nas paredes.
+      - Sem janela ou luz forte atrás de ti.
+  - - Check-in
+    - - O botão "Take Exam" abre 30 minutos antes da hora marcada.
+      - Fotografas o documento, tiras uma selfie e mostras a sala com a webcam.
+      - Começa no máximo 30 minutos depois da hora marcada. A partir daí perdes a tentativa, sem reembolso.
+      - Só podes cancelar ou remarcar até 24 horas antes.
+  - - Durante o exame
+    - - Sem notas, sites, telemóvel, smartwatch ou segundo dispositivo.
+      - Não leias as perguntas em voz alta nem saias do alcance da webcam sem autorização.
+      - Sem comida nem pastilhas. Podes beber líquidos transparentes em garrafa ou copo transparente, sem rótulo.
+  - - Depois
+    - - O resultado chega por email em 24 horas.
+      - Nunca partilhes perguntas do exame, nem de memória. Podes perder as certificações.
+      - Para renovar, volta a passar no CGOA antes de expirar.
+links:
+  - - Página do exame CGOA
+    - https://training.linuxfoundation.org/certification/certified-gitops-associate-cgoa/
+  - - Currículo (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Manual do candidato
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - Instruções para exames de escolha múltipla
+    - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
+  - - Teste de sistema da PSI
+    - https://syscheck.bridge.psiexams.com/
+checked: Verificado nas páginas oficiais a 25 de dezembro de 2026. As regras e os preços mudam, por isso confirma lá antes do exame.
+courses:
+  - - OpenGitOps
+    - https://opengitops.dev/
+    - Os princípios e o glossário. São curtos, e a base de metade deste exame.
+refhint: argocd, OutOfSync, prune…
+noteshint: Drift, pull, canary…

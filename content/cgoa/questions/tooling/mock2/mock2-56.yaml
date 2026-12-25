@@ -1,0 +1,12 @@
+topic: state-store-systems
+question: Which of these does not work as a state store?
+correct: A shared folder where files are replaced
+wrong:
+  - A Git repository with a protected branch
+  - An OCI registry with immutable artifacts
+  - A bucket with versions and access control
+explanation:
+  en: It has no history, and old versions are lost. The other three can keep immutable versions and control who writes.
+  pt: Não tem histórico, e as versões antigas perdem-se. Os outros três podem guardar versões imutáveis e controlar quem escreve.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

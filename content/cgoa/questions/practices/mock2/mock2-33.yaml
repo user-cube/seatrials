@@ -1,0 +1,12 @@
+topic: infrastructure-as-code
+question: Which tool lets a Kubernetes cluster manage cloud resources, such as a database, with manifests?
+correct: Crossplane
+wrong:
+  - Prometheus
+  - Harbor
+  - Falco
+explanation:
+  en: Its controllers reconcile the external resources, so a GitOps tool can manage them like any other manifest.
+  pt: Os seus controllers reconciliam os recursos externos, por isso uma ferramenta de GitOps pode geri-los como qualquer outro manifesto.
+source: https://docs.crossplane.io/latest/whats-crossplane/
+reviewedBy: []

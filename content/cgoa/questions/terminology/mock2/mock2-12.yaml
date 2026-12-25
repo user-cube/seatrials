@@ -1,0 +1,12 @@
+topic: rollback
+question: You undo a release only with a command in the cluster, and the repository keeps the new version. What happens with automatic sync?
+correct: The agent installs the new version again
+wrong:
+  - The agent writes the old version in the repository
+  - The agent keeps both versions, one in each node
+  - The agent accepts it, because a person did it
+explanation:
+  en: The repository still asks for the new version. This is why Argo CD does not allow a rollback of an application with automated sync.
+  pt: O repositório continua a pedir a versão nova. É por isso que o Argo CD não permite o rollback de uma aplicação com automated sync.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: continuously-reconciled
+question: Somebody deletes a Service by hand, and nobody makes a commit. What should happen?
+correct: The agent sees the difference, and creates it again
+wrong:
+  - The agent waits for the next commit to look at it
+  - The agent deletes the Service from the repository
+  - The agent stops, until a person confirms the change
+explanation:
+  en: Reconciliation starts with any divergence, also when it does not come from a new version of the desired state.
+  pt: A reconciliação começa com qualquer divergência, também quando não vem de uma versão nova do estado desejado.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

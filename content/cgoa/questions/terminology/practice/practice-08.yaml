@@ -1,0 +1,12 @@
+topic: state-store
+question: What does "single source of truth" mean in GitOps?
+correct: If the store and the system are different, the store is right
+wrong:
+  - If the store and the system are different, the system is right
+  - If two people do not agree, the older one of them is right
+  - If two agents do not agree, the faster one of them is right
+explanation:
+  en: To change the system, you change the store. If a manual change is good, write it in the store too.
+  pt: Para mudar o sistema, mudas o store. Se uma mudança manual for boa, escreve-a também no store.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

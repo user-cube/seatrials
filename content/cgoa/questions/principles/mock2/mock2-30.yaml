@@ -1,0 +1,12 @@
+topic: continuously-reconciled
+question: You remove a manifest from Git, but its object stays in the cluster. What is probably missing?
+correct: The option to prune, which deletes old objects
+wrong:
+  - The option to scale, which adds more replicas
+  - The permission to read the Git repository
+  - The webhook that sends the event to the agent
+explanation:
+  en: In Argo CD, pruning is off by default in automated sync, for safety. In Flux, spec.prune decides it.
+  pt: No Argo CD, o prune está desligado por omissão no automated sync, por segurança. No Flux, é o spec.prune que decide.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+reviewedBy: []

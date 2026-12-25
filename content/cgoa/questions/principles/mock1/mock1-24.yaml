@@ -1,0 +1,12 @@
+topic: pulled-automatically
+question: What is a security benefit of an agent that pulls from inside the cluster?
+correct: The CI system does not need the credentials of the cluster
+wrong:
+  - The Git repository does not need any access control
+  - The images do not need to be scanned before they run
+  - The cluster does not need any connection to the network
+explanation:
+  en: The connection goes from the cluster to the source. If the CI system is attacked, it has no key to production.
+  pt: A ligação vai do cluster para a origem. Se o sistema de CI for atacado, não tem nenhuma chave da produção.
+source: https://fluxcd.io/flux/
+reviewedBy: []

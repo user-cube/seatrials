@@ -1,0 +1,12 @@
+topic: managed-software-system
+question: What does a software system managed by GitOps include, besides the runtime environments?
+correct: The management agents and the policies for access
+wrong:
+  - The computers of the developers and their editors
+  - The project board and the calendar of the team
+  - The contracts with the customers and the providers
+explanation:
+  en: "The glossary lists three parts: the runtimes with their resources, the agents in each runtime, and the policies for repositories, deployments and runtimes."
+  pt: "O glossário lista três partes: os runtimes com os seus recursos, os agentes em cada runtime, e as políticas para repositórios, deployments e runtimes."
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: pulled-automatically
+question: You compare push and pull deployments. Which sentence is true?
+correct: With push, an external system needs access to the cluster
+wrong:
+  - With push, the cluster needs access to the Git repository
+  - With pull, an external system starts each of the updates
+  - With pull, the developers need access to the cluster API
+explanation:
+  en: With pull, the agent inside needs only permission to read the source. Fewer systems have the keys of production.
+  pt: Com pull, o agente de dentro só precisa de permissão para ler a origem. Menos sistemas têm as chaves da produção.
+source: https://fluxcd.io/flux/
+reviewedBy: []

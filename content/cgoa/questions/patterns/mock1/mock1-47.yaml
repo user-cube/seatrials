@@ -1,0 +1,12 @@
+topic: pull-and-event-driven
+question: What does a webhook from the Git server change for a reconciler?
+correct: It checks the source at once, without the usual wait
+wrong:
+  - It receives the manifests inside the event, and not from Git
+  - It stops the checks at intervals, which are no longer needed
+  - It gives the Git server permission to write in the cluster
+explanation:
+  en: The event is only a signal to pull earlier. The interval stays, for lost events and for drift.
+  pt: O evento é só um sinal para fazer pull mais cedo. O intervalo mantém-se, para eventos perdidos e para o drift.
+source: https://fluxcd.io/flux/guides/webhook-receivers/
+reviewedBy: []

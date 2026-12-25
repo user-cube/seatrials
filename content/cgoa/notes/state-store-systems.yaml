@@ -1,0 +1,27 @@
+summary:
+  en: Git, an OCI registry or a bucket can store the desired state, if they keep the versions.
+  pt: O Git, um registry OCI ou um bucket podem guardar o estado desejado, se guardarem as versões.
+concepts:
+  - term:
+      en: Git
+      pt: Git
+    text:
+      en: History and reviews. Protect the main branch.
+      pt: Histórico e revisões. Protege o branch principal.
+  - term:
+      en: OCI registry
+      pt: Registry OCI
+    text:
+      en: Manifests as artifacts, next to the images. They can be signed.
+      pt: Manifestos como artefactos, ao lado das imagens. Podem ser assinados.
+  - term:
+      en: Bucket
+      pt: Bucket
+    text:
+      en: Works if you turn on versions and control the access.
+      pt: Funciona se ligares as versões e controlares o acesso.
+exam:
+  - en: With OCI, people still work in Git, and CI publishes the artifact.
+    pt: Com OCI, as pessoas continuam a trabalhar em Git, e o CI publica o artefacto.
+  - en: A folder where files are replaced is not a state store.
+    pt: Uma pasta onde se substituem ficheiros não é um state store.

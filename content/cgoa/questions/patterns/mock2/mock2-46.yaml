@@ -1,0 +1,12 @@
+topic: progressive-delivery
+question: Which two tools do progressive delivery on Kubernetes?
+correct: Argo Rollouts and Flagger
+wrong:
+  - Helm and Kustomize
+  - Harbor and Dragonfly
+  - Jenkins and Tekton
+explanation:
+  en: Argo Rollouts has its own object, the Rollout. Flagger works with a normal Deployment and an object called Canary.
+  pt: O Argo Rollouts tem o seu próprio objeto, o Rollout. O Flagger trabalha com um Deployment normal e um objeto chamado Canary.
+source: https://argo-rollouts.readthedocs.io/en/stable/concepts/
+reviewedBy: []

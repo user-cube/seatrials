@@ -1,0 +1,12 @@
+topic: architecture-patterns
+question: What does "bootstrap" mean with Flux?
+correct: Install Flux, and let it manage itself from Git
+wrong:
+  - Install a cluster again after a serious failure
+  - Install the applications before the GitOps tool
+  - Install Flux by hand again after each new version
+explanation:
+  en: The manifests of Flux go to the repository too. After this, an update of Flux is also a commit.
+  pt: Os manifestos do Flux também vão para o repositório. Depois disto, uma atualização do Flux é também um commit.
+source: https://fluxcd.io/flux/concepts/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: devops-and-devsecops
+question: What does DevSecOps add to DevOps?
+correct: Security in all the steps, and not only at the end
+wrong:
+  - A security team that approves each of the commits
+  - A second cluster, which is used only for security
+  - A security test, once a year, before the audit
+explanation:
+  en: Problems are cheaper to fix when you find them early. In GitOps, a pull request is a good place for these checks.
+  pt: Os problemas são mais baratos de corrigir quando os encontras cedo. No GitOps, um pull request é um bom sítio para estas verificações.
+source: https://glossary.cncf.io/devsecops/
+reviewedBy: []

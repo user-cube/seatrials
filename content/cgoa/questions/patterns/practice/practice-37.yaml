@@ -1,0 +1,12 @@
+topic: pull-and-event-driven
+question: The webhook of the Git server fails for a day. What happens with a GitOps agent?
+correct: New commits arrive later, at the next interval
+wrong:
+  - New commits are lost, and must be made again
+  - The agent stops, and all the applications too
+  - The agent accepts the manual changes until then
+explanation:
+  en: The event only makes it faster. This is why an interval must always exist.
+  pt: O evento só o torna mais rápido. É por isso que tem de haver sempre um intervalo.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/webhook/
+reviewedBy: []

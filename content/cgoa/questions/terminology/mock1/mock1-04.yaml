@@ -1,0 +1,12 @@
+topic: drift-and-reconciliation
+question: What does reconciliation do?
+correct: It makes the actual state match the desired state
+wrong:
+  - It makes the desired state match the actual state
+  - It joins two branches of a repository into one
+  - It compares the results of two test environments
+explanation:
+  en: "The direction is important: the declarations are the source of truth, and the system must follow them."
+  pt: "A direção é importante: as declarações são a fonte da verdade, e o sistema tem de as seguir."
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

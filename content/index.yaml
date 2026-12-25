@@ -39,3 +39,7 @@
   name: CCA
   title: Cilium Certified Associate
   maturity: alpha
+- id: cgoa
+  name: CGOA
+  title: Certified GitOps Associate
+  maturity: alpha

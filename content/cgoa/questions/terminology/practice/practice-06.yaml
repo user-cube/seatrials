@@ -1,0 +1,12 @@
+topic: managed-software-system
+question: A company has three clusters, and each one has its own agent. How many state stores does it need?
+correct: One can be enough, if each agent reads its part
+wrong:
+  - Three, because each agent must own its own store
+  - None, because the agents exchange the state directly
+  - Four, because the principles ask for one more copy
+explanation:
+  en: The principles do not give a number. A folder, a branch or an artifact for each cluster is enough.
+  pt: Os princípios não dão um número. Uma pasta, um branch ou um artefacto por cluster chega.
+source: https://fluxcd.io/flux/guides/repository-structure/
+reviewedBy: []

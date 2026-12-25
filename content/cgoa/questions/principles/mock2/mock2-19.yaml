@@ -1,0 +1,12 @@
+topic: versioned-and-immutable
+question: Which reference is the best to install exactly the same content every time?
+correct: The SHA of a commit
+wrong:
+  - The name of a branch
+  - The tag latest of an image
+  - The word HEAD
+explanation:
+  en: The SHA is calculated from the content. A branch, latest and HEAD point to something else after a new change.
+  pt: O SHA é calculado a partir do conteúdo. Um branch, latest e HEAD apontam para outra coisa depois de uma mudança.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/tracking_strategies/
+reviewedBy: []

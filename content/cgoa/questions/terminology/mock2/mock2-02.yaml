@@ -1,0 +1,12 @@
+topic: desired-state
+question: Two instances are created from the same desired state. How should they be?
+correct: They behave in the same way
+wrong:
+  - They share the same database
+  - They have the same IP address
+  - They start at the same moment
+explanation:
+  en: The glossary asks for enough configuration so that the instances cannot be told apart by their behavior.
+  pt: O glossário pede configuração suficiente para que as instâncias não se distingam pelo seu comportamento.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

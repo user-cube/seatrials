@@ -1,0 +1,12 @@
+topic: desired-state
+question: What is the desired state of a system in GitOps?
+correct: All the configuration that is needed to create the system again
+wrong:
+  - A list of the commands that an operator runs on the system
+  - The state that the monitoring tools see in the system right now
+  - The copy of the user data that is stored in the last backup
+explanation:
+  en: With this data, you can build another instance that behaves in the same way. The commands to get there are not part of it.
+  pt: Com estes dados, podes construir outra instância que se comporta da mesma forma. Os comandos para lá chegar não fazem parte.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

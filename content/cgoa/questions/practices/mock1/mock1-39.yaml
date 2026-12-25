@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: What is the difference between continuous delivery and continuous deployment?
+correct: In delivery, a person can decide when it goes to production
+wrong:
+  - In delivery, the code goes to production without any test
+  - In deployment, a person must approve each of the releases
+  - In deployment, the code is only built, and never installed
+explanation:
+  en: In both, each change is ready for production. In continuous deployment, the last step is automatic too.
+  pt: Em ambos, cada mudança está pronta para produção. No continuous deployment, o último passo também é automático.
+source: https://glossary.cncf.io/continuous-deployment/
+reviewedBy: []

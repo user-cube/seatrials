@@ -1,0 +1,12 @@
+topic: infrastructure-as-code
+question: What is a benefit of infrastructure as code for a test environment?
+correct: You can create it when you need it, and delete it after
+wrong:
+  - You can use it without paying for any of its resources
+  - You can keep it different from production in every way
+  - You can create it only one time, so nobody can break it
+explanation:
+  en: The files create the same environment each time. You pay only while it exists.
+  pt: Os ficheiros criam o mesmo ambiente de cada vez. Só pagas enquanto existe.
+source: https://glossary.cncf.io/infrastructure-as-code/
+reviewedBy: []

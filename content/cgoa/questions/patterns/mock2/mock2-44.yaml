@@ -1,0 +1,12 @@
+topic: progressive-delivery
+question: During a canary, the error rate is above the limit. What does a tool of progressive delivery do?
+correct: It sends all the traffic back to the stable version
+wrong:
+  - It sends all the traffic to the canary, to end faster
+  - It raises the limit, so that the canary can continue
+  - It deletes the stable version, and waits for a person
+explanation:
+  en: Only a small part of the users saw the errors. Then correct the version in Git, because the repository still asks for it.
+  pt: Só uma pequena parte dos utilizadores viu os erros. Depois corrige a versão em Git, porque o repositório continua a pedi-la.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
+reviewedBy: []

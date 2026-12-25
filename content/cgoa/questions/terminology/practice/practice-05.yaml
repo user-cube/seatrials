@@ -1,0 +1,12 @@
+topic: managed-software-system
+question: Which policies are a part of a system managed by GitOps?
+correct: Who can change the repositories and the runtimes
+wrong:
+  - How many hours each developer can work in a day
+  - Which editor the team uses to write the manifests
+  - How the company chooses its providers and partners
+explanation:
+  en: If anybody can change the repository, anybody can change production. So the policies are part of the system.
+  pt: Se qualquer pessoa pode mudar o repositório, qualquer pessoa pode mudar a produção. Por isso, as políticas fazem parte do sistema.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

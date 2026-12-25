@@ -1,0 +1,12 @@
+topic: state-store-systems
+question: With Flux, how do the manifests get to an OCI registry?
+correct: CI publishes them, with flux push artifact
+wrong:
+  - The nodes send them, with their container runtime
+  - The registry reads them, from the main branch in Git
+  - The users upload them, from the page of the registry
+explanation:
+  en: Then an OCIRepository tells Flux which artifact to pull. Git is still the place where people work.
+  pt: Depois, um OCIRepository diz ao Flux que artefacto ir buscar. O Git continua a ser o sítio onde as pessoas trabalham.
+source: https://fluxcd.io/flux/cheatsheets/oci-artifacts/
+reviewedBy: []

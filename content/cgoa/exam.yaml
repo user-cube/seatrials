@@ -1,0 +1,215 @@
+id: cgoa
+name: CGOA
+title: Certified GitOps Associate
+questions: 60
+minutes: 90
+pass: 75
+price: 250
+domains:
+  - id: T
+    name: GitOps Terminology
+    weight: 20
+    perMock: 12
+    file: terminology
+    topics:
+      - desired-state
+      - drift-and-reconciliation
+      - managed-software-system
+      - state-store
+      - feedback-loop
+      - rollback
+  - id: G
+    name: GitOps Principles
+    weight: 30
+    perMock: 18
+    file: principles
+    topics:
+      - declarative
+      - versioned-and-immutable
+      - pulled-automatically
+      - continuously-reconciled
+  - id: R
+    name: Related Practices
+    weight: 16
+    perMock: 10
+    file: practices
+    topics:
+      - configuration-as-code
+      - infrastructure-as-code
+      - devops-and-devsecops
+      - ci-and-cd
+  - id: P
+    name: GitOps Patterns
+    weight: 20
+    perMock: 12
+    file: patterns
+    topics:
+      - deployment-and-release
+      - progressive-delivery
+      - pull-and-event-driven
+      - architecture-patterns
+  - id: E
+    name: Tooling
+    weight: 14
+    perMock: 8
+    file: tooling
+    topics:
+      - manifests-and-packaging
+      - state-store-systems
+      - reconciliation-engines
+      - other-tools
+labs:
+  - |-
+    git init demo && cd demo
+    echo 'replicas: 3' > app.yaml && git add . && git commit -m 'Three replicas'
+    echo 'replicas: 0' > app.yaml && git commit -am 'A mistake'
+    git revert --no-edit HEAD
+    cat app.yaml
+    git log --oneline
+  - |-
+    kind create cluster
+    kubectl create namespace argocd
+    kubectl apply -n argocd --server-side -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+    kubectl wait -n argocd --for=condition=Ready pod --all --timeout=300s
+  - |-
+    kubectl apply -f - <<EOF
+    apiVersion: argoproj.io/v1alpha1
+    kind: Application
+    metadata: {name: podinfo, namespace: argocd}
+    spec:
+      project: default
+      source: {repoURL: https://github.com/stefanprodan/podinfo, path: kustomize, targetRevision: 7.1.0}
+      destination: {server: https://kubernetes.default.svc, namespace: default}
+      syncPolicy: {automated: {}}
+    EOF
+    sleep 60
+    kubectl get applications -n argocd
+    kubectl get deployments,services
+  - |-
+    kubectl set image deployment podinfo podinfod=ghcr.io/stefanprodan/podinfo:6.0.0
+    sleep 15
+    kubectl get applications -n argocd
+    kubectl get deployment podinfo -o wide
+  - |-
+    kubectl patch application podinfo -n argocd --type merge -p '{"spec":{"syncPolicy":{"automated":{"selfHeal":true}}}}'
+    sleep 20
+    kubectl get applications -n argocd
+    kubectl get deployment podinfo -o wide
+  - |-
+    kubectl delete service podinfo
+    sleep 20
+    kubectl get service podinfo
+  - kind delete cluster
+study:
+  desired-state:
+    - - OpenGitOps glossary
+      - https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+  drift-and-reconciliation:
+    - - OpenGitOps glossary
+      - https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+    - - "Argo CD: Core concepts"
+      - https://argo-cd.readthedocs.io/en/stable/core_concepts/
+  managed-software-system:
+    - - OpenGitOps glossary
+      - https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+  state-store:
+    - - OpenGitOps glossary
+      - https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+    - - "Flux: Core concepts"
+      - https://fluxcd.io/flux/concepts/
+  feedback-loop:
+    - - OpenGitOps glossary
+      - https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+    - - "Kubernetes: Controllers"
+      - https://kubernetes.io/docs/concepts/architecture/controller/
+  rollback:
+    - - OpenGitOps glossary
+      - https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+    - - "Git: git revert"
+      - https://git-scm.com/docs/git-revert
+  declarative:
+    - - GitOps principles
+      - https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+    - - "Kubernetes: Object management"
+      - https://kubernetes.io/docs/concepts/overview/working-with-objects/object-management/
+  versioned-and-immutable:
+    - - GitOps principles
+      - https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+    - - "Argo CD: Best practices"
+      - https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/
+  pulled-automatically:
+    - - GitOps principles
+      - https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+    - - OpenGitOps glossary
+      - https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+  continuously-reconciled:
+    - - GitOps principles
+      - https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+    - - "Argo CD: Automated sync"
+      - https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+    - - "Flux: Kustomization"
+      - https://fluxcd.io/flux/components/kustomize/kustomizations/
+  configuration-as-code:
+    - - "Argo CD: Best practices"
+      - https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/
+    - - Policy as code
+      - https://glossary.cncf.io/policy-as-code/
+  infrastructure-as-code:
+    - - Infrastructure as code
+      - https://glossary.cncf.io/infrastructure-as-code/
+    - - What is Crossplane?
+      - https://docs.crossplane.io/latest/whats-crossplane/
+  devops-and-devsecops:
+    - - DevOps
+      - https://glossary.cncf.io/devops/
+    - - DevSecOps
+      - https://glossary.cncf.io/devsecops/
+  ci-and-cd:
+    - - Continuous integration
+      - https://glossary.cncf.io/continuous-integration/
+    - - Continuous delivery
+      - https://glossary.cncf.io/continuous-delivery/
+    - - Continuous deployment
+      - https://glossary.cncf.io/continuous-deployment/
+  deployment-and-release:
+    - - "Kubernetes: Deployments"
+      - https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    - - Blue-green deployment
+      - https://glossary.cncf.io/blue-green-deployment/
+  progressive-delivery:
+    - - "Argo Rollouts: Concepts"
+      - https://argo-rollouts.readthedocs.io/en/stable/concepts/
+    - - "Flagger: Deployment strategies"
+      - https://docs.flagger.app/usage/deployment-strategies
+  pull-and-event-driven:
+    - - OpenGitOps glossary
+      - https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+    - - "Flux: Webhook receivers"
+      - https://fluxcd.io/flux/guides/webhook-receivers/
+  architecture-patterns:
+    - - "Flux: Repository structure"
+      - https://fluxcd.io/flux/guides/repository-structure/
+    - - "Argo CD: Cluster bootstrapping"
+      - https://argo-cd.readthedocs.io/en/stable/operator-manual/cluster-bootstrapping/
+  manifests-and-packaging:
+    - - "Helm: Charts"
+      - https://helm.sh/docs/topics/charts/
+    - - "Kubernetes: Kustomize"
+      - https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+  state-store-systems:
+    - - "Flux: OCI artifacts"
+      - https://fluxcd.io/flux/cheatsheets/oci-artifacts/
+    - - "Flux: Source controller"
+      - https://fluxcd.io/flux/components/source/
+  reconciliation-engines:
+    - - "Argo CD: Architecture"
+      - https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+    - - "Flux: Components"
+      - https://fluxcd.io/flux/components/
+  other-tools:
+    - - "Argo CD: Notifications"
+      - https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/
+    - - "Flux: Alerts"
+      - https://fluxcd.io/flux/monitoring/alerts/
+    - - "Flux: Image updates"
+      - https://fluxcd.io/flux/guides/image-update/

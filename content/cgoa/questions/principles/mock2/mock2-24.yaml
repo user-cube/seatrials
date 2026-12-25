@@ -1,0 +1,12 @@
+topic: pulled-automatically
+question: Which permission does the agent need on the repository, when it only applies manifests?
+correct: Read
+wrong:
+  - Write
+  - Admin
+  - Owner
+explanation:
+  en: It pulls, and does not change anything there. It needs to write only for extra functions, such as the update of image tags.
+  pt: Faz pull, e não muda nada lá. Só precisa de escrever para funções extra, como a atualização das tags das imagens.
+source: https://fluxcd.io/flux/
+reviewedBy: []

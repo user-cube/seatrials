@@ -1,0 +1,12 @@
+topic: progressive-delivery
+question: An application has very few requests at night. Why is an automatic canary difficult then?
+correct: There is not enough data to judge the new version
+wrong:
+  - There is no reconciliation while the users sleep
+  - There is no way to change the weights of the traffic
+  - There are too many versions in the registry at night
+explanation:
+  en: With ten requests, one error is already 10%. Wait for more traffic, or create test requests.
+  pt: Com dez pedidos, um erro já são 10%. Espera por mais tráfego, ou cria pedidos de teste.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
+reviewedBy: []

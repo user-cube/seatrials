@@ -1,0 +1,12 @@
+topic: infrastructure-as-code
+question: What does GitOps add to infrastructure as code?
+correct: An agent that keeps comparing and correcting
+wrong:
+  - A graphical editor to draw the infrastructure
+  - A way to write files without any mistakes
+  - A cheaper price for the machines in the cloud
+explanation:
+  en: Many tools of infrastructure as code act only when somebody runs them. Between two runs, nobody sees the drift.
+  pt: Muitas ferramentas de infrastructure as code só agem quando alguém as corre. Entre duas execuções, ninguém vê o drift.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

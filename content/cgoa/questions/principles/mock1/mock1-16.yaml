@@ -1,0 +1,12 @@
+topic: declarative
+question: What does the declarative way separate?
+correct: The configuration, from the way to reach it
+wrong:
+  - The developers, from the people of operations
+  - The application, from the network that it uses
+  - The staging cluster, from the production cluster
+explanation:
+  en: You write the state, and the tools decide the API calls. The tools can change, and your files stay the same.
+  pt: Tu escreves o estado, e as ferramentas decidem as chamadas à API. As ferramentas podem mudar, e os teus ficheiros ficam iguais.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

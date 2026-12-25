@@ -1,0 +1,12 @@
+topic: pull-and-event-driven
+question: What is the weakness of a system that acts only on events from Git?
+correct: It does not see a manual change in the cluster
+wrong:
+  - It cannot apply a file that has more than one object
+  - It needs a new Git repository for each of the events
+  - It sends the same event to all of the other clusters
+explanation:
+  en: A manual change makes no event in Git. An agent that also compares at intervals finds it.
+  pt: Uma mudança manual não cria nenhum evento no Git. Um agente que também compara a intervalos encontra-a.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

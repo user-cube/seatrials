@@ -1,0 +1,12 @@
+topic: feedback-loop
+question: In a closed loop, what does the software agent use to decide its next action?
+correct: The result of its previous attempts on the system
+wrong:
+  - The number of commits that were made in the last week
+  - The order in which the developers open pull requests
+  - The time of the day when the cluster has less traffic
+explanation:
+  en: This information is the feedback. If an attempt fails, the agent can try again, go back or alert a person.
+  pt: Esta informação é o feedback. Se uma tentativa falhar, o agente pode tentar outra vez, voltar atrás ou alertar uma pessoa.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

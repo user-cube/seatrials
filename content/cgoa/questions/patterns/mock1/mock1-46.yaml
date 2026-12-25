@@ -1,0 +1,12 @@
+topic: progressive-delivery
+question: Which release pattern sends users to a version by a header or a cookie, to compare the two?
+correct: A/B testing
+wrong:
+  - Blue-green
+  - Recreate
+  - Rolling update
+explanation:
+  en: The same user always sees the same version. The goal is often to learn which one users prefer, and not only if it works.
+  pt: O mesmo utilizador vê sempre a mesma versão. O objetivo é muitas vezes saber qual os utilizadores preferem, e não só se funciona.
+source: https://docs.flagger.app/usage/deployment-strategies
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: reconciliation-engines
+question: An Application of Argo CD is Synced, but Degraded. What does it mean?
+correct: Git was applied, but the application does not work well
+wrong:
+  - Git was not applied, but the application works very well
+  - Git and the cluster are different, and nobody knows why
+  - Git has a newer version, which waits for a confirmation
+explanation:
+  en: Sync compares the two states, and health looks at the objects. For example, the new image cannot start.
+  pt: O sync compara os dois estados, e a saúde olha para os objetos. Por exemplo, a imagem nova não consegue arrancar.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/health/
+reviewedBy: []

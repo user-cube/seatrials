@@ -1,0 +1,12 @@
+topic: configuration-as-code
+question: What is configuration as code?
+correct: Settings in files with versions, reviewed like the code
+wrong:
+  - Settings that are compiled inside the program of each user
+  - Settings that a person changes in the console of the cloud
+  - Settings that the program writes by itself while it runs
+explanation:
+  en: You can see each change, test it and go back. GitOps adds an agent that applies the files all the time.
+  pt: Podes ver cada mudança, testá-la e voltar atrás. O GitOps acrescenta um agente que aplica os ficheiros constantemente.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/
+reviewedBy: []

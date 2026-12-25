@@ -1,0 +1,12 @@
+topic: continuously-reconciled
+question: Which pattern of Kubernetes does the fourth principle resemble?
+correct: The control loop of a controller
+wrong:
+  - The init container of a Pod
+  - The labels of a namespace
+  - The volume of a StatefulSet
+explanation:
+  en: A controller watches the objects, and moves the cluster closer to them. GitOps extends this loop to a source outside the cluster.
+  pt: Um controller observa os objetos, e aproxima o cluster deles. O GitOps estende este ciclo a uma origem fora do cluster.
+source: https://kubernetes.io/docs/concepts/architecture/controller/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: rollback
+question: What is the difference between git revert and git reset on a shared branch?
+correct: revert adds a commit, and reset removes commits from the history
+wrong:
+  - revert removes commits from the history, and reset adds a commit
+  - revert works on the server, and reset only works in the cluster
+  - revert is for text files, and reset is only for images and charts
+explanation:
+  en: To publish a reset, you need a force push, which breaks the complete history. In GitOps, use revert.
+  pt: Para publicar um reset, precisas de um force push, que quebra o histórico completo. No GitOps, usa revert.
+source: https://git-scm.com/docs/git-revert
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: pull-and-event-driven
+question: What is the best combination for fast updates and protection from drift?
+correct: A webhook, together with checks at intervals
+wrong:
+  - Only a webhook, with no checks at intervals
+  - Only checks at intervals, one time each day
+  - A push from CI, together with manual checks
+explanation:
+  en: The webhook makes a new commit arrive in seconds. The interval finds drift, and also the events that were lost.
+  pt: O webhook faz chegar um commit novo em segundos. O intervalo encontra o drift, e também os eventos que se perderam.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/webhook/
+reviewedBy: []

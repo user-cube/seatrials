@@ -1,0 +1,12 @@
+topic: declarative
+question: Which of these is imperative?
+correct: Add two more servers to the group
+wrong:
+  - The group has five servers
+  - Port 443 is open to the internet
+  - The disk of the database has 50 GB
+explanation:
+  en: It is an order, and the result depends on how many there were before. The others describe a state that you can check.
+  pt: É uma ordem, e o resultado depende de quantos havia antes. As outras descrevem um estado que podes verificar.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: pull-and-event-driven
+question: A cluster is behind a firewall that blocks all the connections from outside. Can it use GitOps?
+correct: Yes, its agent only needs to reach the state store
+wrong:
+  - Yes, but a person must copy the files each time
+  - No, the Git server must open a connection to it
+  - No, the CI pipeline must log in to the cluster
+explanation:
+  en: With pull, the connection starts inside. Webhooks from outside do not arrive, but the interval still works.
+  pt: Com pull, a ligação começa dentro. Os webhooks de fora não chegam, mas o intervalo continua a funcionar.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

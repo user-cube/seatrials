@@ -1,0 +1,12 @@
+topic: continuously-reconciled
+question: An agent applied the last commit an hour ago, and there are no new commits. What does it do now?
+correct: It still compares the system with that commit
+wrong:
+  - It sleeps until a person starts it again
+  - It applies the commit that came before it
+  - It deletes the commits that it has already used
+explanation:
+  en: Between commits, it protects the system from drift. This is the part that a normal pipeline does not have.
+  pt: Entre commits, protege o sistema do drift. Esta é a parte que um pipeline normal não tem.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

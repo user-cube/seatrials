@@ -1,0 +1,29 @@
+summary:
+  en: CI builds and tests. GitOps takes the result to the cluster.
+  pt: O CI constrói e testa. O GitOps leva o resultado ao cluster.
+concepts:
+  - term:
+      en: Continuous integration
+      pt: Continuous integration
+    text:
+      en: Join small changes often, and test each one.
+      pt: Juntar mudanças pequenas muitas vezes, e testar cada uma.
+  - term:
+      en: Continuous delivery
+      pt: Continuous delivery
+    text:
+      en: Always ready for production. A person can choose the moment.
+      pt: Sempre pronto para produção. Uma pessoa pode escolher o momento.
+  - term:
+      en: Continuous deployment
+      pt: Continuous deployment
+    text:
+      en: Goes to production by itself, after the tests.
+      pt: Vai para produção sozinho, depois dos testes.
+exam:
+  - en: CI ends when it publishes the image and changes the version in Git.
+    pt: O CI acaba quando publica a imagem e muda a versão em Git.
+  - en: A green pipeline does not mean that the version is in production.
+    pt: Um pipeline verde não significa que a versão esteja em produção.
+  - en: A pipeline that writes in its own repository can start itself again.
+    pt: Um pipeline que escreve no seu próprio repositório pode voltar a iniciar-se.

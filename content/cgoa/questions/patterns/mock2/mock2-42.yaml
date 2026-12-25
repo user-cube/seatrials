@@ -1,0 +1,12 @@
+topic: deployment-and-release
+question: What does a feature flag let you do?
+correct: Turn on a function for some users, without a new deployment
+wrong:
+  - Install a new version on some nodes, without any manifest
+  - Mark a commit as important, so that the agent applies it first
+  - Give a color to each environment in the page of the GitOps tool
+explanation:
+  en: The code is already in production, but it is off. This separates the release from the deployment.
+  pt: O código já está em produção, mas está desligado. Isto separa o release do deployment.
+source: https://openfeature.dev/docs/reference/intro
+reviewedBy: []

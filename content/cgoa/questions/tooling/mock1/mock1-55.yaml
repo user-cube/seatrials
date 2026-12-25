@@ -1,0 +1,12 @@
+topic: state-store-systems
+question: Besides Git, which system is often used as a state store?
+correct: An OCI registry
+wrong:
+  - A Redis cache
+  - A mail server
+  - A DNS server
+explanation:
+  en: It keeps the manifests as artifacts with a digest, next to the images. Flux and Argo CD can both read from it.
+  pt: Guarda os manifestos como artefactos com um digest, ao lado das imagens. O Flux e o Argo CD conseguem ambos ler dele.
+source: https://fluxcd.io/flux/cheatsheets/oci-artifacts/
+reviewedBy: []

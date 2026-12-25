@@ -1,0 +1,12 @@
+topic: configuration-as-code
+question: What is policy as code?
+correct: Rules in files, which a program checks by itself
+wrong:
+  - A document that all of the employees must sign
+  - A contract between the company and its customers
+  - A comment in the code that asks for more care
+explanation:
+  en: For example, "no container runs as root". You can test it in a pull request, and also at the entrance of the cluster.
+  pt: Por exemplo, "nenhum container corre como root". Podes testá-la num pull request, e também à entrada do cluster.
+source: https://glossary.cncf.io/policy-as-code/
+reviewedBy: []

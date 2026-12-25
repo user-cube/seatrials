@@ -1,0 +1,12 @@
+topic: continuously-reconciled
+question: What do the agents do, by the fourth principle?
+correct: Observe the actual state, and try to apply the desired state
+wrong:
+  - Observe the users, and try to guess the next feature
+  - Read the actual state, and write it in the Git repository
+  - Wait for a release, and then compare the two versions once
+explanation:
+  en: "Both parts are important: first look at the system, and then reduce the difference. This never ends."
+  pt: "As duas partes são importantes: primeiro olhar para o sistema, e depois reduzir a diferença. Isto nunca acaba."
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

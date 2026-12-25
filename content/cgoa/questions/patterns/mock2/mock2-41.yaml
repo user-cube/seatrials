@@ -1,0 +1,12 @@
+topic: deployment-and-release
+question: What does a rolling update do?
+correct: It replaces the old Pods little by little
+wrong:
+  - It stops all the Pods, and starts new ones
+  - It runs two full copies, and changes the traffic
+  - It sends only the traffic of one user to the new Pods
+explanation:
+  en: For some time, both versions answer. maxSurge and maxUnavailable say how many Pods change at the same time.
+  pt: Durante algum tempo, as duas versões respondem. maxSurge e maxUnavailable dizem quantos Pods mudam ao mesmo tempo.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

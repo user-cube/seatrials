@@ -1,0 +1,12 @@
+topic: desired-state
+question: A cluster was lost, and you create a new one from the desired state. What do you still need from another place?
+correct: The data of the users, from a backup
+wrong:
+  - The versions of the images, from the registry
+  - The number of replicas, from the monitoring
+  - The network policies, from the old cluster
+explanation:
+  en: The desired state gives back the applications and their configuration. The persistent data is not in it, so it needs its own recovery plan.
+  pt: O estado desejado devolve as aplicações e a sua configuração. Os dados persistentes não estão lá, por isso precisam do seu próprio plano de recuperação.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

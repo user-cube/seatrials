@@ -1,0 +1,12 @@
+topic: reconciliation-engines
+question: In Flux, which object says where the manifests are, and which one applies them?
+correct: GitRepository and Kustomization
+wrong:
+  - Application and AppProject
+  - Deployment and ReplicaSet
+  - HelmRelease and ConfigMap
+explanation:
+  en: The source controller downloads the source. The kustomize controller builds and applies it. Several objects can share one source.
+  pt: O source controller descarrega a origem. O kustomize controller constrói-a e aplica-a. Vários objetos podem partilhar uma origem.
+source: https://fluxcd.io/flux/concepts/
+reviewedBy: []

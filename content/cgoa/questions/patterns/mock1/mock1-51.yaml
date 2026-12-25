@@ -1,0 +1,12 @@
+topic: architecture-patterns
+question: What is a risk of one central reconciler for all the clusters?
+correct: It has the credentials of all of them in one place
+wrong:
+  - It cannot read more than one Git repository
+  - It needs the same version of the application in all
+  - It works only if all the clusters are in one region
+explanation:
+  en: It is also a single point of failure. In exchange, there is only one place to look at and to maintain.
+  pt: É também um ponto único de falha. Em troca, há só um sítio para ver e para manter.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: infrastructure-as-code
+question: What is immutable infrastructure?
+correct: Machines are replaced, and never changed in place
+wrong:
+  - Machines are never replaced, only updated in place
+  - Machines are bought one time, and used for ten years
+  - Machines cannot be turned off without a permission
+explanation:
+  en: A new version means new machines from a new image. No machine collects small manual changes over time.
+  pt: Uma versão nova significa máquinas novas a partir de uma imagem nova. Nenhuma máquina acumula pequenas mudanças manuais ao longo do tempo.
+source: https://glossary.cncf.io/immutable-infrastructure/
+reviewedBy: []

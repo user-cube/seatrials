@@ -1,0 +1,12 @@
+topic: desired-state
+question: Which of these is usually not part of the desired state?
+correct: The rows in the database of the application
+wrong:
+  - The number of replicas of the application
+  - The version of the image of the application
+  - The settings of the tool that makes the backups
+explanation:
+  en: The glossary leaves out persistent application data. The configuration of the tools that recover this data is part of it.
+  pt: O glossário deixa de fora os dados persistentes da aplicação. A configuração das ferramentas que recuperam esses dados faz parte.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

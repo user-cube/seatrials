@@ -1,0 +1,27 @@
+summary:
+  en: Principle 2. Each version stays as it was, and the history is complete.
+  pt: Princípio 2. Cada versão fica como era, e o histórico é completo.
+concepts:
+  - term:
+      en: Commit SHA, image digest
+      pt: SHA do commit, digest da imagem
+    text:
+      en: Calculated from the content, so they always mean the same.
+      pt: Calculados a partir do conteúdo, por isso significam sempre o mesmo.
+  - term:
+      en: Branch, latest, HEAD
+      pt: Branch, latest, HEAD
+    text:
+      en: They move. The same name can be other content tomorrow.
+      pt: Movem-se. O mesmo nome pode ser outro conteúdo amanhã.
+  - term:
+      en: Protected branch
+      pt: Branch protegido
+    text:
+      en: No force push, and each change through a review.
+      pt: Sem force push, e cada mudança com uma revisão.
+exam:
+  - en: A force push breaks this principle.
+    pt: Um force push quebra este princípio.
+  - en: Give a fixed version to remote charts and bases too.
+    pt: Dá uma versão fixa também aos charts e bases remotos.

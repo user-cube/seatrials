@@ -1,0 +1,12 @@
+topic: pull-and-event-driven
+question: Hundreds of applications check the same Git server every 10 seconds. What is the problem?
+correct: Too many requests, which the server can refuse
+wrong:
+  - Too many commits, which fill the history of Git
+  - Too many versions, which run at the same time
+  - Too many webhooks, which arrive in a wrong order
+explanation:
+  en: Use a longer interval, and webhooks for speed. Git services have limits on the number of requests.
+  pt: Usa um intervalo maior, e webhooks para a rapidez. Os serviços de Git têm limites no número de pedidos.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/webhook/
+reviewedBy: []

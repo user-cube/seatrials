@@ -1,0 +1,12 @@
+topic: architecture-patterns
+question: You have to install the same application in 50 clusters with Argo CD. What do you use?
+correct: An ApplicationSet, which creates the Applications
+wrong:
+  - A script, which logs in to each one of the clusters
+  - A Helm chart, which has the 50 clusters as its Pods
+  - A Rollout, which sends 2% of the traffic to each one
+explanation:
+  en: It has a template and a generator, such as the list of clusters. A new cluster gets the application by itself.
+  pt: Tem um template e um gerador, como a lista de clusters. Um cluster novo recebe a aplicação sozinho.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/
+reviewedBy: []

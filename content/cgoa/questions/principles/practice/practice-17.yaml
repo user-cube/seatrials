@@ -1,0 +1,12 @@
+topic: versioned-and-immutable
+question: What is the difference between an image tag and an image digest?
+correct: The tag can move to other content, and the digest cannot
+wrong:
+  - The digest can move to other content, and the tag cannot
+  - The tag is for public images, and the digest is for private ones
+  - The digest is shorter, and the tag has all of the information
+explanation:
+  en: The digest is calculated from the content, like a commit SHA. With it, you always get the same bytes.
+  pt: O digest é calculado a partir do conteúdo, como o SHA de um commit. Com ele, recebes sempre os mesmos bytes.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

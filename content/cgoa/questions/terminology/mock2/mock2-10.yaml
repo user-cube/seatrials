@@ -1,0 +1,12 @@
+topic: feedback-loop
+question: A system sends the configuration, and never looks at the result. What is it?
+correct: An open loop, with no feedback
+wrong:
+  - A closed loop, with fast feedback
+  - A state store, with one version
+  - A canary, with a small audience
+explanation:
+  en: It cannot know if the change worked. GitOps is a closed loop, because the agent observes the system after it acts.
+  pt: Não consegue saber se a mudança funcionou. O GitOps é um closed loop, porque o agente observa o sistema depois de agir.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

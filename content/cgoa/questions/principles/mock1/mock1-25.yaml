@@ -1,0 +1,12 @@
+topic: pulled-automatically
+question: A pipeline runs "kubectl apply" after each merge. Why is this not GitOps, by the principles?
+correct: Nothing pulls the state, or corrects it between the merges
+wrong:
+  - The pipeline uses a command that is not part of Kubernetes
+  - The merge must be made by the agent, and not by a person
+  - The manifests must be in the same repository as the pipeline
+explanation:
+  en: It has a declarative state in Git, which is a good start. But it acts only at one moment, and a manual change stays there.
+  pt: Tem um estado declarativo em Git, o que é um bom começo. Mas só age num momento, e uma mudança manual fica lá.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: What should CI give to GitOps at the end of a build?
+correct: An image with a version of its own, and a commit with it
+wrong:
+  - A copy of the source code, and a list of the developers
+  - A login to the cluster, and the address of the API server
+  - A report about the tests, and the password of the registry
+explanation:
+  en: The version must be unique for each build, such as the SHA. If the tag does not change, the agent sees no difference.
+  pt: A versão tem de ser única para cada build, como o SHA. Se a tag não mudar, o agente não vê nenhuma diferença.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/ci_automation/
+reviewedBy: []

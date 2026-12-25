@@ -1,0 +1,12 @@
+topic: desired-state
+question: Where do the credentials for a database belong, in the terms of the glossary?
+correct: They are often a part of the desired state
+wrong:
+  - They are always a part of the user data
+  - They are a part of the drift of a system
+  - They can never be managed with GitOps
+explanation:
+  en: The application needs them to work, so they are configuration. The rows of the database are not. Never store them in plain text.
+  pt: A aplicação precisa delas para funcionar, por isso são configuração. As linhas da base de dados não. Nunca as guardes em texto simples.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: devops-and-devsecops
+question: What is DevOps?
+correct: A way of working where one team owns the whole process
+wrong:
+  - A tool that you install to replace the operations team
+  - A job where a person writes only the deployment scripts
+  - A standard that says which cloud a company has to use
+explanation:
+  en: It joins the work of developers and operations, from the code to production. GitOps is one way to put it into practice.
+  pt: Junta o trabalho de developers e operações, do código à produção. O GitOps é uma forma de o pôr em prática.
+source: https://glossary.cncf.io/devops/
+reviewedBy: []

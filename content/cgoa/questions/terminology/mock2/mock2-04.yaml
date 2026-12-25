@@ -1,0 +1,12 @@
+topic: drift-and-reconciliation
+question: What starts a reconciliation in GitOps?
+correct: Any difference between the two states
+wrong:
+  - Only a new commit in the main branch
+  - Only a click of a person in the web page
+  - Only a failure of one of the nodes
+explanation:
+  en: The difference can come from a new version, or from drift. This is not the same as a pipeline, which starts from an event.
+  pt: A diferença pode vir de uma versão nova, ou de drift. Não é o mesmo que um pipeline, que começa com um evento.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

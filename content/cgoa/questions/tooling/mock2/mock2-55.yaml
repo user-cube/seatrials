@@ -1,0 +1,12 @@
+topic: state-store-systems
+question: What is an advantage of an OCI registry as the state store?
+correct: The clusters do not depend on the Git server
+wrong:
+  - The manifests no longer need any versions
+  - The people can edit the files in the registry
+  - The images and the users are in one database
+explanation:
+  en: People still work in Git, and CI publishes the artifact. The registry is already needed for the images, and the artifacts can be signed.
+  pt: As pessoas continuam a trabalhar em Git, e o CI publica o artefacto. O registry já é preciso para as imagens, e os artefactos podem ser assinados.
+source: https://fluxcd.io/flux/concepts/
+reviewedBy: []

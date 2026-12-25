@@ -1,0 +1,27 @@
+summary:
+  en: To go back, make the old version the desired state again. Usually with git revert.
+  pt: Para voltar atrás, torna a versão antiga outra vez no estado desejado. Normalmente com git revert.
+concepts:
+  - term:
+      en: git revert
+      pt: git revert
+    text:
+      en: Adds a commit that undoes another one. The history stays complete.
+      pt: Acrescenta um commit que desfaz outro. O histórico fica completo.
+  - term:
+      en: git reset
+      pt: git reset
+    text:
+      en: Removes commits from the branch. Do not use it on a shared one.
+      pt: Remove commits do branch. Não o uses num partilhado.
+  - term:
+      en: Roll forward
+      pt: Roll forward
+    text:
+      en: Correct the problem with a newer version.
+      pt: Corrigir o problema com uma versão mais nova.
+exam:
+  - en: "A rollback only in the cluster does not stay: the agent installs the new version again."
+    pt: "Um rollback só no cluster não fica: o agente volta a instalar a versão nova."
+  - en: Changes to the data do not go back with the commit.
+    pt: As mudanças nos dados não voltam atrás com o commit.

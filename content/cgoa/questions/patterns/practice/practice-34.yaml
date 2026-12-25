@@ -1,0 +1,12 @@
+topic: deployment-and-release
+question: How is a version promoted from staging to production, in a repository with a folder for each environment?
+correct: A pull request writes the same version in the folder of production
+wrong:
+  - The agent of staging connects to production and copies the Pods
+  - A person builds the image again, this time with the name production
+  - The folder of staging is deleted, and production takes its place
+explanation:
+  en: The same artifact that was tested goes to production. The review of the pull request is the approval.
+  pt: O mesmo artefacto que foi testado vai para produção. A revisão do pull request é a aprovação.
+source: https://fluxcd.io/flux/guides/repository-structure/
+reviewedBy: []

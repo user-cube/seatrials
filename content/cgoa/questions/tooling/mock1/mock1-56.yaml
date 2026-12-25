@@ -1,0 +1,12 @@
+topic: state-store-systems
+question: You want to use a storage bucket as a state store. What must you turn on?
+correct: The versions of the objects, and control of the access
+wrong:
+  - The public access, so that the agent can read the files
+  - The automatic deletion of the files that are not in use
+  - The web page of the bucket, to see the files in a browser
+explanation:
+  en: Without versions, a new file replaces the old one and the history is lost. The second principle asks for both.
+  pt: Sem versões, um ficheiro novo substitui o antigo e o histórico perde-se. O segundo princípio pede as duas coisas.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

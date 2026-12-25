@@ -1,0 +1,12 @@
+topic: declarative
+question: Which sentence is a declarative description?
+correct: There are three replicas of the version 2.1
+wrong:
+  - Start one more replica, and then wait a minute
+  - Run the script deploy.sh on each of the servers
+  - If the replica fails, connect to it and restart it
+explanation:
+  en: It says what must exist, and not how to do it. The others are steps, which is the imperative way.
+  pt: Diz o que tem de existir, e não como fazê-lo. As outras são passos, que é a forma imperativa.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

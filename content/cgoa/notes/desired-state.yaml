@@ -1,0 +1,27 @@
+summary:
+  en: The desired state is all the configuration that you need to create the system again.
+  pt: O estado desejado é toda a configuração de que precisas para criar o sistema outra vez.
+concepts:
+  - term:
+      en: Desired state
+      pt: Estado desejado
+    text:
+      en: What must exist. Argo CD calls it target state.
+      pt: O que tem de existir. O Argo CD chama-lhe target state.
+  - term:
+      en: Actual state
+      pt: Estado real
+    text:
+      en: What exists now. Argo CD calls it live state.
+      pt: O que existe agora. O Argo CD chama-lhe live state.
+  - term:
+      en: Persistent data
+      pt: Dados persistentes
+    text:
+      en: The content of a database. It is not part of the desired state.
+      pt: O conteúdo de uma base de dados. Não faz parte do estado desejado.
+exam:
+  - en: GitOps is not a backup of the data. It gives back the applications, and not the rows.
+    pt: O GitOps não é um backup dos dados. Devolve as aplicações, e não as linhas.
+  - en: Credentials and the configuration of the backup tools can be part of it.
+    pt: As credenciais e a configuração das ferramentas de backup podem fazer parte.

@@ -1,0 +1,27 @@
+summary:
+  en: Drift is when the system moves away from the desired state. Reconciliation brings it back.
+  pt: Drift é quando o sistema se afasta do estado desejado. A reconciliação trá-lo de volta.
+concepts:
+  - term:
+      en: Drift
+      pt: Drift
+    text:
+      en: For example, a change with kubectl edit.
+      pt: Por exemplo, uma mudança com kubectl edit.
+  - term:
+      en: Reconciliation
+      pt: Reconciliação
+    text:
+      en: Makes the actual state match the desired state, and never the opposite.
+      pt: Faz o estado real corresponder ao desejado, e nunca o contrário.
+  - term:
+      en: Continuous
+      pt: Contínuo
+    text:
+      en: It keeps happening. It does not have to be instantaneous.
+      pt: Continua sempre a acontecer. Não tem de ser instantâneo.
+exam:
+  - en: "Any difference starts it: a new version, or drift. A pipeline starts only from an event."
+    pt: "Qualquer diferença a inicia: uma versão nova, ou drift. Um pipeline só começa com um evento."
+  - en: An application with drift can still work well.
+    pt: Uma aplicação com drift pode continuar a funcionar bem.

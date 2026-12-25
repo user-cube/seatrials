@@ -1,0 +1,12 @@
+topic: progressive-delivery
+question: What does a canary need, to send 5% of the HTTP requests to the new version?
+correct: Something that divides the traffic, such as a gateway
+wrong:
+  - Something that builds the images, such as a CI system
+  - Something that stores the manifests, such as a registry
+  - Something that encrypts the disks, such as a key manager
+explanation:
+  en: "Without it, the part depends on the number of Pods: for 5%, you need 1 new Pod for each 19 old ones."
+  pt: "Sem isso, a parte depende do número de Pods: para 5%, precisas de 1 Pod novo por cada 19 antigos."
+source: https://argo-rollouts.readthedocs.io/en/stable/concepts/
+reviewedBy: []
