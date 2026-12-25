@@ -1,0 +1,12 @@
+topic: composability-and-extension
+question: How do you send data to a new backend, without a change in the instrumentation?
+correct: Change the exporter in the SDK
+wrong:
+  - Change each span in the code
+  - Change the API for another one
+  - Change the names of the metrics
+explanation:
+  en: The instrumentation only knows the API. Most backends accept OTLP, so often you change only the address.
+  pt: A instrumentação só conhece a API. A maioria dos backends aceita OTLP, por isso muitas vezes mudas só o endereço.
+source: https://opentelemetry.io/docs/specs/otel/overview/
+reviewedBy: []

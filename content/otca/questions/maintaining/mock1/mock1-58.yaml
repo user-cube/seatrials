@@ -1,0 +1,12 @@
+topic: error-handling
+question: The SDK cannot reach the Collector. What must happen to the application?
+correct: It continues to work, and only telemetry is lost
+wrong:
+  - It stops, so that the problem is seen at once
+  - It waits, until the Collector is available again
+  - It writes all the telemetry to its own database
+explanation:
+  en: OpenTelemetry must never throw an unhandled exception at runtime.
+  pt: O OpenTelemetry nunca pode lançar uma exceção não tratada em execução.
+source: https://opentelemetry.io/docs/specs/otel/error-handling/
+reviewedBy: []

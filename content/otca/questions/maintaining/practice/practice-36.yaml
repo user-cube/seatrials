@@ -1,0 +1,12 @@
+topic: error-handling
+question: What does the SDK do between two attempts to export?
+correct: It waits longer each time, with a random part
+wrong:
+  - It waits always for exactly one second
+  - It does not wait, and tries again at once
+  - It waits until a person restarts the export
+explanation:
+  en: Exponential back-off with jitter. So the clients do not all come back in the same second.
+  pt: Exponential back-off com jitter. Assim, os clientes não voltam todos no mesmo segundo.
+source: https://opentelemetry.io/docs/specs/otel/protocol/exporter/
+reviewedBy: []

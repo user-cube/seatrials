@@ -1,0 +1,12 @@
+topic: signals
+question: What must you never put in baggage?
+correct: Secrets, because it is sent in clear HTTP headers
+wrong:
+  - Numbers, because it accepts only the letters
+  - Region names, because they are already in the resource
+  - Short texts, because each of them needs 1 KB or more
+explanation:
+  en: It can also leave your network, in a request to another company.
+  pt: Também pode sair da tua rede, num pedido a outra empresa.
+source: https://opentelemetry.io/docs/concepts/signals/baggage/
+reviewedBy: []

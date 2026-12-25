@@ -1,0 +1,12 @@
+topic: agents
+question: What does zero-code instrumentation need?
+correct: An agent or a start option, and no change in the code
+wrong:
+  - A new class for each request, in all of the files
+  - A copy of the source code, which is sent to the backend
+  - A new version of the language, with all of the tests
+explanation:
+  en: For Java, it is -javaagent and a JAR file. You set the rest with environment variables.
+  pt: Para Java, é -javaagent e um ficheiro JAR. Defines o resto com variáveis de ambiente.
+source: https://opentelemetry.io/docs/zero-code/
+reviewedBy: []

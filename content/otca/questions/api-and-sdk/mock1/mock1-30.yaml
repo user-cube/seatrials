@@ -1,0 +1,12 @@
+topic: sdk-pipelines
+question: In the SDK, in which order does a span go through these parts?
+correct: Sampler, span processor, exporter
+wrong:
+  - Exporter, span processor, sampler
+  - Span processor, exporter, sampler
+  - Exporter, sampler, span processor
+explanation:
+  en: The sampler decides at the start of the span. The processor gets the span that ended, and gives it to the exporter.
+  pt: O sampler decide no início do span. O processor recebe o span que acabou, e dá-o ao exporter.
+source: https://opentelemetry.io/docs/specs/otel/trace/sdk/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: signals
+question: A service calls another one with HTTP, and waits for the answer. Which span kinds are created?
+correct: CLIENT in the caller, and SERVER in the other one
+wrong:
+  - PRODUCER in the caller, and CONSUMER in the other one
+  - SERVER in the caller, and CLIENT in the other one
+  - INTERNAL in the caller, and INTERNAL in the other one
+explanation:
+  en: PRODUCER and CONSUMER are for messages, when nobody waits for the answer.
+  pt: PRODUCER e CONSUMER são para mensagens, quando ninguém espera pela resposta.
+source: https://opentelemetry.io/docs/specs/otel/trace/api/
+reviewedBy: []

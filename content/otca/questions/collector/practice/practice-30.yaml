@@ -1,0 +1,12 @@
+topic: pipelines
+question: Two pipelines use the same name of a processor. Do they share it?
+correct: No, each pipeline has its own instance
+wrong:
+  - Yes, and also all the data in its memory
+  - Yes, but only if both have the same type
+  - No, because the Collector does not start
+explanation:
+  en: The configuration is the same, but the state is separate. Receivers and exporters are shared.
+  pt: A configuração é a mesma, mas o estado é separado. Os receivers e exporters são partilhados.
+source: https://opentelemetry.io/docs/collector/architecture/
+reviewedBy: []

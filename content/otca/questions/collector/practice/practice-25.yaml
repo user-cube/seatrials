@@ -1,0 +1,12 @@
+topic: collector-configuration
+question: What is the difference between the exporters otlp_grpc and otlp_http?
+correct: The transport is different, and the data is the same
+wrong:
+  - The data is different, and the transport is the same
+  - One is only for traces, and the other only for logs
+  - One is for the agents, and the other for gateways
+explanation:
+  en: HTTP goes more easily through proxies. The older names are otlp and otlphttp.
+  pt: HTTP passa mais facilmente por proxies. Os nomes mais antigos são otlp e otlphttp.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: analysis-and-outcomes
+question: What is an SLI?
+correct: A measurement of the behavior of a service
+wrong:
+  - A promise to the customers, with a penalty
+  - A list of the people who are on call
+  - A limit for the cost of the telemetry
+explanation:
+  en: A good one is what the user sees, such as the time of a page. An SLO is the target for it.
+  pt: Um bom é o que o utilizador vê, como o tempo de uma página. Um SLO é o objetivo para ele.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

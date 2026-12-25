@@ -1,0 +1,12 @@
+topic: scaling
+question: A load balancer sends almost all the OTLP gRPC traffic to one Collector. Why?
+correct: gRPC keeps one connection open for many requests
+wrong:
+  - gRPC always chooses the oldest one of the Collectors
+  - gRPC sends each span to only one of the exporters
+  - gRPC works only with a single Collector in a network
+explanation:
+  en: Use a load balancer that understands HTTP/2, and divides the requests, not the connections.
+  pt: Usa um load balancer que entende HTTP/2, e divide os pedidos, não as ligações.
+source: https://opentelemetry.io/docs/collector/scaling/
+reviewedBy: []

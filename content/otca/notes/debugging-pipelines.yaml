@@ -1,0 +1,33 @@
+summary:
+  en: Follow the data, one step after another.
+  pt: Segue os dados, um passo depois do outro.
+concepts:
+  - term:
+      en: debug exporter
+      pt: debug exporter
+    text:
+      en: "Writes the data in the log. verbosity: detailed."
+      pt: "Escreve os dados no log. verbosity: detailed."
+  - term:
+      en: Internal metrics
+      pt: Métricas internas
+    text:
+      en: "Port 8888: accepted, refused, sent, send_failed, queue_size."
+      pt: "Porta 8888: accepted, refused, sent, send_failed, queue_size."
+  - term:
+      en: zPages
+      pt: zPages
+    text:
+      en: Port 55679, /debug/tracez.
+      pt: Porta 55679, /debug/tracez.
+  - term:
+      en: telemetrygen
+      pt: telemetrygen
+    text:
+      en: Sends test data.
+      pt: Envia dados de teste.
+exam:
+  - en: "Accepted, but not sent: look between the receiver and the backend."
+    pt: "Aceite, mas não enviado: vê entre o receiver e o backend."
+  - en: "Nothing accepted: port, protocol, localhost, or the pipeline."
+    pt: "Nada aceite: porta, protocolo, localhost, ou a pipeline."

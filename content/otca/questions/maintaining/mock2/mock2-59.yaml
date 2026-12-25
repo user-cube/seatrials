@@ -1,0 +1,12 @@
+topic: schema-management
+question: A new version of the conventions renames an attribute. What is the risk?
+correct: Dashboards and alerts with the old name find nothing
+wrong:
+  - Applications with the old name cannot start any more
+  - The Collector refuses all of the data with the old name
+  - The backend changes the old name in all of the source code
+explanation:
+  en: "Plan the change: the telemetry schema or a processor can convert the names for some time."
+  pt: "Planeia a mudança: o schema de telemetria ou um processor pode converter os nomes durante algum tempo."
+source: https://opentelemetry.io/docs/specs/otel/schemas/
+reviewedBy: []

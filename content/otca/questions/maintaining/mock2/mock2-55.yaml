@@ -1,0 +1,12 @@
+topic: broken-traces
+question: A trace has spans whose parent is missing. Which of these can be the reason?
+correct: One service sampled in its own way, and dropped its spans
+wrong:
+  - One service has a name that is longer than all the others
+  - One service uses the same Collector as the other services
+  - One service created more than ten attributes for each span
+explanation:
+  en: With parent-based sampling, all follow the first decision. Lost data on the way gives the same picture.
+  pt: Com sampling parent-based, todos seguem a primeira decisão. Dados perdidos no caminho dão a mesma imagem.
+source: https://opentelemetry.io/docs/concepts/sampling/
+reviewedBy: []

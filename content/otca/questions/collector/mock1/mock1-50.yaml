@@ -1,0 +1,12 @@
+topic: pipelines
+question: In which order do the processors of a pipeline run?
+correct: In the order of the list in the pipeline
+wrong:
+  - In the alphabetical order of their names
+  - In the order of the processors section
+  - All together, each with a copy of the data
+explanation:
+  en: So put memory_limiter first. Then drop data, before you do more work with it.
+  pt: Por isso, põe memory_limiter em primeiro. Depois elimina dados, antes de trabalhares mais com eles.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []

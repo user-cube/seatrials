@@ -1,0 +1,12 @@
+topic: debugging-pipelines
+question: Which port has the internal metrics of the Collector, by default?
+correct: "8888"
+wrong:
+  - "4317"
+  - "4318"
+  - "55679"
+explanation:
+  en: It is in the Prometheus format. 55679 is zPages, and 4317 and 4318 are OTLP.
+  pt: Está no formato do Prometheus. 55679 é zPages, e 4317 e 4318 são OTLP.
+source: https://opentelemetry.io/docs/collector/internal-telemetry/
+reviewedBy: []

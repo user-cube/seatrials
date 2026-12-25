@@ -1,0 +1,35 @@
+summary:
+  en: Environment variables with OTEL_ work the same in most languages.
+  pt: As variáveis de ambiente com OTEL_ funcionam igual na maioria das linguagens.
+concepts:
+  - term:
+      en: OTEL_SERVICE_NAME
+      pt: OTEL_SERVICE_NAME
+    text:
+      en: "The name. Other attributes: OTEL_RESOURCE_ATTRIBUTES."
+      pt: "O nome. Outros atributos: OTEL_RESOURCE_ATTRIBUTES."
+  - term:
+      en: OTEL_EXPORTER_OTLP_ENDPOINT
+      pt: OTEL_EXPORTER_OTLP_ENDPOINT
+    text:
+      en: 4317 is gRPC, 4318 is HTTP.
+      pt: 4317 é gRPC, 4318 é HTTP.
+  - term:
+      en: OTEL_TRACES_SAMPLER
+      pt: OTEL_TRACES_SAMPLER
+    text:
+      en: parentbased_always_on by default.
+      pt: parentbased_always_on por omissão.
+  - term:
+      en: OTEL_CONFIG_FILE
+      pt: OTEL_CONFIG_FILE
+    text:
+      en: A YAML file for everything. It has priority.
+      pt: Um ficheiro YAML para tudo. Tem prioridade.
+exam:
+  - en: The general HTTP address gets /v1/traces. The address of one signal does not.
+    pt: O endereço HTTP geral recebe /v1/traces. O endereço de um só sinal não.
+  - en: The variable for one signal wins over the general one.
+    pt: A variável de um só sinal ganha à geral.
+  - en: OTEL_TRACES_EXPORTER=console is good to test.
+    pt: OTEL_TRACES_EXPORTER=console é bom para testar.

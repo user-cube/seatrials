@@ -1,0 +1,12 @@
+topic: semantic-conventions
+question: Why does OpenTelemetry have semantic conventions?
+correct: The same thing has the same name in every service
+wrong:
+  - Each team can choose its own names for its services
+  - The names of the attributes are shorter in the network
+  - Only the correct services can send data to a backend
+explanation:
+  en: For example, http.request.method. So one query works for services in different languages.
+  pt: Por exemplo, http.request.method. Assim, uma query funciona para serviços em linguagens diferentes.
+source: https://opentelemetry.io/docs/concepts/semantic-conventions/
+reviewedBy: []

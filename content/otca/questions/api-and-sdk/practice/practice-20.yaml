@@ -1,0 +1,12 @@
+topic: sdk-pipelines
+question: Which of these is a pull exporter for metrics?
+correct: The Prometheus exporter
+wrong:
+  - The OTLP exporter
+  - The console exporter
+  - The batch exporter
+explanation:
+  en: It opens a port, and Prometheus reads it. OTLP pushes the data.
+  pt: Abre uma porta, e o Prometheus lê-a. O OTLP envia os dados.
+source: https://opentelemetry.io/docs/specs/otel/metrics/sdk/
+reviewedBy: []

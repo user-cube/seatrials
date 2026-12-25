@@ -1,0 +1,58 @@
+sources:
+  - - "OpenTelemetry: OTLP exporter"
+    - https://opentelemetry.io/docs/specs/otel/protocol/exporter/
+  - - "Collector: Troubleshooting"
+    - https://opentelemetry.io/docs/collector/troubleshooting/
+  - - "Collector: Gateway"
+    - https://opentelemetry.io/docs/collector/deploy/gateway/
+items:
+  - sign: No telemetry at all
+    run: OTEL_TRACES_EXPORTER=console
+    text:
+      en: Is it on the console? Then the application is right, and the address or the port is wrong.
+      pt: Está na consola? Então a aplicação está bem, e o endereço ou a porta está mal.
+  - sign: Connection refused to the Collector
+    run: kubectl logs deploy/otelcol
+    text:
+      en: The receiver listens on localhost. Use 0.0.0.0 in a container.
+      pt: O receiver escuta em localhost. Usa 0.0.0.0 num container.
+  - sign: A strange protocol error
+    run: env | grep OTEL_EXPORTER
+    text:
+      en: gRPC goes to 4317, and HTTP to 4318.
+      pt: gRPC vai para 4317, e HTTP para 4318.
+  - sign: 404 from the Collector
+    run: env | grep ENDPOINT
+    text:
+      en: The address for one signal needs /v1/traces at the end.
+      pt: O endereço de um só sinal precisa de /v1/traces no fim.
+  - sign: The service is unknown_service
+    run: env | grep OTEL_SERVICE_NAME
+    text:
+      en: Set OTEL_SERVICE_NAME.
+      pt: Define OTEL_SERVICE_NAME.
+  - sign: One request, two traces
+    run: curl -v <url>
+    text:
+      en: traceparent does not arrive. Look at the proxy, and at OTEL_PROPAGATORS.
+      pt: O traceparent não chega. Vê o proxy, e OTEL_PROPAGATORS.
+  - sign: The last spans of a script are missing
+    run: provider.shutdown()
+    text:
+      en: The batch processor had no time to send them.
+      pt: O batch processor não teve tempo de os enviar.
+  - sign: The Collector starts, but a component does nothing
+    run: otelcol validate --config=config.yaml
+    text:
+      en: It is not in a pipeline, or not in service.extensions.
+      pt: Não está numa pipeline, ou não está em service.extensions.
+  - sign: Data arrives, and is not sent
+    run: curl localhost:8888/metrics
+    text:
+      en: Compare accepted_spans, sent_spans and send_failed_spans.
+      pt: Compara accepted_spans, sent_spans e send_failed_spans.
+  - sign: Metrics jump up and down
+    run: curl localhost:8888/metrics
+    text:
+      en: Two writers for one time series. Add an attribute for the instance.
+      pt: Dois escritores para uma série temporal. Acrescenta um atributo para a instância.

@@ -1,0 +1,12 @@
+topic: transforming-data
+question: In OTTL, what does "where" do in a statement?
+correct: The statement runs only if the condition is true
+wrong:
+  - The statement runs in another Collector
+  - The statement writes its result to a file
+  - The statement runs only one time in an hour
+explanation:
+  en: 'For example: set(log.body, "empty") where log.body == nil.'
+  pt: 'Por exemplo: set(log.body, "empty") where log.body == nil.'
+source: https://opentelemetry.io/docs/collector/transforming-telemetry/
+reviewedBy: []

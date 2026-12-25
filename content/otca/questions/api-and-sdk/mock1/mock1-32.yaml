@@ -1,0 +1,12 @@
+topic: sdk-pipelines
+question: A metric has an attribute with the user ID, and it costs too much. How do you remove the attribute in the SDK?
+correct: With a View
+wrong:
+  - With a sampler
+  - With a propagator
+  - With a span link
+explanation:
+  en: A View can also change the name or the buckets, or drop the metric.
+  pt: Uma View também pode mudar o nome ou os buckets, ou deitar fora a métrica.
+source: https://opentelemetry.io/docs/specs/otel/metrics/sdk/
+reviewedBy: []

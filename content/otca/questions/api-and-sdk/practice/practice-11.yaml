@@ -1,0 +1,12 @@
+topic: composability-and-extension
+question: What does a resource detector do?
+correct: It finds out where the process runs, and adds attributes
+wrong:
+  - It finds errors in the code, and corrects them by itself
+  - It finds unused spans, and then deletes them at the end
+  - It finds the nearest Collector, and opens a connection
+explanation:
+  en: For example, the container ID, the operating system or the cloud region.
+  pt: Por exemplo, o ID do container, o sistema operativo ou a região da cloud.
+source: https://opentelemetry.io/docs/concepts/resources/
+reviewedBy: []

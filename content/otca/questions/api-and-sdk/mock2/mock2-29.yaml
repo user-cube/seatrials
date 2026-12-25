@@ -1,0 +1,12 @@
+topic: sdk-pipelines
+question: What is head sampling?
+correct: The decision is made at the start of the trace
+wrong:
+  - The decision is made after the trace is complete
+  - The decision is made by the backend, each night
+  - The decision is made for each attribute of a span
+explanation:
+  en: It is simple and cheap, but it does not know yet if there will be an error.
+  pt: É simples e barato, mas ainda não sabe se vai haver um erro.
+source: https://opentelemetry.io/docs/concepts/sampling/
+reviewedBy: []

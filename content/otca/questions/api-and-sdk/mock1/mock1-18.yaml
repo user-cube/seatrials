@@ -1,0 +1,12 @@
+topic: composability-and-extension
+question: You want to add an attribute to every span when it starts, in one place. What do you write?
+correct: A custom span processor
+wrong:
+  - A custom span exporter
+  - A custom propagator
+  - A custom trace ID
+explanation:
+  en: It has the methods OnStart and OnEnd. In OnStart, the span can still be changed.
+  pt: Tem os métodos OnStart e OnEnd. Em OnStart, o span ainda pode ser mudado.
+source: https://opentelemetry.io/docs/specs/otel/trace/sdk/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: composability-and-extension
+question: How many span processors can a TracerProvider have?
+correct: Many, and each one gets the spans in its turn
+wrong:
+  - One, and it must be the batch span processor
+  - Two, one for the start and one for the end
+  - None, because only the Collector has them
+explanation:
+  en: For example, one adds attributes, and the next one sends the batches.
+  pt: Por exemplo, um acrescenta atributos, e o seguinte envia os lotes.
+source: https://opentelemetry.io/docs/specs/otel/trace/sdk/
+reviewedBy: []

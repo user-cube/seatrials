@@ -1,0 +1,29 @@
+summary:
+  en: Stateless is easy. Scraping and tail sampling need a plan.
+  pt: Sem estado é fácil. Scraping e tail sampling precisam de um plano.
+concepts:
+  - term:
+      en: Stateless
+      pt: Sem estado
+    text:
+      en: More replicas, and a load balancer.
+      pt: Mais réplicas, e um load balancer.
+  - term:
+      en: Scrapers
+      pt: Scrapers
+    text:
+      en: "Divide the targets: Target Allocator."
+      pt: "Dividir os alvos: Target Allocator."
+  - term:
+      en: Tail sampling
+      pt: Tail sampling
+    text:
+      en: "A whole trace in one Collector: loadbalancing exporter."
+      pt: "Um trace inteiro num só Collector: loadbalancing exporter."
+exam:
+  - en: "refused_spans grows: memory limit. Add Collectors."
+    pt: "refused_spans cresce: limite de memória. Acrescenta Collectors."
+  - en: "The queue is full and the backend is slow: more Collectors make it worse."
+    pt: "A fila está cheia e o backend está lento: mais Collectors pioram."
+  - en: Think about more capacity at 60 to 70% of the queue.
+    pt: Pensa em mais capacidade aos 60 a 70% da fila.

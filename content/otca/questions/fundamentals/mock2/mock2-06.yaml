@@ -1,0 +1,12 @@
+topic: instrumentation
+question: What is the fastest way to get the first traces from a Java application that you did not write?
+correct: The Java agent, which needs no change in the code
+wrong:
+  - A new span in each method, with the OpenTelemetry API
+  - A new version of the application, written in Go
+  - A log file, which you read by hand each evening
+explanation:
+  en: It knows many libraries and frameworks. Later, add your own spans for the business logic.
+  pt: Conhece muitas bibliotecas e frameworks. Mais tarde, acrescenta os teus próprios spans para a lógica do negócio.
+source: https://opentelemetry.io/docs/zero-code/
+reviewedBy: []

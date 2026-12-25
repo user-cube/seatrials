@@ -1,0 +1,12 @@
+topic: telemetry-data
+question: What is the difference between monitoring and observability?
+correct: Monitoring watches known problems, observability helps with new ones
+wrong:
+  - Monitoring is for the traces, observability is only for the metrics
+  - Monitoring needs an agent, observability works without any telemetry
+  - Monitoring is for the production, observability is only for the tests
+explanation:
+  en: An alert says that something is wrong. With good telemetry, you can ask why, also for a problem that nobody expected.
+  pt: Um alerta diz que algo está mal. Com boa telemetria, podes perguntar porquê, mesmo num problema que ninguém esperava.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

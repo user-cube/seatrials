@@ -1,0 +1,12 @@
+topic: pipelines
+question: Two pipelines use the same receiver. What happens to the data?
+correct: Both of the pipelines get all of it
+wrong:
+  - Each of the pipelines gets a half
+  - Only the first pipeline gets it
+  - The Collector refuses to start
+explanation:
+  en: There is one receiver, and it sends a copy to each pipeline.
+  pt: Há um só receiver, e ele envia uma cópia para cada pipeline.
+source: https://opentelemetry.io/docs/collector/architecture/
+reviewedBy: []

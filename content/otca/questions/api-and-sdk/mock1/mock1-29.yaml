@@ -1,0 +1,12 @@
+topic: signals
+question: You put the customer number in the baggage. Where do you see it in the next service?
+correct: In the context, but not yet in the spans
+wrong:
+  - In each of the spans, as a normal attribute
+  - In the resource, next to the service name
+  - In the backend, on a special page for it
+explanation:
+  en: Baggage is separate from the attributes. Read it, and add it to the span yourself, or use a processor.
+  pt: A baggage está separada dos atributos. Lê-a, e acrescenta-a tu ao span, ou usa um processor.
+source: https://opentelemetry.io/docs/concepts/signals/baggage/
+reviewedBy: []

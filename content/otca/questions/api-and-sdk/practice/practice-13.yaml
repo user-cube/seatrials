@@ -1,0 +1,12 @@
+topic: sdk-configuration
+question: The backend needs a key in a header. How do you give it to the OTLP exporter?
+correct: With OTEL_EXPORTER_OTLP_HEADERS
+wrong:
+  - With OTEL_RESOURCE_ATTRIBUTES
+  - With OTEL_TRACES_SAMPLER_ARG
+  - With OTEL_BSP_MAX_QUEUE_SIZE
+explanation:
+  en: The form is key=value. Take the value from a Secret, and not from the code.
+  pt: A forma é chave=valor. Tira o valor de um Secret, e não do código.
+source: https://opentelemetry.io/docs/specs/otel/protocol/exporter/
+reviewedBy: []

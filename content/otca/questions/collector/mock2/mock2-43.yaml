@@ -1,0 +1,12 @@
+topic: deployment
+question: What is a distribution of the Collector?
+correct: A build of the Collector with a chosen list of components
+wrong:
+  - A list of all the hosts where the Collector is running
+  - A copy of the telemetry, for each region of the company
+  - A plan that says when each of the Collectors restarts
+explanation:
+  en: core has few, and contrib has many. With the builder (ocb), you make your own.
+  pt: core tem poucos, e contrib tem muitos. Com o builder (ocb), fazes a tua.
+source: https://opentelemetry.io/docs/collector/distributions/
+reviewedBy: []

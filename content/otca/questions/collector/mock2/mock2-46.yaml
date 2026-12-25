@@ -1,0 +1,12 @@
+topic: scaling
+question: The queue of the exporter is always full, because the database is slow. What do more Collectors do?
+correct: They make it worse, with more load on the database
+wrong:
+  - They make it better, with less load on the database
+  - They change nothing, because the queue is shared
+  - They delete the queue, and send the data directly
+explanation:
+  en: Solve the problem of the database first, or send less data.
+  pt: Resolve primeiro o problema da base de dados, ou envia menos dados.
+source: https://opentelemetry.io/docs/collector/scaling/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: sdk-configuration
+question: You want the traces on the console, and not on the network, while you develop. What do you set?
+correct: OTEL_TRACES_EXPORTER=console
+wrong:
+  - OTEL_TRACES_SAMPLER=console
+  - OTEL_PROPAGATORS=console
+  - OTEL_SERVICE_NAME=console
+explanation:
+  en: otlp is the default, and none turns the export off.
+  pt: otlp é o valor por omissão, e none desliga a exportação.
+source: https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/
+reviewedBy: []

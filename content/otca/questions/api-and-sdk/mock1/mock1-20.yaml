@@ -1,0 +1,12 @@
+topic: sdk-configuration
+question: Which environment variable has the address for all the OTLP data?
+correct: OTEL_EXPORTER_OTLP_ENDPOINT
+wrong:
+  - OTEL_COLLECTOR_ADDRESS
+  - OTEL_RESOURCE_ATTRIBUTES
+  - OTEL_PROPAGATORS
+explanation:
+  en: There is one for each signal too, such as OTEL_EXPORTER_OTLP_TRACES_ENDPOINT, and it has priority.
+  pt: Há também uma para cada sinal, como OTEL_EXPORTER_OTLP_TRACES_ENDPOINT, e essa tem prioridade.
+source: https://opentelemetry.io/docs/specs/otel/protocol/exporter/
+reviewedBy: []

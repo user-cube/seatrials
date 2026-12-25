@@ -1,0 +1,12 @@
+topic: transforming-data
+question: 'What does this statement do: delete_key(span.attributes, "http.request.header.authorization")?'
+correct: It removes one attribute from the spans
+wrong:
+  - It removes the spans that have this attribute
+  - It removes the header from the HTTP request
+  - It removes the access of users to the spans
+explanation:
+  en: It is OTTL, in the transform processor. The span itself stays.
+  pt: É OTTL, no transform processor. O span em si fica.
+source: https://opentelemetry.io/docs/collector/transforming-telemetry/
+reviewedBy: []

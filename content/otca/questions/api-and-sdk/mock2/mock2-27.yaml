@@ -1,0 +1,12 @@
+topic: signals
+question: How do the logs of an application usually get into OpenTelemetry?
+correct: A bridge takes them from the log library that you use
+wrong:
+  - You write all of the log lines again, with a new API
+  - The backend reads them from the memory of the process
+  - The sampler makes a log line from each of the spans
+explanation:
+  en: You keep your log library. The bridge, also called an appender, uses the Logs API.
+  pt: Continuas com a tua biblioteca de logs. A bridge, também chamada appender, usa a Logs API.
+source: https://opentelemetry.io/docs/concepts/signals/logs/
+reviewedBy: []

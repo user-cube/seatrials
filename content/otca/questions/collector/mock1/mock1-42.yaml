@@ -1,0 +1,12 @@
+topic: deployment
+question: What is the agent pattern of the Collector?
+correct: One Collector near each application, on the same host
+wrong:
+  - One Collector for all of the clusters of a company
+  - One Collector inside the database of the backend
+  - One Collector that only a person starts, for a test
+explanation:
+  en: In Kubernetes, this is a DaemonSet or a sidecar. The application sends its data to localhost or to the node.
+  pt: Em Kubernetes, isto é um DaemonSet ou um sidecar. A aplicação envia os dados para o localhost ou para o nó.
+source: https://opentelemetry.io/docs/collector/deploy/agent/
+reviewedBy: []

@@ -1,0 +1,35 @@
+summary:
+  en: Resource, then scope, then the data itself.
+  pt: Resource, depois scope, depois os próprios dados.
+concepts:
+  - term:
+      en: Resource
+      pt: Resource
+    text:
+      en: "Who produced it: service, Pod, host."
+      pt: "Quem o produziu: serviço, Pod, host."
+  - term:
+      en: Scope
+      pt: Scope
+    text:
+      en: Which library or module, with its version.
+      pt: Que biblioteca ou módulo, com a versão.
+  - term:
+      en: Span context
+      pt: Span context
+    text:
+      en: Trace ID, span ID, flags, state. It goes to the next service.
+      pt: Trace ID, span ID, flags, state. Vai para o serviço seguinte.
+  - term:
+      en: Log record
+      pt: Log record
+    text:
+      en: Timestamp, severity, body, attributes, trace ID.
+      pt: Timestamp, severidade, body, atributos, trace ID.
+exam:
+  - en: "Delta: the change since the last report. Cumulative: the total since the start."
+    pt: "Delta: a mudança desde o último relatório. Cumulative: o total desde o início."
+  - en: "Monotonic: it can only grow."
+    pt: "Monotónico: só pode crescer."
+  - en: "Severity: 9 to 12 is INFO, 17 to 20 is ERROR."
+    pt: "Severidade: 9 a 12 é INFO, 17 a 20 é ERROR."

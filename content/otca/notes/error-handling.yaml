@@ -1,0 +1,33 @@
+summary:
+  en: Lose telemetry before you hurt the application.
+  pt: Antes perder telemetria do que prejudicar a aplicação.
+concepts:
+  - term:
+      en: sending_queue
+      pt: sending_queue
+    text:
+      en: Waits in memory, 1000 by default.
+      pt: Espera em memória, 1000 por omissão.
+  - term:
+      en: retry_on_failure
+      pt: retry_on_failure
+    text:
+      en: Waits longer each time, for 5 minutes.
+      pt: Espera mais de cada vez, durante 5 minutos.
+  - term:
+      en: file_storage
+      pt: file_storage
+    text:
+      en: The queue on the disk, for a restart.
+      pt: A fila no disco, para um reinício.
+  - term:
+      en: Kafka
+      pt: Kafka
+    text:
+      en: Between two Collectors, for the most important data.
+      pt: Entre dois Collectors, para os dados mais importantes.
+exam:
+  - en: No unhandled exceptions at runtime. A wrong configuration can fail at the start.
+    pt: Sem exceções não tratadas em execução. Uma configuração errada pode falhar no início.
+  - en: "Queue full or time over: data is lost."
+    pt: "Fila cheia ou tempo esgotado: perdem-se dados."

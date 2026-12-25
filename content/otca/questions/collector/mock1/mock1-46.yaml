@@ -1,0 +1,12 @@
+topic: scaling
+question: The metric otelcol_processor_refused_spans grows. What does it mean?
+correct: The memory limiter refuses data, so you may need more Collectors
+wrong:
+  - The backend is refusing the password, so you must write a new one
+  - The sampler removes the traces, so you must set a higher percentage
+  - The receivers have no work to do, so you can stop some Collectors
+explanation:
+  en: Look at the queue of the exporter too. If the backend is slow, more Collectors do not help.
+  pt: Vê também a fila do exporter. Se o backend está lento, mais Collectors não ajudam.
+source: https://opentelemetry.io/docs/collector/scaling/
+reviewedBy: []

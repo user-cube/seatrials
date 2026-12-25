@@ -1,0 +1,12 @@
+topic: agents
+question: What is a limit of a zero-code agent?
+correct: It does not know what happens inside your own functions
+wrong:
+  - It cannot create any span for an incoming HTTP request
+  - It cannot send its data to a Collector over the network
+  - It does not work if the service has a service.name
+explanation:
+  en: Use the API for your own spans. They join the trace of the agent.
+  pt: Usa a API para os teus próprios spans. Eles juntam-se ao trace do agente.
+source: https://opentelemetry.io/docs/concepts/instrumentation/zero-code/
+reviewedBy: []

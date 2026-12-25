@@ -1,0 +1,12 @@
+topic: context-propagation
+question: What is the job of tracestate?
+correct: Additional data of the vendors, next to traceparent
+wrong:
+  - The error status of all of the spans in the trace
+  - The number of the spans that the trace has now
+  - The attributes of the user, such as the country
+explanation:
+  en: It is optional. Each system has its own key in it, and leaves the others as they are.
+  pt: É opcional. Cada sistema tem a sua própria chave lá, e deixa as outras como estão.
+source: https://www.w3.org/TR/trace-context/
+reviewedBy: []

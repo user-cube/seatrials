@@ -1,0 +1,12 @@
+topic: sdk-configuration
+question: What does OTEL_TRACES_SAMPLER=parentbased_traceidratio with OTEL_TRACES_SAMPLER_ARG=0.1 do?
+correct: It keeps about 10% of the new traces, and follows the parent
+wrong:
+  - It keeps the first 10 traces of each second, and drops the others
+  - It keeps the traces that need more than 0.1 seconds, and no others
+  - It keeps 10% of the spans in each trace, and removes their parents
+explanation:
+  en: If there is a parent, the decision of the parent counts. So a trace is complete, or not there at all.
+  pt: Se há um pai, conta a decisão do pai. Assim, um trace está completo, ou não existe.
+source: https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/
+reviewedBy: []

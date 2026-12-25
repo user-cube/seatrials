@@ -1,0 +1,12 @@
+topic: pipelines
+question: A Collector must read the log files of a host. Which receiver do you use?
+correct: filelog
+wrong:
+  - prometheus
+  - zipkin
+  - otlp
+explanation:
+  en: It reads new lines, and can parse them. It is in the contrib distribution.
+  pt: Lê linhas novas, e pode interpretá-las. Está na distribuição contrib.
+source: https://opentelemetry.io/docs/platforms/kubernetes/collector/components/
+reviewedBy: []

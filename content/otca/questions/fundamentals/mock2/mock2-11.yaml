@@ -1,0 +1,12 @@
+topic: analysis-and-outcomes
+question: A metric shows more errors since 10:00. What is a good next step?
+correct: Look at traces with errors after this time, and at their logs
+wrong:
+  - Delete the metric, and create one with a higher limit for errors
+  - Restart all of the services, and look at the metric the next day
+  - Add more replicas of the backend, and send all of the traces twice
+explanation:
+  en: The signals work together. An exemplar even connects a point of a metric to a trace.
+  pt: Os sinais funcionam juntos. Um exemplar até liga um ponto de uma métrica a um trace.
+source: https://opentelemetry.io/docs/concepts/signals/
+reviewedBy: []

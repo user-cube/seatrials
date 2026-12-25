@@ -1,0 +1,12 @@
+topic: context-propagation
+question: Service A sends the headers of Zipkin (B3), and service B only reads W3C Trace Context. How do you connect them?
+correct: Configure a propagator that both of them know
+wrong:
+  - Configure a sampler with the same rate in both
+  - Configure the same service name in both of them
+  - Configure one exporter for the two of them
+explanation:
+  en: OTEL_PROPAGATORS takes a list, such as tracecontext,baggage,b3. This is useful in a migration.
+  pt: OTEL_PROPAGATORS aceita uma lista, como tracecontext,baggage,b3. Isto é útil numa migração.
+source: https://opentelemetry.io/docs/specs/otel/context/api-propagators/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: data-model
+question: How is the data of OTLP organized?
+correct: By resource, then by scope, then the spans or metrics
+wrong:
+  - By hour, then by user, then the spans or metrics
+  - By trace, then by backend, then the attributes
+  - By size, then by price, then the attributes
+explanation:
+  en: So the attributes of the resource are sent only once for many spans.
+  pt: Assim, os atributos do resource são enviados só uma vez para muitos spans.
+source: https://opentelemetry.io/docs/specs/otel/protocol/
+reviewedBy: []

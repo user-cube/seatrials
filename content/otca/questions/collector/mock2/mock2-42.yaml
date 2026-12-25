@@ -1,0 +1,12 @@
+topic: deployment
+question: When is it all right to send telemetry straight to the backend, without a Collector?
+correct: In development, or in a very small environment
+wrong:
+  - In a big company, with many teams and services
+  - In a system with secrets in the attributes
+  - In a system that needs tail sampling
+explanation:
+  en: The Collector gives retries, batches, filters and a central place for changes.
+  pt: O Collector dá novas tentativas, lotes, filtros e um sítio central para mudanças.
+source: https://opentelemetry.io/docs/collector/deploy/other/no-collector/
+reviewedBy: []

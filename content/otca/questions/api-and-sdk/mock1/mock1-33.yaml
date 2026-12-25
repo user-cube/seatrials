@@ -1,0 +1,12 @@
+topic: sdk-pipelines
+question: What does a periodic metric reader do?
+correct: It collects the metrics at an interval, and exports them
+wrong:
+  - It reads the metrics of the other services in the cluster
+  - It exports each of the measurements when it is made
+  - It deletes the metrics that nobody reads for one hour
+explanation:
+  en: "The interval is 60 seconds by default. With Prometheus it is the opposite: the backend comes to read."
+  pt: "O intervalo é 60 segundos por omissão. Com o Prometheus é o contrário: o backend vem ler."
+source: https://opentelemetry.io/docs/specs/otel/metrics/sdk/
+reviewedBy: []

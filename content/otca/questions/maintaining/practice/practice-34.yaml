@@ -1,0 +1,12 @@
+topic: broken-traces
+question: A new thread does a part of the work, and its span is in another trace. Why?
+correct: The context was not given to the new thread
+wrong:
+  - The new thread has no service name of its own
+  - The new thread uses too much of the memory
+  - The exporter can only read the main thread
+explanation:
+  en: In many languages the active context belongs to one thread. Pass it, or use a tool of the SDK for it.
+  pt: Em muitas linguagens o contexto ativo pertence a uma thread. Passa-o, ou usa uma ferramenta do SDK para isso.
+source: https://opentelemetry.io/docs/specs/otel/context/
+reviewedBy: []

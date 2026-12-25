@@ -1,0 +1,12 @@
+topic: sdk-pipelines
+question: A short script ends, and its last spans never arrive. What is missing?
+correct: A shutdown of the provider, before the end
+wrong:
+  - A second exporter, for the end of the script
+  - A longer name, for the service of the script
+  - A propagator, for the headers of the script
+explanation:
+  en: The batch processor still has the spans in memory. shutdown and force flush send them.
+  pt: O batch processor ainda tem os spans em memória. O shutdown e o force flush enviam-nos.
+source: https://opentelemetry.io/docs/specs/otel/trace/sdk/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: broken-traces
+question: Two services show two separate traces for the same request. What is the most probable reason?
+correct: The context does not get from one to the other
+wrong:
+  - The two services have a different service.name
+  - The backend can show only one service in a trace
+  - The two services were written in two languages
+explanation:
+  en: "Look at the headers: is there a traceparent? A proxy or an old client can lose it."
+  pt: "Vê os cabeçalhos: há um traceparent? Um proxy ou um cliente antigo pode perdê-lo."
+source: https://opentelemetry.io/docs/concepts/context-propagation/
+reviewedBy: []

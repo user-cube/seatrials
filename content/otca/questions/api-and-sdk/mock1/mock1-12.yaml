@@ -1,0 +1,12 @@
+topic: data-model
+question: What is a resource in OpenTelemetry?
+correct: The entity that produces the telemetry, as attributes
+wrong:
+  - The memory that the SDK can use, as a number of bytes
+  - The backend that gets the telemetry, as an address
+  - The span that has no parent, as the start of a trace
+explanation:
+  en: For example, the service, the Pod and the host. All the signals of a process have the same resource.
+  pt: Por exemplo, o serviço, o Pod e o host. Todos os sinais de um processo têm o mesmo resource.
+source: https://opentelemetry.io/docs/concepts/resources/
+reviewedBy: []

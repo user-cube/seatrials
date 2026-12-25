@@ -1,0 +1,33 @@
+summary:
+  en: A metric says that there is a problem, a trace says where, a log says why.
+  pt: Uma métrica diz que há um problema, um trace diz onde, um log diz porquê.
+concepts:
+  - term:
+      en: SLI
+      pt: SLI
+    text:
+      en: What you measure, as the user sees it.
+      pt: O que medes, como o utilizador o vê.
+  - term:
+      en: SLO
+      pt: SLO
+    text:
+      en: The target for it, such as 99.9%.
+      pt: O objetivo para ele, como 99,9%.
+  - term:
+      en: Exemplar
+      pt: Exemplar
+    text:
+      en: Connects a point of a metric to a trace.
+      pt: Liga um ponto de uma métrica a um trace.
+  - term:
+      en: Sampling
+      pt: Sampling
+    text:
+      en: Keep a part that represents all.
+      pt: Guardar uma parte que representa tudo.
+exam:
+  - en: Percentiles show the slow requests. An average hides them.
+    pt: Os percentis mostram os pedidos lentos. Uma média esconde-os.
+  - en: A user ID in a metric is very expensive. Put it in a span.
+    pt: Um ID de utilizador numa métrica é muito caro. Põe-no num span.

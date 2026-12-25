@@ -1,0 +1,12 @@
+topic: signals
+question: What is different in an asynchronous instrument, such as an observable gauge?
+correct: The SDK calls your function, when it collects the metrics
+wrong:
+  - The SDK sends its value to the backend, without any export
+  - The value is calculated by the Collector, and not by the SDK
+  - The value is measured by each request, in its own new thread
+explanation:
+  en: It is good for values that already exist, such as the memory in use.
+  pt: É bom para valores que já existem, como a memória em uso.
+source: https://opentelemetry.io/docs/specs/otel/metrics/api/
+reviewedBy: []

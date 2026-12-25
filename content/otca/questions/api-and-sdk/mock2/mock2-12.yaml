@@ -1,0 +1,12 @@
+topic: data-model
+question: Which information does an attribute have?
+correct: A key and a value
+wrong:
+  - A time and a place
+  - A parent and a child
+  - A name and a password
+explanation:
+  en: The value is a text, a number, a boolean, or a list. Use the semantic conventions for the key.
+  pt: O valor é um texto, um número, um booleano, ou uma lista. Usa as convenções semânticas para a chave.
+source: https://opentelemetry.io/docs/specs/otel/common/
+reviewedBy: []

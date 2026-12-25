@@ -1,0 +1,12 @@
+topic: context-propagation
+question: What are the four parts of a traceparent header?
+correct: Version, trace ID, parent ID and flags
+wrong:
+  - Name, trace ID, start time and end time
+  - Version, service name, span name and kind
+  - Host, port, trace ID and the password
+explanation:
+  en: For example, 00-<32 characters>-<16 characters>-01.
+  pt: Por exemplo, 00-<32 carateres>-<16 carateres>-01.
+source: https://www.w3.org/TR/trace-context/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: deployment
+question: In the OpenTelemetryCollector object of the Operator, which modes exist?
+correct: deployment, daemonset, statefulset and sidecar
+wrong:
+  - agent, server, database and proxy
+  - small, medium, large and unlimited
+  - traces, metrics, logs and profiles
+explanation:
+  en: The Operator creates the right Kubernetes object. sidecar adds a container to your Pods.
+  pt: O Operator cria o objeto Kubernetes certo. sidecar acrescenta um container aos teus Pods.
+source: https://opentelemetry.io/docs/platforms/kubernetes/operator/
+reviewedBy: []

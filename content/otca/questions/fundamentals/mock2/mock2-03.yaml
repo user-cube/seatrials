@@ -1,0 +1,12 @@
+topic: telemetry-data
+question: What does "vendor-neutral" mean for OpenTelemetry?
+correct: You can change the backend, and keep your instrumentation
+wrong:
+  - You can use it only with products that cost nothing at all
+  - You can sell your telemetry to more than one single company
+  - You can use only one backend, which the CNCF chooses for you
+explanation:
+  en: The API, the conventions and OTLP are the same for all of them.
+  pt: A API, as convenções e o OTLP são iguais para todos.
+source: https://opentelemetry.io/docs/what-is-opentelemetry/
+reviewedBy: []

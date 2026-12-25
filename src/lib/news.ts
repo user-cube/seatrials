@@ -8,6 +8,9 @@ export const NEWS: NewsEntry[] = [
   { date: '2026-12-26', page: 'exams', text: {
     en: ['The KCNA is ready, the CKA is in review, and the other exams are at an early stage', 'The exams at an early stage are now marked as Alpha. You can use them, but they can contain several mistakes, so check what looks wrong in the official pages. The seatrials tool marks them as experimental.'],
     pt: ['O KCNA está pronto, o CKA está em revisão, e os outros exames estão numa fase inicial', 'Os exames numa fase inicial têm agora a marca Alpha. Já os podes usar, mas podem conter vários erros, por isso confirma nas páginas oficiais o que te parecer errado. A ferramenta seatrials marca-os como experimentais.'] } },
+  { date: '2026-12-26', exam: 'otca', page: 'mocks', text: {
+    en: ['The OTCA opens, with OpenTelemetry', '157 questions, two mocks, notes on each of the 20 topics, and a quick reference.'],
+    pt: ['O OTCA abre, com o OpenTelemetry', '157 perguntas, dois mocks, notas sobre cada um dos 20 temas e uma referência rápida.'] } },
   { date: '2026-12-26', exam: 'kca', page: 'mocks', text: {
     en: ['The KCA opens, with Kyverno', '163 questions, two mocks, notes on each of the 30 topics, and a quick reference.'],
     pt: ['O KCA abre, com o Kyverno', '163 perguntas, dois mocks, notas sobre cada um dos 30 temas e uma referência rápida.'] } },

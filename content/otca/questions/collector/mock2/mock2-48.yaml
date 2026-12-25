@@ -1,0 +1,12 @@
+topic: pipelines
+question: Why does an exporter send the data in batches?
+correct: Fewer connections, and better compression
+wrong:
+  - Better accuracy, and smaller trace IDs
+  - More security, and no need for TLS
+  - No more retries, and no queue at all
+explanation:
+  en: Older configurations use the batch processor. Newer ones use batch in the sending_queue of the exporter.
+  pt: Configurações mais antigas usam o batch processor. As mais novas usam batch na sending_queue do exporter.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []

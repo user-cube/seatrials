@@ -1,0 +1,12 @@
+topic: signals
+question: You measure the number of requests that are active now. It goes up and down. Which instrument is right?
+correct: UpDownCounter
+wrong:
+  - Counter
+  - Histogram
+  - Baggage
+explanation:
+  en: A Counter can only grow. A Histogram is for a distribution, such as the time of a request.
+  pt: Um Counter só pode crescer. Um Histogram é para uma distribuição, como o tempo de um pedido.
+source: https://opentelemetry.io/docs/concepts/signals/metrics/
+reviewedBy: []

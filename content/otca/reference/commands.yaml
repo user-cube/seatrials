@@ -1,0 +1,76 @@
+sources:
+  - - "OpenTelemetry: Environment variables"
+    - https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/
+  - - "OpenTelemetry: Zero-code instrumentation"
+    - https://opentelemetry.io/docs/zero-code/
+  - - "Collector: Configuration"
+    - https://opentelemetry.io/docs/collector/configuration/
+items:
+  - title:
+      en: The SDK, by environment variables
+      pt: O SDK, por variáveis de ambiente
+    items:
+      - run: OTEL_SERVICE_NAME=shop
+        text:
+          en: The name of the service
+          pt: O nome do serviço
+      - run: OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=production
+        text:
+          en: More attributes of the resource
+          pt: Mais atributos do resource
+      - run: OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+        text:
+          en: Where to send
+          pt: Para onde enviar
+      - run: OTEL_TRACES_SAMPLER=parentbased_traceidratio OTEL_TRACES_SAMPLER_ARG=0.1
+        text:
+          en: Keep 10% of the traces
+          pt: Guardar 10% dos traces
+      - run: OTEL_PROPAGATORS=tracecontext,baggage,b3
+        text:
+          en: Which headers
+          pt: Que cabeçalhos
+      - run: OTEL_SDK_DISABLED=true
+        text:
+          en: Turn everything off
+          pt: Desligar tudo
+  - title:
+      en: Zero-code
+      pt: Zero-code
+    items:
+      - run: java -javaagent:opentelemetry-javaagent.jar -jar app.jar
+        text:
+          en: Java
+          pt: Java
+      - run: opentelemetry-instrument python app.py
+        text:
+          en: Python
+          pt: Python
+      - run: kubectl annotate ns shop instrumentation.opentelemetry.io/inject-java=true
+        text:
+          en: "With the Operator: all the new Pods of a namespace"
+          pt: "Com o Operator: todos os Pods novos de um namespace"
+  - title:
+      en: The Collector
+      pt: O Collector
+    items:
+      - run: otelcol --config=base.yaml --config=production.yaml
+        text:
+          en: Start with two files. The last one wins
+          pt: Começar com dois ficheiros. O último ganha
+      - run: otelcol validate --config=config.yaml
+        text:
+          en: Check the file
+          pt: Verificar o ficheiro
+      - run: otelcol components
+        text:
+          en: What this distribution has
+          pt: O que esta distribuição tem
+      - run: telemetrygen traces --otlp-insecure --traces 5
+        text:
+          en: Send test traces to localhost:4317
+          pt: Enviar traces de teste para localhost:4317
+      - run: curl localhost:8888/metrics | grep otelcol_
+        text:
+          en: Its own metrics
+          pt: As métricas dele próprio

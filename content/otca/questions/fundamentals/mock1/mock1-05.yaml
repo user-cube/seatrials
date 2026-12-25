@@ -1,0 +1,12 @@
+topic: semantic-conventions
+question: Which attribute has the logical name of a service?
+correct: service.name
+wrong:
+  - host.name
+  - app.title
+  - span.name
+explanation:
+  en: It belongs to the resource. Without it, the SDK uses unknown_service.
+  pt: Pertence ao resource. Sem ele, o SDK usa unknown_service.
+source: https://opentelemetry.io/docs/concepts/resources/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: schema-management
+question: Where is the schema URL set in the instrumentation?
+correct: When the code gets a tracer or a meter
+wrong:
+  - When the code ends each of the spans
+  - When the user opens the dashboard
+  - When the Collector starts its exporter
+explanation:
+  en: It is part of the instrumentation scope, together with the name and the version.
+  pt: Faz parte do instrumentation scope, com o nome e a versão.
+source: https://opentelemetry.io/docs/specs/otel/schemas/
+reviewedBy: []

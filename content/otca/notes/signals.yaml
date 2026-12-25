@@ -1,0 +1,41 @@
+summary:
+  en: Traces, metrics, logs and baggage. Profiles are newer.
+  pt: Traces, métricas, logs e baggage. Os profiles são mais novos.
+concepts:
+  - term:
+      en: Span kind
+      pt: Tipo de span
+    text:
+      en: SERVER, CLIENT, PRODUCER, CONSUMER, INTERNAL.
+      pt: SERVER, CLIENT, PRODUCER, CONSUMER, INTERNAL.
+  - term:
+      en: Span status
+      pt: Status do span
+    text:
+      en: Unset by default. Error, or Ok if you say so.
+      pt: Unset por omissão. Error, ou Ok se tu disseres.
+  - term:
+      en: Counter / UpDownCounter
+      pt: Counter / UpDownCounter
+    text:
+      en: Only grows / also goes down.
+      pt: Só cresce / também desce.
+  - term:
+      en: Gauge / Histogram
+      pt: Gauge / Histogram
+    text:
+      en: The value now / a distribution, for percentiles.
+      pt: O valor agora / uma distribuição, para percentis.
+  - term:
+      en: Baggage
+      pt: Baggage
+    text:
+      en: Keys and values that go to the next services.
+      pt: Chaves e valores que vão para os serviços seguintes.
+exam:
+  - en: A link connects spans of different traces. A parent is only one.
+    pt: Um link liga spans de traces diferentes. Pai há só um.
+  - en: Baggage is not in the spans, and is not secret.
+    pt: A baggage não está nos spans, e não é secreta.
+  - en: "Logs: keep your library, and add a bridge."
+    pt: "Logs: continua com a tua biblioteca, e acrescenta uma bridge."

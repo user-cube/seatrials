@@ -1,0 +1,35 @@
+summary:
+  en: "Traces: sampler, processor, exporter. Metrics: View, reader, exporter."
+  pt: "Traces: sampler, processor, exporter. Métricas: View, reader, exporter."
+concepts:
+  - term:
+      en: Batch processor
+      pt: Batch processor
+    text:
+      en: Many spans together, in the background. For production.
+      pt: Muitos spans juntos, em segundo plano. Para produção.
+  - term:
+      en: Simple processor
+      pt: Simple processor
+    text:
+      en: Each span at its end. For tests.
+      pt: Cada span quando acaba. Para testes.
+  - term:
+      en: View
+      pt: View
+    text:
+      en: "Changes a metric: name, buckets, attributes, or drop."
+      pt: "Muda uma métrica: nome, buckets, atributos, ou descartar."
+  - term:
+      en: Reader
+      pt: Reader
+    text:
+      en: Periodic pushes every 60 s. Prometheus is read.
+      pt: O periódico envia a cada 60 s. O Prometheus é lido.
+exam:
+  - en: "DROP, RECORD_ONLY, RECORD_AND_SAMPLE: only the last one is exported."
+    pt: "DROP, RECORD_ONLY, RECORD_AND_SAMPLE: só o último é exportado."
+  - en: A short program must call shutdown, or it loses the last spans.
+    pt: Um programa curto tem de chamar shutdown, ou perde os últimos spans.
+  - en: A full queue drops data. It never blocks the application.
+    pt: Uma fila cheia descarta dados. Nunca bloqueia a aplicação.

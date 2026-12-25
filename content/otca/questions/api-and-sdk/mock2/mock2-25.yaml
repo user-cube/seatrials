@@ -1,0 +1,12 @@
+topic: signals
+question: Which instrument do you use for the total number of orders?
+correct: Counter
+wrong:
+  - UpDownCounter
+  - Gauge
+  - Histogram
+explanation:
+  en: The number only grows. In the backend, you calculate how many there are per second.
+  pt: O número só cresce. No backend, calculas quantas há por segundo.
+source: https://opentelemetry.io/docs/concepts/signals/metrics/
+reviewedBy: []

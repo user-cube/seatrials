@@ -1,0 +1,12 @@
+topic: instrumentation
+question: Where should an application set up the SDK?
+correct: As early as possible, when it starts
+wrong:
+  - In each function that creates a span
+  - After the first request has arrived
+  - In the library that it uses the most
+explanation:
+  en: What starts before the SDK gives no telemetry. The other parts of the code use only the API.
+  pt: O que começa antes do SDK não dá telemetria. As outras partes do código usam só a API.
+source: https://opentelemetry.io/docs/concepts/instrumentation/code-based/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: scaling
+question: You add replicas of a Collector that scrapes Prometheus targets. What is the problem?
+correct: Each replica scrapes all the targets, and the data is repeated
+wrong:
+  - Each replica needs its own backend, and the price is much higher
+  - Each replica changes the names, and the queries stop working
+  - Each replica scrapes only once, and then it stops and restarts
+explanation:
+  en: The Target Allocator of the Operator divides the targets between the Collectors.
+  pt: O Target Allocator do Operator divide os targets entre os Collectors.
+source: https://opentelemetry.io/docs/platforms/kubernetes/operator/target-allocator/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: composability-and-extension
+question: Which part do you write yourself, to send spans to a system with its own special protocol?
+correct: A span exporter
+wrong:
+  - A sampler
+  - A tracer
+  - An ID generator
+explanation:
+  en: It receives batches of finished spans, and sends them. Try first if the system accepts OTLP.
+  pt: Recebe lotes de spans terminados, e envia-os. Vê primeiro se o sistema aceita OTLP.
+source: https://opentelemetry.io/docs/specs/otel/trace/sdk/
+reviewedBy: []

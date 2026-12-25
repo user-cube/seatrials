@@ -1,0 +1,21 @@
+summary:
+  en: The conventions change. A schema says how.
+  pt: As convenções mudam. Um schema diz como.
+concepts:
+  - term:
+      en: Schema URL
+      pt: Schema URL
+    text:
+      en: opentelemetry.io/schemas/<version>, in the resource and in the scope.
+      pt: opentelemetry.io/schemas/<versão>, no resource e no scope.
+  - term:
+      en: Schema file
+      pt: Ficheiro de schema
+    text:
+      en: The changes between versions, such as a new name.
+      pt: As mudanças entre versões, como um nome novo.
+exam:
+  - en: "An attribute has a new name: old dashboards and alerts find nothing."
+    pt: "Um atributo tem um nome novo: dashboards e alertas antigos não encontram nada."
+  - en: Convert the names in the Collector while you migrate.
+    pt: Converte os nomes no Collector enquanto migras.

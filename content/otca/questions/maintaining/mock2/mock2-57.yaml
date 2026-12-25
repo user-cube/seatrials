@@ -1,0 +1,12 @@
+topic: debugging-pipelines
+question: otelcol_receiver_accepted_spans grows, but otelcol_exporter_sent_spans does not. Where is the problem?
+correct: Between the receiver and the backend
+wrong:
+  - Between the application and the receiver
+  - In the instrumentation of the application
+  - In the headers of the HTTP requests
+explanation:
+  en: The data arrives. Look at the processors, and at otelcol_exporter_send_failed_spans.
+  pt: Os dados chegam. Vê os processors, e otelcol_exporter_send_failed_spans.
+source: https://opentelemetry.io/docs/collector/internal-telemetry/
+reviewedBy: []

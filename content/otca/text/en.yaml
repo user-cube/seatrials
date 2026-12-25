@@ -1,0 +1,114 @@
+intro: Practice exams and questions by topic about OpenTelemetry and its Collector. Study first, then test yourself here.
+mockp: 60 questions in 90 minutes, fully in English, like the real one. You can save and continue later.
+topicp: The curriculum in 20 topics, with instant answers. Each block is a question and fills in when you get it right.
+mocks:
+  mock1:
+    - "Mock 1: diagnostic"
+    - See where you stand once you have studied
+  mock2:
+    - "Mock 2: dress rehearsal"
+    - Another 60 new ones. Save it for the final days
+  mix:
+    - "Final mock: mixed"
+    - 60 with the same weights, starting with the ones you missed
+  all:
+    - "Final boss: every question"
+    - All the questions on the site, mocks and practice, with no clock. Save and continue whenever you want
+conf:
+  - - API / SDK
+    - What you call / what does the work.
+  - - SDK exporter / Collector exporter
+    - In your process / in the Collector. Both have the same name.
+  - - Span processor / Collector processor
+    - Code in the application / a step in a pipeline.
+  - - Resource / scope
+    - Which service / which library in it.
+  - - Attribute / baggage
+    - Stays in the span / travels to the next services.
+  - - Span event / span link
+    - A moment in the span / a connection to another span.
+  - - Unset / Ok
+    - No error is known / you say that it is good.
+  - - Counter / UpDownCounter / Gauge
+    - Only grows / also goes down, and a sum makes sense / a sum makes no sense.
+  - - Delta / cumulative
+    - Since the last report / since the start.
+  - - Head / tail sampling
+    - At the start, in the SDK / at the end, in the Collector.
+  - - traceparent / tracestate
+    - The IDs / additional data of the vendors.
+  - - Agent / gateway
+    - On each host / one central group.
+  - - Zero-code agent / Collector agent
+    - Inside the application, creates telemetry / next to it, forwards telemetry.
+  - - transform / filter
+    - Changes data / drops data.
+  - - Processor / connector
+    - Inside one pipeline / between two pipelines.
+labs:
+  - "A Collector with the smallest pipeline: one receiver and one exporter."
+  - Send one trace. You see its two spans, with the same trace ID and different kinds.
+  - Now with processors and a connector. The card number is gone, and there are metrics that you did not send.
+  - The metrics of the Collector about itself. Compare accepted and sent.
+  - Two spans with the Python API. Find the trace ID in the traceparent header, and the ID of the parent.
+  - A backend that does not exist. The sender has no problem, and the Collector tries again.
+  - Clean everything up.
+facts:
+  - - "60"
+    - multiple-choice questions
+  - - 90 min
+    - online, with a remote proctor
+  - - 75%
+    - to pass, or 45 correct
+  - - $250
+    - exam only, two attempts included
+  - - 12 months
+    - to schedule and take it
+  - - 2 years
+    - of validity
+rules:
+  - - Identification
+    - - Original, physical and unexpired document issued by a government, such as a passport, national ID card or driver's license.
+      - It must show your name, photo and signature. Biometric IDs without a signature are accepted.
+      - Photocopies, digital versions and temporary documents are not accepted.
+      - First and last name must match your Linux Foundation account exactly. You cannot change them once check-in starts.
+  - - Computer
+    - - Use a personal computer. Work computers are discouraged and virtual machines are not allowed.
+      - One active monitor only, a working microphone and a webcam you can move.
+      - Run the PSI system check some days before, and restart the computer before the exam.
+      - Close everything else. Turn off the firewall and antivirus scans if you can, and turn them on again afterwards.
+  - - Room and desk
+    - - A quiet, private and well-lit room, with the door closed and nobody else in it.
+      - Nothing on or under the desk, and no papers on the walls.
+      - No window or bright light behind you.
+  - - Check-in
+    - - '"Take Exam" opens 30 minutes before the scheduled time.'
+      - You photograph your ID, take a selfie and show the room with the webcam.
+      - Start no later than 30 minutes after the scheduled time. After that you lose the attempt, with no refund.
+      - You can cancel or reschedule only until 24 hours before.
+  - - During the exam
+    - - No notes, websites, phone, smart watch or second device.
+      - Do not read the questions aloud or leave the webcam view without permission.
+      - No food or gum. Clear liquids are fine in a clear bottle or glass without a label.
+  - - Afterwards
+    - - The result arrives by email within 24 hours.
+      - Never share exam questions, not even from memory. You can lose your certifications.
+      - To renew, pass OTCA again before it expires.
+links:
+  - - OTCA exam page
+    - https://training.linuxfoundation.org/certification/opentelemetry-certified-associate-otca/
+  - - Curriculum (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Candidate handbook
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - Instructions for multiple-choice exams
+    - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
+  - - PSI system check
+    - https://syscheck.bridge.psiexams.com/
+checked: Checked against the official pages on 25 December 2026. Rules and prices change, so confirm them there before your exam.
+courses:
+  - - "OpenTelemetry: Observability primer"
+    - https://opentelemetry.io/docs/concepts/observability-primer/
+    - "The words of the exam, on one page. After it, read the page of each signal: almost half of the exam is about the API and the SDK."
+refhint: OTLP, 4317, zPages…
+noteshint: Span, sampler, OTTL…

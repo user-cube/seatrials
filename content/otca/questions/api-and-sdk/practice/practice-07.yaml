@@ -1,0 +1,12 @@
+topic: data-model
+question: What is a span event?
+correct: A point in time in a span, with a name
+wrong:
+  - A second span that starts at the same time
+  - An alert that a span sends to a person
+  - A meeting of the team about a slow span
+explanation:
+  en: A typical example is an exception. If you want a duration, create a span.
+  pt: Um exemplo típico é uma exceção. Se queres uma duração, cria um span.
+source: https://opentelemetry.io/docs/concepts/signals/traces/
+reviewedBy: []

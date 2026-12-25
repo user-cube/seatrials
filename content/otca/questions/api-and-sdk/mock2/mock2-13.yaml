@@ -1,0 +1,12 @@
+topic: data-model
+question: In a log record, what is the difference between Timestamp and ObservedTimestamp?
+correct: When the event happened, and when it was collected
+wrong:
+  - When the event was collected, and when it was deleted
+  - When the application started, and when it stopped
+  - When the trace started, and when the log was read
+explanation:
+  en: The Timestamp can be missing in an old log file. The time of the collection is always known.
+  pt: O Timestamp pode faltar num ficheiro de log antigo. O momento da recolha é sempre conhecido.
+source: https://opentelemetry.io/docs/specs/otel/logs/data-model/
+reviewedBy: []

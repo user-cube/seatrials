@@ -1,0 +1,12 @@
+topic: instrumentation
+question: You write a span in your own code. What is the best place for a new one?
+correct: Around a piece of work that you want to measure
+wrong:
+  - Around each line of code, so that nothing is lost
+  - Around the code that starts and stops the SDK
+  - Around each variable that can change its value
+explanation:
+  en: Too many spans cost money, and make the trace hard to read.
+  pt: Demasiados spans custam dinheiro, e tornam o trace difícil de ler.
+source: https://opentelemetry.io/docs/concepts/instrumentation/code-based/
+reviewedBy: []

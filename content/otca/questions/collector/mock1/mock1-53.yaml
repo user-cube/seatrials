@@ -1,0 +1,12 @@
+topic: transforming-data
+question: Health checks create thousands of useless spans. Which processor removes them in the Collector?
+correct: filter
+wrong:
+  - batch
+  - resourcedetection
+  - memory_limiter
+explanation:
+  en: It drops everything that matches a condition. transform changes data, and does not drop it.
+  pt: Deita fora tudo o que corresponde a uma condição. O transform muda dados, e não os deita fora.
+source: https://opentelemetry.io/docs/collector/transforming-telemetry/
+reviewedBy: []

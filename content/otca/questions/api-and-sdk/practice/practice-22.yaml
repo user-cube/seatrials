@@ -1,0 +1,12 @@
+topic: context-propagation
+question: Requests from the internet arrive with a traceparent of an unknown sender. What is a good practice?
+correct: Ignore it at the edge, and start a new trace
+wrong:
+  - Always use it as the parent, without any check
+  - Refuse each of the requests with this header
+  - Copy it to the baggage of the next request
+explanation:
+  en: Somebody could use it to change your sampling or your traces.
+  pt: Alguém podia usá-lo para mudar o teu sampling ou os teus traces.
+source: https://opentelemetry.io/docs/concepts/context-propagation/
+reviewedBy: []

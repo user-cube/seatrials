@@ -1,0 +1,12 @@
+topic: collector-configuration
+question: What are the main sections of a Collector configuration?
+correct: receivers, processors, exporters, connectors, extensions, service
+wrong:
+  - inputs, filters, outputs, users, roles, storage
+  - traces, spans, links, events, status, resource
+  - agents, gateways, clusters, nodes, routes, jobs
+explanation:
+  en: The first ones define the components, and service says which ones are used.
+  pt: As primeiras definem os componentes, e service diz quais são usados.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []

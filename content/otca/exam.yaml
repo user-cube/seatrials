@@ -1,0 +1,269 @@
+id: otca
+name: OTCA
+title: OpenTelemetry Certified Associate
+questions: 60
+minutes: 90
+pass: 75
+price: 250
+domains:
+  - id: F
+    name: Fundamentals of Observability
+    weight: 18
+    perMock: 11
+    file: fundamentals
+    topics:
+      - telemetry-data
+      - semantic-conventions
+      - instrumentation
+      - analysis-and-outcomes
+  - id: A
+    name: The OpenTelemetry API and SDK
+    weight: 46
+    perMock: 27
+    file: api-and-sdk
+    topics:
+      - data-model
+      - composability-and-extension
+      - sdk-configuration
+      - signals
+      - sdk-pipelines
+      - context-propagation
+      - agents
+  - id: C
+    name: The OpenTelemetry Collector
+    weight: 26
+    perMock: 16
+    file: collector
+    topics:
+      - collector-configuration
+      - deployment
+      - scaling
+      - pipelines
+      - transforming-data
+  - id: M
+    name: Maintaining and Debugging Observability Pipelines
+    weight: 10
+    perMock: 6
+    file: maintaining
+    topics:
+      - broken-traces
+      - debugging-pipelines
+      - error-handling
+      - schema-management
+labs:
+  - |-
+    kind create cluster
+    cat > config.yaml <<EOF
+    receivers:
+      otlp:
+        protocols:
+          grpc: {endpoint: 0.0.0.0:4317}
+    exporters:
+      debug: {verbosity: detailed}
+    service:
+      pipelines:
+        traces: {receivers: [otlp], exporters: [debug]}
+    EOF
+    kubectl create configmap otelcol --from-file=config.yaml
+    kubectl apply -f - <<EOF
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata: {name: otelcol}
+    spec:
+      selector: {matchLabels: {app: otelcol}}
+      template:
+        metadata: {labels: {app: otelcol}}
+        spec:
+          volumes: [{name: config, configMap: {name: otelcol}}]
+          containers:
+          - name: otelcol
+            image: otel/opentelemetry-collector-contrib:0.167.0
+            args: [--config=/conf/config.yaml]
+            volumeMounts: [{name: config, mountPath: /conf}]
+    EOF
+    kubectl expose deployment otelcol --port=4317
+    kubectl rollout status deployment otelcol --timeout=180s
+  - |-
+    kubectl run gen1 --restart=Never --image=ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.167.0 -- traces --otlp-insecure --otlp-endpoint=otelcol:4317 --traces=1 --service=shop --telemetry-attributes='card="4111"'
+    kubectl wait pod gen1 --for=jsonpath='{.status.phase}'=Succeeded --timeout=120s
+    sleep 5
+    kubectl logs deployment/otelcol | grep -E "^ .*(service.name|Trace ID|Parent ID|Name  |Kind  |card)"
+  - |-
+    cat > config.yaml <<EOF
+    receivers:
+      otlp:
+        protocols:
+          grpc: {endpoint: 0.0.0.0:4317}
+    processors:
+      memory_limiter: {check_interval: 1s, limit_mib: 200}
+      transform:
+        trace_statements:
+        - delete_key(span.attributes, "card")
+        - set(resource.attributes["deployment.environment.name"], "test")
+    connectors:
+      spanmetrics: {metrics_flush_interval: 5s}
+    exporters:
+      debug: {verbosity: detailed}
+    service:
+      telemetry:
+        metrics:
+          readers: [{pull: {exporter: {prometheus: {host: 0.0.0.0, port: 8888}}}}]
+      pipelines:
+        traces: {receivers: [otlp], processors: [memory_limiter, transform], exporters: [debug, spanmetrics]}
+        metrics: {receivers: [spanmetrics], exporters: [debug]}
+    EOF
+    kubectl create configmap otelcol --from-file=config.yaml --dry-run=client -o yaml | kubectl apply -f -
+    kubectl rollout restart deployment otelcol
+    kubectl rollout status deployment otelcol --timeout=180s
+    kubectl run gen2 --restart=Never --image=ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.167.0 -- traces --otlp-insecure --otlp-endpoint=otelcol:4317 --traces=3 --service=shop --telemetry-attributes='card="4111"'
+    sleep 25
+    kubectl logs deployment/otelcol | grep -cE "card"
+    kubectl logs deployment/otelcol | grep -E "deployment.environment.name|Name: |DataType" | sort | uniq -c
+  - |-
+    pod=$(kubectl get pods -l app=otelcol --field-selector=status.phase=Running -o name | tail -1 | cut -d/ -f2)
+    kubectl get --raw /api/v1/namespaces/default/pods/$pod:8888/proxy/metrics | grep -E "^otelcol_(receiver_accepted|exporter_sent)_spans"
+  - |-
+    cat > app.py <<EOF
+    from opentelemetry import trace, propagate
+    tracer = trace.get_tracer("shop.orders", "1.0")
+    with tracer.start_as_current_span("place order") as order:
+        order.set_attribute("shop.order.items", 3)
+        with tracer.start_as_current_span("pay", kind=trace.SpanKind.CLIENT):
+            headers = {}
+            propagate.inject(headers)
+            print("headers:", headers)
+    EOF
+    kubectl create configmap app --from-file=app.py
+    kubectl apply -f - <<EOF
+    apiVersion: v1
+    kind: Pod
+    metadata: {name: app}
+    spec:
+      restartPolicy: Never
+      volumes: [{name: app, configMap: {name: app}}]
+      containers:
+      - name: app
+        image: python:3.13-slim
+        command: [sh, -c, "pip install -q opentelemetry-distro opentelemetry-exporter-otlp 2>/dev/null; opentelemetry-instrument python /app/app.py"]
+        env:
+        - {name: OTEL_SERVICE_NAME, value: orders}
+        - {name: OTEL_TRACES_EXPORTER, value: console}
+        - {name: OTEL_METRICS_EXPORTER, value: none}
+        - {name: OTEL_LOGS_EXPORTER, value: none}
+        volumeMounts: [{name: app, mountPath: /app}]
+    EOF
+    kubectl wait pod app --for=jsonpath='{.status.phase}'=Succeeded --timeout=240s
+    kubectl logs app
+  - |-
+    sed 's/^exporters:/exporters:\n  otlp_grpc: {endpoint: "nowhere:4317", tls: {insecure: true}}/; s/exporters: \[debug, spanmetrics\]/exporters: [otlp_grpc]/; s/exporters: \[debug\]/exporters: [otlp_grpc]/; s/receivers: \[spanmetrics\]/receivers: [otlp]/; /^connectors:/,/spanmetrics:/d' config.yaml > broken.yaml
+    kubectl create configmap otelcol --from-file=config.yaml=broken.yaml --dry-run=client -o yaml | kubectl apply -f -
+    kubectl rollout restart deployment otelcol
+    kubectl rollout status deployment otelcol --timeout=180s
+    kubectl run gen3 --restart=Never --image=ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.167.0 -- traces --otlp-insecure --otlp-endpoint=otelcol:4317 --traces=3
+    sleep 25
+    kubectl get pod gen3
+    kubectl logs deployment/otelcol | grep -i retry | cut -c1-200 | head -3
+  - kind delete cluster
+study:
+  telemetry-data:
+    - - Observability primer
+      - https://opentelemetry.io/docs/concepts/observability-primer/
+    - - Signals
+      - https://opentelemetry.io/docs/concepts/signals/
+  semantic-conventions:
+    - - Semantic conventions
+      - https://opentelemetry.io/docs/concepts/semantic-conventions/
+    - - The conventions
+      - https://opentelemetry.io/docs/specs/semconv/
+  instrumentation:
+    - - Instrumentation
+      - https://opentelemetry.io/docs/concepts/instrumentation/
+    - - Libraries
+      - https://opentelemetry.io/docs/concepts/instrumentation/libraries/
+  analysis-and-outcomes:
+    - - Observability primer
+      - https://opentelemetry.io/docs/concepts/observability-primer/
+    - - Sampling
+      - https://opentelemetry.io/docs/concepts/sampling/
+  data-model:
+    - - Metrics data model
+      - https://opentelemetry.io/docs/specs/otel/metrics/data-model/
+    - - Logs data model
+      - https://opentelemetry.io/docs/specs/otel/logs/data-model/
+    - - Resources
+      - https://opentelemetry.io/docs/concepts/resources/
+  composability-and-extension:
+    - - Overview of the specification
+      - https://opentelemetry.io/docs/specs/otel/overview/
+    - - Library guidelines
+      - https://opentelemetry.io/docs/specs/otel/library-guidelines/
+  sdk-configuration:
+    - - Environment variables
+      - https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/
+    - - OTLP exporter
+      - https://opentelemetry.io/docs/specs/otel/protocol/exporter/
+  signals:
+    - - Traces
+      - https://opentelemetry.io/docs/concepts/signals/traces/
+    - - Metrics
+      - https://opentelemetry.io/docs/concepts/signals/metrics/
+    - - Logs
+      - https://opentelemetry.io/docs/concepts/signals/logs/
+    - - Baggage
+      - https://opentelemetry.io/docs/concepts/signals/baggage/
+  sdk-pipelines:
+    - - Trace SDK
+      - https://opentelemetry.io/docs/specs/otel/trace/sdk/
+    - - Metrics SDK
+      - https://opentelemetry.io/docs/specs/otel/metrics/sdk/
+  context-propagation:
+    - - Context propagation
+      - https://opentelemetry.io/docs/concepts/context-propagation/
+    - - Propagators API
+      - https://opentelemetry.io/docs/specs/otel/context/api-propagators/
+  agents:
+    - - Zero-code instrumentation
+      - https://opentelemetry.io/docs/zero-code/
+    - - "Operator: automatic instrumentation"
+      - https://opentelemetry.io/docs/platforms/kubernetes/operator/automatic/
+  collector-configuration:
+    - - Configuration
+      - https://opentelemetry.io/docs/collector/configuration/
+  deployment:
+    - - Deployment
+      - https://opentelemetry.io/docs/collector/deploy/
+    - - Agent
+      - https://opentelemetry.io/docs/collector/deploy/agent/
+    - - Gateway
+      - https://opentelemetry.io/docs/collector/deploy/gateway/
+  scaling:
+    - - Scaling the Collector
+      - https://opentelemetry.io/docs/collector/scaling/
+    - - Target Allocator
+      - https://opentelemetry.io/docs/platforms/kubernetes/operator/target-allocator/
+  pipelines:
+    - - Architecture
+      - https://opentelemetry.io/docs/collector/architecture/
+  transforming-data:
+    - - Transforming telemetry
+      - https://opentelemetry.io/docs/collector/transforming-telemetry/
+    - - Sensitive data
+      - https://opentelemetry.io/docs/security/handling-sensitive-data/
+  broken-traces:
+    - - Context propagation
+      - https://opentelemetry.io/docs/concepts/context-propagation/
+    - - W3C Trace Context
+      - https://www.w3.org/TR/trace-context/
+  debugging-pipelines:
+    - - Troubleshooting
+      - https://opentelemetry.io/docs/collector/troubleshooting/
+    - - Internal telemetry
+      - https://opentelemetry.io/docs/collector/internal-telemetry/
+  error-handling:
+    - - Error handling
+      - https://opentelemetry.io/docs/specs/otel/error-handling/
+    - - Resiliency
+      - https://opentelemetry.io/docs/collector/resiliency/
+  schema-management:
+    - - Telemetry schemas
+      - https://opentelemetry.io/docs/specs/otel/schemas/

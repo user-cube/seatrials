@@ -51,3 +51,7 @@
   name: KCA
   title: Kyverno Certified Associate
   maturity: alpha
+- id: otca
+  name: OTCA
+  title: OpenTelemetry Certified Associate
+  maturity: alpha

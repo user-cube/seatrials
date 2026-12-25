@@ -1,0 +1,12 @@
+topic: sdk-pipelines
+question: Which aggregation does the SDK use by default for a Counter?
+correct: Sum
+wrong:
+  - Last value
+  - Histogram
+  - Drop
+explanation:
+  en: For a Gauge it is the last value, and for a Histogram it is a histogram with buckets.
+  pt: Para um Gauge é o último valor, e para um Histogram é um histograma com buckets.
+source: https://opentelemetry.io/docs/specs/otel/metrics/sdk/
+reviewedBy: []

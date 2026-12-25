@@ -1,0 +1,12 @@
+topic: agents
+question: Which languages have zero-code instrumentation?
+correct: Java, .NET, Python, JavaScript, PHP and Go
+wrong:
+  - Only Java, because it has a virtual machine
+  - Only the languages that a compiler builds
+  - All of them, because the kernel does the work
+explanation:
+  en: "How it works is different: bytecode in Java, monkey patching in Python, eBPF in Go."
+  pt: "A forma como funciona é diferente: bytecode em Java, monkey patching em Python, eBPF em Go."
+source: https://opentelemetry.io/docs/zero-code/
+reviewedBy: []

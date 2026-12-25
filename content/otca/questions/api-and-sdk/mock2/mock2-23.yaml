@@ -1,0 +1,12 @@
+topic: signals
+question: What is the default status of a span, when nothing went wrong?
+correct: Unset
+wrong:
+  - Ok
+  - Error
+  - Done
+explanation:
+  en: Libraries set Error only. Ok is for you, to say that this span is good in any case.
+  pt: As bibliotecas só definem Error. Ok é para ti, para dizer que este span está bom em qualquer caso.
+source: https://opentelemetry.io/docs/specs/otel/trace/api/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: signals
+question: You must report the temperature of a room. Which instrument do you use?
+correct: Gauge
+wrong:
+  - Counter
+  - Histogram
+  - UpDownCounter
+explanation:
+  en: A sum of temperatures makes no sense. If the sum of all the instances makes sense, it is an UpDownCounter.
+  pt: Uma soma de temperaturas não faz sentido. Se a soma de todas as instâncias faz sentido, é um UpDownCounter.
+source: https://opentelemetry.io/docs/specs/otel/metrics/supplementary-guidelines/
+reviewedBy: []

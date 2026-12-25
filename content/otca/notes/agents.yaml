@@ -1,0 +1,35 @@
+summary:
+  en: Telemetry without a change in the code.
+  pt: Telemetria sem mudar o código.
+concepts:
+  - term:
+      en: Java
+      pt: Java
+    text:
+      en: -javaagent, with a JAR file.
+      pt: -javaagent, com um ficheiro JAR.
+  - term:
+      en: Python
+      pt: Python
+    text:
+      en: opentelemetry-instrument python app.py
+      pt: opentelemetry-instrument python app.py
+  - term:
+      en: Go
+      pt: Go
+    text:
+      en: eBPF, from outside of the process.
+      pt: eBPF, de fora do processo.
+  - term:
+      en: Kubernetes
+      pt: Kubernetes
+    text:
+      en: The Operator, an Instrumentation object, and an annotation.
+      pt: O Operator, um objeto Instrumentation, e uma anotação.
+exam:
+  - en: Also .NET, JavaScript and PHP.
+    pt: Também .NET, JavaScript e PHP.
+  - en: The Operator changes only new Pods. Restart the old ones.
+    pt: O Operator só muda Pods novos. Reinicia os antigos.
+  - en: Your own spans join the trace of the agent.
+    pt: Os teus spans juntam-se ao trace do agente.

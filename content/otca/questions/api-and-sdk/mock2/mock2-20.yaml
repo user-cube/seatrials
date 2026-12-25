@@ -1,0 +1,12 @@
+topic: sdk-configuration
+question: What does OTEL_SDK_DISABLED=true do?
+correct: It turns off the SDK for all the signals
+wrong:
+  - It turns off only the logs of the SDK
+  - It turns off the Collector on this host
+  - It removes the SDK from the application
+explanation:
+  en: It is useful to check if a problem comes from the telemetry.
+  pt: É útil para verificar se um problema vem da telemetria.
+source: https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/
+reviewedBy: []
