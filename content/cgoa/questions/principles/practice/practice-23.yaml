@@ -1,0 +1,12 @@
+topic: continuously-reconciled
+question: Two agents manage the same object with different desired states. What do you see?
+correct: The object changes back and forth
+wrong:
+  - The object has two copies, one for each
+  - The newer agent stops the older agent
+  - Both of the states are joined in Git
+explanation:
+  en: Each agent sees drift that the other one made. Each object should have only one owner.
+  pt: Cada agente vê o drift que o outro criou. Cada objeto deve ter um só dono.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

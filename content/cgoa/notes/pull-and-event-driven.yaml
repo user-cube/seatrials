@@ -1,0 +1,23 @@
+summary:
+  en: Events are fast, and intervals are safe. Good systems use both.
+  pt: Os eventos são rápidos, e os intervalos são seguros. Os bons sistemas usam os dois.
+concepts:
+  - term:
+      en: Interval
+      pt: Intervalo
+    text:
+      en: The agent looks every few minutes. Finds commits and drift.
+      pt: O agente olha a cada poucos minutos. Encontra commits e drift.
+  - term:
+      en: Webhook
+      pt: Webhook
+    text:
+      en: The Git server says "something changed", and the agent pulls at once.
+      pt: O servidor Git diz "algo mudou", e o agente faz pull logo.
+exam:
+  - en: A webhook is only a signal. The manifests still come from the source.
+    pt: Um webhook é só um sinal. Os manifestos continuam a vir da origem.
+  - en: "Only events: drift in the cluster stays there."
+    pt: "Só com eventos: o drift no cluster fica lá."
+  - en: Behind a firewall, pull works without any open port.
+    pt: Atrás de uma firewall, o pull funciona sem nenhuma porta aberta.

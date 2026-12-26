@@ -1,0 +1,12 @@
+topic: reconciliation-engines
+question: What are Argo CD and Flux?
+correct: Two GitOps tools of the CNCF that run as controllers
+wrong:
+  - Two Git servers that were made for large companies
+  - Two formats to write the manifests of Kubernetes
+  - Two CI systems that build and test the images
+explanation:
+  en: Both pull the desired state and reconcile it. Argo CD is known for its web page, and Flux is a set of small controllers.
+  pt: Ambos fazem pull do estado desejado e reconciliam-no. O Argo CD é conhecido pela sua página web, e o Flux é um conjunto de pequenos controllers.
+source: https://fluxcd.io/flux/components/
+reviewedBy: []

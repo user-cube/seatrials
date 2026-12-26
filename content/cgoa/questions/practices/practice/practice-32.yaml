@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: The CI pipeline is green, but the new version is not in production. Where do you look?
+correct: At the state of the agent, and of its last sync
+wrong:
+  - At the unit tests of the version that came before
+  - At the screen of the developer who made the change
+  - At the number of the stars of the Git repository
+explanation:
+  en: CI knows only that the image and the commit exist. The deployment happens later, in another system.
+  pt: O CI só sabe que a imagem e o commit existem. O deployment acontece depois, noutro sistema.
+source: https://argo-cd.readthedocs.io/en/stable/core_concepts/
+reviewedBy: []

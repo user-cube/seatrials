@@ -1,0 +1,12 @@
+topic: declarative
+question: You apply the same declarative file two times, and nothing changed between them. What happens the second time?
+correct: Nothing, the state is already the wanted one
+wrong:
+  - An error, because the objects already exist
+  - A second copy of each object is created
+  - The objects are deleted and created again
+explanation:
+  en: This property is called idempotence. It lets an agent repeat the work every few minutes without any harm.
+  pt: Esta propriedade chama-se idempotência. Permite a um agente repetir o trabalho a cada poucos minutos sem problema.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/object-management/
+reviewedBy: []

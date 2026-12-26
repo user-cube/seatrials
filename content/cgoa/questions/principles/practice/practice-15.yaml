@@ -1,0 +1,12 @@
+topic: declarative
+question: Which question can you answer only with a declarative description?
+correct: Is the system now as it should be?
+wrong:
+  - Who has started the last script?
+  - How long did the last script run?
+  - Which commands are in the script?
+explanation:
+  en: You can compare the description with the system at any time. A script does not say what must be true after it.
+  pt: Podes comparar a descrição com o sistema a qualquer momento. Um script não diz o que tem de ser verdade depois dele.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

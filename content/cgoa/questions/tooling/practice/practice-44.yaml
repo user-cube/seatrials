@@ -1,0 +1,12 @@
+topic: state-store-systems
+question: What must be true for a tool to be a valid state store, by the glossary?
+correct: Immutable versions, access control and an audit of changes
+wrong:
+  - A web page, a mobile application and support by telephone
+  - A free license, a large community and a CNCF certificate
+  - A fast network, a large disk and a copy in each region
+explanation:
+  en: The name of the tool does not matter. You must also configure it well, for example with protected branches.
+  pt: O nome da ferramenta não importa. Tens também de a configurar bem, por exemplo com branches protegidos.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

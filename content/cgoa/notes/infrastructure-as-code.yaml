@@ -1,0 +1,25 @@
+summary:
+  en: Networks, machines and databases described in files, so you can create them again.
+  pt: Redes, máquinas e bases de dados descritas em ficheiros, para as poderes criar outra vez.
+concepts:
+  - term:
+      en: Terraform, OpenTofu
+      pt: Terraform, OpenTofu
+    text:
+      en: Compare and change when somebody runs them.
+      pt: Comparam e mudam quando alguém os corre.
+  - term:
+      en: Crossplane
+      pt: Crossplane
+    text:
+      en: Controllers in Kubernetes that reconcile cloud resources all the time.
+      pt: Controllers no Kubernetes que reconciliam recursos da cloud constantemente.
+  - term:
+      en: Immutable infrastructure
+      pt: Infraestrutura imutável
+    text:
+      en: Replace the machines, and do not change them.
+      pt: Substituir as máquinas, e não as mudar.
+exam:
+  - en: Between two runs of the tool, nobody sees the drift. GitOps closes this gap.
+    pt: Entre duas execuções da ferramenta, ninguém vê o drift. O GitOps fecha esta falha.

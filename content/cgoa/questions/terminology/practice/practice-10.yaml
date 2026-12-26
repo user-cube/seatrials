@@ -1,0 +1,12 @@
+topic: feedback-loop
+question: How does a developer get feedback from GitOps, without access to the cluster?
+correct: The agent writes the result next to the commit
+wrong:
+  - The agent gives the developer an administrator role
+  - The agent sends the logs of all the Pods to Git
+  - The agent asks the developer to look at the nodes
+explanation:
+  en: Flux and Argo CD can set the status of the commit, or send a message to the chat. The developer sees if the change arrived.
+  pt: O Flux e o Argo CD podem definir o estado do commit, ou enviar uma mensagem para o chat. O developer vê se a mudança chegou.
+source: https://fluxcd.io/flux/monitoring/alerts/
+reviewedBy: []

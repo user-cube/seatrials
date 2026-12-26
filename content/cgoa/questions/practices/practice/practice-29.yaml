@@ -1,0 +1,12 @@
+topic: devops-and-devsecops
+question: What does "shift left" mean?
+correct: Do the tests and security checks earlier
+wrong:
+  - Do the deployments on another weekday
+  - Move the servers to a cheaper region
+  - Give the tests to a different company
+explanation:
+  en: In a drawing of the process, the start is on the left. An early problem is cheaper to correct.
+  pt: Num desenho do processo, o início está à esquerda. Um problema encontrado cedo é mais barato de corrigir.
+source: https://glossary.cncf.io/shift-left/
+reviewedBy: []

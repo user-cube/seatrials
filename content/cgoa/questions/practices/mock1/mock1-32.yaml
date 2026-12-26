@@ -1,0 +1,12 @@
+topic: configuration-as-code
+question: How should a password be stored, when the configuration is in Git?
+correct: Encrypted, or only as a reference to a secret manager
+wrong:
+  - In plain text, if the repository is a private one
+  - In base64, because nobody can read this format
+  - In the message of the commit, and not in a file
+explanation:
+  en: Everybody who can read the repository, now or later, would see it. base64 is only a format, and not a protection.
+  pt: Todos os que podem ler o repositório, agora ou depois, a veriam. base64 é só um formato, e não uma proteção.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/secret-management/
+reviewedBy: []

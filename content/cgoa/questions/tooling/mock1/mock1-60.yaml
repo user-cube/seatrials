@@ -1,0 +1,12 @@
+topic: other-tools
+question: What does the image automation of Flux do when there is a new image?
+correct: It writes the new tag in Git, in a commit
+wrong:
+  - It changes the image directly in the cluster
+  - It builds the image again from the source
+  - It deletes the old image from the registry
+explanation:
+  en: The repository stays the source of truth. If you want a review, it can write in another branch, for a pull request.
+  pt: O repositório continua a ser a fonte da verdade. Se quiseres uma revisão, pode escrever noutro branch, para um pull request.
+source: https://fluxcd.io/flux/guides/image-update/
+reviewedBy: []

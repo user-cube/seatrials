@@ -1,0 +1,12 @@
+topic: deployment-and-release
+question: Which strategy runs two complete environments, and moves all the traffic at once?
+correct: Blue-green
+wrong:
+  - Rolling update
+  - Canary
+  - Recreate
+explanation:
+  en: To go back, move the traffic to the old one, which still runs. The price is twice the resources for some time.
+  pt: Para voltar atrás, move o tráfego para o antigo, que ainda corre. O preço é o dobro dos recursos durante algum tempo.
+source: https://glossary.cncf.io/blue-green-deployment/
+reviewedBy: []

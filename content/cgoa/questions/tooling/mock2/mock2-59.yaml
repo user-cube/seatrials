@@ -1,0 +1,12 @@
+topic: other-tools
+question: Which metric tells you best that GitOps has a problem in a cluster?
+correct: Applications that stay out of sync for a long time
+wrong:
+  - Commits that were made in the repository this week
+  - Images that are stored in the registry of the company
+  - Developers that opened the page of the tool today
+explanation:
+  en: The desired state does not arrive, and people may not notice it. Argo CD and Flux give these metrics to Prometheus.
+  pt: O estado desejado não chega, e as pessoas podem não reparar. O Argo CD e o Flux dão estas métricas ao Prometheus.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/metrics/
+reviewedBy: []

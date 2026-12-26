@@ -1,0 +1,12 @@
+topic: feedback-loop
+question: An agent tries again after a failure, and waits longer each time. Which information does it use?
+correct: The result of the previous attempts
+wrong:
+  - The number of users of the application
+  - The size of the files in the repository
+  - The name of the author of the last commit
+explanation:
+  en: This is feedback. Waiting longer each time is called backoff, and gives the system time to recover.
+  pt: Isto é feedback. Esperar mais de cada vez chama-se backoff, e dá tempo ao sistema para recuperar.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

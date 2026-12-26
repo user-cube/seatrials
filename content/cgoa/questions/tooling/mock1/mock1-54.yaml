@@ -1,0 +1,12 @@
+topic: manifests-and-packaging
+question: What is an overlay in Kustomize?
+correct: A folder with changes over a common base
+wrong:
+  - A network that covers all of the nodes
+  - A chart that has other charts inside it
+  - A copy of the base, with no link to it
+explanation:
+  en: For example, the production overlay takes the base and sets more replicas. The base stays without changes.
+  pt: Por exemplo, o overlay de produção pega na base e define mais réplicas. A base fica sem mudanças.
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+reviewedBy: []

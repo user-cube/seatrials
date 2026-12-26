@@ -1,0 +1,88 @@
+sources:
+  - - "Argo CD: argocd app"
+    - https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd_app/
+  - - Flux CLI
+    - https://fluxcd.io/flux/cmd/
+  - - git revert
+    - https://git-scm.com/docs/git-revert
+items:
+  - title:
+      en: Argo CD
+      pt: Argo CD
+    items:
+      - run: argocd app list
+        text:
+          en: The applications, with sync and health
+          pt: As aplicações, com sync e saúde
+      - run: argocd app diff web
+        text:
+          en: The difference between Git and the cluster
+          pt: A diferença entre o Git e o cluster
+      - run: argocd app sync web
+        text:
+          en: Apply now
+          pt: Aplicar agora
+      - run: argocd app history web
+        text:
+          en: The versions that were applied
+          pt: As versões que foram aplicadas
+      - run: argocd app set web --sync-policy automated --self-heal
+        text:
+          en: Correct the drift automatically
+          pt: Corrigir o drift automaticamente
+  - title:
+      en: Flux
+      pt: Flux
+    items:
+      - run: flux get all -A
+        text:
+          en: The state of everything
+          pt: O estado de tudo
+      - run: flux reconcile kustomization apps --with-source
+        text:
+          en: Pull and apply now
+          pt: Fazer pull e aplicar agora
+      - run: flux diff kustomization apps --path ./apps
+        text:
+          en: Compare your files with the cluster
+          pt: Comparar os teus ficheiros com o cluster
+      - run: flux suspend kustomization apps
+        text:
+          en: Pause. flux resume starts it again
+          pt: Pausar. flux resume retoma
+  - title:
+      en: Git
+      pt: Git
+    items:
+      - run: git revert <commit>
+        text:
+          en: Undo a change with a new commit
+          pt: Desfazer uma mudança com um commit novo
+      - run: git log --oneline -- apps/web
+        text:
+          en: The history of a folder
+          pt: O histórico de uma pasta
+      - run: git blame deploy.yaml
+        text:
+          en: Who changed each line
+          pt: Quem mudou cada linha
+      - run: git tag -s v1.2.0 -m "Release 1.2.0"
+        text:
+          en: A signed version
+          pt: Uma versão assinada
+  - title:
+      en: Manifests
+      pt: Manifestos
+    items:
+      - run: kubectl diff -k overlays/production
+        text:
+          en: What would change
+          pt: O que mudaria
+      - run: kubectl kustomize overlays/production
+        text:
+          en: See the final manifests
+          pt: Ver os manifestos finais
+      - run: helm template web ./chart -f production.yaml
+        text:
+          en: See what a chart creates
+          pt: Ver o que um chart cria

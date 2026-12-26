@@ -1,0 +1,12 @@
+topic: infrastructure-as-code
+question: Somebody changes a firewall rule by hand, and terraform runs only at the next release. What happens until then?
+correct: The drift stays, and maybe nobody knows about it
+wrong:
+  - The rule goes back to the right value after a minute
+  - The cloud provider refuses all of the manual changes
+  - The tool sees the change at once, and sends an email
+explanation:
+  en: Such a tool compares only when it runs. Run it at intervals, or use a controller that reconciles all the time.
+  pt: Uma ferramenta destas só compara quando corre. Corre-a a intervalos, ou usa um controller que reconcilie constantemente.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

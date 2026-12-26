@@ -1,0 +1,12 @@
+topic: feedback-loop
+question: From which field does the idea of a closed loop with feedback come?
+correct: Control theory
+wrong:
+  - Game theory
+  - Graph theory
+  - Color theory
+explanation:
+  en: "A thermostat is the usual example: it measures the temperature, compares it, acts, and measures again."
+  pt: "Um termóstato é o exemplo habitual: mede a temperatura, compara, age, e volta a medir."
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

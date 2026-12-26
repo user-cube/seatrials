@@ -1,0 +1,27 @@
+summary:
+  en: The state store keeps the versions of the desired state. Git is the usual one, but not the only one.
+  pt: O state store guarda as versões do estado desejado. O Git é o habitual, mas não o único.
+concepts:
+  - term:
+      en: Immutable versions
+      pt: Versões imutáveis
+    text:
+      en: A stored version never changes.
+      pt: Uma versão guardada nunca muda.
+  - term:
+      en: Access control
+      pt: Controlo de acesso
+    text:
+      en: Who can read and write.
+      pt: Quem pode ler e escrever.
+  - term:
+      en: Audit
+      pt: Auditoria
+    text:
+      en: Who changed what, and when.
+      pt: Quem mudou o quê, e quando.
+exam:
+  - en: Any system with these three things can be used, such as an OCI registry.
+    pt: Qualquer sistema com estas três coisas serve, como um registry OCI.
+  - en: If the store stops, the applications continue. Only new changes wait.
+    pt: Se o store parar, as aplicações continuam. Só as mudanças novas esperam.

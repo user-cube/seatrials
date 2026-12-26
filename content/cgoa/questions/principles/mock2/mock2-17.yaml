@@ -1,0 +1,12 @@
+topic: declarative
+question: Is it enough for GitOps to store shell scripts in Git?
+correct: No, the state must be described, and not the steps
+wrong:
+  - Yes, because Git keeps all the versions of a script
+  - Yes, if each script has a comment with its author
+  - No, because Git accepts only the YAML and JSON formats
+explanation:
+  en: Versions are only the second principle. An agent cannot compare a script with the system to find the drift.
+  pt: As versões são só o segundo princípio. Um agente não consegue comparar um script com o sistema para encontrar o drift.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

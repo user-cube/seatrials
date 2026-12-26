@@ -1,0 +1,33 @@
+summary:
+  en: "Two choices: where the reconciler runs, and how the repositories are divided."
+  pt: "Duas escolhas: onde corre o reconciler, e como se dividem os repositórios."
+concepts:
+  - term:
+      en: In-cluster
+      pt: In-cluster
+    text:
+      en: One in each cluster. Failures and credentials stay separate.
+      pt: Um em cada cluster. As falhas e as credenciais ficam separadas.
+  - term:
+      en: External
+      pt: Externo
+    text:
+      en: One central for many clusters. One view, but one point of failure.
+      pt: Um central para muitos clusters. Uma só vista, mas um ponto de falha.
+  - term:
+      en: Folders and overlays
+      pt: Pastas e overlays
+    text:
+      en: A common base, and a folder for each environment.
+      pt: Uma base comum, e uma pasta por ambiente.
+  - term:
+      en: App of apps, ApplicationSet
+      pt: App of apps, ApplicationSet
+    text:
+      en: In Argo CD, one object that creates many Applications.
+      pt: No Argo CD, um objeto que cria muitas Applications.
+exam:
+  - en: A long branch for each environment slowly becomes different.
+    pt: Um branch longo por ambiente vai ficando diferente.
+  - en: "Bootstrap: the tool is installed once, and then manages itself from Git."
+    pt: "Bootstrap: a ferramenta instala-se uma vez, e depois gere-se a si própria a partir do Git."

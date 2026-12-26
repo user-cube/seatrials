@@ -1,0 +1,12 @@
+topic: architecture-patterns
+question: What is an external reconciler?
+correct: One that runs outside the cluster that it manages
+wrong:
+  - One that was not made by a company of the CNCF
+  - One that manages only the machines in the cloud
+  - One that a person starts from their own computer
+explanation:
+  en: For example, one Argo CD in a central cluster manages many others. An in-cluster reconciler manages the cluster where it runs.
+  pt: Por exemplo, um Argo CD num cluster central gere muitos outros. Um reconciler in-cluster gere o cluster onde corre.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/
+reviewedBy: []

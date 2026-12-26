@@ -1,0 +1,12 @@
+topic: declarative
+question: Why does GitOps need a declarative description?
+correct: An agent can compare it with the actual state
+wrong:
+  - An agent can run it faster than a shell script
+  - A person can write it without knowing the system
+  - A repository can store it, but not store scripts
+explanation:
+  en: With a target state, the agent always knows what is different. A list of commands says only what was done, and not what must be true now.
+  pt: Com um estado como alvo, o agente sabe sempre o que é diferente. Uma lista de comandos só diz o que foi feito, e não o que tem de ser verdade agora.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

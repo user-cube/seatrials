@@ -1,0 +1,12 @@
+topic: manifests-and-packaging
+question: Can you use Helm and Kustomize together?
+correct: Yes, for example Kustomize can change the output of a chart
+wrong:
+  - Yes, but the chart must be written again without any template
+  - No, because a cluster accepts the manifests of only one tool
+  - No, because each one of them needs a different GitOps agent
+explanation:
+  en: It is useful when a chart has no value for what you need. Argo CD and Flux both support the two tools.
+  pt: É útil quando um chart não tem um value para o que precisas. O Argo CD e o Flux suportam ambos as duas ferramentas.
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+reviewedBy: []

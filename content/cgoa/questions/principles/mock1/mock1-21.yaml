@@ -1,0 +1,12 @@
+topic: versioned-and-immutable
+question: Somebody uses "git push --force" on the main branch of the configuration. Which principle does it break?
+correct: Versioned and immutable
+wrong:
+  - Declarative
+  - Pulled automatically
+  - Continuously reconciled
+explanation:
+  en: It can remove commits, so the history is no longer complete. Protect the branch, so that nobody can do it.
+  pt: Pode remover commits, por isso o histórico deixa de estar completo. Protege o branch, para que ninguém o possa fazer.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

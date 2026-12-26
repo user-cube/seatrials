@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: What is continuous integration?
+correct: Joining the changes often, and testing each one
+wrong:
+  - Joining all the changes at the end of the project
+  - Copying the production data to the test cluster
+  - Watching the application while users work with it
+explanation:
+  en: Small changes are easier to join and to fix. The result is an artifact that was tested, such as an image.
+  pt: Mudanças pequenas são mais fáceis de juntar e de corrigir. O resultado é um artefacto testado, como uma imagem.
+source: https://glossary.cncf.io/continuous-integration/
+reviewedBy: []

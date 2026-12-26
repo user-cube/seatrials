@@ -1,0 +1,12 @@
+topic: rollback
+question: What is the GitOps way to go back to the previous version?
+correct: Revert the commit, and let the agent apply it
+wrong:
+  - Run kubectl rollout undo in the production cluster
+  - Delete the last commit from the main branch by force
+  - Restore the cluster from the backup of last night
+explanation:
+  en: The old version becomes the desired state again, in a new commit. The history shows both the problem and the fix.
+  pt: A versão antiga volta a ser o estado desejado, num commit novo. O histórico mostra tanto o problema como a correção.
+source: https://git-scm.com/docs/git-revert
+reviewedBy: []

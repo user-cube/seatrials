@@ -1,0 +1,12 @@
+topic: architecture-patterns
+question: Why do many teams prefer a folder for each environment to a branch for each environment?
+correct: With branches, the environments slowly become different
+wrong:
+  - With branches, the agent cannot read any of the manifests
+  - With folders, each environment needs its own Git server
+  - With folders, no person can change production by mistake
+explanation:
+  en: A merge between branches also takes changes that belong to only one environment. With folders, the common part is in one place.
+  pt: Um merge entre branches leva também mudanças que são só de um ambiente. Com pastas, a parte comum está num só sítio.
+source: https://fluxcd.io/flux/guides/repository-structure/
+reviewedBy: []

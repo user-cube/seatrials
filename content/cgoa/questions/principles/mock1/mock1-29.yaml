@@ -1,0 +1,12 @@
+topic: continuously-reconciled
+question: During an incident, a person fixes the cluster by hand, and minutes later the fix is gone. Why?
+correct: The agent put back the state that is in the repository
+wrong:
+  - The cluster removes all the manual changes at midnight
+  - The registry replaced the image with an older version
+  - The repository was changed by the fix, and had a conflict
+explanation:
+  en: The fix must be in the declarations. If you cannot wait, pause the reconciliation of that application first, and commit after it.
+  pt: A correção tem de estar nas declarações. Se não puderes esperar, pausa primeiro a reconciliação dessa aplicação, e faz o commit depois.
+source: https://fluxcd.io/flux/concepts/
+reviewedBy: []

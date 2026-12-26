@@ -1,0 +1,12 @@
+topic: deployment-and-release
+question: The new version of an application cannot run at the same time as the old one. Which strategy do you choose?
+correct: Recreate
+wrong:
+  - Canary
+  - RollingUpdate
+  - A/B testing
+explanation:
+  en: All the others have the two versions at work together for some time. With Recreate, there is a short stop.
+  pt: Todas as outras têm as duas versões a trabalhar juntas durante algum tempo. Com Recreate, há uma pequena paragem.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

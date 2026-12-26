@@ -1,0 +1,12 @@
+topic: continuously-reconciled
+question: Why does the fourth principle say "attempt to apply"?
+correct: Applying can fail, and the agent must try again
+wrong:
+  - Applying is optional, and most agents never do it
+  - Applying is slow, and a person must finish the work
+  - Applying is dangerous, and it needs an approval first
+explanation:
+  en: No agent can promise success, for example when there is not enough memory. It observes the result and continues.
+  pt: Nenhum agente pode prometer sucesso, por exemplo quando não há memória suficiente. Observa o resultado e continua.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

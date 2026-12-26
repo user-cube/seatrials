@@ -1,0 +1,12 @@
+topic: versioned-and-immutable
+question: What does the second principle ask from the place where the desired state is stored?
+correct: Versions that do not change, and the complete history
+wrong:
+  - Files that cannot be read, and a password for each one
+  - One version only, which is replaced after each release
+  - A copy on each node, and an automatic backup every hour
+explanation:
+  en: Any version can be found again exactly as it was. A change is always a new version, and never an edit of an old one.
+  pt: Qualquer versão pode ser encontrada exatamente como era. Uma mudança é sempre uma versão nova, e nunca uma edição de uma antiga.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

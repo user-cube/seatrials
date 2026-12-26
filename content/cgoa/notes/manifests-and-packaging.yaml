@@ -1,0 +1,27 @@
+summary:
+  en: The manifests can be plain YAML, or come from Helm or Kustomize.
+  pt: Os manifestos podem ser YAML simples, ou vir do Helm ou do Kustomize.
+concepts:
+  - term:
+      en: Helm
+      pt: Helm
+    text:
+      en: Templates with values, in a package with a version. Good to share.
+      pt: Templates com values, num pacote com versão. Bom para partilhar.
+  - term:
+      en: Kustomize
+      pt: Kustomize
+    text:
+      en: No templates. A base, and overlays with the changes.
+      pt: Sem templates. Uma base, e overlays com as mudanças.
+  - term:
+      en: Rendered manifests
+      pt: Manifestos renderizados
+    text:
+      en: Store the final YAML, so a review shows the real change.
+      pt: Guardar o YAML final, para uma revisão mostrar a mudança real.
+exam:
+  - en: Argo CD only uses helm template, so helm list is empty.
+    pt: O Argo CD só usa helm template, por isso helm list está vazio.
+  - en: You can change a chart with Kustomize.
+    pt: Podes mudar um chart com o Kustomize.

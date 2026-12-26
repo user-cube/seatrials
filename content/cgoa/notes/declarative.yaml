@@ -1,0 +1,27 @@
+summary:
+  en: Principle 1. Say what must exist, and not the steps to get there.
+  pt: Princípio 1. Diz o que tem de existir, e não os passos para lá chegar.
+concepts:
+  - term:
+      en: Declarative
+      pt: Declarativo
+    text:
+      en: '"There are three replicas." An agent can check it at any time.'
+      pt: '"Há três réplicas." Um agente pode verificá-lo a qualquer momento.'
+  - term:
+      en: Imperative
+      pt: Imperativo
+    text:
+      en: '"Add one replica." The result depends on what was there before.'
+      pt: '"Acrescenta uma réplica." O resultado depende do que havia antes.'
+  - term:
+      en: Idempotent
+      pt: Idempotente
+    text:
+      en: Apply it twice, and the second time changes nothing.
+      pt: Aplica duas vezes, e a segunda não muda nada.
+exam:
+  - en: Scripts in Git have versions, but they are not declarative.
+    pt: Scripts em Git têm versões, mas não são declarativos.
+  - en: With an autoscaler, leave the number of replicas out of Git.
+    pt: Com um autoscaler, deixa o número de réplicas fora do Git.

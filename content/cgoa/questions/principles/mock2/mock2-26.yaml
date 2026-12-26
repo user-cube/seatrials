@@ -1,0 +1,12 @@
+topic: continuously-reconciled
+question: How do the third and the fourth principles depend on each other?
+correct: To compare at any time, the agent must be able to read the state at any time
+wrong:
+  - To read the state at any time, the agent must first stop comparing the system
+  - To compare two versions, a person must first download both of them by hand
+  - To store the state, the agent must first apply it to a small test environment
+explanation:
+  en: The glossary says that pull is a condition for a continuous reconciliation. A push gives the state only at the moment of a change.
+  pt: O glossário diz que o pull é uma condição para uma reconciliação contínua. Um push só dá o estado no momento de uma mudança.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

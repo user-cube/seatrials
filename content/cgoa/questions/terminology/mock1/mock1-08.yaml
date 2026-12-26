@@ -1,0 +1,12 @@
+topic: state-store
+question: Besides immutable versions, what should a state store provide?
+correct: Access control, and a record of who changed what
+wrong:
+  - A web page, and a chat for the whole of the team
+  - A compiler, and a place to run the unit tests
+  - A load balancer, and a public address for the users
+explanation:
+  en: The desired state decides what runs in production. So you must know who can change it, and who did.
+  pt: O estado desejado decide o que corre em produção. Por isso tens de saber quem o pode mudar, e quem o fez.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

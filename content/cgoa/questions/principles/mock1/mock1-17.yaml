@@ -1,0 +1,12 @@
+topic: declarative
+question: Which command is closest to the declarative way?
+correct: kubectl apply -f app/
+wrong:
+  - kubectl run web --image=nginx
+  - kubectl scale deploy web --replicas=3
+  - kubectl delete pod web-1
+explanation:
+  en: The files say what must exist, and the command finds the difference. In GitOps, an agent does this for you, again and again.
+  pt: Os ficheiros dizem o que tem de existir, e o comando descobre a diferença. No GitOps, um agente faz isto por ti, uma e outra vez.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/object-management/
+reviewedBy: []

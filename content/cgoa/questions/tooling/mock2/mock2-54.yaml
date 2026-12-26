@@ -1,0 +1,12 @@
+topic: manifests-and-packaging
+question: What does Argo CD do with a Helm chart?
+correct: It creates the manifests with helm template, and applies them
+wrong:
+  - It runs helm install, and then reads the release with helm list
+  - It changes the chart to a Kustomize base, and writes it in Git
+  - It asks a person to run helm upgrade, and then checks the result
+explanation:
+  en: So helm list does not show the application. The lifecycle is managed by Argo CD, and not by Helm.
+  pt: Por isso, helm list não mostra a aplicação. O ciclo de vida é gerido pelo Argo CD, e não pelo Helm.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/helm/
+reviewedBy: []

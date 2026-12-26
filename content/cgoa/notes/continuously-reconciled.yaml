@@ -1,0 +1,33 @@
+summary:
+  en: Principle 4. The agents observe the actual state all the time, and try to apply the desired state.
+  pt: Princípio 4. Os agentes observam o estado real constantemente, e tentam aplicar o estado desejado.
+concepts:
+  - term:
+      en: Observe
+      pt: Observar
+    text:
+      en: Also when there are no new commits.
+      pt: Também quando não há commits novos.
+  - term:
+      en: Attempt to apply
+      pt: Tentar aplicar
+    text:
+      en: It can fail, and then the agent tries again.
+      pt: Pode falhar, e então o agente tenta outra vez.
+  - term:
+      en: Self-heal
+      pt: Self-heal
+    text:
+      en: Correct a manual change without a person. An option in Argo CD.
+      pt: Corrigir uma mudança manual sem uma pessoa. Uma opção no Argo CD.
+  - term:
+      en: Prune
+      pt: Prune
+    text:
+      en: Delete from the system what is no longer in the store.
+      pt: Apagar do sistema o que já não está no store.
+exam:
+  - en: A manual fix disappears. Write it in Git, or pause the reconciliation first.
+    pt: Uma correção manual desaparece. Escreve-a em Git, ou pausa primeiro a reconciliação.
+  - en: Two agents for the same object will fight.
+    pt: Dois agentes para o mesmo objeto vão lutar.

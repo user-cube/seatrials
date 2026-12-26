@@ -1,0 +1,12 @@
+topic: pulled-automatically
+question: What is the third GitOps principle?
+correct: Agents pull the desired state from the source by themselves
+wrong:
+  - Developers pull the last version before they start to work
+  - Users pull the new version of the application when they want
+  - Servers pull the backup of the database at the end of the day
+explanation:
+  en: The word "automatically" means that no person starts it. The agent is always able to read the source.
+  pt: A palavra "automaticamente" significa que ninguém o inicia. O agente consegue sempre ler a origem.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

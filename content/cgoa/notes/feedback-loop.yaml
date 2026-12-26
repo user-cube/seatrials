@@ -1,0 +1,27 @@
+summary:
+  en: The agent acts, looks at the result, and uses it for the next action. This is a closed loop.
+  pt: O agente age, olha para o resultado, e usa-o na ação seguinte. Isto é um closed loop.
+concepts:
+  - term:
+      en: Feedback
+      pt: Feedback
+    text:
+      en: How the earlier attempts changed the actual state.
+      pt: Como as tentativas anteriores mudaram o estado real.
+  - term:
+      en: Closed loop
+      pt: Closed loop
+    text:
+      en: With feedback, like a thermostat.
+      pt: Com feedback, como um termóstato.
+  - term:
+      en: Open loop
+      pt: Open loop
+    text:
+      en: Sends the change, and never looks at the result.
+      pt: Envia a mudança, e nunca olha para o resultado.
+exam:
+  - en: The idea comes from control theory.
+    pt: A ideia vem da teoria do controlo.
+  - en: After a failure, the agent can add resources, roll back or alert a person.
+    pt: Depois de uma falha, o agente pode acrescentar recursos, fazer rollback ou alertar uma pessoa.

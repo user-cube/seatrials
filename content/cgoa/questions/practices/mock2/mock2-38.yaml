@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: Does GitOps replace the CI system?
+correct: No, CI still builds and tests the software
+wrong:
+  - Yes, the agent also builds the images
+  - Yes, the tests run only in production
+  - No, but CI must run inside of the agent
+explanation:
+  en: "GitOps is about the operation of the system. CI gives it something to install: an image and a change in the configuration."
+  pt: "O GitOps é sobre a operação do sistema. O CI dá-lhe algo para instalar: uma imagem e uma mudança na configuração."
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/ci_automation/
+reviewedBy: []

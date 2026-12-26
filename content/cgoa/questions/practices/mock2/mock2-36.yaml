@@ -1,0 +1,12 @@
+topic: devops-and-devsecops
+question: Which check fits best in the pull request of a configuration repository?
+correct: A scan of the manifests for insecure settings
+wrong:
+  - A test of the speed of the production cluster
+  - A backup of the database of the production
+  - A survey of the users about the new version
+explanation:
+  en: It finds the problem before the merge, and so before the agent applies it. Finding problems early is called shift left.
+  pt: Encontra o problema antes do merge, e por isso antes de o agente o aplicar. Encontrar problemas cedo chama-se shift left.
+source: https://glossary.cncf.io/shift-left/
+reviewedBy: []

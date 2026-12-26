@@ -1,0 +1,12 @@
+topic: pulled-automatically
+question: Why do the principles say "pulled", and not "pushed"?
+correct: The agent must read the state at any time, not only after a change
+wrong:
+  - A pull is always encrypted, and a push is always sent in plain text
+  - A push needs a paid account, and a pull works with a free account
+  - A pull sends the whole repository, and a push sends only one file
+explanation:
+  en: Drift can happen with no new commit. An agent that only waits for a push would not have the state to compare.
+  pt: O drift pode acontecer sem nenhum commit novo. Um agente que só espera por um push não teria o estado para comparar.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

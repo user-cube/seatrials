@@ -1,0 +1,12 @@
+topic: other-tools
+question: Which tool puts secrets in Git as encrypted objects that only the cluster can open?
+correct: Sealed Secrets
+wrong:
+  - Cert-manager
+  - Trivy
+  - Kyverno
+explanation:
+  en: The controller in the cluster has the private key. Another way is the External Secrets Operator, where Git has only a reference.
+  pt: O controller no cluster tem a chave privada. Outra forma é o External Secrets Operator, em que o Git só tem uma referência.
+source: https://fluxcd.io/flux/guides/sealed-secrets/
+reviewedBy: []

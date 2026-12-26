@@ -1,0 +1,12 @@
+topic: versioned-and-immutable
+question: A kustomization uses a remote base from the main branch of another team. What is the risk?
+correct: Your application can change with no commit in your repository
+wrong:
+  - Your application cannot have any changes of its own over it
+  - The other team can read the secrets of your own repository
+  - The other team must approve each of your own pull requests
+explanation:
+  en: The base has no fixed version. Use a tag or a commit in the address, so that a change of the base is also a change in your repository.
+  pt: A base não tem uma versão fixa. Usa uma tag ou um commit no endereço, para que uma mudança da base seja também uma mudança no teu repositório.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/
+reviewedBy: []

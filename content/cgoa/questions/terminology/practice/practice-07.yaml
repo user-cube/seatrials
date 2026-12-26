@@ -1,0 +1,12 @@
+topic: state-store
+question: Why are signed commits useful in a state store?
+correct: They prove who made each of the changes
+wrong:
+  - They hide the content from other people
+  - They make the reconciliation much faster
+  - They stop two people from writing at once
+explanation:
+  en: The name in a commit is only text, and anybody can write it. The agent can also refuse a version without a valid signature.
+  pt: O nome num commit é só texto, e qualquer pessoa o pode escrever. O agente pode também recusar uma versão sem assinatura válida.
+source: https://fluxcd.io/flux/components/source/gitrepositories/
+reviewedBy: []

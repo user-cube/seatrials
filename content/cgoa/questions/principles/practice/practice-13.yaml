@@ -1,0 +1,12 @@
+topic: declarative
+question: What must be declarative, by the first principle?
+correct: The desired state of the whole managed system
+wrong:
+  - The source code of all of the applications
+  - The conversation in each of the pull requests
+  - The history of the commands of each person
+explanation:
+  en: The applications can be written in any language and in any style. Only the description of the state must be declarative.
+  pt: As aplicações podem ser escritas em qualquer linguagem e estilo. Só a descrição do estado tem de ser declarativa.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

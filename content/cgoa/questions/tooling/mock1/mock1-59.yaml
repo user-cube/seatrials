@@ -1,0 +1,12 @@
+topic: other-tools
+question: How does the team know that a reconciliation failed, without looking at the cluster?
+correct: The GitOps tool sends a notification to their chat
+wrong:
+  - The Git server deletes the commit that has the error
+  - The registry stops, and it does not accept new images
+  - The nodes restart, and the users call the support team
+explanation:
+  en: Argo CD has its Notifications, and Flux has the notification controller with alerts. They can also write the result in the commit.
+  pt: O Argo CD tem as Notifications, e o Flux tem o notification controller com alertas. Podem também escrever o resultado no commit.
+source: https://fluxcd.io/flux/monitoring/alerts/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: rollback
+question: After a revert, the code is the old one, but the application still fails. What can a revert of the declarations not undo?
+correct: A change that was already made to the data
+wrong:
+  - A change to the number of the replicas
+  - A change to the version of the image
+  - A change to the limits of the memory
+explanation:
+  en: A database migration changes the data, which is not in the desired state. Plan migrations that also work with the previous version.
+  pt: Uma migração da base de dados muda os dados, que não estão no estado desejado. Planeia migrações que funcionem também com a versão anterior.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

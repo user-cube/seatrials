@@ -1,0 +1,12 @@
+topic: progressive-delivery
+question: What is traffic mirroring, or shadowing?
+correct: The new version gets a copy of the requests, and its answers are ignored
+wrong:
+  - The new version gets half of the requests, and it answers those users
+  - The old version gets the requests again, one day after the first time
+  - The old version and the new one answer together, and the user chooses
+explanation:
+  en: You test with real traffic, and no user sees the result. Be careful with requests that write data, because they happen twice.
+  pt: Testas com tráfego real, e nenhum utilizador vê o resultado. Cuidado com pedidos que escrevem dados, porque acontecem duas vezes.
+source: https://docs.flagger.app/usage/deployment-strategies
+reviewedBy: []

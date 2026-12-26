@@ -1,0 +1,12 @@
+topic: state-store
+question: What is a state store?
+correct: The system that keeps the versions of the desired state
+wrong:
+  - The database that keeps the sessions of the users
+  - The disk that keeps the logs of the reconciler
+  - The registry that keeps the metrics of the cluster
+explanation:
+  en: Git is the usual example. Other systems can do it too, if they keep immutable versions, control the access and record the changes.
+  pt: O Git é o exemplo habitual. Outros sistemas também o podem fazer, se guardarem versões imutáveis, controlarem o acesso e registarem as mudanças.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

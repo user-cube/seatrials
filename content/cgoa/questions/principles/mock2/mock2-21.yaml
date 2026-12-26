@@ -1,0 +1,12 @@
+topic: versioned-and-immutable
+question: How do you protect the history of the configuration repository?
+correct: Protect the main branch, and ask for reviews
+wrong:
+  - Delete the branches that are older than a week
+  - Give the administrator role to all of the team
+  - Copy the repository to a disk once every year
+explanation:
+  en: Without force push and without direct commits, each change goes through a pull request, and stays in the history.
+  pt: Sem force push e sem commits diretos, cada mudança passa por um pull request, e fica no histórico.
+source: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: A deployment installs a version. A release gives it to the users.
+  pt: Um deployment instala uma versão. Um release dá-a aos utilizadores.
+concepts:
+  - term:
+      en: Rolling update
+      pt: Rolling update
+    text:
+      en: Replaces the Pods little by little. The default in Kubernetes.
+      pt: Substitui os Pods pouco a pouco. O valor por omissão no Kubernetes.
+  - term:
+      en: Recreate
+      pt: Recreate
+    text:
+      en: Stops the old ones first. Short stop, but never two versions.
+      pt: Para primeiro os antigos. Pequena paragem, mas nunca duas versões.
+  - term:
+      en: Blue-green
+      pt: Blue-green
+    text:
+      en: Two full environments. All the traffic moves at once.
+      pt: Dois ambientes completos. O tráfego muda todo de uma vez.
+  - term:
+      en: Feature flag
+      pt: Feature flag
+    text:
+      en: Turns a function on for some users, without a deployment.
+      pt: Liga uma função para alguns utilizadores, sem um deployment.
+exam:
+  - en: "Fast way back and enough resources: blue-green."
+    pt: "Regresso rápido e recursos suficientes: blue-green."
+  - en: "The two versions cannot work together: Recreate."
+    pt: "As duas versões não podem trabalhar juntas: Recreate."

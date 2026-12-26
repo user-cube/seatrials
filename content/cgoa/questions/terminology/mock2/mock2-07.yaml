@@ -1,0 +1,12 @@
+topic: state-store
+question: The state store does not answer for an hour. What happens to the applications that are running?
+correct: They continue, but new changes must wait
+wrong:
+  - They stop, because they read the store all the time
+  - They go back to the first version that was stored
+  - They continue, and new changes are pushed by CI
+explanation:
+  en: The agent uses the store, and not the applications. Until it is back, the agent cannot see a new version.
+  pt: É o agente que usa o store, e não as aplicações. Até voltar, o agente não consegue ver uma versão nova.
+source: https://fluxcd.io/flux/concepts/
+reviewedBy: []

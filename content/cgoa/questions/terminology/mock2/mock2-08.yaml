@@ -1,0 +1,12 @@
+topic: state-store
+question: Why is Git the most common state store?
+correct: It already has versions, history and reviews
+wrong:
+  - It is the only system that the principles allow
+  - It can compare the files with the live cluster
+  - It encrypts all of the files that it receives
+explanation:
+  en: "Teams also know it already. The principles do not demand it: they describe what the store must do."
+  pt: "As equipas também já o conhecem. Os princípios não o exigem: descrevem o que o store tem de fazer."
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

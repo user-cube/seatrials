@@ -1,0 +1,12 @@
+topic: other-tools
+question: A canary tool needs the error rate of the new version. Which system usually gives it?
+correct: Prometheus
+wrong:
+  - Git
+  - Harbor
+  - Kustomize
+explanation:
+  en: Argo Rollouts and Flagger can ask it during the release. This is how observability and delivery work together.
+  pt: O Argo Rollouts e o Flagger podem perguntar-lhe durante o release. É assim que a observabilidade e a entrega trabalham juntas.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
+reviewedBy: []

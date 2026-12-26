@@ -1,0 +1,12 @@
+topic: reconciliation-engines
+question: In Argo CD, what does the status OutOfSync mean?
+correct: The live state is different from the state in Git
+wrong:
+  - The Git server and the cluster have different clocks
+  - The application is running, but it answers slowly
+  - The last commit was made by a person without access
+explanation:
+  en: It is not the same as Degraded, which is about the health. An application can be OutOfSync and work well.
+  pt: Não é o mesmo que Degraded, que é sobre a saúde. Uma aplicação pode estar OutOfSync e funcionar bem.
+source: https://argo-cd.readthedocs.io/en/stable/core_concepts/
+reviewedBy: []

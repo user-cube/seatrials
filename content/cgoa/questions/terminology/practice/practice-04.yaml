@@ -1,0 +1,12 @@
+topic: drift-and-reconciliation
+question: Why is drift dangerous, also when the application works well?
+correct: Nobody knows what is really running
+wrong:
+  - The application always gets slower
+  - The repository uses more disk space
+  - The images are deleted by the registry
+explanation:
+  en: A new environment made from Git will be different, and the next update can remove a change that was important.
+  pt: Um ambiente novo feito a partir do Git vai ser diferente, e a próxima atualização pode remover uma mudança importante.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

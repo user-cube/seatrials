@@ -1,0 +1,12 @@
+topic: managed-software-system
+question: What is a runtime environment, in a system managed by GitOps?
+correct: Where the managed resources run, such as a cluster
+wrong:
+  - Where the developers write and test their code
+  - Where the versions of the desired state are stored
+  - Where the users write to ask for help with a problem
+explanation:
+  en: A system can have several of them, for example one cluster for each region. Each one has its management agents.
+  pt: Um sistema pode ter vários, por exemplo um cluster por região. Cada um tem os seus agentes de gestão.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

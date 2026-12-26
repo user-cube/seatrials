@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: A pipeline writes the new image tag in the same repository that starts the pipeline. What can happen?
+correct: It starts itself again and again
+wrong:
+  - It deletes the history of the tag
+  - It installs the image on every branch
+  - It loses its permission to read the code
+explanation:
+  en: Its own commit is an event too. Use a separate configuration repository, or tell the CI system to ignore these commits.
+  pt: O seu próprio commit também é um evento. Usa um repositório de configuração separado, ou diz ao CI para ignorar estes commits.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/
+reviewedBy: []

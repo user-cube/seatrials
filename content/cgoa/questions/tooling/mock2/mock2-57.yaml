@@ -1,0 +1,12 @@
+topic: reconciliation-engines
+question: Which option of Argo CD corrects a manual change in the cluster without a person?
+correct: "selfHeal: true"
+wrong:
+  - "prune: true"
+  - "allowEmpty: true"
+  - "replace: true"
+explanation:
+  en: Automated sync alone acts on a new commit. With selfHeal, it also acts when only the live state changed.
+  pt: O automated sync sozinho age com um commit novo. Com selfHeal, age também quando só mudou o estado vivo.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+reviewedBy: []

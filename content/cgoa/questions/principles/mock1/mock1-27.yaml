@@ -1,0 +1,12 @@
+topic: continuously-reconciled
+question: What does "continuous" mean in the GitOps glossary?
+correct: It keeps happening, but not always at once
+wrong:
+  - It happens in less than one second after a change
+  - It happens only while a person looks at the page
+  - It happens one time, at the end of each sprint
+explanation:
+  en: An agent that checks every few minutes is continuous. The important thing is that it never stops.
+  pt: Um agente que verifica a cada poucos minutos é contínuo. O importante é que nunca para.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

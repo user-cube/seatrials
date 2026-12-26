@@ -1,0 +1,12 @@
+topic: devops-and-devsecops
+question: A developer needs a change in production. What does GitOps let you avoid?
+correct: Direct access of the developer to the cluster
+wrong:
+  - A review of the change by another person
+  - A record of the change with date and author
+  - A test of the change in another environment
+explanation:
+  en: The developer opens a pull request, and the agent applies it after the merge. Permissions in the cluster can be very small.
+  pt: O developer abre um pull request, e o agente aplica-o depois do merge. As permissões no cluster podem ser muito pequenas.
+source: https://fluxcd.io/flux/
+reviewedBy: []

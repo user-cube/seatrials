@@ -1,0 +1,12 @@
+topic: pulled-automatically
+question: What does an agent in the cluster need from the network, to pull from Git?
+correct: An outgoing connection to the Git server
+wrong:
+  - An open port for the Git server to enter
+  - A public address for each of the nodes
+  - A private line between Git and the users
+explanation:
+  en: Nothing has to enter the cluster. This makes clusters behind a firewall easier to manage.
+  pt: Nada tem de entrar no cluster. Isto torna mais fácil gerir clusters atrás de uma firewall.
+source: https://fluxcd.io/flux/
+reviewedBy: []

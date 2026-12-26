@@ -1,0 +1,33 @@
+summary:
+  en: Give the new version to a few users, look at the metrics, and only then continue.
+  pt: Dá a versão nova a poucos utilizadores, olha para as métricas, e só depois continua.
+concepts:
+  - term:
+      en: Canary
+      pt: Canary
+    text:
+      en: A small part of the traffic first, and then more.
+      pt: Primeiro uma pequena parte do tráfego, e depois mais.
+  - term:
+      en: A/B testing
+      pt: Teste A/B
+    text:
+      en: A header or a cookie chooses the version, to compare them.
+      pt: Um header ou um cookie escolhe a versão, para as comparar.
+  - term:
+      en: Mirroring
+      pt: Mirroring
+    text:
+      en: A copy of the requests. The users never see the answers.
+      pt: Uma cópia dos pedidos. Os utilizadores nunca veem as respostas.
+  - term:
+      en: Tools
+      pt: Ferramentas
+    text:
+      en: Argo Rollouts and Flagger.
+      pt: Argo Rollouts e Flagger.
+exam:
+  - en: The decision is automatic, from metrics such as the error rate.
+    pt: A decisão é automática, a partir de métricas como a taxa de erros.
+  - en: With little traffic, a canary does not have enough data.
+    pt: Com pouco tráfego, um canary não tem dados suficientes.

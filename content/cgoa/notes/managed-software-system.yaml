@@ -1,0 +1,27 @@
+summary:
+  en: "It has three parts: the runtimes, the agents that manage them, and the policies."
+  pt: "Tem três partes: os runtimes, os agentes que os gerem, e as políticas."
+concepts:
+  - term:
+      en: Runtime
+      pt: Runtime
+    text:
+      en: Where the resources run, such as a cluster.
+      pt: Onde correm os recursos, como um cluster.
+  - term:
+      en: Agent
+      pt: Agente
+    text:
+      en: The program that compares and corrects, such as Argo CD or Flux.
+      pt: O programa que compara e corrige, como o Argo CD ou o Flux.
+  - term:
+      en: Policies
+      pt: Políticas
+    text:
+      en: Who can change the repositories, the deployments and the runtimes.
+      pt: Quem pode mudar os repositórios, os deployments e os runtimes.
+exam:
+  - en: The principles never mention Kubernetes. GitOps can manage other systems.
+    pt: Os princípios nunca mencionam o Kubernetes. O GitOps pode gerir outros sistemas.
+  - en: Who can change the repository can change production.
+    pt: Quem pode mudar o repositório pode mudar a produção.

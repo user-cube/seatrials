@@ -1,0 +1,12 @@
+topic: continuously-reconciled
+question: The glossary says that actions are taken based on policies. Which of these is such a policy?
+correct: Only alert, and do not correct, in production
+wrong:
+  - Only use the YAML format, and never use JSON
+  - Only make commits in the morning, on weekdays
+  - Only hire people who already know Kubernetes
+explanation:
+  en: The team decides how the agent reacts. Some systems correct at once, and others show the difference and wait for a person.
+  pt: A equipa decide como o agente reage. Alguns sistemas corrigem logo, e outros mostram a diferença e esperam por uma pessoa.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

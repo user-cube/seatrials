@@ -1,0 +1,12 @@
+topic: desired-state
+question: In the words of Argo CD, what are the desired state and the actual state?
+correct: Target state and live state
+wrong:
+  - Sync state and health state
+  - First state and last state
+  - Base state and overlay state
+explanation:
+  en: The target state comes from the files in Git, and the live state is what runs in the cluster. Different tools have different names for the same ideas.
+  pt: O target state vem dos ficheiros em Git, e o live state é o que corre no cluster. Ferramentas diferentes têm nomes diferentes para as mesmas ideias.
+source: https://argo-cd.readthedocs.io/en/stable/core_concepts/
+reviewedBy: []

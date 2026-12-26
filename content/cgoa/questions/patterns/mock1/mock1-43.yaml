@@ -1,0 +1,12 @@
+topic: deployment-and-release
+question: What does the Recreate strategy do?
+correct: It stops all the old Pods before it starts the new ones
+wrong:
+  - It starts all the new Pods before it stops the old ones
+  - It replaces the Pods in small groups, with no interruption
+  - It sends each request to an old Pod and also to a new one
+explanation:
+  en: There is a time without service, but the two versions never run together. The default in a Deployment is RollingUpdate.
+  pt: Há um tempo sem serviço, mas as duas versões nunca correm juntas. O valor por omissão num Deployment é RollingUpdate.
+source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: pulled-automatically
+question: A person clicks "Sync" in the web page for each release. Which word of the third principle is missing?
+correct: Automatically
+wrong:
+  - Declarative
+  - Immutable
+  - Versioned
+explanation:
+  en: The agent pulls, but only when a person asks. Some teams choose this for production, with a clear reason.
+  pt: O agente faz pull, mas só quando uma pessoa pede. Algumas equipas escolhem isto para produção, com uma razão clara.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

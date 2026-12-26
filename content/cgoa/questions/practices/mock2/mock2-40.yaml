@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: Each change that passes the tests goes to production, and no person approves it. What is this called?
+correct: Continuous deployment
+wrong:
+  - Continuous integration
+  - Continuous delivery
+  - Continuous profiling
+explanation:
+  en: In continuous delivery, the change is ready, but a person can decide the moment. Both need good automatic tests.
+  pt: No continuous delivery, a mudança está pronta, mas uma pessoa pode decidir o momento. Ambos precisam de bons testes automáticos.
+source: https://glossary.cncf.io/continuous-deployment/
+reviewedBy: []

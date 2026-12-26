@@ -1,0 +1,12 @@
+topic: feedback-loop
+question: The desired state asks for more memory than the cluster has. What shows that there is a feedback loop?
+correct: The agent sees the failure, and sends an alert
+wrong:
+  - The agent applies the change once, and then stops
+  - The agent deletes the change from the Git history
+  - The agent says that all is well, as Git is correct
+explanation:
+  en: "The agent observes the effect of its action. The glossary gives three possible reactions: add resources, roll back or alert people."
+  pt: "O agente observa o efeito da sua ação. O glossário dá três reações possíveis: acrescentar recursos, fazer rollback ou alertar pessoas."
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

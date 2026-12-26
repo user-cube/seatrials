@@ -1,0 +1,12 @@
+topic: progressive-delivery
+question: What does progressive delivery add to a canary?
+correct: Automatic decisions, based on the metrics
+wrong:
+  - More replicas of the old version, for safety
+  - A longer pull request, with more reviewers
+  - A separate repository for each of the versions
+explanation:
+  en: A tool such as Argo Rollouts or Flagger reads the error rate or the latency, and continues or goes back.
+  pt: Uma ferramenta como o Argo Rollouts ou o Flagger lê a taxa de erros ou a latência, e continua ou volta atrás.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
+reviewedBy: []

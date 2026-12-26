@@ -1,0 +1,31 @@
+summary:
+  en: GitOps works together with CI, monitoring, messages and secret managers.
+  pt: O GitOps trabalha com o CI, a monitorização, as mensagens e os gestores de segredos.
+concepts:
+  - term:
+      en: Notifications
+      pt: Notificações
+    text:
+      en: Tell the chat, or write the result next to the commit.
+      pt: Avisar no chat, ou escrever o resultado ao lado do commit.
+  - term:
+      en: Metrics
+      pt: Métricas
+    text:
+      en: Prometheus reads the state of the syncs, and helps a canary to decide.
+      pt: O Prometheus lê o estado dos syncs, e ajuda um canary a decidir.
+  - term:
+      en: Image automation
+      pt: Automação de imagens
+    text:
+      en: Writes the new version in Git, and not in the cluster.
+      pt: Escreve a versão nova em Git, e não no cluster.
+  - term:
+      en: Secrets
+      pt: Segredos
+    text:
+      en: "Sealed Secrets: encrypted in Git. External Secrets: only a reference."
+      pt: "Sealed Secrets: encriptados em Git. External Secrets: só uma referência."
+exam:
+  - en: Watch the applications that stay OutOfSync for a long time.
+    pt: Vigia as aplicações que ficam OutOfSync muito tempo.

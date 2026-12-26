@@ -1,0 +1,12 @@
+topic: devops-and-devsecops
+question: How does GitOps help with an audit?
+correct: The history shows who changed what, when and who approved it
+wrong:
+  - The agent writes a report by hand at the end of each month
+  - The cluster refuses each change until the auditor is present
+  - The repository hides the changes that were made by mistake
+explanation:
+  en: If the only way to production is the repository, its history is the record. Reviews and signed commits make it stronger.
+  pt: Se o único caminho para produção é o repositório, o seu histórico é o registo. Revisões e commits assinados tornam-no mais forte.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

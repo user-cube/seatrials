@@ -1,0 +1,12 @@
+topic: deployment-and-release
+question: What is the difference between a deployment and a release?
+correct: A deployment installs the version, and a release gives it to the users
+wrong:
+  - A deployment is for the staging cluster, and a release is for production
+  - A deployment is made by a person, and a release is made by a program
+  - A deployment changes the code, and a release changes the configuration
+explanation:
+  en: A new version can run without any user on it. This is the base of blue-green, canary and feature flags.
+  pt: Uma versão nova pode estar a correr sem nenhum utilizador nela. É a base de blue-green, canary e feature flags.
+source: https://argo-rollouts.readthedocs.io/en/stable/concepts/
+reviewedBy: []

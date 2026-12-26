@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: With GitOps, where does the work of the CI pipeline usually end?
+correct: When it publishes the image, and updates the manifest in Git
+wrong:
+  - When it logs in to the cluster, and restarts all the Pods
+  - When it turns off the reconciler, and deletes the old image
+  - When it merges the code, before any of the tests has started
+explanation:
+  en: CI builds and tests. The agent sees the new commit in the configuration and does the deployment.
+  pt: O CI constrói e testa. O agente vê o commit novo na configuração e faz o deployment.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/ci_automation/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: configuration-as-code
+question: Which of these is a good test for configuration as code, before the merge?
+correct: Build the manifests, and check them against a schema
+wrong:
+  - Read the manifests aloud, in a meeting with the team
+  - Apply the manifests in production, and wait for errors
+  - Count the lines of the manifests, and compare the total
+explanation:
+  en: Tools can find a wrong field without any cluster. More tests can run in a small test cluster.
+  pt: As ferramentas podem encontrar um campo errado sem nenhum cluster. Mais testes podem correr num pequeno cluster de teste.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/ci_automation/
+reviewedBy: []

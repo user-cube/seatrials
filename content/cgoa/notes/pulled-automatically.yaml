@@ -1,0 +1,23 @@
+summary:
+  en: Principle 3. The agents get the desired state from the source by themselves.
+  pt: Princípio 3. Os agentes vão buscar o estado desejado à origem sozinhos.
+concepts:
+  - term:
+      en: Pull
+      pt: Pull
+    text:
+      en: The agent reads the source, at any time.
+      pt: O agente lê a origem, a qualquer momento.
+  - term:
+      en: Push
+      pt: Push
+    text:
+      en: Another system sends the change to the cluster, only when there is one.
+      pt: Outro sistema envia a mudança para o cluster, só quando há uma.
+exam:
+  - en: "The reason in the glossary: the agent must have the state at any time, to find drift."
+    pt: "A razão no glossário: o agente tem de ter o estado a qualquer momento, para encontrar drift."
+  - en: "Security: the CI system does not need the credentials of the cluster."
+    pt: "Segurança: o sistema de CI não precisa das credenciais do cluster."
+  - en: kubectl apply in a pipeline is push, and nothing corrects the drift.
+    pt: kubectl apply num pipeline é push, e nada corrige o drift.

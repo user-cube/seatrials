@@ -1,0 +1,12 @@
+topic: architecture-patterns
+question: What is an advantage of one reconciler in each cluster?
+correct: A failure of one does not stop the others
+wrong:
+  - All of the clusters appear on one single page
+  - Only one installation has to be maintained
+  - No cluster needs access to the state store
+explanation:
+  en: The credentials also stay inside each cluster. The price is more installations to update, and no common view.
+  pt: As credenciais também ficam dentro de cada cluster. O preço são mais instalações para atualizar, e nenhuma vista comum.
+source: https://fluxcd.io/flux/installation/bootstrap/
+reviewedBy: []

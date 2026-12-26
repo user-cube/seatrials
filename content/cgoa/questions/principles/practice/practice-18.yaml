@@ -1,0 +1,12 @@
+topic: versioned-and-immutable
+question: Which of these breaks the idea of a complete history?
+correct: A change made in the console of the cloud
+wrong:
+  - A revert of a commit that had a mistake
+  - A merge of a pull request with two commits
+  - A new branch that nobody has merged yet
+explanation:
+  en: It is in no version, so the history does not explain the system any more. The others are all recorded.
+  pt: Não está em nenhuma versão, por isso o histórico deixa de explicar o sistema. As outras ficam todas registadas.
+source: https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md
+reviewedBy: []

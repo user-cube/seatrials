@@ -1,0 +1,12 @@
+topic: drift-and-reconciliation
+question: Which of these creates drift?
+correct: A person changes a limit with kubectl edit
+wrong:
+  - A person opens a pull request with a change
+  - A person reads the logs of the application
+  - A person creates a new branch in the repository
+explanation:
+  en: The change is only in the live system. The branch and the pull request do not touch the system, or the state that the agent follows.
+  pt: A mudança está só no sistema vivo. O branch e o pull request não tocam no sistema, nem no estado que o agente segue.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

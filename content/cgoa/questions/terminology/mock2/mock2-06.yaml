@@ -1,0 +1,12 @@
+topic: managed-software-system
+question: Which task belongs to the management agent of a system?
+correct: Bring the runtime closer to the desired state
+wrong:
+  - Approve the pull requests of the developers
+  - Write the unit tests of the application code
+  - Choose the names of the branches of the team
+explanation:
+  en: It is a program, and people do not do its work by hand. People change the declarations and the policies.
+  pt: É um programa, e as pessoas não fazem o seu trabalho à mão. As pessoas mudam as declarações e as políticas.
+source: https://github.com/open-gitops/documents/blob/main/GLOSSARY.md
+reviewedBy: []

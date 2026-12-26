@@ -1,0 +1,33 @@
+summary:
+  en: Argo CD and Flux are the two best known. Both are controllers in Kubernetes.
+  pt: O Argo CD e o Flux são os dois mais conhecidos. Ambos são controllers no Kubernetes.
+concepts:
+  - term:
+      en: Argo CD
+      pt: Argo CD
+    text:
+      en: The object Application, a web page, and health of each resource.
+      pt: O objeto Application, uma página web, e a saúde de cada recurso.
+  - term:
+      en: Flux
+      pt: Flux
+    text:
+      en: Small controllers. GitRepository is the source, and Kustomization applies it.
+      pt: Pequenos controllers. GitRepository é a origem, e Kustomization aplica-a.
+  - term:
+      en: Sync status
+      pt: Estado de sync
+    text:
+      en: "Synced or OutOfSync: is it equal to Git?"
+      pt: "Synced ou OutOfSync: está igual ao Git?"
+  - term:
+      en: Health
+      pt: Saúde
+    text:
+      en: "Healthy, Progressing or Degraded: does it work?"
+      pt: "Healthy, Progressing ou Degraded: funciona?"
+exam:
+  - en: In Argo CD, selfHeal and prune are off by default in automated sync.
+    pt: No Argo CD, selfHeal e prune estão desligados por omissão no automated sync.
+  - en: "Synced and Degraded: the state was applied, but the application fails."
+    pt: "Synced e Degraded: o estado foi aplicado, mas a aplicação falha."

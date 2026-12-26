@@ -1,0 +1,12 @@
+topic: continuously-reconciled
+question: You need to test a manual change in a cluster with Flux for an hour. What do you do first?
+correct: Suspend the reconciliation of that Kustomization
+wrong:
+  - Delete the Git repository of that Kustomization
+  - Remove the permissions of all the other people
+  - Change the clock of the node where the Pod runs
+explanation:
+  en: The command is flux suspend kustomization. Resume it after the test, or the drift stays without anybody seeing it.
+  pt: O comando é flux suspend kustomization. Retoma-a depois do teste, ou o drift fica sem ninguém o ver.
+source: https://fluxcd.io/flux/concepts/
+reviewedBy: []

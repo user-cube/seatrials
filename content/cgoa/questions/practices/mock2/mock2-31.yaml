@@ -1,0 +1,12 @@
+topic: configuration-as-code
+question: Why keep the configuration in a separate repository from the application code?
+correct: A change of configuration does not need a new build
+wrong:
+  - Git does not accept code and YAML in one repository
+  - The agent can read only the repositories without code
+  - The developers must not know how the application runs
+explanation:
+  en: The history is also cleaner, and the permissions can be different. And a pipeline that writes in it does not start itself again.
+  pt: O histórico também fica mais limpo, e as permissões podem ser diferentes. E um pipeline que escreve nele não se volta a iniciar a si próprio.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/
+reviewedBy: []

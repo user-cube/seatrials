@@ -1,0 +1,12 @@
+topic: manifests-and-packaging
+question: You want to share an application with other teams, with versions and a few options. Which format fits best?
+correct: A Helm chart
+wrong:
+  - A shell script
+  - A Dockerfile
+  - A Git tag
+explanation:
+  en: A chart is a package with a version, and its values are the options. Teams can install it from a repository or an OCI registry.
+  pt: Um chart é um pacote com versão, e os seus values são as opções. As equipas podem instalá-lo a partir de um repositório ou de um registry OCI.
+source: https://helm.sh/docs/topics/charts/
+reviewedBy: []
