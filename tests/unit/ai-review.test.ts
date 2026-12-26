@@ -23,6 +23,12 @@ test('records nothing when one of the questions is another by now', () => {
   expect(run('record', 'kcna', 'Some model 1', ref, 'mock1-02@00000000').status).toBe(1);
   expect(question()).toEqual(before);
 });
+test('shows a question without its right answer, to answer it first', () => {
+  const { correct, wrong } = question(), shown = run('list', 'kcna', 'mock1-01', '--blind').stdout;
+  const { answers, ...rest } = parse(shown.replace(/^---.*$/m, ''));
+  expect(answers).toEqual([correct, ...wrong].sort());
+  expect(Object.keys(rest)).toEqual(['question']);
+});
 test('does not show who reviewed a question before', () => {
   expect(run('list', 'kcna', 'mock1-01').stdout).not.toMatch(/reviewedBy/i);
 });
