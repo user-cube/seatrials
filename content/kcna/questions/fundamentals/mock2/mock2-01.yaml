@@ -12,5 +12,13 @@ whyNot:
   kube-apiserver:
     en: It receives and stores the desired state, but does not act on it.
     pt: Recebe e guarda o estado desejado, mas não atua sobre ele.
+  kube-scheduler:
+    en: It runs a loop too, but only to choose a node for each new Pod.
+    pt: Também corre um ciclo, mas só para escolher um nó para cada Pod novo.
+  cloud load balancer:
+    en: It only sends traffic from outside to the cluster. It is not part of the control plane.
+    pt: Só encaminha tráfego de fora para o cluster. Não faz parte do control plane.
 source: https://kubernetes.io/docs/concepts/architecture/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

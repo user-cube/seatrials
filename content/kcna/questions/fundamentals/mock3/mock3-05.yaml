@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: A controller such as a Deployment replaces lost Pods. A bare Pod is simply gone.
   pt: Um controller como o Deployment substitui os Pods perdidos. Um Pod isolado perde-se de vez.
+whyNot:
+  It cannot use any volumes or Secrets:
+    en: A bare Pod can use volumes and Secrets like any other Pod.
+    pt: Um Pod isolado pode usar volumes e Secrets como qualquer outro.
+  It cannot be reached through a Service:
+    en: A Service finds Pods by their labels, and it does not matter what created them.
+    pt: Um Service encontra os Pods pelas labels, e não importa o que os criou.
+  It always runs with root permissions:
+    en: The user depends on the image and the securityContext, not on how the Pod was created.
+    pt: O utilizador depende da imagem e do securityContext, não da forma como o Pod foi criado.
 source: https://kubernetes.io/docs/concepts/workloads/pods/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

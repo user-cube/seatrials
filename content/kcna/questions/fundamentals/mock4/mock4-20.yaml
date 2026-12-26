@@ -12,5 +12,13 @@ whyNot:
   Only on the GPU nodes, because of the toleration:
     en: A toleration gives permission, it does not attract the Pod.
     pt: Uma toleration dá permissão, não atrai o Pod.
+  Only on the nodes that do not have a GPU:
+    en: The toleration lets it run on the GPU nodes too.
+    pt: A toleration deixa-o correr também nos nós com GPU.
+  On no node, until it also has a nodeSelector:
+    en: A nodeSelector is optional. Without one, any suitable node is accepted.
+    pt: Um nodeSelector é opcional. Sem ele, qualquer nó adequado serve.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

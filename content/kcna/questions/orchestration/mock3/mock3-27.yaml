@@ -12,5 +12,13 @@ whyNot:
   The cluster IP of the Service, with its port:
     en: It only works from inside the cluster.
     pt: Só funciona de dentro do cluster.
+  The IP of a Pod, with the container port:
+    en: Pod IPs normally only work inside the cluster network, and they change with each new Pod.
+    pt: Os IPs dos Pods normalmente só funcionam na rede do cluster e mudam com cada Pod novo.
+  The DNS name service.namespace.svc only:
+    en: Only the cluster DNS resolves this name, and a client outside does not use it.
+    pt: Só o DNS do cluster resolve este nome, e um cliente de fora não o usa.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

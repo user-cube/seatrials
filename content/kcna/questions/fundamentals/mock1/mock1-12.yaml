@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: explain reads the API schema and prints the description and type of each field. describe shows the state of an object that already exists.
   pt: O explain lê o esquema da API e mostra a descrição e o tipo de cada campo. O describe mostra o estado de um objeto que já existe.
+whyNot:
+  kubectl describe pod.spec:
+    en: describe shows an object that exists in the cluster, not the documentation of its fields.
+    pt: O describe mostra um objeto que existe no cluster, não a documentação dos campos.
+  kubectl get pod.spec:
+    en: get lists objects that exist in the cluster. It does not explain their fields.
+    pt: O get lista objetos que existem no cluster. Não explica os campos.
+  kubectl api-versions pod.spec:
+    en: api-versions only lists the API versions that the server supports, such as apps/v1.
+    pt: O api-versions só lista as versões da API que o servidor suporta, como apps/v1.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_explain/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

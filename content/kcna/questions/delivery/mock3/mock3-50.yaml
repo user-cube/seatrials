@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The Deployment keeps its earlier ReplicaSets, and history lists them as revisions. Add --revision=2 to see the details of one revision.
   pt: O Deployment guarda os ReplicaSets anteriores, e o history lista-os como revisões. Com --revision=2 vês os detalhes de uma revisão.
+whyNot:
+  kubectl get revisions deployment/web:
+    en: revisions is not a type of resource. The history is kept in the ReplicaSets.
+    pt: revisions não é um tipo de recurso. O histórico fica nos ReplicaSets.
+  kubectl logs deployment/web --history:
+    en: logs shows what the containers wrote, and has no --history option.
+    pt: O logs mostra o que os containers escreveram e não tem a opção --history.
+  kubectl describe history deployment/web:
+    en: history is not a type of resource. It is a subcommand of rollout.
+    pt: history não é um tipo de recurso. É um subcomando do rollout.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_history/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

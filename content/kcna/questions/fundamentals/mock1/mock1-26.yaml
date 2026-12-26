@@ -9,8 +9,17 @@ explanation:
   en: A tag such as latest can later point to another image. A sha256 digest is immutable.
   pt: Uma tag como latest pode passar a apontar para outra imagem. O digest sha256 é imutável.
 whyNot:
+  A digest makes the image smaller and faster to pull:
+    en: The digest only identifies the image. The image and its size stay the same.
+    pt: O digest só identifica a imagem. A imagem e o tamanho dela são os mesmos.
   A digest lets the image run on any CPU architecture:
     en: Running on several CPU types comes from multi-platform images, not from the digest.
     pt: Correr em vários tipos de CPU vem das imagens multiplataforma, não do digest.
+  A digest removes the need to log in to the registry:
+    en: The digest does not change who has access. A private registry still asks for credentials.
+    pt: O digest não muda quem tem acesso. Um registry privado continua a pedir credenciais.
 source: https://kubernetes.io/docs/concepts/containers/images/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

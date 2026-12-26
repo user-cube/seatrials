@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Git defines what runs, so going back in Git also takes the cluster back. If you only change the cluster, the agent may bring the bad version back.
   pt: O Git define o que corre, por isso voltar atrás no Git também faz o cluster voltar atrás. Se mudares só o cluster, o agente pode voltar a aplicar a versão má.
-source: https://github.com/argoproj/argo-cd
+whyNot:
+  Run kubectl rollout undo and leave Git unchanged:
+    en: Git would still have the bad version, and the agent could apply it again.
+    pt: O Git continuaria com a versão má, e o agente poderia voltar a aplicá-la.
+  Delete the cluster and create a new one from zero:
+    en: "It is not needed: one commit is enough to go back."
+    pt: "Não é preciso: basta um commit para voltar atrás."
+  Edit the live objects until the application works:
+    en: Changes by hand create drift, and the agent can undo them.
+    pt: As alterações à mão criam drift, e o agente pode desfazê-las.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

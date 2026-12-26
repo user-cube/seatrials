@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: A kubelet can be a few minor versions older than the API server, but never newer. This is why you can upgrade the control plane first and the nodes after it, one at a time.
   pt: Um kubelet pode estar algumas versões minor atrás do API server, mas nunca à frente. É por isso que podes atualizar primeiro o control plane e depois os nós, um de cada vez.
+whyNot:
+  No, both must always have exactly the same version:
+    en: A difference is allowed. Otherwise you would have to upgrade every node at the same moment.
+    pt: É permitida uma diferença. Caso contrário, seria preciso atualizar todos os nós no mesmo momento.
+  No, the kubelet must be newer than the API server:
+    en: "It is the opposite: a kubelet must never be newer than the API server."
+    pt: "É o contrário: um kubelet nunca pode ser mais recente do que o API server."
+  Yes, but the Pods stop until the versions match:
+    en: The versions are compatible, so the Pods keep running.
+    pt: As versões são compatíveis, por isso os Pods continuam a correr.
 source: https://kubernetes.io/releases/version-skew-policy/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

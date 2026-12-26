@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: It is the technical leadership of the CNCF, so it decides which projects enter and move up. The Governing Board handles budget and marketing. The TOC handles technical matters.
   pt: É a liderança técnica da CNCF, por isso decide que projetos entram e sobem de nível. O Governing Board trata do orçamento e do marketing. O TOC trata da parte técnica.
+whyNot:
+  It writes the code for every one of the CNCF projects:
+    en: Each project has its own maintainers, who write the code and lead the work.
+    pt: Cada projeto tem os seus maintainers, que escrevem o código e lideram o trabalho.
+  It sells commercial support for the graduated projects:
+    en: The CNCF is a foundation and does not sell support. Vendors do.
+    pt: A CNCF é uma fundação e não vende suporte. Quem vende são os vendors.
+  It manages the cloud accounts of the member companies:
+    en: Each company manages its own accounts. The TOC only decides on technical matters of the CNCF.
+    pt: Cada empresa gere as suas contas. O TOC só decide sobre assuntos técnicos da CNCF.
 source: https://github.com/cncf/foundation/blob/HEAD/charter.md
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

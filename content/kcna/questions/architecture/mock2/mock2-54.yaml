@@ -9,8 +9,16 @@ explanation:
   en: Metrics are numbers measured over time, so they are easy to store, compare and draw in a chart. Prometheus is often used to collect them, and Grafana to show them in dashboards.
   pt: As métricas são números medidos ao longo do tempo, por isso são fáceis de guardar, comparar e mostrar num gráfico. O Prometheus é muito usado para as recolher, e o Grafana para as mostrar em dashboards.
 whyNot:
+  Logs:
+    en: They describe single events in text, so a trend over a week is hard to see in them.
+    pt: Descrevem acontecimentos isolados em texto, por isso é difícil ver neles a evolução de uma semana.
   Traces:
     en: A trace follows one request through the services. It does not show a trend over a week.
     pt: Um trace segue um pedido pelos vários serviços. Não mostra a evolução ao longo de uma semana.
+  Events:
+    en: They describe individual occurrences rather than providing a numeric time series for tracking trends.
+    pt: Descrevem ocorrências individuais, em vez de fornecerem uma série temporal numérica para acompanhar tendências.
 source: https://opentelemetry.io/docs/concepts/observability-primer/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

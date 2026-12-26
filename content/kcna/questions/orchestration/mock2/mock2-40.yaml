@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: --sort-by puts the events in order by the date they were created. Without --sort-by the order is not guaranteed. There is also a kubectl events command.
   pt: O --sort-by ordena os eventos pela data em que foram criados. Sem --sort-by a ordem não é garantida. Também existe kubectl events.
+whyNot:
+  kubectl logs events --sort-by=.metadata.creationTimestamp:
+    en: logs shows the output of a container. Here it would look for a Pod called events.
+    pt: O logs mostra o que um container escreveu. Aqui procuraria um Pod chamado events.
+  kubectl top events --sort-by=.metadata.creationTimestamp:
+    en: top shows the CPU and memory in use, for nodes and Pods only.
+    pt: O top mostra a CPU e a memória em uso, só de nós e Pods.
+  kubectl describe events --order=.metadata.creationTimestamp:
+    en: describe has no --order option. To list events in order, use get with --sort-by.
+    pt: O describe não tem a opção --order. Para listar eventos por ordem, usa-se get com --sort-by.
 source: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

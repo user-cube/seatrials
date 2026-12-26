@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The data of an immutable ConfigMap cannot be changed, so a mistake cannot break the apps that use it. To change a value, you create a new ConfigMap. It also reduces the load on the API server.
   pt: Os dados de um ConfigMap imutável não podem ser alterados, por isso um engano não estraga as aplicações que o usam. Para mudar um valor, crias um ConfigMap novo. Também reduz a carga no API server.
+whyNot:
+  To encrypt its data before it is stored in etcd:
+    en: ConfigMaps are not encrypted by default, immutable or not. Sensitive data belongs in a Secret.
+    pt: Os ConfigMaps não são encriptados por omissão, imutáveis ou não. Os dados sensíveis devem ir para um Secret.
+  To share its data with every namespace:
+    en: It remains namespaced. Direct Pod references for environment variables or volumes must use a ConfigMap in the same namespace; applications with API permissions can read ConfigMaps in other namespaces separately.
+    pt: Continua a pertencer a um namespace. As referências diretas de um Pod para variáveis de ambiente ou volumes têm de usar um ConfigMap no mesmo namespace; aplicações com permissões na API podem ler separadamente ConfigMaps de outros namespaces.
+  To keep its data after the cluster is deleted:
+    en: It is stored in etcd, so it is lost with the cluster. For that you need a backup.
+    pt: Está guardado no etcd, por isso perde-se com o cluster. Para isso é preciso um backup.
 source: https://kubernetes.io/docs/concepts/configuration/configmap/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

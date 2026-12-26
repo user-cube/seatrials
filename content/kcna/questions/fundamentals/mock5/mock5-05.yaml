@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Kubernetes runs the hook before it sends SIGTERM, for example to let the app stop accepting new requests. The hook counts toward the grace period.
   pt: O Kubernetes corre o hook antes de enviar o SIGTERM, por exemplo para a aplicação deixar de aceitar novos pedidos. O hook conta para o período de tolerância.
+whyNot:
+  To run an action before the image of the container is downloaded:
+    en: Kubernetes has no hook for that moment. The two are postStart and preStop.
+    pt: O Kubernetes não tem nenhum hook para esse momento. Os dois são postStart e preStop.
+  To stop a Pod before it is scheduled on a node:
+    en: Before that there is no container, so no hook can run.
+    pt: Antes disso não há container, por isso nenhum hook pode correr.
+  To check that a container is ready for traffic:
+    en: That is a readiness probe.
+    pt: Isso é uma readiness probe.
 source: https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

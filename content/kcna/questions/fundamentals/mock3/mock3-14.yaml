@@ -12,5 +12,13 @@ whyNot:
   It is experimental and is always switched off:
     en: Experimental describes alpha. New beta APIs are also off by default, but an administrator can turn them on.
     pt: Experimental descreve a fase alpha. As APIs beta novas também vêm desligadas por omissão, mas um administrador pode ligá-las.
+  It is stable and will be supported for many years:
+    en: That is a version without alpha or beta in its name, such as v1.
+    pt: Isso é uma versão sem alpha nem beta no nome, como v1.
+  It is removed from the cluster in the next patch:
+    en: A beta version stays for several minor releases after it is deprecated. Patches do not remove APIs.
+    pt: Uma versão beta mantém-se por várias versões minor depois de ficar deprecated. Os patches não removem APIs.
 source: https://kubernetes.io/docs/reference/using-api/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

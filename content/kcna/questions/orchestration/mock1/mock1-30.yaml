@@ -10,10 +10,14 @@ explanation:
   pt: No modelo de rede do Kubernetes, cada Pod tem o seu IP e os outros conseguem chegar-lhe. Por omissão a rede é plana e aberta. As NetworkPolicies é que passam a restringir.
 whyNot:
   Pods can only reach Pods that are in the same namespace:
-    en: Namespaces do not isolate the network. Only a NetworkPolicy does.
-    pt: Os namespaces não isolam a rede. Só uma NetworkPolicy o faz.
+    en: Namespaces alone do not isolate network traffic. NetworkPolicies can restrict it when the network plugin supports them.
+    pt: Os namespaces, por si só, não isolam o tráfego de rede. As NetworkPolicies podem restringi-lo quando o plugin de rede as suporta.
+  Pods can only reach Pods running on the same node:
+    en: The Pod network covers the whole cluster, so Pods on different nodes can also communicate.
+    pt: A rede dos Pods abrange todo o cluster, por isso Pods em nós diferentes também comunicam.
   All traffic between Pods is denied until it is allowed:
-    en: Once a policy selects a Pod, this becomes true for that Pod. Without any policy it is the opposite.
-    pt: Isso passa a ser verdade para um Pod quando uma policy o seleciona. Sem policies é o contrário.
+    en: "By default, Pod traffic is allowed. A Pod is only restricted when a NetworkPolicy selects it, and only in the directions of that policy: ingress, egress or both."
+    pt: "Por omissão, o tráfego dos Pods é permitido. Um Pod só fica restringido quando uma NetworkPolicy o seleciona, e só nas direções dessa política: entrada, saída ou ambas."
 source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
-reviewedBy: []
+reviewedBy:
+  - user-cube

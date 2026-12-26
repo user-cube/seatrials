@@ -8,5 +8,16 @@ wrong:
 explanation:
   en: Each service can be changed, scaled and recovered without touching the others. Automation and resilience are also typical.
   pt: Cada serviço pode ser alterado, escalado e recuperado sem mexer nos outros. A automação e a resiliência também são típicas.
+whyNot:
+  It depends on one large server that is upgraded when load increases:
+    en: If that server fails, everything stops. Cloud native applications usually grow with more instances, and not only with a larger server.
+    pt: Se esse servidor falhar, para tudo. As aplicações cloud native crescem normalmente com mais instâncias, e não só com um servidor maior.
+  It needs manual changes on each server to release a new version:
+    en: Manual changes are slow and easy to get wrong. Cloud native applications are released with automation.
+    pt: As alterações manuais são lentas e propensas a erros. As aplicações cloud native são lançadas com automação.
+  It stores user sessions on the local disk of one specific machine:
+    en: If that machine fails, the sessions are lost, and no other instance can continue them.
+    pt: Se essa máquina falhar, as sessões perdem-se, e nenhuma outra instância as pode continuar.
 source: https://glossary.cncf.io/cloud-native-tech/
-reviewedBy: []
+reviewedBy:
+  - user-cube

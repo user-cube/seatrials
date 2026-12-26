@@ -1,12 +1,24 @@
 topic: core-concepts
-question: When a Pod is deleted, how long does Kubernetes wait by default between SIGTERM and SIGKILL?
+question: What is the default termination grace period for a Pod?
 correct: 30 seconds
 wrong:
   - 5 seconds
   - 2 minutes
   - 10 minutes
 explanation:
-  en: The default terminationGracePeriodSeconds is 30. The app should use this time to finish its requests and close cleanly. You can change the value for each Pod.
-  pt: O terminationGracePeriodSeconds por omissão é 30. A aplicação deve usar este tempo para acabar os pedidos e fechar como deve ser. Podes mudar o valor em cada Pod.
-source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+  en: The default terminationGracePeriodSeconds is 30. The countdown includes any preStop hook, so it is not necessarily a full 30 seconds between SIGTERM and SIGKILL. The app should finish its requests and shut down cleanly within the grace period.
+  pt: O terminationGracePeriodSeconds por omissão é 30. A contagem inclui qualquer hook preStop, por isso o intervalo entre SIGTERM e SIGKILL não é necessariamente de 30 segundos completos. A aplicação deve terminar os pedidos e encerrar de forma limpa dentro do período de tolerância.
+whyNot:
+  5 seconds:
+    en: Many apps would not have time to finish their requests. You can set this value yourself.
+    pt: Muitas aplicações não teriam tempo de terminar os pedidos. Podes definir este valor, se quiseres.
+  2 minutes:
+    en: You can set 120 seconds for an app that needs it, but it is not the default.
+    pt: Podes definir 120 segundos para uma aplicação que precise, mas não é o valor por omissão.
+  10 minutes:
+    en: It would make each update very slow. The default is much shorter.
+    pt: Tornaria cada atualização muito lenta. O valor por omissão é muito menor.
+source: https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

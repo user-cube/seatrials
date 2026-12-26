@@ -12,5 +12,14 @@ whyNot:
   shop.api.svc.cluster.local:
     en: The Service name comes first, then the namespace.
     pt: Primeiro vem o nome do Service e só depois o namespace.
+  api.svc.shop.cluster.local:
+    en: "The order is wrong: the namespace comes right after the Service, before svc."
+    pt: "A ordem está errada: o namespace vem logo a seguir ao Service, antes de svc."
+  svc.api.shop.cluster.local:
+    en: "The order is wrong: svc comes after the Service name and the namespace, not at the start."
+    pt: "A ordem está errada: svc vem depois do nome do Service e do namespace, não no início."
 source: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

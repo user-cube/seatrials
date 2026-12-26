@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: A CronJob creates Jobs on a cron schedule. A Job on its own runs once to completion.
   pt: O CronJob cria Jobs segundo um horário cron. O Job sozinho corre uma vez até terminar.
+whyNot:
+  Job:
+    en: It runs Pods to completion, but only once. It has no schedule.
+    pt: Corre Pods até ao fim, mas só uma vez. Não tem agendamento.
+  DaemonSet:
+    en: It keeps a Pod running on every node, and that Pod is not meant to finish.
+    pt: Mantém um Pod a correr em cada nó, e esse Pod não é suposto terminar.
+  Deployment:
+    en: It is for applications that run all the time. It starts a container again when it ends.
+    pt: É para aplicações que correm sempre. Quando um container termina, volta a ser arrancado.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

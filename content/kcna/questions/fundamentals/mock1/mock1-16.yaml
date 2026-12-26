@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: The control plane cannot use itself to start, so the kubelet does it. The kubelet reads the manifests in /etc/kubernetes/manifests and starts them without needing the API server.
   pt: O control plane não se pode usar a si próprio para arrancar, por isso é o kubelet que o faz. O kubelet lê os manifestos em /etc/kubernetes/manifests e arranca-os sem precisar do API server.
+whyNot:
+  As a Deployment that the scheduler places on workers:
+    en: A Deployment needs the API server and the scheduler, and these are not running yet.
+    pt: Um Deployment precisa do API server e do scheduler, que ainda não estão a correr.
+  As a DaemonSet that is managed by the cloud provider:
+    en: A DaemonSet also needs an API server that is already running, and kubeadm does not depend on a cloud provider.
+    pt: Um DaemonSet também precisa de um API server já a correr, e o kubeadm não depende de um cloud provider.
+  As systemd services that kube-proxy starts at boot:
+    en: kube-proxy only handles the network of Services. The kubelet is the one that starts the control plane.
+    pt: O kube-proxy só trata da rede dos Services. Quem arranca o control plane é o kubelet.
 source: https://kubernetes.io/docs/concepts/workloads/pods/static-pods/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

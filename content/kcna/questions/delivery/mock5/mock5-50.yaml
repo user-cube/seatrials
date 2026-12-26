@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: --show-labels adds a column with the labels of each Pod. It helps when a Service or a Deployment does not select the Pods you expect.
   pt: --show-labels acrescenta uma coluna com as labels de cada Pod. Ajuda quando um Service ou um Deployment não escolhe os Pods que esperavas.
+whyNot:
+  kubectl get pods -o labels:
+    en: labels is not an output format. The formats are others, such as wide, yaml and json.
+    pt: labels não é um formato de saída. Os formatos são outros, como wide, yaml e json.
+  kubectl describe labels pods:
+    en: labels is not a type of resource. describe pod does show the labels of each Pod.
+    pt: labels não é um tipo de recurso. O describe pod mostra as labels de cada Pod.
+  kubectl label pods --list:
+    en: kubectl label --list needs the name of a Pod, or --all. This command has neither.
+    pt: O kubectl label --list precisa do nome de um Pod, ou de --all. Este comando não tem nenhum.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

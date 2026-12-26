@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Each service receives the ID and passes it on, so the tool knows which parts belong together. This is called context propagation. W3C Trace Context is the common format.
   pt: Cada serviço recebe o ID e passa-o ao seguinte, por isso a ferramenta sabe que partes pertencem ao mesmo pedido. Chama-se propagação de contexto. O formato comum é o W3C Trace Context.
+whyNot:
+  They write their logs to the same shared file:
+    en: Services can run on different machines. The ID travels with the request, not in a file.
+    pt: Os serviços podem correr em máquinas diferentes. O ID viaja com o pedido, não num ficheiro.
+  They run on the same node with the same clock:
+    en: Tracing also works between nodes. The ID joins the parts, not the clock.
+    pt: O tracing também funciona entre nós. O que junta as partes é o ID, não o relógio.
+  They use the same database for all their data:
+    en: Each service can have its own database. This does not affect tracing.
+    pt: Cada serviço pode ter a sua base de dados. Isso não afeta o tracing.
 source: https://opentelemetry.io/docs/concepts/context-propagation/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

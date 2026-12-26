@@ -12,5 +12,13 @@ whyNot:
   It deletes the volume and the storage behind it:
     en: That is the Delete policy.
     pt: Isso é a política Delete.
+  It binds the volume to the next claim right away:
+    en: The volume still has the data of the previous claim, so an administrator must clean it first.
+    pt: O volume ainda tem os dados do claim anterior, por isso um administrador tem de o limpar primeiro.
+  It creates a snapshot and then deletes the data:
+    en: No reclaim policy makes a snapshot. Retain does not delete any data.
+    pt: Nenhuma reclaim policy cria um snapshot. O Retain não apaga dados.
 source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: An Ingress rule can name a host and say which Service receives its traffic. The controller reads the host name in each request and chooses the rule.
   pt: Uma regra do Ingress pode indicar um host e dizer que Service recebe o seu tráfego. O controlador lê o nome do host em cada pedido e escolhe a regra.
+whyNot:
+  With one node for each host name:
+    en: The host name has no relation to nodes. Any number of names can share them.
+    pt: O nome do host não tem relação com os nós. Qualquer número de nomes os pode partilhar.
+  With both apps in the same container:
+    en: Each app can have its own Pods and Service. The Ingress sends each name to the right one.
+    pt: Cada aplicação pode ter os seus Pods e o seu Service. O Ingress envia cada nome para o certo.
+  With one Ingress controller for each Pod:
+    en: One controller can serve many Ingresses, hosts and Pods.
+    pt: Um só controller pode servir muitos Ingresses, hosts e Pods.
 source: https://kubernetes.io/docs/concepts/services-networking/ingress/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: COPY takes files from the build context, usually the project folder, and puts them in a new layer of the image.
   pt: O COPY leva ficheiros do contexto de build, normalmente a pasta do projeto, e coloca-os numa nova camada da imagem.
+whyNot:
+  EXPOSE:
+    en: It documents a port. It adds no files.
+    pt: Documenta uma porta. Não adiciona ficheiros.
+  WORKDIR:
+    en: It sets the folder where the next instructions run.
+    pt: Define a pasta onde correm as instruções seguintes.
+  ENTRYPOINT:
+    en: It sets the program that runs when the container starts.
+    pt: Define o programa que corre quando o container arranca.
 source: https://docs.docker.com/reference/dockerfile/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

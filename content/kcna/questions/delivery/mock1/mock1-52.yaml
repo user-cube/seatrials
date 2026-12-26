@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: kubectl debug adds an ephemeral container, with your own tools, to the Pod that is already running.
   pt: kubectl debug junta um container efémero, com as tuas ferramentas, ao Pod que já está a correr.
+whyNot:
+  Install bash in it by using kubectl exec:
+    en: exec can only run programs that are in the image, and this one has no shell or package manager.
+    pt: O exec só corre programas que estão na imagem, e esta não tem shell nem gestor de pacotes.
+  Change its image to ubuntu with kubectl logs:
+    en: logs only shows the output of the container. It cannot change its image.
+    pt: O logs só mostra o que o container escreveu. Não consegue mudar a imagem.
+  Open a shell in it by using kubectl attach:
+    en: attach connects to the process already running. It does not start a shell, and this image has none.
+    pt: O attach liga-se ao processo que já corre. Não abre uma shell, e esta imagem não tem nenhuma.
 source: https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

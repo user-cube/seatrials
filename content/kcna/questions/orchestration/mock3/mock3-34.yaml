@@ -12,5 +12,13 @@ whyNot:
   The permissions apply in all of the namespaces right away:
     en: For that you need a ClusterRoleBinding.
     pt: Para isso é preciso um ClusterRoleBinding.
+  The binding is rejected, because the types do not match:
+    en: A RoleBinding can refer to a Role or to a ClusterRole. Both are valid.
+    pt: Um RoleBinding pode referir um Role ou um ClusterRole. Ambos são válidos.
+  The ClusterRole is converted and becomes a normal Role:
+    en: The ClusterRole does not change, so other bindings can keep using it.
+    pt: O ClusterRole não muda, por isso outros bindings podem continuar a usá-lo.
 source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

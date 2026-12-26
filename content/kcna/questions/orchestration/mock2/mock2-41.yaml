@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: "The name says it: read and write, from many nodes. RWO = one node. ReadWriteOncePod = a single Pod. RWX depends on the driver, NFS for example."
   pt: "O nome di-lo: ler e escrever, a partir de muitos nós. RWO = um nó. ReadWriteOncePod = um só Pod. RWX depende do driver, por exemplo NFS."
+whyNot:
+  ReadWriteOnce:
+    en: It allows read-write mounting from one node at a time. Multiple Pods on that same node can still use the volume.
+    pt: Permite a montagem para leitura e escrita a partir de um nó de cada vez. Vários Pods nesse mesmo nó podem usar o volume.
+  ReadOnlyMany:
+    en: It allows many nodes, but only to read.
+    pt: Permite muitos nós, mas só para leitura.
+  ReadWriteOncePod:
+    en: "It is the most restrictive one: a single Pod in the whole cluster."
+    pt: "É o mais restritivo: um único Pod em todo o cluster."
 source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

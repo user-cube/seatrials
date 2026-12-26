@@ -12,5 +12,14 @@ whyNot:
   The Service has been created without an external IP:
     en: An external IP is only for outside access. Endpoints do not depend on it.
     pt: O IP externo serve só para acesso de fora. Os endpoints não dependem dele.
+  The cluster has run out of NodePort numbers to assign:
+    en: Endpoints do not use NodePort numbers. Without a free one, a NodePort Service could not even be created.
+    pt: Os endpoints não usam números de NodePort. Sem um livre, um Service NodePort nem sequer podia ser criado.
+  The Deployment has more replicas than the Service allows:
+    en: A Service has no limit of replicas. More replicas would mean more endpoints, not an empty list.
+    pt: Um Service não tem limite de réplicas. Mais réplicas dariam mais endpoints, não uma lista vazia.
 source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: It compares the metric with your target, and adds or removes replicas to get close to it. HPA = number of Pods. VPA = the Pod's requests. Cluster Autoscaler = number of nodes.
   pt: Compara a métrica com o teu objetivo e acrescenta ou retira réplicas para se aproximar dele. HPA = número de Pods. VPA = requests do Pod. Cluster Autoscaler = número de nós.
+whyNot:
+  VerticalPodAutoscaler:
+    en: It changes the CPU and memory requests of the Pods, not their number.
+    pt: Altera os requests de CPU e memória dos Pods, não o número deles.
+  Cluster Autoscaler:
+    en: It changes the number of nodes, not of Pods.
+    pt: Altera o número de nós, não o de Pods.
+  PodDisruptionBudget:
+    en: It limits how many Pods a planned operation, such as a node drain, can take down at the same time. It does not change the number of replicas.
+    pt: Limita quantos Pods uma operação planeada, como o drain de um nó, pode deixar em baixo ao mesmo tempo. Não altera o número de réplicas.
 source: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
 reviewedBy: []

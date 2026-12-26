@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Chart.yaml holds the metadata of the chart, such as name, version, appVersion and dependencies. values.yaml holds the settings that users can change.
   pt: O Chart.yaml guarda os metadados do chart, como o nome, a versão, a appVersion e as dependências. O values.yaml guarda as definições que os utilizadores podem mudar.
+whyNot:
+  values.yaml:
+    en: It holds the default settings, which users can change.
+    pt: Tem as definições por omissão, que os utilizadores podem alterar.
+  templates/NOTES.txt:
+    en: It is the text that Helm shows after an installation.
+    pt: É o texto que o Helm mostra depois de uma instalação.
+  requirements.lock:
+    en: In Helm 2, it fixed the versions of the dependencies. Now that file is Chart.lock.
+    pt: No Helm 2, fixava as versões das dependências. Agora esse ficheiro é o Chart.lock.
 source: https://helm.sh/docs/topics/charts/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

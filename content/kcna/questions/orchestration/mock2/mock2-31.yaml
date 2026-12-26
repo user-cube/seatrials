@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: It puts proxies in the path of the traffic, so it can encrypt, direct and measure it. Istio and Linkerd are examples. They do this without changes to application code.
   pt: Coloca proxies no caminho do tráfego, por isso pode encriptá-lo, encaminhá-lo e medi-lo. Istio e Linkerd são exemplos. Fazem isto sem mudar o código das aplicações.
+whyNot:
+  Persistent storage that is shared between services:
+    en: Storage comes from volumes and CSI drivers. A mesh only handles the traffic between services.
+    pt: O armazenamento vem de volumes e drivers CSI. Uma mesh só trata do tráfego entre serviços.
+  Automatic creation of new nodes when load increases:
+    en: That is the Cluster Autoscaler.
+    pt: Isso é o Cluster Autoscaler.
+  Build pipelines that are triggered by each commit:
+    en: That is a CI tool, such as Tekton or GitHub Actions.
+    pt: Isso é uma ferramenta de CI, como o Tekton ou o GitHub Actions.
 source: https://glossary.cncf.io/service-mesh/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

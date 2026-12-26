@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The same build can then run in test and in production with different settings. In Kubernetes, they usually come from ConfigMaps and Secrets.
   pt: A mesma build pode então correr em teste e em produção com definições diferentes. No Kubernetes, vêm normalmente de ConfigMaps e Secrets.
+whyNot:
+  Inside the code, with one version for each environment:
+    en: Each change of a setting would need a new version of the code.
+    pt: Cada mudança de uma definição precisaria de uma versão nova do código.
+  Inside the image, in a file for each environment:
+    en: You would need a new image for each change, and it could expose passwords.
+    pt: Seria precisa uma imagem nova para cada mudança, e podia expor passwords.
+  In the comments of the Dockerfile:
+    en: Comments are ignored in the build, so the app never sees them.
+    pt: Os comentários são ignorados no build, por isso a aplicação nunca os vê.
 source: https://12factor.net/config
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: -o yaml prints the whole object as it is in the API server, with spec and status. It includes defaults and changes made by admission webhooks.
   pt: O -o yaml mostra o objeto completo tal como está no API server, com spec e status. Inclui os valores por omissão e as alterações feitas por admission webhooks.
+whyNot:
+  kubectl explain pod web -o yaml:
+    en: explain shows the documentation of the fields, not the values of your Pod.
+    pt: O explain mostra a documentação dos campos, não os valores do teu Pod.
+  kubectl logs pod/web -o yaml:
+    en: logs only shows what the application wrote, and has no -o option.
+    pt: O logs só mostra o que a aplicação escreveu e não tem a opção -o.
+  kubectl create pod web -o yaml:
+    en: create makes new objects. It does not show one that exists.
+    pt: O create cria objetos novos. Não mostra um que já existe.
 source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

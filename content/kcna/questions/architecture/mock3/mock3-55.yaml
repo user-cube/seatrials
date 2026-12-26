@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: If there is nothing to do, the alert is only an interruption. Too many alerts without action lead to alert fatigue.
   pt: Se não houver nada a fazer, o alerta é só uma interrupção. Demasiados alertas sem ação levam a que as pessoas os ignorem.
+whyNot:
+  It is sent each time a metric changes its value:
+    en: Metrics change all the time, so the alerts would never stop.
+    pt: As métricas mudam constantemente, por isso os alertas nunca parariam.
+  It is sent for every Pod that has been restarted:
+    en: A single restart is often repaired by Kubernetes, with no effect on users.
+    pt: Um reinício isolado é muitas vezes resolvido pelo Kubernetes, sem efeito nos utilizadores.
+  It contains the full logs of the whole cluster:
+    en: It would hide the important part. A link to a dashboard or a runbook is better.
+    pt: Esconderia o que importa. É melhor uma ligação para um dashboard ou um runbook.
 source: https://prometheus.io/docs/practices/alerting/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

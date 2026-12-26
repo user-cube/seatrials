@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The attacker is left with the few permissions of that process. Combine it with a read-only filesystem and NetworkPolicies.
   pt: O atacante fica só com as poucas permissões desse processo. Combina-o com um sistema de ficheiros só de leitura e NetworkPolicies.
+whyNot:
+  Giving each container its own LoadBalancer:
+    en: It would expose every container outside the cluster, which gives more ways to attack.
+    pt: Exporia cada container fora do cluster, o que dá mais formas de atacar.
+  Using the latest tag for all of the images:
+    en: You would not know exactly which version runs, and it does not limit an attacker.
+    pt: Não se saberia exatamente que versão corre, e isso não limita um atacante.
+  Storing passwords in the container image:
+    en: Anyone who can pull the image can read them. Use Secrets.
+    pt: Quem puder descarregar a imagem consegue lê-las. Devem usar-se Secrets.
 source: https://kubernetes.io/docs/concepts/security/application-security-checklist/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

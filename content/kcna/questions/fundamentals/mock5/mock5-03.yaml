@@ -9,8 +9,16 @@ explanation:
   en: The default OrderedReady policy starts the Pods in order and waits for each one. This helps apps such as databases, where the first member must exist before the others join.
   pt: A política por omissão, OrderedReady, arranca os Pods por ordem e espera por cada um. Isto ajuda aplicações como bases de dados, em que o primeiro membro tem de existir antes de os outros se juntarem.
 whyNot:
+  All three at the same time, in a random order:
+    en: "The names are never random, and the Pods only start together with podManagementPolicy: Parallel."
+    pt: "Os nomes nunca são aleatórios, e os Pods só arrancam juntos com podManagementPolicy: Parallel."
   One at a time, from 2 down to 0, without waiting for any:
     en: That reverse order is used when the StatefulSet is scaled down.
     pt: Essa ordem inversa é a que se usa quando o StatefulSet é reduzido.
+  All three at the same time, after the volumes exist:
+    en: OrderedReady still creates Pods one at a time, waiting for each predecessor to be ready. Having volumes available does not switch the policy to Parallel, and StatefulSets do not always require persistent volumes.
+    pt: OrderedReady continua a criar os Pods um de cada vez, esperando que o anterior fique pronto. Ter volumes disponíveis não muda a política para Parallel, e os StatefulSets nem sempre precisam de volumes persistentes.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The controller sees fewer replicas than desired and creates another Pod, with a new name and IP.
   pt: O controller vê menos réplicas do que o desejado e cria outro Pod, com outro nome e IP.
+whyNot:
+  The ReplicaSet is deleted together with the Pod:
+    en: Deleting a Pod does not affect its owner. The other way round, deleting the ReplicaSet also deletes its Pods by default.
+    pt: Apagar um Pod não afeta quem o gere. Ao contrário, apagar o ReplicaSet também apaga os Pods, por omissão.
+  The same Pod is restarted with the same IP address:
+    en: A deleted Pod never comes back. The new one is another Pod, with its own name and IP address.
+    pt: Um Pod apagado nunca volta. O novo é outro Pod, com nome e endereço IP próprios.
+  Nothing happens until the ReplicaSet is applied again:
+    en: The ReplicaSet watches its Pods all the time, so it acts without a new apply.
+    pt: O ReplicaSet vigia sempre os seus Pods, por isso atua sem um novo apply.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

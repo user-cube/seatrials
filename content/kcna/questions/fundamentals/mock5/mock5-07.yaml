@@ -6,7 +6,19 @@ wrong:
   - The container restarts with the new value
   - An error, because a mounted ConfigMap cannot change
 explanation:
-  en: The kubelet updates the mounted files on its next sync, usually within a minute. The app must read the file again to use the new value. Environment variables and subPath mounts are not updated.
-  pt: O kubelet atualiza os ficheiros montados na sincronização seguinte, normalmente em menos de um minuto. A aplicação tem de voltar a ler o ficheiro para usar o valor novo. Variáveis de ambiente e montagens com subPath não são atualizadas.
+  en: The kubelet eventually updates the mounted files. The delay depends on its sync period and cache propagation; updates are not guaranteed within one minute. The app must read the file again. Environment variables and subPath mounts are not updated automatically.
+  pt: O kubelet acaba por atualizar os ficheiros montados. O atraso depende do período de sincronização e da propagação da cache; a atualização não é garantida em menos de um minuto. A aplicação tem de voltar a ler o ficheiro. As variáveis de ambiente e montagens com subPath não são atualizadas automaticamente.
+whyNot:
+  Nothing until the Pod is created again:
+    en: That is true for environment variables and for subPath mounts, not for this volume.
+    pt: Isso é verdade para variáveis de ambiente e montagens com subPath, não para este volume.
+  The container restarts with the new value:
+    en: Kubernetes does not restart containers when a ConfigMap changes.
+    pt: O Kubernetes não reinicia containers quando um ConfigMap muda.
+  An error, because a mounted ConfigMap cannot change:
+    en: It can change, unless it is marked as immutable.
+    pt: Pode mudar, a não ser que esteja marcado como immutable.
 source: https://kubernetes.io/docs/concepts/configuration/configmap/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

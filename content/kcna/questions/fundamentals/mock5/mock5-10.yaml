@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: -w, or --watch, keeps the command open after the first list. It helps you follow a rollout or a Pod that keeps restarting.
   pt: -w, ou --watch, mantém o comando aberto depois da primeira lista. Ajuda a acompanhar um rollout ou um Pod que está sempre a reiniciar.
+whyNot:
+  It shows the Pods together with their warnings:
+    en: -w means watch. Warnings are in the events, which kubectl describe shows.
+    pt: -w significa watch. Os avisos estão nos eventos, que o kubectl describe mostra.
+  It writes the list of Pods to a file:
+    en: The output goes to the terminal. To save it, add > pods.txt to a command without -w.
+    pt: O resultado vai para o terminal. Para o guardar, junta-se > pods.txt a um comando sem -w.
+  It waits until every Pod is ready, then exits:
+    en: That is kubectl wait --for=condition=Ready. With -w, the command goes on until you stop it.
+    pt: Isso é o kubectl wait --for=condition=Ready. Com -w, o comando continua até o parares.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

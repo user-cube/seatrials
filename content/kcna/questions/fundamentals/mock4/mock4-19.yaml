@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The Pod stays Pending, and the scheduler tries again when something changes, such as a new node or free capacity. Its events say which requirement was not met.
   pt: O Pod fica em Pending, e o scheduler volta a tentar quando algo muda, como um nó novo ou capacidade livre. Os eventos dizem que requisito não foi cumprido.
+whyNot:
+  It is deleted and its controller reports an error:
+    en: The Pod is kept, and the scheduler goes on trying.
+    pt: O Pod mantém-se, e o scheduler continua a tentar.
+  It runs on the node with the most free memory:
+    en: The scheduler never ignores the requirements of a Pod.
+    pt: O scheduler nunca ignora os requisitos de um Pod.
+  It gets lower requests until a node can take it:
+    en: The scheduler does not change requests. You have to do that.
+    pt: O scheduler não altera os requests. Tens de ser tu a fazê-lo.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

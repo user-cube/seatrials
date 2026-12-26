@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: A problem that shows up there does not affect users. The closer it is to production, the more problems you find in time.
   pt: Um problema que apareça aí não afeta os utilizadores. Quanto mais parecido com produção, mais problemas encontras a tempo.
+whyNot:
+  To store the backups of the production environment:
+    en: Backups need their own safe storage, not an environment where releases are tested.
+    pt: As cópias de segurança precisam de um local próprio e seguro, não de um ambiente onde se testam releases.
+  To give customers a cheaper version of the service:
+    en: Staging is for the team. Customers use production.
+    pt: O staging é para a equipa. Os clientes usam a produção.
+  To run the build tools of the pipeline in isolation:
+    en: Those run on the CI system, before the release reaches staging.
+    pt: Essas correm no sistema de CI, antes de a release chegar ao staging.
 source: https://12factor.net/dev-prod-parity
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

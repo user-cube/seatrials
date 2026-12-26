@@ -9,8 +9,16 @@ explanation:
   en: You can install the same chart several times. Each installation is a release.
   pt: Podes instalar o mesmo chart várias vezes. Cada instalação é uma release.
 whyNot:
+  A new version of the Helm command line tool:
+    en: That is a new version of Helm itself. Here, a release is a chart that you installed.
+    pt: Isso é uma versão nova do próprio Helm. Aqui, uma release é um chart que foi instalado.
+  A YAML file that lists the default values:
+    en: That is values.yaml, one of the files of a chart.
+    pt: Isso é o values.yaml, um dos ficheiros de um chart.
   A repository where the charts are published:
     en: That is a chart repository.
     pt: Isso é um repositório de charts.
 source: https://helm.sh/docs/intro/using_helm/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

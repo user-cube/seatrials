@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: ResourceQuota limits the namespace total. LimitRange sets defaults and limits per Pod or container.
   pt: ResourceQuota limita o total do namespace. LimitRange define defaults e limites por Pod ou container.
+whyNot:
+  LimitRange:
+    en: It sets limits and defaults for each Pod or container, not for the total of the namespace.
+    pt: Define limites e valores por omissão para cada Pod ou container, não para o total do namespace.
+  PriorityClass:
+    en: It says which Pods are more important when there is no room for all. It does not limit a namespace.
+    pt: Diz que Pods são mais importantes quando não há espaço para todos. Não limita um namespace.
+  HorizontalPodAutoscaler:
+    en: It changes the number of replicas to follow the load. It does not limit a namespace.
+    pt: Muda o número de réplicas conforme a carga. Não limita um namespace.
 source: https://kubernetes.io/docs/concepts/policy/resource-quotas/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

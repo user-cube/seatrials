@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: HTTPRoute says which paths go to which Service, and the team of the app is the one that knows that. Infrastructure providers own GatewayClass, and cluster operators own Gateway.
   pt: O HTTPRoute diz que caminhos vão para que Service, e quem sabe isso é a equipa da aplicação. O GatewayClass é do fornecedor de infraestrutura e o Gateway é dos operadores do cluster.
+whyNot:
+  GatewayClass:
+    en: It describes a type of gateway, and belongs to the infrastructure provider.
+    pt: Descreve um tipo de gateway e pertence ao fornecedor da infraestrutura.
+  Gateway:
+    en: It opens the entry point, with its ports and TLS, and belongs to the cluster operator.
+    pt: Abre o ponto de entrada, com portas e TLS, e pertence ao operador do cluster.
+  IngressClass:
+    en: It belongs to the Ingress API, not to the Gateway API.
+    pt: Pertence à API Ingress, não à Gateway API.
 source: https://kubernetes.io/docs/concepts/services-networking/gateway/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -12,5 +12,14 @@ whyNot:
   kubectl logs web --follow:
     en: It follows the current container, not the one that crashed.
     pt: Acompanha o container atual, não o que falhou.
+  kubectl describe web --logs:
+    en: describe has no --logs option. It shows the state and the events, not the logs.
+    pt: O describe não tem a opção --logs. Mostra o estado e os eventos, não os logs.
+  kubectl get logs web --last:
+    en: get lists the resources of the API, and logs are not one of them. The command is kubectl logs.
+    pt: O get lista os recursos da API, e os logs não são um deles. O comando é kubectl logs.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -12,5 +12,14 @@ whyNot:
   kubectl rollout restart deployment/web:
     en: It recreates the Pods with the current version, so the problem stays.
     pt: Recria os Pods com a versão atual, por isso o problema mantém-se.
+  kubectl delete deployment/web --previous:
+    en: This would try to remove the Deployment, and delete has no --previous option.
+    pt: Isto tentaria remover o Deployment, e o delete não tem a opção --previous.
+  kubectl scale deployment/web --revision=1:
+    en: scale only changes the number of replicas. To choose a revision, use rollout undo with --to-revision.
+    pt: O scale só muda o número de réplicas. Para escolher uma revisão, usa-se rollout undo com --to-revision.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

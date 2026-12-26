@@ -12,8 +12,14 @@ whyNot:
   Cloud Native Computing Foundation (CNCF):
     en: The CNCF hosts projects such as Kubernetes and containerd. The OCI writes the standards they follow. Both belong to the Linux Foundation.
     pt: A CNCF acolhe projetos como o Kubernetes e o containerd. A OCI escreve as normas que eles seguem. Ambas pertencem à Linux Foundation.
+  Internet Engineering Task Force (IETF):
+    en: It writes the standards of the internet, such as HTTP and TLS, not those of containers.
+    pt: Escreve os standards da internet, como o HTTP e o TLS, não os dos containers.
   Open Source Initiative (OSI):
     en: The OSI approves open source licenses. Only the acronym is similar.
     pt: A OSI aprova licenças open source. Só a sigla é parecida.
 source: https://github.com/opencontainers/image-spec
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

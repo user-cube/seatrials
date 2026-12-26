@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: "An init container with restartPolicy: Always starts first and is not waited on to finish. It keeps running and is stopped after the app containers."
   pt: "Um init container com restartPolicy: Always arranca primeiro e ninguém espera que termine. Continua a correr e só é parado depois dos contentores da aplicação."
+whyNot:
+  As a second Pod with the same labels as the app:
+    en: Matching labels do not make Pods share a lifecycle or localhost. Another Pod can run on a different node; shared storage would need to be configured separately.
+    pt: Labels iguais não fazem os Pods partilhar o ciclo de vida nem localhost. Outro Pod pode correr noutro nó; o armazenamento partilhado teria de ser configurado à parte.
+  "As an init container with restartPolicy: Never":
+    en: Never does not declare a native sidecar. A regular init container must finish before the app starts. Container-level Never requires support for container restart rules; Always is what marks an init container as a sidecar.
+    pt: Never não declara um sidecar nativo. Um init container regular tem de terminar antes de a aplicação arrancar. Never ao nível do container exige suporte para regras de reinício de containers; Always é o valor que identifica um init container como sidecar.
+  As a container in a DaemonSet on the same node:
+    en: It would be one Pod for the whole node, not a container beside each app.
+    pt: Seria um Pod para todo o nó, não um container ao lado de cada aplicação.
 source: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

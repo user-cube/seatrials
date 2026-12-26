@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: A CRD adds the type to the API. Together with its own controller it becomes an Operator.
   pt: Uma CRD acrescenta o tipo à API. Com um controller próprio passa a ser um Operator.
+whyNot:
+  By creating a ConfigMap with the schema:
+    en: A ConfigMap only stores data. It does not add a new type to the API.
+    pt: Um ConfigMap só guarda dados. Não acrescenta um tipo novo à API.
+  By adding an annotation to a namespace:
+    en: An annotation is only a note on an object. It does not change the API.
+    pt: Uma anotação é só uma nota num objeto. Não altera a API.
+  By editing the kubelet configuration file:
+    en: That file configures the agent of one node. The API belongs to the API server.
+    pt: Esse ficheiro configura o agente de um nó. A API pertence ao API server.
 source: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

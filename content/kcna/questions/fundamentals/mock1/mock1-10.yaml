@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: apply compares the file with the cluster and makes the changes needed, so the same command creates or updates. create fails if the object already exists.
   pt: O apply compara o ficheiro com o cluster e faz as alterações necessárias, por isso o mesmo comando cria ou atualiza. O create falha se o objeto já existir.
+whyNot:
+  kubectl create -f app.yaml:
+    en: It works the first time, but fails if the object already exists.
+    pt: Funciona da primeira vez, mas falha se o objeto já existir.
+  kubectl run -f app.yaml:
+    en: run starts one Pod from an image that you give with --image. It does not apply manifests.
+    pt: O run arranca um Pod a partir de uma imagem indicada com --image. Não aplica manifestos.
+  kubectl expose -f app.yaml:
+    en: expose creates a Service for a resource. With -f, the file only says which resource that is.
+    pt: O expose cria um Service para um recurso. Com -f, o ficheiro só indica que recurso é.
 source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

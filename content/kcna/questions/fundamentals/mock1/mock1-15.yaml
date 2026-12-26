@@ -12,8 +12,12 @@ whyNot:
   Authorization, authentication, admission control:
     en: The API server must know who you are before it can decide what you may do.
     pt: O API server tem de saber quem és antes de decidir o que podes fazer.
+  Admission control, authentication, authorization:
+    en: Admission comes last, because it checks or changes requests that are already allowed.
+    pt: O controlo de admission vem no fim, porque valida ou altera pedidos que já foram autorizados.
   Authentication, admission control, authorization:
     en: Admission comes last. It only sees requests that are already authorized.
-    pt: O admission vem no fim. Só vê pedidos que já foram autorizados.
+    pt: O controlo de admission vem no fim. Só vê pedidos que já foram autorizados.
 source: https://kubernetes.io/docs/concepts/security/controlling-access/
-reviewedBy: []
+reviewedBy:
+  - user-cube

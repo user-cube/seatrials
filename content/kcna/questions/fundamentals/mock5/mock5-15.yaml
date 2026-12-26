@@ -6,7 +6,19 @@ wrong:
   - default, kube-system, kube-dns, kube-proxy and kube-scheduler
   - One namespace for each node, plus default
 explanation:
-  en: Objects without a namespace go to default, and system components run in kube-system. kube-public can be read by everyone, and kube-node-lease holds the heartbeats of the nodes.
-  pt: Os objetos sem namespace vão para o default, e os componentes do sistema correm no kube-system. O kube-public pode ser lido por todos, e o kube-node-lease guarda os sinais de vida dos nós.
+  en: Namespaced objects use default when no namespace is specified in the request or client context. System components commonly use kube-system. kube-public is intended for publicly readable information, and kube-node-lease holds the node heartbeat Leases. Cluster-scoped objects have no namespace.
+  pt: Os objetos com âmbito de namespace usam default quando não é indicado outro namespace no pedido ou no contexto do cliente. Os componentes do sistema usam habitualmente kube-system. O kube-public destina-se a informação de leitura pública, e o kube-node-lease guarda os objetos Lease dos sinais de vida dos nós. Os objetos com âmbito de cluster não têm namespace.
+whyNot:
+  default and kube-system only:
+    en: "Two are missing: kube-public and kube-node-lease."
+    pt: "Faltam dois: kube-public e kube-node-lease."
+  default, kube-system, kube-dns, kube-proxy and kube-scheduler:
+    en: These are component names, not built-in namespaces. In common setups, CoreDNS and kube-proxy run as Pods in kube-system; the deployment of control plane components varies.
+    pt: Estes são nomes de componentes, não namespaces predefinidos. Em instalações comuns, CoreDNS e kube-proxy correm como Pods em kube-system; a forma de executar os componentes do control plane varia.
+  One namespace for each node, plus default:
+    en: Nodes do not belong to namespaces, and do not create them.
+    pt: Os nós não pertencem a namespaces nem os criam.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

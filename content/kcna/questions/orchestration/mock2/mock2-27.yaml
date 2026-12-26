@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Kubernetes picks a free port from this range, unless you choose one yourself. The default range can be changed on the API server.
   pt: O Kubernetes escolhe uma porta livre neste intervalo, a não ser que indiques uma. O intervalo por omissão pode ser alterado no API server.
+whyNot:
+  1024-49151:
+    en: These are the registered ports of the internet standards, not the range of Kubernetes.
+    pt: São as portas registadas nos standards da internet, não o intervalo do Kubernetes.
+  8000-9000:
+    en: Applications often use these ports inside the container, but a NodePort does not use them by default.
+    pt: As aplicações usam muito estas portas dentro do container, mas um NodePort não as usa por omissão.
+  20000-25000:
+    en: The default range starts higher, at 30000.
+    pt: O intervalo por omissão começa mais acima, em 30000.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

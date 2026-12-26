@@ -6,7 +6,19 @@ wrong:
   - The Secrets from users who can read them with RBAC
   - The files in the containers that mount the Secrets
 explanation:
-  en: The API server encrypts the data before it writes it to etcd, so a stolen disk or backup is not enough to read it. Users with permission still get the normal value.
-  pt: O API server cifra os dados antes de os escrever no etcd, por isso um disco ou uma cópia de segurança roubados não chegam para os ler. Quem tem permissão continua a ver o valor normal.
+  en: The API server encrypts new writes before storing them in etcd. Existing Secrets must be rewritten before they are protected by the new configuration. This protects stored data from someone without the decryption keys; authorized API readers still receive plaintext values. Earlier unencrypted backups remain unprotected.
+  pt: O API server cifra as novas escritas antes de as guardar no etcd. Os Secrets existentes têm de ser regravados para ficarem protegidos pela nova configuração. Isto protege os dados armazenados de quem não tem as chaves de desencriptação; quem está autorizado a ler pela API continua a receber os valores em texto simples. As cópias de segurança anteriores sem encriptação continuam desprotegidas.
+whyNot:
+  The Secrets while they travel between two Pods:
+    en: That is encryption in transit, for example with mTLS from a service mesh.
+    pt: Isso é encriptação em trânsito, por exemplo com mTLS de uma service mesh.
+  The Secrets from users who can read them with RBAC:
+    en: The API server decrypts values for authorized readers. Access must be restricted through authorization controls such as RBAC; encryption at rest does not replace them.
+    pt: O API server desencripta os valores para leitores autorizados. O acesso tem de ser restringido por controlos de autorização como o RBAC; a encriptação em repouso não os substitui.
+  The files in the containers that mount the Secrets:
+    en: Inside the container the value is readable, or the app could not use it.
+    pt: Dentro do container o valor é legível, senão a aplicação não o podia usar.
 source: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

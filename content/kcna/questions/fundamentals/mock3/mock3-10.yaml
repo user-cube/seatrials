@@ -12,5 +12,13 @@ whyNot:
   default:
     en: It is for your own objects when you do not name a namespace.
     pt: É para os teus objetos, quando não indicas um namespace.
+  kube-public:
+    en: It holds public information about the cluster, not its components.
+    pt: Tem informação pública sobre o cluster, não os seus componentes.
+  kube-node-lease:
+    en: It only holds the Lease objects that show that each node is alive.
+    pt: Só tem os objetos Lease que mostram que cada nó está ativo.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

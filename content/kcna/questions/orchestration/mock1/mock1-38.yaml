@@ -12,5 +12,12 @@ whyNot:
   ImagePullBackOff:
     en: There the container never starts, because the image cannot be downloaded.
     pt: Nesse caso o container nunca chega a arrancar, porque a imagem não é descarregada.
+  Pending:
+    en: A Pod is Pending before its containers start, for example while it waits for a node or for the image. Here the container has already started several times.
+    pt: Um Pod está Pending antes de os containers arrancarem, por exemplo à espera de um nó ou da imagem. Aqui o container já arrancou várias vezes.
+  Evicted:
+    en: The kubelet evicts Pods when the node is short of resources, such as memory or disk. An evicted Pod is not restarted.
+    pt: O kubelet faz evict de Pods quando faltam recursos no nó, como memória ou disco. Um Pod evicted não é reiniciado.
 source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
-reviewedBy: []
+reviewedBy:
+  - user-cube

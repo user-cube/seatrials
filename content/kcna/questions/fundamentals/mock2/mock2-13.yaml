@@ -12,5 +12,13 @@ whyNot:
   To isolate workloads so strongly that no network traffic can pass:
     en: Network isolation needs a NetworkPolicy. Namespaces alone do not block traffic.
     pt: O isolamento de rede precisa de uma NetworkPolicy. Os namespaces só por si não bloqueiam tráfego.
+  To group several clusters under one shared control plane endpoint:
+    en: "It is the other way round: a namespace is a part of one cluster."
+    pt: "É ao contrário: um namespace é uma parte de um só cluster."
+  To assign a set of dedicated nodes to each of the teams:
+    en: Pods of any namespace can share the same nodes. To reserve nodes, use taints and node labels.
+    pt: Pods de qualquer namespace podem partilhar os mesmos nós. Para reservar nós, usam-se taints e labels nos nós.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

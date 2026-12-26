@@ -9,8 +9,16 @@ explanation:
   en: The infrastructure provider offers a GatewayClass, the cluster operator creates Gateways from it, and application teams attach routes. Each role has its own resource.
   pt: O fornecedor da infraestrutura oferece uma GatewayClass, quem opera o cluster cria Gateways a partir dela, e as equipas das aplicações ligam rotas. Cada papel tem o seu recurso.
 whyNot:
+  HTTPRoute:
+    en: It holds the routing rules of an app, and attaches to a Gateway.
+    pt: Tem as regras de encaminhamento de uma aplicação e liga-se a um Gateway.
   IngressClass:
     en: It plays a similar role, but for Ingress, not for the Gateway API.
     pt: Tem um papel parecido, mas para o Ingress e não para a Gateway API.
+  ReferenceGrant:
+    en: It allows references to objects in another namespace, such as a Service.
+    pt: Permite referências a objetos noutro namespace, como um Service.
 source: https://gateway-api.sigs.k8s.io/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

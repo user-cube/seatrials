@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The node controller watches the signals that each node sends and reacts when they stop. It runs inside the kube-controller-manager, like the other controllers in this list.
   pt: O node controller vigia os sinais que cada nó envia e reage quando eles param. Corre dentro do kube-controller-manager, tal como os outros controladores desta lista.
+whyNot:
+  Job controller:
+    en: It creates Pods for Jobs and follows them until they finish.
+    pt: Cria Pods para os Jobs e acompanha-os até terminarem.
+  EndpointSlice controller:
+    en: It keeps the list of Pod addresses behind each Service.
+    pt: Mantém a lista de endereços dos Pods por trás de cada Service.
+  ServiceAccount controller:
+    en: It creates the default ServiceAccount in each namespace.
+    pt: Cria a ServiceAccount default em cada namespace.
 source: https://kubernetes.io/docs/concepts/architecture/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

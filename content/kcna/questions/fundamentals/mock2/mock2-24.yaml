@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: You compile in one stage and copy only the artifact into the final image.
   pt: Compilas numa stage e copias só o artefacto para a imagem final.
+whyNot:
+  The final image can run several main processes at once:
+    en: The stages only exist during the build. They do not change how many processes the container runs.
+    pt: Os stages só existem durante o build. Não mudam quantos processos o container corre.
+  The build no longer needs access to a base image:
+    en: Each stage starts with its own FROM, so base images are still needed.
+    pt: Cada stage começa com o seu FROM, por isso as imagens base continuam a ser precisas.
+  The container gets a separate kernel for each stage:
+    en: A container never has its own kernel. It uses that of the host.
+    pt: Um container nunca tem kernel próprio. Usa o do host.
 source: https://docs.docker.com/build/building/multi-stage/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

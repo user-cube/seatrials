@@ -10,7 +10,16 @@ explanation:
   pt: Pending com Insufficient cpu significa que nenhum nó tem CPU livre suficiente para o request.
 whyNot:
   Its CPU limit has been reached, so it is being throttled:
-    en: A Pending Pod is not running yet, so it cannot be throttled.
-    pt: Um Pod em Pending ainda não está a correr, por isso não pode ser abrandado.
+    en: This event means the Pod has not been scheduled. CPU throttling applies to a running container, not to an unscheduled Pod.
+    pt: Este evento indica que o Pod ainda não foi agendado. A limitação de CPU aplica-se a um container a correr, não a um Pod sem nó atribuído.
+  Its container image is too large to be pulled by the nodes:
+    en: The image is only pulled after a node is chosen. A failure there shows ErrImagePull or ImagePullBackOff.
+    pt: A imagem só é descarregada depois de escolhido um nó. Uma falha aí mostra ErrImagePull ou ImagePullBackOff.
+  Its liveness probe is failing because the CPU is too slow:
+    en: Probes only run in a container that has started, and this Pod does not have a node yet.
+    pt: As probes só correm num container que já arrancou, e este Pod ainda nem tem nó.
 source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

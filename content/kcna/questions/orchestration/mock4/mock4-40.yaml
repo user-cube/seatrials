@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The API server keeps the Pods until the kubelet on that node says the containers are gone. They disappear when the node comes back, or when it is removed from the cluster.
   pt: O API server mantém os Pods até o kubelet desse nó dizer que os contentores já não existem. Desaparecem quando o nó volta, ou quando é removido do cluster.
+whyNot:
+  The scheduler is waiting for a node with the same name:
+    en: The scheduler only handles new Pods. It has no part in the end of a Pod.
+    pt: O scheduler só trata de Pods novos. Não intervém no fim de um Pod.
+  The Pods are waiting for their logs to be downloaded:
+    en: Kubernetes does not download logs before it removes a Pod.
+    pt: O Kubernetes não descarrega logs antes de remover um Pod.
+  The Pods must first be moved to another namespace:
+    en: A Pod cannot change its namespace.
+    pt: Um Pod não pode mudar de namespace.
 source: https://kubernetes.io/docs/tasks/run-application/force-delete-stateful-set-pod/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

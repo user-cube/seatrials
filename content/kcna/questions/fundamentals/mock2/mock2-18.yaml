@@ -12,5 +12,13 @@ whyNot:
   Node affinity:
     en: It chooses nodes by their labels. It does not look at where the other replicas are.
     pt: Escolhe nós pelas labels. Não olha para onde estão as outras réplicas.
+  nodeName:
+    en: It puts every replica on the one node that you name, which is the opposite of what you want.
+    pt: Põe todas as réplicas no nó indicado, o contrário do que se pretende.
+  Pod priority:
+    en: It decides which Pods go first when there is little room, not how replicas are spread.
+    pt: Decide que Pods têm prioridade quando há pouco espaço, não como as réplicas se distribuem.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

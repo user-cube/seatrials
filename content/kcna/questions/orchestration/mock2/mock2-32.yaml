@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: "The phases follow the life of an app, from writing the code to running it. Each phase has its own controls, such as image scanning in Distribute. Older material uses the 4Cs model: Cloud, Cluster, Container, Code."
   pt: "As fases seguem a vida de uma aplicação, desde escrever o código até corrê-la. Cada fase tem os seus controlos, como a análise de imagens em Distribute. Material mais antigo usa o modelo 4Cs: Cloud, Cluster, Container, Code."
+whyNot:
+  Plan, Build, Release, Retire:
+    en: They look like the steps of a release process, but the documentation does not use them.
+    pt: Parecem os passos de um processo de release, mas a documentação não os usa.
+  Identify, Protect, Detect, Respond:
+    en: These are functions of the NIST Cybersecurity Framework, not phases of the Kubernetes documentation.
+    pt: São funções do NIST Cybersecurity Framework, não fases da documentação do Kubernetes.
+  Sandbox, Incubating, Graduated, Archived:
+    en: They are the states of CNCF projects, and say nothing about security.
+    pt: São os estados dos projetos da CNCF e nada dizem sobre segurança.
 source: https://kubernetes.io/docs/concepts/security/cloud-native-security/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

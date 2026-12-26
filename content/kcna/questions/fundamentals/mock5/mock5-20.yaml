@@ -1,5 +1,5 @@
 topic: scheduling
-question: A node has 4 CPUs allocatable and nothing else running. Each Pod requests 1 CPU and has a limit of 2. How many fit?
+question: An empty node has 4 CPUs available for Pods. Each new Pod requests 1 CPU and has a limit of 2. Looking only at CPU, how many of these Pods can the scheduler place there?
 correct: "4"
 wrong:
   - "2"
@@ -12,5 +12,11 @@ whyNot:
   "2":
     en: That would use the limits. The scheduler uses the requests.
     pt: Isso usaria os limites. O scheduler usa os pedidos.
+  "3":
+    en: There is still 1 CPU free after three Pods, so a fourth one fits.
+    pt: Depois de três Pods ainda há 1 CPU livre, por isso cabe um quarto.
+  "8":
+    en: Eight Pods would request 8 CPUs, and the node has 4.
+    pt: Oito Pods pediriam 8 CPUs, e o nó tem 4.
 source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
 reviewedBy: []

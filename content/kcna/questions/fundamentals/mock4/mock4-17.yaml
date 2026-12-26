@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The m means thousandths of a CPU, so 1000m is one whole CPU and 500m is half. The amount is the same on any node, whatever its size.
   pt: O m significa milésimos de CPU, por isso 1000m é um CPU inteiro e 500m é metade. A quantidade é a mesma em qualquer nó, seja qual for o seu tamanho.
+whyNot:
+  500 CPUs:
+    en: Without the m, 500 would be 500 CPUs. The m makes it a thousand times less.
+    pt: Sem o m, 500 seriam 500 CPUs. O m torna o valor mil vezes menor.
+  500 MHz of one CPU:
+    en: The unit is a share of CPU time, not a clock speed.
+    pt: A unidade é uma parte do tempo de CPU, não uma velocidade de relógio.
+  5% of the CPUs of the node:
+    en: "It does not depend on the size of the node: 500m is always half of a CPU."
+    pt: "Não depende do tamanho do nó: 500m é sempre metade de um CPU."
 source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

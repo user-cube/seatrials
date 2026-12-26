@@ -9,8 +9,16 @@ explanation:
   en: UID 0 is the root user. With runAsNonRoot, the kubelet refuses to start a container that would run as root.
   pt: O UID 0 é o utilizador root. Com runAsNonRoot o kubelet recusa arrancar um container que correria como root.
 whyNot:
+  "privileged: true":
+    en: "It does the opposite: the container gets almost full access to the node."
+    pt: "Faz o contrário: o container fica com acesso quase total ao nó."
+  "hostNetwork: true":
+    en: It puts the Pod on the network of the node, which increases the risk. It does not change the user.
+    pt: Põe o Pod na rede do nó, o que aumenta o risco. Não muda o utilizador.
   "allowPrivilegeEscalation: true":
     en: Setting it to true increases the risk. The safe value is false.
     pt: Com o valor true aumenta o risco. O valor seguro é false.
 source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -9,8 +9,17 @@ explanation:
   en: You write the label in nodeSelector, and the Pod only runs on nodes that have it. nodeSelector is the simplest way. nodeAffinity does the same with more expressive rules.
   pt: Escreves a label no nodeSelector e o Pod só corre em nós que a tenham. nodeSelector é a forma mais simples. nodeAffinity faz o mesmo com mais expressividade.
 whyNot:
+  podAntiAffinity:
+    en: It keeps a Pod away from other Pods. It compares the labels of Pods, not those of nodes.
+    pt: Afasta um Pod de outros Pods. Compara as labels dos Pods, não as dos nós.
   toleration:
     en: It lets a Pod onto a tainted node, but does not steer it to any node.
     pt: Deixa um Pod entrar num nó com taint, mas não o encaminha para nenhum nó.
+  topologySpreadConstraints:
+    en: They spread Pods evenly, for example between zones. They do not choose nodes with a specific label.
+    pt: Distribuem os Pods de forma equilibrada, por exemplo entre zonas. Não escolhem nós com uma label específica.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

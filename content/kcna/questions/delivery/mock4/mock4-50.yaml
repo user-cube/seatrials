@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The RESTARTS column shows the number. If it is growing, continue with kubectl describe and with the logs of the previous container.
   pt: A coluna RESTARTS mostra o número. Se estiver a aumentar, continua com kubectl describe e com os logs do contentor anterior.
+whyNot:
+  kubectl logs web:
+    en: It shows what the app wrote, not a count of restarts.
+    pt: Mostra o que a aplicação escreveu, não o número de reinícios.
+  kubectl top pod web:
+    en: It shows CPU and memory in use.
+    pt: Mostra a CPU e a memória em uso.
+  kubectl port-forward web 8080:
+    en: It connects a port of your computer to the Pod.
+    pt: Liga uma porta do teu computador ao Pod.
 source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: cgroups (control groups) measure and limit the CPU and memory of a group of processes. namespaces isolate what the process can see (PIDs, network, mounts).
   pt: Os cgroups (control groups) medem e limitam o CPU e a memória de um grupo de processos. Os namespaces isolam o que o processo vê (PIDs, rede, mounts).
+whyNot:
+  namespaces:
+    en: They limit what a process can see, such as other processes and the network, not how much it can use.
+    pt: Limitam o que um processo consegue ver, como outros processos e a rede, não quanto pode usar.
+  chroot:
+    en: It only changes the root directory that a process sees. It does not limit resources.
+    pt: Só muda a diretoria raiz que um processo vê. Não limita recursos.
+  iptables:
+    en: It filters and redirects network traffic. It does not control CPU or memory.
+    pt: Filtra e redireciona tráfego de rede. Não controla CPU nem memória.
 source: https://kubernetes.io/docs/concepts/architecture/cgroups/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

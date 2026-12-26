@@ -6,7 +6,19 @@ wrong:
   - Sending the logs of the cluster to storage
   - Choosing a node for each new Pod
 explanation:
-  en: kubeadm init sets up a control plane, and kubeadm join adds nodes. It also helps with upgrades. It does not run Pods or install add-ons such as the network plugin.
-  pt: O kubeadm init prepara um control plane, e o kubeadm join acrescenta nós. Também ajuda nas atualizações. Não corre Pods nem instala extras como o plugin de rede.
+  en: kubeadm init bootstraps a control plane, and kubeadm join adds nodes. It also helps with upgrades. The kubelet and runtime run the containers. kubeadm normally installs CoreDNS and kube-proxy, but you install the Pod network plugin separately.
+  pt: O kubeadm init prepara um control plane, e o kubeadm join acrescenta nós. Também ajuda nas atualizações. Quem executa os containers é o kubelet e o runtime. O kubeadm instala normalmente CoreDNS e kube-proxy, mas o plugin de rede dos Pods instala-se à parte.
+whyNot:
+  Running containers on each of the nodes:
+    en: The kubelet and the container runtime do that.
+    pt: Quem faz isso é o kubelet e o container runtime.
+  Sending the logs of the cluster to storage:
+    en: That is the job of a log collector, such as Fluent Bit.
+    pt: Isso é função de um coletor de logs, como o Fluent Bit.
+  Choosing a node for each new Pod:
+    en: That is the kube-scheduler.
+    pt: Isso é o kube-scheduler.
 source: https://kubernetes.io/docs/reference/setup-tools/kubeadm/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

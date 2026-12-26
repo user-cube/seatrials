@@ -6,7 +6,19 @@ wrong:
   - One node can mount the volume, and many Pods can write
   - Many volumes can be mounted by one Pod, only to read
 explanation:
-  en: ReadOnlyMany (ROX) lets many nodes use the same data at once without changing it. It suits shared content, such as reference files.
-  pt: O ReadOnlyMany (ROX) permite que muitos nós usem os mesmos dados ao mesmo tempo, sem os alterar. Serve para conteúdo partilhado, como ficheiros de referência.
+  en: ReadOnlyMany (ROX) describes support for read-only mounts on multiple nodes. Access modes match claims to volumes; they do not themselves enforce write protection after mounting. Read-only mount settings and storage permissions must provide that protection.
+  pt: ReadOnlyMany (ROX) descreve o suporte para montagens só de leitura em vários nós. Os access modes associam claims a volumes; não impõem, por si só, proteção contra escrita após a montagem. Essa proteção depende das opções de montagem só de leitura e das permissões do armazenamento.
+whyNot:
+  Many nodes can mount the volume, and one can write:
+    en: No access mode does this. For many nodes that write, there is ReadWriteMany.
+    pt: Nenhum access mode faz isto. Para vários nós a escrever, há o ReadWriteMany.
+  One node can mount the volume, and many Pods can write:
+    en: "That is ReadWriteOnce: one node, where several Pods can use the volume."
+    pt: "Isso é o ReadWriteOnce: um nó, onde vários Pods podem usar o volume."
+  Many volumes can be mounted by one Pod, only to read:
+    en: The mode is about how many nodes use one volume, not how many volumes a Pod has.
+    pt: O modo refere-se a quantos nós usam um volume, não a quantos volumes tem um Pod.
 source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

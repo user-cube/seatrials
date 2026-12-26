@@ -12,5 +12,13 @@ whyNot:
   kubectl annotate pod web tier=front:
     en: That adds an annotation, which selectors do not use.
     pt: Isso acrescenta uma anotação, que os seletores não usam.
+  kubectl set selector pod web tier=front:
+    en: It changes the selector of a resource such as a Service. It adds no label to the Pod.
+    pt: Altera o selector de um recurso como um Service. Não acrescenta nenhuma label ao Pod.
+  kubectl tag pod web tier=front:
+    en: kubectl has no tag command.
+    pt: O kubectl não tem o comando tag.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_label/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

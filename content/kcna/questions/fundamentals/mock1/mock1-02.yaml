@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: A Pod groups one or more containers that share networking and volumes. Kubernetes never schedules a container on its own.
   pt: Um Pod agrupa um ou mais containers que partilham rede e volumes. O Kubernetes nunca agenda um container isolado.
+whyNot:
+  Container:
+    en: Kubernetes always runs a container inside a Pod, never by itself.
+    pt: O Kubernetes corre sempre um container dentro de um Pod, nunca isolado.
+  Deployment:
+    en: It manages Pods through ReplicaSets, so it is a level above the Pod.
+    pt: Gere Pods através de ReplicaSets, por isso está um nível acima do Pod.
+  Node:
+    en: It is the machine where Pods run, not something you deploy.
+    pt: É a máquina onde os Pods correm, não algo que se instala no cluster.
 source: https://kubernetes.io/docs/concepts/workloads/pods/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

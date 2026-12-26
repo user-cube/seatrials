@@ -12,5 +12,13 @@ whyNot:
   Known vulnerabilities in the packages of an image:
     en: Scanning the image already finds these, before anything runs.
     pt: O scan da imagem já as encontra, antes de alguma coisa correr.
+  Passwords that were left in one of the image layers:
+    en: Some scanners find these too, because the layers can be read without running the image.
+    pt: Alguns scanners também as encontram, porque as camadas podem ser lidas sem correr a imagem.
+  Old versions of the base image used in the build:
+    en: This is visible in the image itself, so it can be found before deployment.
+    pt: Isto vê-se na própria imagem, por isso pode ser encontrado antes do deployment.
 source: https://github.com/falcosecurity/falco
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

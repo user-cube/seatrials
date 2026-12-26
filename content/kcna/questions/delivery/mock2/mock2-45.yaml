@@ -15,5 +15,10 @@ whyNot:
   A small percentage of the users receives the new version first:
     en: That is a canary deployment.
     pt: Isso é um deployment canary.
+  The old version is stopped completely before the new one starts:
+    en: That is the Recreate strategy. In blue/green, the old version keeps running until the traffic moves.
+    pt: Isso é a estratégia Recreate. Em blue/green, a versão antiga continua a correr até o tráfego mudar.
 source: https://glossary.cncf.io/blue-green-deployment/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

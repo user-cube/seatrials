@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Git is the source of truth, so the agent sees a difference and removes it. To keep a change, make it in Git.
   pt: O Git é a fonte de verdade, por isso o agente vê uma diferença e remove-a. Para manter uma alteração, faz essa alteração no Git.
+whyNot:
+  The agent saves the manual change in Git:
+    en: Changes go from Git to the cluster, not from the cluster to Git.
+    pt: As alterações vão do Git para o cluster, não do cluster para o Git.
+  The agent stops until the change is approved:
+    en: With automatic correction, the agent does not wait for anyone.
+    pt: Com correção automática, o agente não espera por ninguém.
+  The agent deletes the cluster and creates it again:
+    en: It only corrects the objects that are different.
+    pt: Só corrige os objetos que estão diferentes.
 source: https://opengitops.dev/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -1,5 +1,5 @@
 topic: core-concepts
-question: Which signal does Kubernetes send first when it stops a container?
+question: By default, which signal does Kubernetes send first when it stops a container?
 correct: SIGTERM, then SIGKILL after a grace period
 wrong:
   - SIGKILL, then SIGTERM if it keeps running
@@ -12,5 +12,11 @@ whyNot:
   SIGKILL, then SIGTERM if it keeps running:
     en: SIGKILL cannot be handled by the app, so it is the last resort.
     pt: A aplicação não consegue tratar o SIGKILL, por isso é o último recurso.
+  SIGHUP, so that it reloads its configuration:
+    en: Some applications reload with SIGHUP, but the default stop signal is SIGTERM. An image can choose another one with STOPSIGNAL.
+    pt: Algumas aplicações recarregam com SIGHUP, mas o sinal de paragem por omissão é o SIGTERM. Uma imagem pode escolher outro com STOPSIGNAL.
+  SIGSTOP, so that it can be resumed later on:
+    en: It pauses a process. Kubernetes stops containers and does not resume them later.
+    pt: Pausa um processo. O Kubernetes para os containers e não os retoma mais tarde.
 source: https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/
 reviewedBy: []

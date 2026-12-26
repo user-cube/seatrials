@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Without a selector, Kubernetes does not create the EndpointSlices for you. You add one with the address of the database, and the apps use the Service name as usual.
   pt: Sem seletor, o Kubernetes não cria os EndpointSlices por ti. Acrescentas um com o endereço da base de dados, e as aplicações usam o nome do Service como sempre.
+whyNot:
+  From the labels of the nodes in the cluster:
+    en: Node labels help to place Pods. A Service does not read them to find its targets.
+    pt: As labels dos nós ajudam a colocar Pods. Um Service não as lê para encontrar destinos.
+  From the first Pod that is created after it:
+    en: The order of creation does not matter. Without a selector, no Pod is chosen.
+    pt: A ordem de criação não importa. Sem selector, nenhum Pod é escolhido.
+  From a list of databases that CoreDNS keeps:
+    en: CoreDNS resolves names and has no such list.
+    pt: O CoreDNS resolve nomes e não tem nenhuma lista dessas.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

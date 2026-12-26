@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Inside a Pod, localhost is the Pod itself. Use the name of the database Service.
   pt: Dentro de um Pod, localhost é o próprio Pod. Usa o nome do Service da base de dados.
+whyNot:
+  The image of the app was built without any layers:
+    en: The error points to a network address where no server is listening. Image layers do not change the fact that localhost refers to the app's own Pod.
+    pt: O erro aponta para um endereço de rede onde nenhum servidor está à escuta. As camadas da imagem não alteram o facto de localhost se referir ao próprio Pod da aplicação.
+  The Deployment has too many revisions in history:
+    en: The number of old revisions does not affect network connections.
+    pt: O número de revisões antigas não afeta as ligações de rede.
+  The cluster does not support TCP connections:
+    en: TCP is the default protocol of Services, and most applications use it.
+    pt: O TCP é o protocolo por omissão dos Services, e a maioria das aplicações usa-o.
 source: https://kubernetes.io/docs/concepts/workloads/pods/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

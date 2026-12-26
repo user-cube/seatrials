@@ -6,7 +6,18 @@ wrong:
   - Incubating, Sandbox, Graduated
   - Draft, Candidate, Released
 explanation:
-  en: Projects enter as Sandbox, grow in Incubating and reach Graduated when they are mature. Alpha, Beta and Stable are the stages of Kubernetes features, not of CNCF projects.
-  pt: Os projetos entram como Sandbox, crescem em Incubating e chegam a Graduated quando estão maduros. Alpha, Beta e Stable são as fases das funcionalidades do Kubernetes, não dos projetos CNCF.
+  en: "Projects enter as Sandbox, or directly as Incubating, and reach Graduated when they are mature. Archived is not a level: it marks projects that are inactive or no longer recommended."
+  pt: "Os projetos entram em Sandbox, ou diretamente em Incubating, e chegam a Graduated quando estão maduros. Archived não é um nível: indica projetos inativos ou que já não são recomendados."
+whyNot:
+  Alpha, Beta, Stable:
+    en: These are the stages of Kubernetes features, not of CNCF projects.
+    pt: Estas são as fases das funcionalidades do Kubernetes, não dos projetos da CNCF.
+  Incubating, Sandbox, Graduated:
+    en: "The names are right, but not the order: Sandbox comes before Incubating."
+    pt: "Os nomes estão certos, mas a ordem não: o Sandbox vem antes do Incubating."
+  Draft, Candidate, Released:
+    en: The CNCF does not use these names for its projects.
+    pt: A CNCF não usa estes nomes para os seus projetos.
 source: https://github.com/cncf/toc/blob/HEAD/process/README.md
-reviewedBy: []
+reviewedBy:
+  - user-cube

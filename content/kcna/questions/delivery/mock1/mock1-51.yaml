@@ -12,5 +12,14 @@ whyNot:
   kubectl attach web --shell sh:
     en: It connects to the process already running. It does not start a shell.
     pt: Liga-se ao processo que já está a correr. Não inicia uma shell.
+  kubectl run web --shell sh:
+    en: run creates a new Pod. It does not enter one that is already running.
+    pt: O run cria um Pod novo. Não entra num que já está a correr.
+  kubectl port-forward web sh:
+    en: It connects a port of your computer to a port of the Pod. It does not run commands.
+    pt: Liga uma porta do teu computador a uma porta do Pod. Não corre comandos.
 source: https://kubernetes.io/docs/tasks/debug/debug-application/get-shell-running-container/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -12,5 +12,13 @@ whyNot:
   The application runs directly without any servers:
     en: "The name misleads: there are servers, but you do not manage them."
     pt: "O nome engana: há servidores, mas não és tu que os geres."
+  The customer patches the operating system each month:
+    en: The provider does that. Not having to manage servers is the main idea.
+    pt: É o fornecedor que faz isso. Não ter de gerir servidores é a ideia principal.
+  The application must run on a single large machine:
+    en: The platform starts as many instances as needed, on machines that it chooses.
+    pt: A plataforma arranca as instâncias necessárias, nas máquinas que escolher.
 source: https://glossary.cncf.io/serverless/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -12,5 +12,13 @@ whyNot:
   Its application exits with an error shortly after start:
     en: That is CrashLoopBackOff. Here the container could not even be created.
     pt: Isso é CrashLoopBackOff. Aqui o container nem chegou a ser criado.
+  Its node does not have enough CPU for the request made:
+    en: The Pod would be Pending, without a node.
+    pt: O Pod estaria Pending, sem nó.
+  Its liveness probe points to the wrong port number:
+    en: Probes start after the container is running, and this one was not created.
+    pt: As probes só começam com o container a correr, e este nem foi criado.
 source: https://kubernetes.io/docs/concepts/configuration/configmap/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

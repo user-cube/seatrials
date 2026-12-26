@@ -1,5 +1,5 @@
 topic: administration
-question: A manifest has no namespace field. Where does kubectl apply create the object?
+question: A manifest for a namespaced resource has no namespace field. With no -n or --context override, where does kubectl apply create it?
 correct: In the namespace of your current context
 wrong:
   - Always in the kube-system namespace
@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: kubectl uses the namespace set in the context, or default if there is none. Adding the namespace to the manifest, or -n to the command, avoids surprises.
   pt: O kubectl usa o namespace definido no contexto, ou default se não houver nenhum. Pôr o namespace no manifesto, ou -n no comando, evita surpresas.
+whyNot:
+  Always in the kube-system namespace:
+    en: It is for the components of the system. It is only used if you ask for it.
+    pt: É para os componentes do sistema. Só é usado se o pedires.
+  In a new namespace named after the file:
+    en: apply does not create a namespace by itself, and the file name does not matter.
+    pt: O apply não cria um namespace sozinho, e o nome do ficheiro não importa.
+  In every namespace of the cluster:
+    en: One object goes to one namespace.
+    pt: Um objeto vai para um só namespace.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

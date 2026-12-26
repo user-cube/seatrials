@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The control plane gets the state of a Pod from the kubelet of its node. When that node stops answering, the state cannot be known.
   pt: O control plane recebe o estado de um Pod do kubelet do seu nó. Quando esse nó deixa de responder, não é possível saber o estado.
+whyNot:
+  The image of the Pod was not found in the container registry:
+    en: The Pod would be Pending, with the status ImagePullBackOff.
+    pt: O Pod estaria Pending, com o estado ImagePullBackOff.
+  The Pod was created but has no labels yet:
+    en: Labels are optional and do not affect the phase.
+    pt: As labels são opcionais e não influenciam a fase.
+  The containers are running but are not ready:
+    en: The phase is Running, and the READY column shows how many are ready.
+    pt: A fase é Running, e a coluna READY mostra quantos estão prontos.
 source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

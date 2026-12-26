@@ -12,5 +12,13 @@ whyNot:
   A Role is for users, while a ClusterRole is for service accounts only:
     en: Both can be bound to users, groups and service accounts.
     pt: Ambos podem ser associados a utilizadores, grupos e service accounts.
+  A Role can only allow access, while a ClusterRole can also deny it:
+    en: RBAC has no deny rules, in either of them. What is not allowed is refused.
+    pt: O RBAC não tem regras de deny em nenhum deles. O que não é permitido é recusado.
+  A Role is stored in etcd, while a ClusterRole is stored on nodes:
+    en: Both are API objects, so both are stored in etcd.
+    pt: Ambos são objetos da API, por isso ambos ficam no etcd.
 source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

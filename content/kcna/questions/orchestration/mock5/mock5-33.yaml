@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: A wildcard grants access to every type that exists now and in the future, such as new custom resources. Listing what is needed keeps the Role to least privilege.
   pt: Um wildcard dá acesso a todos os tipos que existem agora e no futuro, como novos recursos personalizados. Indicar o que é preciso mantém a Role no mínimo privilégio.
+whyNot:
+  It makes the Role valid in every namespace:
+    en: A Role always applies to one namespace. A ClusterRole is for the whole cluster.
+    pt: Um Role aplica-se sempre a um namespace. Um ClusterRole é para todo o cluster.
+  It is not accepted by the API server:
+    en: It is accepted, and that is why it is a risk.
+    pt: É aceite, e por isso é que é um risco.
+  It makes RBAC much slower for the cluster:
+    en: The problem is security, not speed.
+    pt: O problema é a segurança, não a velocidade.
 source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

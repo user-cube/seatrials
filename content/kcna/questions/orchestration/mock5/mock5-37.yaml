@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: "The Pod waits for its claim. Look at the claim with kubectl describe pvc: maybe no volume matches, or the StorageClass cannot create one."
   pt: "O Pod espera pelo seu claim. Vê o claim com kubectl describe pvc: talvez nenhum volume sirva, ou a StorageClass não consiga criar um."
+whyNot:
+  The image tag, and whether it exists in the registry:
+    en: A problem with the image comes later, and shows ImagePullBackOff.
+    pt: Um problema com a imagem surge depois e mostra ImagePullBackOff.
+  The readiness probe, and its timeout:
+    en: Probes only run in a container that has started.
+    pt: As probes só correm num container que já arrancou.
+  The Service selector, and the Pod labels:
+    en: A Service affects the traffic, not the start of the Pod.
+    pt: Um Service influencia o tráfego, não o arranque do Pod.
 source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The scheduler chooses a node once, when a Pod is new. Running Pods stay where they are. The new node gets Pods as they are created or replaced.
   pt: O scheduler escolhe o nó uma vez, quando o Pod é novo. Os Pods em execução ficam onde estão. O nó novo recebe Pods à medida que são criados ou substituídos.
+whyNot:
+  It moves Pods until every node has the same number:
+    en: The scheduler does not rebalance running Pods. The separate descheduler can evict selected Pods so their controllers create replacements that can be scheduled elsewhere; it does not move existing Pods.
+    pt: O scheduler não redistribui os Pods a correr. O descheduler, um projeto separado, pode expulsar Pods selecionados para os respetivos controllers criarem substitutos que possam ser agendados noutros nós; não move os Pods existentes.
+  It moves only the Pods with the lowest priority:
+    en: Priority counts when a new Pod does not fit, not when a node is added.
+    pt: A prioridade conta quando um Pod novo não cabe, não quando se acrescenta um nó.
+  It restarts all Deployments to use the new node:
+    en: The scheduler never restarts anything. You can do it with kubectl rollout restart.
+    pt: O scheduler nunca reinicia nada. Podes fazê-lo com kubectl rollout restart.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

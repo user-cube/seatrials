@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The operating system and the Kubernetes components on the node also need memory. What is left for Pods is called allocatable, and it is what the scheduler uses.
   pt: O sistema operativo e os componentes do Kubernetes no nó também precisam de memória. O que sobra para os Pods chama-se allocatable, e é o que o scheduler usa.
+whyNot:
+  Some is used to store the images of the containers:
+    en: Images are stored on disk, not in memory.
+    pt: As imagens ficam em disco, não em memória.
+  Each namespace keeps an equal part for itself:
+    en: Namespaces do not divide the nodes. Without a quota, they share all that is free.
+    pt: Os namespaces não dividem os nós. Sem uma quota, partilham tudo o que está livre.
+  The scheduler always keeps half of it free:
+    en: The scheduler can use everything that is allocatable.
+    pt: O scheduler pode usar tudo o que é allocatable.
 source: https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

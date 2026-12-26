@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Delete is the default for volumes that a StorageClass creates. It saves space, but the data is gone. Use Retain for data you must keep.
   pt: Delete é o padrão para os volumes que uma StorageClass cria. Poupa espaço, mas os dados desaparecem. Usa Retain para dados que tens de guardar.
+whyNot:
+  The volume is kept, and its data is erased:
+    en: That was the old Recycle policy, which is deprecated.
+    pt: Isso era a antiga política Recycle, que está deprecated.
+  The volume is kept for another claim to use after it is cleaned:
+    en: With Retain, an administrator can do this by hand. With Delete, nothing is left.
+    pt: Com Retain, um administrador pode fazer isto à mão. Com Delete, não sobra nada.
+  Nothing until an administrator approves it:
+    en: It is automatic. That is why the policy matters before you delete a claim.
+    pt: É automático. Por isso é que a política importa antes de se apagar um claim.
 source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

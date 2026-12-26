@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: kubectl delete accepts the same file and deletes each object described in it. This is safer than deleting the objects one by one, because you do not forget any.
   pt: O kubectl delete aceita o mesmo ficheiro e apaga cada objeto descrito nele. É mais seguro do que apagar os objetos um a um, porque não te esqueces de nenhum.
+whyNot:
+  kubectl apply --undo app.yaml:
+    en: apply has no --undo option.
+    pt: O apply não tem a opção --undo.
+  kubectl drain -f app.yaml:
+    en: drain takes the Pods off a node before maintenance. It does not delete objects from a file.
+    pt: O drain tira os Pods de um nó antes da manutenção. Não apaga objetos a partir de um ficheiro.
+  kubectl rollout undo -f app.yaml:
+    en: It restores a previous workload revision rather than deleting the resources listed in the file. For a Deployment, that rollback replaces Pods as needed.
+    pt: Repõe uma revisão anterior do workload, em vez de apagar os recursos indicados no ficheiro. Num Deployment, esse rollback substitui os Pods necessários.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_delete/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

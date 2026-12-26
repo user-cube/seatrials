@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: All API state is in etcd. The other components do not keep state.
   pt: Todo o estado da API está no etcd. Os outros componentes não guardam estado.
+whyNot:
+  kube-proxy:
+    en: It runs on the nodes and creates its rules again from the API. It has no state to save.
+    pt: Corre nos nós e volta a criar as suas regras a partir da API. Não tem estado para guardar.
+  CoreDNS:
+    en: It answers DNS queries with what it reads from the API. It is an add-on, without state of its own.
+    pt: Responde a pedidos de DNS com o que lê da API. É um add-on, sem estado próprio.
+  kube-scheduler:
+    en: It only makes decisions, and they are saved in etcd through the API server.
+    pt: Só toma decisões, que ficam guardadas no etcd através do API server.
 source: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

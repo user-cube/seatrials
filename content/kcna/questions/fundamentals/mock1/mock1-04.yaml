@@ -10,7 +10,14 @@ explanation:
   pt: O StatefulSet dá nomes estáveis (db-0, db-1) e um PVC por réplica através de volumeClaimTemplates.
 whyNot:
   Deployment:
-    en: "Its Pods are interchangeable: random names, and no volume of their own per replica."
-    pt: "Os seus Pods são iguais entre si: nomes aleatórios e sem um volume próprio por réplica."
+    en: "Its Pods are interchangeable: they have no stable names and no separate PVC for each replica."
+    pt: "Os seus Pods são intercambiáveis: não têm nomes estáveis nem um PVC separado por réplica."
+  DaemonSet:
+    en: It runs one Pod on each eligible node. The number of Pods follows the nodes, not the replicas of the database.
+    pt: Corre um Pod em cada nó elegível. O número de Pods segue os nós, não as réplicas da base de dados.
+  ReplicaSet:
+    en: It only keeps the number of Pods. Like a Deployment, it gives them no stable names and no separate PVC each.
+    pt: Só mantém o número de Pods. Tal como o Deployment, não dá nomes estáveis nem um PVC separado a cada um.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
-reviewedBy: []
+reviewedBy:
+  - user-cube

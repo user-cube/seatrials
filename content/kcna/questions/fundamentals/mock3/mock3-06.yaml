@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: A Job runs Pods until they complete successfully, and then stops.
   pt: Um Job corre Pods até terminarem com sucesso e depois para.
+whyNot:
+  Deployment:
+    en: It would start the migration again each time it ended.
+    pt: Voltaria a arrancar a migração sempre que ela terminasse.
+  DaemonSet:
+    en: It would run the migration on every node, and again each time it ended.
+    pt: Correria a migração em cada nó, e outra vez sempre que terminasse.
+  StatefulSet:
+    en: It is for applications that keep running with a stable identity, such as the database itself.
+    pt: É para aplicações que correm sempre com uma identidade estável, como a própria base de dados.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/job/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

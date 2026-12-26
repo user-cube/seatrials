@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: With this field, you can raise the size in the claim and the storage driver expands the volume, if it supports it. You can make a volume larger, but not smaller.
   pt: Com este campo, podes aumentar o tamanho no claim e o driver de armazenamento expande o volume, se o suportar. Podes aumentar um volume, mas não diminuí-lo.
+whyNot:
+  "reclaimPolicy: Retain":
+    en: It says what happens to the volume after the claim is deleted.
+    pt: Diz o que acontece ao volume depois de o claim ser apagado.
+  "volumeBindingMode: Immediate":
+    en: It says when the volume is created, not if it can grow.
+    pt: Diz quando o volume é criado, não se pode crescer.
+  "provisioner: expandable":
+    en: The provisioner is the name of the storage driver. This is not a setting for the size.
+    pt: O provisioner é o nome do driver de armazenamento. Não é uma definição do tamanho.
 source: https://kubernetes.io/docs/concepts/storage/storage-classes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The code is already in production, and a setting decides if the feature is active. They separate deploying code from releasing a feature to users.
   pt: O código já está em produção, e uma definição decide se a funcionalidade está ativa. Separam a instalação do código do lançamento da funcionalidade aos utilizadores.
+whyNot:
+  Mark the nodes that support a certain CPU feature:
+    en: That is done with node labels.
+    pt: Isso faz-se com labels nos nós.
+  Block a merge until all of the tests have passed:
+    en: That is a rule of the repository, with required CI checks.
+    pt: Isso é uma regra do repositório, com verificações de CI obrigatórias.
+  Choose the programming language of each service:
+    en: Each team chooses its language. A flag is a condition in the code.
+    pt: Cada equipa escolhe a sua linguagem. Uma flag é uma condição no código.
 source: https://github.com/open-feature/spec
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

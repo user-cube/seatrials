@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Each object has an address, and you act on it with HTTP verbs such as GET, POST and DELETE. kubectl turns your commands into HTTP requests. Add -v=8 to see them.
   pt: Cada objeto tem um endereço, e atuas sobre ele com verbos HTTP como GET, POST e DELETE. O kubectl transforma os comandos em pedidos HTTP. Com -v=8 consegues vê-los.
+whyNot:
+  SOAP over SMTP:
+    en: SOAP is another style, based on XML, and SMTP is for email.
+    pt: O SOAP é outro estilo, baseado em XML, e o SMTP serve para email.
+  GraphQL over UDP:
+    en: The Kubernetes API is not GraphQL, and HTTP connections to it use TCP.
+    pt: A API do Kubernetes não é GraphQL, e as ligações HTTP a ela usam TCP.
+  FTP with YAML files:
+    en: The YAML is right for manifests, but it travels over HTTP. FTP only transfers files.
+    pt: O YAML está certo para os manifestos, mas viaja por HTTP. O FTP só transfere ficheiros.
 source: https://kubernetes.io/docs/concepts/overview/kubernetes-api/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

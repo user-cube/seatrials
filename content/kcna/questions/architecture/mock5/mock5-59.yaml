@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The Apache 2.0 license lets anyone use, change and share the code, also in commercial products. It also includes a patent grant.
   pt: A licença Apache 2.0 permite a qualquer pessoa usar, alterar e partilhar o código, também em produtos comerciais. Inclui ainda uma concessão de patentes.
+whyNot:
+  GNU GPL 3.0:
+    en: It requires that changed versions you distribute use the same license. Apache 2.0 does not.
+    pt: Obriga a que as versões alteradas que se distribuem usem a mesma licença. A Apache 2.0 não.
+  A commercial license of the CNCF:
+    en: The CNCF does not sell licenses of its projects. They are open source.
+    pt: A CNCF não vende licenças dos seus projetos. São open source.
+  Public domain, with no license:
+    en: The code has copyright and a license, with a few conditions to respect.
+    pt: O código tem direitos de autor e uma licença, com algumas condições a respeitar.
 source: https://github.com/kubernetes/kubernetes/blob/master/LICENSE
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

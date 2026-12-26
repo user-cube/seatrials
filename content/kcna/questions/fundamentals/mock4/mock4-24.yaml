@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: A container is a process that uses the kernel that is already running on the host. A virtual machine first has to start its own operating system.
   pt: Um contentor é um processo que usa o kernel que já está a correr no host. Uma máquina virtual tem primeiro de arrancar o seu próprio sistema operativo.
-source: https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/
+whyNot:
+  It loads the whole image into memory in advance:
+    en: The files are read from disk as they are needed.
+    pt: Os ficheiros são lidos do disco à medida que são precisos.
+  It always has more CPU than a virtual machine:
+    en: Both use the CPU that they are given. The difference is in what they have to start.
+    pt: Ambos usam a CPU que lhes for dada. A diferença está no que têm de arrancar.
+  It runs without using the kernel of the host:
+    en: "It is the opposite: using the kernel of the host is what makes it fast."
+    pt: "É o contrário: usar o kernel do host é o que o torna rápido."
+source: https://docs.docker.com/learn/content/what-is-a-container/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

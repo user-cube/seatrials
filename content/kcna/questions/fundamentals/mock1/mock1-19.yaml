@@ -10,10 +10,14 @@ explanation:
   pt: Um request é a quantidade reservada para o Pod, por isso o nó tem de a ter livre. O scheduler soma requests. Os limits são aplicados em runtime pelo kubelet e pelo kernel.
 whyNot:
   The resource limits of the Pod:
-    en: Limits apply while the container runs. The scheduler does not look at them.
-    pt: Os limits aplicam-se enquanto o container corre. O scheduler não olha para eles.
+    en: The scheduler adds up requests, not limits. But if you only set the limit, Kubernetes usually copies it into the request.
+    pt: O scheduler soma requests, não limits. Mas se só definires o limit, o Kubernetes costuma copiá-lo para o request.
   The current CPU usage of the Pod:
     en: Scheduling uses what was requested, even if the node is idle.
     pt: O agendamento usa o que foi pedido, mesmo que o nó esteja parado.
+  The image size of the Pod:
+    en: It does not decide whether the Pod fits. What counts is the CPU and memory that it requests.
+    pt: Não decide se o Pod cabe. O que conta é a CPU e a memória que ele pede.
 source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-reviewedBy: []
+reviewedBy:
+  - user-cube

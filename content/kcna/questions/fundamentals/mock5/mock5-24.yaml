@@ -7,6 +7,18 @@ wrong:
   - kube-proxy, as it handles the network traffic
 explanation:
   en: The kubelet tells the runtime, such as containerd or CRI-O, which image the Pod needs. The runtime pulls it from the registry and keeps it on the node.
-  pt: O kubelet diz ao runtime, como o containerd ou o CRI-O, que imagem o Pod precisa. O runtime descarrega-a do registo e guarda-a no nó.
+  pt: O kubelet diz ao runtime, como o containerd ou o CRI-O, de que imagem o Pod precisa. O runtime descarrega-a do registo e guarda-a no nó.
+whyNot:
+  The kube-scheduler, before it chooses the node:
+    en: The scheduler runs on the control plane and only chooses a node.
+    pt: O scheduler corre no control plane e só escolhe um nó.
+  The API server, which sends them to each node:
+    en: The API server only has the name of the image. The files come from the registry.
+    pt: O API server só tem o nome da imagem. Os ficheiros vêm do registry.
+  kube-proxy, as it handles the network traffic:
+    en: It only handles the traffic of Services.
+    pt: Só trata do tráfego dos Services.
 source: https://kubernetes.io/docs/concepts/containers/images/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

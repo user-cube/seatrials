@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Authentication confirms the identity, for example with a certificate or token. Authorization then decides if that identity may do the action, usually with RBAC.
   pt: A autenticação confirma a identidade, por exemplo com um certificado ou token. A autorização decide depois se essa identidade pode fazer a ação, normalmente com RBAC.
+whyNot:
+  One is for people only, the other is for programs only:
+    en: Both apply to people and to programs.
+    pt: Ambas se aplicam a pessoas e a programas.
+  One happens in the cluster, the other only on your computer:
+    en: Both happen in the API server, for each request.
+    pt: Ambas acontecem no API server, em cada pedido.
+  One protects the nodes, the other protects the network:
+    en: Both protect the API. A NetworkPolicy protects the network of the Pods.
+    pt: Ambas protegem a API. Uma NetworkPolicy protege a rede dos Pods.
 source: https://kubernetes.io/docs/concepts/security/controlling-access/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

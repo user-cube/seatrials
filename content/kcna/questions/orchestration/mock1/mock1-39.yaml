@@ -12,5 +12,14 @@ whyNot:
   kubectl logs pod/web:
     en: Logs come from the application. If the image was not pulled, there are none.
     pt: Os logs vêm da aplicação. Se a imagem não foi descarregada, não existem.
+  kubectl explain pod web:
+    en: explain shows the documentation of a type of resource, not the events of one Pod.
+    pt: O explain mostra a documentação de um tipo de recurso, não os eventos de um Pod.
+  kubectl top pod web:
+    en: top shows the CPU and memory that the Pod uses, without any events.
+    pt: O top mostra a CPU e a memória que o Pod usa, sem eventos.
 source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

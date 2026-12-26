@@ -12,5 +12,13 @@ whyNot:
   /healthz:
     en: It is a usual path for health checks, not for metrics.
     pt: É um caminho habitual para verificar a saúde da aplicação, não para métricas.
-source: https://github.com/prometheus/prometheus
+  /logs:
+    en: Prometheus does not read logs. Log collectors usually read them from files.
+    pt: O Prometheus não lê logs. Os coletores de logs costumam lê-los de ficheiros.
+  /status:
+    en: Some applications have a status page there, but Prometheus does not look for it by default.
+    pt: Algumas aplicações têm lá uma página de estado, mas o Prometheus não a procura por omissão.
+source: https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

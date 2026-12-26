@@ -6,7 +6,19 @@ wrong:
   - Prometheus cannot read labels from apps
   - Labels are deleted after one hour
 explanation:
-  en: Every new label value is a separate series that Prometheus stores. With one series per user, memory use grows without limit. Use labels with few possible values.
-  pt: Cada valor novo de uma label é uma série separada que o Prometheus guarda. Com uma série por utilizador, o uso de memória cresce sem limite. Usa labels com poucos valores possíveis.
+  en: Each distinct combination of metric name and label values identifies a time series. User IDs can create very high cardinality, increasing memory and storage costs as the user base grows. Prefer labels with a small, bounded set of values.
+  pt: Cada combinação distinta do nome da métrica e dos valores das labels identifica uma série temporal. Os IDs de utilizadores podem criar uma cardinalidade muito elevada, aumentando os custos de memória e armazenamento à medida que a base de utilizadores cresce. Prefere labels com um conjunto pequeno e limitado de valores.
+whyNot:
+  Labels can only contain numbers:
+    en: Label values are text, so they can hold almost anything.
+    pt: Os valores das labels são texto, por isso podem ter quase tudo.
+  Prometheus cannot read labels from apps:
+    en: It reads them, and they are very useful when they have few values.
+    pt: Lê-as, e são muito úteis quando têm poucos valores.
+  Labels are deleted after one hour:
+    en: Labels identify time series; they do not have a separate one-hour expiry. Data retention is configured for the storage backend.
+    pt: As labels identificam séries temporais; não têm um prazo de expiração separado de uma hora. A retenção dos dados é configurada no sistema de armazenamento.
 source: https://prometheus.io/docs/practices/naming/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

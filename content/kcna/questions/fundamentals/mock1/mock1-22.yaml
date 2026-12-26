@@ -9,8 +9,15 @@ explanation:
   en: Containers isolate processes with namespaces and cgroups on the same kernel. A VM has its own kernel.
   pt: Containers isolam processos com namespaces e cgroups no mesmo kernel. Uma VM tem um kernel próprio.
 whyNot:
+  Containers need a hypervisor, while VMs run without one:
+    en: "It is the other way round: VMs run on a hypervisor, and containers use the kernel of the host."
+    pt: "É ao contrário: as VMs correm sobre um hypervisor, e os containers usam o kernel do host."
+  Containers include a full guest OS, while VMs do not:
+    en: "It is the other way round: a VM includes a full operating system, with its own kernel. A container can bring system libraries and tools, but uses the kernel of the host."
+    pt: "É ao contrário: uma VM inclui um sistema operativo completo, com kernel próprio. Um container pode trazer bibliotecas e ferramentas do sistema, mas usa o kernel do host."
   Containers are always more isolated than VMs are:
     en: "It is the other way round: sharing the kernel gives weaker isolation than a VM."
     pt: "É ao contrário: partilhar o kernel dá menos isolamento do que uma VM."
 source: https://kubernetes.io/docs/concepts/overview/
-reviewedBy: []
+reviewedBy:
+  - user-cube

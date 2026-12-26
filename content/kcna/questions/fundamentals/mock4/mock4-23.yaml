@@ -12,5 +12,13 @@ whyNot:
   It opens the port to clients outside the host:
     en: That needs a published port, such as docker run -p, or a Service in Kubernetes.
     pt: Para isso é preciso publicar a porta, por exemplo com docker run -p, ou um Service no Kubernetes.
+  It makes the app listen on that port:
+    en: The code or configuration of the app chooses the port. EXPOSE does not change it.
+    pt: É o código ou a configuração da aplicação que escolhe a porta. O EXPOSE não a altera.
+  It blocks all the other ports of the container:
+    en: EXPOSE is not a firewall. The other ports are not affected.
+    pt: O EXPOSE não é uma firewall. As outras portas não são afetadas.
 source: https://docs.docker.com/reference/dockerfile/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

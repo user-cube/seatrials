@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Workload resources such as Deployment, StatefulSet and DaemonSet are in the apps group, in version v1. On its own, v1 means the core group (Pod, Service, ConfigMap). batch/v1 holds Job and CronJob.
   pt: Os recursos de workload, como Deployment, StatefulSet e DaemonSet, estão no grupo apps, na versão v1. Sozinho, v1 é o grupo core (Pod, Service, ConfigMap). batch/v1 tem Job e CronJob.
+whyNot:
+  v1:
+    en: It is the core group, with Pod, Service and ConfigMap.
+    pt: É o grupo core, com Pod, Service e ConfigMap.
+  batch/v1:
+    en: "It is the group for work that ends: Job and CronJob."
+    pt: "É o grupo para trabalho que termina: Job e CronJob."
+  extensions/v1:
+    en: It never existed. Old clusters had Deployments in extensions/v1beta1, which was removed.
+    pt: Nunca existiu. Os clusters antigos tinham os Deployments em extensions/v1beta1, que foi removida.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

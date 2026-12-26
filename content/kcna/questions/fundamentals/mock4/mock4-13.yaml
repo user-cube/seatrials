@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Kubernetes has no object for normal users. It trusts an outside source, such as a certificate authority or an identity provider. Only service accounts, which are meant for programs, are objects in the API.
   pt: O Kubernetes não tem um objeto para utilizadores normais. Confia numa fonte externa, como uma autoridade de certificação ou um fornecedor de identidade. Só as service accounts, que são para programas, são objetos na API.
+whyNot:
+  Each person is a User object, created with kubectl create user:
+    en: There is no User object, and kubectl create has no user subcommand.
+    pt: Não existe um objeto User, e o kubectl create não tem o subcomando user.
+  Each person gets a ServiceAccount in the kube-system namespace:
+    en: A ServiceAccount is an identity for programs, such as those in Pods.
+    pt: Uma ServiceAccount é uma identidade para programas, como os que correm em Pods.
+  They are stored in a ConfigMap that the API server reads at startup:
+    en: A ConfigMap holds the settings of applications. The API server does not read users from one.
+    pt: Um ConfigMap guarda configuração de aplicações. O API server não lê utilizadores de um.
 source: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The Pod is the unit that gets scheduled, so all its containers go to the same node. That is how they can share the network and volumes. Parts that should run apart belong in different Pods.
   pt: O Pod é a unidade que é agendada, por isso todos os seus contentores vão para o mesmo nó. É assim que podem partilhar a rede e os volumes. Partes que devem correr separadas ficam em Pods diferentes.
+whyNot:
+  Yes, the scheduler places each container separately:
+    en: The scheduler places whole Pods. It never looks at one container on its own.
+    pt: O scheduler coloca Pods inteiros. Nunca trata de um container isolado.
+  Yes, but only if each container has its own Service:
+    en: A Service selects Pods, not containers, and does not affect where they run.
+    pt: Um Service seleciona Pods, não containers, e não influencia onde correm.
+  No, unless the Pod belongs to a DaemonSet:
+    en: A DaemonSet runs one Pod on each node, but each of those Pods also stays on a single node.
+    pt: Um DaemonSet corre um Pod em cada nó, mas cada um desses Pods também fica num só nó.
 source: https://kubernetes.io/docs/concepts/workloads/pods/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

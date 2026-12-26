@@ -12,5 +12,14 @@ whyNot:
   NodePort:
     en: It also opens a port on every node, so it can be reached from outside.
     pt: Abre também uma porta em todos os nós, por isso é acessível de fora.
+  LoadBalancer:
+    en: It exposes the Service outside the cluster, through a load balancer such as that of a cloud provider.
+    pt: Expõe o Service fora do cluster, através de um load balancer, como o de um cloud provider.
+  ExternalName:
+    en: It only gives a DNS alias to an outside name. It does not expose an application.
+    pt: Só cria um alias de DNS para um nome externo. Não expõe nenhuma aplicação.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -6,7 +6,19 @@ wrong:
   - The file is sent to every node of the cluster as a Secret
   - The file is only deleted when the registry is restarted
 explanation:
-  en: Each instruction adds a layer and does not change the ones before it. Anyone who can download the image can read the earlier layer. Use build secrets, or give the password to the container when it runs.
-  pt: Cada instrução acrescenta uma camada e não altera as anteriores. Quem puder descarregar a imagem consegue ler a camada anterior. Usa segredos de build, ou entrega a password ao contentor quando ele corre.
+  en: COPY adds the file in a filesystem layer. Deleting it in a later layer only hides it from the final filesystem view; the earlier layer still contains it. Use build secret mounts for build-time credentials, or provide runtime credentials separately.
+  pt: COPY acrescenta o ficheiro numa camada do sistema de ficheiros. Apagá-lo numa camada posterior só o esconde da vista final do sistema de ficheiros; a camada anterior continua a contê-lo. Usa montagens de segredos de build para credenciais necessárias na construção, ou fornece as credenciais de execução separadamente.
+whyNot:
+  The file comes back each time the container starts:
+    en: In the container the file stays hidden. The risk is in the image, which still has the earlier layer.
+    pt: No container, o ficheiro continua escondido. O risco está na imagem, que ainda tem a camada anterior.
+  The file is sent to every node of the cluster as a Secret:
+    en: A build does not create Secrets in a cluster.
+    pt: Um build não cria Secrets num cluster.
+  The file is only deleted when the registry is restarted:
+    en: "A restart changes nothing: the layers of an image are never modified."
+    pt: "Um reinício não muda nada: as camadas de uma imagem nunca são modificadas."
 source: https://docs.docker.com/build/building/secrets/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

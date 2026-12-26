@@ -7,6 +7,18 @@ wrong:
   - Delivery happens once per year, while deployment happens every month
 explanation:
   en: In both, the code is always ready to ship. With deployment, every change that passes the tests goes to production.
-  pt: Nas duas o código está sempre pronto. Na deployment cada alteração aprovada nos testes vai para produção.
+  pt: Em ambas as práticas, o código está sempre pronto a ser lançado. No continuous deployment, cada alteração que passa nos testes segue automaticamente para produção.
+whyNot:
+  Delivery is for containers only, while deployment is for virtual machines:
+    en: The two practices do not depend on where the application runs.
+    pt: As duas práticas não dependem de onde a aplicação corre.
+  Delivery runs the tests of the application, while deployment skips them:
+    en: Both run the tests. Without a manual approval, deployment depends on them even more.
+    pt: Ambas correm os testes. Sem aprovação manual, o deployment ainda depende mais deles.
+  Delivery happens once per year, while deployment happens every month:
+    en: Neither one sets how often to release. In both, releases can happen many times a day.
+    pt: Nenhuma define a frequência das releases. Em ambas, podem acontecer muitas vezes por dia.
 source: https://glossary.cncf.io/continuous-deployment/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

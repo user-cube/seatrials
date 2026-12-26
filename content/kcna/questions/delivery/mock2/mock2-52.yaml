@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The message names a variable that the app needs, so look at where it should be defined. The container starts, and the application itself fails because configuration is missing.
   pt: A mensagem indica uma variável de que a aplicação precisa, por isso vê onde devia estar definida. O container arranca e é a aplicação que falha por falta de configuração.
+whyNot:
+  The taints on the node where the Pod is running:
+    en: A taint can stop a Pod from getting a node, but this app already started.
+    pt: Um taint pode impedir um Pod de ter nó, mas esta aplicação já arrancou.
+  The access mode of the persistent volume in use:
+    en: A problem with the volume would show a mount or write error, not a missing variable.
+    pt: Um problema com o volume daria um erro de montagem ou de escrita, não uma variável em falta.
+  The number of replicas set in the Deployment:
+    en: Every replica has the same configuration, so all of them would fail in the same way.
+    pt: Todas as réplicas têm a mesma configuração, por isso falhariam todas da mesma forma.
 source: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

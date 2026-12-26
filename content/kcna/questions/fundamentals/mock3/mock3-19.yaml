@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The taint keeps others out. The affinity keeps the GPU Pods in.
   pt: A taint mantém os outros fora. A affinity mantém os Pods de GPU dentro.
+whyNot:
+  Pod anti-affinity with a resource quota:
+    en: Anti-affinity only keeps Pods apart, and a quota limits a namespace. Neither one reserves nodes.
+    pt: A anti-affinity só separa Pods, e uma quota limita um namespace. Nenhuma reserva nós.
+  Two schedulers with the same scheduler name:
+    en: The name of the scheduler does not reserve nodes. Two with the same name would compete for the same Pods.
+    pt: O nome do scheduler não reserva nós. Dois com o mesmo nome competiriam pelos mesmos Pods.
+  Node affinity with a PodDisruptionBudget:
+    en: The affinity keeps the GPU Pods in, but nothing keeps the others out. A PodDisruptionBudget is about disruptions.
+    pt: A affinity mantém os Pods de GPU lá, mas nada impede os outros. Um PodDisruptionBudget trata de interrupções.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

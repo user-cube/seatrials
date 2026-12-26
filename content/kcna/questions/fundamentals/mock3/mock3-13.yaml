@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: --dry-run=client stops before sending the object to the cluster, and -o yaml prints it. With --dry-run=server the API server also validates the object without saving it.
   pt: O --dry-run=client para antes de enviar o objeto para o cluster, e o -o yaml mostra-o. Com --dry-run=server o API server também valida o objeto, sem o guardar.
+whyNot:
+  kubectl create deployment web --image=nginx --export-only -o yaml:
+    en: This option does not exist. Without --dry-run, create would send the object to the cluster.
+    pt: Esta opção não existe. Sem --dry-run, o create enviaria o objeto para o cluster.
+  kubectl explain deployment web --image=nginx --template -o yaml:
+    en: explain shows the documentation of the fields. It does not write a manifest.
+    pt: O explain mostra a documentação dos campos. Não escreve um manifesto.
+  kubectl describe deployment web --image=nginx --manifest -o yaml:
+    en: describe only shows objects that already exist, and has no --image option.
+    pt: O describe só mostra objetos que já existem e não tem a opção --image.
 source: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

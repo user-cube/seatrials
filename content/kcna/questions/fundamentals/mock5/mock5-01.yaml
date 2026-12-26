@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Succeeded means every container ended without an error and none will be restarted. kubectl shows this as the status Completed.
   pt: Succeeded quer dizer que todos os contentores terminaram sem erro e nenhum vai ser reiniciado. O kubectl mostra isto com o estado Completed.
+whyNot:
+  Failed:
+    en: It means that at least one container ended with an error, a code other than 0.
+    pt: Significa que pelo menos um container terminou com um erro, um código diferente de 0.
+  Running:
+    en: It means that at least one container is still running, starting or restarting.
+    pt: Significa que pelo menos um container ainda está a correr, a arrancar ou a reiniciar.
+  Unknown:
+    en: It means that the state of the Pod could not be read, usually because its node does not answer.
+    pt: Significa que não foi possível ler o estado do Pod, normalmente porque o nó não responde.
 source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -12,5 +12,13 @@ whyNot:
   A PersistentVolume for each container:
     en: It would keep the files, but they are temporary and one volume per container is not shared.
     pt: Guardaria os ficheiros, mas são temporários, e um volume por container não é partilhado.
+  A Service between the two containers:
+    en: A Service carries network traffic, not files. Containers of one Pod do not need it.
+    pt: Um Service leva tráfego de rede, não ficheiros. Os containers do mesmo Pod não precisam dele.
+  A ConfigMap that both can write to:
+    en: Containers see a ConfigMap as read-only files.
+    pt: Os containers veem um ConfigMap como ficheiros só de leitura.
 source: https://kubernetes.io/docs/concepts/storage/volumes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The field names the class of the Ingress, and each controller handles only its own class. An IngressClass names the controller. One of them can be marked as the default.
   pt: O campo indica a classe do Ingress, e cada controller trata só da sua classe. Uma IngressClass indica o controller. Uma delas pode ser marcada como predefinida.
+whyNot:
+  With a nodeSelector:
+    en: It chooses the nodes for a Pod. An Ingress has no such field.
+    pt: Escolhe os nós para um Pod. Um Ingress não tem este campo.
+  With a targetPort:
+    en: It is the port of the Pods in a Service. It does not choose a controller.
+    pt: É a porta dos Pods num Service. Não escolhe um controller.
+  With an ExternalName:
+    en: It is a type of Service that gives an alias to an outside name.
+    pt: É um tipo de Service que dá um alias a um nome externo.
 source: https://kubernetes.io/docs/concepts/services-networking/ingress/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

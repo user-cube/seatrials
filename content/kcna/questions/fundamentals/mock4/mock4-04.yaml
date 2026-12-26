@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: "The containers run on the nodes and do not need the API server to keep working. What stops is the management: you cannot create, change or schedule anything until it is back."
   pt: "Os contentores correm nos nós e não precisam do API server para continuar a funcionar. O que para é a gestão: não podes criar, alterar nem agendar nada até ele voltar."
+whyNot:
+  They are stopped until the API server is back:
+    en: The kubelet does not stop containers when it loses contact with the API server.
+    pt: O kubelet não para os containers quando perde o contacto com o API server.
+  They move to the control plane nodes:
+    en: Running Pods never move to another node. A move would also need the API server.
+    pt: Os Pods a correr nunca mudam de nó. Uma mudança também precisaria do API server.
+  They restart and lose their IP addresses:
+    en: Nothing restarts them, so they keep the same IP addresses.
+    pt: Nada os reinicia, por isso mantêm os mesmos endereços IP.
 source: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

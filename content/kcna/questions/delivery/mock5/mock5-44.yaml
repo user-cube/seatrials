@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Helm keeps a history of each release. A rollback applies an earlier revision again and records it as a new one, so you can see it in helm history.
   pt: O Helm guarda o histórico de cada release. Um rollback aplica outra vez uma revisão anterior e regista-a como nova, por isso aparece no helm history.
+whyNot:
+  It deletes the last three revisions of web:
+    en: It deletes no revision. It adds a new one to the history.
+    pt: Não apaga nenhuma revisão. Acrescenta uma nova ao histórico.
+  It installs version 3 of the chart named web:
+    en: The 3 is a revision of the release, not a version of the chart.
+    pt: O 3 é uma revisão da release, não uma versão do chart.
+  It runs the third test of the chart:
+    en: The tests of a chart run with helm test.
+    pt: Os testes de um chart correm com helm test.
 source: https://helm.sh/docs/helm/helm_rollback/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: "A namespaceSelector chooses namespaces by their labels, such as kubernetes.io/metadata.name: monitoring. A podSelector alone only looks at Pods in the namespace of the policy."
   pt: "Um namespaceSelector escolhe namespaces pelas suas labels, como kubernetes.io/metadata.name: monitoring. Um podSelector sozinho só olha para os Pods do namespace da policy."
+whyNot:
+  A podSelector with the name monitoring:
+    en: A podSelector matches the labels of Pods, not the name of a namespace.
+    pt: Um podSelector compara as labels dos Pods, não o nome de um namespace.
+  An ipBlock with the IP range of the nodes:
+    en: An ipBlock is meant for addresses outside the cluster. Pods in all namespaces share the nodes.
+    pt: Um ipBlock destina-se a endereços fora do cluster. Pods de todos os namespaces partilham os nós.
+  A Service of type ClusterIP named monitoring:
+    en: A Service gives an address to some Pods. It cannot be used in a policy rule.
+    pt: Um Service dá um endereço a alguns Pods. Não pode ser usado na regra de uma política.
 source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

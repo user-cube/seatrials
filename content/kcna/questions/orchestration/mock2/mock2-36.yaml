@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: If an account is stolen, the attacker can only do what that account was allowed to do. Avoid wildcards and cluster-admin, and prefer Roles to ClusterRoles when they are enough.
   pt: Se uma conta for roubada, o atacante só pode fazer o que essa conta podia. Evita wildcards e cluster-admin, e prefere Roles a ClusterRoles quando chega.
+whyNot:
+  Granting cluster-admin to a small number of service accounts:
+    en: cluster-admin allows everything, so each of those accounts has far more than it needs.
+    pt: O cluster-admin permite tudo, por isso cada uma dessas contas tem muito mais do que precisa.
+  Granting every permission and then auditing how it is used:
+    en: "It is the other way round: start with nothing, and add only what is needed."
+    pt: "É ao contrário: começa-se sem nada e acrescenta-se só o necessário."
+  Granting read access to everyone and write access to nobody:
+    en: Read access to everything can also be a risk, for example with Secrets.
+    pt: Ler tudo também pode ser um risco, por exemplo com Secrets.
 source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

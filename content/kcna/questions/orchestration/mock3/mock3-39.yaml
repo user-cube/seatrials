@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: wide adds columns to the list, including the IP and the node. It quickly shows whether all the failing Pods are on the same node.
   pt: O wide acrescenta colunas à lista, incluindo o IP e o nó. Mostra depressa se os Pods com problemas estão todos no mesmo nó.
+whyNot:
+  kubectl get pods --labels:
+    en: The option is --show-labels, and it shows labels, not the node or the IP.
+    pt: A opção é --show-labels, e mostra labels, não o nó nem o IP.
+  kubectl top pods --nodes:
+    en: top shows the use of CPU and memory, and has no --nodes option.
+    pt: O top mostra o uso de CPU e memória e não tem a opção --nodes.
+  kubectl logs pods -o wide:
+    en: logs shows what a container wrote. It does not list Pods.
+    pt: O logs mostra o que um container escreveu. Não lista Pods.
 source: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

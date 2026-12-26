@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Code 0 means the process ended without an error. A Deployment expects it to keep running, so the container is restarted every time. For work that ends, use a Job.
   pt: O código 0 significa que o processo terminou sem erro. Um Deployment espera que ele continue a correr, por isso o contentor é reiniciado sempre. Para trabalho que termina, usa um Job.
+whyNot:
+  Its image was removed from the registry after the first start:
+    en: The node already has the image. A missing image shows ImagePullBackOff.
+    pt: O nó já tem a imagem. Uma imagem em falta mostra ImagePullBackOff.
+  Its node does not have enough memory to run the process:
+    en: A process killed for lack of memory ends with code 137, not 0.
+    pt: Um processo terminado por falta de memória acaba com o código 137, não 0.
+  Its Service does not send any requests to the container:
+    en: A Service does not manage container restarts. The repeated successful exit indicates that the main process finishes; inspect its command and arguments.
+    pt: Um Service não gere os reinícios dos containers. A saída repetida com sucesso indica que o processo principal termina; verifica o comando e os argumentos.
 source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

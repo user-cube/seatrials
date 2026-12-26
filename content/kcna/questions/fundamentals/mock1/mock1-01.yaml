@@ -9,8 +9,17 @@ explanation:
   en: The API server is the only way in to the cluster state, so it can check and authorize every change. All other components talk to the kube-apiserver and never to etcd directly.
   pt: O API server é a única porta de entrada para o estado do cluster, por isso pode validar e autorizar cada alteração. Todos os outros componentes falam com o kube-apiserver, nunca com o etcd diretamente.
 whyNot:
+  kube-scheduler:
+    en: It chooses a node for each new Pod, but it reads the Pods and saves its choice through the kube-apiserver.
+    pt: Escolhe um nó para cada Pod novo, mas lê os Pods e grava a escolha através do kube-apiserver.
   kube-controller-manager:
     en: It changes cluster state too, but always through the kube-apiserver.
     pt: Também altera o estado do cluster, mas sempre através do kube-apiserver.
+  kubelet:
+    en: It runs on each node, not in the control plane, and reports the state of its Pods to the kube-apiserver.
+    pt: Corre em cada nó, não faz parte do control plane, e comunica o estado dos seus Pods ao kube-apiserver.
 source: https://kubernetes.io/docs/concepts/architecture/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

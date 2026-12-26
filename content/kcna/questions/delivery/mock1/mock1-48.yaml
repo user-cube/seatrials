@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: You start with a small share of traffic, observe, and only then widen the release.
   pt: Começas com uma fração pequena do tráfego, observas e só depois alargas.
+whyNot:
+  Releasing a new version to all the users at one time:
+    en: Then a problem in the new version would reach everyone. A canary exists to avoid that.
+    pt: Assim, um problema na versão nova chegaria a toda a gente. O canary existe para evitar isso.
+  Keeping an old version running only as a cold backup:
+    en: In a canary, both versions run and receive traffic. The old one is not just a backup.
+    pt: Num canary, as duas versões correm e recebem tráfego. A antiga não é só uma reserva.
+  Running a new version only in the developer's cluster:
+    en: A canary runs in production, with a small share of the real users.
+    pt: Um canary corre em produção, com uma pequena parte dos utilizadores reais.
 source: https://glossary.cncf.io/canary-deployment/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

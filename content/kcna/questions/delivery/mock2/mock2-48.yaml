@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Something changed the cluster without changing Git, so the two no longer match. The agent detects drift and can correct it. In Argo CD the application shows as OutOfSync.
   pt: Algo alterou o cluster sem alterar o Git, por isso os dois deixaram de coincidir. O agente deteta drift e pode corrigi-lo sozinho. No Argo CD a aplicação aparece OutOfSync.
+whyNot:
+  The Git repository has several open merge requests:
+    en: Open requests are changes under review. They are not yet part of the desired state.
+    pt: Pedidos abertos são alterações em revisão. Ainda não fazem parte do estado desejado.
+  The container image is older than the base image:
+    en: That is an outdated image. Drift compares the cluster with Git.
+    pt: Isso é uma imagem desatualizada. O drift compara o cluster com o Git.
+  The cluster runs on a newer version than kubectl:
+    en: That is a version skew between tools. It is not a difference from Git.
+    pt: Isso é uma diferença de versões entre ferramentas. Não é uma diferença em relação ao Git.
 source: https://glossary.cncf.io/gitops/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

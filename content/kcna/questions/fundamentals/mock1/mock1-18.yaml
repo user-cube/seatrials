@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: Taints repel Pods and tolerations permit them. A toleration allows the Pod onto the node but does not force it there.
   pt: Taints repelem Pods e tolerations permitem. A toleration permite, mas não obriga o Pod a ir para esse nó.
+whyNot:
+  A matching annotation:
+    en: Annotations are notes about an object. They are not compared with taints.
+    pt: As anotações são notas sobre um objeto. Não são comparadas com os taints.
+  A higher restartPolicy:
+    en: It says when the containers of the Pod are restarted, not where the Pod can go.
+    pt: Diz quando os containers do Pod são reiniciados, não para onde o Pod pode ir.
+  A ClusterRoleBinding:
+    en: It gives permissions in the Kubernetes API. It does not affect the choice of a node.
+    pt: Dá permissões na API do Kubernetes. Não influencia a escolha do nó.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

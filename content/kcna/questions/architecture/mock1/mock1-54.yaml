@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: Metrics tell you there is a problem, traces show where, and logs help explain why.
   pt: Métricas dizem que há um problema, traces mostram onde e logs ajudam a perceber porquê.
+whyNot:
+  CPU, memory and disk:
+    en: They are resources that you can measure, so they are only examples of metrics.
+    pt: São recursos que se podem medir, por isso são só exemplos de métricas.
+  Alerts, dashboards and reports:
+    en: They are ways to use the data, not the data that the system produces.
+    pt: São formas de usar os dados, não os dados que o sistema produz.
+  Build, test and deploy:
+    en: They are steps of a CI/CD pipeline, not data about a running system.
+    pt: São passos de um pipeline de CI/CD, não dados sobre um sistema a correr.
 source: https://opentelemetry.io/docs/concepts/observability-primer/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

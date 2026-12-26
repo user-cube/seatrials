@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: They go from most permissive to most restrictive. Pod Security Admission applies them per namespace.
   pt: Vão do mais permissivo ao mais restritivo. O Pod Security Admission aplica-os por namespace.
+whyNot:
+  Low, Medium, High:
+    en: The standards do not use these names. They could be levels of risk, but not of Pod security.
+    pt: Os standards não usam estes nomes. Podiam ser níveis de risco, mas não de segurança dos Pods.
+  Open, Limited, Closed:
+    en: The idea is similar, from open to closed, but these are not the names of the levels.
+    pt: A ideia é parecida, do aberto ao fechado, mas os níveis não se chamam assim.
+  Public, Internal, Confidential:
+    en: These names are common to classify data, not to define what a Pod may do.
+    pt: Estes nomes são comuns para classificar dados, não para definir o que um Pod pode fazer.
 source: https://kubernetes.io/docs/concepts/security/pod-security-standards/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

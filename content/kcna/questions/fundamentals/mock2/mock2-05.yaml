@@ -12,5 +12,13 @@ whyNot:
   status:
     en: It is the observed state, written by Kubernetes.
     pt: É o estado observado, escrito pelo Kubernetes.
+  metadata:
+    en: "It identifies the object: name, namespace, labels and annotations."
+    pt: "Identifica o objeto: nome, namespace, labels e anotações."
+  kind:
+    en: It only says the type of the object, such as Pod or Service.
+    pt: Só diz o tipo do objeto, como Pod ou Service.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

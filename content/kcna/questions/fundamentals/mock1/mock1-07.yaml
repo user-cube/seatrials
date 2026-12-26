@@ -7,10 +7,19 @@ wrong:
   - They must exist on every node as a local file
 explanation:
   en: ConfigMaps are for non-sensitive configuration. They can be used as environment variables, arguments or volumes.
-  pt: ConfigMap serve para configuração não sensível. Pode ser consumido como variável de ambiente, argumento ou volume.
+  pt: Os ConfigMaps guardam configuração não sensível. Os seus valores podem ser usados como variáveis de ambiente, argumentos ou ficheiros num volume.
 whyNot:
   They encrypt their contents before saving them to etcd:
     en: Not even Secrets are encrypted by default. ConfigMaps are plain text.
     pt: Nem os Secrets são encriptados por omissão. Os ConfigMaps são texto simples.
+  They can only be consumed as environment variables:
+    en: A Pod can also use them as command-line arguments or as files in a volume.
+    pt: Um Pod também os pode usar como argumentos da linha de comandos ou como ficheiros num volume.
+  They must exist on every node as a local file:
+    en: They are objects in the Kubernetes API, kept in etcd. You do not copy them to the nodes.
+    pt: São objetos da API do Kubernetes, guardados no etcd. Não é preciso copiá-los para os nós.
 source: https://kubernetes.io/docs/concepts/configuration/configmap/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

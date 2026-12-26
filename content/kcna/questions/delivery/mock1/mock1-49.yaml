@@ -12,5 +12,14 @@ whyNot:
   Go templates with a values file:
     en: That is how Helm works.
     pt: É assim que funciona o Helm.
+  A proprietary scripting language:
+    en: "There is no special language: Kustomize uses plain YAML files."
+    pt: "Não há nenhuma linguagem especial: o Kustomize usa ficheiros YAML simples."
+  Container images with baked-in config:
+    en: Kustomize changes manifests and does not build images.
+    pt: O Kustomize altera manifestos e não constrói imagens.
 source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

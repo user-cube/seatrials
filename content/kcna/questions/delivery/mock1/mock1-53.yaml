@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: port-forward opens a tunnel through the API server. expose creates a Service.
   pt: port-forward abre um túnel através do API server. expose cria um Service.
+whyNot:
+  kubectl expose pod web --port=8080:
+    en: It creates a Service, and the question asks for a way without one.
+    pt: Cria um Service, e a pergunta pede uma forma sem Service.
+  kubectl proxy pod/web --port=8080:
+    en: proxy gives your computer access to the Kubernetes API. It does not take the name of a Pod.
+    pt: O proxy dá ao teu computador acesso à API do Kubernetes. Não recebe o nome de um Pod.
+  kubectl attach pod/web 8080:8080:
+    en: attach connects to the input and output of a running container, not to a network port.
+    pt: O attach liga-se à entrada e à saída de um container a correr, não a uma porta de rede.
 source: https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

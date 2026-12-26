@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Tools such as Argo Rollouts and Flagger move traffic to the new version in steps, such as a canary, and check the metrics at each step. If they get worse, the release goes back.
   pt: Ferramentas como o Argo Rollouts e o Flagger passam o tráfego para a nova versão por etapas, como num canary, e verificam as métricas em cada uma. Se pioram, a versão volta atrás.
+whyNot:
+  Releasing every change to all of the users at once, with no checks:
+    en: "It is the opposite: it starts with few users and checks at every step."
+    pt: "É o contrário: começa com poucos utilizadores e verifica em cada passo."
+  Writing the code of a feature step by step:
+    en: It is about how a version reaches users, not about how the code is written.
+    pt: Refere-se a como uma versão chega aos utilizadores, não a como se escreve o código.
+  Moving an app to a bigger cluster over time:
+    en: That is a migration, not a way to release versions.
+    pt: Isso é uma migração, não uma forma de lançar versões.
 source: https://argoproj.github.io/argo-rollouts/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

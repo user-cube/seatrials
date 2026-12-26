@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: With a StorageClass, the PV is created automatically from the PVC.
   pt: Com uma StorageClass o PV é criado automaticamente a partir do PVC.
+whyNot:
+  Encryption of every Secret that is stored in etcd:
+    en: The encryption of Secrets is configured in the API server, not in a StorageClass.
+    pt: A encriptação dos Secrets configura-se no API server, não numa StorageClass.
+  Sharing of an emptyDir volume across several Pods:
+    en: An emptyDir belongs to a single Pod, and does not use a StorageClass.
+    pt: Um emptyDir pertence a um só Pod e não usa StorageClass.
+  Replication of container images between the nodes:
+    en: A StorageClass is about volumes. Images are pulled by each node from a registry.
+    pt: Uma StorageClass trata de volumes. As imagens são descarregadas de um registry por cada nó.
 source: https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

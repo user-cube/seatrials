@@ -12,5 +12,13 @@ whyNot:
   RollingUpdate:
     en: It replaces Pods little by little, so some keep answering.
     pt: Substitui os Pods aos poucos, por isso há sempre alguns a responder.
+  Canary:
+    en: The old version keeps answering while a small share of the traffic goes to the new one.
+    pt: A versão antiga continua a responder enquanto uma pequena parte do tráfego vai para a nova.
+  Blue/green:
+    en: The new environment is ready before the traffic moves, so there is almost no downtime.
+    pt: O ambiente novo está pronto antes de o tráfego mudar, por isso quase não há interrupção.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

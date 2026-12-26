@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: completions is how many Pods must finish successfully, and parallelism is how many can run at the same time. The Job starts new Pods as others finish, until it reaches five.
   pt: completions é quantos Pods têm de terminar com sucesso, e parallelism é quantos podem correr ao mesmo tempo. O Job arranca novos Pods à medida que outros terminam, até chegar a cinco.
+whyNot:
+  Five Pods at the same time, each of them run twice:
+    en: parallelism targets two active Pods, not five. Terminating Pods and retries can cause temporary overlap, but the Job still aims for five successful completions, not two runs of each Pod.
+    pt: parallelism define um objetivo de dois Pods ativos, não cinco. Os Pods em terminação e as tentativas repetidas podem causar sobreposição temporária, mas o Job continua a procurar cinco conclusões com sucesso, não duas execuções de cada Pod.
+  Two Pods in total, with five containers in each:
+    en: The fields count Pods, not containers. The number of containers is in the Pod template.
+    pt: Os campos contam Pods, não containers. O número de containers está no template do Pod.
+  Five Pods at a time, until two of them succeed:
+    en: The numbers are the wrong way round.
+    pt: Os números estão trocados.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/job/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

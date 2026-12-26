@@ -7,6 +7,18 @@ wrong:
   - With an annotation on its namespace
 explanation:
   en: Each Pod names its scheduler, and the default one only handles Pods that ask for it. Pods without the field use default-scheduler.
-  pt: Cada Pod indica o seu scheduler, e o padrão só trata dos Pods que o pedem. Os Pods sem o campo usam o default-scheduler.
+  pt: Cada Pod indica o seu scheduler, e o scheduler predefinido só trata dos Pods que o pedem. Os Pods sem o campo usam default-scheduler.
+whyNot:
+  With a label on the node it wants to use:
+    en: A node label helps to choose the node, not the scheduler.
+    pt: Uma label no nó ajuda a escolher o nó, não o scheduler.
+  With a toleration for the second scheduler:
+    en: Tolerations are for the taints of nodes.
+    pt: As tolerations são para os taints dos nós.
+  With an annotation on its namespace:
+    en: The choice is made in each Pod, not in the namespace.
+    pt: A escolha faz-se em cada Pod, não no namespace.
 source: https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []
