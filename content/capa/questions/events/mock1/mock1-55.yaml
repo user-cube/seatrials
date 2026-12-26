@@ -1,0 +1,12 @@
+topic: events-fundamentals
+question: In which order does an event go through Argo Events?
+correct: EventSource, EventBus, Sensor, Trigger
+wrong:
+  - Sensor, EventSource, Trigger, EventBus
+  - EventBus, Trigger, EventSource, Sensor
+  - Trigger, Sensor, EventBus, EventSource
+explanation:
+  en: The source receives it, the bus transports it, the sensor decides, and the trigger does the work.
+  pt: O source recebe-o, o bus transporta-o, o sensor decide, e o trigger faz o trabalho.
+source: https://argoproj.github.io/argo-events/concepts/architecture/
+reviewedBy: []

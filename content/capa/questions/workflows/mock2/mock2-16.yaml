@@ -1,0 +1,12 @@
+topic: artifacts
+question: Which of these can be an artifact repository?
+correct: A bucket in Google Cloud Storage
+wrong:
+  - A Service of the type LoadBalancer
+  - A ConfigMap in the namespace argo
+  - A queue in the NATS JetStream server
+explanation:
+  en: S3 and compatible systems, such as MinIO, GCS, Azure Blob and others are supported.
+  pt: S3 e sistemas compatíveis, como o MinIO, GCS, Azure Blob e outros são suportados.
+source: https://argo-workflows.readthedocs.io/en/stable/configure-artifact-repository/
+reviewedBy: []

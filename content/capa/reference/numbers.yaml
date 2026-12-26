@@ -1,0 +1,48 @@
+sources:
+  - - "Argo Workflows: Architecture"
+    - https://argo-workflows.readthedocs.io/en/stable/architecture/
+  - - "Argo Workflows: Cron workflows"
+    - https://argo-workflows.readthedocs.io/en/stable/cron-workflows/
+  - - "Argo CD: Phases and waves"
+    - https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/
+  - - "Argo Rollouts: Specification"
+    - https://argo-rollouts.readthedocs.io/en/stable/features/specification/
+  - - "Argo Events: JetStream"
+    - https://argoproj.github.io/argo-events/eventbus/jetstream/
+items:
+  - value: 36%
+    text:
+      en: of the exam is Argo Workflows, and 34% is Argo CD
+      pt: do exame é Argo Workflows, e 34% é Argo CD
+  - value: "3"
+    text:
+      en: "containers in the Pod of a step: init, main and wait"
+      pt: "containers no Pod de um passo: init, main e wait"
+  - value: 3 / 1
+    text:
+      en: successful and failed Workflows that a CronWorkflow keeps
+      pt: Workflows com sucesso e com falha que um CronWorkflow guarda
+  - value: wave 0
+    text:
+      en: the default sync wave. Lower numbers go first
+      pt: a sync wave por omissão. Os números mais baixos vão primeiro
+  - value: 3 min
+    text:
+      en: the longest wait of Argo CD for a new commit, by default
+      pt: a maior espera do Argo CD por um commit novo, por omissão
+  - value: 30 s
+    text:
+      en: the old Pods stay after a blue-green promotion
+      pt: ficam os Pods antigos depois de uma promoção blue-green
+  - value: 0 failures
+    text:
+      en: "allowed by failureLimit by default: one failure stops the analysis"
+      pt: "permitidas pelo failureLimit por omissão: uma falha para a análise"
+  - value: 3 Pods
+    text:
+      en: replicas of a JetStream EventBus by default
+      pt: réplicas de um EventBus JetStream por omissão
+  - value: "2746"
+    text:
+      en: the port of the Argo Server
+      pt: a porta do Argo Server

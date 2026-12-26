@@ -1,0 +1,12 @@
+topic: events-fundamentals
+question: Does Argo Events need Argo Workflows?
+correct: No, it can also create other objects or call a web address
+wrong:
+  - No, but it can then only write a message in its own logs
+  - Yes, because every trigger has to be a Workflow object
+  - Yes, because the EventBus runs inside a Workflow step
+explanation:
+  en: A Workflow is the most frequent trigger. Others are Kubernetes objects, HTTP, Kafka, Slack and AWS Lambda.
+  pt: Um Workflow é o trigger mais frequente. Outros são objetos do Kubernetes, HTTP, Kafka, Slack e AWS Lambda.
+source: https://argoproj.github.io/argo-events/concepts/trigger/
+reviewedBy: []

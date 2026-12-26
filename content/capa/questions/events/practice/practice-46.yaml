@@ -1,0 +1,12 @@
+topic: event-components
+question: An EventSource of the type webhook runs in the cluster. What do outside systems need to reach it?
+correct: A way in, such as an Ingress for its Service
+wrong:
+  - A copy of the Sensor in their own cluster
+  - A login in the web page of Argo Workflows
+  - A connection to the port of the EventBus
+explanation:
+  en: The Service is only for the inside of the cluster. In a test, use kubectl port-forward.
+  pt: O Service é só para dentro do cluster. Num teste, usa kubectl port-forward.
+source: https://argoproj.github.io/argo-events/eventsources/services/
+reviewedBy: []

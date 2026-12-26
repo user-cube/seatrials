@@ -8,7 +8,7 @@ Free, open source practice for the six Kubernetes certifications of the CNCF, th
 
 **[Open the site: seatrials.ruicoelho.dev](https://seatrials.ruicoelho.dev)**
 
-<a href="https://seatrials.ruicoelho.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png"><img src="docs/images/home-light.png" alt="The first page of the site, with a card for each exam: KCNA, KCSA, CKA, CKAD, CKS, CKNE, ICA, PCA, CCA and CGOA"></picture></a>
+<a href="https://seatrials.ruicoelho.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png"><img src="docs/images/home-light.png" alt="The first page of the site, with a card for each exam: KCNA, KCSA, CKA, CKAD, CKS, CKNE, ICA, PCA, CCA, CGOA and CAPA"></picture></a>
 
 ## Exams
 
@@ -24,6 +24,7 @@ Free, open source practice for the six Kubernetes certifications of the CNCF, th
 | <a href="https://seatrials.ruicoelho.dev/pca"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-pca-dark.png"><img src="docs/images/exam-pca-light.png" width="400" alt="The PCA page, with a cargo ship that fills up as you practise"></picture></a> | **[PCA](https://seatrials.ruicoelho.dev/pca)**<br>Prometheus Certified Associate<br><br>**Alpha** | 172 questions<br>2 mock exams<br>Notes and quick reference |
 | <a href="https://seatrials.ruicoelho.dev/cca"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-cca-dark.png"><img src="docs/images/exam-cca-light.png" width="400" alt="The CCA page, with a cargo ship that fills up as you practise"></picture></a> | **[CCA](https://seatrials.ruicoelho.dev/cca)**<br>Cilium Certified Associate<br><br>**Alpha** | 167 questions<br>2 mock exams<br>Notes and quick reference |
 | <a href="https://seatrials.ruicoelho.dev/cgoa"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-cgoa-dark.png"><img src="docs/images/exam-cgoa-light.png" width="400" alt="The CGOA page, with a cargo ship that fills up as you practise"></picture></a> | **[CGOA](https://seatrials.ruicoelho.dev/cgoa)**<br>Certified GitOps Associate<br><br>**Alpha** | 168 questions<br>2 mock exams<br>Notes and quick reference |
+| <a href="https://seatrials.ruicoelho.dev/capa"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-capa-dark.png"><img src="docs/images/exam-capa-light.png" width="400" alt="The CAPA page, with a cargo ship that fills up as you practise"></picture></a> | **[CAPA](https://seatrials.ruicoelho.dev/capa)**<br>Certified Argo Project Associate<br><br>**Alpha** | 168 questions<br>2 mock exams<br>Notes and quick reference |
 
 Each exam follows the domains and weights of its official curriculum, with links to the official pages of each topic and the rules of the exam.
 

@@ -1,0 +1,33 @@
+summary:
+  en: Divide the work, process the parts in parallel, and join the results.
+  pt: Divide o trabalho, processa as partes em paralelo, e junta os resultados.
+concepts:
+  - term:
+      en: withItems
+      pt: withItems
+    text:
+      en: A list that you know when you write the YAML.
+      pt: Uma lista que conheces quando escreves o YAML.
+  - term:
+      en: withParam
+      pt: withParam
+    text:
+      en: A JSON list that an earlier step created.
+      pt: Uma lista JSON que um passo anterior criou.
+  - term:
+      en: withSequence
+      pt: withSequence
+    text:
+      en: The numbers of a range.
+      pt: Os números de um intervalo.
+  - term:
+      en: Memoization
+      pt: Memoization
+    text:
+      en: Uses the saved result again, if the key is the same.
+      pt: Volta a usar o resultado guardado, se a chave for igual.
+exam:
+  - en: parallelism limits the Pods of one Workflow. A semaphore limits several Workflows.
+    pt: O parallelism limita os Pods de um Workflow. Um semáforo limita vários Workflows.
+  - en: A mutex lets only one in.
+    pt: Um mutex só deixa entrar um.

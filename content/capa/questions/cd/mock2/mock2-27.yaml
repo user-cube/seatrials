@@ -1,0 +1,12 @@
+topic: applications
+question: In which namespace do you create an Application by default?
+correct: In the one where Argo CD is installed
+wrong:
+  - In the one where the application will run
+  - In kube-system, with the control plane
+  - In default, with the other objects
+explanation:
+  en: The destination has the namespace of the resources. Other namespaces are possible, but an administrator must allow them.
+  pt: O destination tem o namespace dos recursos. Outros namespaces são possíveis, mas um administrador tem de os permitir.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/
+reviewedBy: []

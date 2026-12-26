@@ -1,0 +1,12 @@
+topic: workflow-spec
+question: "In a steps template, what does this list do: - - name: a, - - name: b, - name: c?"
+correct: It runs a first, and then b and c in parallel
+wrong:
+  - It runs a and b in parallel, and then runs c
+  - It runs a, b and c in parallel, at the same time
+  - It runs a, then b, and then c, one after another
+explanation:
+  en: It is a list of lists. The outer list is sequential, and the items of an inner list are parallel. Only - - starts a new group.
+  pt: É uma lista de listas. A lista exterior é sequencial, e os itens de uma lista interior são paralelos. Só - - começa um grupo novo.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/steps/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: dag-workflows
+question: A DAG has the tasks A and B, with no dependencies, and C, which depends on A. A takes 1 minute and B takes 10. When does C start?
+correct: After about 1 minute
+wrong:
+  - After about 10 minutes
+  - After about 11 minutes
+  - At the same time as A and B
+explanation:
+  en: C waits only for A. With steps, C would have to wait for the whole first group.
+  pt: O C espera só pelo A. Com steps, o C teria de esperar por todo o primeiro grupo.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/dag/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: event-components
+question: How does the name of a file, which is in the event, become a parameter of the Workflow?
+correct: With parameters of the trigger, which have src and dest
+wrong:
+  - With annotations of the EventBus, which have the name
+  - With an artifact, which has the whole event in a bucket
+  - With a second Sensor, which writes the name in a file
+explanation:
+  en: src has the dependency and a dataKey, and dest is the path in the Workflow, such as spec.arguments.parameters.0.value.
+  pt: O src tem a dependência e um dataKey, e o dest é o caminho no Workflow, como spec.arguments.parameters.0.value.
+source: https://argoproj.github.io/argo-events/tutorials/02-parameterization/
+reviewedBy: []

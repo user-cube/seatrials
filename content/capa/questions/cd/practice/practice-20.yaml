@@ -1,0 +1,12 @@
+topic: argo-cd-fundamentals
+question: Which component compares the states, and starts the hooks of a sync?
+correct: Application controller
+wrong:
+  - API server
+  - Repository server
+  - Notifications controller
+explanation:
+  en: It watches the Applications and the live objects, and applies the changes.
+  pt: Observa as Applications e os objetos reais, e aplica as mudanças.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+reviewedBy: []

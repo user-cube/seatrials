@@ -1,0 +1,12 @@
+topic: analysis
+question: "What does successCondition: result[0] >= 0.95 with interval: 5m mean?"
+correct: Measure every 5 minutes, and the value must be 0.95 or more
+wrong:
+  - Measure for 5 minutes, and stop when the value is under 0.95
+  - Measure after 5 minutes, and the value must be exactly 0.95
+  - Measure 5 times, and at least 95 of the values must be right
+explanation:
+  en: result is the answer of the provider. A Prometheus query gives a list, so [0] is the first value.
+  pt: O result é a resposta do provider. Uma query do Prometheus dá uma lista, por isso [0] é o primeiro valor.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
+reviewedBy: []

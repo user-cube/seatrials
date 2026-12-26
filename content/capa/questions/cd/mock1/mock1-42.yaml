@@ -1,0 +1,12 @@
+topic: reconciliation-patterns
+question: Somebody changes a Deployment with kubectl. Argo CD must correct it without a person. What do you need?
+correct: "Automated sync with selfHeal: true"
+wrong:
+  - "Automated sync with prune: true"
+  - A manual sync with a webhook
+  - A sync wave with a negative number
+explanation:
+  en: Automated sync alone reacts to a new commit, and not to a change in the cluster.
+  pt: O automated sync sozinho reage a um commit novo, e não a uma mudança no cluster.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+reviewedBy: []

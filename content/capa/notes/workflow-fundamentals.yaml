@@ -1,0 +1,35 @@
+summary:
+  en: A Workflow is an object that says what to run, and also keeps the state of the run.
+  pt: Um Workflow é um objeto que diz o que correr, e também guarda o estado da execução.
+concepts:
+  - term:
+      en: Workflow Controller
+      pt: Workflow Controller
+    text:
+      en: Reads the Workflows and creates the Pods. It can work alone.
+      pt: Lê os Workflows e cria os Pods. Pode trabalhar sozinho.
+  - term:
+      en: Argo Server
+      pt: Argo Server
+    text:
+      en: The API and the web page. Optional.
+      pt: A API e a página web. Opcional.
+  - term:
+      en: Pod of a step
+      pt: Pod de um passo
+    text:
+      en: init brings the inputs, main does the work, wait saves the outputs.
+      pt: init traz os inputs, main faz o trabalho, wait guarda os outputs.
+  - term:
+      en: Workflow Archive
+      pt: Workflow Archive
+    text:
+      en: Keeps finished Workflows in PostgreSQL or MySQL.
+      pt: Guarda os Workflows terminados em PostgreSQL ou MySQL.
+exam:
+  - en: Each run is a new object, so use generateName and argo submit or kubectl create.
+    pt: Cada execução é um objeto novo, por isso usa generateName e argo submit ou kubectl create.
+  - en: ttlStrategy deletes the Workflow. podGC deletes only its Pods.
+    pt: O ttlStrategy apaga o Workflow. O podGC apaga só os Pods.
+  - en: The service account needs create and patch on workflowtaskresults.
+    pt: A service account precisa de create e patch em workflowtaskresults.

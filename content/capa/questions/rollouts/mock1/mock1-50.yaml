@@ -1,0 +1,12 @@
+topic: rollout-strategies
+question: In blue-green, you want to test the new version before the users see it, and decide by hand. What do you set?
+correct: "A previewService, and autoPromotionEnabled: false"
+wrong:
+  - A canaryService, and a step of pause for one hour
+  - A second activeService, and a weight of 50 percent
+  - "A stableService, and autoPromotionSeconds: 30"
+explanation:
+  en: The preview Service points to the new Pods. By default, the promotion happens as soon as they are ready.
+  pt: O Service de preview aponta para os Pods novos. Por omissão, a promoção acontece logo que estejam prontos.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/
+reviewedBy: []

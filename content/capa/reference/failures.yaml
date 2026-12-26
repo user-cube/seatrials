@@ -1,0 +1,60 @@
+sources:
+  - - "Argo Workflows: RBAC"
+    - https://argo-workflows.readthedocs.io/en/stable/workflow-rbac/
+  - - "Argo CD: Diff customization"
+    - https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/
+  - - "Argo Rollouts: FAQ"
+    - https://argo-rollouts.readthedocs.io/en/stable/FAQ/
+  - - "Argo Events: FAQ"
+    - https://argoproj.github.io/argo-events/FAQ/
+items:
+  - sign: "Workflow: error with workflowtaskresults"
+    run: kubectl describe workflow <name>
+    text:
+      en: The service account of the Workflow needs create and patch on workflowtaskresults.
+      pt: A service account do Workflow precisa de create e patch em workflowtaskresults.
+  - sign: "Workflow: a step stays Pending"
+    run: kubectl get pods
+    text:
+      en: The cluster has no space, or a mutex, a semaphore or parallelism makes it wait.
+      pt: O cluster não tem espaço, ou um mutex, um semáforo ou o parallelism fazem-no esperar.
+  - sign: "Workflow: an artifact cannot be saved"
+    run: argo get <name>
+    text:
+      en: No artifact repository is configured, or its credentials are wrong.
+      pt: Não há repositório de artefactos configurado, ou as credenciais estão erradas.
+  - sign: "kubectl apply: resource name may not be empty"
+    run: argo submit <file>
+    text:
+      en: The file has generateName. Use argo submit or kubectl create.
+      pt: O ficheiro tem generateName. Usa argo submit ou kubectl create.
+  - sign: "Argo CD: always OutOfSync"
+    run: argocd app diff <app>
+    text:
+      en: Another controller writes the field, or a chart makes a random value. Use ignoreDifferences or a fixed value.
+      pt: Outro controller escreve o campo, ou um chart gera um valor aleatório. Usa ignoreDifferences ou um valor fixo.
+  - sign: "Argo CD: the sync stops at one wave"
+    run: argocd app get <app>
+    text:
+      en: A resource of this wave is not healthy. The next wave waits for it.
+      pt: Um recurso desta wave não está saudável. A wave seguinte espera por ele.
+  - sign: "Argo CD: deleted in Git, still in the cluster"
+    run: argocd app sync <app> --prune
+    text:
+      en: Prune is off by default.
+      pt: O prune está desligado por omissão.
+  - sign: "Rollout: the update does not continue"
+    run: kubectl argo rollouts get rollout <name>
+    text:
+      en: "It is in pause: {}. Promote it, or abort it."
+      pt: "Está em pause: {}. Faz promote, ou abort."
+  - sign: "Rollout: Degraded after an abort"
+    run: kubectl argo rollouts status <name>
+    text:
+      en: The spec still asks for the bad version. Go back in Git.
+      pt: A spec ainda pede a versão má. Volta atrás em Git.
+  - sign: "Events: the event arrives, nothing starts"
+    run: kubectl logs -l sensor-name=<name>
+    text:
+      en: Compare eventSourceName and eventName, and check the service account of the Sensor.
+      pt: Compara eventSourceName e eventName, e verifica a service account do Sensor.

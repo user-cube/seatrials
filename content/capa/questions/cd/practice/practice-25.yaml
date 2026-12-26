@@ -1,0 +1,12 @@
+topic: synchronization
+question: What do you need before you can do a rollback in Argo CD?
+correct: Automated sync must be off
+wrong:
+  - The application must be Healthy
+  - Prune must be on for all of the resources
+  - The Git server must be off for some time
+explanation:
+  en: With automated sync, the new version would come back at once. The better way is git revert.
+  pt: Com o automated sync, a versão nova voltaria logo. A melhor forma é git revert.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+reviewedBy: []

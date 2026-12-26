@@ -1,0 +1,12 @@
+topic: event-components
+question: "A Sensor has replicas: 3 and uses JetStream. How do they work?"
+correct: One is active, and the others wait
+wrong:
+  - All three run each trigger one time
+  - Each one has a third of the triggers
+  - Two decide, and the third one counts
+explanation:
+  en: If the active Pod stops, another one is elected. With a Kafka EventBus, they can share the work.
+  pt: Se o Pod ativo parar, outro é eleito. Com um EventBus Kafka, podem dividir o trabalho.
+source: https://argoproj.github.io/argo-events/sensors/ha/
+reviewedBy: []

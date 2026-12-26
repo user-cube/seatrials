@@ -1,0 +1,12 @@
+topic: workflow-spec
+question: The tests of a step need a database that runs next to them, in the same Pod. What do you use?
+correct: A sidecar
+wrong:
+  - A suspend template
+  - An exit handler
+  - A withItems loop
+explanation:
+  en: "Argo stops the sidecar when the main container ends. A daemon container is different: it has its own Pod, for several steps."
+  pt: "O Argo para o sidecar quando o main container acaba. Um daemon container é diferente: tem um Pod próprio, para vários passos."
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/sidecars/
+reviewedBy: []

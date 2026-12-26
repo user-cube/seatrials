@@ -1,0 +1,12 @@
+topic: workflow-templates
+question: A Workflow must run everything from the WorkflowTemplate build, with its entrypoint. Which field do you use?
+correct: spec.workflowTemplateRef
+wrong:
+  - templateRef, in a step
+  - spec.templates, with a name
+  - spec.templateDefaults
+explanation:
+  en: templateRef takes only one template from it, for one step or task.
+  pt: O templateRef usa só um template dele, para um passo ou tarefa.
+source: https://argo-workflows.readthedocs.io/en/stable/workflow-templates/
+reviewedBy: []

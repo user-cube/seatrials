@@ -1,0 +1,12 @@
+topic: workflow-spec
+question: A Workflow must wait until a person approves the next step. Which template type do you use?
+correct: suspend
+wrong:
+  - resource
+  - script
+  - http
+explanation:
+  en: Without a duration, it waits until somebody runs argo resume, or uses the web page or the API.
+  pt: Sem uma duração, espera até alguém correr argo resume, ou usar a página web ou a API.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/suspending/
+reviewedBy: []

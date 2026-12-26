@@ -1,0 +1,12 @@
+topic: data-processing
+question: What does withSequence do?
+correct: It repeats a step for each number of a range
+wrong:
+  - It runs the steps one by one, in the order of the file
+  - It puts the results of the steps in order of size
+  - It gives a number to each of the running controllers
+explanation:
+  en: 'For example, count: "5" gives the numbers from 0 to 4.'
+  pt: 'Por exemplo, count: "5" dá os números de 0 a 4.'
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/loops/
+reviewedBy: []

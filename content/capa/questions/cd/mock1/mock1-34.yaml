@@ -1,0 +1,12 @@
+topic: synchronization
+question: Which sync option creates the namespace of the destination?
+correct: CreateNamespace=true
+wrong:
+  - ServerSideApply=true
+  - PruneLast=true
+  - Replace=true
+explanation:
+  en: Without it, the sync fails if the namespace does not exist, and no manifest creates it.
+  pt: Sem ela, o sync falha se o namespace não existir, e nenhum manifesto o criar.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/
+reviewedBy: []

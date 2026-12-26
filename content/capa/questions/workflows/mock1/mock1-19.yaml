@@ -1,0 +1,12 @@
+topic: artifacts
+question: Where does a step find an input artifact?
+correct: In the path that its template gives
+wrong:
+  - In a variable with the name of the artifact
+  - In the logs of the step that created it
+  - In the annotations of its own Pod
+explanation:
+  en: The template of the consumer says name and path. The init container puts the file there before the start.
+  pt: O template de quem consome diz name e path. O init container põe lá o ficheiro antes do início.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/artifacts/
+reviewedBy: []

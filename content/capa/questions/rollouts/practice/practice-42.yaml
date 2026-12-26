@@ -1,0 +1,12 @@
+topic: analysis
+question: In blue-green, which analysis runs before the users get the new version?
+correct: prePromotionAnalysis
+wrong:
+  - postPromotionAnalysis
+  - backgroundAnalysis
+  - scaleDownAnalysis
+explanation:
+  en: If it fails, the traffic never moves. If postPromotionAnalysis fails, the traffic goes back.
+  pt: Se falhar, o tráfego nunca muda. Se a postPromotionAnalysis falhar, o tráfego volta atrás.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/
+reviewedBy: []

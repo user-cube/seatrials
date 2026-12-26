@@ -8,6 +8,9 @@ export const NEWS: NewsEntry[] = [
   { date: '2026-12-26', page: 'exams', text: {
     en: ['The KCNA is ready, the CKA is in review, and the other exams are at an early stage', 'The exams at an early stage are now marked as Alpha. You can use them, but they can contain several mistakes, so check what looks wrong in the official pages. The seatrials tool marks them as experimental.'],
     pt: ['O KCNA está pronto, o CKA está em revisão, e os outros exames estão numa fase inicial', 'Os exames numa fase inicial têm agora a marca Alpha. Já os podes usar, mas podem conter vários erros, por isso confirma nas páginas oficiais o que te parecer errado. A ferramenta seatrials marca-os como experimentais.'] } },
+  { date: '2026-12-26', exam: 'capa', page: 'mocks', text: {
+    en: ['The CAPA opens, with Argo', '168 questions, two mocks, notes on each of the 16 topics, and a quick reference.'],
+    pt: ['O CAPA abre, com o Argo', '168 perguntas, dois mocks, notas sobre cada um dos 16 temas e uma referência rápida.'] } },
   { date: '2026-12-26', exam: 'cgoa', page: 'mocks', text: {
     en: ['The CGOA opens, with GitOps', '168 questions, two mocks, notes on each of the 22 topics, and a quick reference.'],
     pt: ['O CGOA abre, com GitOps', '168 perguntas, dois mocks, notas sobre cada um dos 22 temas e uma referência rápida.'] } },

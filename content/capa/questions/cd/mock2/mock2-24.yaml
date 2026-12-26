@@ -1,0 +1,12 @@
+topic: argo-cd-fundamentals
+question: Which health status has a Deployment that is still replacing its Pods?
+correct: Progressing
+wrong:
+  - Degraded
+  - Suspended
+  - Missing
+explanation:
+  en: It is not healthy yet, but it can still get there. After the progress deadline, it is Degraded.
+  pt: Ainda não está saudável, mas pode lá chegar. Depois do progress deadline, está Degraded.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/health/
+reviewedBy: []

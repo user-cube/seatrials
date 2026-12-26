@@ -1,0 +1,12 @@
+topic: workflow-templates
+question: How do you start a Workflow directly from a WorkflowTemplate, in the terminal?
+correct: argo submit --from workflowtemplate/build
+wrong:
+  - argo template run --name build
+  - argo resume workflowtemplate/build
+  - argo cron start --template build
+explanation:
+  en: You can add -p name=value for the parameters.
+  pt: Podes acrescentar -p name=value para os parâmetros.
+source: https://argo-workflows.readthedocs.io/en/stable/workflow-templates/
+reviewedBy: []

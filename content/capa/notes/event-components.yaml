@@ -1,0 +1,35 @@
+summary:
+  en: "The Sensor is the brain: it has the dependencies, the filters and the triggers."
+  pt: "O Sensor é o cérebro: tem as dependências, os filtros e os triggers."
+concepts:
+  - term:
+      en: EventSource
+      pt: EventSource
+    text:
+      en: webhook, github, calendar, s3, kafka and more than 20 in total.
+      pt: webhook, github, calendar, s3, kafka e mais de 20 no total.
+  - term:
+      en: EventBus
+      pt: EventBus
+    text:
+      en: JetStream or Kafka. NATS Streaming is deprecated.
+      pt: JetStream ou Kafka. O NATS Streaming está obsoleto.
+  - term:
+      en: Dependency
+      pt: Dependência
+    text:
+      en: eventSourceName is the object, and eventName is the key inside it.
+      pt: eventSourceName é o objeto, e eventName é a chave dentro dele.
+  - term:
+      en: Trigger
+      pt: Trigger
+    text:
+      en: argoWorkflow, k8s, http, slack…
+      pt: argoWorkflow, k8s, http, slack…
+exam:
+  - en: 'conditions joins dependencies: "a && b".'
+    pt: 'O conditions junta dependências: "a && b".'
+  - en: parameters copies data from the event (src) to the object (dest).
+    pt: O parameters copia dados do evento (src) para o objeto (dest).
+  - en: "Events arrive but nothing is created: check the service account of the Sensor."
+    pt: "Os eventos chegam mas nada é criado: verifica a service account do Sensor."

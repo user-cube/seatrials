@@ -1,0 +1,33 @@
+summary:
+  en: Many applications from one place, and only one owner for each field.
+  pt: Muitas aplicações a partir de um só sítio, e um só dono para cada campo.
+concepts:
+  - term:
+      en: App of apps
+      pt: App of apps
+    text:
+      en: An Application that has other Applications as manifests.
+      pt: Uma Application que tem outras Applications como manifestos.
+  - term:
+      en: ApplicationSet
+      pt: ApplicationSet
+    text:
+      en: "A template and a generator: list, cluster, git, matrix, merge, pull request."
+      pt: "Um template e um gerador: list, cluster, git, matrix, merge, pull request."
+  - term:
+      en: ignoreDifferences
+      pt: ignoreDifferences
+    text:
+      en: Do not compare a field that another controller writes.
+      pt: Não comparar um campo que outro controller escreve.
+  - term:
+      en: selfHeal, prune
+      pt: selfHeal, prune
+    text:
+      en: Correct manual changes, and delete what is not in Git.
+      pt: Corrigir mudanças manuais, e apagar o que não está em Git.
+exam:
+  - en: App of apps is only for administrators.
+    pt: O app of apps é só para administradores.
+  - en: With an autoscaler, leave replicas out of Git.
+    pt: Com um autoscaler, deixa o replicas fora do Git.

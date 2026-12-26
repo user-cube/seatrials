@@ -1,0 +1,12 @@
+topic: dag-workflows
+question: Can the tasks of one DAG call another DAG?
+correct: Yes, because a DAG is also a template with a name
+wrong:
+  - Yes, but only if the two are in different clusters
+  - No, because each Workflow can have only one DAG
+  - No, because a task can only call a container
+explanation:
+  en: You can put DAGs and steps inside each other, to divide a big Workflow into parts.
+  pt: Podes pôr DAGs e steps uns dentro dos outros, para dividir um Workflow grande em partes.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/dag/
+reviewedBy: []

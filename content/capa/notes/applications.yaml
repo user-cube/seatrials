@@ -1,0 +1,29 @@
+summary:
+  en: An Application joins a source in Git with a destination in a cluster.
+  pt: Uma Application junta um source em Git com um destination num cluster.
+concepts:
+  - term:
+      en: source
+      pt: source
+    text:
+      en: repoURL, path and targetRevision. With a Helm repository, chart.
+      pt: repoURL, path e targetRevision. Com um repositório Helm, chart.
+  - term:
+      en: destination
+      pt: destination
+    text:
+      en: The cluster and the namespace.
+      pt: O cluster e o namespace.
+  - term:
+      en: AppProject
+      pt: AppProject
+    text:
+      en: Limits the sources, the destinations and the kinds.
+      pt: Limita os sources, os destinations e os kinds.
+exam:
+  - en: The Application itself is in the namespace of Argo CD.
+    pt: A própria Application fica no namespace do Argo CD.
+  - en: Without the finalizer, kubectl delete leaves the resources in the cluster.
+    pt: Sem o finalizer, o kubectl delete deixa os recursos no cluster.
+  - en: The project default allows everything. Limit it for teams.
+    pt: O projeto default permite tudo. Limita-o para equipas.

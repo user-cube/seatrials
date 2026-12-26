@@ -1,0 +1,12 @@
+topic: rollout-strategies
+question: With traffic routing in a canary, which two Services does the Rollout use?
+correct: canaryService and stableService
+wrong:
+  - activeService and previewService
+  - frontService and backService
+  - blueService and greenService
+explanation:
+  en: The controller makes each one point to the Pods of its version. The router divides the traffic between them.
+  pt: O controller faz cada um apontar para os Pods da sua versão. O router divide o tráfego entre eles.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/traffic-management/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: rollouts-fundamentals
+question: Which Kubernetes object does a Rollout replace?
+correct: Deployment
+wrong:
+  - Service
+  - DaemonSet
+  - CronJob
+explanation:
+  en: "The specification is almost the same, with more strategies: blueGreen and canary."
+  pt: "A especificação é quase igual, com mais estratégias: blueGreen e canary."
+source: https://argo-rollouts.readthedocs.io/en/stable/concepts/
+reviewedBy: []

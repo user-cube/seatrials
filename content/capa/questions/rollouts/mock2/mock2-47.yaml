@@ -1,0 +1,12 @@
+topic: rollout-strategies
+question: What do you need to send exactly 5% of the requests to a canary with 4 Pods in total?
+correct: A traffic manager, such as an ingress controller or a mesh
+wrong:
+  - A metric provider, such as Prometheus or another database
+  - A second Rollout, with the same labels as the first one
+  - A preview Service, with the same port as the active one
+explanation:
+  en: With only Pods, the smallest part of 4 is 25%. The field is trafficRouting.
+  pt: Só com Pods, a menor parte de 4 é 25%. O campo é trafficRouting.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/traffic-management/
+reviewedBy: []

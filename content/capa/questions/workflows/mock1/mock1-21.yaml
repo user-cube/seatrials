@@ -1,0 +1,12 @@
+topic: data-processing
+question: A step prints a JSON list of files, and the next step must run once for each. What do you use?
+correct: withParam, with the result of the first step
+wrong:
+  - withItems, with the name of the first step
+  - withSequence, with the logs of the first step
+  - withArtifact, with the path of the first step
+explanation:
+  en: withItems is known when you write the YAML. withParam reads a list that is created during the run.
+  pt: O withItems é conhecido quando escreves o YAML. O withParam lê uma lista criada durante a execução.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/loops/
+reviewedBy: []

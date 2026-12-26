@@ -1,0 +1,12 @@
+topic: rollout-strategies
+question: "A Rollout has 10 replicas and no traffic manager. The first step is setWeight: 20. What does the controller do?"
+correct: It runs 2 new Pods, and 8 old ones
+wrong:
+  - It runs 20 new Pods, and 10 old ones
+  - It sends 20% of the requests to one new Pod
+  - It fails, because a traffic manager is required
+explanation:
+  en: Without a traffic manager, the weight is only an approximation with the number of Pods.
+  pt: Sem um gestor de tráfego, o peso é só uma aproximação com o número de Pods.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/canary/
+reviewedBy: []

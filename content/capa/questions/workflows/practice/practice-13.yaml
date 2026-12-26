@@ -1,0 +1,12 @@
+topic: artifacts
+question: How does a step in a steps template receive the artifact report of the step build?
+correct: 'from: "{{steps.build.outputs.artifacts.report}}"'
+wrong:
+  - 'from: "{{build.steps.artifacts.inputs.report}}"'
+  - 'path: "{{workflow.build.artifacts.report}}"'
+  - 'value: "{{steps.build.outputs.parameters.report}}"'
+explanation:
+  en: It is in arguments.artifacts of the step. In a DAG, the first word is tasks.
+  pt: Está em arguments.artifacts do passo. Num DAG, a primeira palavra é tasks.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/artifacts/
+reviewedBy: []

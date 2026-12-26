@@ -1,0 +1,12 @@
+topic: workflow-fundamentals
+question: What does each step of the type container create in the cluster?
+correct: One Pod
+wrong:
+  - One Deployment
+  - One Job
+  - One namespace
+explanation:
+  en: The Pod has the main container, and also init and wait. So steps do not share a disk by default.
+  pt: O Pod tem o container main, e também init e wait. Por isso, os passos não partilham um disco por omissão.
+source: https://argo-workflows.readthedocs.io/en/stable/architecture/
+reviewedBy: []

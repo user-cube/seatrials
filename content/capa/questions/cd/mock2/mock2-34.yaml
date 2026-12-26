@@ -1,0 +1,12 @@
+topic: synchronization
+question: When does Argo CD start the next sync wave?
+correct: When the resources of the wave are applied and healthy
+wrong:
+  - When three minutes have passed since the last wave
+  - When a person presses Sync again in the web page
+  - When the manifests of all the waves were created
+explanation:
+  en: So a Pod that never becomes ready can stop the sync there. Argo CD first runs the phases, and in each phase the waves.
+  pt: Por isso, um Pod que nunca fica pronto pode parar aí o sync. O Argo CD corre primeiro as fases, e em cada fase as waves.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/
+reviewedBy: []

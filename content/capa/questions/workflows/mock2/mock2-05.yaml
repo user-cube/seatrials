@@ -1,0 +1,12 @@
+topic: workflow-spec
+question: Which template type creates or patches a Kubernetes object, without a container of yours?
+correct: resource
+wrong:
+  - script
+  - suspend
+  - dag
+explanation:
+  en: It has an action and a manifest. successCondition can wait, for example until a Job is finished.
+  pt: Tem uma action e um manifest. A successCondition pode esperar, por exemplo até um Job acabar.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/kubernetes-resources/
+reviewedBy: []

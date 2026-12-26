@@ -1,0 +1,12 @@
+topic: synchronization
+question: A hook Job with a fixed name must be created again at each sync. Which policy does this, and is also the default?
+correct: BeforeHookCreation
+wrong:
+  - HookSucceeded
+  - HookFailed
+  - AfterNextSync
+explanation:
+  en: The old Job is deleted just before the new one, so you can still read the logs of the last run.
+  pt: O Job antigo é apagado mesmo antes do novo, por isso ainda podes ler os logs da última execução.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/
+reviewedBy: []

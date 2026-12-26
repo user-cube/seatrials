@@ -1,0 +1,33 @@
+summary:
+  en: An artifact is a file or a folder that goes from one step to another, through a repository.
+  pt: Um artefacto é um ficheiro ou pasta que vai de um passo para outro, através de um repositório.
+concepts:
+  - term:
+      en: Parameter
+      pt: Parâmetro
+    text:
+      en: A short text. Needs no repository.
+      pt: Um texto curto. Não precisa de repositório.
+  - term:
+      en: Artifact
+      pt: Artefacto
+    text:
+      en: A file with a name and a path.
+      pt: Um ficheiro com name e path.
+  - term:
+      en: Artifact repository
+      pt: Repositório de artefactos
+    text:
+      en: S3, MinIO, GCS, Azure Blob and others.
+      pt: S3, MinIO, GCS, Azure Blob e outros.
+  - term:
+      en: artifactGC
+      pt: artifactGC
+    text:
+      en: Deletes the files from the repository.
+      pt: Apaga os ficheiros do repositório.
+exam:
+  - en: "By default, the file is saved as tar with gzip. archive: none: {} keeps it as it is."
+    pt: "Por omissão, o ficheiro é guardado como tar com gzip. archive: none: {} deixa-o como está."
+  - en: An input can also come from git, http or s3, without an earlier step.
+    pt: Um input também pode vir de git, http ou s3, sem um passo anterior.

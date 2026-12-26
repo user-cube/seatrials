@@ -1,0 +1,12 @@
+topic: workflow-spec
+question: A message must be sent at the end of a Workflow, also when it fails. Which field do you use?
+correct: onExit
+wrong:
+  - entrypoint
+  - retryStrategy
+  - when
+explanation:
+  en: The exit handler always runs. Inside it, {{workflow.status}} says Succeeded, Failed or Error.
+  pt: O exit handler corre sempre. Dentro dele, {{workflow.status}} diz Succeeded, Failed ou Error.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/exit-handlers/
+reviewedBy: []

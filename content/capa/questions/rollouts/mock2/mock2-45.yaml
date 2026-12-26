@@ -1,0 +1,12 @@
+topic: rollouts-fundamentals
+question: You move an application from a Deployment to a Rollout, and do not want to copy the Pod template. What do you use?
+correct: workloadRef
+wrong:
+  - templateRef
+  - activeService
+  - ownerReferences
+explanation:
+  en: The Rollout reads the template from the Deployment. Then scale the Deployment to 0, or let scaleDown do it.
+  pt: O Rollout lê o template do Deployment. Depois põe o Deployment a 0, ou deixa o scaleDown fazê-lo.
+source: https://argo-rollouts.readthedocs.io/en/stable/migrating/
+reviewedBy: []

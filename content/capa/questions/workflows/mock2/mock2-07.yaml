@@ -1,0 +1,12 @@
+topic: workflow-spec
+question: How do you give a parameter of the Workflow to a template?
+correct: "{{workflow.parameters.name}}"
+wrong:
+  - $(params.workflow.name)
+  - ${workflow.arguments.name}
+  - "{{ .Values.workflow.name }}"
+explanation:
+  en: The value is in spec.arguments.parameters. You can change it with argo submit -p name=value.
+  pt: O valor está em spec.arguments.parameters. Podes mudá-lo com argo submit -p name=value.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/parameters/
+reviewedBy: []

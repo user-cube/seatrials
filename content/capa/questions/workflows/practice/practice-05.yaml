@@ -1,0 +1,12 @@
+topic: workflow-spec
+question: "What does activeDeadlineSeconds: 600 in the spec of a Workflow do?"
+correct: It ends the Workflow, if it runs for more than 10 minutes
+wrong:
+  - It deletes the Workflow, when it is older than 10 minutes
+  - It starts the Workflow again, after a pause of 10 minutes
+  - It keeps the Workflow alive, for at least 10 more minutes
+explanation:
+  en: A template can have it too, and then it is only for this step.
+  pt: Um template também o pode ter, e então é só para esse passo.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/timeouts/
+reviewedBy: []

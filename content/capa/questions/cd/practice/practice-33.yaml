@@ -1,0 +1,12 @@
+topic: reconciliation-patterns
+question: You edit an Application that an ApplicationSet created, and the change disappears. Why?
+correct: The ApplicationSet controller writes its template again
+wrong:
+  - The Git server refuses the changes of an Application
+  - The Application was deleted by the repository server
+  - The change needs a sync wave with a negative number
+explanation:
+  en: It reconciles its own objects. Change the template, or use ignoreApplicationDifferences.
+  pt: Ele reconcilia os seus próprios objetos. Muda o template, ou usa ignoreApplicationDifferences.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Controlling-Resource-Modification/
+reviewedBy: []

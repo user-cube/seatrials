@@ -1,0 +1,12 @@
+topic: argo-cd-fundamentals
+question: What is the difference between Refresh and Sync?
+correct: Refresh compares with Git, and Sync changes the cluster
+wrong:
+  - Refresh changes the cluster, and Sync compares with Git
+  - Refresh restarts the Pods, and Sync restarts the nodes
+  - Refresh writes to Git, and Sync reads from the cluster
+explanation:
+  en: A refresh shows the new status, but does not apply anything. A hard refresh also ignores the cache of the manifests.
+  pt: Um refresh mostra o novo estado, mas não aplica nada. Um hard refresh também ignora a cache dos manifestos.
+source: https://argo-cd.readthedocs.io/en/stable/core_concepts/
+reviewedBy: []

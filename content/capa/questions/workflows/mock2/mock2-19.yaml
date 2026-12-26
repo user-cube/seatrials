@@ -1,0 +1,12 @@
+topic: artifacts
+question: A step gives a short number to the next step. What is the best choice?
+correct: An output parameter, read from a file or the output
+wrong:
+  - An output artifact, compressed in the bucket
+  - A shared volume, mounted by the two steps
+  - A new ConfigMap, created by the first step
+explanation:
+  en: With valueFrom.path, the content of a small file becomes the parameter. Artifacts are for files.
+  pt: Com valueFrom.path, o conteúdo de um ficheiro pequeno passa a ser o parâmetro. Os artefactos são para ficheiros.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/output-parameters/
+reviewedBy: []

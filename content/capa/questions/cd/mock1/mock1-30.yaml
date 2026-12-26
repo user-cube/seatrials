@@ -1,0 +1,12 @@
+topic: applications
+question: Which value of targetRevision never changes its content?
+correct: The SHA of a commit
+wrong:
+  - The name of a branch
+  - The word HEAD
+  - The range 1.2.* of a chart
+explanation:
+  en: The others follow something that can move. For production, pin a commit, or a fixed version of a chart.
+  pt: Os outros seguem algo que se pode mover. Para produção, fixa um commit, ou uma versão certa de um chart.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/tracking_strategies/
+reviewedBy: []

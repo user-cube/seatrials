@@ -1,0 +1,12 @@
+topic: argo-cd-fundamentals
+question: An Application is OutOfSync. What does it mean?
+correct: The live state is different from the target state
+wrong:
+  - The Git server does not answer to Argo CD any more
+  - The Pods of the application do not pass their probes
+  - The clocks of the cluster and of Git are different
+explanation:
+  en: It says nothing about the health. An application can be OutOfSync and work well.
+  pt: Não diz nada sobre a saúde. Uma aplicação pode estar OutOfSync e funcionar bem.
+source: https://argo-cd.readthedocs.io/en/stable/core_concepts/
+reviewedBy: []

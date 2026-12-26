@@ -1,0 +1,12 @@
+topic: rollout-strategies
+question: "In a canary, what does the step pause: {} do?"
+correct: It waits until somebody promotes the Rollout
+wrong:
+  - It waits for one hour, and then it continues
+  - It stops the Pods of the stable version
+  - It cancels the update, and goes back
+explanation:
+  en: Continue with kubectl argo rollouts promote. With a duration, it continues alone.
+  pt: Continua com kubectl argo rollouts promote. Com uma duration, continua sozinho.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/canary/
+reviewedBy: []

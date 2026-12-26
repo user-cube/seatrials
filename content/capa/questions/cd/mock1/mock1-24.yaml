@@ -1,0 +1,12 @@
+topic: argo-cd-fundamentals
+question: What do the web page and the command line of Argo CD talk to?
+correct: The API server
+wrong:
+  - The repository server
+  - The Git server
+  - The application controller
+explanation:
+  en: It also manages the logins and the permissions. The reconciliation continues without it.
+  pt: Também gere os logins e as permissões. A reconciliação continua sem ele.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+reviewedBy: []

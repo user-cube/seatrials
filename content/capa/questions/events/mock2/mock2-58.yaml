@@ -1,0 +1,12 @@
+topic: event-components
+question: Only events with the field action equal to opened should start the trigger. What do you use?
+correct: A data filter, in the dependency of the Sensor
+wrong:
+  - A data filter, in the settings of the EventBus
+  - A condition, in the metadata of the EventSource
+  - A retry strategy, in the template of the trigger
+explanation:
+  en: It has a path, a type and a value. There are also expr, context, time and script filters.
+  pt: Tem path, type e value. Há também filtros expr, context, time e script.
+source: https://argoproj.github.io/argo-events/sensors/filters/intro/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: artifacts
+question: What must exist, before one step can pass an artifact to another step?
+correct: An artifact repository, such as an S3 bucket
+wrong:
+  - A shared volume, which all of the nodes can mount
+  - A service mesh, which connects the Pods of the steps
+  - A second controller, which copies the files by itself
+explanation:
+  en: The first Pod uploads the file, and the second Pod downloads it. The Pods never need to run together.
+  pt: O primeiro Pod faz upload do ficheiro, e o segundo Pod faz download. Os Pods nunca precisam de correr juntos.
+source: https://argo-workflows.readthedocs.io/en/stable/configure-artifact-repository/
+reviewedBy: []

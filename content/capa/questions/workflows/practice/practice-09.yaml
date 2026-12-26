@@ -1,0 +1,12 @@
+topic: workflow-templates
+question: In which time zone does a CronWorkflow run, if you do not say it?
+correct: In the one of the controller
+wrong:
+  - In the one of the browser
+  - In the one of the author
+  - Always in the one of New York
+explanation:
+  en: Set timezone, such as Europe/Lisbon. It also follows the change to summer time.
+  pt: Define timezone, como Europe/Lisbon. Também segue a mudança para a hora de verão.
+source: https://argo-workflows.readthedocs.io/en/stable/cron-workflows/
+reviewedBy: []

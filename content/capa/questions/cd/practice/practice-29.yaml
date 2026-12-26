@@ -1,0 +1,12 @@
+topic: helm-and-kustomize
+question: Which command changes an image of a Kustomize application, without a commit?
+correct: argocd app set web --kustomize-image web:2.0
+wrong:
+  - argocd app sync web --image-from web:2.0
+  - argocd app diff web --new-image web:2.0
+  - argocd app edit web --commit-image web:2.0
+explanation:
+  en: It saves an override in the Application. For real GitOps, write the image in Git.
+  pt: Guarda um override na Application. Para GitOps a sério, escreve a imagem em Git.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/kustomize/
+reviewedBy: []

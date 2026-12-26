@@ -1,0 +1,12 @@
+topic: rollouts-fundamentals
+question: Does Argo Rollouts need Argo CD?
+correct: No, each project of Argo works alone
+wrong:
+  - No, but it needs Argo Events instead
+  - Yes, because it reads the steps from Git
+  - Yes, because they share one controller
+explanation:
+  en: "They work well together: Argo CD knows the health of a Rollout, and shows Suspended when it is paused."
+  pt: "Funcionam bem juntos: o Argo CD conhece a saúde de um Rollout, e mostra Suspended quando está em pausa."
+source: https://argo-rollouts.readthedocs.io/en/stable/FAQ/
+reviewedBy: []

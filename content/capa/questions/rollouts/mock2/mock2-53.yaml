@@ -1,0 +1,12 @@
+topic: analysis
+question: What does an Experiment do?
+correct: It runs some versions for a limited time, to compare them
+wrong:
+  - It changes the users of a version for a limited time
+  - It sends all of the traffic to a version without a review
+  - It tests the manifests in Git, before a cluster exists
+explanation:
+  en: A frequent use is a baseline and a canary that start together, and an analysis that compares the two.
+  pt: Um uso frequente é uma baseline e um canary que começam juntos, e uma análise que compara os dois.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/experiment/
+reviewedBy: []

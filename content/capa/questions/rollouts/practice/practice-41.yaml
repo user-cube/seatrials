@@ -1,0 +1,12 @@
+topic: analysis
+question: Several namespaces must use the same analysis. What do you create?
+correct: A ClusterAnalysisTemplate
+wrong:
+  - An AnalysisRun with no owner
+  - An Experiment in each namespace
+  - A Rollout with no strategy
+explanation:
+  en: "A Rollout refers to it with clusterScope: true."
+  pt: "Um Rollout refere-se a ele com clusterScope: true."
+source: https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
+reviewedBy: []

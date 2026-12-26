@@ -1,0 +1,12 @@
+topic: workflow-spec
+question: 'What does when: "{{steps.test.outputs.result}} == ok" do in a step?'
+correct: It runs the step only if the condition is true
+wrong:
+  - It repeats the step until the condition is true
+  - It stops the Workflow if the condition is true
+  - It writes the condition in the logs of the step
+explanation:
+  en: If it is false, the step is Skipped, and the Workflow continues.
+  pt: Se for falsa, o passo fica Skipped, e o Workflow continua.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/conditionals/
+reviewedBy: []

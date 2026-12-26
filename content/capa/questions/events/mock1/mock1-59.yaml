@@ -1,0 +1,12 @@
+topic: event-components
+question: A trigger must run only when both dep01 and dep02 have arrived. Which field do you use?
+correct: 'conditions: "dep01 && dep02"'
+wrong:
+  - 'filters: "dep01, dep02"'
+  - 'depends: "dep01 || dep02"'
+  - 'operation: "dep01 + dep02"'
+explanation:
+  en: It is a boolean expression with the names of the dependencies, in the template of the trigger.
+  pt: É uma expressão booleana com os nomes das dependências, no template do trigger.
+source: https://argoproj.github.io/argo-events/sensors/trigger-conditions/
+reviewedBy: []

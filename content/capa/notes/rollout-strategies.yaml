@@ -1,0 +1,35 @@
+summary:
+  en: Blue-green moves everybody at once. A canary goes little by little.
+  pt: O blue-green muda toda a gente de uma vez. Um canary vai pouco a pouco.
+concepts:
+  - term:
+      en: activeService
+      pt: activeService
+    text:
+      en: "Blue-green: the production traffic. Required."
+      pt: "Blue-green: o tráfego de produção. Obrigatório."
+  - term:
+      en: previewService
+      pt: previewService
+    text:
+      en: "Blue-green: to test the new version. Optional."
+      pt: "Blue-green: para testar a versão nova. Opcional."
+  - term:
+      en: setWeight
+      pt: setWeight
+    text:
+      en: "Canary: the percentage for the new version."
+      pt: "Canary: a percentagem para a versão nova."
+  - term:
+      en: pause
+      pt: pause
+    text:
+      en: "Canary: wait. pause: {} waits for a person."
+      pt: "Canary: esperar. pause: {} espera por uma pessoa."
+exam:
+  - en: Without a traffic manager, the weight is only the number of Pods.
+    pt: Sem um gestor de tráfego, o peso é só o número de Pods.
+  - en: autoPromotionEnabled is true by default, so blue-green does not wait.
+    pt: autoPromotionEnabled é true por omissão, por isso o blue-green não espera.
+  - en: Cannot run two versions together? Choose blue-green.
+    pt: Não pode correr duas versões juntas? Escolhe blue-green.

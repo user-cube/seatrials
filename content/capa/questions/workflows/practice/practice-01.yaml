@@ -1,0 +1,12 @@
+topic: workflow-fundamentals
+question: Why do the examples use generateName, and not name?
+correct: Each run then gets a new and unique name
+wrong:
+  - The controller refuses an object with a name
+  - The Pods can then run on more than one node
+  - The name is then the same in every cluster
+explanation:
+  en: A Workflow is one run. To run it again, you create another object, with another name.
+  pt: Um Workflow é uma execução. Para o correr outra vez, crias outro objeto, com outro nome.
+source: https://argo-workflows.readthedocs.io/en/stable/workflow-concepts/
+reviewedBy: []

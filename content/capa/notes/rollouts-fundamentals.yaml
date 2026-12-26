@@ -1,0 +1,35 @@
+summary:
+  en: A Rollout is a Deployment with better strategies for an update.
+  pt: Um Rollout é um Deployment com melhores estratégias para uma atualização.
+concepts:
+  - term:
+      en: Rollout
+      pt: Rollout
+    text:
+      en: Almost the same spec as a Deployment, with blueGreen or canary.
+      pt: Quase a mesma spec de um Deployment, com blueGreen ou canary.
+  - term:
+      en: workloadRef
+      pt: workloadRef
+    text:
+      en: Uses the Pod template of a Deployment that exists.
+      pt: Usa o Pod template de um Deployment que existe.
+  - term:
+      en: promote
+      pt: promote
+    text:
+      en: Continue after a pause. With --full, skip all the steps.
+      pt: Continuar depois de uma pausa. Com --full, saltar todos os passos.
+  - term:
+      en: abort
+      pt: abort
+    text:
+      en: Go back to the stable version.
+      pt: Voltar à versão estável.
+exam:
+  - en: The controller never touches normal Deployments.
+    pt: O controller nunca mexe em Deployments normais.
+  - en: It does not need Argo CD or a service mesh.
+    pt: Não precisa do Argo CD nem de uma service mesh.
+  - en: The first version skips the steps. After an abort, correct the version in Git.
+    pt: A primeira versão salta os passos. Depois de um abort, corrige a versão em Git.

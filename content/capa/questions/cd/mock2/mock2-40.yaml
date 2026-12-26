@@ -1,0 +1,12 @@
+topic: reconciliation-patterns
+question: You want a temporary environment for each open pull request. What does this with Argo CD?
+correct: An ApplicationSet with the pull request generator
+wrong:
+  - An AppProject with one role for each pull request
+  - An Application with the pull request as a sync wave
+  - A PostSync hook that opens the pull request again
+explanation:
+  en: When the pull request is closed, the Application is removed too.
+  pt: Quando o pull request é fechado, a Application também é removida.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators/
+reviewedBy: []

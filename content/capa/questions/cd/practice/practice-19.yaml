@@ -1,0 +1,12 @@
+topic: argo-cd-fundamentals
+question: What is the target state in Argo CD?
+correct: What the files in Git describe
+wrong:
+  - What runs in the cluster at the moment
+  - What the last sync operation has done
+  - What the monitoring system has measured
+explanation:
+  en: The live state is what runs. The sync status says if the two are equal.
+  pt: O live state é o que corre. O sync status diz se os dois são iguais.
+source: https://argo-cd.readthedocs.io/en/stable/core_concepts/
+reviewedBy: []

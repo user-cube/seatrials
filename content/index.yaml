@@ -43,3 +43,7 @@
   name: CGOA
   title: Certified GitOps Associate
   maturity: alpha
+- id: capa
+  name: CAPA
+  title: Certified Argo Project Associate
+  maturity: alpha

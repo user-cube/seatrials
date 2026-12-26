@@ -1,0 +1,35 @@
+summary:
+  en: A sync has three phases, and in each phase the waves go from low to high.
+  pt: Um sync tem três fases, e em cada fase as waves vão do baixo para o alto.
+concepts:
+  - term:
+      en: PreSync, Sync, PostSync
+      pt: PreSync, Sync, PostSync
+    text:
+      en: For example migrations before, and tests after.
+      pt: Por exemplo, migrações antes, e testes depois.
+  - term:
+      en: SyncFail
+      pt: SyncFail
+    text:
+      en: Runs only when the sync fails.
+      pt: Corre só quando o sync falha.
+  - term:
+      en: sync-wave
+      pt: sync-wave
+    text:
+      en: A number. The default is 0, and it can be negative.
+      pt: Um número. Por omissão é 0, e pode ser negativo.
+  - term:
+      en: Sync options
+      pt: Sync options
+    text:
+      en: CreateNamespace, ServerSideApply, Prune=false…
+      pt: CreateNamespace, ServerSideApply, Prune=false…
+exam:
+  - en: The next wave starts when the resources of the last one are healthy.
+    pt: A wave seguinte começa quando os recursos da anterior estão saudáveis.
+  - en: Automated sync does not prune or self-heal until you turn them on.
+    pt: O automated sync não faz prune nem self-heal até os ligares.
+  - en: A rollback is not possible with automated sync on.
+    pt: Um rollback não é possível com o automated sync ligado.

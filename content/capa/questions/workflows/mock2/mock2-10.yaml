@@ -1,0 +1,12 @@
+topic: workflow-templates
+question: What is in the field workflowSpec of a CronWorkflow?
+correct: The same fields as in the spec of a Workflow
+wrong:
+  - Only the name of one WorkflowTemplate object
+  - The list of the last Workflows that it started
+  - The hours and the days when the Workflow runs
+explanation:
+  en: The options of the schedule are next to it. Each run creates a new Workflow from this template.
+  pt: As opções do horário estão ao lado. Cada execução cria um Workflow novo a partir deste modelo.
+source: https://argo-workflows.readthedocs.io/en/stable/cron-workflows/
+reviewedBy: []

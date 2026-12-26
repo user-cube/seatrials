@@ -1,0 +1,12 @@
+topic: events-fundamentals
+question: You created an EventSource and a Sensor, but their Pods do not work. What did you probably forget?
+correct: An EventBus in the same namespace
+wrong:
+  - A Rollout with the same labels
+  - An Ingress for the Sensor
+  - A database for the events
+explanation:
+  en: The name default is used when you do not say another one. Check the Pods of the bus first.
+  pt: O nome default é usado quando não dizes outro. Verifica primeiro os Pods do bus.
+source: https://argoproj.github.io/argo-events/FAQ/
+reviewedBy: []

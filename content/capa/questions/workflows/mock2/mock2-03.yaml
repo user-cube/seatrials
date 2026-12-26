@@ -1,0 +1,12 @@
+topic: workflow-fundamentals
+question: Which command starts a Workflow from a file and shows its progress?
+correct: argo submit --watch file.yaml
+wrong:
+  - argo create --logs file.yaml
+  - argo start --follow file.yaml
+  - argo sync --watch file.yaml
+explanation:
+  en: With generateName, use argo submit or kubectl create, and not kubectl apply, because there is no fixed name.
+  pt: Com generateName, usa argo submit ou kubectl create, e não kubectl apply, porque não há um nome fixo.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/argo-cli/
+reviewedBy: []

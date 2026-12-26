@@ -1,0 +1,12 @@
+topic: workflow-templates
+question: A team wants to use the same WorkflowTemplate in every namespace. What should it create?
+correct: A ClusterWorkflowTemplate
+wrong:
+  - A CronWorkflow with no namespace
+  - A Workflow in the argo namespace
+  - A ConfigMap with the templates
+explanation:
+  en: "It has the scope of the cluster. In a templateRef to it, add clusterScope: true."
+  pt: "Tem o âmbito do cluster. Num templateRef para ele, acrescenta clusterScope: true."
+source: https://argo-workflows.readthedocs.io/en/stable/cluster-workflow-templates/
+reviewedBy: []

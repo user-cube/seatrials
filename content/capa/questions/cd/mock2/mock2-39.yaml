@@ -1,0 +1,12 @@
+topic: reconciliation-patterns
+question: How do you make an ApplicationSet with each cluster and each folder of a repository together?
+correct: With the matrix generator
+wrong:
+  - With the merge generator
+  - With the list generator
+  - With the pull request generator
+explanation:
+  en: Matrix combines every result of two generators. Merge joins the parameters of the same element.
+  pt: O matrix combina todos os resultados de dois geradores. O merge junta os parâmetros do mesmo elemento.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators/
+reviewedBy: []

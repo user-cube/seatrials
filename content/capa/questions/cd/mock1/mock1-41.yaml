@@ -1,0 +1,12 @@
+topic: reconciliation-patterns
+question: An autoscaler changes the replicas, and the Application is always OutOfSync. What do you do?
+correct: Remove replicas from Git, or use ignoreDifferences
+wrong:
+  - Remove the autoscaler, or use one cluster for each Pod
+  - Turn on selfHeal, so that the replicas are always the same
+  - Turn on prune, so that the additional replicas are deleted
+explanation:
+  en: Only one owner should write each field. With selfHeal, Argo CD and the autoscaler would fight.
+  pt: Só um dono deve escrever cada campo. Com selfHeal, o Argo CD e o autoscaler lutariam.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/
+reviewedBy: []

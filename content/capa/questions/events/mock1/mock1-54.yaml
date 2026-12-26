@@ -1,0 +1,12 @@
+topic: events-fundamentals
+question: What does Argo Events do?
+correct: It starts actions when something happens in another system
+wrong:
+  - It shows the events of Kubernetes in a calendar for the team
+  - It deletes the old events of the cluster, to save some space
+  - It sends each commit from one Git server to another Git server
+explanation:
+  en: For example, a file arrives in a bucket, and a Workflow starts. It supports more than 20 sources.
+  pt: Por exemplo, chega um ficheiro a um bucket, e um Workflow arranca. Suporta mais de 20 origens.
+source: https://argoproj.github.io/argo-events/
+reviewedBy: []

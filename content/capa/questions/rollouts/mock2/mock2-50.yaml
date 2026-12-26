@@ -1,0 +1,12 @@
+topic: rollout-strategies
+question: An old application cannot have two versions active at the same time. Which strategy does the documentation suggest?
+correct: Blue-green, because only one version gets the traffic
+wrong:
+  - Canary, because the new version gets only a few users
+  - Canary, but with only one step and without any pause
+  - Neither, because both of them always mix the versions
+explanation:
+  en: It is also the easier one to start with, and it works well without a traffic manager.
+  pt: É também a mais fácil para começar, e funciona bem sem um gestor de tráfego.
+source: https://argo-rollouts.readthedocs.io/en/stable/concepts/
+reviewedBy: []

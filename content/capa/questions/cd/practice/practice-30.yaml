@@ -1,0 +1,12 @@
+topic: helm-and-kustomize
+question: Where can you write Helm values in an Application, without a separate file?
+correct: In source.helm.valuesObject
+wrong:
+  - In destination.helm.inline
+  - In syncPolicy.helm.values
+  - In metadata.helm.settings
+explanation:
+  en: It is normal YAML. values does the same with a text, and parameters changes one value at a time.
+  pt: É YAML normal. O values faz o mesmo com um texto, e o parameters muda um valor de cada vez.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/helm/
+reviewedBy: []

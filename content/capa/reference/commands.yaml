@@ -1,0 +1,100 @@
+sources:
+  - - "Argo Workflows: Argo CLI"
+    - https://argo-workflows.readthedocs.io/en/stable/walk-through/argo-cli/
+  - - "Argo CD: argocd app"
+    - https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd_app/
+  - - "Argo Rollouts: kubectl plugin"
+    - https://argo-rollouts.readthedocs.io/en/stable/features/kubectl-plugin/
+items:
+  - title:
+      en: Argo Workflows
+      pt: Argo Workflows
+    items:
+      - run: argo submit --watch hello.yaml
+        text:
+          en: Start a Workflow and follow it
+          pt: Começar um Workflow e segui-lo
+      - run: argo submit --from workflowtemplate/build -p tag=1.2
+        text:
+          en: Start from a template, with a parameter
+          pt: Começar a partir de um template, com um parâmetro
+      - run: argo get @latest
+        text:
+          en: The steps of the last one
+          pt: Os passos do último
+      - run: argo logs @latest --follow
+        text:
+          en: Its logs
+          pt: Os logs dele
+      - run: argo resume build-x7k2p
+        text:
+          en: Continue after a suspend
+          pt: Continuar depois de um suspend
+      - run: argo retry build-x7k2p
+        text:
+          en: Run the failed steps again
+          pt: Voltar a correr os passos que falharam
+  - title:
+      en: Argo CD
+      pt: Argo CD
+    items:
+      - run: argocd app create web --repo <url> --path web --dest-server https://kubernetes.default.svc --dest-namespace web
+        text:
+          en: A new Application
+          pt: Uma Application nova
+      - run: argocd app get web --refresh
+        text:
+          en: Compare with Git now
+          pt: Comparar com o Git agora
+      - run: argocd app sync web
+        text:
+          en: Apply
+          pt: Aplicar
+      - run: argocd app set web --sync-policy automated --self-heal --auto-prune
+        text:
+          en: All automatic
+          pt: Tudo automático
+      - run: argocd app delete web --cascade=false
+        text:
+          en: Delete it, and keep the resources
+          pt: Apagar, e manter os recursos
+  - title:
+      en: Argo Rollouts
+      pt: Argo Rollouts
+    items:
+      - run: kubectl argo rollouts get rollout web --watch
+        text:
+          en: The steps and the Pods, live
+          pt: Os passos e os Pods, em direto
+      - run: kubectl argo rollouts set image web web=nginx:1.29
+        text:
+          en: Start an update
+          pt: Começar uma atualização
+      - run: kubectl argo rollouts promote web
+        text:
+          en: Continue after a pause
+          pt: Continuar depois de uma pausa
+      - run: kubectl argo rollouts abort web
+        text:
+          en: Go back to the stable version
+          pt: Voltar à versão estável
+      - run: kubectl argo rollouts undo web
+        text:
+          en: Go back to the revision before
+          pt: Voltar à revisão anterior
+  - title:
+      en: Argo Events
+      pt: Argo Events
+    items:
+      - run: kubectl get eventbus,eventsource,sensor -n argo-events
+        text:
+          en: The three parts
+          pt: As três partes
+      - run: kubectl logs -n argo-events -l eventsource-name=webhook
+        text:
+          en: Did the event arrive?
+          pt: O evento chegou?
+      - run: kubectl logs -n argo-events -l sensor-name=webhook
+        text:
+          en: Did the trigger run?
+          pt: O trigger correu?

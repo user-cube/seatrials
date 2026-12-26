@@ -1,0 +1,12 @@
+topic: event-components
+question: Which EventBus should you not choose for a new installation?
+correct: NATS Streaming, because it is deprecated
+wrong:
+  - NATS JetStream, because it has no replicas
+  - Kafka, because it works only with one Sensor
+  - JetStream, because it cannot store any events
+explanation:
+  en: NATS Streaming, called native, reached its end of life in 2023. Use JetStream or Kafka.
+  pt: O NATS Streaming, chamado native, chegou ao fim de vida em 2023. Usa JetStream ou Kafka.
+source: https://argoproj.github.io/argo-events/eventbus/jetstream/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: reconciliation-patterns
+question: In an ApplicationSet, what do the generators give to the template?
+correct: Parameters, such as the name of each cluster
+wrong:
+  - Images, such as the newest one of each team
+  - Passwords, such as the one of each cluster
+  - Commits, such as the last one of each branch
+explanation:
+  en: For each group of parameters, the template becomes one Application.
+  pt: Por cada grupo de parâmetros, o template passa a ser uma Application.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: rollout-strategies
+question: You want people of your team to see the canary with a special header, before the other users. Which step can do it?
+correct: setHeaderRoute
+wrong:
+  - setWeight
+  - setCanaryScale
+  - pause
+explanation:
+  en: It needs a traffic manager that supports it, such as Istio. setCanaryScale changes only the number of Pods.
+  pt: Precisa de um gestor de tráfego que o suporte, como o Istio. O setCanaryScale muda só o número de Pods.
+source: https://argo-rollouts.readthedocs.io/en/stable/features/traffic-management/
+reviewedBy: []

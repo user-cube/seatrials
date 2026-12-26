@@ -1,0 +1,12 @@
+topic: dag-workflows
+question: B and C depend on A, and D depends on B and C. Which statement is right?
+correct: B and C can run at the same time
+wrong:
+  - A and D can run at the same time
+  - D starts as soon as B or C ends
+  - C must always wait until B ends
+explanation:
+  en: This is the diamond. D waits for the two tasks, and B and C do not know each other.
+  pt: Este é o diamante. O D espera pelas duas tarefas, e o B e o C não se conhecem.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/dag/
+reviewedBy: []

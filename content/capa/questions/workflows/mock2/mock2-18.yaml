@@ -1,0 +1,12 @@
+topic: artifacts
+question: How do you delete the artifacts when the Workflow is deleted?
+correct: With artifactGC and the strategy OnWorkflowDeletion
+wrong:
+  - With podGC and the strategy OnPodCompletion
+  - With ttlStrategy and zero seconds after success
+  - With archive and the strategy none for each file
+explanation:
+  en: By default, they stay in the bucket. podGC deletes Pods, and ttlStrategy deletes the Workflow object.
+  pt: Por omissão, ficam no bucket. O podGC apaga Pods, e o ttlStrategy apaga o objeto Workflow.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/artifacts/
+reviewedBy: []

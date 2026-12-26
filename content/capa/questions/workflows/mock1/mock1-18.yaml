@@ -1,0 +1,12 @@
+topic: artifacts
+question: How does Argo store an output artifact by default?
+correct: As a tar file, compressed with gzip
+wrong:
+  - As a plain file, without any change
+  - As a layer, in a container image
+  - As a text, in the status of the Workflow
+explanation:
+  en: "With archive: none: {}, the file keeps its form. Useful when another program reads the bucket."
+  pt: "Com archive: none: {}, o ficheiro mantém a sua forma. É útil quando outro programa lê o bucket."
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/artifacts/
+reviewedBy: []

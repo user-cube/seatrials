@@ -1,0 +1,12 @@
+topic: rollouts-fundamentals
+question: What is progressive delivery?
+correct: A gradual release, which metrics and automation control
+wrong:
+  - A fast release, which goes to all of the users at once
+  - A release that is made only on certain days of the week
+  - A release that installs one new node for each new version
+explanation:
+  en: It is an evolution of continuous delivery. Fewer users see an error, and going back can be automatic.
+  pt: É uma evolução do continuous delivery. Menos utilizadores veem um erro, e voltar atrás pode ser automático.
+source: https://argo-rollouts.readthedocs.io/en/stable/concepts/
+reviewedBy: []

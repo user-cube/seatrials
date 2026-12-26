@@ -1,0 +1,12 @@
+topic: argo-cd-fundamentals
+question: Can one Argo CD deploy to other clusters?
+correct: Yes, after you add each cluster to it
+wrong:
+  - Yes, but only to clusters of the same cloud
+  - No, each cluster needs its own Argo CD
+  - No, unless the clusters share one etcd
+explanation:
+  en: argocd cluster add saves the access in a Secret. The local cluster is https://kubernetes.default.svc.
+  pt: O argocd cluster add guarda o acesso num Secret. O cluster local é https://kubernetes.default.svc.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/
+reviewedBy: []

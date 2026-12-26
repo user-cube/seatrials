@@ -1,0 +1,12 @@
+topic: applications
+question: Which three things does the source of an Application from Git have?
+correct: repoURL, path and targetRevision
+wrong:
+  - server, namespace and project
+  - image, tag and pullPolicy
+  - prune, selfHeal and retry
+explanation:
+  en: server and namespace are in the destination. prune and selfHeal are in the syncPolicy.
+  pt: O server e o namespace estão no destination. O prune e o selfHeal estão na syncPolicy.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/
+reviewedBy: []

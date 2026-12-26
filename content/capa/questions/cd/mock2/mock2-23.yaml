@@ -1,0 +1,12 @@
+topic: argo-cd-fundamentals
+question: Where are the Applications of Argo CD stored?
+correct: As objects in the Kubernetes API
+wrong:
+  - In a PostgreSQL database
+  - In the memory of Redis
+  - In a file of the API server
+explanation:
+  en: An Application is a custom resource. Redis is only a cache, and it can be created again.
+  pt: Uma Application é um custom resource. O Redis é só uma cache, e pode ser criado outra vez.
+source: https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/
+reviewedBy: []

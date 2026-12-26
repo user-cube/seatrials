@@ -1,0 +1,12 @@
+topic: helm-and-kustomize
+question: What does Argo CD do with a chart that has a Helm hook pre-install?
+correct: It runs it as a PreSync hook
+wrong:
+  - It ignores all the hooks of a chart
+  - It runs it as a PostSync hook
+  - It refuses to install the chart
+explanation:
+  en: Most Helm hooks have an equivalent. As Argo CD does not know install from upgrade, the hook runs at each sync.
+  pt: A maioria dos hooks do Helm tem um equivalente. Como o Argo CD não distingue install de upgrade, o hook corre em cada sync.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/helm/
+reviewedBy: []

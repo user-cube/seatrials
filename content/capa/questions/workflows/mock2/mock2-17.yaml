@@ -1,0 +1,12 @@
+topic: artifacts
+question: A step needs a source code repository in /src. How can you do it without git clone in the container?
+correct: With an input artifact of the type git
+wrong:
+  - With an output artifact of the type http
+  - With a parameter that has all of the files
+  - With a suspend template before this step
+explanation:
+  en: Input artifacts can also come directly from http, s3 and others. The init container downloads them.
+  pt: Os artefactos de entrada também podem vir diretamente de http, s3 e outros. O init container faz o download.
+source: https://argo-workflows.readthedocs.io/en/stable/walk-through/hardwired-artifacts/
+reviewedBy: []

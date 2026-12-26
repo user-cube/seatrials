@@ -1,0 +1,12 @@
+topic: helm-and-kustomize
+question: You install a chart with Argo CD, and helm list shows nothing. Why?
+correct: Argo CD only uses helm template, and applies the result itself
+wrong:
+  - Argo CD installs the chart in the cluster where Git is running
+  - Argo CD deletes the release of the chart after each of the syncs
+  - Argo CD changes the chart to Kustomize before the installation
+explanation:
+  en: There is no Helm release. Argo CD manages the life of the resources, so use argocd app history.
+  pt: Não há uma release do Helm. O Argo CD gere a vida dos recursos, por isso usa argocd app history.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/helm/
+reviewedBy: []

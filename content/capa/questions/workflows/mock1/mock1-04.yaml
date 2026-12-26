@@ -1,0 +1,12 @@
+topic: workflow-fundamentals
+question: What does the wait container do in the Pod of a step?
+correct: It saves the output parameters and artifacts
+wrong:
+  - It delays the start of the main container
+  - It asks a person to approve the next step
+  - It holds the lock of a mutex or a semaphore
+explanation:
+  en: "The init container does the opposite work: it brings the inputs before the main container starts."
+  pt: "O init container faz o trabalho oposto: traz os inputs antes de o main container começar."
+source: https://argo-workflows.readthedocs.io/en/stable/architecture/
+reviewedBy: []

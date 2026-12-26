@@ -1,0 +1,12 @@
+topic: workflow-fundamentals
+question: What are the two functions of a Workflow object?
+correct: It defines the work, and it stores the state of the run
+wrong:
+  - It defines the work, and it stores the images of the steps
+  - It starts the controller, and it stores the logs of the run
+  - It starts the nodes, and it stores the users of the cluster
+explanation:
+  en: So a Workflow is a live object, and not only a definition. The state of each step is in its status.
+  pt: Por isso, um Workflow é um objeto vivo, e não só uma definição. O estado de cada passo está no status.
+source: https://argo-workflows.readthedocs.io/en/stable/workflow-concepts/
+reviewedBy: []

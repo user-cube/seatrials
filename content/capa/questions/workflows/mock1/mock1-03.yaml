@@ -1,0 +1,12 @@
+topic: workflow-fundamentals
+question: You remove the Argo Server. What happens to the Workflows that you create with kubectl?
+correct: They run, because the controller can work alone
+wrong:
+  - They wait, because the server starts each of the Pods
+  - They fail, because the server checks the entrypoint
+  - They run, but only one step can start in each Workflow
+explanation:
+  en: You lose the web page and the API. The objects are in Kubernetes, and the controller watches them there.
+  pt: Perdes a página web e a API. Os objetos estão no Kubernetes, e o controller observa-os lá.
+source: https://argo-workflows.readthedocs.io/en/stable/architecture/
+reviewedBy: []

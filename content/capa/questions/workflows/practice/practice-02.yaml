@@ -1,0 +1,12 @@
+topic: workflow-fundamentals
+question: How do you delete a Workflow automatically, one hour after it ends?
+correct: With ttlStrategy
+wrong:
+  - With activeDeadlineSeconds
+  - With concurrencyPolicy
+  - With retryStrategy
+explanation:
+  en: It can be different after success and after failure. podGC deletes only the Pods, and keeps the Workflow.
+  pt: Pode ser diferente depois de sucesso e de falha. O podGC apaga só os Pods, e mantém o Workflow.
+source: https://argo-workflows.readthedocs.io/en/stable/cost-optimisation/
+reviewedBy: []

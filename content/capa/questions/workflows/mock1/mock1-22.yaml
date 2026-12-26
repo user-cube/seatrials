@@ -1,0 +1,12 @@
+topic: data-processing
+question: A job creates 1000 Pods at once, and the cluster is too small. What do you change in the Workflow?
+correct: Set parallelism, to limit the Pods that run together
+wrong:
+  - Set podGC, to delete the Pods before they can start
+  - Set priority, to give all of the Pods the same order
+  - Set entrypoint, to start the Workflow from the last step
+explanation:
+  en: The others wait for their turn. Synchronization with a semaphore can limit several Workflows together.
+  pt: Os outros esperam pela sua vez. A sincronização com um semáforo pode limitar vários Workflows em conjunto.
+source: https://argo-workflows.readthedocs.io/en/stable/fields/
+reviewedBy: []
