@@ -4,6 +4,8 @@ const en = {
   name: 'English',
   // x is the short name of the exam, such as KCNA
   ttl: (x: string) => `Test what you know for the ${x}`,
+  // The titles of the browser tab, which are also the ones that search engines show. The one of the site is in index.html too.
+  tabsite: 'Free Kubernetes and CNCF practice exams', tabexam: (x: string) => `Free ${x} practice exam and questions`,
   stageh: 'How far along are you?', stages: { study: ['Still studying', 'Start with the subject. Mark the topics as you study them, and test yourself on each one. A topic is marked for you once you answer all its questions.'], test: ['I have studied', 'Check what you know with a mock, and review only what you get wrong.'] },
   stagebtn: { study: 'I am still studying', test: 'Test what I know' }, tostudy: 'See what to study', alldone: 'All done, test what I know',
   honest: 'This site tests and reviews. It does not replace studying the subject.', studied: (n: number, all: number) => `${n} of ${all} topics studied`, topicq: (n: number, all: number, right: number) => `${n} of ${all} questions answered${n ? `, ${right} right` : ''}`, sources: 'Official sources', read: 'Read',
@@ -31,6 +33,7 @@ const en = {
   taskpick: 'Choose a task', notasks: 'No tasks yet', notasksp: 'The tasks of this exam are still to come. Until then, study the topics with the official pages.', nonotes: 'Nobody has written the notes of this topic yet. Until then, study it with the official pages.', norefh: 'Nothing here yet', norefp: 'The quick reference of this exam is still to come.', seetopics: 'See the topics', studyh: 'What to study', prog0early: 'Nothing here yet. Mark the topics you study, and here you see how you do in each domain.', solved: 'solved', marksolved: 'I solved this task', taskfor: (x: string) => `Task: ${x}`, labstats: { tasks: 'tasks solved', points: 'points in the tasks', topics: 'topics studied' },
   // These take the place of the texts with the same name in the hands-on exams, which have no questions.
   lab: {
+    tabexam: (x: string) => `Free ${x} practice exam and hands-on tasks`,
     stages: { study: ['Still studying', 'Start with the subject. Read the notes and the sources of each topic, and mark the ones you know.'], test: ['I have studied', 'Solve the tasks on real machines, against the clock.'] },
     stagebtn: { study: 'I am still studying', test: 'Solve the tasks' }, alldone: 'All done, solve the tasks', start: 'Start',
     planh: 'The tasks, in the order of the Tasks page',
@@ -117,6 +120,7 @@ export type InterfaceText = typeof en;
 const pt: InterfaceText = {
   name: 'Português',
   ttl: (x: string) => `Testa o que sabes para o ${x}`,
+  tabsite: 'Exames de treino grátis de Kubernetes e da CNCF', tabexam: (x: string) => `Exame de treino e perguntas para o ${x}, grátis`,
   stageh: 'Em que ponto estás?', stages: { study: ['Ainda estou a estudar', 'Começa pela matéria. Marca os temas à medida que os estudas e testa-te em cada um. Um tema fica marcado quando respondes a todas as suas perguntas.'], test: ['Já estudei a matéria', 'Confirma o que sabes com um mock e revê só o que falhares.'] },
   stagebtn: { study: 'Ainda estou a estudar', test: 'Testar o que sei' }, tostudy: 'Ver o que estudar', alldone: 'Já está tudo, quero testar-me',
   honest: 'Este site serve para testar e rever. Não substitui o estudo da matéria.', studied: (n: number, all: number) => `${n} de ${all} temas estudados`, topicq: (n: number, all: number, right: number) => `${n} de ${all} perguntas respondidas${n ? `, ${right} certas` : ''}`, sources: 'Fontes oficiais', read: 'Ler',
@@ -143,6 +147,7 @@ const pt: InterfaceText = {
   labwhy: { points: (n: number, of: number) => `${n} de ${of} pontos`, slow: (m: number, of: number) => `Resolvida em ${m} min. Tenta fazê-la em ${of}`, new: 'Ainda não a resolveste' },
   taskpick: 'Escolhe uma tarefa', notasks: 'Ainda sem tarefas', notasksp: 'As tarefas deste exame ainda estão por criar. Até lá, estuda os temas com as páginas oficiais.', nonotes: 'Ainda ninguém escreveu as notas deste tema. Até lá, estuda-o com as páginas oficiais.', norefh: 'Ainda não há nada aqui', norefp: 'A referência rápida deste exame ainda está por criar.', seetopics: 'Ver os temas', studyh: 'O que estudar', prog0early: 'Ainda não há nada aqui. Marca os temas que estudas e vês aqui como estás em cada domínio.', solved: 'resolvida', marksolved: 'Resolvi esta tarefa', taskfor: (x: string) => `Tarefa: ${x}`, labstats: { tasks: 'tarefas resolvidas', points: 'pontos nas tarefas', topics: 'temas estudados' },
   lab: {
+    tabexam: (x: string) => `Exame de treino e tarefas práticas para o ${x}, grátis`,
     stages: { study: ['Ainda estou a estudar', 'Começa pela matéria. Lê as notas e as fontes de cada tema e marca os que já sabes.'], test: ['Já estudei a matéria', 'Resolve as tarefas em máquinas reais, contra o relógio.'] },
     stagebtn: { study: 'Ainda estou a estudar', test: 'Resolver as tarefas' }, alldone: 'Já está tudo, quero resolver as tarefas', start: 'Começar',
     planh: 'As tarefas, pela ordem da página Tarefas',
