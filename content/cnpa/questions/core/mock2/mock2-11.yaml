@@ -1,0 +1,12 @@
+topic: platform-architecture
+question: A product needs a graph database, and the platform does not have one. What should be possible?
+correct: The product team runs its own
+wrong:
+  - The product team changes its idea
+  - The platform team stops its work
+  - The company buys a new platform
+explanation:
+  en: A platform is optional and composable. It must not stop a team.
+  pt: Uma plataforma é opcional e composta por partes. Não pode travar uma equipa.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

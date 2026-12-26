@@ -1,0 +1,12 @@
+topic: continuous-integration
+question: The build in the main branch fails. What does the team do?
+correct: It corrects this first
+wrong:
+  - It waits for the next release
+  - It works on another branch
+  - It turns off the failing test
+explanation:
+  en: While it is broken, nobody can trust or deliver new changes.
+  pt: Enquanto está partida, ninguém pode confiar em mudanças novas ou entregá-las.
+source: https://dora.dev/capabilities/continuous-integration/
+reviewedBy: []

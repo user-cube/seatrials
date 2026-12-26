@@ -1,0 +1,12 @@
+topic: devops-practices
+question: What does "shift left" mean?
+correct: Find problems earlier in the process
+wrong:
+  - Move the servers to another region
+  - Give the hard work to a new team
+  - Put the old versions in an archive
+explanation:
+  en: For example, a security scan on each commit, and not a week before the release.
+  pt: Por exemplo, um scan de segurança em cada commit, e não uma semana antes da release.
+source: https://dora.dev/capabilities/
+reviewedBy: []

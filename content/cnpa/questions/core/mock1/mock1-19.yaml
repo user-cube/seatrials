@@ -1,0 +1,12 @@
+topic: continuous-delivery
+question: What is the difference between continuous delivery and continuous deployment?
+correct: In delivery, a person decides when to release
+wrong:
+  - In delivery, there are no automatic tests
+  - In delivery, only the frontend is released
+  - In delivery, the code is not in Git
+explanation:
+  en: In both, each change is ready for production. In deployment, it also goes there alone.
+  pt: Nas duas, cada mudança está pronta para produção. Em deployment, também vai para lá sozinha.
+source: https://dora.dev/capabilities/continuous-delivery/
+reviewedBy: []

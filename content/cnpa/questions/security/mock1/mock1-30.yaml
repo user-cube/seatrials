@@ -1,0 +1,12 @@
+topic: kubernetes-security
+question: What is the principle of least privilege?
+correct: Each user has only the permissions that they need
+wrong:
+  - Each user has the same permissions as all the others
+  - Only the administrator can enter in the cluster
+  - New users have all the permissions for some days
+explanation:
+  en: "In Kubernetes: a Role in one namespace, and not cluster-admin."
+  pt: "No Kubernetes: um Role num só namespace, e não cluster-admin."
+source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+reviewedBy: []

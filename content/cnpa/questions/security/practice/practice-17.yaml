@@ -1,0 +1,12 @@
+topic: policy-engines
+question: Which language do you use to write policies for Open Policy Agent?
+correct: Rego
+wrong:
+  - CEL
+  - PromQL
+  - HCL
+explanation:
+  en: Kyverno uses YAML with CEL. The admission policies of Kubernetes also use CEL.
+  pt: O Kyverno usa YAML com CEL. As políticas de admissão do Kubernetes também usam CEL.
+source: https://www.openpolicyagent.org/docs/policy-language
+reviewedBy: []

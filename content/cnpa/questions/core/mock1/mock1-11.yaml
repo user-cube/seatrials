@@ -1,0 +1,12 @@
+topic: platform-architecture
+question: Which ones are interfaces of a platform?
+correct: A portal, an API and a CLI
+wrong:
+  - A node, a disk and a network
+  - A team, a manager and a budget
+  - A log, a metric and a trace
+explanation:
+  en: Behind them are the capabilities, such as databases and pipelines.
+  pt: Por trás delas estão as capacidades, como bases de dados e pipelines.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

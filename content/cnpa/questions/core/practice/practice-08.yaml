@@ -1,0 +1,12 @@
+topic: platform-architecture
+question: Many teams ask the platform team for the same small change, each time by ticket. What should the platform team do?
+correct: Offer it as self-service
+wrong:
+  - Hire people for the tickets
+  - Close the oldest tickets
+  - Ask for a longer ticket form
+explanation:
+  en: The number of tickets shows what is missing in the platform.
+  pt: O número de tickets mostra o que falta na plataforma.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

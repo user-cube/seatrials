@@ -1,0 +1,12 @@
+topic: efficiency-and-productivity
+question: You want to know what frustrates the developers. Which data do you need?
+correct: Surveys and interviews, with the numbers
+wrong:
+  - Only the CPU use of the cluster nodes
+  - Only the number of the open pull requests
+  - The hours that each person was online
+explanation:
+  en: Numbers say what happens, and people say why.
+  pt: Os números dizem o que acontece, e as pessoas dizem porquê.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

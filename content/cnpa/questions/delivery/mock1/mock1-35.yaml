@@ -1,0 +1,12 @@
+topic: ci-pipelines
+question: What do shared pipeline templates give to the teams?
+correct: The same good steps, without a copy in each repository
+wrong:
+  - The same source code, without a repository for each team
+  - The same release day, without a choice for any of the teams
+  - The same number of tests, without a look at the service
+explanation:
+  en: The platform team corrects a step once, and all the teams get it.
+  pt: A equipa de plataforma corrige um passo uma vez, e todas as equipas o recebem.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

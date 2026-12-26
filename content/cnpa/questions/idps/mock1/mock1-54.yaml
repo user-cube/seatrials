@@ -1,0 +1,12 @@
+topic: developer-portals
+question: Which CNCF project is a framework for developer portals?
+correct: Backstage
+wrong:
+  - Prometheus
+  - Harbor
+  - Longhorn
+explanation:
+  en: It has a software catalog, templates and documentation.
+  pt: Tem um catálogo de software, templates e documentação.
+source: https://backstage.io/docs/overview/what-is-backstage/
+reviewedBy: []

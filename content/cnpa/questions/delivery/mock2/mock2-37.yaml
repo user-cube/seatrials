@@ -1,0 +1,12 @@
+topic: incident-response
+question: What is a runbook?
+correct: The steps for a known problem
+wrong:
+  - The list of all the past problems
+  - The contract with the cloud provider
+  - The log of the commands of a user
+explanation:
+  en: A good alert has a link to it. Later, you can automate the steps.
+  pt: Um bom alerta tem uma ligação para ele. Mais tarde, podes automatizar os passos.
+source: https://sre.google/workbook/incident-response/
+reviewedBy: []

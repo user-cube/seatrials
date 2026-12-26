@@ -1,0 +1,12 @@
+topic: platform-apis
+question: "In a CRD, what stops a user from writing size: huge when only small and large are valid?"
+correct: The schema, with an enum
+wrong:
+  - The name of the CRD
+  - The scope of the CRD
+  - The short names of the CRD
+explanation:
+  en: The API server rejects the object, with a clear message.
+  pt: O API server rejeita o objeto, com uma mensagem clara.
+source: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+reviewedBy: []

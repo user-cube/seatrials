@@ -1,0 +1,12 @@
+topic: gitops-workflows
+question: Argo CD shows OutOfSync. What does this mean?
+correct: The cluster is different from Git
+wrong:
+  - The clocks of the nodes are different
+  - The application has an error in its code
+  - The repository is not available now
+explanation:
+  en: "Healthy or Degraded is something else: the state of the application itself."
+  pt: "Healthy ou Degraded é outra coisa: o estado da própria aplicação."
+source: https://argo-cd.readthedocs.io/en/stable/core_concepts/
+reviewedBy: []

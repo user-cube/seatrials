@@ -1,0 +1,12 @@
+topic: secure-communication
+question: What does mutual TLS (mTLS) give to two services?
+correct: Encryption, and each one proves who it is
+wrong:
+  - Encryption, and only the server proves who it is
+  - More speed, because the messages are smaller
+  - More copies, because each one has a backup
+explanation:
+  en: With normal TLS, only the server has a certificate.
+  pt: Com TLS normal, só o servidor tem um certificado.
+source: https://istio.io/latest/docs/concepts/security/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: dora-metrics
+question: What is the change lead time?
+correct: The time from the commit to production
+wrong:
+  - The time from the idea to the commit
+  - The time from an alert to its solution
+  - The time from one release to the next
+explanation:
+  en: It includes the review, the tests and the wait.
+  pt: Inclui a revisão, os testes e a espera.
+source: https://dora.dev/guides/dora-metrics/
+reviewedBy: []

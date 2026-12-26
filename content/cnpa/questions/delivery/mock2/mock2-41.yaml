@@ -1,0 +1,12 @@
+topic: gitops-workflows
+question: Someone changes a Deployment by hand, and self-heal is on. What happens?
+correct: The agent puts back the state of Git
+wrong:
+  - The agent writes the change to Git
+  - The agent stops, and waits for a person
+  - The agent deletes the namespace
+explanation:
+  en: So a permanent change needs a commit.
+  pt: Por isso, uma mudança permanente precisa de um commit.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+reviewedBy: []

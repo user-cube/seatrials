@@ -1,0 +1,12 @@
+topic: environments-and-infrastructure
+question: Where should the database password of production be?
+correct: In a secret store, and out of the image
+wrong:
+  - In the image, so that it is never lost
+  - In the Git repository, as normal text
+  - In the README, for the new developers
+explanation:
+  en: The platform brings it to the application, for example with an external secrets operator.
+  pt: A plataforma leva-a à aplicação, por exemplo com um external secrets operator.
+source: https://kubernetes.io/docs/concepts/configuration/secret/
+reviewedBy: []

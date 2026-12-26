@@ -1,0 +1,25 @@
+summary:
+  en: A controller with the knowledge of a human operator.
+  pt: Um controller com o conhecimento de um operador humano.
+concepts:
+  - term:
+      en: Parts
+      pt: Partes
+    text:
+      en: Custom resources and a controller.
+      pt: Custom resources e um controller.
+  - term:
+      en: Good for
+      pt: Bom para
+    text:
+      en: Backups, failover, upgrades.
+      pt: Backups, failover, upgrades.
+  - term:
+      en: Kubebuilder
+      pt: Kubebuilder
+    text:
+      en: A tool to write one in Go.
+      pt: Uma ferramenta para escrever um em Go.
+exam:
+  - en: Helm works only when you run it. An operator, always.
+    pt: O Helm só trabalha quando o corres. Um operator, sempre.

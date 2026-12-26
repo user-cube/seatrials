@@ -1,0 +1,68 @@
+sources:
+  - - "Kubernetes: Declarative management"
+    - https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/
+  - - "Kubernetes: Kustomize"
+    - https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+  - - "Kubernetes: RBAC"
+    - https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+items:
+  - title:
+      en: Declarative work
+      pt: Trabalho declarativo
+    items:
+      - run: kubectl diff -f app.yaml
+        text:
+          en: What would change
+          pt: O que mudaria
+      - run: kubectl apply -f app.yaml
+        text:
+          en: Make it so
+          pt: Torná-lo real
+      - run: kubectl apply -k overlays/production
+        text:
+          en: With Kustomize
+          pt: Com o Kustomize
+      - run: kubectl kustomize overlays/production
+        text:
+          en: Only show the result
+          pt: Só mostrar o resultado
+      - run: helm upgrade --install web ./chart -f production.yaml
+        text:
+          en: With Helm
+          pt: Com o Helm
+  - title:
+      en: Your own APIs
+      pt: As tuas APIs
+    items:
+      - run: kubectl get crd
+        text:
+          en: The types that were added
+          pt: Os tipos que foram acrescentados
+      - run: kubectl explain database.spec
+        text:
+          en: The fields of a type
+          pt: Os campos de um tipo
+      - run: kubectl api-resources --api-group=platform.example.com
+        text:
+          en: The types of one group
+          pt: Os tipos de um grupo
+  - title:
+      en: Guardrails
+      pt: Guardrails
+    items:
+      - run: kubectl auth can-i --list --as=ana -n shop
+        text:
+          en: What a user can do
+          pt: O que um utilizador pode fazer
+      - run: kubectl label ns shop pod-security.kubernetes.io/enforce=restricted
+        text:
+          en: The strictest level for Pods
+          pt: O nível mais estrito para Pods
+      - run: cosign verify <image>
+        text:
+          en: Check a signature
+          pt: Verificar uma assinatura
+      - run: kubectl get events --sort-by=.lastTimestamp
+        text:
+          en: What happened
+          pt: O que aconteceu

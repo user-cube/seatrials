@@ -1,0 +1,12 @@
+topic: environments-and-infrastructure
+question: What is an ephemeral environment?
+correct: One that exists only for a short time, such as for a pull request
+wrong:
+  - One that has no copies, such as a database with only one server
+  - One that has no network, such as a laptop without a connection
+  - One that has no owner, such as a cluster that nobody is using now
+explanation:
+  en: It is created automatically, and removed at the end. So tests do not wait for each other.
+  pt: É criado automaticamente, e removido no fim. Assim, os testes não esperam uns pelos outros.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

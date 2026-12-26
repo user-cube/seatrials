@@ -1,0 +1,12 @@
+topic: platform-goals
+question: In the CNCF maturity model, developers use the platform because it is really useful for them. What is the name of this level of adoption?
+correct: Intrinsic pull
+wrong:
+  - Extrinsic push
+  - Erratic
+  - By request
+explanation:
+  en: With extrinsic push, they use it because someone tells them.
+  pt: Com extrinsic push, usam-na porque alguém lhes diz.
+source: https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/
+reviewedBy: []

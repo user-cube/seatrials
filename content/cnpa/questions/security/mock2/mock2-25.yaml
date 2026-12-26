@@ -1,0 +1,12 @@
+topic: secure-communication
+question: What does a NetworkPolicy do?
+correct: It says which Pods can speak to which
+wrong:
+  - It encrypts the traffic between Pods
+  - It gives a certificate to each Pod
+  - It limits the bandwidth of each Pod
+explanation:
+  en: It needs a network plugin that supports it. For encryption, use mTLS or WireGuard.
+  pt: Precisa de um plugin de rede que a suporte. Para cifrar, usa mTLS ou WireGuard.
+source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+reviewedBy: []

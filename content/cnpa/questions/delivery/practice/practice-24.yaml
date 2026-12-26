@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: What is a quality gate?
+correct: A check that must pass before the next step
+wrong:
+  - A network rule at the border of the cluster
+  - A meeting at which the users choose a name
+  - A page with the best projects of the year
+explanation:
+  en: "For example: tests pass, and no critical vulnerability."
+  pt: "Por exemplo: os testes passam, e não há vulnerabilidades críticas."
+source: https://dora.dev/capabilities/continuous-delivery/
+reviewedBy: []

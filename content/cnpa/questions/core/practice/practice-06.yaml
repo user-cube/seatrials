@@ -1,0 +1,12 @@
+topic: environments-and-infrastructure
+question: What does immutable infrastructure mean?
+correct: You replace a server, and do not change it
+wrong:
+  - You never replace a server, in ten years
+  - You change a server only with a password
+  - You use the same server for all the teams
+explanation:
+  en: A new image has the change. So all the servers are the same.
+  pt: Uma imagem nova tem a mudança. Assim, todos os servidores são iguais.
+source: https://opengitops.dev/
+reviewedBy: []

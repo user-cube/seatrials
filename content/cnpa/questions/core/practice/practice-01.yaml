@@ -1,0 +1,12 @@
+topic: declarative-resources
+question: What does Kustomize do?
+correct: It changes a common base for each environment, without templates
+wrong:
+  - It stores the images of each environment, with a scan for each one
+  - It creates a new cluster for each environment, and removes it later
+  - It writes the tests of each environment, from the code of the service
+explanation:
+  en: "It is part of kubectl: kubectl apply -k <folder>."
+  pt: "Faz parte do kubectl: kubectl apply -k <pasta>."
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+reviewedBy: []

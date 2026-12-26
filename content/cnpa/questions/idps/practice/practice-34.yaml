@@ -1,0 +1,12 @@
+topic: service-catalogs
+question: What does API-driven mean for a service catalog?
+correct: Other tools can read it and change it
+wrong:
+  - Only people can write in its web form
+  - It has only services with a public API
+  - It works only when there is a gateway
+explanation:
+  en: So a pipeline can register a service, and a bot can check the owners.
+  pt: Assim, uma pipeline pode registar um serviço, e um bot pode verificar os donos.
+source: https://backstage.io/docs/features/software-catalog/software-catalog-api/
+reviewedBy: []

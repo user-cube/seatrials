@@ -1,0 +1,25 @@
+summary:
+  en: CI makes an artifact. CD takes it to the users.
+  pt: O CI faz um artefacto. O CD leva-o aos utilizadores.
+concepts:
+  - term:
+      en: Artifact
+      pt: Artefacto
+    text:
+      en: Build it once. Use it everywhere.
+      pt: Constrói uma vez. Usa em todo o lado.
+  - term:
+      en: Quality gate
+      pt: Quality gate
+    text:
+      en: Must pass before the next step.
+      pt: Tem de passar antes do passo seguinte.
+  - term:
+      en: With GitOps
+      pt: Com GitOps
+    text:
+      en: CI writes the new tag in Git, and stops there.
+      pt: O CI escreve a tag nova no Git, e para aí.
+exam:
+  - en: The configuration is outside the image.
+    pt: A configuração está fora da imagem.

@@ -1,0 +1,12 @@
+topic: efficiency-and-productivity
+question: Management wants to measure productivity by lines of code. Why is this a bad idea?
+correct: More code is not more value
+wrong:
+  - Code has no lines in the cloud
+  - The number is too hard to count
+  - The number is always the same
+explanation:
+  en: When a measure becomes a target, people work for the number. Use several measures together.
+  pt: Quando uma medida se torna um objetivo, as pessoas trabalham para o número. Usa várias medidas em conjunto.
+source: https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/
+reviewedBy: []

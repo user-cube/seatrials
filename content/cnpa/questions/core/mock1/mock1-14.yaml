@@ -1,0 +1,12 @@
+topic: platform-goals
+question: What does "platform as a product" mean?
+correct: The team learns what its users need, and improves it
+wrong:
+  - The company sells the platform to other companies too
+  - The platform has a price for each command of the users
+  - The platform is bought from a vendor and never changes
+explanation:
+  en: It has users, a roadmap, documentation and feedback, as any other product.
+  pt: Tem utilizadores, um roadmap, documentação e feedback, como qualquer outro produto.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

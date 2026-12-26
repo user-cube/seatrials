@@ -1,0 +1,12 @@
+topic: policy-engines
+question: You add a new policy to a cluster with many teams. How do you start?
+correct: In audit mode, to see what would fail
+wrong:
+  - In enforce mode, at the busiest time
+  - On production first, and tests later
+  - Without a message to the other teams
+explanation:
+  en: Then the teams correct their resources, and you enforce it.
+  pt: Depois as equipas corrigem os seus recursos, e tu passas a impô-la.
+source: https://kyverno.io/docs/introduction/
+reviewedBy: []

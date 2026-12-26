@@ -1,0 +1,12 @@
+topic: gitops-environments
+question: You manage 30 clusters with Argo CD. Which object creates an Application for each of them?
+correct: ApplicationSet
+wrong:
+  - AppProject
+  - ConfigMap
+  - StatefulSet
+explanation:
+  en: A generator gives the list, such as the clusters that Argo CD knows.
+  pt: Um generator dá a lista, como os clusters que o Argo CD conhece.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/application-set/
+reviewedBy: []

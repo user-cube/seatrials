@@ -1,0 +1,27 @@
+summary:
+  en: Look, compare, act. Again and again.
+  pt: Vê, compara, age. Uma e outra vez.
+concepts:
+  - term:
+      en: spec
+      pt: spec
+    text:
+      en: What you want.
+      pt: O que queres.
+  - term:
+      en: status
+      pt: status
+    text:
+      en: What is there now.
+      pt: O que está lá agora.
+  - term:
+      en: Controller
+      pt: Controller
+    text:
+      en: Brings the second to the first.
+      pt: Leva o segundo ao primeiro.
+exam:
+  - en: It works with the state, so it recovers after a stop.
+    pt: Trabalha com o estado, por isso recupera depois de uma paragem.
+  - en: "Eventually consistent: wait for the Ready condition."
+    pt: "Eventually consistent: espera pela condição Ready."

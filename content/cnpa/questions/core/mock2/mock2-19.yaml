@@ -1,0 +1,12 @@
+topic: continuous-delivery
+question: You want to deploy new code, but show the feature only next week. What do you use?
+correct: A feature flag
+wrong:
+  - A second cluster
+  - A longer branch
+  - A new image tag
+explanation:
+  en: Deployment and release are then two different moments.
+  pt: O deployment e a release são então dois momentos diferentes.
+source: https://openfeature.dev/docs/reference/intro/
+reviewedBy: []

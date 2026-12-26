@@ -1,0 +1,12 @@
+topic: platform-architecture
+question: Which one is a capability of a platform, and not an interface?
+correct: A managed database
+wrong:
+  - A web portal
+  - A command-line tool
+  - A project template
+explanation:
+  en: The interfaces give access to the capabilities.
+  pt: As interfaces dão acesso às capacidades.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: environments-and-infrastructure
+question: What is the difference between IaaS and PaaS?
+correct: With PaaS, you bring the code, and not the servers
+wrong:
+  - With PaaS, you bring the servers, and not the code
+  - With IaaS, you bring nothing, and pay for the users
+  - With IaaS, you bring the network, and not the disks
+explanation:
+  en: IaaS gives you machines, networks and disks. An internal platform can use both.
+  pt: IaaS dá-te máquinas, redes e discos. Uma plataforma interna pode usar os dois.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

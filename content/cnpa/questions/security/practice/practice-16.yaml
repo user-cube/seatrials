@@ -1,0 +1,12 @@
+topic: secure-communication
+question: Which project manages TLS certificates in Kubernetes?
+correct: cert-manager
+wrong:
+  - Fluent Bit
+  - Karpenter
+  - Argo Workflows
+explanation:
+  en: It asks an issuer, such as Let's Encrypt, and renews them in time.
+  pt: Pede-os a um issuer, como o Let's Encrypt, e renova-os a tempo.
+source: https://cert-manager.io/docs/
+reviewedBy: []

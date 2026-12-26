@@ -1,0 +1,12 @@
+topic: ci-pipelines
+question: Which tag is best for an image that CI builds?
+correct: The hash of the Git commit
+wrong:
+  - latest
+  - The name of the developer
+  - The day of the week
+explanation:
+  en: It is unique, and tells you which code is inside. latest can change at any time.
+  pt: É única, e diz-te que código está lá dentro. latest pode mudar a qualquer momento.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: The rules are code. The cluster applies them to each request.
+  pt: As regras são código. O cluster aplica-as a cada pedido.
+concepts:
+  - term:
+      en: Validate
+      pt: Validar
+    text:
+      en: Yes or no.
+      pt: Sim ou não.
+  - term:
+      en: Mutate
+      pt: Mutar
+    text:
+      en: Change the request. Runs first.
+      pt: Muda o pedido. Corre primeiro.
+  - term:
+      en: OPA Gatekeeper
+      pt: OPA Gatekeeper
+    text:
+      en: Rego.
+      pt: Rego.
+  - term:
+      en: Kyverno
+      pt: Kyverno
+    text:
+      en: YAML, with CEL.
+      pt: YAML, com CEL.
+exam:
+  - en: Start in audit mode. Enforce later.
+    pt: Começa em modo audit. Impõe depois.
+  - en: Run the same policies in CI.
+    pt: Corre as mesmas políticas no CI.

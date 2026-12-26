@@ -1,0 +1,12 @@
+topic: continuous-integration
+question: What is continuous integration?
+correct: Small changes go to the main branch often, with automatic tests
+wrong:
+  - Big changes go to the main branch at the end of each quarter
+  - All of the changes go to production, without any of the tests
+  - All of the teams use the same language and the same framework
+explanation:
+  en: Problems are small, and you find them on the same day.
+  pt: Os problemas são pequenos, e encontra-los no mesmo dia.
+source: https://dora.dev/capabilities/continuous-integration/
+reviewedBy: []

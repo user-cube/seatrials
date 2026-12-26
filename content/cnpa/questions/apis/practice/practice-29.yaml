@@ -1,0 +1,12 @@
+topic: platform-apis
+question: A new version of a CRD has another field name. How do you change it without breaking the users?
+correct: Serve the two versions for a time, with a conversion
+wrong:
+  - Delete the CRD, and create it again with the new name
+  - Change the field at night, when few people are working
+  - Give the users another cluster, with only the new version
+explanation:
+  en: If you delete a CRD, all of its objects are deleted too.
+  pt: Se apagares um CRD, todos os seus objetos também são apagados.
+source: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning/
+reviewedBy: []

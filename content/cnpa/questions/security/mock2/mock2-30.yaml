@@ -1,0 +1,12 @@
+topic: kubernetes-security
+question: What does a Role give, that a ClusterRole does not?
+correct: Permissions in only one namespace
+wrong:
+  - Permissions for only one person
+  - Permissions for only one hour
+  - Permissions with no verbs at all
+explanation:
+  en: A RoleBinding gives it to users, groups or service accounts.
+  pt: Um RoleBinding dá-o a utilizadores, grupos ou service accounts.
+source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+reviewedBy: []

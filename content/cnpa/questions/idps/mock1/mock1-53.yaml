@@ -1,0 +1,12 @@
+topic: developer-portals
+question: What is the relation between a developer portal and a platform?
+correct: The portal is one interface to the platform
+wrong:
+  - The portal is the infrastructure of the platform
+  - The two are different names for the same thing
+  - The platform is a page inside of the portal
+explanation:
+  en: "You can have a platform without a portal: with an API and a CLI."
+  pt: "Podes ter uma plataforma sem portal: com uma API e um CLI."
+source: https://internaldeveloperplatform.org/what-is-an-internal-developer-platform/
+reviewedBy: []

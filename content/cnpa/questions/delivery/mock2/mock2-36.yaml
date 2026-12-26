@@ -1,0 +1,12 @@
+topic: incident-response
+question: Who coordinates a big incident?
+correct: One incident commander
+wrong:
+  - All the people at once
+  - The person who made the change
+  - The first customer who calls
+explanation:
+  en: Others do the changes, and another person writes the updates.
+  pt: Outros fazem as mudanças, e outra pessoa escreve as atualizações.
+source: https://sre.google/sre-book/managing-incidents/
+reviewedBy: []

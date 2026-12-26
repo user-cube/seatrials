@@ -1,0 +1,12 @@
+topic: incident-response
+question: What is a blameless postmortem?
+correct: A text on what happened and what to improve, without guilt
+wrong:
+  - A meeting where a team decides who must leave the company
+  - A report that hides the incident from all of the customers
+  - A test that is done after the end of life of an old service
+explanation:
+  en: People then tell what really happened, and the system gets better.
+  pt: As pessoas contam então o que aconteceu mesmo, e o sistema melhora.
+source: https://sre.google/sre-book/postmortem-culture/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: declarative-resources
+question: What does declarative management mean?
+correct: You describe the result, and a tool makes it real
+wrong:
+  - You write each step, and a tool does it in this order
+  - You type the commands, and a tool records all of them
+  - You approve every change, and a person then makes it
+explanation:
+  en: "The other way is imperative: create this, then change that."
+  pt: "A outra forma é imperativa: cria isto, depois muda aquilo."
+source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/
+reviewedBy: []

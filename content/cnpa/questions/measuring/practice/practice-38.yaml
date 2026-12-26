@@ -1,0 +1,12 @@
+topic: efficiency-and-productivity
+question: Which three things does the CNCF paper suggest to measure in a platform?
+correct: User satisfaction, efficiency, delivery to the customers
+wrong:
+  - Lines of code, hours in the office, number of meetings
+  - Size of the team, number of tools, age of the servers
+  - Price of the licences, speed of the disks, user names
+explanation:
+  en: For example, a survey, the time from request to result, and the DORA metrics.
+  pt: Por exemplo, um inquérito, o tempo do pedido ao resultado, e as métricas DORA.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

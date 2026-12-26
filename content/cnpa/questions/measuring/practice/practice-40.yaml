@@ -1,0 +1,12 @@
+topic: dora-metrics
+question: Which two DORA metrics describe instability?
+correct: Change fail rate and deployment rework rate
+wrong:
+  - Change lead time and deployment frequency
+  - Deployment frequency and recovery time
+  - Change lead time and number of incidents
+explanation:
+  en: "The other three describe throughput: lead time, frequency and recovery time."
+  pt: "As outras três descrevem throughput: lead time, frequência e tempo de recuperação."
+source: https://dora.dev/guides/dora-metrics/
+reviewedBy: []

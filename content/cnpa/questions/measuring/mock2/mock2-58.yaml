@@ -1,0 +1,12 @@
+topic: dora-metrics
+question: Which one is not a DORA metric?
+correct: Number of commits for each developer
+wrong:
+  - Deployment frequency
+  - Change lead time
+  - Change fail rate
+explanation:
+  en: The others are failed deployment recovery time and deployment rework rate.
+  pt: As outras são failed deployment recovery time e deployment rework rate.
+source: https://dora.dev/guides/dora-metrics/
+reviewedBy: []

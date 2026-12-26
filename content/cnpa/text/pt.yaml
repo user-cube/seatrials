@@ -1,0 +1,112 @@
+intro: "Exames de treino e perguntas por tema sobre platform engineering: self-service, GitOps, segurança e métricas. Primeiro estuda, depois testa-te aqui."
+mockp: 60 perguntas em 90 minutos, totalmente em inglês, como no exame real. Podes guardar e continuar depois.
+topicp: O currículo em 27 temas, com resposta imediata. Cada bloco é uma pergunta e fica preenchido quando a acertas.
+mocks:
+  mock1:
+    - "Mock 1: diagnóstico"
+    - Para veres em que ponto estás, depois de estudares
+  mock2:
+    - "Mock 2: ensaio geral"
+    - Outras 60 novas. Guarda-o para os últimos dias
+  mix:
+    - "Mock final: misto"
+    - 60 com os mesmos pesos, a começar pelas que erraste
+  all:
+    - "Boss final: todas as perguntas"
+    - Todas as perguntas do site, mocks e treino, sem relógio. Guarda e continua quando quiseres
+conf:
+  - - Plataforma / portal
+    - Todas as capacidades / uma página web para lá chegar.
+  - - Platform engineering / DevOps
+    - Constrói o produto para as equipas / a cultura entre as equipas.
+  - - Golden path / regra
+    - Fácil e opcional / tens de.
+  - - Declarativo / imperativo
+    - O resultado / os passos.
+  - - Continuous delivery / deployment
+    - Uma pessoa decide / é automático.
+  - - Deployment / release
+    - O código está lá / os utilizadores veem-no.
+  - - Canary / blue-green
+    - Uma parte dos utilizadores / todos de uma vez.
+  - - Pull / push
+    - O agente lê o Git / o CI escreve no cluster.
+  - - CRD / controller
+    - O novo tipo / o que o faz fazer algo.
+  - - Crossplane / Cluster API
+    - Qualquer recurso de cloud / clusters de Kubernetes.
+  - - NetworkPolicy / mTLS
+    - Quem pode ligar / quem é, e cifra.
+  - - SBOM / assinatura / provenance
+    - O que tem / quem assinou / como foi construído.
+  - - ResourceQuota / LimitRange
+    - Para o namespace / para cada container.
+  - - Change fail rate / rework rate
+    - Deployments que falharam / deployments que não estavam planeados.
+labs:
+  - "Drift: uma mudança à mão. O kubectl diff mostra-a, e o próximo apply repõe as 2 réplicas do ficheiro."
+  - Dois ambientes a partir de uma base. As diferenças são só duas linhas.
+  - "A tua própria API, com um só campo. huge é rejeitado. blog existe, mas nada corre: não há controller."
+  - Um operator muito pequeno, durante um minuto. Cria, repara e escala. No fim, a owner reference remove o Deployment.
+  - Uma política, com uma mensagem que ajuda. A primeira tentativa falha, e a segunda tem a label.
+  - "Uma casa para uma equipa: segurança dos Pods, uma quota e permissões. A ana só pode criar Pods aqui, e só seguros."
+  - Limpa tudo.
+facts:
+  - - "60"
+    - perguntas de escolha múltipla
+  - - 90 min
+    - online, com vigilante remoto
+  - - 75%
+    - para passar, ou 45 certas
+  - - 250 USD
+    - só o exame, com duas tentativas
+  - - 12 meses
+    - para marcar e fazer
+  - - 2 anos
+    - de validade
+rules:
+  - - Identificação
+    - - Documento original, físico, dentro da validade e emitido pelo Estado, como passaporte, cartão de identificação nacional ou carta de condução.
+      - Tem de mostrar nome, fotografia e assinatura. Documentos biométricos sem assinatura são aceites.
+      - Fotocópias, versões digitais e documentos provisórios não são aceites.
+      - O primeiro e o último nome têm de ser exatamente iguais aos da conta Linux Foundation. Não os podes mudar depois de começar o check-in.
+  - - Computador
+    - - Usa um computador pessoal. Os de trabalho são desaconselhados e as máquinas virtuais não são permitidas.
+      - Um só monitor ativo, microfone a funcionar e uma webcam que possas mover.
+      - Faz o teste de sistema da PSI alguns dias antes e reinicia o computador antes do exame.
+      - Fecha tudo o resto. Desliga a firewall e a análise do antivírus se puderes, e volta a ligá-las no fim.
+  - - Sala e secretária
+    - - Sala sossegada, privada e bem iluminada, com a porta fechada e mais ninguém lá dentro.
+      - Nada em cima nem por baixo da secretária, e sem papéis nas paredes.
+      - Sem janela ou luz forte atrás de ti.
+  - - Check-in
+    - - O botão "Take Exam" abre 30 minutos antes da hora marcada.
+      - Fotografas o documento, tiras uma selfie e mostras a sala com a webcam.
+      - Começa no máximo 30 minutos depois da hora marcada. A partir daí perdes a tentativa, sem reembolso.
+      - Só podes cancelar ou remarcar até 24 horas antes.
+  - - Durante o exame
+    - - Sem notas, sites, telemóvel, smartwatch ou segundo dispositivo.
+      - Não leias as perguntas em voz alta nem saias do alcance da webcam sem autorização.
+      - Sem comida nem pastilhas. Podes beber líquidos transparentes em garrafa ou copo transparente, sem rótulo.
+  - - Depois
+    - - O resultado chega por email em 24 horas.
+      - Nunca partilhes perguntas do exame, nem de memória. Podes perder as certificações.
+      - Para renovar, volta a passar no CNPA antes de expirar.
+links:
+  - - Página do exame CNPA
+    - https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineering-associate-cnpa/
+  - - Currículo (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Manual do candidato
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - Instruções para exames de escolha múltipla
+    - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
+  - - Teste de sistema da PSI
+    - https://syscheck.bridge.psiexams.com/
+checked: "Verificado nas páginas oficiais a 25 de dezembro de 2026. As regras e os preços mudam, por isso confirma lá antes do exame. A página oficial não diz quantas perguntas há: 60 é o que diz a maioria das fontes."
+courses:
+  - - CNCF Platforms White Paper
+    - https://tag-app-delivery.cncf.io/whitepapers/platforms/
+    - As ideias e as palavras do exame. Depois, lê sobre as métricas DORA e os quatro princípios de GitOps.
+refhint: CRD, SLSA, lead time…
+noteshint: Golden path, IDP, drift…

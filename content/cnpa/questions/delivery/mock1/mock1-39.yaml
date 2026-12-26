@@ -1,0 +1,12 @@
+topic: ci-and-cd
+question: Why do you build an image once, and use it in all the environments?
+correct: You release exactly what you tested
+wrong:
+  - You need only one environment then
+  - You do not need a registry anymore
+  - You can change it by hand later
+explanation:
+  en: The configuration is different, and comes from outside the image.
+  pt: A configuração é diferente, e vem de fora da imagem.
+source: https://dora.dev/capabilities/continuous-delivery/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: pipeline-security
+question: What does provenance say about an artifact?
+correct: Where, when and how it was built
+wrong:
+  - How many people now use it
+  - What it costs in each month
+  - Which bugs it has in the code
+explanation:
+  en: The build system writes and signs it. So nobody can say that another image is yours.
+  pt: O sistema de build escreve-a e assina-a. Assim, ninguém pode dizer que outra imagem é tua.
+source: https://slsa.dev/spec/v1.2/build-provenance
+reviewedBy: []

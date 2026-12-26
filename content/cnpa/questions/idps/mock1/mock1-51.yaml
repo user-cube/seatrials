@@ -1,0 +1,12 @@
+topic: simplified-access
+question: What does self-service mean in a platform?
+correct: A developer gets what they need, without a ticket
+wrong:
+  - A developer repairs the servers, without any help
+  - A developer pays for the servers, with their own card
+  - A developer writes the platform, in their free time
+explanation:
+  en: For example, a database from a form or from one command.
+  pt: Por exemplo, uma base de dados a partir de um formulário ou de um comando.
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

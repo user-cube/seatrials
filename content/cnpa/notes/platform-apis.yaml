@@ -1,0 +1,27 @@
+summary:
+  en: A CRD adds your own type to the Kubernetes API.
+  pt: Um CRD acrescenta o teu tipo à API do Kubernetes.
+concepts:
+  - term:
+      en: Schema
+      pt: Schema
+    text:
+      en: Which fields and values are valid.
+      pt: Que campos e valores são válidos.
+  - term:
+      en: Custom resource
+      pt: Custom resource
+    text:
+      en: One object of your type.
+      pt: Um objeto do teu tipo.
+  - term:
+      en: Abstraction
+      pt: Abstração
+    text:
+      en: Few fields. The platform decides the rest.
+      pt: Poucos campos. A plataforma decide o resto.
+exam:
+  - en: A CRD without a controller only stores data.
+    pt: Um CRD sem controller só guarda dados.
+  - en: Delete a CRD, and all of its objects are gone.
+    pt: Apaga um CRD, e todos os seus objetos desaparecem.

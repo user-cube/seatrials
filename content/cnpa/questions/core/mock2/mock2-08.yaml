@@ -1,0 +1,12 @@
+topic: environments-and-infrastructure
+question: Two tenants do not trust each other. Which separation is the strongest?
+correct: A cluster for each one
+wrong:
+  - A namespace for each one
+  - A label for each one
+  - A Deployment for each one
+explanation:
+  en: It costs more, and is more work. A virtual control plane is something between the two.
+  pt: Custa mais, e dá mais trabalho. Um control plane virtual fica entre as duas.
+source: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+reviewedBy: []

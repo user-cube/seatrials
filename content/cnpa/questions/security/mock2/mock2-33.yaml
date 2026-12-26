@@ -1,0 +1,12 @@
+topic: pipeline-security
+question: Which scan finds a password that someone committed to Git?
+correct: Secret scanning
+wrong:
+  - Load testing
+  - Dependency scanning
+  - Unit testing
+explanation:
+  en: Then change the password. It stays in the history, so to delete the line is not enough.
+  pt: Depois, muda a password. Ela fica no histórico, por isso apagar a linha não chega.
+source: https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning
+reviewedBy: []

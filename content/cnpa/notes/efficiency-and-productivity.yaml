@@ -1,0 +1,27 @@
+summary:
+  en: Measure what the users get, and not what the team installs.
+  pt: Mede o que os utilizadores recebem, e não o que a equipa instala.
+concepts:
+  - term:
+      en: Satisfaction
+      pt: Satisfação
+    text:
+      en: Surveys, and how many teams choose it.
+      pt: Inquéritos, e quantas equipas a escolhem.
+  - term:
+      en: Efficiency
+      pt: Eficiência
+    text:
+      en: The time from a request to its result.
+      pt: O tempo do pedido ao resultado.
+  - term:
+      en: Onboarding
+      pt: Onboarding
+    text:
+      en: The time to the first change.
+      pt: O tempo até à primeira mudança.
+exam:
+  - en: A measure that becomes a target is not a good measure anymore.
+    pt: Uma medida que se torna objetivo deixa de ser uma boa medida.
+  - en: Lines of code are not productivity.
+    pt: Linhas de código não são produtividade.

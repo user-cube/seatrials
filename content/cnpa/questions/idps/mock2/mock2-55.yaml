@@ -1,0 +1,12 @@
+topic: ai-in-platforms
+question: An AI agent makes changes in the platform. Which limits should it have?
+correct: "The same as a person: identity, permissions, policies"
+wrong:
+  - None, because it does not make the same mistakes
+  - Only a limit of cost, because it has no feelings
+  - Admin permissions, because it must never be stopped
+explanation:
+  en: And a review for changes with risk. Golden paths and policies help people and agents.
+  pt: E uma revisão para mudanças com risco. Golden paths e políticas ajudam pessoas e agentes.
+source: https://dora.dev/capabilities/platform-engineering/
+reviewedBy: []

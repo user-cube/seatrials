@@ -1,0 +1,12 @@
+topic: reconciliation-loop
+question: What does "eventually consistent" mean for a controller?
+correct: The state becomes right after some time
+wrong:
+  - The state is right at the same moment
+  - The state is right only at the weekend
+  - The state is never right in a cluster
+explanation:
+  en: You apply, and the work goes on after the answer. Wait for a condition, such as Ready.
+  pt: Aplicas, e o trabalho continua depois da resposta. Espera por uma condição, como Ready.
+source: https://kubernetes.io/docs/concepts/architecture/controller/
+reviewedBy: []

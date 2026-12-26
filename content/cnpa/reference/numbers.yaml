@@ -1,0 +1,38 @@
+sources:
+  - - OpenGitOps
+    - https://opengitops.dev/
+  - - DORA metrics
+    - https://dora.dev/guides/dora-metrics/
+  - - Team Topologies
+    - https://teamtopologies.com/key-concepts
+  - - "SLSA: Build levels"
+    - https://slsa.dev/spec/v1.2/build-track-basics
+items:
+  - value: 36%
+    text:
+      en: of the exam is the core fundamentals
+      pt: do exame são os fundamentos
+  - value: "4"
+    text:
+      en: principles of GitOps
+      pt: princípios de GitOps
+  - value: "5"
+    text:
+      en: "DORA metrics: 3 for throughput, 2 for instability"
+      pt: "métricas DORA: 3 para throughput, 2 para instabilidade"
+  - value: 4 + 3
+    text:
+      en: types of teams, and ways to work together, in Team Topologies
+      pt: tipos de equipas, e formas de trabalhar em conjunto, em Team Topologies
+  - value: 3 levels
+    text:
+      en: in the Pod Security Standards
+      pt: nos Pod Security Standards
+  - value: L1 to L3
+    text:
+      en: the levels of the SLSA build track
+      pt: os níveis da SLSA build track
+  - value: 1 hour
+    text:
+      en: is how long Kubernetes keeps events, by default
+      pt: é quanto o Kubernetes guarda eventos, por omissão

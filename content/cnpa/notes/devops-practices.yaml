@@ -1,0 +1,33 @@
+summary:
+  en: DevOps shares the responsibility. A platform makes this easier.
+  pt: DevOps partilha a responsabilidade. Uma plataforma torna isto mais fácil.
+concepts:
+  - term:
+      en: Stream-aligned team
+      pt: Equipa stream-aligned
+    text:
+      en: Delivers value to the customers.
+      pt: Entrega valor aos clientes.
+  - term:
+      en: Platform team
+      pt: Equipa de plataforma
+    text:
+      en: Gives an internal product to the others.
+      pt: Dá um produto interno às outras.
+  - term:
+      en: Enabling team
+      pt: Equipa enabling
+    text:
+      en: Teaches, for some time.
+      pt: Ensina, durante algum tempo.
+  - term:
+      en: Shift left
+      pt: Shift left
+    text:
+      en: Find problems earlier.
+      pt: Encontrar problemas mais cedo.
+exam:
+  - en: A mature platform works X-as-a-Service.
+    pt: Uma plataforma madura funciona como X-as-a-Service.
+  - en: "Toil: manual work that repeats. Automate it."
+    pt: "Toil: trabalho manual que se repete. Automatiza-o."

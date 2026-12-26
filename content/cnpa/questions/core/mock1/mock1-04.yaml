@@ -1,0 +1,12 @@
+topic: devops-practices
+question: What is the main idea of DevOps?
+correct: Development and operations share the responsibility
+wrong:
+  - Operations writes the code, and development tests it
+  - One team does the work of all of the other teams
+  - All the servers are replaced with a cloud provider
+explanation:
+  en: "Platform engineering continues it: it gives the teams the tools to do this without a high load."
+  pt: "Platform engineering continua-a: dá às equipas as ferramentas para o fazer sem uma carga alta."
+source: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+reviewedBy: []

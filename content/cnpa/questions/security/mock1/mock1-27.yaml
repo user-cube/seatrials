@@ -1,0 +1,12 @@
+topic: policy-engines
+question: What does a policy engine such as Kyverno or OPA Gatekeeper do in Kubernetes?
+correct: It checks requests against rules, before they are saved
+wrong:
+  - It checks the bill of the cloud, before it is paid
+  - It counts the Pods of a node, before they are stopped
+  - It tests the code of an application, before it is built
+explanation:
+  en: It is an admission controller. It can reject a request, or only report it.
+  pt: É um admission controller. Pode rejeitar um pedido, ou só reportá-lo.
+source: https://kyverno.io/docs/introduction/
+reviewedBy: []

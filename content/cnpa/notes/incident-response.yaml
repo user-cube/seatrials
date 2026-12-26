@@ -1,0 +1,27 @@
+summary:
+  en: First the service, then the cause.
+  pt: Primeiro o serviço, depois a causa.
+concepts:
+  - term:
+      en: Incident commander
+      pt: Incident commander
+    text:
+      en: Coordinates. Does not repair.
+      pt: Coordena. Não repara.
+  - term:
+      en: Runbook
+      pt: Runbook
+    text:
+      en: The steps for a known problem.
+      pt: Os passos para um problema conhecido.
+  - term:
+      en: Postmortem
+      pt: Postmortem
+    text:
+      en: What happened, and what to improve. No guilt.
+      pt: O que aconteceu, e o que melhorar. Sem culpa.
+exam:
+  - en: "After a bad release: roll back first."
+    pt: "Depois de uma má release: primeiro volta atrás."
+  - en: An alert that needs no action must go.
+    pt: Um alerta que não precisa de ação tem de sair.

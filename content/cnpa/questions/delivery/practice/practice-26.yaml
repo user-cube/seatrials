@@ -1,0 +1,12 @@
+topic: gitops-workflows
+question: Which two CNCF projects are GitOps agents?
+correct: Argo CD and Flux
+wrong:
+  - Helm and Harbor
+  - Jaeger and Loki
+  - Istio and Linkerd
+explanation:
+  en: Both run in the cluster, and read Git, Helm repositories or OCI artifacts.
+  pt: Os dois correm no cluster, e leem Git, repositórios Helm ou artefactos OCI.
+source: https://fluxcd.io/flux/concepts/
+reviewedBy: []

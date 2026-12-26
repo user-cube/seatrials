@@ -1,0 +1,12 @@
+topic: dora-metrics
+question: A team made 40 deployments, and 4 needed an urgent correction. What is the change fail rate?
+correct: 10%
+wrong:
+  - 4%
+  - 40%
+  - 90%
+explanation:
+  en: 4 of 40. It measures the instability of the delivery.
+  pt: 4 em 40. Mede a instabilidade da entrega.
+source: https://dora.dev/guides/dora-metrics/
+reviewedBy: []

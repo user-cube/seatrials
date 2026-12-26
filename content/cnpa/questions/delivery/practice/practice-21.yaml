@@ -1,0 +1,12 @@
+topic: ci-pipelines
+question: Where does the definition of a pipeline belong?
+correct: In Git, next to the code
+wrong:
+  - In a web form of the CI tool
+  - In the head of an operator
+  - In a table of the database
+explanation:
+  en: You can review it, and each version of the code has the right pipeline.
+  pt: Podes revê-la, e cada versão do código tem a pipeline certa.
+source: https://dora.dev/capabilities/continuous-integration/
+reviewedBy: []

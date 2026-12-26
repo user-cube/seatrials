@@ -1,0 +1,12 @@
+topic: gitops-workflows
+question: Why do many teams keep the code and the manifests in two repositories?
+correct: A change of the configuration does not start a new build
+wrong:
+  - Git cannot have two types of files in the same repository
+  - The agent cannot read a repository that has source code
+  - The developers must not see how the service is deployed
+explanation:
+  en: The permissions and the history are then separate too.
+  pt: As permissões e o histórico ficam também separados.
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/
+reviewedBy: []

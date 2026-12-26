@@ -1,0 +1,12 @@
+topic: simplified-access
+question: What do developers value most in a platform, in the DORA study of 2025?
+correct: Clear feedback on the result of their tasks
+wrong:
+  - A large number of tools to choose from
+  - A new design of the portal each month
+  - A daily meeting with the platform team
+explanation:
+  en: When something fails, they must see what and why, and correct it alone.
+  pt: Quando algo falha, têm de ver o quê e porquê, e corrigi-lo sozinhos.
+source: https://dora.dev/capabilities/platform-engineering/
+reviewedBy: []

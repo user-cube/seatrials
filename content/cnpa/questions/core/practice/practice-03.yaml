@@ -1,0 +1,12 @@
+topic: devops-practices
+question: What does "you build it, you run it" mean?
+correct: The team that writes a service also operates it
+wrong:
+  - The person who writes code also buys the servers
+  - The team that builds the platform runs all services
+  - The company that writes the software sells it too
+explanation:
+  en: The platform makes this possible, without an expert in each team.
+  pt: A plataforma torna isto possível, sem um especialista em cada equipa.
+source: https://teamtopologies.com/key-concepts
+reviewedBy: []

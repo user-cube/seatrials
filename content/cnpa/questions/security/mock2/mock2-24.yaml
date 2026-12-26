@@ -1,0 +1,12 @@
+topic: observability
+question: Pods restart, and you want to know why. Where does Kubernetes write what happened to an object?
+correct: In its events
+wrong:
+  - In its labels
+  - In its image
+  - In its Service
+explanation:
+  en: kubectl describe shows them. They stay only for a short time, one hour by default.
+  pt: kubectl describe mostra-os. Ficam só durante pouco tempo, uma hora por omissão.
+source: https://kubernetes.io/docs/reference/kubernetes-api/core/event-v1/
+reviewedBy: []

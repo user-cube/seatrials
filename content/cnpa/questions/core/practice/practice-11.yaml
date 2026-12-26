@@ -1,0 +1,12 @@
+topic: continuous-integration
+question: What is a flaky test?
+correct: It sometimes fails, without a change in the code
+wrong:
+  - It always fails, because the code has an error
+  - It takes a long time, because it uses a browser
+  - It never fails, because it does not test anything
+explanation:
+  en: People then stop trusting the tests. Correct it, or remove it.
+  pt: As pessoas deixam então de confiar nos testes. Corrige-o, ou remove-o.
+source: https://dora.dev/capabilities/test-automation/
+reviewedBy: []

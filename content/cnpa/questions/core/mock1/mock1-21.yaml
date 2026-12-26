@@ -1,0 +1,12 @@
+topic: continuous-delivery
+question: You send a new version to 5% of the users first. What is the name of this?
+correct: Canary release
+wrong:
+  - Blue-green deployment
+  - Rolling back
+  - Feature branch
+explanation:
+  en: If the metrics are good, more users get it. Blue-green moves all of them at once.
+  pt: Se as métricas forem boas, mais utilizadores a recebem. Blue-green muda-os todos de uma vez.
+source: https://argo-rollouts.readthedocs.io/en/stable/concepts/
+reviewedBy: []

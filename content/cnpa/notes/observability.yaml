@@ -1,0 +1,33 @@
+summary:
+  en: Understand a system from what it emits.
+  pt: Compreender um sistema pelo que ele emite.
+concepts:
+  - term:
+      en: Metric
+      pt: Métrica
+    text:
+      en: A number over time. For alerts.
+      pt: Um número ao longo do tempo. Para alertas.
+  - term:
+      en: Trace
+      pt: Trace
+    text:
+      en: One request, through all the services.
+      pt: Um pedido, por todos os serviços.
+  - term:
+      en: Log
+      pt: Log
+    text:
+      en: What happened, in detail.
+      pt: O que aconteceu, em detalhe.
+  - term:
+      en: Event
+      pt: Evento
+    text:
+      en: What Kubernetes did with an object.
+      pt: O que o Kubernetes fez com um objeto.
+exam:
+  - en: "OpenTelemetry: one standard, for any backend."
+    pt: "OpenTelemetry: um padrão, para qualquer backend."
+  - en: "SLO: the target. Error budget: what is left."
+    pt: "SLO: o objetivo. Error budget: o que sobra."

@@ -1,0 +1,12 @@
+topic: service-catalogs
+question: What does a service catalog show?
+correct: Which services exist, and who owns them
+wrong:
+  - Which people work now, and on which days
+  - Which clouds exist, and what they cost
+  - Which bugs are open, and in which file
+explanation:
+  en: With links to the documentation, the API and the dashboards.
+  pt: Com ligações para a documentação, a API e os dashboards.
+source: https://backstage.io/docs/features/software-catalog/
+reviewedBy: []

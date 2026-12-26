@@ -406,7 +406,7 @@ test.describe('an exam that is coming soon', () => {
     await expect(card).toContainText('Coming soon');
     await expect(card.locator('a')).toHaveCount(0);
     await expect(page.locator('h2.group')).toHaveText(['Kubestronaut', 'Golden Kubestronaut']);
-    await expect(page.locator('a.examcard')).toHaveCount(14);
+    await expect(page.locator('a.examcard')).toHaveCount(15);
     await page.goto('/later');
     await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
   });

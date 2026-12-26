@@ -1,0 +1,12 @@
+topic: ai-in-platforms
+question: Which use of AI fits in a platform with low risk?
+correct: It explains why a pipeline failed
+wrong:
+  - It deletes old databases, alone
+  - It gives itself new permissions
+  - It approves its own changes
+explanation:
+  en: It suggests, and a person decides. More freedom comes with more trust and tests.
+  pt: Sugere, e uma pessoa decide. Mais liberdade vem com mais confiança e testes.
+source: https://dora.dev/capabilities/platform-engineering/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: platform-goals
+question: Nobody uses the new platform. The team built it for a year, and never spoke to the developers. What was missing?
+correct: Work with the users, as for any product
+wrong:
+  - More features, for the rarest use cases
+  - A rule that forbids all the other tools
+  - A faster language for the platform code
+explanation:
+  en: Interviews, a first version for one team, and feedback. A rule only hides the problem.
+  pt: Entrevistas, uma primeira versão para uma equipa, e feedback. Uma regra só esconde o problema.
+source: https://dora.dev/capabilities/platform-engineering/
+reviewedBy: []

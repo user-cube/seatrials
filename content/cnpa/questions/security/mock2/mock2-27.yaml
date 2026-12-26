@@ -1,0 +1,12 @@
+topic: policy-engines
+question: When does a validating admission policy run?
+correct: After the authorization, and before the object is saved
+wrong:
+  - Before the user is known, as the first step of all steps
+  - After the Pod has started, and one time in each minute
+  - Before the image is built, as a step of the CI pipeline
+explanation:
+  en: "kubectl get does not go through it: it only sees creates, updates, deletes and connects."
+  pt: "kubectl get não passa por ela: só vê create, update, delete e connect."
+source: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+reviewedBy: []

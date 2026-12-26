@@ -1,0 +1,12 @@
+topic: gitops-environments
+question: How do you promote a version from staging to production with GitOps?
+correct: A pull request that changes the version for production
+wrong:
+  - A copy of the Pods from staging to the production cluster
+  - A new build of the image, with the name of production
+  - A restart of the agent, with the flag for production
+explanation:
+  en: The review is the approval, and the history of Git is the audit trail.
+  pt: A revisão é a aprovação, e o histórico do Git é o registo de auditoria.
+source: https://opengitops.dev/
+reviewedBy: []

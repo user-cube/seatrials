@@ -1,0 +1,12 @@
+topic: continuous-integration
+question: A team has branches that live for two months. What is the problem?
+correct: The merge is large, and brings many conflicts
+wrong:
+  - The repository becomes too small for the team
+  - The tests cannot run on more than one branch
+  - The registry deletes the images of the branch
+explanation:
+  en: In trunk-based development, a branch lives for hours, or for a few days.
+  pt: Em trunk-based development, um branch vive horas, ou poucos dias.
+source: https://dora.dev/capabilities/trunk-based-development/
+reviewedBy: []
