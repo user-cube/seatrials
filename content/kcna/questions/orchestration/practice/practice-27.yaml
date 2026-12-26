@@ -19,4 +19,7 @@ whyNot:
     en: Tolerations are about scheduling, not security.
     pt: As tolerations tratam do agendamento, não da segurança.
 source: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

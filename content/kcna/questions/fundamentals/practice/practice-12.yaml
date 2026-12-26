@@ -18,5 +18,5 @@ whyNot:
   It is needed for the members to use different versions:
     en: Members normally run the same version. The number of members does not matter for that.
     pt: Os membros correm normalmente a mesma versão. O número de membros não conta para isso.
-source: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
+source: https://etcd.io/docs/v3.6/faq/
 reviewedBy: []

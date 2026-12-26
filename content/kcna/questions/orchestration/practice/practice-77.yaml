@@ -19,4 +19,7 @@ whyNot:
     en: That is an image signature, made for example with Cosign.
     pt: Isso é uma assinatura de imagem, feita por exemplo com o Cosign.
 source: https://docs.docker.com/build/metadata/attestations/sbom/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

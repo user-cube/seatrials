@@ -19,4 +19,7 @@ whyNot:
     en: Those are part of the control plane of Kubernetes.
     pt: Esses fazem parte do control plane do Kubernetes.
 source: https://istio.io/latest/docs/ops/deployment/architecture/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

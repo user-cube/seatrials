@@ -19,4 +19,7 @@ whyNot:
     en: It scales applications by events, such as the length of a queue.
     pt: Escala aplicações com base em eventos, como o tamanho de uma fila.
 source: https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

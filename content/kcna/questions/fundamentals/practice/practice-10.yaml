@@ -19,4 +19,7 @@ whyNot:
     en: Kubernetes has no User object that you can describe.
     pt: O Kubernetes não tem nenhum objeto User que possas consultar.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

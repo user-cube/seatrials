@@ -19,4 +19,7 @@ whyNot:
     en: The files are meant to change, with review and history.
     pt: Os ficheiros são feitos para mudar, com revisão e histórico.
 source: https://glossary.cncf.io/infrastructure-as-code/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

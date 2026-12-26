@@ -19,4 +19,7 @@ whyNot:
     en: Traffic does not fix an application that stops.
     pt: O tráfego não corrige uma aplicação que para.
 source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

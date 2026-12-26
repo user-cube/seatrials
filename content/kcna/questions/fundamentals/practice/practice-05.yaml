@@ -19,4 +19,7 @@ whyNot:
     en: A Service is a network object. A sidecar runs in the Pod, beside the app.
     pt: Um Service é um objeto de rede. Um sidecar corre no Pod, ao lado da aplicação.
 source: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

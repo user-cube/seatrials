@@ -19,4 +19,7 @@ whyNot:
     en: It chooses which scheduler handles the Pod.
     pt: Escolhe que scheduler trata do Pod.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

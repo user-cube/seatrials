@@ -18,5 +18,5 @@ whyNot:
   Keeping a single replica to avoid inconsistent answers:
     en: With a single replica, one failure stops the service.
     pt: Com uma única réplica, uma falha para o serviço.
-source: https://glossary.cncf.io/self-healing/
+source: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
 reviewedBy: []

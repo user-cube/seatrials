@@ -18,5 +18,5 @@ whyNot:
   Google Cloud Platform:
     en: It is a commercial cloud. Google created Kubernetes, but donated it.
     pt: É uma cloud comercial. A Google criou o Kubernetes, mas doou-o.
-source: https://github.com/cncf/foundation/blob/HEAD/charter.md
+source: https://www.cncf.io/projects/kubernetes/
 reviewedBy: []

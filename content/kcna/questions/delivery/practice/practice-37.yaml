@@ -19,4 +19,7 @@ whyNot:
     en: That is a good habit, but CI is about integrating and testing changes.
     pt: É um bom hábito, mas o CI trata de integrar e testar alterações.
 source: https://glossary.cncf.io/continuous-integration/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

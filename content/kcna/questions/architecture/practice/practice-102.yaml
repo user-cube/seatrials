@@ -6,8 +6,8 @@ wrong:
   - Graduated
   - Archived
 explanation:
-  en: Sandbox is the entry level, for new ideas that still have to prove themselves. Projects then move up as adoption and governance grow. Archived ones are no longer active.
-  pt: Sandbox é o nível de entrada, para ideias novas que ainda têm de dar provas. Depois sobem de nível com a adoção e a governação. Os Archived já não estão ativos.
+  en: Sandbox is the entry level, for new ideas that still have to prove themselves. Projects then move up as adoption and governance grow. Archived ones are inactive or no longer recommended.
+  pt: Sandbox é o nível de entrada, para ideias novas que ainda têm de dar provas. Depois sobem de nível com a adoção e a governação. Os Archived estão inativos ou já não são recomendados.
 whyNot:
   Incubating:
     en: It is the next level, for projects with more adoption.
@@ -16,7 +16,7 @@ whyNot:
     en: It is the highest level, for stable projects that are widely adopted.
     pt: É o nível mais alto, para projetos estáveis e muito adotados.
   Archived:
-    en: It is for projects that are no longer active.
-    pt: É para projetos que já não estão ativos.
+    en: It is for projects that are inactive or no longer recommended.
+    pt: É para projetos inativos ou já não recomendados.
 source: https://github.com/cncf/toc/blob/HEAD/process/README.md
 reviewedBy: []

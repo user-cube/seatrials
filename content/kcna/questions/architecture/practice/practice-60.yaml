@@ -19,4 +19,7 @@ whyNot:
     en: Anyone can open a pull request. The TOC does not approve each contribution.
     pt: Qualquer pessoa pode abrir um pull request. O TOC não aprova cada contribuição.
 source: https://github.com/kubernetes/community/blob/HEAD/contributors/guide/non-code-contributions.md
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

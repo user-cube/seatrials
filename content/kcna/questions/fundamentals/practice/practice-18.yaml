@@ -19,4 +19,7 @@ whyNot:
     en: It sets the default command of the container.
     pt: Define o comando por omissão do container.
 source: https://docs.docker.com/reference/dockerfile/#from
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

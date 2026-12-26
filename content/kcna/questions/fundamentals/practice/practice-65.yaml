@@ -19,4 +19,7 @@ whyNot:
     en: They let a Pod accept the taints of a node.
     pt: Permitem que um Pod aceite as taints de um nó.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

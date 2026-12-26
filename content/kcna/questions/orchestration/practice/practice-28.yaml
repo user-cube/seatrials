@@ -10,8 +10,8 @@ explanation:
   pt: "Funciona como um admission webhook: o API server consulta-o sobre cada pedido antes de guardar o objeto. Assim podes exigir, por exemplo, que todas as imagens venham do teu próprio registo."
 whyNot:
   It scans running containers and stops those that look infected:
-    en: That is runtime security, with tools such as Falco.
-    pt: Isso é runtime security, com ferramentas como o Falco.
+    en: That is runtime security. Falco, for example, detects and sends alerts.
+    pt: Isso é runtime security. O Falco, por exemplo, deteta e envia alertas.
   It encrypts the traffic between the Pods of different namespaces:
     en: That is usually done by a service mesh or the network plugin.
     pt: Isso faz normalmente um service mesh ou o plugin de rede.

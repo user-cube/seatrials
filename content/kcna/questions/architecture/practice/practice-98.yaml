@@ -19,4 +19,7 @@ whyNot:
     en: It helps you find tools. It does not tell you how to design a network.
     pt: Ajuda a encontrar ferramentas. Não diz como desenhar uma rede.
 source: https://github.com/cncf/landscape
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

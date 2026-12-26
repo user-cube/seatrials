@@ -19,4 +19,7 @@ whyNot:
     en: CNCF projects are open source. The CNCF does not sell them.
     pt: Os projetos da CNCF são open source. A CNCF não os vende.
 source: https://github.com/cncf/toc/blob/HEAD/process/README.md
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

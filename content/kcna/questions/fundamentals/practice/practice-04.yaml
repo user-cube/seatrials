@@ -10,8 +10,8 @@ explanation:
   pt: Sem ela, a liveness probe podia reiniciar uma aplicação lenta antes de esta acabar de arrancar. Enquanto a startup probe não passar, a liveness e a readiness ficam suspensas.
 whyNot:
   To check that the node has enough memory for the app:
-    en: Free memory is checked by the scheduler, through the requests.
-    pt: A memória livre é verificada pelo scheduler, através dos requests.
+    en: The scheduler does that. It compares the memory request with what the node can still give.
+    pt: Isso faz o scheduler. Compara o request de memória com o que o nó ainda pode dar.
   To run a script each time that the container is stopped:
     en: That is a preStop hook.
     pt: Isso é um hook preStop.

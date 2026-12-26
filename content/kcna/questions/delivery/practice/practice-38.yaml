@@ -13,8 +13,8 @@ whyNot:
     en: "It describes the chart: name, version and dependencies."
     pt: "Descreve o chart: nome, versão e dependências."
   templates.yaml:
-    en: Templates live in the templates folder, and hold no default values.
-    pt: Os templates ficam na pasta templates e não têm os valores por omissão.
+    en: Templates live in the templates folder. They normally read the default values from values.yaml.
+    pt: Os templates ficam na pasta templates. Normalmente leem os valores por omissão do values.yaml.
   defaults.json:
     en: Helm does not use a file with this name.
     pt: O Helm não usa nenhum ficheiro com este nome.

@@ -6,8 +6,8 @@ wrong:
   - The images are scanned before they reach the registry
   - The manifests are encrypted before they are committed
 explanation:
-  en: The access stays inside the cluster, so an attack on the CI system does not open it. The agent inside the cluster is the one that fetches the changes.
-  pt: O acesso fica dentro do cluster, por isso um ataque ao sistema de CI não o abre. O agente dentro do cluster é que vai buscar as alterações.
+  en: The access stays inside the cluster, so there are no cluster credentials to steal from the CI system. The agent inside the cluster is the one that fetches the changes.
+  pt: O acesso fica dentro do cluster, por isso não há credenciais do cluster para roubar no sistema de CI. O agente dentro do cluster é que vai buscar as alterações.
 whyNot:
   The cluster does not need any access to a Git repository:
     en: It does need access, because the agent reads the repository.
@@ -18,5 +18,5 @@ whyNot:
   The manifests are encrypted before they are committed:
     en: Neither model encrypts the manifests by itself.
     pt: Nenhum dos modelos cifra os manifestos por si só.
-source: https://github.com/open-gitops/documents/blob/HEAD/PRINCIPLES.md
+source: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
 reviewedBy: []

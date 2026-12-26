@@ -18,5 +18,5 @@ whyNot:
   Those nodes are outside the Pod network:
     en: They are part of it. What keeps Pods away is the taint.
     pt: Fazem parte dela. O que afasta os Pods é a taint.
-source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+source: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
 reviewedBy: []

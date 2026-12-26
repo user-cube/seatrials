@@ -19,4 +19,7 @@ whyNot:
     en: The Pods still get their address from the CNI plugin.
     pt: Os Pods continuam a receber o endereço do plugin CNI.
 source: https://istio.io/latest/docs/ops/deployment/architecture/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -19,4 +19,7 @@ whyNot:
     en: That is usually done with Grafana.
     pt: Isso faz-se normalmente com o Grafana.
 source: https://prometheus.io/docs/instrumenting/exporters/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

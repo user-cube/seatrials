@@ -19,4 +19,7 @@ whyNot:
     en: Discounts can lower the bill, but FinOps is about how teams decide on spending.
     pt: Os descontos podem baixar a fatura, mas o FinOps trata de como as equipas decidem os gastos.
 source: https://www.finops.org/introduction/what-is-finops/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

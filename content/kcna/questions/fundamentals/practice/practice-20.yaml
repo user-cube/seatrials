@@ -18,5 +18,5 @@ whyNot:
   They contain a small Docker engine inside of the image:
     en: An image has the files of the app, not the tool that built it.
     pt: Uma imagem tem os ficheiros da aplicação, não a ferramenta que a construiu.
-source: https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you/
+source: https://kubernetes.io/blog/2020/12/02/dont-panic-kubernetes-and-docker/
 reviewedBy: []

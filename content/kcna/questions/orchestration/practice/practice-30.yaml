@@ -19,4 +19,7 @@ whyNot:
     en: The registry decides who can pull. A signature does not change that.
     pt: Quem decide o acesso é o registo. Uma assinatura não muda isso.
 source: https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

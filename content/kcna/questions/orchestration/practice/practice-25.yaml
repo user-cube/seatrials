@@ -13,8 +13,8 @@ whyNot:
     en: An Ingress controller handles HTTP from outside. It does not apply these policies.
     pt: Um Ingress controller trata do HTTP que vem de fora. Não aplica estas políticas.
   The Pods have no ServiceAccount of their own:
-    en: Every Pod has a ServiceAccount, and policies select Pods by label.
-    pt: Todos os Pods têm uma ServiceAccount, e as políticas escolhem os Pods por label.
+    en: Policies select Pods by label. The ServiceAccount does not matter.
+    pt: As políticas escolhem os Pods por label. A ServiceAccount não conta.
   The cluster DNS has not loaded the new policy:
     en: DNS resolves names. It does not read policies.
     pt: O DNS resolve nomes. Não lê políticas.

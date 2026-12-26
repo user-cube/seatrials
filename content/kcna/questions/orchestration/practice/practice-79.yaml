@@ -6,8 +6,8 @@ wrong:
   - Changing the tag of the container image
   - Restarting the CoreDNS Pods in the cluster
 explanation:
-  en: With a toleration the Pod accepts the taint, and without the taint it does not need one. The nodes have room, but their taints repel this Pod.
-  pt: Com uma toleration o Pod aceita a taint, e sem a taint não precisa dela. Os nós têm espaço, mas as taints deles repelem este Pod.
+  en: With a toleration the Pod accepts the taint, and without the taint it does not need one. The event says that the taints of the nodes repel this Pod.
+  pt: Com uma toleration o Pod aceita a taint, e sem a taint não precisa dela. O evento diz que as taints dos nós repelem este Pod.
 whyNot:
   Increasing the memory limit of the Pod:
     en: The event is about taints, not memory.
