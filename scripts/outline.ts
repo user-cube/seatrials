@@ -1,4 +1,5 @@
 // What a page says, as plain HTML for its <noscript>: search engines and other readers that do not run JavaScript get the text and the links.
+import { nameOf } from '../src/lib/address.ts';
 import { NEWS } from '../src/lib/news.ts';
 import { PARTS, PATHS } from '../src/lib/map.ts';
 import { menuOf } from '../src/lib/plan.ts';
@@ -36,19 +37,26 @@ export function siteOutline(page: 'exams' | 'kubestronaut' | 'map' | 'labs' | 'n
 
 export interface ExamFiles { exam: Exam; notes: Notes; reference: Reference; lab?: Lab }
 
-/** The pages of one exam. "t" has the texts of the exam over the ones of the site. */
-export function examOutline(page: Page, t: Text, { exam, notes, reference, lab }: ExamFiles): string {
+/** The pages of one exam, or one topic of its notes. "t" has the texts of the exam over the ones of the site. */
+export function examOutline(page: Page, t: Text, { exam, notes, reference, lab }: ExamFiles, topic?: string): string {
   const names: Partial<Record<Page, string>> = { home: exam.name, mocks: t.mockh, topics: t.topich, tasks: t.handsh, notes: t.notesh, reference: t.refh, exam: t.examh };
   const menu = menuOf(lab ? { ...exam, tasks: lab.tasks } : exam, notes, reference);
   const nav = [link('./', t.nexams), ...menu.map(x => link(`./${exam.id}${x === 'home' ? '' : `-${x}`}`, x === 'home' ? `${exam.name}: ${exam.title}` : `${exam.name}: ${names[x]}`))];
+  const toTopic = (x: string) => link(`./${nameOf({ page: 'notes', exam: exam.id, topic: x })}`, topicName(x));
   const domains = exam.domains.map(d => h(3, `${d.name} (${d.weight}%)`) + list(d.topics.map(x => safe(topicName(x))))).join('');
+  if (topic) {
+    const n = notes[topic], domain = exam.domains.find(d => d.topics.includes(topic))!, others = domain.topics.filter(x => x !== topic && notes[x]);
+    return wrap(`${exam.name}: ${topicName(topic)}`, n?.summary.en ?? t.nonotes, (n ? h(2, t.noteexam) + list(n.exam.map(x => rich(x.en))) + h(2, t.noteconcepts) + n.concepts.map(c => h(3, c.term.en) + p(c.text.en)).join('') : '')
+      + h(2, t.linksh) + list((exam.study?.[topic] ?? []).map(([name, url]) => link(url, name))) + (others.length ? h(2, domain.name) + list(others.map(toTopic)) : ''), nav);
+  }
   const parts: Partial<Record<Page, () => [text: string, body: string]>> = {
     home: () => [t.intro, h(2, t.domh) + domains],
     mocks: () => [t.mockp, Object.values(t.mocks).map(([name, text]) => h(2, name) + p(text)).join('')],
     topics: () => [t.topicp, domains],
     // The solutions stay out: on the page they are closed until the person asks for them.
     tasks: () => [t.handsp, (lab?.tasks ?? []).map(x => h(2, x.title) + p(`${x.domain}. ${t.labmeta(x.minutes, x.points)}`) + x.statement).join('\n')],
-    notes: () => [t.notesp, exam.domains.flatMap(d => d.topics).filter(x => notes[x]).map(x => h(2, topicName(x)) + p(notes[x].summary.en) + list(notes[x].exam.map(y => rich(y.en))) + notes[x].concepts.map(c => h(3, c.term.en) + p(c.text.en)).join('')).join('\n')],
+    // Each topic has a page of its own with the whole text.
+    notes: () => [t.notesp, exam.domains.map(d => h(2, `${d.name} (${d.weight}%)`) + d.topics.filter(x => notes[x]).map(x => `<h3>${toTopic(x)}</h3>` + p(notes[x].summary.en)).join('')).join('\n')],
     reference: () => [t.refp,
       h(2, t.failh) + list(reference.failures.map(x => `<b>${safe(x.sign)}</b>: ${rich(x.text.en)} ${code(x.run)}`))
       + h(2, t.cmdh) + reference.commands.map(x => h(3, x.title.en) + list(x.items.map(y => `${code(y.run)}: ${rich(y.text.en)}`))).join('')

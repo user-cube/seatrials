@@ -73,7 +73,7 @@ footer{background:var(--sea2);color:#fff;padding:14px 0 18px;font-size:15px}foot
 dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#071429b3}
 dialog h2{margin-bottom:8px}fieldset{border:0;padding:0;margin:16px 0}legend,dialog form>label{font-weight:700;display:block;margin-bottom:6px;padding:0}.radios label{display:flex;gap:12px;align-items:center;min-height:44px;border-top:1px solid var(--line);cursor:pointer}.radios input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--act)}
 textarea{width:100%;font:inherit;color:var(--ink);background:var(--up);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}#repn{font-size:15px;margin-top:10px}#repok{margin:10px 0 0}
-.btn{display:inline-grid;place-items:center;min-height:44px;padding:8px 18px;border-radius:10px;font-weight:650;background:var(--act);color:var(--onact);text-decoration:none}
+.btn{display:inline-grid;place-items:center;min-height:44px;padding:8px 18px;border-radius:10px;font-weight:650;background:var(--act);color:var(--onact);text-decoration:none}.btn.plain{background:var(--up);color:var(--ink);border:1px solid var(--line)}.btn.plain:hover{border-color:var(--act)}
 #datamsg{margin-top:14px;min-height:28px}#datamsg p{margin:0}input[type=file]{font:inherit;width:100%;color:var(--ink);margin-bottom:18px}input[type=file]::file-selector-button{font:inherit;font-weight:650;color:var(--ink);background:var(--up);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 18px;margin-right:12px}#impsum{margin:14px 0}
 @media(min-width:1000px){#mocklist{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .paper{background:var(--up);border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}.paper>div{flex:1 1 300px}.paper h2{margin-bottom:6px}.paper p{margin:0}.paper button{background:var(--bg)}
@@ -153,13 +153,13 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--up);border:1p
 #picker{display:grid;gap:16px;margin-top:14px}
 #picker h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin:0 0 4px;padding-left:10px;border-left:4px solid var(--c)}#picker h2 small{font-size:inherit;font-weight:500}
 #picker ul{list-style:none;margin:0;padding:0}#picker li{margin:0}
-#picker button{display:block;width:100%;text-align:left;min-height:38px;padding:6px 12px;border:0;border-radius:8px;background:none;font-weight:550;color:var(--ink)}#picker button:hover{background:var(--up)}
-#picker button[aria-pressed=true]{background:var(--up);box-shadow:inset 4px 0 0 var(--c);font-weight:750}
+#picker :is(button,a){display:block;width:100%;text-align:left;text-decoration:none;min-height:38px;padding:6px 12px;border:0;border-radius:8px;background:none;font-weight:550;color:var(--ink)}#picker :is(button,a):hover{background:var(--up)}
+#picker :is([aria-pressed=true],[aria-current]){background:var(--up);box-shadow:inset 4px 0 0 var(--c);font-weight:750}
 @media(max-width:899px){
   #picker{position:sticky;top:0;z-index:2;display:flex;margin-top:0;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
   .sheet{gap:12px;padding-top:20px}#index #found:empty{display:none}#index{display:contents}#picker>div{display:contents}#picker li{flex:none}#picker h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#picker ul{display:contents}
-  #picker button{white-space:nowrap;width:auto;min-height:40px;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--up)}
-  #picker button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none;border-color:var(--ink);border-left-color:var(--c)}
+  #picker :is(button,a){white-space:nowrap;width:auto;min-height:40px;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--up)}
+  #picker :is([aria-pressed=true],[aria-current]){background:var(--ink);color:var(--bg);box-shadow:none;border-color:var(--ink);border-left-color:var(--c)}
 }
 #shown{scroll-margin-top:70px}
 .note{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}.note:last-of-type{border-bottom:0}

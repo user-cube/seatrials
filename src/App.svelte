@@ -30,7 +30,7 @@
   function key(e: KeyboardEvent) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && app.exam && app.view !== 'quiz' && app.view !== 'loading') { e.preventDefault(); app.searching = !app.searching; }
   }
-  $effect(() => { const page = app.view in pages ? (app.view as keyof typeof pages) : null; if (page) document.title = titleOf(page, app.t, app.exam?.name); else if (app.view === 'failed') document.title = `${app.t.loadh} · Sea Trials`; });
+  $effect(() => { const page = app.view in pages ? (app.view as keyof typeof pages) : null; if (page) document.title = titleOf(page, app.t, app.exam?.name, app.topic); else if (app.view === 'failed') document.title = `${app.t.loadh} · Sea Trials`; });
 </script>
 
 <svelte:window onkeydown={key} />

@@ -270,8 +270,8 @@ test('the quick search opens with the keyboard and goes straight to an item', as
   await page.locator('#find-open').click();
   await page.getByRole('combobox', { name: 'Quick search' }).fill('topologySpreadConstraints');
   await page.getByRole('combobox', { name: 'Quick search' }).press('Enter');
-  await expect(page).toHaveURL(/\/kcna-notes$/);
-  await expect(page.locator('#picker [data-go=scheduling]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/\/kcna-notes-scheduling$/);
+  await expect(page.locator('#picker [data-go=scheduling]')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.point.flash h3')).toHaveText('topologySpreadConstraints');
   await page.keyboard.press('ControlOrMeta+k');
   await page.keyboard.press('Escape');
@@ -312,7 +312,8 @@ test('reads the notes of a topic, searches them and practices from them', async 
   await page.locator('[data-part=concepts]').click();
   await expect(page.locator('#notes .forexam')).toHaveCount(0);
   await expect(page.locator('#notes .point h3').first()).toHaveText('Pod');
-  await page.getByRole('button', { name: 'Next: Administration' }).click();
+  await page.getByRole('link', { name: 'Next: Administration' }).click();
+  await expect(page).toHaveURL(/\/kcna-notes-administration$/);
   await expect(page.locator('#note-administration')).toBeVisible();
   await page.getByLabel('Search', { exact: true }).fill('kubelet');
   await expect(page.locator('#notes .note').nth(1)).toBeVisible();
@@ -321,9 +322,68 @@ test('reads the notes of a topic, searches them and practices from them', async 
   await expect(page.locator('#notes .note h2')).toHaveText('Storage');
   await page.getByLabel('Search', { exact: true }).fill('');
   await page.locator('#picker [data-go=storage]').click();
-  await expect(page.locator('#picker [data-go=storage]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#picker [data-go=storage]')).toHaveAttribute('aria-current', 'page');
   await page.getByRole('button', { name: 'Practice: Storage' }).click();
   await expect(page.locator('#pos')).toHaveText('1 of 8');
+});
+
+test('each topic of the notes has its own address, title and text', async ({ page, request }) => {
+  const html = await (await request.get('/cka-notes-network-policies')).text();
+  expect(html).toContain('<title>CKA notes: Network policies · Sea Trials</title>');
+  expect(html).toMatch(/<meta name="description" content="CKA notes on Network policies: [^"]+">/);
+  expect(html).toMatch(/rel="canonical" href="https:[^"]*\/cka-notes-network-policies"/);
+  const trail = JSON.parse(html.match(/<script type="application\/ld\+json">(.*)<\/script>/)![1]).itemListElement as { name: string }[];
+  expect(trail.map(x => x.name)).toEqual(['Sea Trials', 'CKA', 'Notes by topic', 'Network policies']);
+  const text = html.match(/<noscript>([\s\S]*)<\/noscript>/)![1];
+  expect(text).toContain('<h1>CKA: Network policies</h1>');
+  expect(text).toContain('<h3>podSelector</h3>');
+
+  // It opens directly, and the links, Back and Forward go from one topic to another without loading the site again.
+  const open = (name: string) => expect(page.locator('#shown h2').first()).toHaveText(name);
+  await page.goto('/cka-notes-network-policies');
+  await open('Network policies');
+  await expect(page.locator('#picker [aria-current]')).toHaveText('Network policies');
+  await page.evaluate(() => { (window as unknown as { same: boolean }).same = true; });
+  await page.locator('#picker [data-go=services]').click();
+  await open('Services');
+  await expect(page).toHaveURL(/\/cka-notes-services$/);
+  await expect(page).toHaveTitle('CKA notes: Services · Sea Trials');
+  await expect(page.locator('#shown')).toBeFocused();
+  await page.goBack();
+  await open('Network policies');
+  await expect(page).toHaveTitle('CKA notes: Network policies · Sea Trials');
+  await page.goForward();
+  await open('Services');
+  // The link of the open topic ends a search.
+  await page.getByLabel('Search', { exact: true }).fill('zzz');
+  await expect(page.locator('#shown .note')).toHaveCount(0);
+  await page.locator('#picker [data-go=services]').click();
+  await open('Services');
+  // The menu goes to the start of the notes, and Back returns to a topic, also of another exam.
+  await openPage(page, 'notes');
+  await expect(page).toHaveURL(/\/cka-notes$/);
+  await expect(page).toHaveTitle('CKA: Notes by topic · Sea Trials');
+  expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true);
+  await page.goto('/ckad-notes-secrets');
+  await open('Secrets');
+  // A topic that does not exist shows the start of the notes.
+  await page.goto('/cka-notes-not-a-topic');
+  await expect(page).toHaveTitle('CKA: Notes by topic · Sea Trials');
+  await expect(page.locator('#shown .note')).toHaveCount(1);
+});
+
+test('the address of a topic works in Portuguese and under a folder', async ({ page }) => {
+  // GitHub Pages serves the site under the name of the repository.
+  await page.route('**/seatrials/**', async route => route.fulfill({ response: await route.fetch({ url: route.request().url().replace('/seatrials/', '/') }) }));
+  await page.goto('/seatrials/cka-notes-network-policies');
+  await setLang(page, 'Português');
+  await expect(page).toHaveTitle('Notas do CKA: Network policies · Sea Trials');
+  await expect(page.locator('#shown')).toContainText('Para o exame');
+  await page.locator('#shown [data-next]').click();
+  await expect(page).toHaveURL(/\/seatrials\/cka-notes-[a-z-]+$/);
+  await expect(page).not.toHaveURL(/network-policies/);
+  await page.reload();
+  await expect(page).toHaveTitle(/^Notas do CKA: /);
 });
 
 test('the menu fits on small phones, and More opens the other pages', async ({ page }) => {
@@ -373,6 +433,7 @@ test('every page leads to the pages of the site, and the phone menu has no empty
 test('search engines get a title, a description, the text and the links of each page without JavaScript', async ({ page, request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text(), paths = [...sitemap.matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map(x => x[1]);
   expect(paths).toContain('/cka-notes');
+  expect(paths).toContain('/cka-notes-network-policies');
   expect(await (await request.get('/robots.txt')).text()).toMatch(/Sitemap: https:.*\/sitemap\.xml/);
   const titles = new Set<string>(), descriptions = new Set<string>();
   for (const path of paths) {
@@ -380,13 +441,13 @@ test('search engines get a title, a description, the text and the links of each 
     titles.add(html.match(/<title>(.*)<\/title>/)![1]); descriptions.add(html.match(/<meta name="description" content="(.*)">/)![1]);
     expect(html.match(/<h1/g), path).toHaveLength(1);
     expect(JSON.parse(html.match(/<script type="application\/ld\+json">(.*)<\/script>/)![1])['@context'], path).toBe('https://schema.org');
-    for (const [, to] of html.matchAll(/<a href="\.(\/[a-z-]*)"/g)) expect(paths, path).toContain(to);
+    for (const [, to] of html.matchAll(/<a href="\.(\/[a-z0-9-]*)"/g)) expect(paths, path).toContain(to);
   }
   expect(titles.size).toBe(paths.length);
   expect(descriptions.size).toBe(paths.length);
-  expect(await (await request.get('/cka-notes')).text()).toContain('<h2>Access control</h2>');
+  expect(await (await request.get('/cka-notes')).text()).toContain('<h3><a href="./cka-notes-access-control">Access control</a></h3>');
   // The app writes the title again when it starts: it has to be the same one.
-  for (const path of ['/', '/kcna', '/cka', '/cka-tasks']) {
+  for (const path of ['/', '/kcna', '/cka', '/cka-tasks', '/cka-notes', '/cka-notes-network-policies']) {
     const title = (await (await request.get(path)).text()).match(/<title>(.*)<\/title>/)![1];
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -654,7 +715,7 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await expect(page.locator('[data-t=node-not-ready] .tick')).toBeAttached();
   // The notes of a topic lead to its task, and the task back to the notes.
   await page.locator('.task .foot').getByRole('button', { name: /^Notes:/ }).click();
-  await expect(page).toHaveURL(/\/cka-notes$/);
+  await expect(page).toHaveURL(/\/cka-notes-node-problems$/);
   await expect(page.locator('#shown h2').first()).toHaveText('Node problems');
   await page.locator('#shown [data-go=node-not-ready]').click();
   await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
@@ -702,6 +763,7 @@ test('a hands-on exam at an early stage has its topics, and says what is still t
   await page.getByRole('button', { name: 'See the topics' }).click();
   await expect(page).toHaveURL(/\/ckne-notes$/);
   await page.locator('#picker [data-go=l4-services]').click();
+  await expect(page).toHaveURL(/\/ckne-notes-l4-services$/);
   await expect(page.locator('#shown .lead')).toContainText('Nobody has written the notes');
   await expect(page.locator('#shown .sources a')).toHaveText(['Service']);
   await page.goto('/ckne-reference');
