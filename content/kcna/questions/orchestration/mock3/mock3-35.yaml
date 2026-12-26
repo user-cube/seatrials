@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: seccomp is a feature of the Linux kernel that filters system calls. The RuntimeDefault profile blocks many rarely needed and risky calls.
   pt: O seccomp é uma funcionalidade do kernel Linux que filtra chamadas ao sistema. O perfil RuntimeDefault bloqueia muitas chamadas arriscadas e raramente necessárias.
+whyNot:
+  The images that a node is able to pull:
+    en: That can be controlled with an admission policy, for example with Kyverno.
+    pt: Isso pode ser controlado com uma política de admission, por exemplo com o Kyverno.
+  The users who can log in to a cluster:
+    en: That is authentication, done by the API server.
+    pt: Isso é a autenticação, feita pelo API server.
+  The Pods that can reach a given Service:
+    en: That is a NetworkPolicy.
+    pt: Isso é uma NetworkPolicy.
 source: https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

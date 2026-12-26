@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: "With imagePullPolicy: IfNotPresent, a node that has an image with that tag does not download it again. Use a new tag for each version, so this cannot happen."
   pt: "Com imagePullPolicy: IfNotPresent, um nó que já tem uma imagem com essa tag não a descarrega outra vez. Usa uma tag nova para cada versão, para que isto não possa acontecer."
+whyNot:
+  The registry only accepts one image per day:
+    en: Registries accept many images a day. This one was already pushed.
+    pt: Os registries aceitam muitas imagens por dia. Esta já foi enviada.
+  The Service still points to the old image:
+    en: A Service points to Pods, not to images.
+    pt: Um Service aponta para Pods, não para imagens.
+  The scheduler keeps a copy of the old code:
+    en: The scheduler only chooses nodes. It never has the code.
+    pt: O scheduler só escolhe nós. Nunca tem o código.
 source: https://kubernetes.io/docs/concepts/containers/images/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

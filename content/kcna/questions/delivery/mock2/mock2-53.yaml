@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: diff compares the object in the cluster with the result of the local manifest.
   pt: O diff compara o objeto que está no cluster com o resultado do manifesto local.
+whyNot:
+  kubectl get -f app.yaml:
+    en: It shows the objects as they are now in the cluster, without comparing them.
+    pt: Mostra os objetos como estão agora no cluster, sem os comparar.
+  kubectl patch -f app.yaml:
+    en: It changes the object right away, and also needs the change itself, with -p or --patch-file.
+    pt: Altera logo o objeto, e precisa ainda da própria alteração, com -p ou --patch-file.
+  kubectl replace -f app.yaml:
+    en: It replaces the object right away. It is not a preview.
+    pt: Substitui logo o objeto. Não é uma pré-visualização.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

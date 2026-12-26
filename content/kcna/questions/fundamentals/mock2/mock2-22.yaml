@@ -12,5 +12,13 @@ whyNot:
   Docker Compose:
     en: It starts several containers on one machine and does not implement the CRI.
     pt: Arranca vários containers numa máquina e não implementa a CRI.
+  Helm:
+    en: It is a package manager for Kubernetes. It does not run containers.
+    pt: É um gestor de pacotes para Kubernetes. Não corre containers.
+  Podman Desktop:
+    en: It is a graphical application to work with containers on your computer, not a runtime for the kubelet.
+    pt: É uma aplicação gráfica para trabalhar com containers no computador, não um runtime para o kubelet.
 source: https://kubernetes.io/docs/setup/production-environment/container-runtimes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

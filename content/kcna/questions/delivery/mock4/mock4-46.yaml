@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Only changes to the Pod template create a new ReplicaSet and replace the Pods. Scaling adds or removes Pods of the version that is already running.
   pt: Só as alterações ao template do Pod criam um novo ReplicaSet e substituem os Pods. Escalar acrescenta ou remove Pods da versão que já está a correr.
+whyNot:
+  A higher number of replicas:
+    en: It adds Pods of the same version, without a new ReplicaSet.
+    pt: Acrescenta Pods da mesma versão, sem um novo ReplicaSet.
+  A new annotation on the Deployment itself:
+    en: It is outside the Pod template, so the Pods do not change.
+    pt: Está fora do template do Pod, por isso os Pods não mudam.
+  A lower value of revisionHistoryLimit:
+    en: It only deletes old ReplicaSets that were kept for a rollback.
+    pt: Só apaga ReplicaSets antigos, guardados para um rollback.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

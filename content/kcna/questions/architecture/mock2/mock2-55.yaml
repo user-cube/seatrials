@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Each service records its part of the request, and the tool joins them to show where the time went. A trace is made of spans. Jaeger is one example of a tracing tool.
   pt: Cada serviço regista a sua parte do pedido, e a ferramenta junta-as para mostrar onde foi gasto o tempo. Um trace é composto por spans. O Jaeger é um exemplo de ferramenta de tracing.
+whyNot:
+  The total memory used by each node over time:
+    en: That is a metric.
+    pt: Isso é uma métrica.
+  The text output written by one container:
+    en: Those are the logs of a container.
+    pt: Isso são os logs de um container.
+  The list of changes made to a Git repository:
+    en: That is the Git commit history, not the path of a request through services.
+    pt: Isso é o histórico de commits do Git, não o percurso de um pedido pelos serviços.
 source: https://opentelemetry.io/docs/concepts/observability-primer/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

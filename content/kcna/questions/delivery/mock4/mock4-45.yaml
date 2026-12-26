@@ -6,11 +6,19 @@ wrong:
   - The Deployment is deleted after several attempts
   - The previous version is restored automatically
 explanation:
-  en: "A rolling update removes old Pods only as new ones become ready, so the app keeps working. Kubernetes does not go back by itself: you fix the problem or run a rollback."
-  pt: "Uma rolling update só remove Pods antigos à medida que os novos ficam prontos, por isso a aplicação continua a funcionar. O Kubernetes não volta atrás sozinho: corriges o problema ou fazes rollback."
+  en: The default maxUnavailable is 25%, rounded down. The rollout can remove some old replicas before replacements become ready, but must preserve this availability budget. It then stalls if the new Pods never become available. Kubernetes reports the lack of progress; it does not roll back automatically.
+  pt: O maxUnavailable por omissão é 25%, arredondado para baixo. O rollout pode remover algumas réplicas antigas antes de as substitutas ficarem prontas, mas tem de respeitar este limite de indisponibilidade. Depois fica bloqueado se os Pods novos nunca ficarem disponíveis. O Kubernetes assinala a falta de progresso; não faz rollback automaticamente.
 whyNot:
+  All old Pods are removed and the app goes offline:
+    en: The default maxUnavailable prevents the rollout from deliberately removing all healthy old replicas while the replacements remain unavailable.
+    pt: O maxUnavailable por omissão impede o rollout de remover deliberadamente todas as réplicas antigas saudáveis enquanto as substitutas continuam indisponíveis.
+  The Deployment is deleted after several attempts:
+    en: Kubernetes only marks it as not progressing, after 10 minutes by default.
+    pt: O Kubernetes só o marca como não estando a progredir, por omissão após 10 minutos.
   The previous version is restored automatically:
     en: A Deployment reports that the update is not progressing, but the rollback is up to you or another tool.
     pt: Um Deployment assinala que a atualização não avança, mas o rollback fica a teu cargo ou de outra ferramenta.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

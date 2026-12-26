@@ -6,7 +6,19 @@ wrong:
   - Pods already on the node are evicted at once
   - Only Pods with high priority can use the node
 explanation:
-  en: It is the soft version of NoSchedule. A Pod without the toleration goes there only when no other node fits.
-  pt: É a versão suave do NoSchedule. Um Pod sem a toleration só vai para lá quando nenhum outro nó serve.
+  en: It is a soft preference to avoid placing Pods without a matching toleration on the node, not a ban. The scheduler weighs it alongside other scoring factors, so the node can still be chosen even when another node is feasible.
+  pt: É uma preferência suave para evitar colocar no nó Pods sem uma toleration correspondente, não uma proibição. O scheduler pondera-a com outros fatores de pontuação, por isso o nó pode ser escolhido mesmo quando outro também é elegível.
+whyNot:
+  No new Pod can be placed on the node, whatever its tolerations:
+    en: That is close to NoSchedule, but even that one accepts Pods with the toleration.
+    pt: Isso aproxima-se do NoSchedule, mas até esse aceita Pods com a toleration.
+  Pods already on the node are evicted at once:
+    en: NoExecute can evict existing Pods, but matching tolerations can prevent or delay eviction. PreferNoSchedule does not evict existing Pods.
+    pt: NoExecute pode expulsar Pods existentes, mas tolerations correspondentes podem impedir ou adiar a expulsão. PreferNoSchedule não expulsa Pods existentes.
+  Only Pods with high priority can use the node:
+    en: Taints look at tolerations, not at priority.
+    pt: Os taints olham para as tolerations, não para a prioridade.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

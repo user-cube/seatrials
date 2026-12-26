@@ -1,5 +1,5 @@
 topic: security
-question: How are the ServiceAccount tokens that the kubelet mounts in Pods handled today?
+question: How are the default projected ServiceAccount tokens mounted by the kubelet in modern Pods handled?
 correct: They expire, and the kubelet renews them
 wrong:
   - They never expire, until the Secret is deleted
@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The kubelet asks the API server for a short-lived token tied to the Pod, and replaces it before it expires. A stolen token stops working on its own.
   pt: O kubelet pede ao API server um token de curta duração ligado ao Pod, e substitui-o antes de expirar. Um token roubado deixa de funcionar sozinho.
+whyNot:
+  They never expire, until the Secret is deleted:
+    en: That was the old way, with a token in a Secret. It still exists, but only if you create it.
+    pt: Essa era a forma antiga, com um token num Secret. Ainda existe, mas só se o criares.
+  They are typed in by an administrator for each Pod:
+    en: "It is automatic: nobody has to type anything."
+    pt: "É automático: ninguém tem de escrever nada."
+  They are valid only while the node is being created:
+    en: The token is tied to the Pod, not to the creation of the node.
+    pt: O token está ligado ao Pod, não à criação do nó.
 source: https://kubernetes.io/docs/concepts/security/service-accounts/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

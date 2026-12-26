@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: By default, the API server keeps events for one hour. To look at older problems, send events and logs to a system that stores them.
   pt: Por omissão, o API server guarda os eventos durante uma hora. Para veres problemas mais antigos, envia os eventos e os logs para um sistema que os guarde.
+whyNot:
+  Events are only shown to the user who created the Pod:
+    en: Anyone who can read the events of the namespace sees them.
+    pt: Qualquer pessoa que possa ler os eventos do namespace os vê.
+  Events are only recorded while kubectl is open:
+    en: The components of the cluster record them, whether kubectl is open or not.
+    pt: São os componentes do cluster que os registam, com o kubectl aberto ou não.
+  Events are deleted when someone reads them:
+    en: Reading does not change anything. They expire with time.
+    pt: Ler não altera nada. Expiram com o tempo.
 source: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

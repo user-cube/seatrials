@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: It waits for the rollout and returns an error if progressDeadlineSeconds is exceeded.
   pt: Espera pelo rollout e termina com erro se passar o progressDeadlineSeconds.
+whyNot:
+  kubectl get status deployment/web:
+    en: status is not a type of resource. get shows the state at one moment and does not wait for the end.
+    pt: status não é um tipo de recurso. O get mostra o estado num momento e não espera pelo fim.
+  kubectl explain deployment/web:
+    en: explain shows the documentation of the fields, not the state of an object.
+    pt: O explain mostra a documentação dos campos, não o estado de um objeto.
+  kubectl apply status deployment/web:
+    en: apply sends a manifest to the cluster. It has no status subcommand.
+    pt: O apply envia um manifesto para o cluster. Não tem um subcomando status.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

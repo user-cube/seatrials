@@ -9,8 +9,16 @@ explanation:
   en: When you connect to a Service, these rules send the traffic to one of its Pods. kube-proxy programs iptables, IPVS or nftables. Pod IPs come from the CNI plugin.
   pt: Quando te ligas a um Service, estas regras enviam o tráfego para um dos seus Pods. O kube-proxy programa iptables, IPVS ou nftables. Quem dá IPs aos Pods é o plugin CNI.
 whyNot:
+  It assigns an IP address to each Pod when the Pod is created:
+    en: The network plugin (CNI) does that.
+    pt: Quem faz isso é o plugin de rede (CNI).
   It terminates TLS connections for all of the Ingress resources:
     en: The Ingress controller does that.
     pt: Isso é feito pelo Ingress controller.
+  It proxies the kubectl commands from users to the API server:
+    en: kubectl talks to the API server directly. The kubectl proxy command is a different thing.
+    pt: O kubectl fala diretamente com o API server. O comando kubectl proxy é outra coisa.
 source: https://kubernetes.io/docs/reference/networking/virtual-ips/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

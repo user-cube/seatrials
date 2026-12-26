@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Pods come and go, and a new one normally has another IP address. The Service gives one stable address and name, and sends traffic to the Pods that are ready at that moment.
   pt: Os Pods vão e vêm, e um novo tem normalmente outro endereço IP. O Service dá um endereço e um nome estáveis, e envia o tráfego para os Pods que estão prontos nesse momento.
+whyNot:
+  The IP address of a Pod only works inside its own namespace:
+    en: Namespaces do not limit the network. Pods in other namespaces can also use that IP.
+    pt: Os namespaces não limitam a rede. Pods de outros namespaces também podem usar esse IP.
+  The Service makes the app start again when it stops responding:
+    en: The kubelet restarts containers, with a liveness probe. A Service only sends traffic.
+    pt: É o kubelet que reinicia containers, com uma liveness probe. Um Service só encaminha tráfego.
+  The Service stores the answers of the Pods to reply faster:
+    en: A Service has no cache. It passes each connection to a Pod.
+    pt: Um Service não tem cache. Passa cada ligação para um Pod.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

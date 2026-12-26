@@ -12,5 +12,13 @@ whyNot:
   Add a new node when a higher-priority Pod does not fit anywhere:
     en: That is the Cluster Autoscaler. Preemption only uses the nodes you have.
     pt: Isso é o Cluster Autoscaler. A preemption usa só os nós que já tens.
+  Run higher-priority Pods first when a node has just started up:
+    en: Preemption happens when a Pod does not fit on any node. It is not about nodes that have just started.
+    pt: A preemption acontece quando um Pod não cabe em nenhum nó. Não tem a ver com nós que acabaram de arrancar.
+  Reduce the CPU limits of the lower-priority Pods on a node:
+    en: The scheduler removes whole Pods. It does not change their limits.
+    pt: O scheduler remove Pods inteiros. Não altera os limits deles.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

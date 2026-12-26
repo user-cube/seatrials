@@ -9,8 +9,16 @@ explanation:
   en: "It keeps a record of the requests to the API server: who, what, when and on which object. An audit policy decides which requests are recorded and in how much detail."
   pt: "Guarda um registo dos pedidos ao API server: quem, o quê, quando e sobre que objeto. Uma audit policy decide que pedidos são registados e com que detalhe."
 whyNot:
+  Distributed tracing:
+    en: It shows the path of a request through the services, not who changed an object.
+    pt: Mostra o percurso de um pedido pelos serviços, não quem alterou um objeto.
+  Pod Security Admission:
+    en: It checks Pods against the security standards when they are created. It does not keep a history.
+    pt: Verifica os Pods face aos standards de segurança quando são criados. Não guarda um histórico.
   Container logging:
     en: It shows what applications write, not who used the API.
     pt: Mostra o que as aplicações escrevem, não quem usou a API.
 source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

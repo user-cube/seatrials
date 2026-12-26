@@ -12,5 +12,14 @@ whyNot:
   It is moved to the replacement Pod:
     en: Only a persistent volume can follow a workload to a new Pod.
     pt: Só um volume persistente pode acompanhar a aplicação para um Pod novo.
+  It is kept on the node for later use:
+    en: "Nothing stays on the node: the emptyDir is deleted together with its Pod."
+    pt: "Não fica nada no nó: o emptyDir é apagado juntamente com o Pod."
+  It is copied to a PersistentVolume:
+    en: Kubernetes does not make this copy. To keep the data, the Pod must use a persistent volume from the start.
+    pt: O Kubernetes não faz esta cópia. Para manter os dados, o Pod tem de usar um volume persistente desde o início.
 source: https://kubernetes.io/docs/concepts/storage/volumes/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

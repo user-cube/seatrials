@@ -1,5 +1,5 @@
 topic: troubleshooting
-question: Every kubectl command fails with "connection refused". Which component can kubectl not reach?
+question: Every kubectl command that needs the cluster API fails with "connection refused". Which component can kubectl not reach?
 correct: kube-apiserver
 wrong:
   - kube-scheduler
@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: kubectl only talks to the API server. Check the address in your kubeconfig, the network, and if the API server is running.
   pt: O kubectl só fala com o API server. Verifica o endereço no teu kubeconfig, a rede, e se o API server está a correr.
+whyNot:
+  kube-scheduler:
+    en: If it fails, new Pods stay Pending, but kubectl still gets answers.
+    pt: Se falhar, os Pods novos ficam Pending, mas o kubectl continua a ter resposta.
+  kube-proxy:
+    en: It handles the traffic of Services on the nodes, not the connection of kubectl.
+    pt: Trata do tráfego dos Services nos nós, não da ligação do kubectl.
+  kube-controller-manager:
+    en: If it fails, controllers stop working, but kubectl can still read and write objects.
+    pt: Se falhar, os controllers deixam de atuar, mas o kubectl ainda consegue ler e escrever objetos.
 source: https://kubernetes.io/docs/tasks/debug/debug-cluster/troubleshoot-kubectl/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

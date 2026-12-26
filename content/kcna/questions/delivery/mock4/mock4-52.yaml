@@ -12,5 +12,13 @@ whyNot:
   kubectl logs web --tail=1h:
     en: --tail takes a number of lines, not a length of time.
     pt: --tail recebe um número de linhas, não uma duração.
+  kubectl logs web --previous=1h:
+    en: --previous shows the logs of the earlier container, and takes no length of time.
+    pt: O --previous mostra os logs do container anterior e não recebe uma duração.
+  kubectl logs web --follow=1h:
+    en: --follow keeps showing new lines, and takes no length of time.
+    pt: O --follow continua a mostrar linhas novas e não recebe uma duração.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

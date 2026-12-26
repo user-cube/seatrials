@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Both can reject. Only the mutating one changes the request, for example to inject a sidecar.
   pt: Ambos podem rejeitar. Só o mutating altera o pedido, por exemplo para injetar um sidecar.
+whyNot:
+  Reject the request with an error:
+    en: A validating webhook can also reject. That is its main purpose.
+    pt: Um webhook de validação também pode rejeitar. É essa a sua função principal.
+  Read the object in the request:
+    en: Both receive the object. A validating webhook needs it to make its decision.
+    pt: Ambos recebem o objeto. Um webhook de validação precisa dele para decidir.
+  Run before the object is persisted:
+    en: Both run before the object is saved in etcd. The mutating ones are called first.
+    pt: Ambos correm antes de o objeto ser gravado no etcd. Os que alteram são chamados primeiro.
 source: https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

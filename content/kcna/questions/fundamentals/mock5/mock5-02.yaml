@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: A Job is for work that ends, so its Pods must be allowed to finish. Always would restart them forever, so it is not accepted.
   pt: Um Job é para trabalho que termina, por isso os seus Pods têm de poder acabar. Always reiniciava-os para sempre, por isso não é aceite.
+whyNot:
+  Only Always:
+    en: With Always the Pod would never finish, so the API server refuses it in a Job.
+    pt: Com Always o Pod nunca terminaria, por isso o API server recusa-o num Job.
+  Always or OnFailure:
+    en: OnFailure is right, but Always is not accepted.
+    pt: OnFailure está certo, mas Always não é aceite.
+  Any value, including Always:
+    en: "A Job is stricter than a Pod: Always is not accepted."
+    pt: "Um Job é mais exigente do que um Pod: Always não é aceite."
 source: https://kubernetes.io/docs/concepts/workloads/controllers/job/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

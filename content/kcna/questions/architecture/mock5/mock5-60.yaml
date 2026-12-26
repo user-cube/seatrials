@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: It is elected by the contributors and decides on policies, such as how SIGs are created. The technical work itself is done in the SIGs.
   pt: É eleito pelos contribuidores e decide sobre regras, como a forma de criar SIGs. O trabalho técnico em si é feito nos SIGs.
+whyNot:
+  Writing the code of the API server:
+    en: That is the work of a SIG, SIG API Machinery.
+    pt: Isso é trabalho de um SIG, o SIG API Machinery.
+  Approving each pull request:
+    en: The reviewers and approvers of each part of the code do that.
+    pt: Isso fazem os reviewers e approvers de cada parte do código.
+  Choosing the cloud providers that may use it:
+    en: Anyone can run Kubernetes. The certification of products belongs to the CNCF.
+    pt: Qualquer pessoa pode usar o Kubernetes. A certificação de produtos cabe à CNCF.
 source: https://github.com/kubernetes/steering
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

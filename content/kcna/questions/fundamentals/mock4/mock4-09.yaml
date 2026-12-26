@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The comma means AND, so an object must meet every condition. It can also have other labels, which the selector ignores.
   pt: A vírgula significa E, por isso um objeto tem de cumprir todas as condições. Também pode ter outras labels, que o seletor ignora.
+whyNot:
+  Those that have at least one of the labels:
+    en: That would be OR. A comma in a selector always means AND.
+    pt: Isso seria um OR. Uma vírgula num selector significa sempre AND.
+  Those that have these labels and no others:
+    en: Extra labels do not matter. The selector only checks those it names.
+    pt: As labels a mais não importam. O selector só verifica as que indica.
+  Those that have web or front in their name:
+    en: A selector looks at labels, not at the name of the object.
+    pt: Um selector olha para as labels, não para o nome do objeto.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

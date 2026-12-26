@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: It contains only the app and the libraries it needs, so there are fewer flaws to exploit. There is no shell, so debug with an ephemeral container instead.
   pt: Contém só a aplicação e as bibliotecas de que precisa, por isso há menos falhas para explorar. Não tem shell, por isso faz-se debug com um container efémero.
+whyNot:
+  It has a shell and a package manager for debugging:
+    en: "It is the opposite: these images leave out the shell and the package manager."
+    pt: "É o contrário: estas imagens não incluem shell nem gestor de pacotes."
+  It works only with applications written in Java:
+    en: There are distroless images for several languages, such as Java, Python and Node.js.
+    pt: Há imagens distroless para várias linguagens, como Java, Python e Node.js.
+  It updates itself each time the container starts:
+    en: No image updates itself. To get fixes, you build again with a newer base.
+    pt: Nenhuma imagem se atualiza sozinha. Para ter correções, faz-se um novo build com uma base mais recente.
 source: https://github.com/GoogleContainerTools/distroless
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

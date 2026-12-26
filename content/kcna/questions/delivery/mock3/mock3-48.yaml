@@ -12,5 +12,13 @@ whyNot:
   It removes one old Pod and then it starts the new one:
     en: That would need maxUnavailable of at least 1.
     pt: Para isso, maxUnavailable teria de ser pelo menos 1.
+  It replaces all the Pods at once when the images are ready:
+    en: "With maxSurge: 1, the rollout can add only one Pod above the desired count before scaling down old replicas. Terminating Pods can temporarily increase the total further."
+    pt: "Com maxSurge: 1, o rollout só pode acrescentar um Pod acima do número desejado antes de reduzir as réplicas antigas. Os Pods em terminação podem aumentar temporariamente o total."
+  It never finishes, because no Pod may be unavailable:
+    en: It can finish, because maxSurge lets it add a new Pod first. Only both values at 0 are not allowed.
+    pt: Consegue terminar, porque o maxSurge deixa criar primeiro um Pod novo. Só não é permitido ter os dois valores a 0.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

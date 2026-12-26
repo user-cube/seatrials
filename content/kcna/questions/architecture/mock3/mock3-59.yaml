@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: With it you confirm that you have the right to contribute the code. It covers the rights to the contribution. A bot checks it on the pull request.
   pt: Com ele confirmas que tens o direito de contribuir com o código. Trata dos direitos sobre a contribuição. Um bot verifica-o no pull request.
+whyNot:
+  An employment contract with the CNCF:
+    en: Contributing does not require employment by the CNCF. Contributors may be volunteers or work for many different organizations.
+    pt: Não é preciso trabalhar para a CNCF para contribuir. Quem contribui pode ser voluntário ou trabalhar em muitas organizações diferentes.
+  A support agreement with a cloud vendor:
+    en: Support is a commercial service and has nothing to do with contributing code.
+    pt: O suporte é um serviço comercial e nada tem a ver com contribuir com código.
+  The exam agreement of the CKA program:
+    en: You accept it when you take the exam. No certification is needed to contribute.
+    pt: Aceita-se ao fazer o exame. Não é preciso nenhuma certificação para contribuir.
 source: https://github.com/kubernetes/community/blob/HEAD/CLA.md
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

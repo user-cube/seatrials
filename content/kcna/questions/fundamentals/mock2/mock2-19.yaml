@@ -1,5 +1,5 @@
 topic: scheduling
-question: A Pod has CPU and memory limits equal to its requests in every container. Which QoS class does it get?
+question: Every container in a Pod has CPU and memory limits equal to its requests. Which QoS class does the Pod get?
 correct: Guaranteed
 wrong:
   - Burstable
@@ -12,5 +12,11 @@ whyNot:
   Burstable:
     en: It would be Burstable if any limit were different from its request.
     pt: Seria Burstable se algum limit fosse diferente do request.
+  BestEffort:
+    en: BestEffort requires that neither the Pod nor any of its containers has CPU or memory requests or limits.
+    pt: BestEffort exige que nem o Pod nem nenhum dos seus containers tenha requests ou limits de CPU ou memória.
+  Reserved:
+    en: There is no class with this name. The three are Guaranteed, Burstable and BestEffort.
+    pt: Não há nenhuma classe com este nome. As três são Guaranteed, Burstable e BestEffort.
 source: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
 reviewedBy: []

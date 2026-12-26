@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: The CRI is the API that the kubelet uses to ask any runtime to start and stop containers. CRI = runtime, CNI = networking, CSI = storage. The image format belongs to the OCI.
   pt: A CRI é a API que o kubelet usa para pedir a qualquer runtime que arranque e pare containers. CRI = runtime, CNI = rede, CSI = storage. O formato das imagens é da OCI.
+whyNot:
+  How containers attach to the Pod network on each node:
+    en: That is the Container Network Interface (CNI).
+    pt: Isso é a Container Network Interface (CNI).
+  How container images are laid out inside a registry:
+    en: The OCI defines the image format and the API of the registries.
+    pt: É a OCI que define o formato das imagens e a API dos registries.
+  How storage vendors expose volumes to the cluster:
+    en: That is the Container Storage Interface (CSI).
+    pt: Isso é a Container Storage Interface (CSI).
 source: https://kubernetes.io/docs/concepts/containers/cri/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

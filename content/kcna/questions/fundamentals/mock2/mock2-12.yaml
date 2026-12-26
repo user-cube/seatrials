@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: use-context changes the active context, which combines cluster, user and namespace. set-cluster only edits a kubeconfig entry.
   pt: O use-context muda o contexto ativo, que junta cluster, utilizador e namespace. O set-cluster só edita uma entrada do kubeconfig.
+whyNot:
+  kubectl cluster-info set prod:
+    en: cluster-info only shows the addresses of the cluster. It changes nothing.
+    pt: O cluster-info só mostra os endereços do cluster. Não altera nada.
+  kubectl config set-cluster prod:
+    en: It creates or changes the entry of a cluster, but does not make it the active one.
+    pt: Cria ou altera a entrada de um cluster, mas não a torna a ativa.
+  kubectl apply --context-file prod:
+    en: kubectl has no --context-file option. With --context, the change is only for that command.
+    pt: O kubectl não tem a opção --context-file. Com --context, a mudança só vale para esse comando.
 source: https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

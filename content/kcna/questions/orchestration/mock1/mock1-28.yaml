@@ -12,5 +12,14 @@ whyNot:
   A LoadBalancer Service for every backend Pod:
     en: One is often used in front of the controller, but not one per Pod.
     pt: É comum haver um à frente do controller, mas não um por Pod.
+  A service mesh with sidecars in every Pod:
+    en: A service mesh is optional, and an Ingress does not depend on it.
+    pt: Uma service mesh é opcional, e um Ingress não depende dela.
+  A NetworkPolicy that allows external traffic:
+    en: A NetworkPolicy only filters the traffic of Pods. Without a controller, the Ingress rules still do nothing.
+    pt: Uma NetworkPolicy só filtra o tráfego dos Pods. Sem um controller, as regras do Ingress continuam sem efeito.
 source: https://kubernetes.io/docs/concepts/services-networking/ingress/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

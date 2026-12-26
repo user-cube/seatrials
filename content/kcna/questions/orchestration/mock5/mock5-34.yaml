@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The node needs to sign in to the registry to download a private image. The Secret named in imagePullSecrets holds those credentials. It can also be set on the ServiceAccount.
   pt: O nó precisa de entrar no registo para descarregar uma imagem privada. O Secret indicado em imagePullSecrets guarda essas credenciais. Também pode ser definido na ServiceAccount.
+whyNot:
+  Encrypting the image before it is stored:
+    en: It only holds a login. It does not change the image.
+    pt: Só tem credenciais de acesso. Não altera a imagem.
+  Checking that the image was signed:
+    en: Signatures are checked by other tools, such as Cosign with an admission policy.
+    pt: As assinaturas são verificadas por outras ferramentas, como o Cosign com uma política de admission.
+  Passing Secrets to the app inside the image:
+    en: For that, use the Secret as a volume or as environment variables.
+    pt: Para isso, usa-se o Secret como volume ou como variáveis de ambiente.
 source: https://kubernetes.io/docs/concepts/containers/images/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

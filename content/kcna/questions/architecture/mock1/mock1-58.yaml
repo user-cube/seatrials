@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: The load is shared by more replicas, and if one fails the others go on. Horizontal = more replicas. Vertical = more resources for the same replica.
   pt: A carga é dividida por mais réplicas, e se uma falhar as outras continuam. Horizontal = mais réplicas. Vertical = mais recursos para a mesma réplica.
+whyNot:
+  It gives one instance more CPU and memory:
+    en: "That is vertical scaling: the same instance gets more resources."
+    pt: "Isso é escalar verticalmente: a mesma instância fica com mais recursos."
+  It reduces the number of nodes in a cluster:
+    en: It adds copies of the application, so the cluster can even need more nodes.
+    pt: Acrescenta cópias da aplicação, por isso o cluster até pode precisar de mais nós.
+  It moves the workload to a newer CPU type:
+    en: It changes the number of instances, not the hardware they run on.
+    pt: Muda o número de instâncias, não o hardware onde correm.
 source: https://glossary.cncf.io/horizontal-scaling/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: It installs, upgrades and removes an application with all its resources, like apt does for Linux packages. Helm packages manifests into charts. An installed chart is called a release.
   pt: Instala, atualiza e remove uma aplicação com todos os seus recursos, como o apt faz com os pacotes do Linux. O Helm empacota manifestos em charts. Uma instalação de um chart chama-se release.
+whyNot:
+  Prometheus:
+    en: It collects and stores metrics. It does not install applications.
+    pt: Recolhe e guarda métricas. Não instala aplicações.
+  Fluentd:
+    en: It collects logs and sends them to other systems. It does not install applications.
+    pt: Recolhe logs e envia-os para outros sistemas. Não instala aplicações.
+  containerd:
+    en: "It is a container runtime: it pulls images and runs containers on a node."
+    pt: "É um container runtime: descarrega imagens e corre containers num nó."
 source: https://helm.sh/docs/intro/introduction/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

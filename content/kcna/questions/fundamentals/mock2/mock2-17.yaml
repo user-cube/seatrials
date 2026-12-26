@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: NoSchedule only affects new Pods. NoExecute also evicts running Pods without a toleration.
   pt: NoSchedule só afeta Pods novos. NoExecute também despeja os que não têm toleration.
+whyNot:
+  NoSchedule:
+    en: It only stops new Pods without a toleration. Those already running stay.
+    pt: Só impede Pods novos sem toleration. Os que já correm ficam.
+  PreferNoSchedule:
+    en: "It is the soft version of NoSchedule: the scheduler avoids the node, but can still use it."
+    pt: "É a versão suave do NoSchedule: o scheduler evita o nó, mas ainda o pode usar."
+  NoEvict:
+    en: This effect does not exist. The three are NoSchedule, PreferNoSchedule and NoExecute.
+    pt: Este efeito não existe. Os três são NoSchedule, PreferNoSchedule e NoExecute.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

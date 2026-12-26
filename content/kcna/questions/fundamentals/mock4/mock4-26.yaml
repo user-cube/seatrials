@@ -9,8 +9,16 @@ explanation:
   en: Without a tag or digest, Kubernetes assumes latest. It is only a name that the publisher can move, so it may not be the newest version. In production, use a fixed version.
   pt: Sem tag nem digest, o Kubernetes assume latest. É só um nome que quem publica pode mudar, por isso pode não ser a versão mais recente. Em produção, usa uma versão fixa.
 whyNot:
+  The one with the tag stable:
+    en: Some publishers use that tag, but Kubernetes never assumes it.
+    pt: Alguns publicadores usam essa tag, mas o Kubernetes nunca a assume.
   The one with the most recent build date:
     en: Nothing compares dates. latest is an ordinary tag and may point to an older image.
     pt: Nada compara datas. latest é uma tag normal e pode apontar para uma imagem mais antiga.
+  None, because the Pod is rejected:
+    en: The tag is optional, so the Pod is accepted.
+    pt: A tag é opcional, por isso o Pod é aceite.
 source: https://kubernetes.io/docs/concepts/containers/images/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -9,8 +9,17 @@ explanation:
   en: A ServiceAccount is an identity for programs, and the Pod receives a token that proves it. If you do not name one, the Pod uses the default ServiceAccount of its namespace.
   pt: Um ServiceAccount é uma identidade para programas, e o Pod recebe um token que a prova. Se não indicares nenhum, o Pod usa o ServiceAccount default do namespace.
 whyNot:
+  The kubelet certificate:
+    en: It identifies the kubelet of a node, not the Pods that run there.
+    pt: Identifica o kubelet de um nó, não os Pods que lá correm.
   The user who created it:
     en: The permissions of the person who created the Pod are not passed on to it.
     pt: As permissões de quem criou o Pod não passam para ele.
+  The cluster-admin user:
+    en: cluster-admin is a ClusterRole, not a user, and no Pod receives it by default.
+    pt: O cluster-admin é um ClusterRole, não um utilizador, e nenhum Pod o recebe por omissão.
 source: https://kubernetes.io/docs/concepts/security/service-accounts/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

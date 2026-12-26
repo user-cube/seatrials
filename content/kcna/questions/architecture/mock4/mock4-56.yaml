@@ -12,5 +12,13 @@ whyNot:
   Counter:
     en: A counter never goes down, except when it restarts at zero. It fits the total number of requests.
     pt: Um counter nunca desce, exceto quando recomeça do zero. Serve para o número total de pedidos.
+  Histogram:
+    en: It counts values in ranges, such as how many requests took less than 1 second.
+    pt: Conta valores por intervalos, como quantos pedidos demoraram menos de 1 segundo.
+  Summary:
+    en: It calculates percentiles in the app, such as the p99 of the latency.
+    pt: Calcula percentis na aplicação, como o p99 da latência.
 source: https://prometheus.io/docs/concepts/metric_types/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

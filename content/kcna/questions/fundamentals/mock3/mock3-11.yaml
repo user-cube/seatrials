@@ -12,5 +12,13 @@ whyNot:
   kubectl get pods -n all:
     en: It looks for a namespace that is called "all".
     pt: Procura um namespace chamado "all".
+  kubectl get pods --global:
+    en: This option does not exist. The long form of -A is --all-namespaces.
+    pt: Esta opção não existe. A forma longa de -A é --all-namespaces.
+  kubectl get all pods:
+    en: get expects the type first, so this asks for the group "all" with the name "pods".
+    pt: O get espera primeiro o tipo, por isso isto pede o grupo "all" com o nome "pods".
 source: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -6,11 +6,19 @@ wrong:
   - The change is saved, but no Pods are created until you confirm it
   - The change is saved and undone a minute later
 explanation:
-  en: The request goes through validation and admission as usual, so you see the errors the cluster would give. Nothing is stored. With --dry-run=client, nothing is sent to the server.
-  pt: O pedido passa pela validação e pela admissão como sempre, por isso vês os erros que o cluster daria. Nada é guardado. Com --dry-run=client, nada é enviado ao servidor.
+  en: The API server processes a dry-run request through validation and admission without persisting the change. Client-side dry runs do not submit the change for server-side processing, but kubectl apply may still contact the server for discovery, validation or existing objects.
+  pt: O API server processa um pedido de dry run através da validação e da admissão sem guardar a alteração. Num dry run do lado do cliente, a alteração não é submetida para processamento no servidor, mas o kubectl apply pode ainda contactar o servidor para descobrir a API, validar ou consultar objetos existentes.
 whyNot:
   kubectl checks the file on your computer only:
     en: That is --dry-run=client.
     pt: Isso é o --dry-run=client.
+  The change is saved, but no Pods are created until you confirm it:
+    en: A dry run saves nothing, and there is no step to confirm later.
+    pt: Um dry run não grava nada, e não há nenhum passo para confirmar depois.
+  The change is saved and undone a minute later:
+    en: Nothing is ever saved, so there is nothing to undo.
+    pt: Nunca se grava nada, por isso não há nada para desfazer.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

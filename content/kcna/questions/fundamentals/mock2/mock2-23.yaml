@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: containerd and CRI-O manage images and lifecycle, and call runc to create the container.
   pt: O containerd e o CRI-O gerem imagens e ciclo de vida, e chamam o runc para criar o container.
+whyNot:
+  It is a registry that stores and distributes container images:
+    en: That is a registry, such as Harbor or Docker Hub.
+    pt: Isso é um registry, como o Harbor ou o Docker Hub.
+  It is a build tool that turns a Dockerfile into an image:
+    en: That is a build tool, such as BuildKit or Buildah.
+    pt: Isso é uma ferramenta de build, como o BuildKit ou o Buildah.
+  It is a network plugin that assigns IP addresses to containers:
+    en: That is a CNI plugin, such as Calico or Cilium.
+    pt: Isso é um plugin CNI, como o Calico ou o Cilium.
 source: https://github.com/opencontainers/runc
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

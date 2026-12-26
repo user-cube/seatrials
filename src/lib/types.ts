@@ -70,7 +70,9 @@ export interface QuestionFile { id: string; set: string; topic: string; question
   /** Wrong options that are easy to confuse -> why they are wrong, in each language. */
   whyNot?: Record<string, { en: string } & Record<string, string>>;
   /** Official page that supports the answer, and the people who checked the question against it. */
-  source: string; reviewedBy: string[] }
+  source: string; reviewedBy: string[];
+  /** AI models that checked the question. It does not count as verified: only people do that. */
+  aiReviewedBy?: string[] }
 /** The same, ready to use. options[0] is always the correct one. */
 export interface Question extends QuestionFile { domain: string; options: string[] }
 export type Bank = Record<string, Question>;

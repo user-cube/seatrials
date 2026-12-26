@@ -1,5 +1,5 @@
 topic: networking
-question: A StatefulSet named db uses the headless Service db in the namespace data. Which DNS name reaches its first Pod?
+question: A StatefulSet named db uses the headless Service db in namespace data. With the default starting ordinal and cluster.local cluster domain, which DNS name identifies its first Pod?
 correct: db-0.db.data.svc.cluster.local
 wrong:
   - db.db-0.data.svc.cluster.local
@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: "Each Pod of a StatefulSet gets a stable name: the Pod, then the Service, the namespace and svc. Clients can reach one specific replica, such as the primary database."
   pt: "Cada Pod de um StatefulSet tem um nome estável: o Pod, depois o Service, o namespace e svc. Os clientes podem chegar a uma réplica concreta, como a base de dados principal."
+whyNot:
+  db.db-0.data.svc.cluster.local:
+    en: "The order is wrong: the Pod comes before the Service."
+    pt: "A ordem está errada: o Pod vem antes do Service."
+  db-0.data.pod.cluster.local:
+    en: The name of the Service is missing. Names with pod use the IP address, not the Pod name.
+    pt: Falta o nome do Service. Os nomes com pod usam o endereço IP, não o nome do Pod.
+  data.db-0.svc.cluster.local:
+    en: The namespace comes after the Service, and here the Service is missing.
+    pt: O namespace vem depois do Service, e aqui falta o Service.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: cordon only blocks new Pods. drain cordons the node and also evicts the existing ones.
   pt: cordon só impede Pods novos. drain faz cordon e também despeja os existentes.
+whyNot:
+  kubectl cordon:
+    en: It only marks the node as unschedulable. The Pods already there keep running.
+    pt: Só marca o nó como unschedulable. Os Pods que já lá estão continuam a correr.
+  kubectl taint:
+    en: It adds a taint, and does not mark the node as unschedulable. Even NoExecute does not respect PodDisruptionBudgets, as drain does.
+    pt: Acrescenta um taint e não marca o nó como unschedulable. Mesmo o NoExecute não respeita os PodDisruptionBudgets, como o drain faz.
+  kubectl delete node:
+    en: It removes the node from the cluster, without moving its Pods safely first.
+    pt: Remove o nó do cluster, sem antes mover os Pods em segurança.
 source: https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

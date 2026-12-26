@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: It defines the HTTP requests that clients and registries use to exchange images. This is why any compliant client works with any compliant registry.
   pt: Define os pedidos HTTP que os clientes e os registos usam para trocar imagens. É por isso que qualquer cliente compatível funciona com qualquer registo compatível.
-source: https://github.com/opencontainers/distribution-spec
+whyNot:
+  The way in which Pods get IP addresses:
+    en: That is the job of the CNI and its plugins.
+    pt: Isso é função da CNI e dos seus plugins.
+  The syntax allowed inside a Dockerfile:
+    en: The OCI does not define the Dockerfile. Its syntax comes from Docker.
+    pt: A OCI não define o Dockerfile. A sintaxe vem do Docker.
+  The license of the images in a registry:
+    en: The license is chosen by the author of each image.
+    pt: A licença é escolhida por quem cria cada imagem.
+source: https://github.com/opencontainers/distribution-spec/blob/HEAD/spec.md
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

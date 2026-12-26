@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: In enforce mode, a Pod that breaks the rules is rejected before it exists. The built-in controller never changes the Pod. The audit and warn modes only report it.
   pt: No modo enforce, um Pod que não cumpre as regras é rejeitado antes de existir. O controlador incluído nunca altera o Pod. Os modos audit e warn só o assinalam.
+whyNot:
+  The Pod runs, but without access to the network:
+    en: A rejected Pod does not run at all. Network limits come from a NetworkPolicy.
+    pt: Um Pod rejeitado nem chega a correr. Os limites de rede vêm de uma NetworkPolicy.
+  The Pod starts with the privileged setting removed:
+    en: This controller only checks. Changing a Pod is the work of a mutating webhook.
+    pt: Este controller só verifica. Alterar um Pod é trabalho de um mutating webhook.
+  The Pod stays Pending until an admin approves it:
+    en: There is no manual approval step. The request fails right away.
+    pt: Não há nenhum passo de aprovação manual. O pedido falha de imediato.
 source: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

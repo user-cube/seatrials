@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The error budget is what is left between the target and 100%. While there is some left, the team can take risks such as new releases. When it runs out, reliability comes first.
   pt: O error budget é o que sobra entre o objetivo e os 100%. Enquanto houver, a equipa pode arriscar, por exemplo com novas versões. Quando acaba, a fiabilidade passa à frente.
+whyNot:
+  The money reserved to repair the service:
+    en: The word budget is used for failures here, not for money.
+    pt: Aqui, a palavra budget refere-se a falhas, não a dinheiro.
+  The 99.9% of requests that must succeed:
+    en: That is the SLO itself. The budget is the rest.
+    pt: Isso é o próprio SLO. O budget é o que sobra.
+  The time the team has to answer an alert:
+    en: That is a response time, which is part of how a team works on call.
+    pt: Isso é um tempo de resposta, que faz parte de como uma equipa trabalha de prevenção.
 source: https://sre.google/sre-book/embracing-risk/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

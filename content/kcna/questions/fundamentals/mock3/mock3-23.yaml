@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The runtime picks the image that matches its node.
   pt: O runtime escolhe a imagem que corresponde ao nó.
+whyNot:
+  The kubelet translates the binary when the Pod is started:
+    en: The kubelet does not change programs. It asks the runtime for the image of its platform.
+    pt: O kubelet não altera programas. Pede ao runtime a imagem da sua plataforma.
+  The registry compiles the image again after each request:
+    en: A registry only stores and serves images. They are built before the push.
+    pt: Um registry só guarda e serve imagens. São construídas antes do push.
+  The image includes a virtual machine for each platform:
+    en: A container image has no virtual machine. Each platform has its own compiled image.
+    pt: Uma imagem de container não tem máquina virtual. Cada plataforma tem a sua imagem compilada.
 source: https://kubernetes.io/docs/concepts/containers/images/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

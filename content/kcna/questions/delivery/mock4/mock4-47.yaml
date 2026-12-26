@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The command only restores the Pod template of the Deployment. Data is not part of it, so schema changes should also work with the previous version of the app.
   pt: O comando só repõe o template do Pod do Deployment. Os dados não fazem parte dele, por isso as alterações ao schema devem funcionar também com a versão anterior da aplicação.
+whyNot:
+  Both the earlier Pod template and the database:
+    en: Kubernetes does not know the schema of your database.
+    pt: O Kubernetes não conhece o schema da tua base de dados.
+  The database, but not the earlier Pod template:
+    en: It is the other way round.
+    pt: É ao contrário.
+  Every object in the namespace, as it was before:
+    en: It only acts on that Deployment. ConfigMaps, Secrets and others stay as they are.
+    pt: Só atua nesse Deployment. ConfigMaps, Secrets e outros ficam como estão.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

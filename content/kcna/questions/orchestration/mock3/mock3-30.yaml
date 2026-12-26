@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: TLS ends at the controller, which has the certificate and can read the request. The certificate is in a Secret. Traffic to the Pods is plain unless you encrypt it as well.
   pt: O TLS termina no controller, que tem o certificado e consegue ler o pedido. O certificado está num Secret. O tráfego até aos Pods segue em claro, a não ser que também o cifres.
+whyNot:
+  Connections are closed after they reach a time limit:
+    en: That is a timeout. Here, termination means the place where TLS ends.
+    pt: Isso é um timeout. Aqui, termination é o ponto onde o TLS acaba.
+  Unencrypted requests are rejected by each of the Pods:
+    en: The Pods usually receive plain traffic, because the controller already removed the encryption.
+    pt: Os Pods costumam receber tráfego sem encriptação, porque o controller já a retirou.
+  Certificates are deleted from the cluster on expiry:
+    en: An expired certificate stays in its Secret until someone or a tool, such as cert-manager, renews it.
+    pt: Um certificado expirado fica no Secret até alguém ou uma ferramenta, como o cert-manager, o renovar.
 source: https://kubernetes.io/docs/concepts/services-networking/ingress/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

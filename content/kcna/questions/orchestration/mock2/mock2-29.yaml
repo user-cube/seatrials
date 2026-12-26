@@ -9,8 +9,16 @@ explanation:
   en: It has built in what Ingress only did through annotations, such as dividing traffic between versions. Gateway API separates roles with GatewayClass, Gateway and Route. The Ingress API is frozen.
   pt: Já inclui o que o Ingress só fazia com annotations, como dividir o tráfego entre versões. A Gateway API separa papéis com GatewayClass, Gateway e Route. A API Ingress está congelada.
 whyNot:
+  Service Mesh Interface:
+    en: It was a common API for service meshes, and its project is now archived. It does not replace Ingress.
+    pt: Era uma API comum para service meshes, e o projeto está agora arquivado. Não substitui o Ingress.
   Container Network Interface:
     en: The CNI connects Pods to the network. It has no routes for HTTP.
     pt: A CNI liga os Pods à rede. Não tem rotas HTTP.
+  EndpointSlice API:
+    en: It lists the addresses of the Pods behind a Service. It does not route HTTP requests.
+    pt: Lista os endereços dos Pods por trás de um Service. Não encaminha pedidos HTTP.
 source: https://kubernetes.io/docs/concepts/services-networking/gateway/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

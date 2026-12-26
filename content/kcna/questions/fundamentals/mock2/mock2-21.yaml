@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: It first filters the feasible nodes, then scores them and picks the best.
   pt: Primeiro filtra os nós viáveis, depois pontua-os e escolhe o melhor.
+whyNot:
+  Binding and draining:
+    en: Binding comes after the choice and saves it. Draining empties a node, and is not done by the scheduler.
+    pt: O binding vem depois da escolha e grava-a. O drain esvazia um nó e não é feito pelo scheduler.
+  Pulling and starting:
+    en: The kubelet and the container runtime do this, after the node is chosen.
+    pt: É o kubelet e o container runtime que fazem isto, depois de escolhido o nó.
+  Watching and healing:
+    en: This describes the controllers, which watch the cluster and correct differences.
+    pt: Isto descreve os controllers, que vigiam o cluster e corrigem diferenças.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

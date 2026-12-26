@@ -1,16 +1,22 @@
 topic: administration
-question: A ResourceQuota allows 10 Pods in a namespace that already has 10. What happens when you create another Pod?
+question: A ResourceQuota allows 10 Pods in a namespace, and 10 are already running. What happens when you create another Pod?
 correct: The API server rejects the request
 wrong:
   - The new Pod stays Pending until another one ends
   - The oldest Pod is deleted to make room for it
   - The new Pod is created in the default namespace
 explanation:
-  en: The quota is checked when the request arrives, so a Pod above the limit is never created. You get a Forbidden error that names the quota.
-  pt: A quota é verificada quando o pedido chega, por isso um Pod acima do limite nunca chega a ser criado. Recebes um erro Forbidden com o nome da quota.
+  en: The quota is checked when the request arrives, so a Pod above the limit is never created. You get a Forbidden error that names the quota. Pods that have already finished do not count toward this limit.
+  pt: A quota é verificada quando o pedido chega, por isso um Pod acima do limite nunca chega a ser criado. Recebes um erro Forbidden com o nome da quota. Os Pods que já terminaram não contam para este limite.
 whyNot:
   The new Pod stays Pending until another one ends:
     en: Pending is for Pods that exist but cannot run yet. This one is never created.
     pt: Pending é para Pods que existem mas ainda não podem correr. Este nunca chega a ser criado.
+  The oldest Pod is deleted to make room for it:
+    en: A quota never deletes what already exists. It only stops new objects.
+    pt: Uma quota nunca apaga o que já existe. Só impede objetos novos.
+  The new Pod is created in the default namespace:
+    en: Kubernetes never chooses another namespace for you.
+    pt: O Kubernetes nunca escolhe outro namespace por ti.
 source: https://kubernetes.io/docs/concepts/policy/resource-quotas/
 reviewedBy: []

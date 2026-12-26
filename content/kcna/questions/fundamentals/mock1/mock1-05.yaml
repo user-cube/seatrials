@@ -12,5 +12,14 @@ whyNot:
   Deployment with many replicas:
     en: Replicas are not tied to nodes, so one node could get two and another none.
     pt: "As réplicas não estão ligadas aos nós: um nó pode ficar com duas e outro com nenhuma."
+  StatefulSet:
+    en: It runs a chosen number of replicas with stable names, not one on each node.
+    pt: Corre um número escolhido de réplicas com nomes estáveis, não uma em cada nó.
+  CronJob:
+    en: It starts Jobs on a schedule, and each one ends. A log collector must run all the time.
+    pt: Arranca Jobs a horas marcadas, e cada um termina. Um coletor de logs tem de estar sempre a correr.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

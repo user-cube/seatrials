@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: CoreDNS resolves Service and Pod names. kube-proxy forwards Service traffic.
   pt: O CoreDNS resolve os nomes de Services e Pods. O kube-proxy encaminha o tráfego dos Services.
+whyNot:
+  kube-proxy:
+    en: It sends the traffic of a Service to its Pods, but does not resolve names.
+    pt: Encaminha o tráfego de um Service para os seus Pods, mas não resolve nomes.
+  Envoy:
+    en: It is a proxy, used by several service meshes. It is not the DNS server of the cluster.
+    pt: É um proxy, usado por várias service meshes. Não é o servidor de DNS do cluster.
+  etcd:
+    en: It keeps the state of the cluster. It does not answer the DNS queries of Pods.
+    pt: Guarda o estado do cluster. Não responde aos pedidos de DNS dos Pods.
 source: https://kubernetes.io/docs/tasks/administer-cluster/coredns/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

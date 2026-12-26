@@ -6,7 +6,19 @@ wrong:
   - 99 requests took exactly 800 ms
   - Only 1% of requests took 800 ms or less
 explanation:
-  en: A percentile shows the experience of the slowest requests, which an average hides. Here, 1 request in 100 took longer than 800 ms.
-  pt: Um percentil mostra a experiência dos pedidos mais lentos, que a média esconde. Aqui, 1 pedido em cada 100 demorou mais de 800 ms.
+  en: The 99th percentile describes the slow end of the latency distribution over the measured window. Roughly 99% of requests took at most 800 ms; about 1% took longer. Histogram-derived percentiles are estimates, not exact counts.
+  pt: O percentil 99 descreve a parte mais lenta da distribuição de latências no intervalo medido. Aproximadamente 99% dos pedidos demoraram no máximo 800 ms; cerca de 1% demorou mais. Os percentis calculados a partir de histogramas são estimativas, não contagens exatas.
+whyNot:
+  The average request took 800 ms:
+    en: An average is another number. Here, most requests can be much faster than 800 ms.
+    pt: Uma média é outro número. Aqui, a maioria dos pedidos pode ser muito mais rápida do que 800 ms.
+  99 requests took exactly 800 ms:
+    en: It is a limit that those requests did not pass, not the time of each one.
+    pt: É um limite que esses pedidos não ultrapassaram, não o tempo de cada um.
+  Only 1% of requests took 800 ms or less:
+    en: Roughly 99% took at most 800 ms, not 1%.
+    pt: Aproximadamente 99% demoraram no máximo 800 ms, não 1%.
 source: https://prometheus.io/docs/practices/histograms/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

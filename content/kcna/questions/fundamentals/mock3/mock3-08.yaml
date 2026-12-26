@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The custom resource says what you want, and the Operator does the work to get there. Operators encode operational knowledge, such as backups and upgrades of a database.
   pt: O custom resource diz o que queres, e o Operator faz o trabalho para lá chegar. Os Operators guardam conhecimento operacional, como backups e atualizações de uma base de dados.
+whyNot:
+  An Operator is a person who approves the custom resources:
+    en: The name comes from human operators, but this Operator is software that does their work.
+    pt: O nome vem dos operadores humanos, mas este Operator é software que faz o trabalho deles.
+  A custom resource is a backup that the Operator restores:
+    en: A custom resource says what you want. It is not a copy of data.
+    pt: Um custom resource diz o que se pretende. Não é uma cópia de dados.
+  A custom resource is a plugin that replaces an Operator:
+    en: "They work together: without a controller, a custom resource is only stored data."
+    pt: "Funcionam em conjunto: sem um controller, um custom resource é só dados guardados."
 source: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -12,5 +12,13 @@ whyNot:
   kube-scheduler:
     en: It runs on the control plane and does not report the health of nodes.
     pt: Corre no control plane e não reporta o estado dos nós.
+  CoreDNS:
+    en: It resolves names in the cluster. A node can be Ready even if DNS does not work.
+    pt: Resolve nomes no cluster. Um nó pode estar Ready mesmo que o DNS não funcione.
+  etcd:
+    en: It runs on the control plane. If it failed, the whole cluster would have a problem, not one node.
+    pt: Corre no control plane. Se falhasse, o problema seria de todo o cluster, não de um nó.
 source: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: A Pod can use any Secret in its namespace, so whoever creates the Pod can make it show the content. Treat permission to create Pods as access to the Secrets of that namespace.
   pt: Um Pod pode usar qualquer Secret do seu namespace, por isso quem cria o Pod pode fazê-lo mostrar o conteúdo. Trata a permissão para criar Pods como acesso aos Secrets desse namespace.
+whyNot:
+  Secrets are copied to the logs of each new Pod:
+    en: Kubernetes does not write Secrets to logs. An app can do it by mistake.
+    pt: O Kubernetes não escreve Secrets nos logs. Uma aplicação pode fazê-lo por engano.
+  Creating Pods also makes the user a cluster admin:
+    en: The permission is only for Pods, in that namespace.
+    pt: A permissão é só para Pods, nesse namespace.
+  Every Pod receives all the Secrets automatically:
+    en: A Pod only receives the Secrets that its definition names.
+    pt: Um Pod só recebe os Secrets indicados na sua definição.
 source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

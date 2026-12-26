@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: JSONPath picks one field of the object. It is useful in scripts, when you need a single value and not a whole table.
   pt: O JSONPath escolhe um campo do objeto. É útil em scripts, quando precisas de um valor e não de uma tabela inteira.
+whyNot:
+  The whole Pod definition, in JSON:
+    en: That is -o json.
+    pt: Isso é -o json.
+  The IP address of the node of the Pod:
+    en: That is another field, .status.hostIP.
+    pt: Isso é outro campo, .status.hostIP.
+  A table of the Pods and their IP addresses:
+    en: That is kubectl get pods -o wide.
+    pt: Isso é kubectl get pods -o wide.
 source: https://kubernetes.io/docs/reference/kubectl/jsonpath/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

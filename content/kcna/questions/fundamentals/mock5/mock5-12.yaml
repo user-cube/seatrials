@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: kubectl edit changes the object in the cluster. Your file no longer matches it, so the next apply of the file can undo the change. Make lasting changes in the file.
   pt: O kubectl edit altera o objeto no cluster. O teu ficheiro deixa de coincidir com ele, por isso o próximo apply do ficheiro pode desfazer a alteração. Faz as alterações permanentes no ficheiro.
+whyNot:
+  It is updated with the same change:
+    en: kubectl edit works on a temporary copy of the live object, not on your file.
+    pt: O kubectl edit trabalha numa cópia temporária do objeto do cluster, não no teu ficheiro.
+  It is replaced by the live object:
+    en: To get the live object in a file, use kubectl get -o yaml.
+    pt: Para ter o objeto do cluster num ficheiro, usa-se kubectl get -o yaml.
+  It is deleted, as it is out of date:
+    en: kubectl never deletes your manifests.
+    pt: O kubectl nunca apaga os teus manifestos.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_edit/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

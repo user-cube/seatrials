@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: They hold information for others to read, such as a build number or the settings of an Ingress controller. You cannot select objects by annotation. Use labels for that.
   pt: Guardam informação para outros lerem, como o número de um build ou as definições de um Ingress controller. Não podes selecionar objetos por annotation. Para isso servem as labels.
+whyNot:
+  Selecting the group of Pods behind a given Service:
+    en: That is done with labels and a selector.
+    pt: Isso faz-se com labels e um selector.
+  Setting the order in which containers are started:
+    en: Init containers run in order before the others. An annotation does not set that order.
+    pt: Os init containers correm por ordem antes dos outros. Uma anotação não define essa ordem.
+  Limiting the number of objects inside a namespace:
+    en: That is done with a ResourceQuota.
+    pt: Isso faz-se com uma ResourceQuota.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

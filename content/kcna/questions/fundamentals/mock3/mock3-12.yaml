@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: When a container does not set a request, the LimitRange of the namespace fills it in. LimitRange works per container or Pod. ResourceQuota limits the namespace total.
   pt: Quando um container não define um request, o LimitRange do namespace preenche-o. O LimitRange atua por container ou Pod. O ResourceQuota limita o total do namespace.
+whyNot:
+  ResourceQuota:
+    en: It limits the total of the namespace. It can require requests, but does not fill them in.
+    pt: Limita o total do namespace. Pode obrigar a definir requests, mas não os preenche.
+  PriorityClass:
+    en: It sets how important a Pod is, not how much CPU or memory it requests.
+    pt: Define a importância de um Pod, não quanta CPU ou memória pede.
+  PodDisruptionBudget:
+    en: It limits how many Pods a planned operation, such as a node drain, can take down at the same time. It does not set CPU or memory.
+    pt: Limita quantos Pods uma operação planeada, como o drain de um nó, pode deixar em baixo ao mesmo tempo. Não define CPU nem memória.
 source: https://kubernetes.io/docs/concepts/policy/limit-range/
 reviewedBy: []

@@ -12,8 +12,14 @@ whyNot:
   PersistentVolumeClaim:
     en: The claim lives in the namespace of the Pod that uses it. Only the volume is cluster-wide.
     pt: O pedido vive no namespace do Pod que o usa. Só o volume é do cluster.
+  ConfigMap:
+    en: It lives in a namespace, and the Pods that use it must be in the same one.
+    pt: Vive num namespace, e os Pods que o usam têm de estar no mesmo.
   Role:
     en: A Role is namespaced. The cluster-wide version is the ClusterRole.
     pt: Um Role pertence a um namespace. A versão para todo o cluster é o ClusterRole.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

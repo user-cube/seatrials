@@ -15,5 +15,10 @@ whyNot:
   The number of worker nodes in a cluster:
     en: That is the Cluster Autoscaler.
     pt: Isso é o Cluster Autoscaler.
+  The size of the persistent volumes:
+    en: You request volume expansion by increasing the size in its PVC. The StorageClass must allow expansion, and the storage driver must support it.
+    pt: Pede-se a expansão de um volume aumentando o tamanho no respetivo PVC. A StorageClass tem de permitir a expansão e o driver de armazenamento tem de a suportar.
 source: https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

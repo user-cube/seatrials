@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Kubernetes talks to every driver in the same way, so each vendor only has to write its own. With CSI, drivers evolve outside the Kubernetes code base.
   pt: O Kubernetes fala com todos os drivers da mesma forma, por isso cada fabricante só tem de escrever o seu. Com a CSI os drivers evoluem fora do código do Kubernetes.
+whyNot:
+  A distributed file system that is built into every cluster:
+    en: CSI is only the interface. The storage comes from the system behind each driver.
+    pt: O CSI é só a interface. O armazenamento vem do sistema por trás de cada driver.
+  A command line tool for copying files into container images:
+    en: CSI is about volumes, not images. Files go into an image when it is built.
+    pt: O CSI trata de volumes, não de imagens. Os ficheiros entram numa imagem quando ela é construída.
+  A policy language that controls who can read from a volume:
+    en: CSI is an interface, not a policy language. File access depends on filesystem permissions and storage-system controls. RBAC controls API access; volume access modes describe supported mounting patterns, not file permissions.
+    pt: A CSI é uma interface, não uma linguagem de políticas. O acesso a ficheiros depende das permissões do sistema de ficheiros e dos controlos do sistema de armazenamento. O RBAC controla o acesso à API; os access modes descrevem padrões de montagem suportados, não permissões sobre ficheiros.
 source: https://kubernetes.io/docs/concepts/storage/volumes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

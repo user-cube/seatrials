@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: After many failures, calls fail at once instead of waiting, so the problem does not spread to the callers. After a pause, a few calls test whether the service is back.
   pt: Depois de muitas falhas, as chamadas falham logo em vez de ficarem à espera, por isso o problema não passa para quem chama. Depois de uma pausa, algumas chamadas testam se o serviço voltou.
+whyNot:
+  It restarts a service each time a call fails:
+    en: It does not touch the service. It only stops sending requests to it.
+    pt: Não mexe no serviço. Só deixa de lhe enviar pedidos.
+  It moves a failing service to another cluster:
+    en: It moves nothing. It protects the callers while the service recovers.
+    pt: Não move nada. Protege quem faz os pedidos enquanto o serviço recupera.
+  It cuts the power of a node that fails:
+    en: The name comes from electricity, but the pattern works on requests.
+    pt: O nome vem da eletricidade, mas o padrão atua sobre pedidos.
 source: https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

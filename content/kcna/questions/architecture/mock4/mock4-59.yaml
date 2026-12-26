@@ -4,9 +4,21 @@ correct: To review changes and guide the project
 wrong:
   - To sell licenses of the project to companies
   - To write all of the code without outside help
-  - To answer for the bugs of everyone who uses it
+  - To guarantee bug-free operation for every user
 explanation:
   en: Maintainers decide what is merged, help contributors and set the direction. In CNCF projects, they often come from several companies.
   pt: Os maintainers decidem o que é integrado, ajudam quem contribui e definem a direção. Nos projetos da CNCF, vêm muitas vezes de várias empresas.
-source: https://contribute.cncf.io/maintainers/
+whyNot:
+  To sell licenses of the project to companies:
+    en: An open source license already lets anyone use the code.
+    pt: Uma licença open source já permite a qualquer pessoa usar o código.
+  To write all of the code without outside help:
+    en: Reviewing the work of other contributors is a large part of the role.
+    pt: Rever o trabalho de outras pessoas é uma grande parte da função.
+  To guarantee bug-free operation for every user:
+    en: Maintainers fix bugs in the project, but open source comes without that guarantee.
+    pt: Os maintainers corrigem bugs do projeto, mas o open source não inclui essa garantia.
+source: https://contribute.cncf.io/maintainers/lifecycle/duties
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

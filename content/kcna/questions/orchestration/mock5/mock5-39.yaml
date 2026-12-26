@@ -12,5 +12,13 @@ whyNot:
   At the logs of the containers:
     en: There are no containers yet, because no Pod was created.
     pt: Ainda não há contentores, porque nenhum Pod foi criado.
+  At the logs of kube-proxy:
+    en: It handles the traffic of Services. It does not create Pods.
+    pt: Trata do tráfego dos Services. Não cria Pods.
+  At the DNS records of the Service:
+    en: DNS only matters when there are Pods to reach.
+    pt: O DNS só importa quando há Pods a que chegar.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

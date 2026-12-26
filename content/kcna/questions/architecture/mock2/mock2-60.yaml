@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: It records why the change is needed, how it works and how far along it is. Large changes go through a KEP, sponsored by a SIG.
   pt: Regista porque é que a alteração é necessária, como funciona e em que fase está. As alterações grandes passam por um KEP, patrocinado por um SIG.
+whyNot:
+  A paid request for a new feature made by a CNCF member company:
+    en: Anyone in the community can write a KEP. It is not something you pay for.
+    pt: Qualquer pessoa da comunidade pode escrever um KEP. Não é algo que se pague.
+  A report that describes a security vulnerability in a release:
+    en: Vulnerabilities are first reported in private, and published later with a CVE number.
+    pt: As vulnerabilidades são primeiro comunicadas em privado e publicadas depois com um número CVE.
+  A certification that is awarded to long-time Kubernetes contributors:
+    en: A KEP is a design document. It does not certify people.
+    pt: Um KEP é um documento de design. Não certifica pessoas.
 source: https://github.com/kubernetes/enhancements/blob/HEAD/keps/README.md
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

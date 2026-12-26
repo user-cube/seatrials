@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The image is the read-only template. Each container adds a writable layer on top of it and runs its own process, so many containers can use the same image.
   pt: A imagem é o modelo, só de leitura. Cada contentor acrescenta uma camada de escrita por cima e corre o seu próprio processo, por isso muitos contentores podem usar a mesma imagem.
-source: https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/
+whyNot:
+  An image is a container that has stopped:
+    en: A stopped container is still a container, with its own writable layer.
+    pt: Um container parado continua a ser um container, com a sua camada de escrita.
+  A container is a compressed copy of an image:
+    en: A container is not a copy. It runs from the layers of the image.
+    pt: Um container não é uma cópia. Corre a partir das camadas da imagem.
+  An image can only be used by one container:
+    en: Many containers can run from the same image at once.
+    pt: Muitos containers podem correr a partir da mesma imagem ao mesmo tempo.
+source: https://docs.docker.com/learn/content/what-is-a-container/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

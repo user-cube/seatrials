@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The -k option reads the kustomization.yaml in the folder, combines the base with the overlay, and applies the result. Kustomize is built into kubectl.
   pt: A opção -k lê o kustomization.yaml da pasta, junta a base com o overlay e aplica o resultado. O Kustomize vem incluído no kubectl.
+whyNot:
+  It applies only the files that have changed:
+    en: It sends every object that Kustomize builds. Those without changes stay the same.
+    pt: Envia todos os objetos que o Kustomize gera. Os que não têm alterações ficam iguais.
+  It checks the manifests in the folder without applying any of them:
+    en: To only see the result, use kubectl kustomize or --dry-run.
+    pt: Para ver só o resultado, usa-se kubectl kustomize ou --dry-run.
+  It installs a Helm chart from that folder:
+    en: A chart is installed with helm install.
+    pt: Um chart instala-se com helm install.
 source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

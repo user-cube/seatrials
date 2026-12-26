@@ -9,8 +9,17 @@ explanation:
   en: Git is the source of truth. An agent such as Argo CD or Flux compares and corrects continuously.
   pt: Git é a fonte de verdade. Um agente como o Argo CD ou o Flux compara e corrige continuamente.
 whyNot:
+  Developers run kubectl by hand after each merge to the main branch:
+    en: "GitOps avoids changes by hand: the agent applies what is in Git."
+    pt: "O GitOps evita alterações à mão: é o agente que aplica o que está no Git."
   Git stores the container images that the cluster will later pull:
     en: Images live in a registry. Git holds the manifests that point to them.
     pt: As imagens ficam num registo. O Git guarda os manifestos que apontam para elas.
+  Each environment is configured by scripts that run on a laptop:
+    en: The configuration is in Git and an agent applies it, so nothing depends on one person's computer.
+    pt: A configuração está no Git e um agente aplica-a, por isso nada depende do computador de uma pessoa.
 source: https://glossary.cncf.io/gitops/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

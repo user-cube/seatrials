@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The Conditions section shows Ready, MemoryPressure, DiskPressure and others, with the last message from the kubelet. The events at the end can also help.
   pt: A secção Conditions mostra Ready, MemoryPressure, DiskPressure e outras, com a última mensagem do kubelet. Os eventos no fim também podem ajudar.
+whyNot:
+  kubectl logs node/worker-1:
+    en: logs shows the output of containers in Pods, not of a node.
+    pt: O logs mostra o que escrevem os containers dos Pods, não um nó.
+  kubectl top pods -A:
+    en: It shows the CPU and memory of the Pods, not the conditions of the node.
+    pt: Mostra a CPU e a memória dos Pods, não as condições do nó.
+  kubectl get events -n default:
+    en: It lists recent events of one namespace. The conditions are in the node object.
+    pt: Lista eventos recentes de um namespace. As condições estão no objeto do nó.
 source: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -1,5 +1,5 @@
 topic: core-concepts
-question: What is an init container?
+question: What is a regular init container, as opposed to a native sidecar?
 correct: A container that must finish before the app containers start
 wrong:
   - A container that is kept running beside the main container
@@ -10,7 +10,15 @@ explanation:
   pt: Prepara aquilo de que a aplicação precisa, por isso a aplicação espera que ele termine. Correm por ordem e cada um tem de terminar com sucesso. Servem para preparação e esperas.
 whyNot:
   A container that is kept running beside the main container:
-    en: That describes a sidecar.
-    pt: Isso descreve um sidecar.
+    en: That describes a sidecar. Native sidecars are declared under initContainers with restartPolicy set to Always, unlike regular init containers that run to completion.
+    pt: Isso descreve um sidecar. Os sidecars nativos são declarados em initContainers com restartPolicy definido como Always, ao contrário dos init containers regulares, que correm até terminar.
+  A container that is started when the main container crashes:
+    en: Init containers run before the app, not after a crash. The kubelet restarts the main container by itself.
+    pt: Os init containers correm antes da aplicação, não depois de uma falha. O kubelet reinicia o container principal sozinho.
+  A container that builds the image for the main container:
+    en: Images are built before the Pod exists, usually in a CI pipeline.
+    pt: As imagens são construídas antes de o Pod existir, normalmente num pipeline de CI.
 source: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

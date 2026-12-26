@@ -9,8 +9,16 @@ explanation:
   en: The request is copied from the limit unless a LimitRange sets another default.
   pt: O request é copiado do limit, a não ser que um LimitRange defina outro valor.
 whyNot:
+  Half of the value of the limit:
+    en: Kubernetes does not divide the limit. It copies the full value.
+    pt: O Kubernetes não divide o limit. Copia o valor inteiro.
   Zero, so it becomes BestEffort:
-    en: It would be BestEffort only with no limit either.
-    pt: Só seria BestEffort se também não houvesse limit.
+    en: BestEffort requires no CPU or memory requests or limits at either Pod or container level. This container has a memory limit, so the Pod does not qualify.
+    pt: BestEffort exige que não existam requests nem limits de CPU ou memória ao nível do Pod ou dos containers. Este container tem um limit de memória, por isso o Pod não se qualifica.
+  The free memory of the node:
+    en: The request comes from the definition of the Pod, not from what the node has free.
+    pt: O request vem da definição do Pod, não do que o nó tem livre.
 source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

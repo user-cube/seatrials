@@ -12,5 +12,14 @@ whyNot:
   /etc/kubernetes/manifests:
     en: That directory holds static Pod manifests, read by the kubelet.
     pt: Essa pasta tem os manifestos dos static Pods, lidos pelo kubelet.
+  /var/lib/kubelet/config.yaml:
+    en: It is the configuration of the kubelet on a node, not of kubectl.
+    pt: É a configuração do kubelet num nó, não a do kubectl.
+  ~/.config/kubectl.json:
+    en: kubectl does not read this file. The default one is called config, in the .kube directory.
+    pt: O kubectl não lê este ficheiro. O predefinido chama-se config e está na pasta .kube.
 source: https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Under load the app answers late, the probe times out and the kubelet restarts the container. A probe that is too strict kills slow but working containers and makes the load worse.
   pt: Com carga, a aplicação responde tarde, a probe esgota o tempo e o kubelet reinicia o container. Uma probe demasiado exigente mata containers lentos mas funcionais e agrava a carga.
+whyNot:
+  The access mode of its persistent volume claim:
+    en: A wrong access mode stops the volume from being mounted. It does not cause restarts under load.
+    pt: Um access mode errado impede a montagem do volume. Não causa reinícios sob carga.
+  The default namespace of the kubectl context:
+    en: It only affects the commands on your computer, not the application.
+    pt: Só afeta os comandos no teu computador, não a aplicação.
+  The number of revisions kept by the Deployment:
+    en: Old revisions are only kept for a rollback. They do not affect the Pods that run.
+    pt: As revisões antigas só servem para um rollback. Não afetam os Pods que correm.
 source: https://kubernetes.io/docs/concepts/workloads/pods/probes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The rule looks at the value of that label on each node. With zone, the replicas spread across zones and not only across nodes.
   pt: A regra olha para o valor dessa label em cada nó. Com zone, as réplicas espalham-se por zonas e não apenas por nós.
+whyNot:
+  The Pods must use a volume in the same zone:
+    en: The rule is about where other Pods run, not about volumes.
+    pt: A regra é sobre onde correm outros Pods, não sobre volumes.
+  The rule applies only to nodes with no zone label:
+    en: "It is the other way round: the rule needs the zone label on the nodes."
+    pt: "É ao contrário: a regra precisa da label de zona nos nós."
+  Each node must be in a zone of its own:
+    en: Many nodes can be in the same zone. The rule treats them as one place.
+    pt: Muitos nós podem estar na mesma zona. A regra trata-os como um só lugar.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

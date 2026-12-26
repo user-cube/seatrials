@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Image layers are read-only. The writable layer disappears with the container.
   pt: As layers da imagem são só de leitura. A camada de escrita desaparece com o container.
+whyNot:
+  They are kept, because the image is updated on exit:
+    en: A running container never changes its image. A new image needs a new build.
+    pt: Um container a correr nunca altera a sua imagem. Uma imagem nova precisa de um novo build.
+  They are kept, because the kubelet saves each layer:
+    en: The kubelet does not save the writable layer. To keep data, use a volume.
+    pt: O kubelet não guarda a camada de escrita. Para manter dados, usa-se um volume.
+  They are lost, unless the container runs as root:
+    en: "The user of the container makes no difference: the writable layer is always lost."
+    pt: "O utilizador do container não faz diferença: a camada de escrita perde-se sempre."
 source: https://kubernetes.io/docs/concepts/storage/volumes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The default class exists for the claims that do not name one. If there is no default, the claim waits for a matching PV.
   pt: A classe por omissão existe para os pedidos que não indicam nenhuma. Se não houver nenhuma predefinida, o PVC espera por um PV compatível.
+whyNot:
+  The one that was created first in the cluster:
+    en: The age is not the criterion. What counts is the annotation that marks the default.
+    pt: A idade não é o critério. O que conta é a anotação que marca a predefinida.
+  The one that has the largest free capacity:
+    en: A StorageClass does not compete by free space. It only says how to create volumes.
+    pt: Uma StorageClass não é escolhida pelo espaço livre. Só diz como criar volumes.
+  None, because the field is always required:
+    en: The field is optional.
+    pt: O campo é opcional.
 source: https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

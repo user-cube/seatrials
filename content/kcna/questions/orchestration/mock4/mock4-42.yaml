@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Kubernetes protects claims that are in use, to avoid losing data. The claim shows Terminating until no Pod uses it.
   pt: O Kubernetes protege os claims que estão em uso, para evitar perder dados. O claim mostra Terminating até nenhum Pod o usar.
+whyNot:
+  It is removed at once, and the Pod loses its data:
+    en: Kubernetes delays the deletion to avoid exactly this.
+    pt: O Kubernetes atrasa a remoção precisamente para evitar isto.
+  It is removed at once, and the Pod gets an emptyDir:
+    en: Kubernetes never swaps the volume of a running Pod.
+    pt: O Kubernetes nunca troca o volume de um Pod a correr.
+  It is never removed, even after the Pod is deleted:
+    en: The protection ends when no Pod uses the claim, and then it is removed.
+    pt: A proteção termina quando nenhum Pod usa o claim, e então ele é removido.
 source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

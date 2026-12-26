@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The host runs it like any other process, with its own view of the system (namespaces) and limits on resources (cgroups). Its files come from the container image.
   pt: O host corre-o como qualquer outro processo, com uma vista própria do sistema (namespaces) e limites de recursos (cgroups). Os ficheiros vêm da imagem do container.
+whyNot:
+  A virtual machine that boots its own operating system:
+    en: "That is a VM. A container starts no operating system: it uses the kernel of the host."
+    pt: "Isso é uma VM. Um container não arranca nenhum sistema operativo: usa o kernel do host."
+  An image file that the host opens in read-only mode:
+    en: That is close to the image. The container is what runs from it.
+    pt: Isso aproxima-se da imagem. O container é o que corre a partir dela.
+  A user account that has its own home directory:
+    en: A container can run as a certain user, but it is a process, not an account.
+    pt: Um container pode correr como um certo utilizador, mas é um processo, não uma conta.
 source: https://glossary.cncf.io/container/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

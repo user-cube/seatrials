@@ -1,12 +1,24 @@
 topic: storage
 question: "What does volumeBindingMode: WaitForFirstConsumer do?"
-correct: It waits for a Pod before creating the volume
+correct: It delays volume binding or provisioning until a Pod needs the claim
 wrong:
   - It creates the volume at once, in any zone
   - It lets only one Pod ever use the volume
   - It deletes the volume when the Pod ends
 explanation:
-  en: The volume is created after the Pod is scheduled, so it ends up in the same zone as the node. With Immediate, the volume could be in a zone that the Pod cannot use.
-  pt: O volume é criado depois de o Pod ser agendado, por isso fica na mesma zona do nó. Com Immediate, o volume podia ficar numa zona que o Pod não consegue usar.
+  en: Binding or provisioning waits until a Pod using the claim exists, so the scheduler can consider its topology and other constraints when choosing storage and a node. This can use a pre-created volume; provisioning is not necessarily after scheduling has completed.
+  pt: A associação ou o provisionamento espera até existir um Pod que use o claim, para o scheduler considerar a topologia e os restantes requisitos ao escolher armazenamento e um nó. Pode ser usado um volume já existente; o provisionamento não ocorre necessariamente depois de o agendamento estar concluído.
+whyNot:
+  It creates the volume at once, in any zone:
+    en: That is Immediate, which does not wait for a Pod.
+    pt: Isso é o Immediate, que não espera por um Pod.
+  It lets only one Pod ever use the volume:
+    en: ReadWriteOncePod restricts use to one Pod at a time across the cluster, not to one Pod for the volume's entire lifetime. WaitForFirstConsumer controls binding time, not access mode.
+    pt: ReadWriteOncePod restringe a utilização a um Pod de cada vez em todo o cluster, não a um único Pod durante toda a vida do volume. WaitForFirstConsumer controla o momento da associação, não o access mode.
+  It deletes the volume when the Pod ends:
+    en: The volume stays as long as its claim. What happens then depends on the reclaim policy.
+    pt: O volume dura tanto como o seu claim. O que acontece depois depende da reclaim policy.
 source: https://kubernetes.io/docs/concepts/storage/storage-classes/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

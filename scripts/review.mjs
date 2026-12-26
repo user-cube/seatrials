@@ -32,9 +32,11 @@ function save({ examId, id, action, user, changes }) {
     const before = tidy({ ...readYaml(path), id, set: setOf(id) }), next = { ...before };
     for (const f of FIELDS) if (changes && f in changes) next[f] = changes[f];
     if (!Object.keys(next.whyNot ?? {}).length) delete next.whyNot;
-    // A changed question is no longer the one that others verified.
+    // A changed question is no longer the one that people and AI models checked.
     const content = q => JSON.stringify(FIELDS.map(f => q[f] ?? null));
-    let by = content(next) === content(before) ? before.reviewedBy : [];
+    const same = content(next) === content(before);
+    let by = same ? before.reviewedBy : [];
+    if (!same) delete next.aiReviewedBy;
     if (action !== 'save') by = by.filter(u => u.toLowerCase() !== user.toLowerCase());
     next.reviewedBy = action === 'verify' ? [...by, user] : by;
     const problems = questionProblems(next);

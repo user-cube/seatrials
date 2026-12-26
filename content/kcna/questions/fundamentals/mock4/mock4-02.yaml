@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: A name must be unique for each type of resource within one namespace. Two namespaces can each have a Deployment named web. Only cluster-scoped objects, such as nodes, need a unique name in the whole cluster.
   pt: Um nome tem de ser único para cada tipo de recurso dentro de um namespace. Dois namespaces podem ter cada um o seu Deployment chamado web. Só os objetos do cluster, como os nós, precisam de um nome único em todo o cluster.
+whyNot:
+  Yes, if they use different container images:
+    en: The image does not count. Two Deployments in one namespace need different names.
+    pt: A imagem não conta. Dois Deployments no mesmo namespace precisam de nomes diferentes.
+  No, names are unique in the whole cluster:
+    en: That is only true for cluster-scoped objects. A Deployment lives in a namespace.
+    pt: Isso só é verdade para objetos cluster-scoped. Um Deployment vive num namespace.
+  No, unless their labels are also the same:
+    en: Labels can repeat and have no part in the names.
+    pt: As labels podem repetir-se e não têm influência nos nomes.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

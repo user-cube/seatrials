@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: -c selects the container. -p is the short form of --previous.
   pt: -c escolhe o container. -p é a forma curta de --previous.
+whyNot:
+  kubectl logs sidecar -p web:
+    en: The names are in the wrong places, and -p asks for the previous instance.
+    pt: Os nomes estão trocados, e -p pede a instância anterior.
+  kubectl describe web -c sidecar:
+    en: describe shows the state and the events of the Pod, not the logs.
+    pt: O describe mostra o estado e os eventos do Pod, não os logs.
+  kubectl logs web/sidecar --tail:
+    en: The text before the slash is a type of resource, not a Pod. --tail also needs a number of lines.
+    pt: O texto antes da barra é um tipo de recurso, não um Pod. E --tail precisa de um número de linhas.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

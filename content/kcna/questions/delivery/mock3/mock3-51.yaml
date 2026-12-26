@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: env prints the variables, and exec runs it inside the container. This shows the final result, with values from ConfigMaps and Secrets included.
   pt: O env mostra as variáveis, e o exec corre-o dentro do container. Mostra o resultado final, já com os valores de ConfigMaps e Secrets.
+whyNot:
+  kubectl explain web.env:
+    en: explain shows the documentation of a type of resource, not the values in a container.
+    pt: O explain mostra a documentação de um tipo de recurso, não os valores num container.
+  kubectl get env web:
+    en: env is not a type of resource.
+    pt: env não é um tipo de recurso.
+  kubectl top web --env:
+    en: top shows CPU and memory in use.
+    pt: O top mostra a CPU e a memória em uso.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_exec/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

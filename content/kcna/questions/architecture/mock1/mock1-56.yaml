@@ -12,5 +12,12 @@ whyNot:
   Grafana:
     en: Grafana displays data. It does not define how applications produce it.
     pt: O Grafana mostra dados. Não define como as aplicações os produzem.
+  Kubernetes Metrics Server:
+    en: It only collects the CPU and memory usage of nodes and Pods, mainly for autoscaling. It has no traces or logs.
+    pt: Só recolhe o uso de CPU e memória dos nós e dos Pods, sobretudo para autoscaling. Não tem traces nem logs.
+  Alertmanager:
+    en: It groups alerts, such as those of Prometheus, and routes them to people. It does not help applications to produce telemetry.
+    pt: Agrupa alertas, como os do Prometheus, e encaminha-os para as pessoas. Não ajuda as aplicações a produzir telemetria.
 source: https://opentelemetry.io/docs/what-is-opentelemetry/
-reviewedBy: []
+reviewedBy:
+  - user-cube

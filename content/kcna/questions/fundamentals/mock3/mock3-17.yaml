@@ -12,5 +12,13 @@ whyNot:
   Pod anti-affinity:
     en: "It does the opposite: it keeps Pods apart."
     pt: "Faz o contrário: afasta os Pods."
+  Node taints:
+    en: They keep Pods away from a node. They do not bring two Pods together.
+    pt: Afastam Pods de um nó. Não juntam dois Pods.
+  ResourceQuota:
+    en: It limits the resources of a namespace, and does not affect where Pods run.
+    pt: Limita os recursos de um namespace e não influencia onde os Pods correm.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

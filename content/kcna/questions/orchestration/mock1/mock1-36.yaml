@@ -9,8 +9,15 @@ explanation:
   en: It selects Pods by label and says which connections they may receive or open. A NetworkPolicy only works if the CNI plugin supports it, as Calico and Cilium do.
   pt: Seleciona Pods por label e diz que ligações podem receber ou abrir. A NetworkPolicy só funciona se o plugin CNI a suportar, como o Calico ou o Cilium.
 whyNot:
+  PodDisruptionBudget:
+    en: It limits how many Pods a planned operation, such as a node drain, can take down at the same time. It does not filter traffic.
+    pt: Limita quantos Pods uma operação planeada, como o drain de um nó, pode deixar em baixo ao mesmo tempo. Não filtra tráfego.
+  ResourceQuota:
+    en: It limits the total resources of a namespace, such as CPU and memory, not the traffic.
+    pt: Limita o total de recursos de um namespace, como CPU e memória, não o tráfego.
   EndpointSlice:
     en: It lists the addresses behind a Service. It does not block anything.
     pt: Lista os endereços por trás de um Service. Não bloqueia nada.
 source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
-reviewedBy: []
+reviewedBy:
+  - user-cube

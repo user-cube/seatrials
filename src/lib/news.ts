@@ -8,6 +8,9 @@ export const NEWS: NewsEntry[] = [
   { date: '2026-12-26', page: 'exams', text: {
     en: ['Mocks and practice have a new look, and a review before you finish', 'A ship crosses the sea as you answer. Before you finish a mock, see every question, with the ones you left blank or flagged. You can also quit without saving anything, or reset your mocks and start again.'],
     pt: ['Os mocks e a prática têm um visual novo, e uma revisão antes de terminares', 'Um navio atravessa o mar à medida que respondes. Antes de terminares um mock, vês todas as perguntas, com as que deixaste em branco ou marcaste. Também podes abandonar sem guardar nada, ou repor os mocks e começar de novo.'] } },
+  { date: '2026-12-26', exam: 'kcna', page: 'mocks', text: {
+    en: ['The KCNA mocks explain every wrong answer, and say who reviewed each question', 'When you miss a question, you see why your answer was wrong. Below it, one label shows if a person verified the question, and another shows which AI models reviewed it.'],
+    pt: ['Os mocks do KCNA explicam todas as respostas erradas e dizem quem reviu cada pergunta', 'Quando falhas uma pergunta, vês porque é que a tua resposta estava errada. Por baixo, uma etiqueta mostra se uma pessoa verificou a pergunta, e outra mostra que modelos de IA a reviram.'] } },
   { date: '2026-12-26', page: 'labs', text: {
     en: ['The tools of the Golden Kubestronaut, in your open lab', 'Start a cluster with Argo, Flux, Kyverno, Prometheus, OpenTelemetry, Backstage and more. Choose an exam, or only the tools you want.'],
     pt: ['As ferramentas do Golden Kubestronaut, no teu lab livre', 'Começa um cluster com Argo, Flux, Kyverno, Prometheus, OpenTelemetry, Backstage e mais. Escolhe um exame, ou só as ferramentas que queres.'] } },

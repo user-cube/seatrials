@@ -2,11 +2,23 @@ topic: ecosystem-and-principles
 question: What does immutable infrastructure mean?
 correct: Servers are replaced with new versions, not changed in place
 wrong:
-  - Servers are never updated after they are first installed
+  - Updates and security fixes are never deployed
   - Servers can only be changed by the owner of the company
   - Servers keep the same IP address for their whole lifetime
 explanation:
   en: "Nobody edits a running server: you build a new version and swap it in. Replacing avoids drift, and going back means using the previous version."
   pt: "Ninguém edita um servidor em funcionamento: crias uma versão nova e trocas. Substituir evita desvios, e voltar atrás é usar a versão anterior."
+whyNot:
+  Updates and security fixes are never deployed:
+    en: Updates and security fixes are deployed by replacing instances with new versions, rather than modifying them in place.
+    pt: As atualizações e correções de segurança são aplicadas substituindo as instâncias por versões novas, em vez de as alterar no local.
+  Servers can only be changed by the owner of the company:
+    en: The idea is not about who can make changes. Nobody changes a running server.
+    pt: A ideia não é quem pode fazer alterações. Ninguém altera um servidor a correr.
+  Servers keep the same IP address for their whole lifetime:
+    en: New servers can have other addresses, so clients use a name or a load balancer.
+    pt: Os servidores novos podem ter outros endereços, por isso os clientes usam um nome ou um load balancer.
 source: https://glossary.cncf.io/immutable-infrastructure/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

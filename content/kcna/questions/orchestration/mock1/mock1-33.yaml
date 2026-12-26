@@ -9,11 +9,17 @@ explanation:
   en: The Role defines what can be done. The RoleBinding says who can do it.
   pt: O Role define o que se pode fazer. O RoleBinding diz quem o pode fazer.
 whyNot:
-  ClusterRole:
-    en: It is also a list of permissions. Like a Role, it gives nothing until it is bound to someone.
-    pt: Também é uma lista de permissões. Tal como um Role, não dá nada até ser associado a alguém.
   ServiceAccount:
     en: It is an identity that receives permissions, not what grants them.
     pt: É uma identidade que recebe permissões, não o que as atribui.
+  ClusterRole:
+    en: It is also a list of permissions. Like a Role, it gives nothing until it is bound to someone.
+    pt: Também é uma lista de permissões. Tal como um Role, não dá nada até ser associado a alguém.
+  SecurityContext:
+    en: It sets how a Pod or container runs, such as its user. It gives no permissions in the API.
+    pt: Define como um Pod ou container corre, por exemplo com que utilizador. Não dá permissões na API.
 source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

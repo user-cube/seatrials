@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: "The kubelet is the agent of each node: it receives the PodSpecs, asks the runtime to start the containers and restarts those that fail. kube-proxy handles Service networking."
   pt: "O kubelet é o agente de cada nó: recebe os PodSpecs, pede ao runtime que arranque os containers e reinicia os que falham. O kube-proxy trata da rede dos Services."
+whyNot:
+  kube-proxy:
+    en: It also runs on each node, but it handles the network rules of Services, not the containers.
+    pt: Também corre em cada nó, mas trata das regras de rede dos Services, não dos containers.
+  kube-scheduler:
+    en: It is part of the control plane, and only chooses the node of each new Pod.
+    pt: Faz parte do control plane e só escolhe o nó de cada Pod novo.
+  etcd:
+    en: It is the database of the control plane. It keeps the state of the cluster and starts no containers.
+    pt: É a base de dados do control plane. Guarda o estado do cluster e não arranca containers.
 source: https://kubernetes.io/docs/concepts/architecture/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

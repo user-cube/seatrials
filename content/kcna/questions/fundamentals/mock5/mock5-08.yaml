@@ -12,5 +12,13 @@ whyNot:
   Opaque:
     en: Opaque accepts any data, but nothing checks that the certificate and key are there.
     pt: Opaque aceita quaisquer dados, mas nada confirma que o certificado e a chave lá estão.
+  kubernetes.io/basic-auth:
+    en: It is for a user name and a password.
+    pt: É para um nome de utilizador e uma password.
+  kubernetes.io/dockerconfigjson:
+    en: It is for the credentials of an image registry.
+    pt: É para as credenciais de um registry de imagens.
 source: https://kubernetes.io/docs/concepts/configuration/secret/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

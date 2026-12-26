@@ -1,12 +1,22 @@
 topic: storage
-question: Why use a PersistentVolumeClaim instead of hostPath for the data of an app?
+question: What is the advantage of a PersistentVolumeClaim on network storage over a hostPath volume?
 correct: The data is not tied to the disk of one node
 wrong:
   - The data is copied to every node automatically
   - The data is kept inside the container image
   - The data is kept only in memory, so it is faster
 explanation:
-  en: With hostPath, a Pod that moves to another node does not find its data. A claim uses storage that Kubernetes can attach where the Pod runs. hostPath also gives access to the node.
-  pt: Com hostPath, um Pod que muda de nó não encontra os seus dados. Um claim usa armazenamento que o Kubernetes consegue ligar onde o Pod corre. O hostPath também dá acesso ao nó.
+  en: hostPath exposes a path on one node. Suitable network or cloud storage can remain accessible when a replacement Pod runs on another eligible node, subject to topology and access-mode constraints. A PVC alone does not guarantee portability; it can also bind to local storage.
+  pt: hostPath expõe um caminho num nó. Armazenamento de rede ou cloud adequado pode continuar acessível quando um Pod substituto corre noutro nó elegível, respeitando as restrições de topologia e access mode. Um PVC, por si só, não garante portabilidade; também pode ser associado a armazenamento local.
+whyNot:
+  The data is copied to every node automatically:
+    en: A claim does not copy data to the nodes. The volume is attached where the Pod runs.
+    pt: Um claim não copia dados para os nós. O volume é ligado onde o Pod corre.
+  The data is kept inside the container image:
+    en: The data is in the volume. The image does not change.
+    pt: Os dados estão no volume. A imagem não muda.
+  The data is kept only in memory, so it is faster:
+    en: "That is an emptyDir with medium: Memory, and its data is lost with the Pod."
+    pt: "Isso é um emptyDir com medium: Memory, e os dados perdem-se com o Pod."
 source: https://kubernetes.io/docs/concepts/storage/volumes/
 reviewedBy: []

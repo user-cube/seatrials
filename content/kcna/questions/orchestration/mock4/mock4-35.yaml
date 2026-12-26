@@ -9,8 +9,16 @@ explanation:
   en: With this setting, a program in the container cannot raise its privileges, for example through a setuid file such as sudo. It is one of the rules of the Restricted level.
   pt: Com esta opção, um programa no contentor não consegue aumentar os seus privilégios, por exemplo através de um ficheiro setuid como o sudo. É uma das regras do nível Restricted.
 whyNot:
+  "readOnlyRootFilesystem: true":
+    en: It stops the process from writing to the image filesystem. It does not limit privileges.
+    pt: Impede o processo de escrever no filesystem da imagem. Não limita privilégios.
   "runAsUser: 1000":
     en: It chooses the first user, but the process could still gain privileges afterwards.
     pt: Escolhe o utilizador inicial, mas o processo ainda podia ganhar privilégios depois.
+  "procMount: Default":
+    en: It is the default, and hides sensitive parts of /proc. It does not stop a setuid program.
+    pt: É o valor por omissão e esconde partes sensíveis de /proc. Não impede um programa setuid.
 source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

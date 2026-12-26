@@ -12,5 +12,13 @@ whyNot:
   Metrics API:
     en: It gives CPU and memory usage, not the name or labels of the Pod.
     pt: Dá o uso de CPU e memória, não o nome nem as labels do Pod.
+  Gateway API:
+    en: It routes traffic from outside to Services. It gives no information to containers.
+    pt: Encaminha tráfego de fora para os Services. Não dá informação aos containers.
+  Aggregation API:
+    en: It adds other API servers to the Kubernetes API, such as that of Metrics Server.
+    pt: Acrescenta outros API servers à API do Kubernetes, como o do Metrics Server.
 source: https://kubernetes.io/docs/concepts/workloads/pods/downward-api/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

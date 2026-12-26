@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: A context groups the cluster to contact, the user to sign in as and the default namespace under one name. Changing the context changes all three at once.
   pt: Um contexto junta, com um só nome, o cluster a contactar, o utilizador com que entras e o namespace por omissão. Mudar de contexto muda os três de uma vez.
+whyNot:
+  A node, a Pod and a container:
+    en: These are parts of a running cluster. A context only says how kubectl connects.
+    pt: São partes de um cluster a correr. Um context só diz como o kubectl se liga.
+  A role, a token and a Secret:
+    en: Roles and Secrets are objects in the cluster. A token can be in the user entry, not in the context itself.
+    pt: Roles e Secrets são objetos no cluster. Um token pode estar na entrada do utilizador, não no próprio context.
+  A Service, a port and an address:
+    en: That is how an application is reached, not how kubectl connects to a cluster.
+    pt: É assim que se chega a uma aplicação, não como o kubectl se liga a um cluster.
 source: https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

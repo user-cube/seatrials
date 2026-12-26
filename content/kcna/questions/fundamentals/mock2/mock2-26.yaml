@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Each type of namespace isolates one thing, such as process IDs or network interfaces. namespaces = what the process sees. cgroups = how much it can use.
   pt: Cada tipo de namespace isola uma coisa, como os IDs dos processos ou as interfaces de rede. namespaces = o que o processo vê. cgroups = quanto pode usar.
+whyNot:
+  cgroups:
+    en: They limit how much CPU and memory a process can use, not what it sees.
+    pt: Limitam quanta CPU e memória um processo pode usar, não o que ele vê.
+  SELinux:
+    en: It controls what a process may access, with security rules. It does not give it a separate view.
+    pt: Controla a que é que um processo pode aceder, com regras de segurança. Não lhe dá uma visão separada.
+  systemd:
+    en: It starts and manages the services of a Linux system. It is not part of the kernel.
+    pt: Arranca e gere os serviços de um sistema Linux. Não faz parte do kernel.
 source: https://kubernetes.io/docs/concepts/workloads/pods/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

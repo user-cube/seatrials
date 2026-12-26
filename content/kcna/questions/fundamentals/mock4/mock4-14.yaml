@@ -15,5 +15,10 @@ whyNot:
   kubectl get pods -o env=prod:
     en: -o chooses the output format, such as yaml or wide.
     pt: -o escolhe o formato do resultado, como yaml ou wide.
+  kubectl get pods --context env=prod:
+    en: --context chooses the cluster and the user of the command. It does not filter Pods.
+    pt: O --context escolhe o cluster e o utilizador do comando. Não filtra Pods.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

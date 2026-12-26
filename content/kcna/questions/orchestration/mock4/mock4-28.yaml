@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: port is where the Service receives traffic, and targetPort is where the container listens. The client uses 80, and the Service sends the traffic to 8080 in the Pod.
   pt: port é onde o Service recebe o tráfego, e targetPort é onde o contentor escuta. O cliente usa 80, e o Service envia o tráfego para a 8080 no Pod.
+whyNot:
+  8080, on the address of the Service:
+    en: 8080 is the port of the container. The Service does not listen on it.
+    pt: 8080 é a porta do container. O Service não escuta nela.
+  80, on the address of the node:
+    en: A ClusterIP Service opens no port on the nodes.
+    pt: Um Service ClusterIP não abre portas nos nós.
+  8080, on the address of the node:
+    en: That would need a NodePort or a hostPort, and here there is neither.
+    pt: Isso precisaria de um NodePort ou de um hostPort, e aqui não há nenhum.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

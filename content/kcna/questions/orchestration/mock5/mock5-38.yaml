@@ -1,12 +1,22 @@
 topic: troubleshooting
-question: kubectl logs answers that the container "is waiting to start". What does it mean?
-correct: The container has not started yet, so it has no logs
+question: You create a Pod named web, and kubectl logs answers that its container "is waiting to start". What do you run next to find out why?
+correct: kubectl describe pod web
 wrong:
-  - The container started, but its logs were deleted when it stopped
-  - You do not have permission to read the logs
-  - The logs are too large to show at once
+  - kubectl logs web --previous
+  - kubectl exec -it web -- sh
+  - kubectl top pod web
 explanation:
   en: There are no logs before the process runs. Use kubectl describe pod to see why it is waiting, such as an image pull or a missing ConfigMap.
   pt: Não há logs antes de o processo correr. Usa kubectl describe pod para ver porque está à espera, por exemplo uma imagem a descarregar ou um ConfigMap em falta.
+whyNot:
+  kubectl logs web --previous:
+    en: It shows the container that ran before this one, and a new Pod has none.
+    pt: Mostra o container que correu antes deste, e um Pod novo não tem nenhum.
+  kubectl exec -it web -- sh:
+    en: It needs a container that is running, and this one has not started yet.
+    pt: Precisa de um container a correr, e este ainda não arrancou.
+  kubectl top pod web:
+    en: It shows the CPU and memory in use, not the reason for the wait.
+    pt: Mostra a CPU e a memória em uso, não o motivo da espera.
 source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
 reviewedBy: []

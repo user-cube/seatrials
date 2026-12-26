@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: It stores values under keys, on several members that agree on every change. etcd holds all cluster state and uses the Raft algorithm to reach consensus.
   pt: Guarda valores associados a chaves, em vários membros que chegam a acordo sobre cada alteração. O etcd guarda todo o estado do cluster e usa o algoritmo Raft para obter consenso.
+whyNot:
+  A relational database with SQL support:
+    en: It has no tables and no SQL. It stores values under keys.
+    pt: Não tem tabelas nem SQL. Guarda valores associados a chaves.
+  An in-memory cache without persistence:
+    en: It writes the data to disk, so the state of the cluster survives a restart.
+    pt: Escreve os dados em disco, por isso o estado do cluster sobrevive a um reinício.
+  An object store for container images:
+    en: Images are kept in a registry. etcd holds the objects of the Kubernetes API.
+    pt: As imagens ficam num registry. O etcd guarda os objetos da API do Kubernetes.
 source: https://kubernetes.io/docs/concepts/architecture/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

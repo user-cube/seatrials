@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Policies only add allowed traffic. Once a Pod is selected, the rest is denied.
   pt: As policies só acrescentam tráfego permitido. Quando um Pod é selecionado, o resto é negado.
+whyNot:
+  The policy has changed the cluster IP of the target Service:
+    en: A NetworkPolicy does not change Services. The cluster IP stays the same.
+    pt: Uma NetworkPolicy não altera Services. O cluster IP mantém-se.
+  The policy has restarted the CNI plugin on all of the nodes:
+    en: The plugin reads the new policy and applies it, without a restart.
+    pt: O plugin lê a nova política e aplica-a, sem reiniciar.
+  The policy has removed the labels from the selected Pods:
+    en: A policy uses the labels to select Pods, but never changes them.
+    pt: Uma política usa as labels para selecionar Pods, mas nunca as altera.
 source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

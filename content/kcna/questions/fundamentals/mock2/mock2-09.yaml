@@ -1,12 +1,22 @@
 topic: core-concepts
-question: What happens to the Pods of a Deployment when you change its container image?
+question: With the default settings, what happens to the Pods of a Deployment when you change its container image?
 correct: A new ReplicaSet is created and Pods are replaced step by step
 wrong:
   - The existing Pods are edited in place and keep their addresses
   - All of the Pods are paused until an administrator approves it
   - Only Pods created after the next scale-up use the new image
 explanation:
-  en: A change to the template starts a rollout with a new ReplicaSet.
-  pt: Uma alteração ao template inicia um rollout com um ReplicaSet novo.
+  en: A change to the template starts a rollout with a new ReplicaSet. The default strategy, RollingUpdate, replaces the Pods gradually. With Recreate, all the old Pods are removed first.
+  pt: Uma alteração ao template inicia um rollout com um ReplicaSet novo. A estratégia por omissão, RollingUpdate, substitui os Pods gradualmente. Com Recreate, todos os Pods antigos são removidos primeiro.
+whyNot:
+  The existing Pods are edited in place and keep their addresses:
+    en: A Deployment does not edit running Pods. It creates new ones, with other names and addresses.
+    pt: Um Deployment não edita Pods que já correm. Cria Pods novos, com outros nomes e endereços.
+  All of the Pods are paused until an administrator approves it:
+    en: The rollout starts by itself. Nobody has to approve it.
+    pt: O rollout começa sozinho. Ninguém tem de o aprovar.
+  Only Pods created after the next scale-up use the new image:
+    en: The change starts a rollout right away, and it replaces every Pod.
+    pt: A alteração inicia logo um rollout, que substitui todos os Pods.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
 reviewedBy: []

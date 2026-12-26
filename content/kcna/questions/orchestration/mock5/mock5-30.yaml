@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: With the default dnsPolicy, ClusterFirst, the kubelet points the container to the cluster DNS and adds search domains. That is why short names such as api work.
   pt: Com o dnsPolicy por omissão, ClusterFirst, o kubelet aponta o contentor para o DNS do cluster e acrescenta domínios de pesquisa. É por isso que nomes curtos como api funcionam.
+whyNot:
+  The app must find it by itself when it starts:
+    en: The app uses the normal system configuration, which is already in place.
+    pt: A aplicação usa a configuração normal do sistema, que já está preparada.
+  It is written into the image when it is built:
+    en: The same image runs in many clusters, each with its own DNS address.
+    pt: A mesma imagem corre em muitos clusters, cada um com o seu endereço de DNS.
+  kube-proxy sends it in the first network packet the app receives:
+    en: kube-proxy does not talk to applications. It only sets network rules.
+    pt: O kube-proxy não fala com as aplicações. Só define regras de rede.
 source: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

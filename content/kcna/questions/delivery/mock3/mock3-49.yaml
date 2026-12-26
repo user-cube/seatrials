@@ -9,8 +9,16 @@ explanation:
   en: A private registry asks for credentials, so the team decides who can publish and download its images. Many registries can also scan images for known vulnerabilities. Harbor, a Graduated CNCF project, is one example.
   pt: Um registo privado pede credenciais, por isso a equipa decide quem pode publicar e descarregar as suas imagens. Muitos registos também analisam as imagens à procura de vulnerabilidades conhecidas. O Harbor, um projeto CNCF Graduated, é um exemplo.
 whyNot:
+  To run the images without a container runtime:
+    en: Every container needs a runtime. The registry only stores the images.
+    pt: Todos os containers precisam de um runtime. O registry só guarda as imagens.
+  To let the images start without any Pod:
+    en: In Kubernetes, containers always run in a Pod, whichever registry they come from.
+    pt: No Kubernetes, os containers correm sempre num Pod, venham de que registry vierem.
   To make the images work on every CPU type:
     en: "That depends on how the image is built: it needs one version per platform. The registry only stores them."
     pt: "Isso depende de como a imagem é construída: precisa de uma versão por plataforma. O registo só as guarda."
 source: https://github.com/goharbor/harbor
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

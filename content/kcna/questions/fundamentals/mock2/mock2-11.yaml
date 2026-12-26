@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: There are about three minor releases a year, and the project maintains the latest three.
   pt: Há cerca de três minor releases por ano e o projeto mantém as três mais recentes.
+whyNot:
+  Only the latest one:
+    en: The two versions before the latest also receive patches, so there is time to upgrade.
+    pt: As duas versões anteriores à última também recebem patches, para haver tempo de atualizar.
+  The most recent five:
+    en: "It is fewer: the fourth and fifth versions no longer receive patches."
+    pt: "São menos: a quarta e a quinta versões já não recebem patches."
+  Every version since 1.0:
+    en: Each version only receives patches for about one year.
+    pt: Cada versão só recebe patches durante cerca de um ano.
 source: https://kubernetes.io/releases/version-skew-policy/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

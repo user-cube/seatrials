@@ -12,5 +12,14 @@ whyNot:
   Encrypted with the private key of the API server:
     en: Encryption at rest exists, but you have to turn it on.
     pt: A encriptação at rest existe, mas tens de a ativar.
+  Hashed, so that the values can never be recovered:
+    en: A hash cannot be reversed, and Pods need the original value. base64 can be decoded by anyone.
+    pt: Um hash não se pode reverter, e os Pods precisam do valor original. O base64 pode ser descodificado por qualquer pessoa.
+  Encrypted with a key that is unique per namespace:
+    en: Kubernetes does not create a key for each namespace. By default, there is no encryption at all.
+    pt: O Kubernetes não cria uma chave por namespace. Por omissão, não há qualquer encriptação.
 source: https://kubernetes.io/docs/concepts/configuration/secret/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

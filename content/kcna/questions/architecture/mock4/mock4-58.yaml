@@ -12,5 +12,13 @@ whyNot:
   To run more instances of it side by side:
     en: That is horizontal scaling.
     pt: Isso é escalar horizontalmente.
+  To split it into several smaller services:
+    en: That is a change of architecture, to microservices.
+    pt: Isso é uma mudança de arquitetura, para microserviços.
+  To move it to a region closer to its users:
+    en: That lowers the latency, but does not give the instance more resources.
+    pt: Isso reduz a latência, mas não dá mais recursos à instância.
 source: https://glossary.cncf.io/vertical-scaling/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

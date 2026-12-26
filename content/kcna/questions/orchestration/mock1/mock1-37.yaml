@@ -12,5 +12,14 @@ whyNot:
   The liveness probe path and its timeout:
     en: Probes only run once the container has started, and here the image is still missing.
     pt: As probes só correm depois de o container arrancar, e aqui ainda falta a imagem.
+  The CPU limits that are set on the container:
+    en: A CPU limit slows a container that is running. It does not stop the image from being pulled.
+    pt: Um limit de CPU abranda um container que já corre. Não impede a imagem de ser descarregada.
+  The selector of the Service in front of it:
+    en: The selector decides which Pods receive the traffic of the Service. It does not affect the image.
+    pt: O selector decide que Pods recebem o tráfego do Service. Não afeta a imagem.
 source: https://kubernetes.io/docs/concepts/containers/images/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

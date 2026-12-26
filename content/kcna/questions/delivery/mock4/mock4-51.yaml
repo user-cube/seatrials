@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: kubectl compared the file with the object in the cluster and found nothing to update. If you expected a change, check that you saved the file and are using the right one.
   pt: O kubectl comparou o ficheiro com o objeto no cluster e não encontrou nada para atualizar. Se esperavas uma alteração, confirma que gravaste o ficheiro e que estás a usar o certo.
+whyNot:
+  The manifest has an error and was ignored:
+    en: An invalid manifest gives an error message, and does not say unchanged.
+    pt: Um manifesto inválido dá uma mensagem de erro, não diz unchanged.
+  The Deployment is paused and cannot change:
+    en: A paused Deployment still accepts changes. It only delays the rollout.
+    pt: Um Deployment em pausa continua a aceitar alterações. Só adia o rollout.
+  You do not have permission to change the Deployment:
+    en: Without permission, the answer is a Forbidden error.
+    pt: Sem permissão, a resposta é um erro Forbidden.
 source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

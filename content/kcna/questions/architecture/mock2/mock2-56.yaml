@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: It is the goal you set, such as 99.9% of requests without errors. SLI = measurement, SLO = target, SLA = contract with consequences.
   pt: É a meta que defines, como 99,9% dos pedidos sem erros. SLI = medição, SLO = objetivo, SLA = contrato com consequências.
-source: https://opentelemetry.io/docs/concepts/observability-primer/
+whyNot:
+  A contract with penalties for missing a target:
+    en: That is a service level agreement (SLA).
+    pt: Isso é um service level agreement (SLA).
+  A raw measurement such as request latency:
+    en: That is a service level indicator (SLI).
+    pt: Isso é um service level indicator (SLI).
+  A list of people who are on call this week:
+    en: That is an on-call schedule. An SLO is a number to reach.
+    pt: Isso é uma escala de prevenção. Um SLO é um número a atingir.
+source: https://sre.google/sre-book/service-level-objectives/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

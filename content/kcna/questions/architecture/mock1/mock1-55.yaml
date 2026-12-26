@@ -12,5 +12,14 @@ whyNot:
   It receives metrics pushed by every application:
     en: That is a push model. Prometheus pulls.
     pt: Isso é um modelo push. O Prometheus vai buscar as métricas (pull).
+  It reads the metrics from container log files:
+    en: Prometheus reads metrics over HTTP. Log files are for log collectors, such as Fluentd.
+    pt: O Prometheus lê as métricas por HTTP. Os ficheiros de log são para coletores de logs, como o Fluentd.
+  It queries etcd for the current usage of Pods:
+    en: etcd keeps the state of the cluster, not the resources that Pods are using.
+    pt: O etcd guarda o estado do cluster, não os recursos que os Pods estão a usar.
 source: https://prometheus.io/docs/introduction/overview/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

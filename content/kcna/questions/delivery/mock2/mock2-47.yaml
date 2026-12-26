@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Argo and Flux are both Graduated projects. Both pull the desired state from Git.
   pt: Argo e Flux são ambos projetos Graduated. Os dois puxam o estado a partir do Git.
-source: https://github.com/argoproj/argo-cd
+whyNot:
+  Helm and Harbor:
+    en: Helm installs packages, and Harbor is a registry. Neither one keeps a cluster in line with Git.
+    pt: O Helm instala pacotes, e o Harbor é um registry. Nenhum mantém um cluster de acordo com o Git.
+  Jaeger and Fluentd:
+    en: "They are for observability: Jaeger for traces and Fluentd for logs."
+    pt: "São para observabilidade: o Jaeger para traces e o Fluentd para logs."
+  Istio and Linkerd:
+    en: Both are service meshes.
+    pt: Ambos são service meshes.
+source: https://www.cncf.io/projects/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

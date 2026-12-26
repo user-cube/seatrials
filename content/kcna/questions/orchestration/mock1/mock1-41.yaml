@@ -9,8 +9,17 @@ explanation:
   en: The PVC is the request, and the PV is the storage that satisfies it.
   pt: O PVC é o pedido e o PV é o armazenamento que satisfaz esse pedido.
 whyNot:
+  A physical disk that is attached to a node:
+    en: The storage itself is the PersistentVolume. The claim only asks for it.
+    pt: O armazenamento em si é o PersistentVolume. O claim só o pede.
+  A backup copy of a persistent volume:
+    en: A copy of a volume at one moment is a VolumeSnapshot. A claim asks for storage.
+    pt: A cópia de um volume num dado momento é um VolumeSnapshot. Um claim pede armazenamento.
   A driver that provides storage to the cluster:
     en: The driver behind a volume is the CSI driver.
     pt: O driver por trás de um volume é o driver CSI.
 source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

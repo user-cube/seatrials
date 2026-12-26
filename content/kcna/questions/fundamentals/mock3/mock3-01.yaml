@@ -12,5 +12,13 @@ whyNot:
   They keep running until each node is restarted:
     en: They only stay if you delete the Deployment with --cascade=orphan.
     pt: Só ficam se apagares o Deployment com --cascade=orphan.
+  They are moved to a new Deployment by default:
+    en: Kubernetes never creates another Deployment for them. Their owner is gone, so they go too.
+    pt: O Kubernetes nunca cria outro Deployment para eles. Quem os geria desapareceu, por isso eles também.
+  They are paused until someone deletes them too:
+    en: A Pod cannot be paused. By default, garbage collection removes the Pods soon after.
+    pt: Um Pod não pode ser pausado. Por omissão, o garbage collection remove os Pods logo a seguir.
 source: https://kubernetes.io/docs/concepts/architecture/garbage-collection/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

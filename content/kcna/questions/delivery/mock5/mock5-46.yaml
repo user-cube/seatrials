@@ -6,7 +6,19 @@ wrong:
   - The image is checked for vulnerabilities first
   - The rollout is undone if a probe fails once
 explanation:
-  en: The rollout counts a new Pod as available only when it is ready. Without a probe, a Pod is ready as soon as it starts, and users can hit an app that is still loading.
-  pt: O rollout só conta um Pod novo como disponível quando está pronto. Sem probe, o Pod fica pronto assim que arranca, e os utilizadores podem chegar a uma aplicação que ainda está a carregar.
+  en: Readiness probes keep unready Pods out of normal Service traffic. A Deployment counts a Pod as available after it remains ready for minReadySeconds, which defaults to 0. Without a readiness probe, a started container can be considered ready before the app can serve requests.
+  pt: As readiness probes excluem os Pods que ainda não estão prontos do tráfego normal dos Services. Um Deployment conta um Pod como disponível depois de se manter pronto durante minReadySeconds, cujo valor por omissão é 0. Sem readiness probe, um container iniciado pode ser considerado pronto antes de a aplicação conseguir responder a pedidos.
+whyNot:
+  The old Pods are deleted before new ones start:
+    en: That is the Recreate strategy, and has nothing to do with probes.
+    pt: Isso é a estratégia Recreate e nada tem a ver com probes.
+  The image is checked for vulnerabilities first:
+    en: An image scanner does that, usually in the pipeline.
+    pt: Isso faz um scanner de imagens, normalmente no pipeline.
+  The rollout is undone if a probe fails once:
+    en: A failed probe only delays the rollout. Kubernetes does not undo it by itself.
+    pt: Uma probe que falha só atrasa o rollout. O Kubernetes não o desfaz sozinho.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

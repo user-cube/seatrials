@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: It says what is acceptable and what is not, so that everyone can take part safely. It applies to events, repositories, chat and other project spaces.
   pt: Diz o que é aceitável e o que não é, para que todos possam participar em segurança. Aplica-se a eventos, repositórios, chat e outros espaços dos projetos.
+whyNot:
+  Defining the code style of the Go programs:
+    en: Each project has its own style guide, and gofmt formats Go code.
+    pt: Cada projeto tem o seu guia de estilo, e o gofmt formata o código Go.
+  Listing the steps needed to release a version:
+    en: Each project documents its own release process.
+    pt: Cada projeto documenta o seu próprio processo de release.
+  Ranking the projects by number of contributors:
+    en: Statistics such as those of DevStats show contributors. The code of conduct is about behavior.
+    pt: Estatísticas como as do DevStats mostram quem contribui. O código de conduta trata do comportamento.
 source: https://github.com/cncf/foundation/blob/HEAD/code-of-conduct.md
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

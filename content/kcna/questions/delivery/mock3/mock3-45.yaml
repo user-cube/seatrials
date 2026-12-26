@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: upgrade alone fails if the release does not exist. With --install, it creates it. It is common in pipelines because the same command works every time.
   pt: O upgrade sozinho falha se a release não existir. Com --install, cria-a. É comum em pipelines porque o mesmo comando funciona sempre.
+whyNot:
+  Upgrades the Helm client before it installs the chart:
+    en: It does not touch the Helm client. You update that like any other program.
+    pt: Não mexe no cliente do Helm. Esse atualiza-se como qualquer outro programa.
+  Installs a second copy of the chart next to the first:
+    en: "It works on one release name: if it exists, that same release is upgraded."
+    pt: "Trabalha com um nome de release: se já existir, é essa mesma que é atualizada."
+  Upgrades the cluster before it installs the release:
+    en: Helm installs applications in a cluster. It does not change its version.
+    pt: O Helm instala aplicações num cluster. Não muda a versão dele.
 source: https://helm.sh/docs/helm/helm_upgrade/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

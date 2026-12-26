@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: The Service remembers which Pod each client IP address used and keeps sending it there, for three hours by default. It helps apps that keep sessions in memory.
   pt: O Service lembra-se do Pod que cada endereço IP de cliente usou e continua a enviá-lo para lá, durante três horas por omissão. Ajuda aplicações que guardam sessões em memória.
+whyNot:
+  It allows only one client IP address to connect:
+    en: It does not block anyone. A NetworkPolicy can limit who connects.
+    pt: Não bloqueia ninguém. Uma NetworkPolicy pode limitar quem se liga.
+  It shows the IP address of the client to the user:
+    en: It only decides which Pod receives the connection. It shows nothing.
+    pt: Só decide que Pod recebe a ligação. Não mostra nada.
+  It gives each client its own Service address:
+    en: All clients use the same Service address.
+    pt: Todos os clientes usam o mesmo endereço do Service.
 source: https://kubernetes.io/docs/reference/networking/virtual-ips/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: Deleting a namespace deletes everything inside it, so check what it contains before you do it. The deletion runs in the background, and the namespace shows Terminating until it ends.
   pt: Apagar um namespace apaga tudo o que está lá dentro, por isso confirma o conteúdo antes de o fazeres. A remoção corre em segundo plano, e o namespace mostra Terminating até acabar.
+whyNot:
+  They move to the default namespace:
+    en: An object can never change its namespace.
+    pt: Um objeto nunca pode mudar de namespace.
+  They keep running without a namespace:
+    en: A Pod or a Service cannot exist without a namespace.
+    pt: Um Pod ou um Service não pode existir sem namespace.
+  They block it until you remove them by hand:
+    en: You do not have to empty it first. Kubernetes deletes what is inside.
+    pt: Não é preciso esvaziá-lo primeiro. O Kubernetes apaga o que está lá dentro.
 source: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

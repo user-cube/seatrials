@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: This type of volume reads a ConfigMap and puts its content in a folder of the container. Each key becomes a file. Secrets can be mounted in the same way.
   pt: Este tipo de volume lê um ConfigMap e coloca o conteúdo numa pasta do container. Cada chave torna-se um ficheiro. Os Secrets podem ser montados da mesma forma.
+whyNot:
+  emptyDir:
+    en: It starts empty, and only holds what the containers write.
+    pt: Começa vazio e só tem o que os containers escrevem.
+  hostPath:
+    en: It mounts a directory of the node, not an object of the API.
+    pt: Monta uma diretoria do nó, não um objeto da API.
+  nfs:
+    en: It mounts a directory shared by an NFS server.
+    pt: Monta uma diretoria partilhada por um servidor NFS.
 source: https://kubernetes.io/docs/concepts/configuration/configmap/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

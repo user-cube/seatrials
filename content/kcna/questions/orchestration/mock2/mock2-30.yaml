@@ -12,5 +12,13 @@ whyNot:
   To expose the Pods on a static port of every node:
     en: That is a NodePort Service.
     pt: Isso é um Service do tipo NodePort.
+  To hide the Pods so that nothing can resolve them:
+    en: "It does the opposite: DNS shows the address of each Pod."
+    pt: "Faz o contrário: o DNS mostra o endereço de cada Pod."
+  To balance HTTP requests by their path and host:
+    en: Routing by path and host is the job of an Ingress or of the Gateway API.
+    pt: Encaminhar por path e host é função de um Ingress ou da Gateway API.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

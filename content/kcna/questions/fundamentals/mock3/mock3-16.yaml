@@ -8,5 +8,17 @@ wrong:
 explanation:
   en: --current picks the active context, and --namespace sets its default namespace. After this, commands without -n use the namespace dev.
   pt: O --current escolhe o contexto ativo, e o --namespace define o namespace por omissão desse contexto. A partir daí, os comandos sem -n usam o namespace dev.
+whyNot:
+  kubectl config use-namespace dev --current-context:
+    en: There is no use-namespace subcommand. use-context exists, but it changes the whole context.
+    pt: Não existe o subcomando use-namespace. Existe o use-context, mas muda todo o contexto.
+  kubectl set namespace dev --context=current-context:
+    en: kubectl set changes fields of objects, such as the image. It does not change your configuration.
+    pt: O kubectl set altera campos de objetos, como a imagem. Não altera a tua configuração.
+  kubectl get namespace dev --set-default=current:
+    en: get only reads, and has no option to set a default.
+    pt: O get só lê e não tem nenhuma opção para definir um valor por omissão.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []

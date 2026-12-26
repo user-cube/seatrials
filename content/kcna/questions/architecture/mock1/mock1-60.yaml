@@ -8,5 +8,18 @@ wrong:
 explanation:
   en: "Kubernetes is too large for a single team, so each SIG looks after one area. Examples: SIG Network, SIG Node, SIG Docs. Meetings are open to everyone."
   pt: "O Kubernetes é demasiado grande para uma só equipa, por isso cada SIG cuida de uma área. Exemplos: SIG Network, SIG Node, SIG Docs. As reuniões são abertas a todos."
+whyNot:
+  A paid support team for companies that use Kubernetes:
+    en: A SIG is made of contributors to the project. It does not sell support.
+    pt: Um SIG é formado por pessoas que contribuem para o projeto. Não vende suporte.
+  A closed committee that approves every pull request made:
+    en: SIGs are open to everyone, and each one looks after its own area, not every pull request.
+    pt: Os SIGs são abertos a todos, e cada um cuida da sua área, não de todos os pull requests.
+  A certification body that writes the Kubernetes exams:
+    en: SIGs work on the project itself. The exams come from the CNCF and the Linux Foundation.
+    pt: Os SIGs trabalham no próprio projeto. Os exames são da CNCF e da Linux Foundation.
 source: https://github.com/kubernetes/community/blob/HEAD/governance.md
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

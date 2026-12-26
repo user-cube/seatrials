@@ -43,7 +43,7 @@ I built it to test myself while I study for Kubestronaut. It helped me pass the 
 > [!IMPORTANT]
 > Only the KCNA is complete. The CKA is in review now. The exams marked **Alpha** are at an early stage, and can contain several mistakes.
 >
-> The questions were drafted with AI assistance. Each one links to an official page, but people still have to confirm them, and the site shows which ones were reviewed. You can help: [review a question](CONTRIBUTING.md#review-a-question).
+> The questions were drafted with AI assistance. Each one links to an official page, but people still have to confirm them. Each question shows if a person verified it and, apart from that, which AI models reviewed it. You can help: [review a question](CONTRIBUTING.md#review-a-question).
 
 ## Hands-on exams
 

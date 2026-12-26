@@ -12,5 +12,13 @@ whyNot:
   OnFailure:
     en: It is common in Jobs, but you have to set it.
     pt: É comum em Jobs, mas tens de o definir.
+  Never:
+    en: You have to set it, for example in a Job that must not restart its containers.
+    pt: É preciso defini-lo, por exemplo num Job que não deve reiniciar os containers.
+  Unless-stopped:
+    en: It is a Docker policy. Kubernetes only has Always, OnFailure and Never.
+    pt: É uma política do Docker. O Kubernetes só tem Always, OnFailure e Never.
 source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+aiReviewedBy:
+  - ChatGPT Sol 6.1
 reviewedBy: []
