@@ -19,5 +19,7 @@ whyNot:
     en: The CNCF does not use these names for its projects.
     pt: A CNCF não usa estes nomes para os seus projetos.
 source: https://github.com/cncf/toc/blob/HEAD/process/README.md
+aiReviewedBy:
+  - Claude Opus 5.6
 reviewedBy:
   - user-cube

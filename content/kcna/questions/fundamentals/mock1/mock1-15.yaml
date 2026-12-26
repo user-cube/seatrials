@@ -1,5 +1,5 @@
 topic: administration
-question: Every request to the Kubernetes API goes through three stages before an object is persisted. In which order?
+question: A request to create an object in the Kubernetes API goes through three stages before the object is persisted. In which order?
 correct: Authentication, authorization, admission control
 wrong:
   - Authorization, authentication, admission control

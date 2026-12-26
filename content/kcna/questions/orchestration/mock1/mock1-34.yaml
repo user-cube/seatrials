@@ -1,5 +1,5 @@
 topic: security
-question: Which identity does a Pod use when it calls the Kubernetes API?
+question: Which identity does a Pod use by default when it calls the Kubernetes API?
 correct: A ServiceAccount
 wrong:
   - The kubelet certificate
@@ -19,7 +19,5 @@ whyNot:
     en: cluster-admin is a ClusterRole, not a user, and no Pod receives it by default.
     pt: O cluster-admin é um ClusterRole, não um utilizador, e nenhum Pod o recebe por omissão.
 source: https://kubernetes.io/docs/concepts/security/service-accounts/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy:
   - user-cube

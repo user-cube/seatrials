@@ -6,8 +6,8 @@ wrong:
   - It runs two full environments and then switches
   - It sends new traffic to a copy for testing only
 explanation:
-  en: It starts some new Pods, waits until they are ready and removes old ones, until all are replaced. Stopping everything first is Recreate. Two full environments with a switch is blue/green.
-  pt: Arranca alguns Pods novos, espera que estejam prontos e remove antigos, até todos estarem substituídos. Parar tudo primeiro é Recreate. Dois ambientes completos com troca é blue/green.
+  en: It starts new Pods and removes old ones, a few at a time, until all are replaced. Stopping everything first is Recreate. Two full environments with a switch is blue/green.
+  pt: Arranca Pods novos e remove antigos, poucos de cada vez, até todos estarem substituídos. Parar tudo primeiro é Recreate. Dois ambientes completos com troca é blue/green.
 whyNot:
   It stops all old Pods before starting new ones:
     en: That is the Recreate strategy, and the application is down in between.
@@ -19,7 +19,5 @@ whyNot:
     en: The new Pods receive real traffic as soon as they are ready. They are not a copy for testing.
     pt: Os Pods novos recebem tráfego real assim que estão prontos. Não são uma cópia para testes.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy:
   - user-cube

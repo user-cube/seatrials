@@ -19,5 +19,7 @@ whyNot:
     en: The kubelet evicts Pods when the node is short of resources, such as memory or disk. An evicted Pod is not restarted.
     pt: O kubelet faz evict de Pods quando faltam recursos no nó, como memória ou disco. Um Pod evicted não é reiniciado.
 source: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+aiReviewedBy:
+  - Claude Opus 5.6
 reviewedBy:
   - user-cube

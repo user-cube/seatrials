@@ -19,5 +19,7 @@ whyNot:
     en: "It is the other way round: sharing the kernel gives weaker isolation than a VM."
     pt: "É ao contrário: partilhar o kernel dá menos isolamento do que uma VM."
 source: https://kubernetes.io/docs/concepts/overview/
+aiReviewedBy:
+  - Claude Opus 5.6
 reviewedBy:
   - user-cube

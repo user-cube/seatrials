@@ -19,5 +19,7 @@ whyNot:
     en: It does not decide whether the Pod fits. What counts is the CPU and memory that it requests.
     pt: Não decide se o Pod cabe. O que conta é a CPU e a memória que ele pede.
 source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+aiReviewedBy:
+  - Claude Opus 5.6
 reviewedBy:
   - user-cube

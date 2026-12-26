@@ -19,5 +19,7 @@ whyNot:
     en: It lists the addresses behind a Service. It does not block anything.
     pt: Lista os endereços por trás de um Service. Não bloqueia nada.
 source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+aiReviewedBy:
+  - Claude Opus 5.6
 reviewedBy:
   - user-cube

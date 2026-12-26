@@ -18,8 +18,6 @@ whyNot:
   kubelet:
     en: It runs on each node, not in the control plane, and reports the state of its Pods to the kube-apiserver.
     pt: Corre em cada nó, não faz parte do control plane, e comunica o estado dos seus Pods ao kube-apiserver.
-source: https://kubernetes.io/docs/concepts/architecture/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
+source: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/
 reviewedBy:
   - user-cube

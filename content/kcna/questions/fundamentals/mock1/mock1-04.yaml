@@ -19,5 +19,7 @@ whyNot:
     en: It only keeps the number of Pods. Like a Deployment, it gives them no stable names and no separate PVC each.
     pt: Só mantém o número de Pods. Tal como o Deployment, não dá nomes estáveis nem um PVC separado a cada um.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+aiReviewedBy:
+  - Claude Opus 5.6
 reviewedBy:
   - user-cube

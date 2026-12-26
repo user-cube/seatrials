@@ -19,5 +19,7 @@ whyNot:
     en: It groups alerts, such as those of Prometheus, and routes them to people. It does not help applications to produce telemetry.
     pt: Agrupa alertas, como os do Prometheus, e encaminha-os para as pessoas. Não ajuda as aplicações a produzir telemetria.
 source: https://opentelemetry.io/docs/what-is-opentelemetry/
+aiReviewedBy:
+  - Claude Opus 5.6
 reviewedBy:
   - user-cube

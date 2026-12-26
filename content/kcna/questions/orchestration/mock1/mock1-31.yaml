@@ -21,5 +21,6 @@ whyNot:
 source: https://kubernetes.io/docs/tasks/administer-cluster/coredns/
 aiReviewedBy:
   - ChatGPT Sol 6.1
+  - Claude Opus 5.6
 reviewedBy:
   - user-cube

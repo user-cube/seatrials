@@ -1,5 +1,5 @@
 topic: core-concepts
-question: Two containers run in the same Pod. How can they reach each other over the network?
+question: Two containers run in the same Pod. What is the simplest way for them to reach each other over the network?
 correct: Through localhost, since they share a network namespace
 wrong:
   - Through a ClusterIP Service, which is created for every Pod
@@ -19,7 +19,5 @@ whyNot:
     en: An Ingress brings HTTP(S) traffic from outside the cluster to Services. It does not connect the containers of a Pod.
     pt: Um Ingress leva tráfego HTTP(S) de fora do cluster até aos Services. Não liga os containers de um Pod.
 source: https://kubernetes.io/docs/concepts/workloads/pods/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy:
   - user-cube

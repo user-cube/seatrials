@@ -16,10 +16,8 @@ whyNot:
     en: A copy of a volume at one moment is a VolumeSnapshot. A claim asks for storage.
     pt: A cópia de um volume num dado momento é um VolumeSnapshot. Um claim pede armazenamento.
   A driver that provides storage to the cluster:
-    en: The driver behind a volume is the CSI driver.
-    pt: O driver por trás de um volume é o driver CSI.
+    en: A driver, usually a CSI driver, connects the cluster to the storage. The claim only asks for it.
+    pt: Um driver, normalmente um driver CSI, liga o cluster ao armazenamento. O claim só o pede.
 source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy:
   - user-cube

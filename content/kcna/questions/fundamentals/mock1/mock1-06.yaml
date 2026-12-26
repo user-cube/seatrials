@@ -6,8 +6,8 @@ wrong:
   - Endpoints
   - Nodes
 explanation:
-  en: A Deployment does not create Pods itself. It creates a ReplicaSet, and that one keeps the number of Pods. Every change to the Pod template creates a new ReplicaSet.
-  pt: Um Deployment não cria Pods diretamente. Cria um ReplicaSet, e é esse que mantém o número de Pods. Cada alteração ao template do Pod cria um ReplicaSet novo.
+  en: A Deployment does not create Pods itself. It creates a ReplicaSet, and that one keeps the number of Pods. A change to the Pod template normally creates a new ReplicaSet.
+  pt: Um Deployment não cria Pods diretamente. Cria um ReplicaSet, e é esse que mantém o número de Pods. Uma alteração ao template do Pod cria normalmente um ReplicaSet novo.
 whyNot:
   StatefulSets:
     en: It is another workload resource, for Pods that need a stable identity. A Deployment does not use it.
@@ -19,7 +19,5 @@ whyNot:
     en: They are the machines of the cluster. The scheduler chooses one for each Pod, and the Deployment does not manage them.
     pt: São as máquinas do cluster. O scheduler escolhe uma para cada Pod, e o Deployment não as gere.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy:
   - user-cube
