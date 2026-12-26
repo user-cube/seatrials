@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: Mutual means that each side shows a certificate and checks the other one. In ordinary TLS only the server authenticates. mTLS does not decide what each side may do.
   pt: Mútuo quer dizer que cada lado mostra um certificado e verifica o do outro. No TLS normal só o servidor se autentica. mTLS não decide o que cada um pode fazer.
+whyNot:
+  Encryption, but only the server proves its identity:
+    en: That is ordinary TLS. In mTLS, the client proves its identity too.
+    pt: Isso é o TLS normal. No mTLS, o cliente também prova a sua identidade.
+  Compression, so requests use less bandwidth:
+    en: TLS protects the data. It is not meant to make it smaller.
+    pt: O TLS protege os dados. Não serve para os tornar mais pequenos.
+  Authorization rules for each HTTP path and method:
+    en: It proves who is calling. What each one may do is set by other rules.
+    pt: Prova quem está a chamar. O que cada um pode fazer é definido por outras regras.
 source: https://glossary.cncf.io/mutual-transport-layer-security/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

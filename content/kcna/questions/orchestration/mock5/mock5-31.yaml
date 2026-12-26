@@ -21,4 +21,6 @@ whyNot:
 source: https://gateway-api.sigs.k8s.io/
 aiReviewedBy:
   - ChatGPT Sol 6.1
-reviewedBy: []
+  - Claude Opus 5.6
+reviewedBy:
+  - user-cube

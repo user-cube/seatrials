@@ -1,6 +1,6 @@
 topic: ecosystem-and-principles
 question: What does it mean for an application to be stateless?
-correct: Any instance can handle any request, as no data is kept locally
+correct: Any instance can handle any request, as none keeps data between requests
 wrong:
   - The application does not use any database or any other service
   - The application cannot be restarted without losing some requests
@@ -10,7 +10,14 @@ explanation:
   pt: O estado fica num serviço externo, por isso podes acrescentar ou substituir réplicas à vontade.
 whyNot:
   The application does not use any database or any other service:
-    en: It can use a database. What matters is that the instance itself keeps nothing.
-    pt: Pode usar uma base de dados. O que conta é a própria instância não guardar nada.
+    en: It can use a database. What matters is that the instance itself keeps nothing between requests.
+    pt: Pode usar uma base de dados. O que conta é a própria instância não guardar nada entre pedidos.
+  The application cannot be restarted without losing some requests:
+    en: Stateless is about where the data is kept. Without local data, a restart is easier.
+    pt: Stateless refere-se a onde ficam os dados. Sem dados locais, reiniciar é mais fácil.
+  Each user is always served by the same instance of the application:
+    en: That is needed when the instance keeps data about the user.
+    pt: Isso é preciso quando a instância guarda dados do utilizador.
 source: https://glossary.cncf.io/stateless-apps/
-reviewedBy: []
+reviewedBy:
+  - user-cube

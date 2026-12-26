@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: You say what you want, not how to get there. Kubernetes manifests are declarative. A shell script with steps is imperative.
   pt: Dizes o que queres, não como lá chegar. Os manifestos do Kubernetes são declarativos. Um script com passos é imperativo.
+whyNot:
+  You write each of the steps that the system must run in order:
+    en: That is the imperative approach.
+    pt: Isso é a abordagem imperativa.
+  You make changes by hand and write them down in a document:
+    en: Changes by hand are not declarative, even when they are documented.
+    pt: As alterações à mão não são declarativas, mesmo que estejam documentadas.
+  You ask the cloud provider to make the changes on your behalf:
+    en: Who makes the change is not the point. What matters is describing the result.
+    pt: Não interessa quem faz a alteração. O que conta é descrever o resultado.
 source: https://kubernetes.io/docs/concepts/architecture/controller/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

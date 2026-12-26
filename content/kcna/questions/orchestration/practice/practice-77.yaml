@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: It is like the list of ingredients of the software, with libraries and versions. It shows quickly whether you are affected by a newly found vulnerability.
   pt: É como a lista de ingredientes do software, com bibliotecas e versões. Permite saber depressa se és afetado por uma vulnerabilidade nova.
+whyNot:
+  A price list of the cloud services that an application uses:
+    en: It lists software components, not costs.
+    pt: Lista componentes de software, não custos.
+  A report of the attacks blocked by a firewall in a month:
+    en: It describes what the software contains, not what happened to it.
+    pt: Descreve o que o software contém, não o que lhe aconteceu.
+  A signature that proves who has built a container image:
+    en: That is an image signature, made for example with Cosign.
+    pt: Isso é uma assinatura de imagem, feita por exemplo com o Cosign.
 source: https://docs.docker.com/build/metadata/attestations/sbom/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: kubeadm adds the taint node-role.kubernetes.io/control-plane:NoSchedule, which keeps out Pods without a matching toleration.
   pt: O kubeadm acrescenta a taint node-role.kubernetes.io/control-plane:NoSchedule, que impede a entrada de Pods sem a toleration correspondente.
-source: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
-reviewedBy: []
+whyNot:
+  Those nodes do not run any kubelet:
+    en: They do. In a kubeadm cluster, the kubelet also runs the control plane components.
+    pt: Correm. Num cluster kubeadm, o kubelet também corre os componentes do control plane.
+  Those nodes have no container runtime:
+    en: They have one, because the control plane components run as containers.
+    pt: Têm, porque os componentes do control plane correm como containers.
+  Those nodes are outside the Pod network:
+    en: They are part of it. What keeps Pods away is the taint.
+    pt: Fazem parte dela. O que afasta os Pods é a taint.
+source: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

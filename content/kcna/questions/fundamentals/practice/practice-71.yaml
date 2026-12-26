@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: You push images to it after a build, and the nodes pull them from there. Docker Hub, GitHub Container Registry and Harbor are examples.
   pt: Envias para lá as imagens depois do build, e os nós vão lá buscá-las. Docker Hub, GitHub Container Registry e Harbor são exemplos.
+whyNot:
+  A list of the containers that are running on a node:
+    en: The kubelet and the runtime of the node know that.
+    pt: Quem sabe isso é o kubelet e o runtime do nó.
+  A database with the resource usage of each container:
+    en: That is a monitoring system.
+    pt: Isso é um sistema de monitorização.
+  A tool that converts virtual machines into containers:
+    en: A registry stores images. It does not convert machines.
+    pt: Um registo guarda imagens. Não converte máquinas.
 source: https://kubernetes.io/docs/concepts/containers/images/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

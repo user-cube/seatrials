@@ -12,5 +12,15 @@ whyNot:
   Pushgateway:
     en: It receives metrics from short-lived jobs. It does not send alerts.
     pt: Recebe métricas de jobs curtos. Não envia alertas.
+  node_exporter:
+    en: It exposes the metrics of a machine.
+    pt: Expõe as métricas de uma máquina.
+  Grafana Loki:
+    en: It stores logs and lets you search them.
+    pt: Guarda logs e permite pesquisá-los.
 source: https://prometheus.io/docs/alerting/latest/overview/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

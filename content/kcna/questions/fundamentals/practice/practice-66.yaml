@@ -12,5 +12,15 @@ whyNot:
   It evicts them after a short grace period:
     en: That is what drain does.
     pt: Isso é o que faz o drain.
+  It restarts them with a lower priority:
+    en: cordon does not touch running Pods or their priority.
+    pt: O cordon não mexe nos Pods em execução nem na prioridade deles.
+  It moves them to the control plane nodes:
+    en: A Pod never moves to another node. It is replaced by a new one.
+    pt: Um Pod nunca muda de nó. É substituído por um novo.
 source: https://kubernetes.io/docs/concepts/architecture/nodes/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

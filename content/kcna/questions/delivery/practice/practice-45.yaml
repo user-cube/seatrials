@@ -12,5 +12,15 @@ whyNot:
   kubectl exec tmp --rm -it --image=busybox -- sh:
     en: It runs a command in a Pod that already exists. It does not create one.
     pt: Corre um comando num Pod que já existe. Não cria nenhum.
+  kubectl create tmp --rm -it --image=busybox -- sh:
+    en: create needs a type of object, such as deployment, and has no --rm option.
+    pt: O create precisa de um tipo de objeto, como deployment, e não tem a opção --rm.
+  kubectl attach tmp --rm -it --image=busybox -- sh:
+    en: It connects to a container that is already running.
+    pt: Liga-se a um container que já está a correr.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_run/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

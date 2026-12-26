@@ -1,12 +1,23 @@
 topic: troubleshooting
-question: A Pod is Running but shows 0/1 in the READY column. What does it mean?
+question: A Pod is Running but shows 0/1 in the READY column. What does it usually mean?
 correct: Its container runs but does not pass the readiness check
 wrong:
   - Its container has not been assigned to any of the nodes
   - Its container image is still being pulled from a registry
   - Its container has completed its work and has exited
 explanation:
-  en: Running says the process exists. READY says it can receive traffic.
-  pt: Running diz que o processo existe. READY diz que pode receber tráfego.
+  en: Running says that the Pod has started. READY says how many of its containers can receive traffic.
+  pt: Running diz que o Pod arrancou. READY diz quantos dos seus containers podem receber tráfego.
+whyNot:
+  Its container has not been assigned to any of the nodes:
+    en: The Pod would be Pending.
+    pt: O Pod estaria Pending.
+  Its container image is still being pulled from a registry:
+    en: While the first image is pulled, the Pod is normally Pending.
+    pt: Enquanto a primeira imagem é descarregada, o Pod está normalmente Pending.
+  Its container has completed its work and has exited:
+    en: The status would be Completed, or the container would start again.
+    pt: O estado seria Completed, ou o container voltava a arrancar.
 source: https://kubernetes.io/docs/concepts/workloads/pods/probes/
-reviewedBy: []
+reviewedBy:
+  - user-cube

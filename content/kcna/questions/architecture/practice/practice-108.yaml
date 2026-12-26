@@ -7,6 +7,20 @@ wrong:
   - CoreDNS
 explanation:
   en: OpenCost measures the cost of cloud infrastructure and containers and divides it by parts of the cluster, such as namespaces. Alertmanager sends alerts, Fluent Bit forwards logs and CoreDNS resolves names.
-  pt: O OpenCost mede o custo da infraestrutura e dos contentores e divide-o por partes do cluster, como os namespaces. O Alertmanager envia alertas, o Fluent Bit encaminha logs e o CoreDNS resolve nomes.
-source: https://opencost.io/docs/
-reviewedBy: []
+  pt: O OpenCost mede o custo da infraestrutura e dos containers e divide-o por partes do cluster, como os namespaces. O Alertmanager envia alertas, o Fluent Bit encaminha logs e o CoreDNS resolve nomes.
+whyNot:
+  Alertmanager:
+    en: It groups and sends the alerts of Prometheus.
+    pt: Agrupa e envia os alertas do Prometheus.
+  Fluent Bit:
+    en: It collects and forwards logs.
+    pt: Recolhe e encaminha logs.
+  CoreDNS:
+    en: It resolves names in the cluster.
+    pt: Resolve nomes no cluster.
+source: https://github.com/opencost/opencost
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

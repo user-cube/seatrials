@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: The Service sends the traffic to targetPort, so it must match the port of the container. port is the Service's own port, and nodePort is opened on every node.
   pt: O Service envia o tráfego para o targetPort, por isso tem de coincidir com a porta do container. port é a porta do próprio Service e nodePort é aberta em todos os nós.
+whyNot:
+  port:
+    en: It is the port of the Service itself.
+    pt: É a porta do próprio Service.
+  nodePort:
+    en: It is the port opened on every node.
+    pt: É a porta aberta em todos os nós.
+  hostPort:
+    en: It is a field of the container in a Pod, not of a Service.
+    pt: É um campo do container num Pod, não de um Service.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

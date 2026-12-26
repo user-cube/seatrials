@@ -1,6 +1,7 @@
 // Lets an AI model read questions to review them, and record the ones it found right. People use "npm run review".
-//   node scripts/ai-review.mjs list <exam> [mock, topic or ids...] [--without "<model>"] [--ids]
+//   node scripts/ai-review.mjs list <exam> [mock, topic or ids...] [--without "<model>"] [--ids | --blind]
 //   node scripts/ai-review.mjs record <exam> "<model>" <id@version...>
+// "--blind" shows only the question and its answers, in alphabetical order, to answer it before seeing which one is right.
 // "list" gives each question a version, made from its content. "record" refuses a question whose content is another by now,
 // so a model is never named on something it did not read. Nothing here touches "reviewedBy": only people verify.
 import { createHash } from 'node:crypto';
@@ -24,11 +25,11 @@ const all = exam.domains.flatMap(d => questions[d.file].map(q => ({ ...q, file: 
 if (action === 'list') {
   const at = rest.indexOf('--without'), model = at < 0 ? '' : rest.splice(at, 2)[1];
   if (at >= 0 && !model) stop('--without needs the name of a model');
-  const short = rest.includes('--ids'), wanted = rest.filter(r => r !== '--ids');
+  const short = rest.includes('--ids'), blind = rest.includes('--blind'), wanted = rest.filter(r => !['--ids', '--blind'].includes(r));
   for (const w of wanted) if (!all.some(q => [q.id, q.set, q.topic].includes(w))) stop(`Nothing in ${examId} is called "${w}"`);
   const list = all.filter(q => (!wanted.length || wanted.some(w => [q.id, q.set, q.topic].includes(w))) && !(model && q.aiReviewedBy?.includes(model)));
   // Who reviewed a question before is left out, so it does not influence the next review.
-  for (const q of list) console.log(short ? `${q.id}@${version(q)}` : `--- ${q.id}@${version(q)}\n${stringify(content(q), { lineWidth: 0 })}`);
+  for (const q of list) console.log(short ? `${q.id}@${version(q)}` : `--- ${q.id}@${version(q)}\n${stringify(blind ? { question: q.question, answers: [q.correct, ...q.wrong].sort() } : content(q), { lineWidth: 0 })}`);
   console.error(`${list.length} questions`);
 } else {
   const [model, ...refs] = rest;

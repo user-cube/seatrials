@@ -12,5 +12,15 @@ whyNot:
   nodeSelector:
     en: It limits the choice, but the scheduler still picks the node.
     pt: Limita a escolha, mas continua a ser o scheduler a escolher o nó.
+  nodeAffinity:
+    en: It gives rules to the scheduler, which still chooses the node.
+    pt: Dá regras ao scheduler, que continua a escolher o nó.
+  schedulerName:
+    en: It chooses which scheduler handles the Pod.
+    pt: Escolhe que scheduler trata do Pod.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

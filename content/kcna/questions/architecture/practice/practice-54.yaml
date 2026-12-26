@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: Each service is a separate application, so it can be released without waiting for the others. The price is more complexity in networking, observability and operations.
   pt: Cada serviço é uma aplicação à parte, por isso pode ser lançado sem esperar pelos outros. O preço é mais complexidade de rede, observabilidade e operação.
+whyNot:
+  Avoid network calls between parts of the app:
+    en: There are more network calls, because the services talk over the network.
+    pt: Há mais chamadas de rede, porque os serviços comunicam pela rede.
+  Use one shared codebase with a single release:
+    en: That describes a monolith.
+    pt: Isso descreve um monólito.
+  Remove the need for monitoring the application:
+    en: There is more to monitor, because a request can pass through many services.
+    pt: Há mais para monitorizar, porque um pedido pode passar por muitos serviços.
 source: https://glossary.cncf.io/microservices-architecture/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

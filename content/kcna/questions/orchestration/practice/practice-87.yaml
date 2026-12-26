@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: It keeps the content of the volume as it was at that moment. The CSI driver must support snapshots. A snapshot can be used to create a new PVC.
   pt: Guarda o conteúdo do volume tal como estava nesse momento. O driver CSI tem de suportar snapshots. A partir de um snapshot podes criar um PVC novo.
+whyNot:
+  ReplicaSet:
+    en: It keeps copies of Pods, not of data.
+    pt: Mantém cópias de Pods, não de dados.
+  StorageClass:
+    en: It says how new volumes are created.
+    pt: Diz como são criados os volumes novos.
+  ConfigMap:
+    en: It holds settings for applications.
+    pt: Guarda configurações para aplicações.
 source: https://kubernetes.io/docs/concepts/storage/volume-snapshots/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

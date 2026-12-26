@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: It says how many Pods must stay available, and drain waits if evicting one more would break that. A PDB limits voluntary disruptions. It does not protect against a node failure.
   pt: Define quantos Pods têm de continuar disponíveis, e o drain espera se retirar mais um quebrar esse limite. O PDB limita disrupções voluntárias. Não protege contra a avaria de um nó.
+whyNot:
+  ResourceQuota:
+    en: It limits how much a namespace can use.
+    pt: Limita quanto um namespace pode usar.
+  LimitRange:
+    en: It sets default and maximum resources for containers.
+    pt: Define recursos por omissão e máximos para os containers.
+  NetworkPolicy:
+    en: It controls the traffic of Pods.
+    pt: Controla o tráfego dos Pods.
 source: https://kubernetes.io/docs/concepts/workloads/pods/disruptions/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

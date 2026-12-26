@@ -8,5 +8,16 @@ wrong:
 explanation:
   en: In a distributed system some part will fail, so the others must be able to go on. Timeouts, retries with backoff and multiple replicas are common techniques.
   pt: Num sistema distribuído alguma parte vai falhar, por isso as outras têm de conseguir continuar. Timeouts, retries com backoff e várias réplicas são técnicas comuns.
-source: https://glossary.cncf.io/self-healing/
-reviewedBy: []
+whyNot:
+  Running all services on one node to avoid the network:
+    en: If that node fails, everything stops.
+    pt: Se esse nó falhar, tudo deixa de funcionar.
+  Removing timeouts so that requests can always complete:
+    en: Without timeouts, one slow service can block all those that call it.
+    pt: Sem timeouts, um serviço lento pode bloquear todos os que o chamam.
+  Keeping a single replica to avoid inconsistent answers:
+    en: With a single replica, one failure stops the service.
+    pt: Com uma única réplica, basta uma falha para o serviço ficar em baixo.
+source: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+reviewedBy:
+  - user-cube

@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: It collects the current use from the kubelet of each node and offers it in the Metrics API. It only keeps recent values. For history and alerts, use Prometheus.
   pt: Recolhe o uso atual no kubelet de cada nó e disponibiliza-o na Metrics API. Só guarda valores recentes. Para histórico e alertas usa-se o Prometheus.
+whyNot:
+  Long-term storage of the metrics for monthly capacity reports:
+    en: It only keeps recent values, so it has no history for reports.
+    pt: Só guarda valores recentes, por isso não tem histórico para relatórios.
+  Tracing the requests that pass through many different services:
+    en: That is distributed tracing, with tools such as Jaeger.
+    pt: Isso é distributed tracing, com ferramentas como o Jaeger.
+  Collecting the logs of all the containers in a central place:
+    en: That is done by log agents, such as Fluent Bit.
+    pt: Isso fazem os agentes de logs, como o Fluent Bit.
 source: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

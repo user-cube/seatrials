@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: The project needs more than code, and these tasks are open to everyone. SIG Docs welcomes documentation and localization work.
   pt: O projeto precisa de mais do que código, e estas tarefas estão abertas a todos. O SIG Docs aceita documentação e localizações.
+whyNot:
+  By purchasing a Platinum membership of the foundation first:
+    en: Membership is for companies. You do not need it to contribute.
+    pt: A adesão é para empresas. Não precisas dela para contribuir.
+  By passing the CKA exam, which is a requirement to join in:
+    en: No certification is needed to contribute.
+    pt: Não é precisa nenhuma certificação para contribuir.
+  By asking the TOC for permission to open a pull request:
+    en: Anyone can open a pull request. The TOC does not approve each contribution.
+    pt: Qualquer pessoa pode abrir um pull request. O TOC não aprova cada contribuição.
 source: https://github.com/kubernetes/community/blob/HEAD/contributors/guide/non-code-contributions.md
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

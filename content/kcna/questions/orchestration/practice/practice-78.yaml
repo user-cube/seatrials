@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: You describe the certificate as a resource. cert-manager requests it and renews it before it expires. It works with issuers such as Let's Encrypt and stores certificates in Secrets.
   pt: Descreves o certificado como um recurso. O cert-manager pede-o e renova-o antes de expirar. Trabalha com emissores como o Let's Encrypt e guarda os certificados em Secrets.
+whyNot:
+  Falco:
+    en: It detects suspicious behavior while containers run.
+    pt: Deteta comportamentos suspeitos com os containers a correr.
+  Kyverno:
+    en: It applies policies to the objects of the cluster.
+    pt: Aplica políticas aos objetos do cluster.
+  Trivy:
+    en: It scans images and files for vulnerabilities.
+    pt: Procura vulnerabilidades em imagens e ficheiros.
 source: https://github.com/cert-manager/cert-manager
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

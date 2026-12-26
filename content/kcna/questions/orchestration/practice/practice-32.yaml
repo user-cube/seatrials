@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: top shows the current use of CPU and memory, and those numbers come from the Metrics Server. HPA based on CPU or memory also depends on the Metrics Server.
   pt: O top mostra o uso atual de CPU e memória, e esses números vêm do Metrics Server. O HPA por CPU ou memória também depende do Metrics Server.
+whyNot:
+  kubectl get nodes:
+    en: It only asks the API server for the list of nodes.
+    pt: Só pede ao API server a lista de nós.
+  kubectl describe nodes:
+    en: It shows the details of the nodes, such as capacity and requests, without the Metrics Server.
+    pt: Mostra os detalhes dos nós, como a capacidade e os requests, sem o Metrics Server.
+  kubectl logs --all-containers:
+    en: The logs come from the kubelet of each node.
+    pt: Os logs vêm do kubelet de cada nó.
 source: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

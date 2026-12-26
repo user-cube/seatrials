@@ -6,7 +6,21 @@ wrong:
   - It creates a DNS record that points to another domain
   - It installs an Ingress controller on each worker node
 explanation:
-  en: The cloud creates the load balancer and points it at the Service. It builds on NodePort and ClusterIP. Without a cloud integration, the external IP stays pending.
-  pt: A cloud cria o load balancer e aponta-o para o Service. Assenta em NodePort e ClusterIP. Sem integração com uma cloud, o IP externo fica pending.
+  en: The cloud creates the load balancer and points it at the Service. It builds on NodePort and ClusterIP. If nothing creates the load balancer, the external IP stays pending.
+  pt: A cloud cria o load balancer e aponta-o para o Service. Assenta em NodePort e ClusterIP. Se nada criar o load balancer, o IP externo fica pending.
+whyNot:
+  It balances Pods between nodes according to CPU usage:
+    en: Choosing nodes for Pods is the job of the scheduler.
+    pt: Escolher nós para os Pods é função do scheduler.
+  It creates a DNS record that points to another domain:
+    en: That is an ExternalName Service.
+    pt: Isso é um Service ExternalName.
+  It installs an Ingress controller on each worker node:
+    en: An Ingress controller is installed separately.
+    pt: Um Ingress controller é instalado à parte.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: A node reports DiskPressure when its disk is almost full. The kubelet evicts Pods to protect the node when disk, memory or PIDs run low.
   pt: Um nó indica DiskPressure quando o disco está quase cheio. O kubelet despeja Pods para proteger o nó quando faltam disco, memória ou PIDs.
+whyNot:
+  The Pods reached their CPU limit:
+    en: A CPU limit slows the container down. It does not cause eviction.
+    pt: O limite de CPU torna o container mais lento. Não provoca a expulsão.
+  The PersistentVolume is read-only:
+    en: DiskPressure is about the disk of the node, not about that volume.
+    pt: DiskPressure refere-se ao disco do nó, não a esse volume.
+  The image registry is out of storage:
+    en: The registry is outside the node. Its storage does not matter here.
+    pt: O registo está fora do nó. O armazenamento dele não conta aqui.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: If a Pod requests much more than it uses, you pay for capacity that nobody uses. OpenCost is a CNCF project that measures cost per workload.
   pt: Se um Pod pedir muito mais do que usa, pagas capacidade que ninguém usa. O OpenCost é um projeto CNCF que mede custos por workload.
-source: https://github.com/opencost/opencost
-reviewedBy: []
+whyNot:
+  Setting very high requests on each of the containers:
+    en: You would reserve, and pay for, capacity that is not used.
+    pt: Reservavas, e pagavas, capacidade que não é usada.
+  Keeping all of the test environments running all the time:
+    en: You pay for them even when nobody is testing. Turning them off saves money.
+    pt: Pagas por eles mesmo quando ninguém está a testar. Desligá-los poupa dinheiro.
+  Removing the resource limits from each of the namespaces:
+    en: Without limits, it is easier for the use, and the bill, to grow without anyone noticing.
+    pt: Sem limites, é mais fácil o uso, e a fatura, crescerem sem ninguém dar por isso.
+source: https://www.finops.org/framework/capabilities/usage-optimization/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

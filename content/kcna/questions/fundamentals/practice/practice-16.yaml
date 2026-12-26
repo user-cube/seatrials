@@ -12,5 +12,15 @@ whyNot:
   Guaranteed Pods:
     en: They are among the last, as long as they stay within their requests.
     pt: São dos últimos, desde que não passem dos seus requests.
+  DaemonSet Pods:
+    en: Being part of a DaemonSet does not put a Pod first. Memory use, requests and priority do.
+    pt: Pertencer a um DaemonSet não põe um Pod em primeiro. O que conta é a memória usada, os requests e a prioridade.
+  Static Pods:
+    en: Being static does not put a Pod first. Memory use, requests and priority do.
+    pt: Ser estático não põe um Pod em primeiro. O que conta é a memória usada, os requests e a prioridade.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

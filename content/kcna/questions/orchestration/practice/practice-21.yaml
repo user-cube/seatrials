@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: The cluster DNS answers with a CNAME record that points to the external name. The Service does not forward traffic.
   pt: O DNS do cluster responde com um registo CNAME que aponta para o nome externo. O Service não encaminha tráfego.
+whyNot:
+  ClusterIP:
+    en: It gives the Service an IP inside the cluster.
+    pt: Dá ao Service um IP dentro do cluster.
+  NodePort:
+    en: It opens a port on every node.
+    pt: Abre uma porta em todos os nós.
+  LoadBalancer:
+    en: It asks for an external load balancer that sends traffic to the Service.
+    pt: Pede um load balancer externo que envia tráfego para o Service.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

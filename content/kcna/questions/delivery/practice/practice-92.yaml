@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: -l selects by label and -f keeps streaming new lines.
   pt: -l escolhe por label e -f continua a mostrar as linhas novas.
+whyNot:
+  kubectl logs -f --name app=web:
+    en: logs has no --name option. To choose by label, use -l.
+    pt: O logs não tem a opção --name. Para escolher por label, usa-se -l.
+  kubectl get logs -w app=web:
+    en: logs is not a type of resource, so get cannot list it.
+    pt: logs não é um tipo de recurso, por isso o get não o consegue listar.
+  kubectl describe -f -l app=web:
+    en: describe shows details and events, not logs. Its -f option reads a file.
+    pt: O describe mostra detalhes e eventos, não logs. A opção -f dele lê um ficheiro.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

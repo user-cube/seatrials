@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: What you tested is exactly what reaches production. Build once and promote. What changes between environments is the configuration.
   pt: O que testaste é exatamente o que chega a produção. Constrói uma vez e promove. O que muda entre ambientes é a configuração.
+whyNot:
+  The build can be edited in production when a bug is found:
+    en: An immutable artifact is never edited. A fix means a new build.
+    pt: Um artefacto imutável nunca é editado. Uma correção exige um build novo.
+  The build is made again from source for each environment:
+    en: Each new build could be different from the one you tested.
+    pt: Cada build novo podia ser diferente do que testaste.
+  The artifact uses less storage space inside the registry:
+    en: Being immutable does not make it smaller.
+    pt: Ser imutável não o torna mais pequeno.
 source: https://12factor.net/build-release-run
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

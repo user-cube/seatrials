@@ -6,7 +6,21 @@ wrong:
   - Clusters no longer need to be upgraded over time
   - Applications run faster than native processes do
 explanation:
-  en: Any tool that follows the standard fits in the place of another. This is why you can change the runtime or network plugin without changing applications.
-  pt: Qualquer ferramenta que siga a norma encaixa no lugar de outra. Por isso podes trocar de runtime ou de plugin de rede sem mudar as aplicações.
+  en: Tools that follow the same standard can usually replace each other. This is why you can change the runtime or network plugin, normally without changing applications.
+  pt: Ferramentas que seguem a mesma norma podem normalmente substituir-se. Por isso podes trocar de runtime ou de plugin de rede, em geral sem mudar as aplicações.
+whyNot:
+  Components must all come from the same vendor:
+    en: "It is the opposite: you can mix components from different vendors."
+    pt: "É o contrário: podes misturar componentes de fornecedores diferentes."
+  Clusters no longer need to be upgraded over time:
+    en: Clusters still need upgrades, for fixes and for support.
+    pt: Os clusters continuam a precisar de atualizações, pelas correções e pelo suporte.
+  Applications run faster than native processes do:
+    en: A standard is about compatibility, not speed.
+    pt: Uma norma trata de compatibilidade, não de velocidade.
 source: https://kubernetes.io/docs/concepts/containers/cri/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

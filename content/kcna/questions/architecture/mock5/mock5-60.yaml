@@ -21,4 +21,6 @@ whyNot:
 source: https://github.com/kubernetes/steering
 aiReviewedBy:
   - ChatGPT Sol 6.1
-reviewedBy: []
+  - Claude Opus 5.6
+reviewedBy:
+  - user-cube

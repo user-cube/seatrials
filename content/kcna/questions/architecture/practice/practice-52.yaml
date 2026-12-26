@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: They read the logs of each node and send them to where you store them. They usually run as a DaemonSet, one instance per node.
   pt: Leem os logs de cada nó e enviam-nos para onde os guardas. Costumam correr como DaemonSet, uma instância por nó.
+whyNot:
+  Envoy and Linkerd:
+    en: "They handle network traffic: a proxy and a service mesh."
+    pt: "Tratam do tráfego de rede: um proxy e um service mesh."
+  Harbor and Dragonfly:
+    en: "They deal with images: a registry and a way to distribute them."
+    pt: "Tratam de imagens: um registo e uma forma de as distribuir."
+  Rook and Longhorn:
+    en: They provide storage for the cluster.
+    pt: Fornecem armazenamento ao cluster.
 source: https://github.com/fluent/fluent-bit
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

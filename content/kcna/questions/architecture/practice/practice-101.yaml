@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: The code, the issues and the discussions are public. Slack and public mailing lists are also used, and anyone can take part.
   pt: O código, os issues e as discussões são públicos. Também se usam o Slack e listas de email públicas, e qualquer pessoa pode participar.
+whyNot:
+  In a private repository that only Google employees can read:
+    en: Google created Kubernetes, but the code is public and the project belongs to the CNCF.
+    pt: A Google criou o Kubernetes, mas o código é público e o projeto pertence à CNCF.
+  In a paid portal for the companies that are CNCF members:
+    en: You do not have to pay or be a member to take part.
+    pt: Não é preciso pagar nem ser membro para participar.
+  In a closed mailing list managed by the Linux Foundation:
+    en: The mailing lists of the project are public.
+    pt: As listas de email do projeto são públicas.
 source: https://github.com/kubernetes/community
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

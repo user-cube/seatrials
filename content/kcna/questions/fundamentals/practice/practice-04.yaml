@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: Without it, the liveness probe could restart a slow app before it finishes starting. Until the startup probe passes, liveness and readiness probes are held back.
   pt: Sem ela, a liveness probe podia reiniciar uma aplicação lenta antes de esta acabar de arrancar. Enquanto a startup probe não passar, a liveness e a readiness ficam suspensas.
+whyNot:
+  To check that the node has enough memory for the app:
+    en: The scheduler does that. It compares the memory request with what the node can still give.
+    pt: Isso faz o scheduler. Compara o request de memória com o que o nó ainda pode dar.
+  To run a script each time that the container is stopped:
+    en: That is a preStop hook.
+    pt: Isso é um hook preStop.
+  To measure how long users wait for the first response:
+    en: A probe only checks the container. Measuring response times is monitoring.
+    pt: Uma probe só verifica o container. Medir tempos de resposta é monitorização.
 source: https://kubernetes.io/docs/concepts/workloads/pods/probes/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

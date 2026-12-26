@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: cp copies files to or from a container, and web:/tmp/dump.txt is the path inside the Pod web. It needs the tar program inside the container, so it fails on many minimal images.
   pt: O cp copia ficheiros de ou para um container, e web:/tmp/dump.txt é o caminho dentro do Pod web. Precisa do programa tar dentro do container, por isso falha em muitas imagens mínimas.
+whyNot:
+  kubectl get web:/tmp/dump.txt ./dump.txt:
+    en: get shows objects of the cluster. It does not copy files.
+    pt: O get mostra objetos do cluster. Não copia ficheiros.
+  kubectl logs web:/tmp/dump.txt ./dump.txt:
+    en: logs shows the output of a container, not its files.
+    pt: O logs mostra o que o container escreveu, não os seus ficheiros.
+  kubectl apply web:/tmp/dump.txt ./dump.txt:
+    en: apply sends manifests to the cluster.
+    pt: O apply envia manifestos para o cluster.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_cp/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

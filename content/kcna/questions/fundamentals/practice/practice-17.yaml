@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: It contains everything the app needs to run and does not change after it is built. The image is the template. The container is the running instance.
   pt: Contém tudo o que a aplicação precisa para correr e não muda depois de criada. A imagem é o modelo. O container é a instância em execução.
+whyNot:
+  A running process that is isolated from its host:
+    en: That is a container, which is started from an image.
+    pt: Isso é um container, que arranca a partir de uma imagem.
+  A snapshot of the memory of a running process:
+    en: An image holds files and settings, not the memory of a process.
+    pt: Uma imagem guarda ficheiros e definições, não a memória de um processo.
+  A virtual disk that has its own kernel installed:
+    en: That is a virtual machine. Containers normally use the kernel of the host.
+    pt: Isso é uma máquina virtual. Os containers usam normalmente o kernel do host.
 source: https://glossary.cncf.io/container-image/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

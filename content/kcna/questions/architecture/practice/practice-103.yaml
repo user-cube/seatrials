@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: SIGs are permanent and own code. Working groups end when their goal is reached.
   pt: Os SIGs são permanentes e donos de código. Os working groups terminam quando cumprem o objetivo.
+whyNot:
+  A permanent group that owns one part of the source code:
+    en: That is a SIG.
+    pt: Isso é um SIG.
+  A commercial team that gives support to large customers:
+    en: Working groups are part of the community. They do not sell support.
+    pt: Os working groups fazem parte da comunidade. Não vendem suporte.
+  A group of users who meet in the same city every month:
+    en: That is a community group or meetup.
+    pt: Isso é um grupo local ou um meetup.
 source: https://github.com/kubernetes/community/blob/HEAD/governance.md
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

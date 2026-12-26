@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: helm template renders the manifests locally. It is good for finding mistakes in values.
   pt: helm template gera os manifestos localmente. É bom para encontrar erros nos values.
+whyNot:
+  helm history:
+    en: It lists the past revisions of a release.
+    pt: Lista as revisões anteriores de uma release.
+  helm rollback:
+    en: It takes a release back to an earlier revision.
+    pt: Faz uma release voltar a uma revisão anterior.
+  helm repo list:
+    en: It lists the chart repositories you have added.
+    pt: Lista os repositórios de charts que acrescentaste.
 source: https://helm.sh/docs/helm/helm_template/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

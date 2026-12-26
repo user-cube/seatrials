@@ -12,5 +12,15 @@ whyNot:
   It resolves the names of Services into their IP addresses:
     en: That is cluster DNS, usually CoreDNS.
     pt: Isso é o DNS do cluster, normalmente o CoreDNS.
+  It routes external HTTP requests to the right Service:
+    en: That is the job of an Ingress controller or a Gateway.
+    pt: Isso é função de um Ingress controller ou de um Gateway.
+  It stores the network rules of the cluster inside etcd:
+    en: The API server stores the rules. The plugin only applies them, if it supports them.
+    pt: O API server guarda as regras. O plugin só as aplica, se as suportar.
 source: https://kubernetes.io/docs/concepts/services-networking/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

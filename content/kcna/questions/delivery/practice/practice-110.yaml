@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: With --atomic, Helm waits for the resources to be ready and goes back to the previous release if something fails. Helm 4 calls this option --rollback-on-failure.
   pt: Com --atomic, o Helm espera que os recursos fiquem prontos e volta à release anterior se algo falhar. No Helm 4 esta opção chama-se --rollback-on-failure.
+whyNot:
+  --install:
+    en: It installs the release if it does not exist yet.
+    pt: Instala a release se ainda não existir.
+  --dry-run:
+    en: It shows what would happen, without changing anything.
+    pt: Mostra o que aconteceria, sem mudar nada.
+  --reuse-values:
+    en: It keeps the values of the previous release. It does not undo anything.
+    pt: Mantém os valores da release anterior. Não desfaz nada.
 source: https://helm.sh/docs/v3/helm/helm_upgrade/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

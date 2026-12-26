@@ -12,5 +12,15 @@ whyNot:
   ConfigMaps can never be changed after they have been created:
     en: "Only those marked immutable: true cannot change."
     pt: "Só os que têm immutable: true não podem mudar."
+  The Service in front of the app has cached the old response:
+    en: A Service does not store responses. It only forwards traffic.
+    pt: Um Service não guarda respostas. Só encaminha tráfego.
+  The kubelet updates the environment variables once per day:
+    en: The kubelet does not change the variables of a running container.
+    pt: O kubelet não muda as variáveis de um container a correr.
 source: https://kubernetes.io/docs/concepts/configuration/configmap/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

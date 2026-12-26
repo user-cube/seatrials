@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: The object stays in Terminating until its controllers remove the finalizers.
   pt: O objeto fica em Terminating até os controllers responsáveis removerem os finalizers.
+whyNot:
+  To stop a container after it has reached its time limit:
+    en: A finalizer acts when an object is deleted, not after a time limit.
+    pt: Um finalizer atua quando um objeto é apagado, não depois de um limite de tempo.
+  To mark the last Pod that is created during a rollout:
+    en: It has nothing to do with rollouts.
+    pt: Não tem nada a ver com rollouts.
+  To close idle connections to the API server each night:
+    en: It does not deal with connections. It delays the deletion of an object.
+    pt: Não trata de ligações. Adia a eliminação de um objeto.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

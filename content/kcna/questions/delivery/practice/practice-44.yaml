@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: "port-forward goes straight to the Pod and the app answers, so the app is fine. The problem is in the Service: which Pods it selects or to which port it sends."
   pt: "O port-forward vai diretamente ao Pod e a aplicação responde, por isso a aplicação está bem. O problema está no Service: que Pods seleciona ou para que porta envia."
+whyNot:
+  The base image and the entrypoint of the container:
+    en: The app answers through port-forward, so its image and start command work.
+    pt: A aplicação responde através do port-forward, por isso a imagem e o comando de arranque funcionam.
+  The resource requests and the limits of the Pod:
+    en: The Pod is running and answers, so its resources are not the first suspect.
+    pt: O Pod está a correr e responde, por isso os recursos não são o primeiro suspeito.
+  The Git history of the application's source code:
+    en: The code works when you reach the Pod directly.
+    pt: O código funciona quando acedes diretamente ao Pod.
 source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -12,5 +12,15 @@ whyNot:
   Kubernetes creates a volume each time a claim is made:
     en: That is dynamic provisioning, which uses a StorageClass.
     pt: Isso é o aprovisionamento dinâmico, que usa uma StorageClass.
+  Each Pod gets a fixed amount of disk space on its node:
+    en: Static is about who creates the volume and when, not about space on the node.
+    pt: Estático refere-se a quem cria o volume e quando, não a espaço no nó.
+  The data of a volume is made read-only after it is written:
+    en: Static does not mean read-only. It says who creates the volume.
+    pt: Estático não quer dizer só de leitura. Diz quem cria o volume.
 source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -6,11 +6,21 @@ wrong:
   - The Service stops sending it any traffic
   - The Deployment rolls back to the old image
 explanation:
-  en: A failed liveness probe means that the app is stuck, and a restart is the way to recover it. Liveness leads to a restart. Losing traffic is what readiness does.
-  pt: Uma liveness probe que falha indica que a aplicação está bloqueada, e reiniciar é a forma de a recuperar. Liveness leva a restart. Deixar de receber tráfego é a readiness.
+  en: A failed liveness probe usually means that the app is stuck, and a restart can recover it. Liveness leads to a restart. Losing traffic is what readiness does.
+  pt: Uma liveness probe que falha indica normalmente que a aplicação está bloqueada, e reiniciar pode recuperá-la. Liveness leva a restart. Deixar de receber tráfego é a readiness.
 whyNot:
   The scheduler moves the Pod to a new node:
     en: The container restarts in the same Pod, on the same node.
     pt: O container reinicia no mesmo Pod, no mesmo nó.
+  The Service stops sending it any traffic:
+    en: That is what a failed readiness probe does.
+    pt: Isso é o que faz uma readiness probe que falha.
+  The Deployment rolls back to the old image:
+    en: A Deployment does not roll back by itself.
+    pt: Um Deployment não volta atrás sozinho.
 source: https://kubernetes.io/docs/concepts/workloads/pods/probes/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -8,5 +8,19 @@ wrong:
 explanation:
   en: It removes most of the barriers between the container and the node. A flaw in a privileged container can compromise the whole node.
   pt: Retira a maior parte das barreiras entre o container e o nó. Uma falha num container privileged pode comprometer o nó inteiro.
+whyNot:
+  The container can no longer write to its volumes:
+    en: It can still write to them. Privileged gives more access, not less.
+    pt: Continua a poder escrever. O privileged dá mais acesso, não menos.
+  The container is not able to use cluster DNS:
+    en: DNS works the same way.
+    pt: O DNS funciona da mesma forma.
+  The container is always scheduled on one node:
+    en: It does not choose the node.
+    pt: Não escolhe o nó.
 source: https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube
