@@ -5,7 +5,7 @@ const en = {
   // x is the short name of the exam, such as KCNA
   ttl: (x: string) => `Test what you know for the ${x}`,
   // The titles of the browser tab, which are also the ones that search engines show. The one of the site is in index.html too.
-  tabsite: 'Free Kubernetes and CNCF practice exams', tabexam: (x: string) => `Free ${x} practice exam and questions`,
+  tabsite: 'Free Kubernetes and CNCF practice exams', tabexam: (x: string) => `Free ${x} practice exam and questions`, tabtopic: (x: string, topic: string) => `${x} notes: ${topic}`,
   stageh: 'How far along are you?', stages: { study: ['Still studying', 'Start with the subject. Mark the topics as you study them, and test yourself on each one. A topic is marked for you once you answer all its questions.'], test: ['I have studied', 'Check what you know with a mock, and review only what you get wrong.'] },
   stagebtn: { study: 'I am still studying', test: 'Test what I know' }, tostudy: 'See what to study', alldone: 'All done, test what I know',
   honest: 'This site tests and reviews. It does not replace studying the subject.', studied: (n: number, all: number) => `${n} of ${all} topics studied`, topicq: (n: number, all: number, right: number) => `${n} of ${all} questions answered${n ? `, ${right} right` : ''}`, sources: 'Official sources', read: 'Read',
@@ -120,7 +120,7 @@ export type InterfaceText = typeof en;
 const pt: InterfaceText = {
   name: 'Português',
   ttl: (x: string) => `Testa o que sabes para o ${x}`,
-  tabsite: 'Exames de treino grátis de Kubernetes e da CNCF', tabexam: (x: string) => `Exame de treino e perguntas para o ${x}, grátis`,
+  tabsite: 'Exames de treino grátis de Kubernetes e da CNCF', tabexam: (x: string) => `Exame de treino e perguntas para o ${x}, grátis`, tabtopic: (x: string, topic: string) => `Notas do ${x}: ${topic}`,
   stageh: 'Em que ponto estás?', stages: { study: ['Ainda estou a estudar', 'Começa pela matéria. Marca os temas à medida que os estudas e testa-te em cada um. Um tema fica marcado quando respondes a todas as suas perguntas.'], test: ['Já estudei a matéria', 'Confirma o que sabes com um mock e revê só o que falhares.'] },
   stagebtn: { study: 'Ainda estou a estudar', test: 'Testar o que sei' }, tostudy: 'Ver o que estudar', alldone: 'Já está tudo, quero testar-me',
   honest: 'Este site serve para testar e rever. Não substitui o estudo da matéria.', studied: (n: number, all: number) => `${n} de ${all} temas estudados`, topicq: (n: number, all: number, right: number) => `${n} de ${all} perguntas respondidas${n ? `, ${right} certas` : ''}`, sources: 'Fontes oficiais', read: 'Ler',

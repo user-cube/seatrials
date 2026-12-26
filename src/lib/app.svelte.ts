@@ -1,6 +1,7 @@
 // The state of the site and everything that changes it. Components read "app" and call its methods.
+import { nameOf, placeOf, type Place } from './address';
 import * as engine from './engine';
-import { isSitePage, menuOf, pagesOf, planOf, stageOf } from './plan';
+import { menuOf, planOf, stageOf } from './plan';
 import { emptyProgress, load, loadProgress, loadSettings, put } from './storage';
 import { TEXT } from './text';
 import type { Target } from './palette';
@@ -23,6 +24,9 @@ class App {
   exams = $state.raw<ExamEntry[]>([]);
   /** What is on screen. "loading" until we know which exam to open, "failed" when its files did not arrive. */
   view = $state<Page | 'loading' | 'failed' | 'quiz' | 'result'>('loading');
+
+  /** The topic in the address of the notes, or nothing: /kcna-notes shows the first one. */
+  topic = $state('');
 
   // The open exam, its questions and the progress in it.
   exam = $state.raw<Exam | null>(null);
@@ -94,7 +98,7 @@ class App {
     this.searching = false;
     if ('begin' in to) { if (this.run?.kind === to.begin) this.resume(); else this.begin(to.begin); return; }
     this.want = to.part ? to : null;
-    this.go(to.page);
+    this.go(to.page, to.page === 'notes' ? to.part : undefined);
   }
 
   // --- Saving
@@ -106,17 +110,14 @@ class App {
   setStudied(topic: string, done: boolean) { this.progress.studied[topic] = done; this.saveProgress(); }
   setStep(step: string, done: boolean) { this.progress.steps[step] = done; this.saveProgress(); }
 
-  // --- Addresses: ./ to choose an exam, /kubestronaut, /map, /labs, /news and /about, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam. Hands-on exams have /cka-tasks in place of mocks and topics
-  /** The address of a page, of the open exam unless you name another. */
-  address(page: Page, exam = this.exam?.id) {
-    const name = page === 'exams' ? '' : isSitePage(page) ? page : `${exam}${page === 'home' ? '' : '-' + page}`;
+  // --- Addresses: ./ to choose an exam, /kubestronaut, /map, /labs, /news and /about, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam. Each topic of the notes has one too, such as /kcna-notes-storage. Hands-on exams have /cka-tasks in place of mocks and topics
+  /** The address of a page, of the open exam unless you name another, or of one topic of the notes. */
+  address(page: Page, exam = this.exam?.id, topic?: string) {
+    const name = nameOf({ page, exam, topic });
     return PATHS ? name || './' : '#' + name;
   }
-  #where(): { page: Page; exam?: string } {
-    const name = PATHS ? location.pathname.split('/').pop()!.replace(/\.html$/, '') : location.hash.slice(1), [id, page = 'home'] = name.split('-');
-    if (isSitePage(name)) return { page: name };
-    const exam = this.exams.find(e => e.id === id && !e.soon);
-    return exam ? { exam: id, page: pagesOf(!!exam.lab).includes(page as Page) ? (page as Page) : 'home' } : { page: 'exams' };
+  #where(): Place {
+    return placeOf(PATHS ? location.pathname.split('/').pop()!.replace(/\.html$/, '') : location.hash.slice(1), this.exams);
   }
   /** Links inside the site change the page without loading it again. */
   #follow(e: MouseEvent) {
@@ -141,13 +142,16 @@ class App {
       try { await this.#open(to.exam, left); } catch { if (!left()) this.#show('failed'); return; }
       if (left()) return; // to another page, while this exam was loading
     }
-    this.#show(to.page);
+    const topic = this.exam?.domains.some(d => d.topics.includes(to.topic!)) ? to.topic! : '';
+    // From one topic to another the page stays where it is, and the notes show the start of the topic.
+    const stay = this.view === 'notes' && to.page === 'notes' && topic !== this.topic;
+    this.topic = topic; this.#show(to.page, stay);
   }
-  go(page: Page) {
-    const address = this.address(page);
+  go(page: Page, topic?: string) {
+    const address = this.address(page, undefined, topic);
     if (PATHS) this.#visit(address); else if (location.hash === address) this.route(); else location.hash = address;
   }
-  #show(view: typeof this.view) { this.day = isoDay(new Date()); this.replacing = null; this.view = view; scrollTo(0, 0); }
+  #show(view: typeof this.view, stay = false) { this.day = isoDay(new Date()); this.replacing = null; this.view = view; if (!stay) scrollTo(0, 0); }
   async #open(id: string, left: () => boolean) {
     const exam = await json<Exam>(`exams/${id}/exam.json`);
     const handsOn = this.exams.find(e => e.id === id)?.lab;
@@ -156,7 +160,7 @@ class App {
     if (left()) return;
     const bank: Bank = {};
     exam.domains.forEach((d, i) => { for (const q of lists[i] ?? []) bank[q.id] = { ...q, domain: d.id, options: [q.correct, ...q.wrong] }; });
-    this.exam = exam; this.bank = bank; this.notes = notes; this.reference = reference; this.result = null; this.importing = false;
+    this.topic = ''; this.exam = exam; this.bank = bank; this.notes = notes; this.reference = reference; this.result = null; this.importing = false;
     this.progress = loadProgress(id); this.run = readRun(exam, bank, load('cm.run.' + id));
   }
 

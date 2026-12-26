@@ -2,10 +2,12 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import { SITE } from '../src/config.ts';
+import { nameOf } from '../src/lib/address.ts';
 import { TEXT, type InterfaceText } from '../src/lib/text.ts';
 import { titleOf } from '../src/lib/title.ts';
 import { pagesOf } from '../src/lib/plan.ts';
 import type { Exam, ExamEntry, Lab, Notes, Page, Reference, SitePage, Text } from '../src/lib/types.ts';
+import { topicName } from '../src/lib/util.ts';
 import { examOutline, safe, siteOutline, type ExamFiles } from './outline.ts';
 
 /** What search engines show under the title. Each page has its own, with the name of the exam and what the page has. */
@@ -21,6 +23,12 @@ function describe(page: Exclude<Page, SitePage>, { bank, mocks, tasks }: ExamEnt
     reference: `${name} quick reference: what to check when something fails, useful commands, and the numbers and default values to know.`,
     exam: `The ${name} exam explained: domains and weights, time, passing score, price, and the rules before, during and after the exam.`,
   }[page as 'home'];
+}
+
+/** The same for one topic of the notes: its summary, cut at a word when it is too long to show. */
+function describeTopic(topic: string, { exam, notes }: ExamFiles): string {
+  const text = `${exam.name} notes on ${topicName(topic)}: ${notes[topic]?.summary.en ?? 'the official pages to read.'}`, more = `${text} With the base concepts and tips for the exam.`;
+  return more.length <= 160 ? more : text.length <= 160 ? text : `${text.slice(0, 159).replace(/[\s,;:.]+\S*$/, '')}…`;
 }
 
 /** The page for addresses that do not exist. It can appear at any depth, so its links start at the root of the site. Only English shows until public/404.js runs. */
@@ -50,14 +58,14 @@ export function pages(): Plugin {
         if (!on) return;
         const read = <T>(path: string): T => JSON.parse(readFileSync(join(out, 'exams', path), 'utf8')), t = TEXT.en;
         const base = readFileSync(join(out, 'index.html'), 'utf8'), addresses: string[] = [], exams = read<ExamEntry[]>('index.json');
-        const write = (name: string, title: string, description: string, image: string, outline: string, data: object) => {
+        const write = (name: string, title: string, description: string, image: string, outline: string, data: object, index = true) => {
           const address = `${SITE}/${name}`, meta = (kind: string, key: string, value: string) => `<meta ${kind}="${key}" content="${safe(value)}">\n`;
-          addresses.push(address);
+          if (index) addresses.push(address);
           writeFileSync(join(out, `${name || 'index'}.html`), base
             .replace(/<title>.*<\/title>/, () => `<title>${safe(title)}</title>`)
             .replace(/<meta name="description".*>/, () => meta('name', 'description', description).trim())
             .replace(/<noscript>[\s\S]*<\/noscript>/, () => `<noscript>${outline}</noscript>`)
-            .replace('</head>', () => `<link rel="canonical" href="${address}">\n` + meta('property', 'og:site_name', 'Sea Trials') + meta('property', 'og:type', 'website') + meta('property', 'og:title', title) + meta('property', 'og:description', description) + meta('property', 'og:url', address) + meta('property', 'og:image', `${SITE}/${image}`) + meta('property', 'og:image:width', '1200') + meta('property', 'og:image:height', '630') + meta('property', 'og:image:alt', title) + meta('name', 'twitter:card', 'summary_large_image') + `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}</script>\n</head>`));
+            .replace('</head>', () => (index ? `<link rel="canonical" href="${address}">\n` : meta('name', 'robots', 'noindex')) + meta('property', 'og:site_name', 'Sea Trials') + meta('property', 'og:type', 'website') + meta('property', 'og:title', title) + meta('property', 'og:description', description) + meta('property', 'og:url', address) + meta('property', 'og:image', `${SITE}/${image}`) + meta('property', 'og:image:width', '1200') + meta('property', 'og:image:height', '630') + meta('property', 'og:image:alt', title) + meta('name', 'twitter:card', 'summary_large_image') + `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}</script>\n</head>`));
         };
         const own = (x: RegExp) => base.match(x)![1];
         /** The way from the first page to this one, which search engines can show in place of the address. */
@@ -79,6 +87,12 @@ export function pages(): Plugin {
             const name = page === 'home' ? id : `${id}-${page}`, title = titleOf(page, text, exam.name), home: [string, string] = [exam.name, id];
             write(name, title, describe(page as Exclude<Page, SitePage>, entry, files), `og-${id}.png`, examOutline(page, text, files),
               page === 'home' ? trail(home) : trail(home, [title.replace(/^.*?: | · .*$/g, ''), name]));
+          }
+          // A topic without notes has a page, so its link opens, but nothing for a search engine to show.
+          for (const topic of exam.domains.flatMap(d => d.topics)) {
+            const name = nameOf({ page: 'notes', exam: id, topic });
+            write(name, titleOf('notes', text, exam.name, topic), describeTopic(topic, files), `og-${id}.png`, examOutline('notes', text, files, topic),
+              trail([exam.name, id], [text.notesh, `${id}-notes`], [topicName(topic), name]), !!files.notes[topic]);
           }
         }
         writeFileSync(join(out, '404.html'), notFound(base));

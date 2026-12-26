@@ -28,6 +28,6 @@ The security headers do not apply there.
 
 ## Addresses of the pages
 
-Each page has its own address, title and picture, so people can share only what they want: `/` to choose an exam, `/kcna`, `/kcna-mocks`, `/kcna-topics`, `/kcna-reference` and `/kcna-exam`. The build writes one HTML file for each, a `sitemap.xml` and a `robots.txt`: see `scripts/pages.ts`. Each file also has the text of its page in `<noscript>`, for search engines that do not run JavaScript: see `scripts/outline.ts`.
+Each page has its own address, title and picture, so people can share only what they want: `/` to choose an exam, `/kcna`, `/kcna-mocks`, `/kcna-topics`, `/kcna-notes`, `/kcna-reference` and `/kcna-exam`. Each topic of the notes has one too, from the name of its file: `/kcna-notes-storage`. If you rename the file, the old address stops working. The build writes one HTML file for each, a `sitemap.xml` and a `robots.txt`: see `scripts/pages.ts`. Each file also has the text of its page in `<noscript>`, for search engines that do not run JavaScript: see `scripts/outline.ts`.
 
 Addresses that do not exist get `404.html`, which the build makes from `scripts/404.template.html`. Its links start at the path in `SITE`.

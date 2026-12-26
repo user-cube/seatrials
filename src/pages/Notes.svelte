@@ -1,6 +1,6 @@
 <script lang="ts">
   // Study notes by topic: a short summary, the base concepts and what helps most in the exam.
-  // One topic at a time, so the page stays easy to read. A search shows every topic that matches.
+  // One topic at a time, so the page stays easy to read, each with its own address. A search shows every topic that matches.
   import { tick, untrack } from 'svelte';
   import Banner from '../components/Banner.svelte';
   import Sources from '../components/Sources.svelte';
@@ -9,12 +9,12 @@
   import type { Notes } from '../lib/types';
   import { topicName } from '../lib/util';
 
-  let words = $state(''), chosen = $state('');
+  let words = $state('');
   /** One part of a topic at a time, so a topic never fills the screen: what helps in the exam, or the base concepts. */
   let part = $state<'exam' | 'concepts'>('exam');
   const notes = $derived(app.notes as Notes), found = $derived(finder(words)), searching = $derived(!!words.trim());
   const order = $derived(app.current.domains.flatMap(d => d.topics.map(topic => ({ topic, domain: d.id }))));
-  const open = $derived(chosen || order[0].topic);
+  const open = $derived(order.find(o => o.topic === app.topic)?.topic ?? order[0].topic);
 
   // A topic stays whole when the words are in its name or summary. Otherwise only the concepts and points with the words are kept.
   const shape = (topic: string, domain: string) => {
@@ -30,11 +30,19 @@
   const next = $derived(order[order.findIndex(o => o.topic === open) + 1]?.topic);
 
   let top: HTMLElement, index: HTMLElement;
-  function choose(topic: string) { chosen = topic; words = ''; part = 'exam'; show(); }
   // On phones the index is one row that scrolls sideways: keep the open topic in view.
-  $effect(() => { open; searching; tick().then(() => index?.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' })); });
-  // The quick search can ask for a part and an item: show it, scroll to it and make it blink once.
-  $effect(() => { const w = app.want; if (w?.page !== 'notes') return; untrack(() => { chosen = w.part ?? chosen; words = ''; part = w.item ? 'concepts' : 'exam'; app.want = null; }); show(w.item); });
+  $effect(() => { open; searching; tick().then(() => index?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' })); });
+  // A new topic in the address starts at its first part. The quick search can also ask for an item: show it, scroll to it and make it blink once.
+  let last = app.topic;
+  $effect(() => {
+    const topic = app.topic, w = app.want?.page === 'notes' ? app.want : null;
+    if (w ? w.part !== topic : topic === last) return; // nothing new, or the address has not changed yet
+    last = topic;
+    untrack(() => { words = ''; part = w?.item ? 'concepts' : 'exam'; app.want = null; });
+    show(w?.item);
+  });
+  /** The link of the open topic does not change the address, but it still ends a search. */
+  function endSearch(e: MouseEvent) { if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) words = ''; }
   async function show(item?: string) {
     await tick();
     const el = item ? top.querySelector<HTMLElement>(`[data-key="${item}"]`) : null;
@@ -52,7 +60,7 @@
       <nav id="picker" aria-label={app.t.notespick} bind:this={index}>
         {#each app.current.domains as d (d.id)}
           <div style:--c={app.colourOf(d.id)}><h2>{d.name} <small>{d.weight}%</small></h2>
-            <ul>{#each d.topics as topic (topic)}<li><button data-go={topic} aria-pressed={!searching && topic === open} onclick={() => choose(topic)}>{topicName(topic)}</button></li>{/each}</ul>
+            <ul>{#each d.topics as topic (topic)}<li><a data-go={topic} href={app.address('notes', undefined, topic)} aria-current={!searching && topic === open ? 'page' : undefined} onclick={endSearch}>{topicName(topic)}</a></li>{/each}</ul>
           </div>
         {/each}
       </nav>
@@ -82,7 +90,7 @@
               {#if app.current.tasks}
                 {#each app.tasksOf(topic) as t (t.id)}<button class="go" data-go={t.id} onclick={() => app.open({ page: 'tasks', part: t.id })}>{app.t.taskfor(t.title)}</button>{/each}
               {:else}<button class="go" aria-label="{app.t.practice}: {name}" onclick={() => app.begin(topic)}>{app.t.practice}</button>{/if}
-              {#if !searching && next}<button data-next={next} onclick={() => choose(next)}>{app.t.notesnext(topicName(next))}</button>{/if}
+              {#if !searching && next}<a class="btn plain" data-next={next} href={app.address('notes', undefined, next)}>{app.t.notesnext(topicName(next))}</a>{/if}
             </div>
           </div>
         </article>

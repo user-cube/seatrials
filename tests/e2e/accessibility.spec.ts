@@ -14,7 +14,7 @@ async function check(page: Page) {
 // The pages of each exam, from the list of the site, so a new exam is checked without a change here.
 const exams = (parse(readFileSync('content/index.yaml', 'utf8')) as { id: string }[]).map(({ id }) => id);
 const parts = (id: string) => ['', ...(existsSync(`content/${id}/lab.json`) ? ['-tasks'] : ['-mocks', '-topics']), '-notes', '-reference', '-exam'];
-const groups: Record<string, string[]> = { site: ['', 'kubestronaut', 'map', 'labs', 'news', 'about', '404.html'], ...Object.fromEntries(exams.map(id => [id, parts(id).map(part => id + part)])) };
+const groups: Record<string, string[]> = { site: ['', 'kubestronaut', 'map', 'labs', 'news', 'about', '404.html'], ...Object.fromEntries(exams.map(id => [id, parts(id).map(part => id + part)])), topics: ['kcna-notes-storage', 'cka-notes-network-policies'] };
 
 for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme });
