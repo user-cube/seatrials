@@ -370,6 +370,30 @@ test('every page leads to the pages of the site, and the phone menu has no empty
   await expect(page).toHaveURL(/\/kubestronaut$/);
 });
 
+test('search engines get a title, a description, the text and the links of each page without JavaScript', async ({ page, request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text(), paths = [...sitemap.matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map(x => x[1]);
+  expect(paths).toContain('/cka-notes');
+  expect(await (await request.get('/robots.txt')).text()).toMatch(/Sitemap: https:.*\/sitemap\.xml/);
+  const titles = new Set<string>(), descriptions = new Set<string>();
+  for (const path of paths) {
+    const html = await (await request.get(path)).text();
+    titles.add(html.match(/<title>(.*)<\/title>/)![1]); descriptions.add(html.match(/<meta name="description" content="(.*)">/)![1]);
+    expect(html.match(/<h1/g), path).toHaveLength(1);
+    expect(JSON.parse(html.match(/<script type="application\/ld\+json">(.*)<\/script>/)![1])['@context'], path).toBe('https://schema.org');
+    for (const [, to] of html.matchAll(/<a href="\.(\/[a-z-]*)"/g)) expect(paths, path).toContain(to);
+  }
+  expect(titles.size).toBe(paths.length);
+  expect(descriptions.size).toBe(paths.length);
+  expect(await (await request.get('/cka-notes')).text()).toContain('<h2>Access control</h2>');
+  // The app writes the title again when it starts: it has to be the same one.
+  for (const path of ['/', '/kcna', '/cka', '/cka-tasks']) {
+    const title = (await (await request.get(path)).text()).match(/<title>(.*)<\/title>/)![1];
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page).toHaveTitle(title);
+  }
+});
+
 test('each page has its own address, title and shared image', async ({ page, request }) => {
   const html = async (address: string) => (await request.get(address)).text();
   expect(await html('/kcna-mocks')).toContain('<title>KCNA: Mock exams · Sea Trials</title>');
@@ -385,7 +409,7 @@ test('each page has its own address, title and shared image', async ({ page, req
   await expect(page).toHaveURL(/\/kcna-reference$/);
   await expect(page).toHaveTitle('KCNA: Quick reference · Sea Trials');
   await page.goBack();
-  await expect(page).toHaveTitle('Test what you know for the KCNA · Sea Trials');
+  await expect(page).toHaveTitle('Free KCNA practice exam and questions · Sea Trials');
   expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true); // never loaded again
   await page.goto('/not-a-page');
   await expect(page.getByRole('heading', { name: 'Choose an exam' })).toBeVisible();
