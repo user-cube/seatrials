@@ -19,4 +19,8 @@ whyNot:
     en: A policy uses the labels to select Pods, but never changes them.
     pt: Uma política usa as labels para selecionar Pods, mas nunca as altera.
 source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

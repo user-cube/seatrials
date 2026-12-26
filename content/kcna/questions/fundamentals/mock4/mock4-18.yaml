@@ -13,12 +13,11 @@ whyNot:
     en: The scheduler does not rebalance running Pods. The separate descheduler can evict selected Pods so their controllers create replacements that can be scheduled elsewhere; it does not move existing Pods.
     pt: O scheduler não redistribui os Pods a correr. O descheduler, um projeto separado, pode expulsar Pods selecionados para os respetivos controllers criarem substitutos que possam ser agendados noutros nós; não move os Pods existentes.
   It moves only the Pods with the lowest priority:
-    en: Priority counts when a new Pod does not fit, not when a node is added.
-    pt: A prioridade conta quando um Pod novo não cabe, não quando se acrescenta um nó.
+    en: Priority matters for Pods that are waiting for a node. A new node does not make running Pods move.
+    pt: A prioridade conta para os Pods que esperam por um nó. Um nó novo não faz mover os Pods em execução.
   It restarts all Deployments to use the new node:
     en: The scheduler never restarts anything. You can do it with kubectl rollout restart.
     pt: O scheduler nunca reinicia nada. Podes fazê-lo com kubectl rollout restart.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+reviewedBy:
+  - user-cube

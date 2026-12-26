@@ -18,7 +18,6 @@ whyNot:
   The file is only deleted when the registry is restarted:
     en: "A restart changes nothing: the layers of an image are never modified."
     pt: "Um reinício não muda nada: as camadas de uma imagem nunca são modificadas."
-source: https://docs.docker.com/build/building/secrets/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+source: https://docs.docker.com/engine/storage/drivers/
+reviewedBy:
+  - user-cube

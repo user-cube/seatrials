@@ -19,4 +19,8 @@ whyNot:
     en: Only the cluster DNS resolves this name, and a client outside does not use it.
     pt: Só o DNS do cluster resolve este nome, e um cliente de fora não o usa.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

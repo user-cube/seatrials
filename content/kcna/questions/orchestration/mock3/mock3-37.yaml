@@ -19,4 +19,7 @@ whyNot:
     en: Probes start after the container is running, and this one was not created.
     pt: As probes só começam com o container a correr, e este nem foi criado.
 source: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
-reviewedBy: []
+aiReviewedBy:
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -19,4 +19,8 @@ whyNot:
     en: Each team chooses its language. A flag is a condition in the code.
     pt: Cada equipa escolhe a sua linguagem. Uma flag é uma condição no código.
 source: https://openfeature.dev/docs/reference/intro/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

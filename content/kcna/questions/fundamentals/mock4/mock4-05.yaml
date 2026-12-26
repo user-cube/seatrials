@@ -16,9 +16,8 @@ whyNot:
     en: That is RBAC, in Roles and RoleBindings.
     pt: Isso é o RBAC, em Roles e RoleBindings.
   The history of all the changes to the object:
-    en: An object only keeps its present state. The history of requests is in the audit logs.
-    pt: Um objeto só guarda o estado atual. O histórico dos pedidos está nos audit logs.
+    en: An object only keeps its present state. The history of requests is in the audit logs, if they are turned on.
+    pt: Um objeto só guarda o estado atual. O histórico dos pedidos está nos audit logs, se estiverem ativados.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+reviewedBy:
+  - user-cube

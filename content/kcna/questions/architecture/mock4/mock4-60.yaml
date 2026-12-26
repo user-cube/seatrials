@@ -10,8 +10,8 @@ explanation:
   pt: Há uma versão minor nova mais ou menos de quatro em quatro meses, preparada por uma equipa de voluntários. As versões patch, com correções, saem com mais frequência.
 whyNot:
   Once every week:
-    en: Not even patch versions come out that often. Most are monthly.
-    pt: Nem as versões patch saem com essa frequência. A maioria é mensal.
+    en: That is too often. Even patch versions are usually monthly.
+    pt: É demasiado frequente. Mesmo as versões patch são normalmente mensais.
   About once every two years:
     en: "It is much more often: a version is out of support after about one year."
     pt: "É muito mais frequente: uma versão deixa de ter suporte após cerca de um ano."
@@ -19,6 +19,5 @@ whyNot:
     en: There is a public schedule, which does not depend on any company.
     pt: Há um calendário público, que não depende de nenhuma empresa.
 source: https://kubernetes.io/releases/release/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+reviewedBy:
+  - user-cube

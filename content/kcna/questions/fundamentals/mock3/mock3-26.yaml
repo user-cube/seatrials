@@ -19,4 +19,8 @@ whyNot:
     en: The license is chosen by the author of each image.
     pt: A licença é escolhida por quem cria cada imagem.
 source: https://github.com/opencontainers/distribution-spec/blob/HEAD/spec.md
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

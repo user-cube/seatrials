@@ -16,9 +16,8 @@ whyNot:
     en: A paused Deployment still accepts changes. It only delays the rollout.
     pt: Um Deployment em pausa continua a aceitar alterações. Só adia o rollout.
   You do not have permission to change the Deployment:
-    en: Without permission, the answer is a Forbidden error.
-    pt: Sem permissão, a resposta é um erro Forbidden.
+    en: Without permission, trying to change it gives a Forbidden error.
+    pt: Sem permissão, tentar alterá-lo dá um erro Forbidden.
 source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+reviewedBy:
+  - user-cube

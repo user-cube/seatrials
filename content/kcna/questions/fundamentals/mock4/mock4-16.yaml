@@ -13,10 +13,11 @@ whyNot:
     en: Pending is for Pods that exist but cannot run yet. This one is never created.
     pt: Pending é para Pods que existem mas ainda não podem correr. Este nunca chega a ser criado.
   The oldest Pod is deleted to make room for it:
-    en: A quota never deletes what already exists. It only stops new objects.
-    pt: Uma quota nunca apaga o que já existe. Só impede objetos novos.
+    en: A quota never deletes what already exists. It only rejects requests that go over the limit.
+    pt: Uma quota nunca apaga o que já existe. Só rejeita pedidos que ultrapassem o limite.
   The new Pod is created in the default namespace:
     en: Kubernetes never chooses another namespace for you.
     pt: O Kubernetes nunca escolhe outro namespace por ti.
 source: https://kubernetes.io/docs/concepts/policy/resource-quotas/
-reviewedBy: []
+reviewedBy:
+  - user-cube
