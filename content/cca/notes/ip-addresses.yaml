@@ -1,0 +1,33 @@
+summary:
+  en: IPAM is how each Pod gets its address. The default mode of Cilium is cluster-pool.
+  pt: O IPAM é a forma como cada Pod recebe o seu endereço. O modo por omissão do Cilium é cluster-pool.
+concepts:
+  - term:
+      en: cluster-pool
+      pt: cluster-pool
+    text:
+      en: The operator gives a range to each node, in its CiliumNode object.
+      pt: O operator dá um intervalo a cada nó, no seu objeto CiliumNode.
+  - term:
+      en: kubernetes
+      pt: kubernetes
+    text:
+      en: Uses the podCIDR that Kubernetes wrote in each Node.
+      pt: Usa o podCIDR que o Kubernetes escreveu em cada Node.
+  - term:
+      en: multi-pool
+      pt: multi-pool
+    text:
+      en: Several ranges. An annotation chooses the one of each Pod.
+      pt: Vários intervalos. Uma annotation escolhe o de cada Pod.
+  - term:
+      en: Masquerading
+      pt: Masquerading
+    text:
+      en: Traffic that leaves the cluster gets the address of the node.
+      pt: O tráfego que sai do cluster fica com o endereço do nó.
+exam:
+  - en: Do not change the IPAM mode of a cluster in use.
+    pt: Não mudes o modo de IPAM de um cluster em uso.
+  - en: The pool is full? Add a range, and do not change the existing one.
+    pt: O pool está cheio? Acrescenta um intervalo, e não mudes o que existe.

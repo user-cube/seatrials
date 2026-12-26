@@ -1,0 +1,12 @@
+topic: enforcement-modes
+question: What changes when the enforcement mode is always?
+correct: Pods without any policy are also restricted
+wrong:
+  - All the policies are checked again every minute
+  - The policies apply to the nodes and not to the Pods
+  - The policies are ignored, and only written in the log
+explanation:
+  en: 'In this mode there is no "open until selected": without a rule that allows it, there is no traffic. The mode never does the opposite, and allows everything.'
+  pt: 'Neste modo não há "aberto até ser selecionado": sem uma regra que permita, não há tráfego. O modo never faz o contrário, e permite tudo.'
+source: https://docs.cilium.io/en/stable/security/policy/intro/
+reviewedBy: []

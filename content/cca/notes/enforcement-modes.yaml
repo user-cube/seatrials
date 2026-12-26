@@ -1,0 +1,29 @@
+summary:
+  en: By default, a Pod is open until a policy selects it. Then only what is allowed can pass.
+  pt: Por omissão, um Pod está aberto até uma política o selecionar. Depois só passa o que é permitido.
+concepts:
+  - term:
+      en: default
+      pt: default
+    text:
+      en: Restricts only the Pods that a policy selects, and only in its direction.
+      pt: Restringe só os Pods que uma política seleciona, e só na sua direção.
+  - term:
+      en: always
+      pt: always
+    text:
+      en: Restricts all the Pods, also without policies.
+      pt: Restringe todos os Pods, também sem políticas.
+  - term:
+      en: never
+      pt: never
+    text:
+      en: Ignores the policies.
+      pt: Ignora as políticas.
+exam:
+  - en: Ingress and egress are separate. A policy for one does not close the other.
+    pt: Ingress e egress são separados. Uma política para um não fecha o outro.
+  - en: "Both sides must allow it: the egress of A and the ingress of B. The answers need no rule."
+    pt: "Os dois lados têm de permitir: o egress de A e o ingress de B. As respostas não precisam de regra."
+  - en: "ingress: [{}] blocks everything. fromEndpoints: [{}] allows the namespace."
+    pt: "ingress: [{}] bloqueia tudo. fromEndpoints: [{}] permite o namespace."

@@ -1,0 +1,12 @@
+topic: policy-rules
+question: A layer 7 rule allows only GET /public. What does a client that sends POST /public receive?
+correct: The HTTP answer 403
+wrong:
+  - No answer, until the timeout
+  - A closed TCP connection
+  - The HTTP answer 502
+explanation:
+  en: For layer 7, the proxy answers in the protocol of the application. Packets are dropped without an answer only for layers 3 and 4.
+  pt: Na camada 7, o proxy responde no protocolo da aplicação. Os pacotes só são descartados sem resposta nas camadas 3 e 4.
+source: https://docs.cilium.io/en/stable/security/policy/layer7/
+reviewedBy: []

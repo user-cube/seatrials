@@ -1,0 +1,12 @@
+topic: datapath-models
+question: When is the encapsulation mode a good choice?
+correct: When you cannot change the network between the nodes
+wrong:
+  - When you need the largest possible packets for data
+  - When the Pods must have addresses of the cloud network
+  - When all the external routers use BGP with the cluster
+explanation:
+  en: The network sees only traffic between the nodes, and does not have to know the Pods. The price is a small overhead in each packet.
+  pt: A rede só vê tráfego entre os nós, e não tem de conhecer os Pods. O preço é um pequeno custo extra em cada pacote.
+source: https://docs.cilium.io/en/stable/network/concepts/routing/
+reviewedBy: []

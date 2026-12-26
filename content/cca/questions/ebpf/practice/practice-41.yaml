@@ -1,0 +1,12 @@
+topic: ebpf-in-cilium
+question: What can fill up in a very large cluster, and stop new connections or endpoints?
+correct: The eBPF maps, which have a maximum size
+wrong:
+  - The eBPF programs, which grow with the traffic
+  - The verifier, which accepts a number of nodes
+  - The Hubble UI, which shows a number of Services
+explanation:
+  en: The agent chooses the sizes from the memory of the node, and options such as bpf-ct-global-tcp-max change them.
+  pt: O agente escolhe os tamanhos a partir da memória do nó, e opções como bpf-ct-global-tcp-max mudam-nos.
+source: https://docs.cilium.io/en/stable/network/ebpf/maps/
+reviewedBy: []

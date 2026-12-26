@@ -1,0 +1,27 @@
+summary:
+  en: Packets between nodes travel in a tunnel (the default), or with the real addresses of the Pods.
+  pt: Os pacotes entre nós viajam num túnel (o valor por omissão), ou com os endereços reais dos Pods.
+concepts:
+  - term:
+      en: Encapsulation
+      pt: Encapsulamento
+    text:
+      en: VXLAN (UDP 8472) or Geneve (UDP 6081). The network only needs to connect the nodes.
+      pt: VXLAN (UDP 8472) ou Geneve (UDP 6081). A rede só precisa de ligar os nós.
+  - term:
+      en: Native routing
+      pt: Native routing
+    text:
+      en: No tunnel. The network must know where the Pod addresses are.
+      pt: Sem túnel. A rede tem de saber onde estão os endereços dos Pods.
+  - term:
+      en: auto-direct-node-routes
+      pt: auto-direct-node-routes
+    text:
+      en: The nodes learn the routes of the others, if they share a layer 2 network.
+      pt: Os nós aprendem as rotas dos outros, se partilharem uma rede de camada 2.
+exam:
+  - en: A tunnel costs 50 bytes in each packet with VXLAN.
+    pt: Um túnel custa 50 bytes em cada pacote com VXLAN.
+  - en: Only the traffic between nodes fails? Look at the firewall for the port of the tunnel.
+    pt: Só falha o tráfego entre nós? Vê se a firewall abre a porta do túnel.

@@ -1,0 +1,12 @@
+topic: install-and-check
+question: One node has network problems. How do you see the state of the agent of that node?
+correct: cilium-dbg status, inside the cilium Pod of the node
+wrong:
+  - cilium-dbg status, inside any Pod of the application
+  - cilium install, with the name of the node as an option
+  - kubectl top node, with the name of the node
+explanation:
+  en: Use kubectl -n kube-system exec with the cilium Pod of that node. With --verbose, you see the addresses and the health of the other nodes.
+  pt: Usa kubectl -n kube-system exec com o Pod cilium desse nó. Com --verbose, vês os endereços e a saúde dos outros nós.
+source: https://docs.cilium.io/en/stable/operations/troubleshooting/
+reviewedBy: []

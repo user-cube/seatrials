@@ -1,0 +1,12 @@
+topic: ip-addresses
+question: A Pod sends a request to a server on the internet. By default, which source address leaves the cluster?
+correct: The address of the node
+wrong:
+  - The address of the Pod
+  - The address of the Service
+  - The address of the operator
+explanation:
+  en: Pod addresses are usually private, so Cilium changes the source to the address of the node when the traffic leaves the cluster. This is called masquerading.
+  pt: Os endereços dos Pods são normalmente privados, por isso o Cilium muda a origem para o endereço do nó quando o tráfego sai do cluster. A isto chama-se masquerading.
+source: https://docs.cilium.io/en/stable/network/concepts/masquerading/
+reviewedBy: []

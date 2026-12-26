@@ -1,0 +1,12 @@
+topic: encryption
+question: Two Pods on the same node talk to each other, with WireGuard turned on. Is this traffic encrypted?
+correct: No, because it never leaves the node
+wrong:
+  - Yes, because all the Pods have a key
+  - Yes, but only if they use the same Service
+  - No, because WireGuard protects only TCP
+explanation:
+  en: Who can see the traffic inside the node can also see it before the encryption, so there would be no benefit.
+  pt: Quem consegue ver o tráfego dentro do nó também o vê antes da encriptação, por isso não haveria benefício.
+source: https://docs.cilium.io/en/stable/security/network/encryption-wireguard/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: external-networks
+question: In your own data center, a Service of type LoadBalancer stays without an address. What does Cilium offer?
+correct: LB IPAM, with a pool of addresses
+wrong:
+  - Hubble Relay, with a list of flows
+  - Cluster Mesh, with a second cluster
+  - The kvstore, with an etcd database
+explanation:
+  en: In a cloud, the provider gives the address. With a CiliumLoadBalancerIPPool, Cilium gives one, and BGP or L2 announcements make it known in the network.
+  pt: Numa cloud, é o fornecedor que dá o endereço. Com um CiliumLoadBalancerIPPool, o Cilium dá um, e o BGP ou os anúncios L2 dão-no a conhecer na rede.
+source: https://docs.cilium.io/en/stable/network/lb-ipam/
+reviewedBy: []

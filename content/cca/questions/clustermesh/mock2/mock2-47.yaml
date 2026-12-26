@@ -1,0 +1,12 @@
+topic: connecting-clusters
+question: Which component shares the state of a cluster with the others in a Cluster Mesh?
+correct: clustermesh-apiserver
+wrong:
+  - kube-controller-manager
+  - hubble-ui
+  - cilium-cni
+explanation:
+  en: The agents of the other clusters connect to it, and learn the nodes, identities and Services. The API server of Kubernetes stays private.
+  pt: Os agentes dos outros clusters ligam-se a ele, e aprendem os nós, identidades e Services. O API server do Kubernetes fica privado.
+source: https://docs.cilium.io/en/stable/network/clustermesh/setup/
+reviewedBy: []

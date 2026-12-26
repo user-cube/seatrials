@@ -1,0 +1,12 @@
+topic: hubble
+question: What do you need to see the flows of all the nodes in one place?
+correct: Hubble Relay
+wrong:
+  - The Cilium operator
+  - A sidecar in each Pod
+  - A Prometheus server
+explanation:
+  en: Each node has its own Hubble server, which knows only its own traffic. The Relay asks all of them and gives one answer.
+  pt: Cada nó tem o seu próprio servidor Hubble, que só conhece o seu tráfego. O Relay pergunta a todos e dá uma só resposta.
+source: https://docs.cilium.io/en/stable/observability/hubble/
+reviewedBy: []

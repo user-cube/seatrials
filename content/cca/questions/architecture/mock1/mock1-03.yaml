@@ -1,0 +1,12 @@
+topic: cilium-in-kubernetes
+question: What happens to the nodes of a new cluster before a CNI plugin, such as Cilium, is installed?
+correct: They stay NotReady, because the Pod network is missing
+wrong:
+  - They become Ready, and each Pod uses a public IP address
+  - They restart until a network plugin is found in the registry
+  - They accept Pods, but only in the namespace default
+explanation:
+  en: The kubelet reports that the network plugin is not ready. When Cilium starts on a node, the node becomes Ready.
+  pt: O kubelet indica que o plugin de rede não está pronto. Quando o Cilium arranca num nó, o nó fica Ready.
+source: https://docs.cilium.io/en/stable/gettingstarted/k8s-install-default/
+reviewedBy: []

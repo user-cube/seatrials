@@ -1,0 +1,12 @@
+topic: ip-addresses
+question: In a cluster on AWS, what does the ENI mode give to the Pods?
+correct: Addresses of the VPC, which it can route directly
+wrong:
+  - Public addresses, which need no firewall
+  - Addresses that only exist inside each node
+  - One single address, which all the Pods of a node share
+explanation:
+  en: There is no tunnel, and the rest of the VPC can reach the Pods. The number of Pods in a node depends on the type of the instance.
+  pt: Não há túnel, e o resto da VPC consegue chegar aos Pods. O número de Pods num nó depende do tipo da instância.
+source: https://docs.cilium.io/en/stable/network/concepts/routing/
+reviewedBy: []

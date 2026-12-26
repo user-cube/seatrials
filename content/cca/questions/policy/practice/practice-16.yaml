@@ -1,0 +1,12 @@
+topic: kubernetes-and-cilium-policies
+question: A team may move to another CNI plugin later. Which policies are the safest choice?
+correct: NetworkPolicy, because many plugins support it
+wrong:
+  - CiliumNetworkPolicy, because it has more fields
+  - CiliumEnvoyConfig, because Envoy is used by all
+  - CiliumClusterwideNetworkPolicy, because it is global
+explanation:
+  en: It is a standard object of Kubernetes. Use the ones of Cilium when you need more, such as layer 7 or names.
+  pt: É um objeto padrão do Kubernetes. Usa as do Cilium quando precisares de mais, como a camada 7 ou nomes.
+source: https://docs.cilium.io/en/stable/network/kubernetes/policy/
+reviewedBy: []

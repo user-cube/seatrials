@@ -1,0 +1,12 @@
+topic: install-and-check
+question: Which command waits until Cilium is ready, and shows the state of its components?
+correct: cilium status --wait
+wrong:
+  - cilium version --wait
+  - cilium config view
+  - kubectl get cilium
+explanation:
+  en: It shows the agent, the operator, Envoy, Hubble and Cluster Mesh, and the errors that it finds.
+  pt: Mostra o agente, o operator, o Envoy, o Hubble e o Cluster Mesh, e os erros que encontra.
+source: https://docs.cilium.io/en/stable/gettingstarted/k8s-install-default/
+reviewedBy: []

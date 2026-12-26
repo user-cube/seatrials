@@ -1,0 +1,12 @@
+topic: connecting-clusters
+question: What happens in the other clusters when the control plane of one cluster of the mesh fails?
+correct: They continue to work, each with its own control plane
+wrong:
+  - They stop, because the mesh has one common control plane
+  - They delete all of the Services that have the same name
+  - They choose a new leader, and restart all of their Pods
+explanation:
+  en: "This is a benefit of several clusters: a failure stays in one of them. There is no central server in the mesh."
+  pt: "Este é um benefício de ter vários clusters: uma falha fica num deles. Não há servidor central na mesh."
+source: https://docs.cilium.io/en/stable/network/clustermesh/
+reviewedBy: []

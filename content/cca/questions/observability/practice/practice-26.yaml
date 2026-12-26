@@ -1,0 +1,12 @@
+topic: hubble
+question: What is the difference between the metrics of Cilium and the metrics of Hubble?
+correct: The state of Cilium itself, and the traffic of the Pods
+wrong:
+  - The traffic of the Pods, and the state of Cilium itself
+  - The data of the last hour, and the data of the last year
+  - The nodes with Linux, and the nodes that have Windows
+explanation:
+  en: cilium_ metrics tell you if the agents are healthy. hubble_ metrics tell you about flows, drops, DNS and HTTP.
+  pt: As métricas cilium_ dizem se os agentes estão saudáveis. As métricas hubble_ falam de flows, drops, DNS e HTTP.
+source: https://docs.cilium.io/en/stable/observability/metrics/
+reviewedBy: []

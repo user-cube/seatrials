@@ -1,0 +1,12 @@
+topic: install-and-check
+question: Some Pods were already running before Cilium was installed. What must you do with them?
+correct: Restart them, so that Cilium manages them
+wrong:
+  - Nothing, Cilium takes control of them by itself
+  - Add a label with the version of Cilium to them
+  - Move them to the namespace kube-system
+explanation:
+  en: A Pod gets its network when it starts. The old ones still have the previous one, so policies do not apply to them.
+  pt: Um Pod recebe a sua rede quando arranca. Os antigos ainda têm a anterior, por isso as políticas não se aplicam a eles.
+source: https://docs.cilium.io/en/stable/installation/k8s-install-helm/
+reviewedBy: []

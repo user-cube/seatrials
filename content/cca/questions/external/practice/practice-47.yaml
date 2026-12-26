@@ -1,0 +1,12 @@
+topic: external-networks
+question: BGP is on, and the session with the router is up, but no route appears there. What is probably missing?
+correct: A CiliumBGPAdvertisement that says what to announce
+wrong:
+  - A CiliumNetworkPolicy that allows the internet
+  - A CiliumEnvoyConfig that has the address of the router
+  - A global Service that has the name of the router
+explanation:
+  en: The peer configuration selects advertisements by their labels. Check them, and use cilium bgp routes to see what is announced.
+  pt: A configuração do peer seleciona os advertisements pelas suas labels. Verifica-as, e usa cilium bgp routes para ver o que é anunciado.
+source: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-configuration/
+reviewedBy: []

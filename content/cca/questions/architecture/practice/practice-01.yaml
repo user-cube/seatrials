@@ -1,0 +1,12 @@
+topic: cilium-in-kubernetes
+question: What does Kubernetes itself do to connect the Pods, without any plugin?
+correct: Nothing, it only defines how the network must behave
+wrong:
+  - It creates a tunnel between the nodes with the kubelet
+  - It gives the address of the node to each of its Pods
+  - It uses the network of the container registry
+explanation:
+  en: Kubernetes says that all Pods must be able to talk to each other without NAT. A CNI plugin, such as Cilium, makes it true.
+  pt: O Kubernetes diz que todos os Pods têm de poder falar entre si sem NAT. Um plugin CNI, como o Cilium, torna isso verdade.
+source: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+reviewedBy: []

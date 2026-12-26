@@ -1,0 +1,12 @@
+topic: components
+question: Which component does the kubelet call when a Pod starts, to give it a network?
+correct: The CNI plugin, cilium-cni
+wrong:
+  - The Hubble Relay, hubble-relay
+  - The operator, cilium-operator
+  - The proxy, cilium-envoy
+explanation:
+  en: Kubernetes calls the plugin on the node through the container runtime, and the plugin asks the local agent to prepare the network of the Pod.
+  pt: O Kubernetes chama o plugin no nó através do container runtime, e o plugin pede ao agente local para preparar a rede do Pod.
+source: https://docs.cilium.io/en/stable/overview/component-overview/
+reviewedBy: []

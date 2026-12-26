@@ -1,0 +1,12 @@
+topic: configuration
+question: Which command shows the current configuration of Cilium?
+correct: cilium config view
+wrong:
+  - cilium status --all
+  - cilium get values
+  - hubble config view
+explanation:
+  en: It reads the ConfigMap cilium-config. To change one value, use cilium config set, which also restarts the agents.
+  pt: Lê o ConfigMap cilium-config. Para mudar um valor, usa cilium config set, que também reinicia os agentes.
+source: https://docs.cilium.io/en/stable/operations/performance/tuning/
+reviewedBy: []

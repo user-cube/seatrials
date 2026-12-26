@@ -1,0 +1,12 @@
+topic: components
+question: What is Envoy used for in Cilium?
+correct: For the traffic that needs layer 7, such as HTTP rules
+wrong:
+  - For the allocation of the addresses of new Pods
+  - For the storage of the identities of all the Pods in etcd
+  - For the tunnels between the nodes of the cluster
+explanation:
+  en: eBPF sends only this traffic to the proxy of the node. The rest is handled in the kernel, which is faster.
+  pt: O eBPF envia só este tráfego para o proxy do nó. O resto é tratado no kernel, que é mais rápido.
+source: https://docs.cilium.io/en/stable/security/policy/layer7/
+reviewedBy: []

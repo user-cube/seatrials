@@ -1,0 +1,12 @@
+topic: policy-rules
+question: In toFQDNs, what is the difference between matchName and matchPattern?
+correct: matchName is one exact name, and matchPattern accepts *
+wrong:
+  - matchName is for HTTP, and matchPattern is only for DNS
+  - matchName is for ingress, and matchPattern is for egress
+  - matchName is one address, and matchPattern is a range
+explanation:
+  en: 'For example, matchPattern: "*.example.com" accepts api.example.com, and not example.com itself.'
+  pt: 'Por exemplo, matchPattern: "*.example.com" aceita api.example.com, e não o próprio example.com.'
+source: https://docs.cilium.io/en/stable/security/policy/layer3/
+reviewedBy: []

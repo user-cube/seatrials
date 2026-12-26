@@ -1,0 +1,21 @@
+summary:
+  en: With sidecars, each Pod has a proxy. In Cilium, the Pods of a node share one.
+  pt: Com sidecars, cada Pod tem um proxy. No Cilium, os Pods de um nó partilham um.
+concepts:
+  - term:
+      en: Sidecar
+      pt: Sidecar
+    text:
+      en: "One proxy for each Pod: separate, but with more memory and more steps."
+      pt: "Um proxy por Pod: separado, mas com mais memória e mais passos."
+  - term:
+      en: Sidecarless
+      pt: Sem sidecar
+    text:
+      en: eBPF for layers 3 and 4, and one Envoy for each node for layer 7.
+      pt: eBPF para as camadas 3 e 4, e um Envoy por nó para a camada 7.
+exam:
+  - en: To update a sidecar, the Pod must restart.
+    pt: Para atualizar um sidecar, o Pod tem de reiniciar.
+  - en: "In favor of sidecars: a problem in one proxy affects only one Pod."
+    pt: "A favor dos sidecars: um problema num proxy afeta só um Pod."

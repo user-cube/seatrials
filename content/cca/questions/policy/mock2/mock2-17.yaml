@@ -1,0 +1,16 @@
+topic: policy-rules
+question: |-
+  What does this rule of a CiliumNetworkPolicy do?
+
+  egress:
+  - toEntities: [kube-apiserver]
+correct: It allows the Pods to connect to the API server
+wrong:
+  - It allows the API server to connect to the Pods
+  - It blocks the connections to the API server
+  - It allows only the Pods of the control plane
+explanation:
+  en: An entity is a name for a peer that is hard to describe with labels or addresses. Others are world, host, remote-node and cluster.
+  pt: Uma entidade é um nome para um destino difícil de descrever com labels ou endereços. Outras são world, host, remote-node e cluster.
+source: https://docs.cilium.io/en/stable/security/policy/layer3/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: hubble-command-and-ui
+question: Which command shows only the HTTP traffic of the Pod shop?
+correct: hubble observe --pod shop --protocol http
+wrong:
+  - hubble status --pod shop --http
+  - hubble observe --verdict http shop
+  - cilium status --pod shop --protocol http
+explanation:
+  en: You can join several options, and each one makes the list smaller. With -f, new flows appear as they happen.
+  pt: Podes juntar várias opções, e cada uma reduz a lista. Com -f, os novos flows aparecem à medida que acontecem.
+source: https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/
+reviewedBy: []

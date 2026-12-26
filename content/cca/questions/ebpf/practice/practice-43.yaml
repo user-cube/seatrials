@@ -1,0 +1,12 @@
+topic: ebpf-and-iptables
+question: How does eBPF help visibility, compared with iptables?
+correct: It can record who talks to whom, with the names of the Pods
+wrong:
+  - It can show the source code of each of the applications
+  - It can keep all the packets of the last year in the kernel
+  - It can read the screen of the users that open the site
+explanation:
+  en: iptables counts packets for each rule, with addresses only. eBPF programs send events with the identity and the reason of a drop.
+  pt: O iptables conta pacotes por regra, só com endereços. Os programas eBPF enviam eventos com a identidade e a razão de um drop.
+source: https://docs.cilium.io/en/stable/overview/intro/
+reviewedBy: []

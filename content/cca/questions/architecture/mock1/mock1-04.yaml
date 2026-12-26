@@ -1,0 +1,12 @@
+topic: components
+question: On which nodes does the Cilium agent run?
+correct: On every node of the cluster
+wrong:
+  - On the control plane nodes only
+  - On one node, chosen by a leader election
+  - On the nodes that have a network policy
+explanation:
+  en: It is a DaemonSet. Each agent manages the eBPF programs of its own node, for the Pods that run there.
+  pt: É um DaemonSet. Cada agente gere os programas eBPF do seu próprio nó, para os Pods que correm aí.
+source: https://docs.cilium.io/en/stable/overview/component-overview/
+reviewedBy: []

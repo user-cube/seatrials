@@ -1,0 +1,12 @@
+topic: connecting-clusters
+question: Two clusters use the same Pod range, 10.0.0.0/8. Can you connect them with Cluster Mesh?
+correct: No, the ranges must not overlap
+wrong:
+  - Yes, the operator translates them
+  - Yes, if their names are different
+  - No, the range must be a public one
+explanation:
+  en: With the same address in two clusters, Cilium cannot know which Pod it belongs to. Plan the ranges before you create the clusters.
+  pt: Com o mesmo endereço em dois clusters, o Cilium não sabe a que Pod pertence. Planeia os intervalos antes de criares os clusters.
+source: https://docs.cilium.io/en/stable/network/clustermesh/setup/
+reviewedBy: []

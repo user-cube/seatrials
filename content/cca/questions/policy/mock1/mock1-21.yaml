@@ -1,0 +1,12 @@
+topic: policy-rules
+question: One policy allows a connection, and another one denies it with ingressDeny. What happens?
+correct: It is denied
+wrong:
+  - It is allowed
+  - The newest policy decides
+  - The policy with more labels decides
+explanation:
+  en: Deny rules always come before allow rules, even when the allow rule is in a NetworkPolicy of Kubernetes.
+  pt: As regras deny vêm sempre antes das regras allow, mesmo quando a regra allow está numa NetworkPolicy do Kubernetes.
+source: https://docs.cilium.io/en/stable/security/policy/deny/
+reviewedBy: []

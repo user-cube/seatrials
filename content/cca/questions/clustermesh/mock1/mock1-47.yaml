@@ -1,0 +1,12 @@
+topic: connecting-clusters
+question: Which requirement must the clusters meet before you connect them?
+correct: Their Pod address ranges must be different
+wrong:
+  - Their nodes must be in the same data center
+  - They must have the same number of nodes
+  - They must share one etcd database
+explanation:
+  en: An address must belong to only one Pod in the whole mesh. The nodes also need to reach each other, and all must use the same datapath mode.
+  pt: Um endereço tem de pertencer a um só Pod em toda a mesh. Os nós também precisam de chegar uns aos outros, e todos têm de usar o mesmo modo de datapath.
+source: https://docs.cilium.io/en/stable/network/clustermesh/setup/
+reviewedBy: []

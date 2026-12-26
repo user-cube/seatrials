@@ -1,0 +1,12 @@
+topic: enforcement-modes
+question: In the default mode, what can a Pod receive when no policy selects it?
+correct: Everything
+wrong:
+  - Nothing
+  - Only DNS traffic
+  - Only traffic from its namespace
+explanation:
+  en: The restriction starts when a policy selects the Pod. From then on, only what a rule allows can pass, in the direction of the policy.
+  pt: A restrição começa quando uma política seleciona o Pod. A partir daí, só passa o que uma regra permite, na direção da política.
+source: https://docs.cilium.io/en/stable/security/policy/intro/
+reviewedBy: []

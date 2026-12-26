@@ -1,0 +1,12 @@
+topic: kubernetes-and-cilium-policies
+question: What can a CiliumNetworkPolicy do that a NetworkPolicy of Kubernetes cannot?
+correct: Allow only some HTTP methods and paths
+wrong:
+  - Select Pods by their labels
+  - Limit the traffic to one TCP port
+  - Limit the traffic that leaves a Pod
+explanation:
+  en: The standard object works with addresses, labels and ports, which are layers 3 and 4. Cilium adds layer 7, DNS names, entities and deny rules.
+  pt: O objeto padrão trabalha com endereços, labels e portas, que são as camadas 3 e 4. O Cilium acrescenta a camada 7, nomes DNS, entidades e regras deny.
+source: https://docs.cilium.io/en/stable/network/kubernetes/policy/
+reviewedBy: []

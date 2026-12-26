@@ -1,0 +1,12 @@
+topic: identities
+question: Which identity does Cilium give to an address outside the cluster that it does not know?
+correct: reserved:world
+wrong:
+  - reserved:host
+  - reserved:health
+  - reserved:init
+explanation:
+  en: The reserved identities are for things that are not Pods. host is the local node, and health is the endpoint for the health checks.
+  pt: As identidades reservadas são para coisas que não são Pods. host é o nó local, e health é o endpoint para as verificações de saúde.
+source: https://docs.cilium.io/en/stable/security/network/encryption/
+reviewedBy: []

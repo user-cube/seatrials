@@ -1,0 +1,12 @@
+topic: service-mesh-use-cases
+question: When is a service mesh probably not worth it?
+correct: With a few services and no need for layer 7 rules
+wrong:
+  - With many services, written in different languages
+  - With a rule to encrypt all of the internal traffic
+  - With new versions that go out in small steps
+explanation:
+  en: A mesh adds things to learn and to maintain. Load balancing and policies for layers 3 and 4 are already in Cilium without it.
+  pt: Uma mesh acrescenta coisas para aprender e manter. O load balancing e as políticas das camadas 3 e 4 já estão no Cilium sem ela.
+source: https://docs.cilium.io/en/stable/network/servicemesh/
+reviewedBy: []

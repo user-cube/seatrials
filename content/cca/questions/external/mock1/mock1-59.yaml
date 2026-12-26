@@ -1,0 +1,12 @@
+topic: external-networks
+question: What does the BGP Control Plane of Cilium do?
+correct: It tells the routers of the network how to reach Pods and Services
+wrong:
+  - It forwards the packets between the Pods of the cluster
+  - It gives an address to each Pod when the Pod starts
+  - It encrypts the traffic between the cluster and the routers
+explanation:
+  en: Cilium announces the routes, and the external network then knows where to send the packets. It is not for the traffic inside the cluster.
+  pt: O Cilium anuncia as rotas, e a rede externa passa a saber para onde enviar os pacotes. Não é para o tráfego dentro do cluster.
+source: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane/
+reviewedBy: []

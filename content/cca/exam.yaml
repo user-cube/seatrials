@@ -1,0 +1,239 @@
+id: cca
+name: CCA
+title: Cilium Certified Associate
+questions: 60
+minutes: 90
+pass: 75
+price: 250
+domains:
+  - id: A
+    name: Architecture
+    weight: 20
+    perMock: 12
+    file: architecture
+    topics:
+      - cilium-in-kubernetes
+      - components
+      - ip-addresses
+      - datapath-models
+  - id: N
+    name: Network Policy
+    weight: 18
+    perMock: 11
+    file: policy
+    topics:
+      - identities
+      - enforcement-modes
+      - policy-rules
+      - kubernetes-and-cilium-policies
+  - id: S
+    name: Service Mesh
+    weight: 16
+    perMock: 10
+    file: mesh
+    topics:
+      - ingress-and-gateway-api
+      - service-mesh-use-cases
+      - encryption
+      - sidecar-and-sidecarless
+  - id: O
+    name: Network Observability
+    weight: 10
+    perMock: 6
+    file: observability
+    topics:
+      - hubble
+      - layer-7-visibility
+      - hubble-command-and-ui
+  - id: I
+    name: Installation and Configuration
+    weight: 10
+    perMock: 6
+    file: installation
+    topics:
+      - install-and-check
+      - configuration
+  - id: C
+    name: Cluster Mesh
+    weight: 10
+    perMock: 6
+    file: clustermesh
+    topics:
+      - connecting-clusters
+      - global-services
+  - id: E
+    name: eBPF
+    weight: 10
+    perMock: 6
+    file: ebpf
+    topics:
+      - ebpf-in-cilium
+      - ebpf-and-iptables
+  - id: B
+    name: BGP and External Networking
+    weight: 6
+    perMock: 3
+    file: external
+    topics:
+      - egress-traffic
+      - external-networks
+labs:
+  - |-
+    kind create cluster --config - <<EOF
+    kind: Cluster
+    apiVersion: kind.x-k8s.io/v1alpha4
+    networking: {disableDefaultCNI: true}
+    nodes: [{role: control-plane}, {role: worker}]
+    EOF
+    kubectl get nodes
+  - |-
+    cilium install
+    cilium status --wait
+    kubectl get nodes
+  - |-
+    kubectl create deployment web --image=nginx
+    kubectl expose deployment web --port=80
+    kubectl run client --image=curlimages/curl -- sleep infinity
+    kubectl wait --for=condition=Ready pod --all --timeout=120s
+    kubectl get ciliumendpoints,ciliumidentities
+  - |-
+    kubectl apply -f - <<EOF
+    apiVersion: cilium.io/v2
+    kind: CiliumNetworkPolicy
+    metadata: {name: web}
+    spec:
+      endpointSelector: {matchLabels: {app: web}}
+      ingress:
+      - fromEndpoints: [{matchLabels: {run: client}}]
+        toPorts:
+        - ports: [{port: "80", protocol: TCP}]
+          rules: {http: [{method: GET, path: /}]}
+    EOF
+    sleep 5
+    kubectl exec client -- curl -s -o /dev/null -w '%{http_code}\n' web
+    kubectl exec client -- curl -s -o /dev/null -w '%{http_code}\n' web/admin
+  - |-
+    kubectl run other --image=curlimages/curl --restart=Never -- curl -m 5 web
+    sleep 15
+    kubectl logs other
+  - |-
+    kubectl -n kube-system exec ds/cilium -- cilium-dbg endpoint list
+    cilium hubble enable
+    cilium status --wait
+    for i in 1 2 3; do kubectl exec client -- curl -s -o /dev/null web/admin; done
+    for pod in $(kubectl -n kube-system get pods -l k8s-app=cilium -o name); do kubectl -n kube-system exec $pod -- hubble observe --protocol http --last 5; done
+  - kind delete cluster
+study:
+  cilium-in-kubernetes:
+    - - Introduction to Cilium & Hubble
+      - https://docs.cilium.io/en/stable/overview/intro/
+    - - Kubernetes without kube-proxy
+      - https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/
+  components:
+    - - Component overview
+      - https://docs.cilium.io/en/stable/overview/component-overview/
+  ip-addresses:
+    - - IP Address Management
+      - https://docs.cilium.io/en/stable/network/concepts/ipam/
+    - - Masquerading
+      - https://docs.cilium.io/en/stable/network/concepts/masquerading/
+  datapath-models:
+    - - Routing
+      - https://docs.cilium.io/en/stable/network/concepts/routing/
+  identities:
+    - - Identity
+      - https://docs.cilium.io/en/stable/security/network/identity/
+  enforcement-modes:
+    - - Policy enforcement modes
+      - https://docs.cilium.io/en/stable/security/policy/intro/
+    - - Policy enforcement
+      - https://docs.cilium.io/en/stable/security/network/policyenforcement/
+  policy-rules:
+    - - Layer 3 policies
+      - https://docs.cilium.io/en/stable/security/policy/layer3/
+    - - Layer 4 policies
+      - https://docs.cilium.io/en/stable/security/policy/layer4/
+    - - Layer 7 policies
+      - https://docs.cilium.io/en/stable/security/policy/layer7/
+    - - Deny policies
+      - https://docs.cilium.io/en/stable/security/policy/deny/
+  kubernetes-and-cilium-policies:
+    - - Network policy
+      - https://docs.cilium.io/en/stable/network/kubernetes/policy/
+    - - "Kubernetes: Network Policies"
+      - https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  ingress-and-gateway-api:
+    - - Ingress support
+      - https://docs.cilium.io/en/stable/network/servicemesh/ingress/
+    - - Gateway API support
+      - https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/
+  service-mesh-use-cases:
+    - - Service Mesh
+      - https://docs.cilium.io/en/stable/network/servicemesh/
+    - - GAMMA support
+      - https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gamma/
+  encryption:
+    - - Transparent encryption
+      - https://docs.cilium.io/en/stable/security/network/encryption/
+    - - WireGuard
+      - https://docs.cilium.io/en/stable/security/network/encryption-wireguard/
+    - - IPsec
+      - https://docs.cilium.io/en/stable/security/network/encryption-ipsec/
+  sidecar-and-sidecarless:
+    - - Service Mesh
+      - https://docs.cilium.io/en/stable/network/servicemesh/
+  hubble:
+    - - Network observability with Hubble
+      - https://docs.cilium.io/en/stable/observability/hubble/
+    - - Metrics
+      - https://docs.cilium.io/en/stable/observability/metrics/
+  layer-7-visibility:
+    - - Layer 7 protocol visibility
+      - https://docs.cilium.io/en/stable/observability/visibility/
+  hubble-command-and-ui:
+    - - Network flows with the CLI
+      - https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/
+    - - Service map with the UI
+      - https://docs.cilium.io/en/stable/observability/hubble/hubble-ui/
+  install-and-check:
+    - - Quick installation
+      - https://docs.cilium.io/en/stable/gettingstarted/k8s-install-default/
+    - - Troubleshooting
+      - https://docs.cilium.io/en/stable/operations/troubleshooting/
+  configuration:
+    - - Installation using Helm
+      - https://docs.cilium.io/en/stable/installation/k8s-install-helm/
+    - - System requirements
+      - https://docs.cilium.io/en/stable/operations/system_requirements/
+  connecting-clusters:
+    - - Setting up Cluster Mesh
+      - https://docs.cilium.io/en/stable/network/clustermesh/setup/
+    - - Network policy in Cluster Mesh
+      - https://docs.cilium.io/en/stable/network/clustermesh/policy/
+  global-services:
+    - - Global Services
+      - https://docs.cilium.io/en/stable/network/clustermesh/global-services/
+    - - Service affinity
+      - https://docs.cilium.io/en/stable/network/clustermesh/affinity/
+  ebpf-in-cilium:
+    - - eBPF datapath
+      - https://docs.cilium.io/en/stable/network/ebpf/intro/
+    - - Life of a packet
+      - https://docs.cilium.io/en/stable/network/ebpf/lifeofapacket/
+  ebpf-and-iptables:
+    - - What is eBPF?
+      - https://ebpf.io/what-is-ebpf/
+    - - Kubernetes without kube-proxy
+      - https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/
+  egress-traffic:
+    - - Egress Gateway
+      - https://docs.cilium.io/en/stable/network/egress-gateway/egress-gateway/
+    - - Masquerading
+      - https://docs.cilium.io/en/stable/network/concepts/masquerading/
+  external-networks:
+    - - BGP Control Plane
+      - https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane/
+    - - LoadBalancer IPAM
+      - https://docs.cilium.io/en/stable/network/lb-ipam/
+    - - L2 Announcements
+      - https://docs.cilium.io/en/stable/network/l2-announcements/

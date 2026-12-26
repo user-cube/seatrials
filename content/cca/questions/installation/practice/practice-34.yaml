@@ -1,0 +1,12 @@
+topic: configuration
+question: Why should you not mix cilium config set with an installation by Helm?
+correct: The next helm upgrade can remove your change
+wrong:
+  - The agents do not read the ConfigMap with Helm
+  - The command works only if Helm is not installed
+  - The change is applied to a single node each time
+explanation:
+  en: Helm writes the ConfigMap again from its values. Put the option in the values, so that it is not lost.
+  pt: O Helm volta a escrever o ConfigMap a partir dos seus valores. Põe a opção nos valores, para não a perderes.
+source: https://docs.cilium.io/en/stable/installation/k8s-install-helm/
+reviewedBy: []

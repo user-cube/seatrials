@@ -1,0 +1,12 @@
+topic: sidecar-and-sidecarless
+question: What is a point in favor of sidecars?
+correct: Each application has its own proxy, separate from the others
+wrong:
+  - The proxies need no memory while there are no requests
+  - The Pods start faster, because they have more than one container
+  - The proxies are updated without any restart of the Pods
+explanation:
+  en: A problem or a heavy load in one proxy affects only its Pod. In a shared proxy, the Pods of a node depend on the same one.
+  pt: Um problema ou uma carga pesada num proxy afeta só o seu Pod. Num proxy partilhado, os Pods de um nó dependem do mesmo.
+source: https://docs.cilium.io/en/stable/network/servicemesh/
+reviewedBy: []

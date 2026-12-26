@@ -1,0 +1,12 @@
+topic: egress-traffic
+question: A new Pod is selected by an egress gateway policy. What can happen in its first moments?
+correct: Some traffic can leave with another source address
+wrong:
+  - All of the traffic is blocked until the next day
+  - The gateway node restarts, to read the new policy
+  - The Pod moves to the gateway node automatically
+explanation:
+  en: There is a short delay before the policy applies to a new Pod. The application should accept a failure and try again.
+  pt: Há um pequeno atraso até a política se aplicar a um novo Pod. A aplicação deve aceitar uma falha e tentar outra vez.
+source: https://docs.cilium.io/en/stable/network/egress-gateway/egress-gateway/
+reviewedBy: []

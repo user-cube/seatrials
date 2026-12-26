@@ -1,0 +1,12 @@
+topic: enforcement-modes
+question: A policy selects a Pod and has only an ingress section. What about the egress of this Pod?
+correct: It stays open
+wrong:
+  - It is blocked too
+  - It is limited to the same peers
+  - It is limited to the same namespace
+explanation:
+  en: The default deny is separate for each direction. Without a policy with egress, the Pod can still connect to anything.
+  pt: O default deny é separado para cada direção. Sem uma política com egress, o Pod continua a poder ligar-se a tudo.
+source: https://docs.cilium.io/en/stable/security/policy/intro/
+reviewedBy: []

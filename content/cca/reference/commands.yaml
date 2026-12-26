@@ -1,0 +1,106 @@
+sources:
+  - - Quick installation
+    - https://docs.cilium.io/en/stable/gettingstarted/k8s-install-default/
+  - - Hubble CLI
+    - https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/
+  - - Troubleshooting
+    - https://docs.cilium.io/en/stable/operations/troubleshooting/
+  - - Cluster Mesh
+    - https://docs.cilium.io/en/stable/network/clustermesh/setup/
+items:
+  - title:
+      en: Install and check
+      pt: Instalar e verificar
+    items:
+      - run: cilium install --set kubeProxyReplacement=true
+        text:
+          en: Install, with an option
+          pt: Instalar, com uma opção
+      - run: cilium status --wait
+        text:
+          en: Wait until everything is ready
+          pt: Esperar até estar tudo pronto
+      - run: cilium connectivity test
+        text:
+          en: Test the network
+          pt: Testar a rede
+      - run: cilium config view
+        text:
+          en: See the configuration
+          pt: Ver a configuração
+      - run: cilium config set debug true
+        text:
+          en: Change an option
+          pt: Mudar uma opção
+      - run: cilium sysdump
+        text:
+          en: Collect the state, for a bug report
+          pt: Recolher o estado, para reportar um bug
+  - title:
+      en: Hubble
+      pt: Hubble
+    items:
+      - run: cilium hubble enable --ui
+        text:
+          en: Turn on Hubble, the Relay and the UI
+          pt: Ligar o Hubble, o Relay e a UI
+      - run: cilium hubble port-forward
+        text:
+          en: Open the way to the Relay
+          pt: Abrir o caminho para o Relay
+      - run: hubble observe -f --namespace shop
+        text:
+          en: Follow the flows of a namespace
+          pt: Seguir os flows de um namespace
+      - run: hubble observe --pod shop/web --verdict DROPPED
+        text:
+          en: What was blocked in a Pod
+          pt: O que foi bloqueado num Pod
+      - run: hubble observe --protocol http
+        text:
+          en: Only HTTP requests
+          pt: Só pedidos HTTP
+  - title:
+      en: Inside the agent of a node
+      pt: Dentro do agente de um nó
+    items:
+      - run: cilium-dbg status --verbose
+        text:
+          en: State and options of the node
+          pt: Estado e opções do nó
+      - run: cilium-dbg endpoint list
+        text:
+          en: Pods, with their identity and enforcement
+          pt: Pods, com a sua identidade e restrição
+      - run: cilium-dbg service list
+        text:
+          en: Services and their Pods
+          pt: Services e os seus Pods
+      - run: cilium-dbg monitor --type drop
+        text:
+          en: Dropped packets, as they happen
+          pt: Pacotes descartados, no momento
+      - run: cilium-health status
+        text:
+          en: Connection to the other nodes
+          pt: Ligação aos outros nós
+  - title:
+      en: Encryption and other clusters
+      pt: Encriptação e outros clusters
+    items:
+      - run: cilium encryption status
+        text:
+          en: See if the traffic is encrypted
+          pt: Ver se o tráfego é encriptado
+      - run: cilium clustermesh enable
+        text:
+          en: Prepare a cluster for the mesh
+          pt: Preparar um cluster para a mesh
+      - run: cilium clustermesh connect --context a --destination-context b
+        text:
+          en: Connect two clusters
+          pt: Ligar dois clusters
+      - run: cilium bgp peers
+        text:
+          en: State of the BGP sessions
+          pt: Estado das sessões BGP

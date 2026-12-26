@@ -1,0 +1,12 @@
+topic: egress-traffic
+question: What does Cilium need before you can use an egress gateway?
+correct: BPF masquerading and the replacement of kube-proxy
+wrong:
+  - Cluster Mesh, with at least two connected clusters
+  - WireGuard and a certificate for each node
+  - Hubble Relay and the Hubble UI
+explanation:
+  en: The gateway node changes the source address of the packets with eBPF. The policy says which Pods, which destinations and which node.
+  pt: O nó gateway muda o endereço de origem dos pacotes com eBPF. A política diz que Pods, que destinos e que nó.
+source: https://docs.cilium.io/en/stable/network/egress-gateway/egress-gateway/
+reviewedBy: []

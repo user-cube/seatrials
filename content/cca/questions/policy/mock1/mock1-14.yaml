@@ -1,0 +1,12 @@
+topic: identities
+question: Why do identities scale better than rules with IP addresses?
+correct: A new Pod with known labels does not need new rules on the nodes
+wrong:
+  - An identity uses fewer bytes in the etcd database than a Pod name
+  - The nodes do not need to check the packets of Pods with an identity
+  - An address can be used by one Pod only, and an identity by one node
+explanation:
+  en: With addresses, each node must change its rules when a Pod starts or stops. With identities, the rule "frontend can call backend" stays the same.
+  pt: Com endereços, cada nó tem de mudar as suas regras quando um Pod arranca ou para. Com identidades, a regra "frontend pode chamar backend" fica igual.
+source: https://docs.cilium.io/en/stable/security/network/identity/
+reviewedBy: []

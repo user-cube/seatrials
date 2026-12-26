@@ -1,0 +1,12 @@
+topic: sidecar-and-sidecarless
+question: In the service mesh of Cilium, where does the layer 7 proxy run?
+correct: Once on each node, shared by its Pods
+wrong:
+  - Once in each Pod, next to the application
+  - Once in the cluster, next to the operator
+  - Once in each namespace, in its own Pod
+explanation:
+  en: It is Envoy, in the agent or in its own DaemonSet. Traffic that needs only layers 3 and 4 stays in eBPF and does not go through it.
+  pt: É o Envoy, no agente ou no seu próprio DaemonSet. O tráfego que só precisa das camadas 3 e 4 fica no eBPF e não passa por ele.
+source: https://docs.cilium.io/en/stable/security/policy/layer7/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: enforcement-modes
+question: A policy allows A to connect to B. Does B need another rule to answer?
+correct: No, the answers of a connection are allowed
+wrong:
+  - Yes, a rule with the address of A
+  - Yes, an egress rule with the same port
+  - No, but only if both are on one node
+explanation:
+  en: "The policies are stateful: they are about who starts the connection. For B to start a new one to A, there must be a rule that allows it."
+  pt: "As políticas são stateful: são sobre quem inicia a ligação. Para B iniciar uma nova ligação a A, tem de haver uma regra que o permita."
+source: https://docs.cilium.io/en/stable/security/network/policyenforcement/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: layer-7-visibility
+question: Which component of Cilium reads the HTTP method and path of a request?
+correct: The Envoy proxy of the node
+wrong:
+  - The Hubble Relay of the cluster
+  - The CNI plugin of the node
+  - The Cilium operator
+explanation:
+  en: It then gives the details to Hubble, which shows them as http-request and http-response.
+  pt: Depois dá os detalhes ao Hubble, que os mostra como http-request e http-response.
+source: https://docs.cilium.io/en/stable/observability/visibility/
+reviewedBy: []

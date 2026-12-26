@@ -1,0 +1,12 @@
+topic: datapath-models
+question: Pods on different nodes cannot talk, but Pods on the same node can. Cilium uses VXLAN. What do you check first?
+correct: If a firewall blocks UDP 8472 between the nodes
+wrong:
+  - If the image of the Pods is the same on both nodes
+  - If the kubelet of each node uses the same port
+  - If the DNS server has a record for each Pod
+explanation:
+  en: The traffic inside a node does not use the tunnel. cilium-health status shows which nodes cannot be reached.
+  pt: O tráfego dentro de um nó não usa o túnel. cilium-health status mostra que nós não se conseguem alcançar.
+source: https://docs.cilium.io/en/stable/operations/system_requirements/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: global-services
+question: What is a benefit of a global Service?
+correct: If the Pods of one cluster fail, the others can answer
+wrong:
+  - The Pods of all the clusters have the same address
+  - The images of the Pods are shared between the clusters
+  - The clusters no longer need their own control plane
+explanation:
+  en: The clients use the same name all the time. This also helps to move an application to another cluster little by little.
+  pt: Os clientes usam sempre o mesmo nome. Isto também ajuda a mover uma aplicação para outro cluster pouco a pouco.
+source: https://docs.cilium.io/en/stable/network/clustermesh/global-services/
+reviewedBy: []

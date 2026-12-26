@@ -1,0 +1,33 @@
+summary:
+  en: A global Service sends traffic to Pods of several clusters. It has the same name and namespace in each one.
+  pt: Um global Service envia tráfego para Pods de vários clusters. Tem o mesmo nome e namespace em cada um.
+concepts:
+  - term:
+      en: 'global: "true"'
+      pt: 'global: "true"'
+    text:
+      en: The annotation service.cilium.io/global, in each cluster.
+      pt: A annotation service.cilium.io/global, em cada cluster.
+  - term:
+      en: 'shared: "false"'
+      pt: 'shared: "false"'
+    text:
+      en: The others do not use the Pods of this cluster.
+      pt: Os outros não usam os Pods deste cluster.
+  - term:
+      en: affinity
+      pt: affinity
+    text:
+      en: local prefers this cluster, remote the others, none has no preference.
+      pt: local prefere este cluster, remote os outros, none não tem preferência.
+  - term:
+      en: ServiceExport
+      pt: ServiceExport
+    text:
+      en: The standard way, with names in clusterset.local.
+      pt: A forma padrão, com nomes em clusterset.local.
+exam:
+  - en: The Service must exist in the cluster of the client, also without Pods.
+    pt: O Service tem de existir no cluster do cliente, mesmo sem Pods.
+  - en: local still uses the others when its own Pods fail.
+    pt: local continua a usar os outros quando os seus Pods falham.

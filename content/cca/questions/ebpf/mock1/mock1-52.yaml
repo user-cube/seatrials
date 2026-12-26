@@ -1,0 +1,12 @@
+topic: ebpf-in-cilium
+question: What is eBPF?
+correct: A way to run safe programs inside the Linux kernel
+wrong:
+  - A protocol to encrypt the packets between nodes
+  - A database to store the state of a cluster
+  - A language to write the policies of Kubernetes
+explanation:
+  en: The programs run when something happens, such as a packet that arrives. The kernel does not have to be changed or restarted.
+  pt: Os programas correm quando algo acontece, como um pacote que chega. O kernel não tem de ser alterado nem reiniciado.
+source: https://ebpf.io/what-is-ebpf/
+reviewedBy: []

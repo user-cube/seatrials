@@ -1,0 +1,12 @@
+topic: install-and-check
+question: What does "cilium connectivity test" do?
+correct: It creates test Pods and checks many kinds of traffic
+wrong:
+  - It measures the speed of the internet connection
+  - It checks only that the API server gives an answer
+  - It reads the configuration without creating anything
+explanation:
+  en: It tests traffic between Pods, to Services and to the outside, with and without policies. The Pods stay in their own namespace for the tests.
+  pt: Testa tráfego entre Pods, para Services e para o exterior, com e sem políticas. Os Pods ficam no seu próprio namespace para os testes.
+source: https://docs.cilium.io/en/stable/gettingstarted/k8s-install-default/
+reviewedBy: []

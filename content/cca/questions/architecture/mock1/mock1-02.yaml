@@ -1,0 +1,12 @@
+topic: cilium-in-kubernetes
+question: Which component of Kubernetes can Cilium replace completely?
+correct: kube-proxy
+wrong:
+  - kubelet
+  - kube-scheduler
+  - CoreDNS
+explanation:
+  en: With kubeProxyReplacement=true, Cilium does the load balancing of the Services with eBPF, so kube-proxy and its iptables rules are not needed.
+  pt: Com kubeProxyReplacement=true, o Cilium faz o load balancing dos Services com eBPF, por isso o kube-proxy e as suas regras de iptables não são precisos.
+source: https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/
+reviewedBy: []

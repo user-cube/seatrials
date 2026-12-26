@@ -1,0 +1,12 @@
+topic: components
+question: What does the Cilium agent do when a new Pod starts on its node?
+correct: It prepares the network, the identity and the policies of the Pod
+wrong:
+  - It downloads the image, and starts the containers of the Pod
+  - It asks the scheduler to move the Pod to a better node
+  - It writes the logs of the Pod in the database of Hubble
+explanation:
+  en: For Cilium, the Pod becomes an endpoint. You can see the endpoints of a node with cilium-dbg endpoint list, or kubectl get ciliumendpoints.
+  pt: Para o Cilium, o Pod passa a ser um endpoint. Vês os endpoints de um nó com cilium-dbg endpoint list, ou kubectl get ciliumendpoints.
+source: https://docs.cilium.io/en/stable/overview/component-overview/
+reviewedBy: []

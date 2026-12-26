@@ -1,0 +1,12 @@
+topic: ebpf-and-iptables
+question: Why do filters based only on IP addresses work badly in Kubernetes?
+correct: Pods come and go, and their addresses change all the time
+wrong:
+  - Pods can only have addresses of the newer version, IPv6
+  - Pods of the same node always share one single address and port
+  - Pods hide their address when they connect to a Service
+explanation:
+  en: Rules with addresses need constant updates in all the nodes. Cilium uses identities that come from labels, checked with eBPF.
+  pt: Regras com endereços precisam de atualizações constantes em todos os nós. O Cilium usa identidades que vêm das labels, verificadas com eBPF.
+source: https://docs.cilium.io/en/stable/overview/intro/
+reviewedBy: []

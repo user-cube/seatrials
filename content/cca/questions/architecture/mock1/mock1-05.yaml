@@ -1,0 +1,12 @@
+topic: components
+question: What does the Cilium operator do?
+correct: The tasks that are needed once for the whole cluster
+wrong:
+  - The enforcement of the policies for each packet
+  - The start and the stop of the containers of each Pod
+  - The collection of the flows for the Hubble CLI
+explanation:
+  en: For example, it can give a range of Pod addresses to each node. It is not in the path of the packets.
+  pt: Por exemplo, pode dar um intervalo de endereços de Pods a cada nó. Não está no caminho dos pacotes.
+source: https://docs.cilium.io/en/stable/overview/component-overview/
+reviewedBy: []

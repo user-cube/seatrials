@@ -1,0 +1,12 @@
+topic: service-mesh-use-cases
+question: What does GAMMA add to the Gateway API?
+correct: Routes for the traffic between the services inside the cluster
+wrong:
+  - Certificates for the traffic that comes from the internet
+  - Dashboards for the traffic that passes through a gateway
+  - Addresses for the Services that have the type LoadBalancer
+explanation:
+  en: With GAMMA, an HTTPRoute has a Service as its parent, and not a Gateway. The same objects then work for north-south and east-west traffic.
+  pt: Com o GAMMA, um HTTPRoute tem um Service como pai, e não um Gateway. Os mesmos objetos funcionam assim para o tráfego norte-sul e este-oeste.
+source: https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gamma/
+reviewedBy: []

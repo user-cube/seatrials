@@ -1,0 +1,12 @@
+topic: hubble-command-and-ui
+question: Which command shows the traffic that was dropped?
+correct: hubble observe --verdict DROPPED
+wrong:
+  - hubble status --dropped
+  - cilium status --verdict DROPPED
+  - hubble list drops
+explanation:
+  en: observe shows the flows, and the options filter them. The end of each line says why, for example "Policy denied".
+  pt: observe mostra os flows, e as opções filtram-nos. O fim de cada linha diz porquê, por exemplo "Policy denied".
+source: https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/
+reviewedBy: []

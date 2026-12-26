@@ -1,0 +1,33 @@
+summary:
+  en: The agent on each node does the work. The operator does the tasks that the cluster needs only once.
+  pt: O agente em cada nó faz o trabalho. O operator faz as tarefas de que o cluster só precisa uma vez.
+concepts:
+  - term:
+      en: Agent
+      pt: Agente
+    text:
+      en: A DaemonSet. It loads the eBPF programs and applies the policies of its node.
+      pt: Um DaemonSet. Carrega os programas eBPF e aplica as políticas do seu nó.
+  - term:
+      en: Operator
+      pt: Operator
+    text:
+      en: For example, it gives address ranges to the nodes. No packet goes through it.
+      pt: Por exemplo, dá intervalos de endereços aos nós. Nenhum pacote passa por ele.
+  - term:
+      en: cilium-cni
+      pt: cilium-cni
+    text:
+      en: Kubernetes calls it when a Pod starts or stops on the node.
+      pt: O Kubernetes chama-o quando um Pod arranca ou para no nó.
+  - term:
+      en: Envoy
+      pt: Envoy
+    text:
+      en: The proxy of each node, only for layer 7.
+      pt: O proxy de cada nó, só para a camada 7.
+exam:
+  - en: "The operator or an agent stops: the existing connections continue."
+    pt: "O operator ou um agente para: as ligações existentes continuam."
+  - en: The state is in CRDs by default. etcd is optional.
+    pt: O estado está em CRDs por omissão. O etcd é opcional.

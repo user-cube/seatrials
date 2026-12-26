@@ -1,0 +1,12 @@
+topic: service-mesh-use-cases
+question: Which of these is a typical use of a service mesh?
+correct: Retry the requests that fail, without a change in the code
+wrong:
+  - Store the logs of the applications for several years
+  - Create new nodes when the cluster has no more space
+  - Build the images of the applications after each commit
+explanation:
+  en: "A mesh takes work about the network out of the applications: retries, timeouts, encryption, routes and metrics."
+  pt: "Uma mesh tira das aplicações o trabalho sobre a rede: novas tentativas, timeouts, encriptação, rotas e métricas."
+source: https://docs.cilium.io/en/stable/network/servicemesh/
+reviewedBy: []

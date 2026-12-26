@@ -1,0 +1,12 @@
+topic: ip-addresses
+question: The Pod addresses of a cluster-pool are almost all in use. What do you do?
+correct: Add a new range to the list of the pool
+wrong:
+  - Change the existing range to a larger one
+  - Delete the CiliumNode objects of the nodes
+  - Change the mask of the nodes that exist
+explanation:
+  en: The documentation says never to change a range that is in the list, or the mask size. A new range is given to the nodes when they need it.
+  pt: A documentação diz para nunca mudar um intervalo que está na lista, nem o tamanho da máscara. Um intervalo novo é dado aos nós quando precisam.
+source: https://docs.cilium.io/en/stable/network/concepts/ipam/cluster-pool/
+reviewedBy: []

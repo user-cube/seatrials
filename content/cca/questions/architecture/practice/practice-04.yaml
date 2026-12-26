@@ -1,0 +1,12 @@
+topic: components
+question: The agent of one node restarts. What happens to the connections of the Pods there?
+correct: They continue, because the eBPF programs stay in the kernel
+wrong:
+  - They stop, because the agent forwards each of the packets
+  - They move to another node until the agent is ready again
+  - They continue, but only the ones that use the HTTP protocol
+explanation:
+  en: The agent prepares the datapath, and does not carry the packets. Until it is back, new Pods and new policies must wait on this node.
+  pt: O agente prepara o datapath, e não transporta os pacotes. Até voltar, os novos Pods e as novas políticas têm de esperar neste nó.
+source: https://docs.cilium.io/en/stable/overview/component-overview/
+reviewedBy: []

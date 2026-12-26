@@ -1,0 +1,12 @@
+topic: kubernetes-and-cilium-policies
+question: Which peer is easier to write in a CiliumNetworkPolicy than in a NetworkPolicy?
+correct: Everything outside the cluster, with the entity world
+wrong:
+  - The Pods of another namespace, with the namespace name
+  - The Pods that have a label, with a selector of labels
+  - A fixed range of addresses, with the CIDR of the range
+explanation:
+  en: With the standard object, you must write 0.0.0.0/0 with exceptions for the ranges of the cluster. The entity does not need the addresses.
+  pt: Com o objeto padrão, tens de escrever 0.0.0.0/0 com exceções para os intervalos do cluster. A entidade não precisa dos endereços.
+source: https://docs.cilium.io/en/stable/security/policy/layer3/
+reviewedBy: []

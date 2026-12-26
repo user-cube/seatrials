@@ -1,0 +1,12 @@
+topic: datapath-models
+question: What is a disadvantage of the encapsulation mode?
+correct: Less space for data in each packet
+wrong:
+  - Fewer Pods can run on each node
+  - All the nodes must be in the same layer 2 network
+  - It works only in the cloud of one provider
+explanation:
+  en: The headers of the tunnel use 50 bytes per packet with VXLAN. Larger packets, called jumbo frames, make the difference small.
+  pt: Os cabeçalhos do túnel usam 50 bytes por pacote com VXLAN. Pacotes maiores, chamados jumbo frames, tornam a diferença pequena.
+source: https://docs.cilium.io/en/stable/network/concepts/routing/
+reviewedBy: []

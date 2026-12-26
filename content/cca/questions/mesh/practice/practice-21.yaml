@@ -1,0 +1,12 @@
+topic: encryption
+question: How do you see with Cilium if the encryption is on?
+correct: cilium encryption status
+wrong:
+  - cilium hubble enable
+  - cilium connectivity test
+  - cilium clustermesh status
+explanation:
+  en: It shows the type, and how many nodes use it. Inside an agent, cilium-dbg encrypt status shows the details of that node.
+  pt: Mostra o tipo, e quantos nós o usam. Dentro de um agente, cilium-dbg encrypt status mostra os detalhes desse nó.
+source: https://docs.cilium.io/en/stable/security/network/encryption-ipsec/
+reviewedBy: []

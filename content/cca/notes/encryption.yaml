@@ -1,0 +1,27 @@
+summary:
+  en: Cilium can encrypt the traffic between nodes, and the applications do not change.
+  pt: O Cilium pode encriptar o tráfego entre nós, e as aplicações não mudam.
+concepts:
+  - term:
+      en: WireGuard
+      pt: WireGuard
+    text:
+      en: Each node creates its keys. Uses UDP 51871.
+      pt: Cada nó cria as suas chaves. Usa UDP 51871.
+  - term:
+      en: IPsec
+      pt: IPsec
+    text:
+      en: You create the key, in the Secret cilium-ipsec-keys, and rotate it.
+      pt: Tu crias a chave, no Secret cilium-ipsec-keys, e roda-la.
+  - term:
+      en: ztunnel
+      pt: ztunnel
+    text:
+      en: A third option, still in beta in 1.20.
+      pt: Uma terceira opção, ainda em beta na 1.20.
+exam:
+  - en: Traffic between Pods of the same node is not encrypted.
+    pt: O tráfego entre Pods do mesmo nó não é encriptado.
+  - en: Turn it on with encryption.enabled=true and encryption.type. Check it with cilium encryption status.
+    pt: Liga com encryption.enabled=true e encryption.type. Verifica com cilium encryption status.

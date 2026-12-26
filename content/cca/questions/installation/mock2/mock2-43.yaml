@@ -1,0 +1,12 @@
+topic: configuration
+question: Where are the options of the agents stored in the cluster?
+correct: In the ConfigMap cilium-config
+wrong:
+  - In the Secret cilium-ca of kube-system
+  - In the Node objects
+  - In the CRD CiliumNode
+explanation:
+  en: The agents read it when they start, so they must restart after a change. The Helm values and the cilium command both write in it.
+  pt: Os agentes leem-no quando arrancam, por isso têm de reiniciar depois de uma mudança. Os valores do Helm e o comando cilium escrevem ambos nele.
+source: https://docs.cilium.io/en/stable/operations/performance/tuning/
+reviewedBy: []

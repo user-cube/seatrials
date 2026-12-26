@@ -1,0 +1,18 @@
+topic: policy-rules
+question: |-
+  What does this rule of a CiliumNetworkPolicy allow?
+
+  endpointSelector: {matchLabels: {app: db}}
+  ingress:
+  - fromEndpoints:
+    - matchLabels: {app: api}
+correct: Traffic from the api Pods to the db Pods
+wrong:
+  - Traffic from the db Pods to the api Pods
+  - Traffic in both directions, started by any of them
+  - Traffic from all the Pods, except the api Pods
+explanation:
+  en: endpointSelector says which Pods the policy protects, and ingress says who can connect to them. The answers go back without another rule.
+  pt: endpointSelector diz que Pods a política protege, e ingress diz quem se pode ligar a eles. As respostas voltam sem outra regra.
+source: https://docs.cilium.io/en/stable/security/policy/layer3/
+reviewedBy: []

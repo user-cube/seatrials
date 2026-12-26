@@ -1,0 +1,12 @@
+topic: layer-7-visibility
+question: Which policy shows the DNS names that a Pod asks for?
+correct: An egress rule to port 53, with a dns section
+wrong:
+  - An ingress rule to port 80, with an http section
+  - An egress rule to port 443, with a CIDR range
+  - An ingress rule from the entity world, for all ports
+explanation:
+  en: 'With matchPattern: "*", every name is allowed, and Hubble shows them. The rule sends the DNS traffic through the proxy of Cilium.'
+  pt: 'Com matchPattern: "*", todos os nomes são permitidos, e o Hubble mostra-os. A regra envia o tráfego DNS pelo proxy do Cilium.'
+source: https://docs.cilium.io/en/stable/observability/visibility/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: service-mesh-use-cases
+question: Where can you write Envoy configuration for a feature that Ingress and the Gateway API do not have?
+correct: In a CiliumEnvoyConfig
+wrong:
+  - In a CiliumEndpoint
+  - In a CiliumNode
+  - In a CiliumIdentity
+explanation:
+  en: It gives direct access to the features of Envoy. It is for advanced users, because Cilium checks little of what you write there.
+  pt: Dá acesso direto às funcionalidades do Envoy. É para utilizadores avançados, porque o Cilium verifica pouco do que lá escreves.
+source: https://docs.cilium.io/en/stable/network/servicemesh/l7-traffic-management/
+reviewedBy: []

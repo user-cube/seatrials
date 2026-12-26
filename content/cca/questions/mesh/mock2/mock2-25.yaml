@@ -1,0 +1,12 @@
+topic: ingress-and-gateway-api
+question: What does the shared mode of the Ingress controller of Cilium do?
+correct: All the Ingress objects use the same load balancer
+wrong:
+  - Each Ingress object has its own load balancer
+  - Two different clusters use the same Ingress object
+  - All the Pods share the same certificate
+explanation:
+  en: It saves addresses and money. With the mode dedicated, each Ingress has its own, which avoids conflicts between their paths.
+  pt: Poupa endereços e dinheiro. Com o modo dedicated, cada Ingress tem o seu, o que evita conflitos entre os seus caminhos.
+source: https://docs.cilium.io/en/stable/network/servicemesh/ingress/
+reviewedBy: []

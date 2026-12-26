@@ -1,0 +1,12 @@
+topic: identities
+question: Two Pods of the same Deployment run on different nodes. How are their identities?
+correct: Equal, because their labels are equal
+wrong:
+  - Different, because the nodes are different
+  - Different, because the addresses are different
+  - Equal, but only if their node is restarted
+explanation:
+  en: An identity is for the whole cluster. This is why one rule is enough, however many replicas there are.
+  pt: Uma identidade é para todo o cluster. É por isso que basta uma regra, por mais réplicas que haja.
+source: https://docs.cilium.io/en/stable/security/network/identity/
+reviewedBy: []

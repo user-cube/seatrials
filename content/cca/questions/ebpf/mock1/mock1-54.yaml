@@ -1,0 +1,12 @@
+topic: ebpf-in-cilium
+question: What does Cilium use eBPF maps for?
+correct: To keep data such as identities, Services and connections
+wrong:
+  - To draw the services in the page of the Hubble UI
+  - To copy the source code of the programs to each node
+  - To write the location of the nodes in the data center
+explanation:
+  en: Maps are tables in the kernel. The agent writes in them, and the eBPF programs read them for each packet.
+  pt: Os mapas são tabelas no kernel. O agente escreve neles, e os programas eBPF leem-nos em cada pacote.
+source: https://docs.cilium.io/en/stable/network/ebpf/maps/
+reviewedBy: []

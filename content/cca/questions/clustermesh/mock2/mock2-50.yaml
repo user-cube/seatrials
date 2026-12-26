@@ -1,0 +1,12 @@
+topic: global-services
+question: A global Service has no affinity set. To which Pods does the traffic go?
+correct: To the Pods of all the clusters
+wrong:
+  - Only to the Pods of the same cluster
+  - Only to the Pods of the other clusters
+  - To the cluster with the smallest ID
+explanation:
+  en: The default is none, which means no preference. local prefers the same cluster, and remote prefers the others.
+  pt: O valor por omissão é none, que significa sem preferência. local prefere o mesmo cluster, e remote prefere os outros.
+source: https://docs.cilium.io/en/stable/network/clustermesh/affinity/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: "A mesh takes network work out of the applications: routes, retries, encryption and metrics."
+  pt: "Uma mesh tira o trabalho de rede das aplicações: rotas, novas tentativas, encriptação e métricas."
+concepts:
+  - term:
+      en: North-south
+      pt: Norte-sul
+    text:
+      en: Traffic that enters or leaves the cluster.
+      pt: Tráfego que entra ou sai do cluster.
+  - term:
+      en: East-west
+      pt: Este-oeste
+    text:
+      en: Traffic between the services inside.
+      pt: Tráfego entre os serviços de dentro.
+  - term:
+      en: GAMMA
+      pt: GAMMA
+    text:
+      en: "The Gateway API for east-west: the parent of the route is a Service."
+      pt: "A Gateway API para este-oeste: o pai da rota é um Service."
+  - term:
+      en: CiliumEnvoyConfig
+      pt: CiliumEnvoyConfig
+    text:
+      en: Direct configuration of Envoy, for advanced cases.
+      pt: Configuração direta do Envoy, para casos avançados.
+exam:
+  - en: Weights, headers and retries need layer 7, so they need Envoy.
+    pt: Pesos, headers e novas tentativas precisam da camada 7, por isso precisam do Envoy.
+  - en: gRPC keeps one connection open. Only layer 7 can balance its requests.
+    pt: O gRPC mantém uma ligação aberta. Só a camada 7 pode distribuir os seus pedidos.

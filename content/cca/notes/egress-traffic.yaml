@@ -1,0 +1,23 @@
+summary:
+  en: Pods leave the cluster with the address of their node. An egress gateway gives them a fixed one.
+  pt: Os Pods saem do cluster com o endereço do seu nó. Um egress gateway dá-lhes um fixo.
+concepts:
+  - term:
+      en: Egress gateway
+      pt: Egress gateway
+    text:
+      en: The traffic of some Pods leaves through one chosen node.
+      pt: O tráfego de alguns Pods sai por um nó escolhido.
+  - term:
+      en: CiliumEgressGatewayPolicy
+      pt: CiliumEgressGatewayPolicy
+    text:
+      en: Which Pods, which destinations and which node.
+      pt: Que Pods, que destinos e que nó.
+exam:
+  - en: It needs bpf.masquerade=true and the kube-proxy replacement.
+    pt: Precisa de bpf.masquerade=true e da substituição do kube-proxy.
+  - en: Use it when an external firewall accepts only one address.
+    pt: Usa-o quando uma firewall externa só aceita um endereço.
+  - en: "It does not work with Cluster Mesh: the gateway must be in the same cluster."
+    pt: "Não funciona com o Cluster Mesh: o gateway tem de estar no mesmo cluster."

@@ -1,0 +1,12 @@
+topic: service-mesh-use-cases
+question: You want to send 10% of the requests to a new version of a service. Which layer does this need?
+correct: Layer 7, to choose for each request
+wrong:
+  - Layer 2, to choose for each network card
+  - Layer 3, to choose for each IP address
+  - Layer 1, to choose for each cable
+explanation:
+  en: A service mesh understands HTTP and gRPC, so it can divide requests, look at headers and try again. In Cilium, the Envoy proxy of the node does it.
+  pt: Uma service mesh percebe HTTP e gRPC, por isso pode dividir pedidos, olhar para headers e tentar outra vez. No Cilium, é o proxy Envoy do nó que o faz.
+source: https://docs.cilium.io/en/stable/network/servicemesh/
+reviewedBy: []

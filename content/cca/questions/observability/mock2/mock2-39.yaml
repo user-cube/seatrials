@@ -1,0 +1,12 @@
+topic: hubble-command-and-ui
+question: How do you turn on Hubble with its web page, with the Cilium CLI?
+correct: cilium hubble enable --ui
+wrong:
+  - hubble install --web
+  - cilium install hubble-ui
+  - kubectl enable hubble
+explanation:
+  en: It turns on Hubble, the Relay and the UI. Then cilium hubble ui opens the page in the browser.
+  pt: Liga o Hubble, o Relay e a UI. Depois, cilium hubble ui abre a página no browser.
+source: https://docs.cilium.io/en/stable/observability/hubble/hubble-ui/
+reviewedBy: []

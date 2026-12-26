@@ -1,0 +1,27 @@
+summary:
+  en: Hubble shows who talks to whom, and what was blocked. It uses what eBPF sees in the kernel.
+  pt: O Hubble mostra quem fala com quem, e o que foi bloqueado. Usa o que o eBPF vê no kernel.
+concepts:
+  - term:
+      en: Hubble server
+      pt: Servidor Hubble
+    text:
+      en: Inside each agent. Knows only the traffic of its node.
+      pt: Dentro de cada agente. Só conhece o tráfego do seu nó.
+  - term:
+      en: Hubble Relay
+      pt: Hubble Relay
+    text:
+      en: Joins the data of all the nodes.
+      pt: Junta os dados de todos os nós.
+  - term:
+      en: Metrics
+      pt: Métricas
+    text:
+      en: cilium_ is about Cilium itself, and hubble_ is about the traffic.
+      pt: cilium_ é sobre o próprio Cilium, e hubble_ é sobre o tráfego.
+exam:
+  - en: The CLI of the whole cluster and the UI need the Relay.
+    pt: A CLI de todo o cluster e a UI precisam do Relay.
+  - en: Hubble keeps only recent flows. For the history, use metrics in Prometheus.
+    pt: O Hubble guarda só flows recentes. Para o histórico, usa métricas no Prometheus.

@@ -1,0 +1,27 @@
+summary:
+  en: Cluster Mesh joins the Pod networks of several clusters. Each one keeps its control plane.
+  pt: O Cluster Mesh junta as redes de Pods de vários clusters. Cada um mantém o seu control plane.
+concepts:
+  - term:
+      en: Requirements
+      pt: Requisitos
+    text:
+      en: Unique name and ID, Pod ranges that do not overlap, nodes that reach each other.
+      pt: Nome e ID únicos, intervalos de Pods sem sobreposição, nós que se alcançam.
+  - term:
+      en: clustermesh-apiserver
+      pt: clustermesh-apiserver
+    text:
+      en: Shares the nodes, identities and Services with the other clusters.
+      pt: Partilha os nós, identidades e Services com os outros clusters.
+  - term:
+      en: Commands
+      pt: Comandos
+    text:
+      en: cilium clustermesh enable, connect and status.
+      pt: cilium clustermesh enable, connect e status.
+exam:
+  - en: Policies are not copied. Apply them in each cluster.
+    pt: As políticas não são copiadas. Aplica-as em cada cluster.
+  - en: The ID is from 1 to 255, and the datapath mode must be the same.
+    pt: O ID vai de 1 a 255, e o modo de datapath tem de ser o mesmo.

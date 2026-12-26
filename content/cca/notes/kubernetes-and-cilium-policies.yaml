@@ -1,0 +1,27 @@
+summary:
+  en: Cilium applies the standard NetworkPolicy and its own objects, at the same time.
+  pt: O Cilium aplica a NetworkPolicy padrão e os seus próprios objetos, ao mesmo tempo.
+concepts:
+  - term:
+      en: NetworkPolicy
+      pt: NetworkPolicy
+    text:
+      en: Standard. Layers 3 and 4, in a namespace, only rules that allow.
+      pt: Padrão. Camadas 3 e 4, num namespace, só regras que permitem.
+  - term:
+      en: CiliumNetworkPolicy
+      pt: CiliumNetworkPolicy
+    text:
+      en: In a namespace. Adds layer 7, DNS names, entities and deny.
+      pt: Num namespace. Acrescenta a camada 7, nomes DNS, entidades e deny.
+  - term:
+      en: CiliumClusterwideNetworkPolicy
+      pt: CiliumClusterwideNetworkPolicy
+    text:
+      en: For the whole cluster. Can also protect nodes, with nodeSelector.
+      pt: Para todo o cluster. Pode também proteger nós, com nodeSelector.
+exam:
+  - en: The rules that allow are added. A deny wins over all of them.
+    pt: As regras que permitem somam-se. Um deny ganha a todas.
+  - en: May you change the CNI plugin? Use NetworkPolicy when it is enough.
+    pt: Podes vir a mudar de plugin CNI? Usa NetworkPolicy quando chegar.

@@ -1,0 +1,12 @@
+topic: install-and-check
+question: What does "cilium install" do without any option?
+correct: It looks at the cluster, and chooses a good configuration
+wrong:
+  - It creates a new cluster, and then installs Cilium there
+  - It asks for each option, and writes the answers in a values file
+  - It downloads the manifests, and does not apply them
+explanation:
+  en: It detects, for example, if the cluster is on kind or on a cloud. Use --set for other values, the same ones that Helm has.
+  pt: Deteta, por exemplo, se o cluster está no kind ou numa cloud. Usa --set para outros valores, os mesmos que o Helm tem.
+source: https://docs.cilium.io/en/stable/gettingstarted/k8s-install-default/
+reviewedBy: []

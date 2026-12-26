@@ -1,0 +1,12 @@
+topic: install-and-check
+question: The connectivity test fails only in the tests to the outside world. What is the likely cause?
+correct: The cluster has no access to the internet
+wrong:
+  - The agents do not run on any of the nodes
+  - The Pods have the wrong security identity
+  - The cluster has more than a single node
+explanation:
+  en: Some of the tests connect to public addresses. If everything inside the cluster passes, look at the firewall and at the masquerading.
+  pt: Alguns dos testes ligam-se a endereços públicos. Se tudo dentro do cluster passar, vê a firewall e o masquerading.
+source: https://docs.cilium.io/en/stable/gettingstarted/k8s-install-default/
+reviewedBy: []

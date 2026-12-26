@@ -1,0 +1,12 @@
+topic: configuration
+question: You changed the ConfigMap cilium-config, but the agents behave as before. What is missing?
+correct: A restart of the DaemonSet cilium
+wrong:
+  - A restart of the API server
+  - A new label on each node
+  - A new version of the CRDs
+explanation:
+  en: Run kubectl -n kube-system rollout restart daemonset/cilium. For options of the operator, restart its Deployment too.
+  pt: Corre kubectl -n kube-system rollout restart daemonset/cilium. Para opções do operator, reinicia também o seu Deployment.
+source: https://docs.cilium.io/en/stable/operations/troubleshooting/
+reviewedBy: []

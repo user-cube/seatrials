@@ -1,0 +1,12 @@
+topic: encryption
+question: What do you have to prepare for IPsec that WireGuard does not need?
+correct: A Secret with the key
+wrong:
+  - A certificate for each Pod
+  - A second network card
+  - A newer version of etcd
+explanation:
+  en: The Secret is called cilium-ipsec-keys, in the namespace of Cilium. You also have to rotate this key.
+  pt: O Secret chama-se cilium-ipsec-keys, no namespace do Cilium. Também tens de rodar esta chave.
+source: https://docs.cilium.io/en/stable/security/network/encryption-ipsec/
+reviewedBy: []

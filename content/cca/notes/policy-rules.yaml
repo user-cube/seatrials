@@ -1,0 +1,35 @@
+summary:
+  en: endpointSelector says who the policy protects. ingress and egress say who can talk to them, and how.
+  pt: endpointSelector diz quem a política protege. ingress e egress dizem quem pode falar com eles, e como.
+concepts:
+  - term:
+      en: Layer 3
+      pt: Camada 3
+    text:
+      en: fromEndpoints, toEntities, toServices, toCIDR and toFQDNs.
+      pt: fromEndpoints, toEntities, toServices, toCIDR e toFQDNs.
+  - term:
+      en: Layer 4
+      pt: Camada 4
+    text:
+      en: toPorts, with a port and a protocol.
+      pt: toPorts, com uma porta e um protocolo.
+  - term:
+      en: Layer 7
+      pt: Camada 7
+    text:
+      en: "Inside toPorts: rules for HTTP (method, path) or DNS."
+      pt: "Dentro de toPorts: regras para HTTP (método, caminho) ou DNS."
+  - term:
+      en: Deny
+      pt: Deny
+    text:
+      en: ingressDeny and egressDeny. They always win.
+      pt: ingressDeny e egressDeny. Ganham sempre.
+exam:
+  - en: Layer 7 answers 403. Layers 3 and 4 drop the packet, so the client waits.
+    pt: A camada 7 responde 403. As camadas 3 e 4 descartam o pacote, por isso o cliente espera.
+  - en: toFQDNs works only in egress, and needs a DNS rule.
+    pt: toFQDNs só funciona em egress, e precisa de uma regra de DNS.
+  - en: "Entities: cluster is inside, world is outside, all is both."
+    pt: "Entidades: cluster é dentro, world é fora, all é tudo."

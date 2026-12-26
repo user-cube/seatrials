@@ -1,0 +1,16 @@
+topic: datapath-models
+question: What must the network be able to do for the native routing mode?
+correct: Route the addresses of the Pods
+wrong:
+  - Open the UDP port 8472 between the nodes
+  - Give a public address to each Service
+  - Encrypt the packets between the nodes
+explanation:
+  en: "In this mode there is no tunnel: the packets leave with the Pod addresses. The network, or the routes of each node, must know where each range is."
+  pt: "Neste modo não há túnel: os pacotes saem com os endereços dos Pods. A rede, ou as rotas de cada nó, tem de saber onde está cada intervalo."
+whyNot:
+  Open the UDP port 8472 between the nodes:
+    en: This is for the tunnels with VXLAN.
+    pt: Isto é para os túneis com VXLAN.
+source: https://docs.cilium.io/en/stable/network/concepts/routing/
+reviewedBy: []

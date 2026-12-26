@@ -1,0 +1,16 @@
+topic: encryption
+question: With WireGuard in Cilium, who creates the keys?
+correct: Each node, by itself
+wrong:
+  - You, in a Secret called cilium-ipsec-keys
+  - The operator, one for each Pod
+  - The API server, at the installation
+explanation:
+  en: Each agent creates its own pair, and shares the public key in its CiliumNode object. There are no keys to prepare or to change by hand.
+  pt: Cada agente cria o seu par, e partilha a chave pública no seu objeto CiliumNode. Não há chaves para preparar nem para mudar à mão.
+whyNot:
+  You, in a Secret called cilium-ipsec-keys:
+    en: This is how it works with IPsec.
+    pt: É assim que funciona com IPsec.
+source: https://docs.cilium.io/en/stable/security/network/encryption-wireguard/
+reviewedBy: []

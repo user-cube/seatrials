@@ -1,0 +1,12 @@
+topic: hubble-command-and-ui
+question: Which verdict does Hubble show for traffic that a policy allows?
+correct: FORWARDED
+wrong:
+  - DROPPED
+  - ACCEPTED
+  - SUCCEEDED
+explanation:
+  en: DROPPED means that Cilium stopped the packet, and AUDIT that it would do it if the audit mode was off.
+  pt: DROPPED significa que o Cilium parou o pacote, e AUDIT que o faria se o modo de auditoria estivesse desligado.
+source: https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/
+reviewedBy: []

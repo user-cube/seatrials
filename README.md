@@ -8,7 +8,7 @@ Free, open source practice for the six Kubernetes certifications of the CNCF, th
 
 **[Open the site: seatrials.ruicoelho.dev](https://seatrials.ruicoelho.dev)**
 
-<a href="https://seatrials.ruicoelho.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png"><img src="docs/images/home-light.png" alt="The first page of the site, with a card for each exam: KCNA, KCSA, CKA, CKAD, CKS, CKNE, ICA and PCA"></picture></a>
+<a href="https://seatrials.ruicoelho.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png"><img src="docs/images/home-light.png" alt="The first page of the site, with a card for each exam: KCNA, KCSA, CKA, CKAD, CKS, CKNE, ICA, PCA and CCA"></picture></a>
 
 ## Exams
 
@@ -22,6 +22,7 @@ Free, open source practice for the six Kubernetes certifications of the CNCF, th
 | <a href="https://seatrials.ruicoelho.dev/ckne"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-ckne-dark.png"><img src="docs/images/exam-ckne-light.png" width="400" alt="The CKNE page, with a cargo ship that fills up as you practise"></picture></a> | **[CKNE](https://seatrials.ruicoelho.dev/ckne)**<br>Certified Kubernetes Network Engineer<br><br>**Alpha** | 22 hands-on tasks<br>Mock exams on your computer<br>Notes and quick reference |
 | <a href="https://seatrials.ruicoelho.dev/ica"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-ica-dark.png"><img src="docs/images/exam-ica-light.png" width="400" alt="The ICA page, with a cargo ship that fills up as you practise"></picture></a> | **[ICA](https://seatrials.ruicoelho.dev/ica)**<br>Istio Certified Associate<br><br>**Alpha** | 20 hands-on tasks<br>Mock exams on your computer<br>Notes and quick reference |
 | <a href="https://seatrials.ruicoelho.dev/pca"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-pca-dark.png"><img src="docs/images/exam-pca-light.png" width="400" alt="The PCA page, with a cargo ship that fills up as you practise"></picture></a> | **[PCA](https://seatrials.ruicoelho.dev/pca)**<br>Prometheus Certified Associate<br><br>**Alpha** | 172 questions<br>2 mock exams<br>Notes and quick reference |
+| <a href="https://seatrials.ruicoelho.dev/cca"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-cca-dark.png"><img src="docs/images/exam-cca-light.png" width="400" alt="The CCA page, with a cargo ship that fills up as you practise"></picture></a> | **[CCA](https://seatrials.ruicoelho.dev/cca)**<br>Cilium Certified Associate<br><br>**Alpha** | 167 questions<br>2 mock exams<br>Notes and quick reference |
 
 Each exam follows the domains and weights of its official curriculum, with links to the official pages of each topic and the rules of the exam.
 

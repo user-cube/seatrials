@@ -1,0 +1,12 @@
+topic: layer-7-visibility
+question: You add a policy to see the DNS requests of a Pod. What must you be careful with?
+correct: The policy also blocks what it does not allow
+wrong:
+  - The policy works only until the Pod restarts
+  - The policy hides the traffic of the other Pods
+  - The policy sends the requests to the internet
+explanation:
+  en: A layer 7 policy gives visibility and also restricts. Allow the other traffic that the Pod needs, or the application stops working.
+  pt: Uma política de camada 7 dá visibilidade e também restringe. Permite o resto do tráfego de que o Pod precisa, ou a aplicação deixa de funcionar.
+source: https://docs.cilium.io/en/stable/observability/visibility/
+reviewedBy: []

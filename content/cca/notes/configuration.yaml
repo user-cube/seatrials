@@ -1,0 +1,27 @@
+summary:
+  en: The options are in the ConfigMap cilium-config. The agents read it only when they start.
+  pt: As opções estão no ConfigMap cilium-config. Os agentes só o leem quando arrancam.
+concepts:
+  - term:
+      en: cilium config view
+      pt: cilium config view
+    text:
+      en: Shows the options. cilium config set changes one and restarts the agents.
+      pt: Mostra as opções. cilium config set muda uma e reinicia os agentes.
+  - term:
+      en: Helm
+      pt: Helm
+    text:
+      en: helm upgrade with --reuse-values, and --set for the new option.
+      pt: helm upgrade com --reuse-values, e --set para a opção nova.
+  - term:
+      en: Requirements
+      pt: Requisitos
+    text:
+      en: Linux 5.10 or later for Cilium 1.20, on each node.
+      pt: Linux 5.10 ou posterior para o Cilium 1.20, em cada nó.
+exam:
+  - en: Installed with Helm? Change it with Helm, or the next upgrade removes your change.
+    pt: Instalado com Helm? Muda com Helm, ou o próximo upgrade remove a tua mudança.
+  - en: Upgrade one minor version at a time.
+    pt: Atualiza uma versão minor de cada vez.

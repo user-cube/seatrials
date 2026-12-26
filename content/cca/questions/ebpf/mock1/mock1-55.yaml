@@ -1,0 +1,12 @@
+topic: ebpf-and-iptables
+question: Why is a Service with thousands of Pods faster with eBPF than with iptables rules?
+correct: eBPF looks for the Pod in a table, and not rule by rule
+wrong:
+  - eBPF sends each packet to all of the Pods at once
+  - eBPF keeps the answers and does not call the Pods
+  - eBPF uses a separate network card for each Service
+explanation:
+  en: iptables reads a list of rules in order, and the list grows with the number of Services. In a hash table, the time is almost always the same.
+  pt: O iptables lê uma lista de regras por ordem, e a lista cresce com o número de Services. Numa hash table, o tempo é quase sempre o mesmo.
+source: https://docs.cilium.io/en/stable/overview/intro/
+reviewedBy: []

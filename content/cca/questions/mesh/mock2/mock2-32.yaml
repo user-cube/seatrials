@@ -1,0 +1,12 @@
+topic: sidecar-and-sidecarless
+question: In a mesh with sidecars, what happens to a request between two Pods?
+correct: It goes through two proxies, one in each Pod
+wrong:
+  - It goes through one proxy, in the control plane
+  - It goes through no proxy, only through the kernel
+  - It goes through one proxy for each container image
+explanation:
+  en: Each proxy adds some time and memory. With one proxy per node, and eBPF for the lower layers, there are fewer steps.
+  pt: Cada proxy acrescenta algum tempo e memória. Com um proxy por nó, e eBPF para as camadas mais baixas, há menos passos.
+source: https://docs.cilium.io/en/stable/network/servicemesh/
+reviewedBy: []

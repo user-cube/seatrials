@@ -1,0 +1,12 @@
+topic: external-networks
+question: Your office network has no BGP. How can Cilium make a LoadBalancer address reachable in it?
+correct: With L2 announcements, which answer to ARP
+wrong:
+  - With a tunnel to each computer of the office
+  - With an identity for each computer of the office
+  - With a global Service, shared by the office
+explanation:
+  en: One node at a time answers for the address, and does the load balancing. If it fails, another node takes its place.
+  pt: Um nó de cada vez responde pelo endereço, e faz o load balancing. Se falhar, outro nó toma o seu lugar.
+source: https://docs.cilium.io/en/stable/network/l2-announcements/
+reviewedBy: []

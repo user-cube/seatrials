@@ -1,0 +1,12 @@
+topic: ingress-and-gateway-api
+question: What does Cilium need before its Ingress or Gateway API support works?
+correct: The replacement of kube-proxy and the layer 7 proxy
+wrong:
+  - A sidecar in each Pod and a certificate authority
+  - An external database and a second control plane
+  - A public domain name and an account in a cloud provider
+explanation:
+  en: The settings are kubeProxyReplacement=true and l7Proxy=true. For the Gateway API, the CRDs must also be installed.
+  pt: As definições são kubeProxyReplacement=true e l7Proxy=true. Para a Gateway API, os CRDs também têm de estar instalados.
+source: https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/
+reviewedBy: []

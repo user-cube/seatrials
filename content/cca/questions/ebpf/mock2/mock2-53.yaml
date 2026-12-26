@@ -1,0 +1,12 @@
+topic: ebpf-in-cilium
+question: How does Cilium see all the traffic of a Pod?
+correct: With eBPF programs on the network interface of the Pod
+wrong:
+  - With a library inside the image of each application
+  - With a copy of each packet, which is sent to the API server
+  - With a second address, used only for the monitoring
+explanation:
+  en: Each Pod has a virtual pair of interfaces, and one end is on the node. The programs there check each packet that enters or leaves.
+  pt: Cada Pod tem um par de interfaces virtuais, e uma das pontas está no nó. Os programas aí verificam cada pacote que entra ou sai.
+source: https://docs.cilium.io/en/stable/network/ebpf/intro/
+reviewedBy: []

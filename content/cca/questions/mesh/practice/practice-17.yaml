@@ -1,0 +1,12 @@
+topic: ingress-and-gateway-api
+question: Who usually creates the GatewayClass, the Gateway and the HTTPRoute?
+correct: The provider, the cluster team and the application team
+wrong:
+  - The application team, the provider and the cluster team
+  - The user of the site, the application and the provider
+  - The scheduler, the kubelet and the controller manager
+explanation:
+  en: The Gateway API was designed around these roles. Each one can have permissions only for its own object.
+  pt: A Gateway API foi desenhada à volta destes papéis. Cada um pode ter permissões só para o seu objeto.
+source: https://gateway-api.sigs.k8s.io/docs/concepts/roles-and-personas/
+reviewedBy: []

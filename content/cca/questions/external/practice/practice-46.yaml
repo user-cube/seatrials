@@ -1,0 +1,12 @@
+topic: external-networks
+question: What is an advantage of BGP over L2 announcements for the addresses of the Services?
+correct: The routers can divide the traffic between several nodes
+wrong:
+  - The routers can read the HTTP path of each of the requests
+  - The clients can be only in the same network as the nodes
+  - The clients can connect without any route in the network
+explanation:
+  en: With L2, one node receives all the traffic of a Service, and it works only in the local network. BGP needs routers that support it.
+  pt: Com L2, um nó recebe todo o tráfego de um Service, e só funciona na rede local. O BGP precisa de routers que o suportem.
+source: https://docs.cilium.io/en/stable/network/l2-announcements/
+reviewedBy: []

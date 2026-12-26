@@ -1,0 +1,12 @@
+topic: datapath-models
+question: If you do not configure it, how does Cilium send packets between nodes?
+correct: With tunnels, in VXLAN packets
+wrong:
+  - With routes, learned from BGP
+  - With a proxy, over HTTP/2
+  - With NAT, through the operator
+explanation:
+  en: This is the encapsulation mode. It has the fewest requirements, because the network only needs to connect the nodes to each other over UDP.
+  pt: Este é o modo de encapsulamento. É o que tem menos requisitos, porque a rede só precisa de ligar os nós entre si por UDP.
+source: https://docs.cilium.io/en/stable/network/concepts/routing/
+reviewedBy: []

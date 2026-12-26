@@ -1,0 +1,12 @@
+topic: connecting-clusters
+question: What must be unique for each cluster in a Cluster Mesh?
+correct: The name and the ID of the cluster
+wrong:
+  - The version of Kubernetes
+  - The port of the API server
+  - The names of the namespaces
+explanation:
+  en: They are set with cluster.name and cluster.id, best at the installation. The ID is part of each identity, so two equal ones would mix the clusters.
+  pt: Definem-se com cluster.name e cluster.id, de preferência na instalação. O ID faz parte de cada identidade, por isso dois iguais misturariam os clusters.
+source: https://docs.cilium.io/en/stable/network/clustermesh/setup/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: encryption
+question: What must an application change to use the transparent encryption of Cilium?
+correct: Nothing
+wrong:
+  - Its code, to use TLS
+  - Its image, to add a certificate
+  - Its Service, to use another port
+explanation:
+  en: The encryption is in the network between the nodes, with WireGuard or IPsec. The application sends its traffic as before.
+  pt: A encriptação está na rede entre os nós, com WireGuard ou IPsec. A aplicação envia o seu tráfego como antes.
+source: https://docs.cilium.io/en/stable/security/network/encryption/
+reviewedBy: []
