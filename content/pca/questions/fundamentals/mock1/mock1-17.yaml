@@ -1,0 +1,12 @@
+topic: configuration-and-scraping
+question: How can you make Prometheus read a new configuration without a restart?
+correct: Send the signal SIGHUP to its process
+wrong:
+  - Delete the directory with the data
+  - Change the configuration in the web page
+  - Wait for the next scrape interval
+explanation:
+  en: It can also be a POST to /-/reload, when the server runs with --web.enable-lifecycle. If the new file has an error, the old configuration stays.
+  pt: Pode ser também um POST para /-/reload, quando o servidor corre com --web.enable-lifecycle. Se o ficheiro novo tiver um erro, a configuração antiga mantém-se.
+source: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+reviewedBy: []

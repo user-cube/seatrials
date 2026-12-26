@@ -1,0 +1,12 @@
+topic: alerting-basics
+question: Why is it a problem to have many alerts that need no action?
+correct: People stop paying attention to all of them
+wrong:
+  - The Alertmanager accepts only some alerts at the same time
+  - Prometheus stops the scrapes to evaluate the rules
+  - The firing alerts delete older data from the disk
+explanation:
+  en: Each notification should ask somebody to do something. When most of them do not matter, the important one is easy to miss.
+  pt: Cada notificação deve pedir a alguém que faça alguma coisa. Quando a maior parte não importa, é fácil falhar a importante.
+source: https://sre.google/sre-book/monitoring-distributed-systems/
+reviewedBy: []

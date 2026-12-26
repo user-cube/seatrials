@@ -1,0 +1,16 @@
+topic: binary-operators
+question: What does the query node_load1 > 4 return?
+correct: Only the series with a value above 4
+wrong:
+  - 1 for the series above 4, and 0 for the others
+  - All the series, with 4 as the smallest value
+  - true if every series is above 4
+explanation:
+  en: "A comparison is a filter: the series that do not match disappear. This is why alerts are written like this."
+  pt: "Uma comparação é um filtro: as séries que não correspondem desaparecem. É por isso que os alertas se escrevem assim."
+whyNot:
+  1 for the series above 4, and 0 for the others:
+    en: "For this, add bool: node_load1 > bool 4."
+    pt: "Para isto, acrescenta bool: node_load1 > bool 4."
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

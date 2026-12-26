@@ -1,0 +1,12 @@
+topic: dashboarding
+question: What does the Prometheus documentation recommend for a useful console?
+correct: Few graphs, about the questions that people really ask
+wrong:
+  - One graph for each metric that the application has
+  - All the services of the company together on the same page
+  - Only tables, because graphs hide the exact numbers
+explanation:
+  en: With too many graphs, nobody finds the important one during a problem. Show first what the users feel, and put the details on other pages.
+  pt: Com demasiados gráficos, ninguém encontra o importante durante um problema. Mostra primeiro o que os utilizadores sentem, e põe os detalhes noutras páginas.
+source: https://prometheus.io/docs/practices/consoles/
+reviewedBy: []

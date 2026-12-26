@@ -1,0 +1,12 @@
+topic: exporters
+question: With the Blackbox exporter, why does the configuration need relabeling?
+correct: Prometheus calls the exporter, and gives it the target as a parameter
+wrong:
+  - The exporter accepts only targets without a port in their address
+  - The exporter changes the names of all the metrics at each scrape
+  - Prometheus cannot store the metrics of a website that is outside the cluster
+explanation:
+  en: The address of the website goes to the parameter target, and __address__ changes to the address of the exporter. The label instance keeps the website.
+  pt: O endereço do site vai para o parâmetro target, e __address__ muda para o endereço do exporter. A label instance mantém o site.
+source: https://prometheus.io/docs/guides/multi-target-exporter/
+reviewedBy: []

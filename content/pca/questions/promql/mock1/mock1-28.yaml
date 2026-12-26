@@ -1,0 +1,12 @@
+topic: rates-and-derivatives
+question: Which function shows how a gauge changes per second?
+correct: deriv()
+wrong:
+  - rate()
+  - irate()
+  - increase()
+explanation:
+  en: The other three are for counters. When a gauge goes down, they think that the counter started again, and the result is wrong.
+  pt: As outras três são para counters. Quando um gauge desce, pensam que o counter recomeçou, e o resultado sai errado.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

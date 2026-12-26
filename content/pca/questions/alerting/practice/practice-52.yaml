@@ -1,0 +1,12 @@
+topic: alerting-basics
+question: Why do alerts have a label such as severity?
+correct: To send urgent and less urgent alerts to different places
+wrong:
+  - To make Prometheus evaluate the urgent rules more often
+  - To hide the less urgent alerts from the page of Prometheus
+  - To set how long Prometheus keeps the data of each alert
+explanation:
+  en: "It is only a convention: Prometheus gives it no meaning. The routes of the Alertmanager can send critical to a phone and warning to a chat."
+  pt: "É só uma convenção: o Prometheus não lhe dá significado. As rotas do Alertmanager podem enviar critical para um telemóvel e warning para um chat."
+source: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+reviewedBy: []

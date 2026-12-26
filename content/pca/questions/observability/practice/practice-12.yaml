@@ -1,0 +1,12 @@
+topic: service-levels
+question: The error budget of the month is all used. What does a team usually do?
+correct: Puts reliability before new features
+wrong:
+  - Changes the SLO to a lower number
+  - Turns off the alerts of the service
+  - Deletes the metrics with the errors
+explanation:
+  en: "The budget is an agreement: while there is some, new features go out. When there is none, the work goes to what makes the service fail."
+  pt: "O budget é um acordo: enquanto houver, saem funcionalidades novas. Quando não há, o trabalho vai para o que faz o serviço falhar."
+source: https://sre.google/workbook/alerting-on-slos/
+reviewedBy: []

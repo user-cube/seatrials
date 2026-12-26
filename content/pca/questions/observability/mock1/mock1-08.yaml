@@ -1,0 +1,12 @@
+topic: push-and-pull
+question: When does it make sense to use the Pushgateway?
+correct: For a batch job that ends before Prometheus can scrape it
+wrong:
+  - For any service that receives a large number of requests
+  - For services that need their metrics with less delay
+  - For machines that run the Node Exporter behind a proxy
+explanation:
+  en: A short job does not live long enough to be scraped. It pushes its last metrics to the gateway, and Prometheus reads them there.
+  pt: Um job curto não vive o suficiente para ser lido. Envia as suas últimas métricas para o gateway, e o Prometheus lê-as aí.
+source: https://prometheus.io/docs/practices/pushing/
+reviewedBy: []

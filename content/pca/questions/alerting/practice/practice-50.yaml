@@ -1,0 +1,12 @@
+topic: alertmanager
+question: Which tool creates a silence from the command line?
+correct: amtool
+wrong:
+  - promtool
+  - kubectl
+  - curl only
+explanation:
+  en: amtool silence add creates it, with the matchers and the duration. The same tool checks the configuration and tests the routes.
+  pt: amtool silence add cria-o, com os matchers e a duração. A mesma ferramenta verifica a configuração e testa as rotas.
+source: https://prometheus.io/docs/alerting/latest/alertmanager/
+reviewedBy: []

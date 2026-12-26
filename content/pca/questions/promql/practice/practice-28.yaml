@@ -1,0 +1,12 @@
+topic: aggregating-over-time
+question: What does quantile_over_time(0.9, temperature[1d]) return?
+correct: For each series, the value that 90% of its samples do not exceed
+wrong:
+  - For all the series together, 90% of the highest temperature
+  - For each series, the average of 90% of the samples of the day
+  - For each series, the value that it had after 90% of the day
+explanation:
+  en: It works with the samples of one gauge in time. It is not for the buckets of a histogram, which need histogram_quantile.
+  pt: Trabalha com as amostras de um gauge no tempo. Não serve para os buckets de um histograma, que precisam de histogram_quantile.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

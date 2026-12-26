@@ -1,0 +1,27 @@
+summary:
+  en: Grafana asks Prometheus with PromQL and draws the answer. The data stays in Prometheus.
+  pt: O Grafana pergunta ao Prometheus com PromQL e desenha a resposta. Os dados ficam no Prometheus.
+concepts:
+  - term:
+      en: Data source
+      pt: Data source
+    text:
+      en: The address of the Prometheus server, in Grafana.
+      pt: O endereço do servidor Prometheus, no Grafana.
+  - term:
+      en: Variables
+      pt: Variáveis
+    text:
+      en: A list at the top, to use one dashboard for many services.
+      pt: Uma lista no topo, para usar um dashboard em muitos serviços.
+  - term:
+      en: Expression browser
+      pt: Expression browser
+    text:
+      en: The page of Prometheus, for quick queries.
+      pt: A página do Prometheus, para consultas rápidas.
+exam:
+  - en: Few graphs, with what the users feel first.
+    pt: Poucos gráficos, primeiro com o que os utilizadores sentem.
+  - en: A slow dashboard? Calculate the heavy query before, with a recording rule.
+    pt: Um dashboard lento? Calcula antes a consulta pesada, com uma recording rule.

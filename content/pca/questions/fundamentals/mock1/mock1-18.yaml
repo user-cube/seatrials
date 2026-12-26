@@ -1,0 +1,12 @@
+topic: prometheus-limitations
+question: For which use is Prometheus not a good choice?
+correct: To charge each customer for the exact number of requests
+wrong:
+  - To see if a service answers more slowly than yesterday
+  - To alert when the disk of a machine is almost full
+  - To compare the errors of two versions of an application
+explanation:
+  en: Prometheus values reliability over exact numbers. It can miss a scrape, and functions such as rate give an estimate, so it does not fit billing.
+  pt: O Prometheus dá mais valor à fiabilidade do que aos números exatos. Pode falhar um scrape, e funções como rate dão uma estimativa, por isso não serve para faturação.
+source: https://prometheus.io/docs/introduction/overview/
+reviewedBy: []

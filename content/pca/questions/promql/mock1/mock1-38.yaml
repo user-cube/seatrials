@@ -1,0 +1,16 @@
+topic: histograms
+question: How do you get the average duration of the requests from a histogram called duration_seconds?
+correct: rate(duration_seconds_sum[5m]) / rate(duration_seconds_count[5m])
+wrong:
+  - avg(duration_seconds_bucket)
+  - rate(duration_seconds_count[5m]) / rate(duration_seconds_sum[5m])
+  - histogram_quantile(0.5, duration_seconds_sum)
+explanation:
+  en: _sum has the total of the seconds, and _count has the number of requests. Seconds divided by requests is the average.
+  pt: _sum tem o total dos segundos, e _count tem o número de pedidos. Segundos a dividir por pedidos é a média.
+whyNot:
+  histogram_quantile(0.5, duration_seconds_sum):
+    en: The value 0.5 asks for the median, which is not the average, and the function needs the buckets.
+    pt: O valor 0.5 pede a mediana, que não é a média, e a função precisa dos buckets.
+source: https://prometheus.io/docs/practices/histograms/
+reviewedBy: []

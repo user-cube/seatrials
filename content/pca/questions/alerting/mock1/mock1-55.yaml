@@ -1,0 +1,16 @@
+topic: alertmanager
+question: A network fails, and 200 services send the same alert. What makes the Alertmanager send only one notification?
+correct: Grouping
+wrong:
+  - Inhibition
+  - Silencing
+  - Relabeling
+explanation:
+  en: Alerts with the same values in the labels of group_by go in the same notification, which lists them all.
+  pt: Os alertas com os mesmos valores nas labels de group_by vão na mesma notificação, que os lista todos.
+whyNot:
+  Inhibition:
+    en: It hides some alerts while another one is firing, such as the ones of a cluster that cannot be reached.
+    pt: Esconde alguns alertas enquanto outro está ativo, como os de um cluster a que não se consegue chegar.
+source: https://prometheus.io/docs/alerting/latest/alertmanager/
+reviewedBy: []

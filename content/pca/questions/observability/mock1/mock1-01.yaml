@@ -1,0 +1,12 @@
+topic: metrics
+question: Which question does a metric answer best?
+correct: How many requests per second failed in the last hour?
+wrong:
+  - Which line of code failed for this one user?
+  - Which services did this one request go through?
+  - What was the full text of the last error message of the service?
+explanation:
+  en: A metric is a number measured over time, so it shows how much and how often. The details of one event are in logs, and the way of one request is in traces.
+  pt: Uma métrica é um número medido ao longo do tempo, por isso mostra quanto e com que frequência. Os detalhes de um evento estão nos logs, e o caminho de um pedido está nos traces.
+source: https://opentelemetry.io/docs/concepts/signals/metrics/
+reviewedBy: []

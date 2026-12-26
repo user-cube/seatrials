@@ -1,0 +1,12 @@
+topic: aggregating-over-dimensions
+question: Which labels does the result of sum(requests_total) have?
+correct: None
+wrong:
+  - Only job
+  - job and instance
+  - All the labels
+explanation:
+  en: Without by or without, the aggregation joins everything in one series with no labels.
+  pt: Sem by nem without, a agregação junta tudo numa série sem labels.
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

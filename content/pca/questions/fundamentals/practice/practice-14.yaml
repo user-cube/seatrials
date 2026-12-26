@@ -1,0 +1,12 @@
+topic: system-architecture
+question: On which port does the Prometheus server listen by default?
+correct: "9090"
+wrong:
+  - "9093"
+  - "9100"
+  - "3000"
+explanation:
+  en: The web page and the API are both there. 9093 is the Alertmanager, 9100 is the Node Exporter, and 3000 is Grafana.
+  pt: A página web e a API estão ambas aí. 9093 é o Alertmanager, 9100 é o Node Exporter, e 3000 é o Grafana.
+source: https://prometheus.io/docs/prometheus/latest/getting_started/
+reviewedBy: []

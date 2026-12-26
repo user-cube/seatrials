@@ -1,0 +1,16 @@
+topic: metrics
+question: Which four signals does the Google SRE book recommend for a system that serves users?
+correct: Latency, traffic, errors and saturation
+wrong:
+  - Metrics, logs, traces and profiles
+  - Processor, memory, disk and network
+  - Rate, errors, duration and availability
+explanation:
+  en: "These are the four golden signals: how long requests take, how many there are, how many fail, and how full the service is."
+  pt: "São os quatro sinais dourados: quanto demoram os pedidos, quantos há, quantos falham, e quão cheio está o serviço."
+whyNot:
+  Metrics, logs, traces and profiles:
+    en: These are types of telemetry data, not things to measure in a service.
+    pt: São tipos de dados de telemetria, não coisas a medir num serviço.
+source: https://sre.google/sre-book/monitoring-distributed-systems/
+reviewedBy: []

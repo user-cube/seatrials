@@ -1,0 +1,12 @@
+topic: exporters
+question: When should an exporter get the values from the other system?
+correct: When Prometheus scrapes it
+wrong:
+  - Once per day, during the night
+  - Only when it starts, for speed
+  - When a user opens a dashboard
+explanation:
+  en: Each scrape shows the values of that moment, and the interval is set in only one place. An exporter keeps a cache only if the values are very expensive to get.
+  pt: Cada scrape mostra os valores desse momento, e o intervalo está definido num só sítio. Um exporter só guarda uma cache se for muito caro obter os valores.
+source: https://prometheus.io/docs/instrumenting/writing_exporters/
+reviewedBy: []

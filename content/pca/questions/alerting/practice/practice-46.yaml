@@ -1,0 +1,12 @@
+topic: dashboarding
+question: In which form can you keep a Grafana dashboard in Git?
+correct: As a JSON file
+wrong:
+  - As a PromQL file
+  - As a TSDB block
+  - As a PNG picture
+explanation:
+  en: Grafana can export it and load it again from a file, which is called provisioning. This way, changes are reviewed like code.
+  pt: O Grafana pode exportá-lo e voltar a carregá-lo de um ficheiro, o que se chama provisioning. Assim, as mudanças são revistas como código.
+source: https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/
+reviewedBy: []

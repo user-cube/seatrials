@@ -1,0 +1,102 @@
+sources:
+  - - Query functions
+    - https://prometheus.io/docs/prometheus/latest/querying/functions/
+  - - Query examples
+    - https://prometheus.io/docs/prometheus/latest/querying/examples/
+  - - promtool
+    - https://prometheus.io/docs/prometheus/latest/command-line/promtool/
+  - - Alertmanager
+    - https://prometheus.io/docs/alerting/latest/alertmanager/
+items:
+  - title:
+      en: Select and compare
+      pt: Selecionar e comparar
+    items:
+      - run: up{job="web"} == 0
+        text:
+          en: Targets of a job that are down
+          pt: Targets de um job que estão em baixo
+      - run: http_requests_total{status=~"5.."}
+        text:
+          en: Labels that match an expression
+          pt: Labels que correspondem a uma expressão
+      - run: node_load1 offset 1d
+        text:
+          en: The value of one day ago
+          pt: O valor de há um dia
+      - run: absent(up{job="web"})
+        text:
+          en: 1 when the job has no targets
+          pt: 1 quando o job não tem targets
+  - title:
+      en: Rates and totals
+      pt: Taxas e totais
+    items:
+      - run: sum by (job) (rate(http_requests_total[5m]))
+        text:
+          en: Requests per second of each job
+          pt: Pedidos por segundo de cada job
+      - run: increase(errors_total[1h])
+        text:
+          en: Errors in the last hour
+          pt: Erros na última hora
+      - run: sum(rate(errors_total[5m])) / sum(rate(requests_total[5m]))
+        text:
+          en: The part of the requests that fail
+          pt: A parte dos pedidos que falham
+      - run: topk(5, sum by (instance) (rate(requests_total[5m])))
+        text:
+          en: The 5 instances with most traffic
+          pt: As 5 instâncias com mais tráfego
+  - title:
+      en: Latency and time
+      pt: Latência e tempo
+    items:
+      - run: histogram_quantile(0.95, sum by (le) (rate(x_seconds_bucket[5m])))
+        text:
+          en: 95th percentile of a histogram
+          pt: Percentil 95 de um histograma
+      - run: rate(x_seconds_sum[5m]) / rate(x_seconds_count[5m])
+        text:
+          en: Average duration
+          pt: Duração média
+      - run: max_over_time(memory_bytes[1d])
+        text:
+          en: The highest value of the day
+          pt: O valor mais alto do dia
+      - run: predict_linear(disk_free_bytes[1h], 4 * 3600) < 0
+        text:
+          en: The disk will be full in 4 hours
+          pt: O disco vai estar cheio em 4 horas
+      - run: time() - last_success_timestamp_seconds
+        text:
+          en: How long ago something happened
+          pt: Há quanto tempo algo aconteceu
+  - title:
+      en: Tools
+      pt: Ferramentas
+    items:
+      - run: promtool check config prometheus.yml
+        text:
+          en: Check the configuration and its rule files
+          pt: Verificar a configuração e os seus ficheiros de regras
+      - run: promtool check rules rules.yml
+        text:
+          en: Check a file with rules
+          pt: Verificar um ficheiro de regras
+      - run: promtool test rules tests.yml
+        text:
+          en: Run the unit tests of the rules
+          pt: Correr os testes unitários das regras
+      - run: promtool query instant http://localhost:9090 up
+        text:
+          en: Run a query from the command line
+          pt: Fazer uma consulta na linha de comandos
+      - run: curl -X POST http://localhost:9090/-/reload
+        text:
+          en: Reload, with --web.enable-lifecycle
+          pt: Recarregar, com --web.enable-lifecycle
+      - run: amtool silence add instance=web1 -d 2h -c "maintenance"
+        text:
+          en: Create a silence
+          pt: Criar um silêncio

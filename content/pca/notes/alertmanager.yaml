@@ -1,0 +1,35 @@
+summary:
+  en: It receives the alerts, joins them, hides the ones that do not matter, and sends the rest to the right place.
+  pt: Recebe os alertas, junta-os, esconde os que não importam, e envia o resto para o sítio certo.
+concepts:
+  - term:
+      en: Grouping
+      pt: Agrupamento
+    text:
+      en: Many similar alerts in one notification, with group_by.
+      pt: Muitos alertas parecidos numa notificação, com group_by.
+  - term:
+      en: Inhibition
+      pt: Inibição
+    text:
+      en: One alert hides others while it is firing.
+      pt: Um alerta esconde outros enquanto está ativo.
+  - term:
+      en: Silence
+      pt: Silêncio
+    text:
+      en: A person hides alerts for some time, by their labels.
+      pt: Uma pessoa esconde alertas durante algum tempo, pelas suas labels.
+  - term:
+      en: Route and receiver
+      pt: Rota e receiver
+    text:
+      en: The labels choose the route, and the route has a receiver.
+      pt: As labels escolhem a rota, e a rota tem um receiver.
+exam:
+  - en: "group_wait: before the first message. group_interval: before news of the group. repeat_interval: before the same message again."
+    pt: "group_wait: antes da primeira mensagem. group_interval: antes de novidades do grupo. repeat_interval: antes da mesma mensagem outra vez."
+  - en: "The search stops at the first route that matches, unless it has continue: true."
+    pt: "A procura para na primeira rota que corresponde, a não ser que tenha continue: true."
+  - en: In a cluster, Prometheus sends each alert to all the Alertmanagers.
+    pt: Num cluster, o Prometheus envia cada alerta a todos os Alertmanagers.

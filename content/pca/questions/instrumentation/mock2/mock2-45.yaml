@@ -1,0 +1,12 @@
+topic: instrumentation
+question: An error counter appears only after the first error. Why is it better to start it at 0?
+correct: The queries work before the first error, and see it happen
+wrong:
+  - Prometheus refuses all the metrics that do not start at zero
+  - The counter would start at a random number without it
+  - The metric uses less memory when its value is zero
+explanation:
+  en: A series that does not exist gives an empty result, and not zero. rate also needs two samples, so it can miss the first error.
+  pt: Uma série que não existe dá um resultado vazio, e não zero. rate também precisa de duas amostras, por isso pode falhar o primeiro erro.
+source: https://prometheus.io/docs/practices/instrumentation/
+reviewedBy: []

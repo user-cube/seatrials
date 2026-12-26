@@ -1,0 +1,16 @@
+topic: aggregating-over-dimensions
+question: You want to add the values of all the instances, and keep every other label. Which query is right?
+correct: sum without (instance) (memory_bytes)
+wrong:
+  - sum by (instance) (memory_bytes)
+  - sum ignoring (instance) (memory_bytes)
+  - sum(memory_bytes{instance=""})
+explanation:
+  en: without removes the labels of its list and keeps the rest. It is the opposite of by.
+  pt: without remove as labels da sua lista e mantém o resto. É o contrário de by.
+whyNot:
+  sum ignoring (instance) (memory_bytes):
+    en: ignoring is for the operators between two vectors, not for aggregations.
+    pt: ignoring é para operadores entre dois vetores, não para agregações.
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

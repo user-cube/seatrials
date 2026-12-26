@@ -1,0 +1,12 @@
+topic: tracing-and-spans
+question: What is the root span of a trace?
+correct: The first span, which has no parent
+wrong:
+  - The longest span, whatever its position
+  - The last span, which ends the request
+  - The span that has an error inside
+explanation:
+  en: It usually represents the whole request, from the start to the answer. All the other spans are below it.
+  pt: Representa normalmente o pedido inteiro, do início à resposta. Todos os outros spans estão abaixo dele.
+source: https://opentelemetry.io/docs/concepts/signals/traces/
+reviewedBy: []

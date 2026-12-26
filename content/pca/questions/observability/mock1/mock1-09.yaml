@@ -1,0 +1,12 @@
+topic: service-discovery
+question: Why does Prometheus use service discovery?
+correct: To find the targets by itself when they appear and disappear
+wrong:
+  - To choose which metrics of each target are kept in the database
+  - To send the alerts to the right team
+  - To balance the queries between several servers
+explanation:
+  en: In a cluster, the addresses change all the time. Prometheus asks a source, such as the Kubernetes API, and updates its list of targets.
+  pt: Num cluster, os endereços mudam constantemente. O Prometheus pergunta a uma fonte, como a API do Kubernetes, e atualiza a sua lista de targets.
+source: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+reviewedBy: []

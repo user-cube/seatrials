@@ -1,0 +1,12 @@
+topic: instrumentation
+question: You need the 99th percentile of the latency for all the replicas together. Why choose a histogram and not a summary?
+correct: Buckets of several replicas can be added, percentiles cannot
+wrong:
+  - A summary cannot measure values below one second
+  - A histogram gives exact percentiles, and a summary estimates them
+  - A histogram needs only one time series for each replica
+explanation:
+  en: A summary calculates the percentile inside each replica, and an average of percentiles has no meaning. With a histogram, the server adds the buckets first.
+  pt: Um summary calcula o percentil dentro de cada réplica, e uma média de percentis não tem significado. Com um histograma, o servidor soma primeiro os buckets.
+source: https://prometheus.io/docs/practices/histograms/
+reviewedBy: []

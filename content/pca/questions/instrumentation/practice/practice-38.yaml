@@ -1,0 +1,12 @@
+topic: client-libraries
+question: What happens to a counter of a client library when the application restarts?
+correct: It starts again at zero
+wrong:
+  - It continues from the last value
+  - It takes the value from Prometheus
+  - It stays empty until the next day
+explanation:
+  en: The values are only in the memory of the process. rate and increase know this, and correct the fall.
+  pt: Os valores estão só na memória do processo. rate e increase sabem disto, e corrigem a descida.
+source: https://prometheus.io/docs/concepts/metric_types/
+reviewedBy: []

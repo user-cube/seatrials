@@ -1,0 +1,12 @@
+topic: prometheus-limitations
+question: A company has many Prometheus servers, and wants a few totals in one place. What does federation do?
+correct: One server scrapes chosen series from the other servers
+wrong:
+  - All the servers share the same directory for their data
+  - Each query is divided between all of the servers
+  - All the servers copy all of their series to each other
+explanation:
+  en: The server reads the endpoint /federate of the others, with match[] to choose the series. It is good for totals, and not to copy everything.
+  pt: O servidor lê o endpoint /federate dos outros, com match[] para escolher as séries. É bom para totais, e não para copiar tudo.
+source: https://prometheus.io/docs/prometheus/latest/federation/
+reviewedBy: []

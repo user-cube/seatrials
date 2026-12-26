@@ -1,0 +1,16 @@
+topic: system-architecture
+question: Which component of Prometheus sends the notifications, such as emails?
+correct: The Alertmanager
+wrong:
+  - The Prometheus server
+  - The Pushgateway
+  - The exporters
+explanation:
+  en: The server evaluates the rules and sends the alerts to the Alertmanager, which groups them and notifies people.
+  pt: O servidor avalia as regras e envia os alertas ao Alertmanager, que os agrupa e notifica as pessoas.
+whyNot:
+  The Prometheus server:
+    en: It decides that an alert is firing, but does not notify anybody by itself.
+    pt: Decide que um alerta está ativo, mas não notifica ninguém sozinho.
+source: https://prometheus.io/docs/alerting/latest/overview/
+reviewedBy: []

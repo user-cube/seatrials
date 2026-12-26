@@ -1,0 +1,12 @@
+topic: histograms
+question: Which label do the buckets of a classic histogram have?
+correct: le
+wrong:
+  - quantile
+  - bucket
+  - max
+explanation:
+  en: 'It means "less than or equal": the bucket counts all the values up to that limit. quantile is the label of a summary.'
+  pt: 'Significa "menor ou igual": o bucket conta todos os valores até esse limite. quantile é a label de um summary.'
+source: https://prometheus.io/docs/concepts/metric_types/
+reviewedBy: []

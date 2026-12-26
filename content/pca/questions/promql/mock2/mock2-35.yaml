@@ -1,0 +1,12 @@
+topic: binary-operators
+question: Many series of one side match only one series of the other side. What must the query have?
+correct: group_left or group_right
+wrong:
+  - bool after the operator
+  - without after the function
+  - a subquery on each side
+explanation:
+  en: The name says which side has more series. It is often used to add a label, such as the version from an info metric.
+  pt: O nome diz que lado tem mais séries. Usa-se muitas vezes para acrescentar uma label, como a versão de uma métrica info.
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

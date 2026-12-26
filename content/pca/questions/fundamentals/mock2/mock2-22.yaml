@@ -1,0 +1,12 @@
+topic: exposition-format
+question: In the /metrics page, how does a classic histogram called latency_seconds appear?
+correct: As series that end with _bucket, _sum and _count
+wrong:
+  - As series that end with _min, _max and _avg
+  - As one series that has a list of all the values
+  - As one series for each request that was measured
+explanation:
+  en: Each _bucket has a label le with its upper limit, and counts all the values up to there. _sum is the total, and _count is the number of values.
+  pt: Cada _bucket tem uma label le com o seu limite superior, e conta todos os valores até aí. _sum é o total, e _count é o número de valores.
+source: https://prometheus.io/docs/instrumenting/exposition_formats/
+reviewedBy: []

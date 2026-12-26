@@ -1,0 +1,12 @@
+topic: alerting-basics
+question: The Prometheus server itself stops. How can you know?
+correct: With an alert that comes from another system, outside this server
+wrong:
+  - With an alerting rule in the same server, about its own metric up
+  - With a silence that ends when the server stops
+  - With an inhibition rule in the Alertmanager
+explanation:
+  en: A server that stopped does not evaluate rules. Another Prometheus can watch it, or an outside service that expects an alert that always fires.
+  pt: Um servidor que parou não avalia regras. Outro Prometheus pode vigiá-lo, ou um serviço externo que espera por um alerta que está sempre ativo.
+source: https://prometheus.io/docs/practices/alerting/
+reviewedBy: []

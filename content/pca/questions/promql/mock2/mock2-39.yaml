@@ -1,0 +1,12 @@
+topic: timestamp-metrics
+question: Which alert says that a backup did not succeed in the last 24 hours?
+correct: time() - backup_last_success_timestamp_seconds > 24 * 3600
+wrong:
+  - backup_last_success_timestamp_seconds > 24 * 3600
+  - backup_last_success_timestamp_seconds[24h] == 0
+  - time() + backup_last_success_timestamp_seconds > 24
+explanation:
+  en: The difference is the number of seconds since the last success. The alert compares it with the seconds of one day.
+  pt: A diferença é o número de segundos desde o último sucesso. O alerta compara-o com os segundos de um dia.
+source: https://prometheus.io/docs/practices/instrumentation/
+reviewedBy: []

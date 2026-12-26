@@ -1,0 +1,12 @@
+topic: binary-operators
+question: Which query gives the percentage of the requests that fail, for the whole service?
+correct: 100 * sum(rate(errors_total[5m])) / sum(rate(requests_total[5m]))
+wrong:
+  - 100 * sum(rate(requests_total[5m])) / sum(rate(errors_total[5m]))
+  - sum(rate(errors_total[5m]) / 100)
+  - rate(errors_total[5m]) - rate(requests_total[5m]) * 100
+explanation:
+  en: It is the errors divided by all the requests. Both sides are added first, so they have no labels and match each other.
+  pt: São os erros a dividir por todos os pedidos. Os dois lados são somados primeiro, por isso não têm labels e correspondem um ao outro.
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

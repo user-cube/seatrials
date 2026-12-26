@@ -1,0 +1,12 @@
+topic: dashboarding
+question: Which panel fits the number of requests per second during the last day?
+correct: Time series
+wrong:
+  - Pie chart
+  - Text
+  - Single number
+explanation:
+  en: The value changes in time, and the line shows when. A single number is good for the state now, such as how many targets are down.
+  pt: O valor muda no tempo, e a linha mostra quando. Um só número é bom para o estado atual, como quantos targets estão em baixo.
+source: https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/
+reviewedBy: []

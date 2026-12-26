@@ -1,0 +1,12 @@
+topic: client-libraries
+question: When does a client library usually calculate the page with the metrics?
+correct: At each scrape, with the current values
+wrong:
+  - Once, when the application starts
+  - Every minute, in a file on the disk
+  - When a value changes, for all the metrics
+explanation:
+  en: The library keeps the numbers in memory. When Prometheus asks, it writes the current ones, without a time.
+  pt: A biblioteca guarda os números em memória. Quando o Prometheus pede, escreve os atuais, sem uma hora.
+source: https://prometheus.io/docs/instrumenting/writing_clientlibs/
+reviewedBy: []

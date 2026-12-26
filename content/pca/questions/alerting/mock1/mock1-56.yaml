@@ -1,0 +1,12 @@
+topic: alertmanager
+question: You will do maintenance tonight, and do not want notifications about one server. What do you use?
+correct: A silence, for the time of the maintenance
+wrong:
+  - An inhibition rule, with the name of the server
+  - A new receiver, without any configuration
+  - A longer "for" in every alerting rule
+explanation:
+  en: A silence has matchers for the labels of the alerts, a start and an end. You create it in the web page of the Alertmanager or with amtool.
+  pt: Um silêncio tem matchers para as labels dos alertas, um início e um fim. Crias na página web do Alertmanager ou com o amtool.
+source: https://prometheus.io/docs/alerting/latest/alertmanager/
+reviewedBy: []

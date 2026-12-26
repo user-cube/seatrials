@@ -1,0 +1,33 @@
+summary:
+  en: Operators join two queries, or a query and a number. The series are paired by their labels.
+  pt: Os operadores juntam duas consultas, ou uma consulta e um número. As séries emparelham pelas labels.
+concepts:
+  - term:
+      en: Comparison
+      pt: Comparação
+    text:
+      en: x > 4 keeps only the series above 4. x > bool 4 returns 0 or 1.
+      pt: x > 4 mantém só as séries acima de 4. x > bool 4 devolve 0 ou 1.
+  - term:
+      en: on and ignoring
+      pt: on e ignoring
+    text:
+      en: Say which labels to compare, when the two sides are different.
+      pt: Dizem que labels comparar, quando os dois lados são diferentes.
+  - term:
+      en: group_left, group_right
+      pt: group_left, group_right
+    text:
+      en: Many series of one side for one of the other side.
+      pt: Muitas séries de um lado para uma do outro.
+  - term:
+      en: and, or, unless
+      pt: and, or, unless
+    text:
+      en: In both sides, in any of them, only in the left one.
+      pt: Nos dois lados, em qualquer deles, só no esquerdo.
+exam:
+  - en: Empty result in a division? The labels of the two sides are probably different.
+    pt: Resultado vazio numa divisão? As labels dos dois lados são provavelmente diferentes.
+  - en: "Order: ^ first, then * / %, then + -, then comparisons, and, or."
+    pt: "Ordem: primeiro ^, depois * / %, depois + -, depois comparações, and, or."

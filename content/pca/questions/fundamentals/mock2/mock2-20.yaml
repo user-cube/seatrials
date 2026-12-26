@@ -1,0 +1,12 @@
+topic: data-model-and-labels
+question: What are the labels that start with __ (two underscores)?
+correct: Reserved for the internal use of Prometheus
+wrong:
+  - Required in each metric of an application
+  - Visible only for the administrators
+  - Added by the user in each one of the alerting rules
+explanation:
+  en: Examples are __name__, with the name of the metric, and __address__, used in relabeling. After relabeling, the ones that start with __ are removed from the target.
+  pt: Exemplos são __name__, com o nome da métrica, e __address__, usada no relabeling. Depois do relabeling, as que começam por __ são removidas do target.
+source: https://prometheus.io/docs/concepts/data_model/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: instrumentation
+question: For a cache, what is good to measure?
+correct: The total of the queries, the hits and the latency
+wrong:
+  - The value of each key that is stored in the cache
+  - The name of the last user who used the cache
+  - The date on which the cache was installed
+explanation:
+  en: From the hits and the total, you calculate how useful the cache is. Measure also the errors and the latency of the system behind it.
+  pt: A partir dos hits e do total, calculas a utilidade da cache. Mede também os erros e a latência do sistema que está por trás.
+source: https://prometheus.io/docs/practices/instrumentation/
+reviewedBy: []

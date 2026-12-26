@@ -1,0 +1,19 @@
+topic: service-levels
+question: 'A team says: "99.9% of the requests must succeed in 30 days." What is this?'
+correct: A service level objective (SLO)
+wrong:
+  - A service level indicator (SLI)
+  - A service level agreement (SLA)
+  - An error budget
+explanation:
+  en: An SLO is the target for a measure. The SLI is the measure itself, here the part of the requests that succeed.
+  pt: Um SLO é o objetivo para uma medida. O SLI é a própria medida, aqui a parte dos pedidos que têm sucesso.
+whyNot:
+  A service level agreement (SLA):
+    en: An SLA is a contract with the users, and says what happens when the target is missed.
+    pt: Um SLA é um contrato com os utilizadores, e diz o que acontece quando o objetivo falha.
+  An error budget:
+    en: "The error budget is what is left: here, the 0.1% of requests that can fail."
+    pt: "O error budget é o que sobra: aqui, os 0,1% de pedidos que podem falhar."
+source: https://sre.google/sre-book/service-level-objectives/
+reviewedBy: []

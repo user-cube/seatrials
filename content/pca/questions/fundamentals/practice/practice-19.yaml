@@ -1,0 +1,12 @@
+topic: data-model-and-labels
+question: What does a sample have?
+correct: A value and a time
+wrong:
+  - A name and a type
+  - A label and a unit
+  - A target and a job
+explanation:
+  en: The value is a float or a native histogram, and the time is in milliseconds. The name and the labels belong to the series.
+  pt: O valor é um float ou um histograma nativo, e a hora está em milissegundos. O nome e as labels pertencem à série.
+source: https://prometheus.io/docs/concepts/data_model/
+reviewedBy: []

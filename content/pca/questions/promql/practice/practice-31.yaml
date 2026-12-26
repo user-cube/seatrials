@@ -1,0 +1,12 @@
+topic: binary-operators
+question: Which query shows the services that do not have a backup, if both metrics have only the label service?
+correct: service_up unless backup_ok
+wrong:
+  - service_up and backup_ok
+  - service_up or backup_ok
+  - service_up - backup_ok
+explanation:
+  en: unless keeps the series of the left side that have no equal on the right side.
+  pt: unless mantém as séries do lado esquerdo que não têm igual no lado direito.
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

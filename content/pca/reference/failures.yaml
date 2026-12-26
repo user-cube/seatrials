@@ -1,0 +1,58 @@
+sources:
+  - - Querying basics
+    - https://prometheus.io/docs/prometheus/latest/querying/basics/
+  - - Configuration
+    - https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+  - - Alertmanager configuration
+    - https://prometheus.io/docs/alerting/latest/configuration/
+items:
+  - sign: up == 0
+    run: curl http://<target>/metrics
+    text:
+      en: Prometheus cannot read the target. Look at the error in Status > Target health.
+      pt: O Prometheus não consegue ler o target. Vê o erro em Status > Target health.
+  - sign: context deadline exceeded
+    run: curl -w '%{time_total}' -o /dev/null http://<target>/metrics
+    text:
+      en: The target took longer than scrape_timeout, which is 10 seconds by default.
+      pt: O target demorou mais do que o scrape_timeout, que é 10 segundos por omissão.
+  - sign: connection refused
+    run: curl http://<target>/metrics
+    text:
+      en: Nothing listens on that port, or the address is wrong.
+      pt: Nada escuta nessa porta, ou o endereço está errado.
+  - sign: invalid expression type "range vector"
+    run: rate(<metric>[5m])
+    text:
+      en: A graph needs one value for each moment. Use a function, such as rate.
+      pt: Um gráfico precisa de um valor por momento. Usa uma função, como rate.
+  - sign: Empty query result
+    run: <metric>
+    text:
+      en: Start with the name of the metric and add one label at a time. In a division, compare the labels of the two sides.
+      pt: Começa pelo nome da métrica e acrescenta uma label de cada vez. Numa divisão, compara as labels dos dois lados.
+  - sign: many-to-many matching not allowed
+    run: <a> / on(<label>) group_left <b>
+    text:
+      en: Several series of both sides have the same labels. Aggregate one side first, or use more labels in on().
+      pt: Várias séries dos dois lados têm as mesmas labels. Agrega primeiro um lado, ou usa mais labels em on().
+  - sign: Error loading config
+    run: promtool check config prometheus.yml
+    text:
+      en: The file has a mistake. On a reload, Prometheus keeps the old configuration.
+      pt: O ficheiro tem um erro. Num reload, o Prometheus mantém a configuração antiga.
+  - sign: out of order sample
+    run: prometheus_target_scrapes_sample_out_of_order_total
+    text:
+      en: Two targets give the same series, or a target sends old times. Check the labels.
+      pt: Dois targets dão a mesma série, ou um target envia horas antigas. Verifica as labels.
+  - sign: ALERTS{alertstate="pending"}
+    run: ALERTS
+    text:
+      en: The condition is true, but not yet for the time in "for".
+      pt: A condição é verdadeira, mas ainda não durante o tempo do "for".
+  - sign: No notification arrives
+    run: amtool config routes test severity=critical
+    text:
+      en: The alert fires in Prometheus? Then look for a silence, an inhibition or another route in the Alertmanager.
+      pt: O alerta está ativo no Prometheus? Então procura um silêncio, uma inibição ou outra rota no Alertmanager.

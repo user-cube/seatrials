@@ -1,0 +1,12 @@
+topic: prometheus-limitations
+question: How does Prometheus normally get high availability?
+correct: With two equal servers that scrape the same targets
+wrong:
+  - With one server that writes in three copies of etcd
+  - With a second server that starts when the first one fails
+  - With servers that divide the samples in a cluster
+explanation:
+  en: The local storage is not a cluster, so each server works alone. If one stops, the other still has the data and sends the alerts, and the Alertmanager removes the repeated ones.
+  pt: O armazenamento local não é um cluster, por isso cada servidor trabalha sozinho. Se um parar, o outro continua a ter os dados e a enviar os alertas, e o Alertmanager remove os repetidos.
+source: https://prometheus.io/docs/introduction/faq/
+reviewedBy: []

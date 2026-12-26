@@ -1,0 +1,16 @@
+topic: histograms
+question: Which query gives the 95th percentile of the latency, from a classic histogram, for all the instances together?
+correct: histogram_quantile(0.95, sum by (le) (rate(latency_seconds_bucket[5m])))
+wrong:
+  - histogram_quantile(0.95, sum(rate(latency_seconds_bucket[5m])))
+  - histogram_quantile(95, sum by (le) (rate(latency_seconds_bucket[5m])))
+  - quantile(0.95, rate(latency_seconds_sum[5m]))
+explanation:
+  en: The function needs the buckets, so the sum must keep the label le, which is the upper limit of each bucket. The percentile is a number from 0 to 1.
+  pt: A função precisa dos buckets, por isso a soma tem de manter a label le, que é o limite superior de cada bucket. O percentil é um número de 0 a 1.
+whyNot:
+  histogram_quantile(0.95, sum(rate(latency_seconds_bucket[5m]))):
+    en: This sum removes le, and then the function does not know the buckets.
+    pt: Esta soma remove le, e então a função não conhece os buckets.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

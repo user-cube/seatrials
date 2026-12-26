@@ -1,0 +1,12 @@
+topic: instrumentation
+question: Which type fits the size of each answer, if you want to know how the sizes are distributed?
+correct: Histogram
+wrong:
+  - Counter
+  - Gauge
+  - Info
+explanation:
+  en: It counts how many answers are in each range of sizes. A gauge would keep only the size of the last answer.
+  pt: Conta quantas respostas há em cada intervalo de tamanhos. Um gauge guardaria só o tamanho da última resposta.
+source: https://prometheus.io/docs/concepts/metric_types/
+reviewedBy: []

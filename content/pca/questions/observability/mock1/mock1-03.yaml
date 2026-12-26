@@ -1,0 +1,12 @@
+topic: logs-and-events
+question: What is a log?
+correct: A record of an event, with the time when it happened
+wrong:
+  - A number that the application measures at regular times
+  - A group of spans that share the same trace ID
+  - A target for the reliability of a service
+explanation:
+  en: Each log tells about one moment, in text or with fields. It has the details that a metric loses when it adds events together.
+  pt: Cada log fala de um momento, em texto ou com campos. Tem os detalhes que uma métrica perde quando soma eventos.
+source: https://opentelemetry.io/docs/concepts/signals/logs/
+reviewedBy: []

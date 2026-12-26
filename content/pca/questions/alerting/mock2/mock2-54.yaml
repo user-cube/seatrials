@@ -1,0 +1,12 @@
+topic: alerting-rules
+question: All the targets of a job disappear from the service discovery. Which query can still raise an alert?
+correct: absent(up{job="web"})
+wrong:
+  - up{job="web"} == 0
+  - count(up{job="web"}) == 0
+  - sum(up{job="web"}) < 1
+explanation:
+  en: Without targets there are no series, so the other queries return an empty result, and an empty result never raises an alert. absent returns 1 in this case.
+  pt: Sem targets não há séries, por isso as outras consultas devolvem um resultado vazio, e um resultado vazio nunca gera um alerta. absent devolve 1 neste caso.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: naming-metrics
+question: How should a metric show how full a disk is?
+correct: As a ratio, from 0 to 1
+wrong:
+  - As a text, such as "half full"
+  - As a percentage, with the sign %
+  - As a counter, from 0 to 100
+explanation:
+  en: The base unit for a part of something is the ratio, and the name ends with _ratio. A dashboard can show 0.8 as 80%.
+  pt: A unidade base para uma parte de algo é o rácio, e o nome acaba em _ratio. Um dashboard pode mostrar 0.8 como 80%.
+source: https://prometheus.io/docs/practices/naming/
+reviewedBy: []

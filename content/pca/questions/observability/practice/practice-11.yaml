@@ -1,0 +1,12 @@
+topic: service-levels
+question: Why is an SLO of 100% usually a bad idea?
+correct: It leaves no room for changes, and users see little difference
+wrong:
+  - It cannot be written in PromQL, because it has no decimals
+  - It makes the metrics of the service more expensive to store
+  - It is allowed only for the services that have a contract
+explanation:
+  en: Each new version has some risk. With an error budget above zero, a team can release while the service is reliable enough, and stop when it is not.
+  pt: Cada versão nova tem algum risco. Com um error budget acima de zero, uma equipa pode lançar enquanto o serviço é fiável o suficiente, e parar quando não é.
+source: https://sre.google/sre-book/service-level-objectives/
+reviewedBy: []

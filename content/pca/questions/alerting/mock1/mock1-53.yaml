@@ -1,0 +1,12 @@
+topic: alerting-rules
+question: In an alerting rule, what are the annotations for?
+correct: Information for people, such as a description
+wrong:
+  - To choose which team receives the notification
+  - To say how often the rule is evaluated
+  - To group similar alerts in one notification
+explanation:
+  en: They do not identify the alert. The labels do, and the Alertmanager uses them to route and to group.
+  pt: Não identificam o alerta. São as labels que o fazem, e o Alertmanager usa-as para encaminhar e para agrupar.
+source: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+reviewedBy: []

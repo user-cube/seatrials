@@ -1,0 +1,48 @@
+sources:
+  - - Configuration
+    - https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+  - - Storage
+    - https://prometheus.io/docs/prometheus/latest/storage/
+  - - Alertmanager configuration
+    - https://prometheus.io/docs/alerting/latest/configuration/
+items:
+  - value: "9090"
+    text:
+      en: port of Prometheus
+      pt: porta do Prometheus
+  - value: "9093"
+    text:
+      en: port of the Alertmanager
+      pt: porta do Alertmanager
+  - value: "9100"
+    text:
+      en: port of the Node Exporter
+      pt: porta do Node Exporter
+  - value: "9091"
+    text:
+      en: port of the Pushgateway
+      pt: porta do Pushgateway
+  - value: 1m
+    text:
+      en: scrape_interval and evaluation_interval by default
+      pt: scrape_interval e evaluation_interval por omissão
+  - value: 10s
+    text:
+      en: scrape_timeout by default
+      pt: scrape_timeout por omissão
+  - value: 15d
+    text:
+      en: how long the data stays on disk by default
+      pt: quanto tempo os dados ficam em disco por omissão
+  - value: 2h
+    text:
+      en: the period of each new block of data
+      pt: o período de cada bloco novo de dados
+  - value: 5m
+    text:
+      en: how far back a query looks for the last sample
+      pt: até onde uma consulta recua para encontrar a última amostra
+  - value: 30s / 5m / 4h
+    text:
+      en: group_wait, group_interval and repeat_interval by default
+      pt: group_wait, group_interval e repeat_interval por omissão

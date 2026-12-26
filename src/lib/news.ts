@@ -8,6 +8,9 @@ export const NEWS: NewsEntry[] = [
   { date: '2026-12-26', page: 'exams', text: {
     en: ['The KCNA is ready, the CKA is in review, and the other exams are at an early stage', 'The exams at an early stage are now marked as Alpha. You can use them, but they can contain several mistakes, so check what looks wrong in the official pages. The seatrials tool marks them as experimental.'],
     pt: ['O KCNA está pronto, o CKA está em revisão, e os outros exames estão numa fase inicial', 'Os exames numa fase inicial têm agora a marca Alpha. Já os podes usar, mas podem conter vários erros, por isso confirma nas páginas oficiais o que te parecer errado. A ferramenta seatrials marca-os como experimentais.'] } },
+  { date: '2026-12-26', exam: 'pca', page: 'mocks', text: {
+    en: ['The PCA opens, with Prometheus', '172 questions, two mocks, notes on each of the 26 topics, and a quick reference.'],
+    pt: ['O PCA abre, com o Prometheus', '172 perguntas, dois mocks, notas sobre cada um dos 26 temas e uma referência rápida.'] } },
   { date: '2026-12-26', exam: 'ica', page: 'tasks', text: {
     en: ['The first exam of the Golden Kubestronaut', '20 hands-on tasks with Istio, notes on each of the 19 topics, and a quick reference.'],
     pt: ['O primeiro exame do Golden Kubestronaut', '20 tarefas práticas com o Istio, notas sobre cada um dos 19 temas e uma referência rápida.'] } },

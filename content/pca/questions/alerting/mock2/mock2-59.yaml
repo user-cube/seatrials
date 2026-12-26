@@ -1,0 +1,12 @@
+topic: alerting-basics
+question: What does an alert on the burn rate of an SLO say?
+correct: The error budget is being used too fast
+wrong:
+  - The server has a high temperature
+  - The SLO was changed too many times
+  - The alerts are using too much memory in the server
+explanation:
+  en: With a burn rate of 1, the budget ends exactly at the end of the period. A higher number means that it ends sooner, so the alert is about the users and not about one machine.
+  pt: Com um burn rate de 1, o budget acaba exatamente no fim do período. Um número maior significa que acaba mais cedo, por isso o alerta é sobre os utilizadores e não sobre uma máquina.
+source: https://sre.google/workbook/alerting-on-slos/
+reviewedBy: []

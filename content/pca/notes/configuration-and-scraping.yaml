@@ -1,0 +1,33 @@
+summary:
+  en: prometheus.yml says what to scrape, how often, and which rules to evaluate.
+  pt: O prometheus.yml diz o que ler, com que frequência, e que regras avaliar.
+concepts:
+  - term:
+      en: scrape_interval
+      pt: scrape_interval
+    text:
+      en: How often each target is read. The default is 1 minute.
+      pt: A frequência com que se lê cada target. Por omissão é 1 minuto.
+  - term:
+      en: relabel_configs
+      pt: relabel_configs
+    text:
+      en: "Before the scrape: changes or drops targets."
+      pt: "Antes do scrape: altera ou remove targets."
+  - term:
+      en: metric_relabel_configs
+      pt: metric_relabel_configs
+    text:
+      en: "After the scrape: changes or drops series, before they are stored."
+      pt: "Depois do scrape: altera ou remove séries, antes de serem guardadas."
+  - term:
+      en: up
+      pt: up
+    text:
+      en: 1 if the scrape worked, 0 if it failed.
+      pt: 1 se o scrape funcionou, 0 se falhou.
+exam:
+  - en: Reload with SIGHUP, or with a POST to /-/reload if --web.enable-lifecycle is on.
+    pt: Recarrega com SIGHUP, ou com um POST para /-/reload se --web.enable-lifecycle estiver ligado.
+  - en: A label that already exists in the target becomes exported_job, unless honor_labels is true.
+    pt: Uma label que já existe no target passa a exported_job, a não ser que honor_labels seja true.

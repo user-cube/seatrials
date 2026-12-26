@@ -1,0 +1,33 @@
+summary:
+  en: Choose the type by how the number moves, and measure first what the users feel.
+  pt: Escolhe o tipo pela forma como o número se move, e mede primeiro o que os utilizadores sentem.
+concepts:
+  - term:
+      en: Counter
+      pt: Counter
+    text:
+      en: "Only goes up: requests, errors, bytes sent."
+      pt: "Só sobe: pedidos, erros, bytes enviados."
+  - term:
+      en: Gauge
+      pt: Gauge
+    text:
+      en: "Goes up and down: memory, temperature, requests in progress."
+      pt: "Sobe e desce: memória, temperatura, pedidos em curso."
+  - term:
+      en: Histogram
+      pt: Histogram
+    text:
+      en: Distributions, such as latency. You can add several replicas.
+      pt: Distribuições, como a latência. Podes somar várias réplicas.
+  - term:
+      en: Summary
+      pt: Summary
+    text:
+      en: Percentiles calculated in the application. You cannot add them.
+      pt: Percentis calculados na aplicação. Não os podes somar.
+exam:
+  - en: "A service for users: requests, errors and latency. A batch job: the time of its last success."
+    pt: "Um serviço para utilizadores: pedidos, erros e latência. Um batch job: a hora do último sucesso."
+  - en: Start the error counters at 0, so that the first error is seen.
+    pt: Começa os counters de erros em 0, para que o primeiro erro se veja.

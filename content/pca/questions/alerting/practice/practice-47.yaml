@@ -1,0 +1,12 @@
+topic: alerting-rules
+question: An alert stops and starts again many times, because the value goes around the limit. Which field of the rule keeps it firing a little longer?
+correct: keep_firing_for
+wrong:
+  - repeat_interval
+  - evaluation_interval
+  - resolve_timeout
+explanation:
+  en: 'The alert continues for this time after the condition stops being true. "for" is the opposite: it waits before the alert starts.'
+  pt: 'O alerta continua durante este tempo depois de a condição deixar de ser verdadeira. "for" é o contrário: espera antes de o alerta começar.'
+source: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+reviewedBy: []

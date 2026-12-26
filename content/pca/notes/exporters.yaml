@@ -1,0 +1,27 @@
+summary:
+  en: An exporter shows the metrics of a system that you cannot change, in the format of Prometheus.
+  pt: Um exporter mostra as métricas de um sistema que não podes alterar, no formato do Prometheus.
+concepts:
+  - term:
+      en: Node Exporter
+      pt: Node Exporter
+    text:
+      en: "A Linux machine: processor, memory, disk. Port 9100."
+      pt: "Uma máquina Linux: processador, memória, disco. Porta 9100."
+  - term:
+      en: Blackbox exporter
+      pt: Blackbox exporter
+    text:
+      en: Tests from outside, with HTTP, TCP, DNS or ICMP.
+      pt: Testa de fora, com HTTP, TCP, DNS ou ICMP.
+  - term:
+      en: Multi-target
+      pt: Multi-target
+    text:
+      en: The target goes as a parameter, with relabeling.
+      pt: O target vai como parâmetro, com relabeling.
+exam:
+  - en: Is the code yours? Add a client library, and not an exporter.
+    pt: O código é teu? Acrescenta uma biblioteca cliente, e não um exporter.
+  - en: up says that the exporter answered. For the system behind it, look at its own metric, such as probe_success.
+    pt: up diz que o exporter respondeu. Para o sistema que está por trás, olha para a sua métrica, como probe_success.

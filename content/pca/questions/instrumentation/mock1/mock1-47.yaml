@@ -1,0 +1,16 @@
+topic: exporters
+question: Which exporter tests from outside if a website answers over HTTPS?
+correct: Blackbox exporter
+wrong:
+  - Node exporter
+  - cAdvisor
+  - kube-state-metrics
+explanation:
+  en: It sends a request to an address, with HTTP, TCP, DNS or ICMP, and says if it worked and how long it took. The website does not need any change.
+  pt: Envia um pedido para um endereço, com HTTP, TCP, DNS ou ICMP, e diz se funcionou e quanto demorou. O site não precisa de mudar nada.
+whyNot:
+  Node exporter:
+    en: "It measures a machine from inside: processor, memory and disk."
+    pt: "Mede uma máquina por dentro: processador, memória e disco."
+source: https://prometheus.io/docs/guides/multi-target-exporter/
+reviewedBy: []

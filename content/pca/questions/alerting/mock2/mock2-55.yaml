@@ -1,0 +1,16 @@
+topic: alertmanager
+question: A whole cluster cannot be reached, and you want only that alert, not the ones of each service in it. What do you use?
+correct: An inhibition rule
+wrong:
+  - A silence
+  - A recording rule
+  - A second Alertmanager
+explanation:
+  en: While the source alert is firing, the rule hides the target alerts that have the same value in the labels of equal, such as the cluster.
+  pt: Enquanto o alerta de origem está ativo, a regra esconde os alertas de destino que têm o mesmo valor nas labels de equal, como o cluster.
+whyNot:
+  A silence:
+    en: A person creates a silence for some time. It does not depend on another alert.
+    pt: Uma pessoa cria um silêncio por algum tempo. Não depende de outro alerta.
+source: https://prometheus.io/docs/alerting/latest/alertmanager/
+reviewedBy: []

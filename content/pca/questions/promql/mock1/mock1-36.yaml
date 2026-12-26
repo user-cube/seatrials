@@ -1,0 +1,12 @@
+topic: binary-operators
+question: By default, how does Prometheus pair the series of errors_total / requests_total?
+correct: Each pair must have exactly the same labels
+wrong:
+  - The series are paired in the order of their values
+  - Only the labels job and instance are compared
+  - Each series is divided by the sum of the other side
+explanation:
+  en: The name of the metric does not count. When the labels are different, on() and ignoring() say which ones to compare.
+  pt: O nome da métrica não conta. Quando as labels são diferentes, on() e ignoring() dizem quais comparar.
+source: https://prometheus.io/docs/prometheus/latest/querying/operators/
+reviewedBy: []

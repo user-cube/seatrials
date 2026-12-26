@@ -1,0 +1,12 @@
+topic: logs-and-events
+question: Why is Prometheus not the right tool to store the logs of an application?
+correct: It stores numbers over time, and not text or single events
+wrong:
+  - It can only read the logs of programs written in Go
+  - It deletes all of its data when the server restarts
+  - It accepts logs only through the Pushgateway
+explanation:
+  en: "Prometheus keeps time series: a number, a time and some labels. For text, use a system made for logs, and link the two in a dashboard."
+  pt: "O Prometheus guarda séries temporais: um número, uma hora e algumas labels. Para texto, usa um sistema feito para logs, e liga os dois num dashboard."
+source: https://prometheus.io/docs/introduction/faq/
+reviewedBy: []

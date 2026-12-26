@@ -1,0 +1,12 @@
+topic: naming-metrics
+question: How should a metric show the requests of each HTTP method?
+correct: One metric, with a label called method
+wrong:
+  - One metric for each method, with the method in its name
+  - One metric, with the method in its help text
+  - One target for each method, on different ports
+explanation:
+  en: With a label, you can add all the methods or choose one in the query. A method in the name makes both difficult.
+  pt: Com uma label, podes somar todos os métodos ou escolher um na consulta. Um método no nome torna as duas coisas difíceis.
+source: https://prometheus.io/docs/practices/naming/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: rates-and-derivatives
+question: Which function shows how many times a counter went back to zero?
+correct: resets()
+wrong:
+  - changes()
+  - delta()
+  - absent()
+explanation:
+  en: Each decrease between two samples counts as one. For a counter of a process, it says how many times the process restarted.
+  pt: Cada descida entre duas amostras conta como uma. Para um counter de um processo, diz quantas vezes o processo reiniciou.
+whyNot:
+  changes():
+    en: It counts every time that the value changed, up or down.
+    pt: Conta todas as vezes que o valor mudou, para cima ou para baixo.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

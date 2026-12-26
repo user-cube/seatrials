@@ -1,0 +1,16 @@
+topic: instrumentation
+question: Which type fits the number of requests that an application is processing now?
+correct: Gauge
+wrong:
+  - Counter
+  - Histogram
+  - Summary
+explanation:
+  en: The number goes up when a request starts and down when it ends. A counter cannot go down.
+  pt: O número sobe quando um pedido começa e desce quando acaba. Um counter não pode descer.
+whyNot:
+  Counter:
+    en: It fits the total number of requests since the start, which only goes up.
+    pt: Serve para o número total de pedidos desde o início, que só sobe.
+source: https://prometheus.io/docs/concepts/metric_types/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: selecting-data
+question: What does http_requests_total[5m] return?
+correct: All the samples of the last 5 minutes, for each series
+wrong:
+  - The mean of the last 5 minutes, for each series
+  - The value that each series had 5 minutes ago
+  - The increase in the last 5 minutes, for each series
+explanation:
+  en: This is a range vector. It cannot go directly in a graph, but functions such as rate need it.
+  pt: Isto é um range vector. Não pode ir diretamente para um gráfico, mas funções como rate precisam dele.
+whyNot:
+  The value that each series had 5 minutes ago:
+    en: This is http_requests_total offset 5m.
+    pt: Isto é http_requests_total offset 5m.
+source: https://prometheus.io/docs/prometheus/latest/querying/basics/
+reviewedBy: []

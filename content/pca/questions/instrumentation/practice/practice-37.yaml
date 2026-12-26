@@ -1,0 +1,12 @@
+topic: client-libraries
+question: For which languages does Prometheus have official client libraries?
+correct: Go, Java or Scala, Python, Ruby and Rust
+wrong:
+  - Only Go, which is the language of Prometheus
+  - C, C++, Perl, PHP and Haskell
+  - Any language that can run in a container
+explanation:
+  en: The project maintains these. For other languages, such as C++ or PHP, there are libraries made by the community.
+  pt: O projeto mantém estas. Para outras linguagens, como C++ ou PHP, há bibliotecas feitas pela comunidade.
+source: https://prometheus.io/docs/instrumenting/clientlibs/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: prometheus-limitations
+question: You need to keep metrics for five years, from many servers. What is the usual solution?
+correct: Send them with remote write to a system made for it
+wrong:
+  - Use a longer scrape interval in all of the servers
+  - Copy the data directory to the Pushgateway each day
+  - Add a label with the year to each of the metrics
+explanation:
+  en: The local storage is limited to one machine. Projects such as Thanos, Cortex and Mimir store the data of many servers for a long time.
+  pt: O armazenamento local está limitado a uma máquina. Projetos como o Thanos, o Cortex e o Mimir guardam os dados de muitos servidores por muito tempo.
+source: https://prometheus.io/docs/prometheus/latest/storage/
+reviewedBy: []

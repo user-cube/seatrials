@@ -1,0 +1,12 @@
+topic: alerting-basics
+question: What is a good first alert for a new service?
+correct: The part of the requests that fail
+wrong:
+  - The size of its container image
+  - The number of its config files
+  - The version of its base image
+explanation:
+  en: It says directly that users have a problem. Add other alerts when there is a clear action for each one.
+  pt: Diz diretamente que os utilizadores têm um problema. Acrescenta outros alertas quando houver uma ação clara para cada um.
+source: https://prometheus.io/docs/practices/alerting/
+reviewedBy: []

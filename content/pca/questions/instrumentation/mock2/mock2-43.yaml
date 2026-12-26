@@ -1,0 +1,12 @@
+topic: instrumentation
+question: Which of these should be a counter?
+correct: The number of emails sent since the application started
+wrong:
+  - The number of emails that are waiting in the queue right now
+  - The temperature of the room with the servers
+  - The number of users who are connected now
+explanation:
+  en: A counter only goes up, or back to zero when the application restarts. The other three go up and down, so they are gauges.
+  pt: Um counter só sobe, ou volta a zero quando a aplicação reinicia. Os outros três sobem e descem, por isso são gauges.
+source: https://prometheus.io/docs/concepts/metric_types/
+reviewedBy: []

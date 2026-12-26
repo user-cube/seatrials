@@ -1,0 +1,12 @@
+topic: alertmanager
+question: Two Alertmanagers run as a cluster. To which one must Prometheus send its alerts?
+correct: To both of them
+wrong:
+  - To the leader, which Prometheus finds by itself
+  - To a load balancer in front of the two
+  - To the first one, until it stops answering
+explanation:
+  en: Each one receives all the alerts, and they tell each other which notifications were sent. A load balancer would hide one of them, and an alert could be lost.
+  pt: Cada um recebe todos os alertas, e dizem um ao outro que notificações já foram enviadas. Um load balancer esconderia um deles, e um alerta podia perder-se.
+source: https://prometheus.io/docs/alerting/latest/high_availability/
+reviewedBy: []

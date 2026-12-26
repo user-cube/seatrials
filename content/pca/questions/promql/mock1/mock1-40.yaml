@@ -1,0 +1,12 @@
+topic: timestamp-metrics
+question: Why is it better to export the time of an event than the time since the event?
+correct: The application does not have to keep updating it
+wrong:
+  - Prometheus cannot store numbers that go up
+  - A time uses fewer labels than a duration
+  - The function time() works only with exported times
+explanation:
+  en: If the process that updates the value stops, "time since" would stay the same and look fine. With the time of the event, the query is always right.
+  pt: Se o processo que atualiza o valor parar, o "tempo desde" ficaria igual e pareceria bem. Com a hora do evento, a consulta está sempre certa.
+source: https://prometheus.io/docs/practices/instrumentation/
+reviewedBy: []

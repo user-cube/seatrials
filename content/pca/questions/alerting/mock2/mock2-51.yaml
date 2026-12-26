@@ -1,0 +1,12 @@
+topic: dashboarding
+question: A dashboard is slow because of one heavy query that many people open. What helps most?
+correct: A recording rule that calculates the result before
+wrong:
+  - An alerting rule that has the same query, with a longer "for"
+  - A shorter interval between the refreshes
+  - A longer retention of the data on the disk
+explanation:
+  en: Prometheus evaluates the rule at regular times, and stores the result as a new series. The dashboard reads this series, which is much faster.
+  pt: O Prometheus avalia a regra a intervalos regulares, e guarda o resultado como uma nova série. O dashboard lê essa série, o que é muito mais rápido.
+source: https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/
+reviewedBy: []

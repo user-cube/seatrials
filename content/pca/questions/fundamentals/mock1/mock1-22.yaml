@@ -1,0 +1,15 @@
+topic: exposition-format
+question: |-
+  What does this line of a /metrics page say?
+
+  # TYPE http_requests_total counter
+correct: That the metric http_requests_total is a counter
+wrong:
+  - That http_requests_total has a label called counter
+  - That Prometheus must ignore the metric http_requests_total
+  - That the value of http_requests_total starts again at each scrape
+explanation:
+  en: "The lines with # TYPE and # HELP describe a metric. The lines without # have the values."
+  pt: "As linhas com # TYPE e # HELP descrevem uma métrica. As linhas sem # têm os valores."
+source: https://prometheus.io/docs/instrumenting/exposition_formats/
+reviewedBy: []

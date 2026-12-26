@@ -1,0 +1,12 @@
+topic: aggregating-over-time
+question: What does avg_over_time(up{job="web"}[1d]) show?
+correct: The part of the day in which each target was up
+wrong:
+  - The number of targets that were up during the whole day
+  - The average time that each target took to answer
+  - The number of times that each target restarted
+explanation:
+  en: "up is 1 or 0. Its average in time is the part of the scrapes that worked: 0.99 means 99%."
+  pt: "up é 1 ou 0. A sua média no tempo é a parte dos scrapes que funcionaram: 0.99 significa 99%."
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

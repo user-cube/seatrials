@@ -1,0 +1,12 @@
+topic: histograms
+question: What limits the precision of histogram_quantile with a classic histogram?
+correct: The limits of the buckets that the application has
+wrong:
+  - The number of instances that send the histogram
+  - The number of labels in the query, besides le
+  - The time for which the server keeps its data on disk
+explanation:
+  en: The function knows only how many values are in each bucket, and guesses the position inside it. With small buckets near the value that matters, the error is smaller.
+  pt: A função só sabe quantos valores há em cada bucket, e adivinha a posição lá dentro. Com buckets pequenos perto do valor que importa, o erro é menor.
+source: https://prometheus.io/docs/practices/histograms/
+reviewedBy: []

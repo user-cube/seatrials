@@ -1,0 +1,12 @@
+topic: service-levels
+question: What makes an SLA different from an SLO?
+correct: It is a contract with the users, with consequences
+wrong:
+  - It is measured by the servers, and not by the users
+  - It is always a higher number than the SLO of the same service
+  - It has only latency, and never availability
+explanation:
+  en: If nothing happens when the target is missed, it is an SLO. An SLA usually gives something back to the customer, such as money.
+  pt: Se nada acontece quando o objetivo falha, é um SLO. Um SLA dá normalmente algo em troca ao cliente, como dinheiro.
+source: https://sre.google/sre-book/service-level-objectives/
+reviewedBy: []

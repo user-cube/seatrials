@@ -1,0 +1,12 @@
+topic: data-model-and-labels
+question: Which of these is the best label?
+correct: The HTTP status of the answer
+wrong:
+  - The email address of the user
+  - The full address with its parameters
+  - The unique ID of each request
+explanation:
+  en: It has few possible values. The others can have any number of values, and each new one is a new series.
+  pt: Tem poucos valores possíveis. Os outros podem ter qualquer número de valores, e cada valor novo é uma série nova.
+source: https://prometheus.io/docs/practices/naming/
+reviewedBy: []

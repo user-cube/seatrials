@@ -1,0 +1,15 @@
+topic: alerting-rules
+question: |-
+  What does this rule need to become an alert for each instance?
+
+  expr: up == 0
+correct: "Nothing: each series in the result is a separate alert"
+wrong:
+  - One rule for each instance, with its name in the query
+  - A "for" that is longer than the scrape interval
+  - An annotation that has the list of all the instances
+explanation:
+  en: The query returns one series for each instance that is down. Each one becomes an alert, with the labels of the series.
+  pt: A consulta devolve uma série por cada instância em baixo. Cada uma torna-se um alerta, com as labels da série.
+source: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+reviewedBy: []

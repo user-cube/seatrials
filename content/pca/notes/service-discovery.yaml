@@ -1,0 +1,33 @@
+summary:
+  en: Service discovery gives Prometheus the list of targets, and keeps it up to date.
+  pt: O service discovery dá ao Prometheus a lista de targets, e mantém-na atualizada.
+concepts:
+  - term:
+      en: kubernetes_sd_configs
+      pt: kubernetes_sd_configs
+    text:
+      en: Reads the API of the cluster. role is node, pod, service, endpointslice or ingress.
+      pt: Lê a API do cluster. role é node, pod, service, endpointslice ou ingress.
+  - term:
+      en: file_sd_configs
+      pt: file_sd_configs
+    text:
+      en: Reads files in JSON or YAML. A change needs no restart.
+      pt: Lê ficheiros em JSON ou YAML. Uma mudança não precisa de reinício.
+  - term:
+      en: static_configs
+      pt: static_configs
+    text:
+      en: A fixed list in the configuration.
+      pt: Uma lista fixa na configuração.
+  - term:
+      en: __meta_ labels
+      pt: Labels __meta_
+    text:
+      en: What the discovery knows about each target, such as its namespace.
+      pt: O que a descoberta sabe de cada target, como o namespace.
+exam:
+  - en: The __meta_ labels disappear after the relabeling. Copy the ones that you want to keep.
+    pt: As labels __meta_ desaparecem depois do relabeling. Copia as que queres manter.
+  - en: The page Status > Service discovery shows the labels before the relabeling.
+    pt: A página Status > Service discovery mostra as labels antes do relabeling.

@@ -1,0 +1,33 @@
+summary:
+  en: A trace follows one request through all the services. It is made of spans.
+  pt: Um trace segue um pedido por todos os serviços. É feito de spans.
+concepts:
+  - term:
+      en: Span
+      pt: Span
+    text:
+      en: One operation, with a start, an end and attributes, such as the HTTP method.
+      pt: Uma operação, com início, fim e atributos, como o método HTTP.
+  - term:
+      en: Root span
+      pt: Root span
+    text:
+      en: The first one, with no parent. It represents the whole request.
+      pt: O primeiro, sem pai. Representa o pedido inteiro.
+  - term:
+      en: Context propagation
+      pt: Propagação de contexto
+    text:
+      en: Each service passes the trace ID to the next one, usually in the header traceparent.
+      pt: Cada serviço passa o trace ID ao seguinte, normalmente no header traceparent.
+  - term:
+      en: Sampling
+      pt: Amostragem
+    text:
+      en: Keep only a part of the traces, to spend less.
+      pt: Guardar só uma parte dos traces, para gastar menos.
+exam:
+  - en: Which service makes the request slow? A trace shows it.
+    pt: Que serviço torna o pedido lento? Um trace mostra-o.
+  - en: If one service does not pass the context, the trace breaks in two.
+    pt: Se um serviço não passar o contexto, o trace parte-se em dois.

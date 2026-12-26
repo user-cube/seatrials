@@ -1,0 +1,12 @@
+topic: logs-and-events
+question: What is the advantage of structured logs, such as JSON?
+correct: A program can search and filter by each field
+wrong:
+  - They have no need for a time in each line
+  - They always use less space than any other format
+  - Prometheus can scrape them as metrics
+explanation:
+  en: Each part of the event has a name, such as user or status. In free text, a tool must first guess where each value is.
+  pt: Cada parte do evento tem um nome, como user ou status. Em texto livre, uma ferramenta tem primeiro de adivinhar onde está cada valor.
+source: https://opentelemetry.io/docs/concepts/signals/logs/
+reviewedBy: []

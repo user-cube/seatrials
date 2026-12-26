@@ -1,0 +1,12 @@
+topic: selecting-data
+question: Which query returns the series of up that are not from the job test?
+correct: up{job!="test"}
+wrong:
+  - up{job="!test"}
+  - up{not job="test"}
+  - up != "test"
+explanation:
+  en: "!= keeps the series with a label that is different from the text. For regular expressions, the opposite of =~ is !~."
+  pt: "!= mantém as séries com uma label diferente do texto. Para expressões regulares, o contrário de =~ é !~."
+source: https://prometheus.io/docs/prometheus/latest/querying/basics/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: naming-metrics
+question: What does the suffix _total say about a metric?
+correct: It is a counter
+wrong:
+  - It is a sum of all the instances
+  - It is a value from a recording rule
+  - It is the last value before a restart
+explanation:
+  en: By convention, the name of a counter ends with _total, after the unit, as in http_response_size_bytes_total. The value is still from only one instance.
+  pt: Por convenção, o nome de um counter acaba com _total, depois da unidade, como em http_response_size_bytes_total. O valor continua a ser de uma só instância.
+source: https://prometheus.io/docs/practices/naming/
+reviewedBy: []

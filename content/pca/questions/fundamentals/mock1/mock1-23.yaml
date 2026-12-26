@@ -1,0 +1,12 @@
+topic: exposition-format
+question: Which line is correct in the text format of Prometheus?
+correct: http_requests_total{method="post"} 1027
+wrong:
+  - http_requests_total(method="post") = 1027
+  - "http_requests_total{method: post}: 1027"
+  - '{"http_requests_total": 1027, "method": "post"}'
+explanation:
+  en: It has the name, the labels between braces with quotes in the values, a space and the value. A time at the end is optional.
+  pt: Tem o nome, as labels entre chavetas com aspas nos valores, um espaço e o valor. Uma hora no fim é opcional.
+source: https://prometheus.io/docs/instrumenting/exposition_formats/
+reviewedBy: []

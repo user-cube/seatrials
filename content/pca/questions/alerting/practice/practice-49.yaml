@@ -1,0 +1,12 @@
+topic: alertmanager
+question: An alert must go to the team, and also to a second receiver that is a sibling route. What do you add to the first route?
+correct: "continue: true"
+wrong:
+  - "repeat: true"
+  - "inhibit: false"
+  - "group_by: [...]"
+explanation:
+  en: Normally, the search stops at the first route that matches. With continue, the Alertmanager also looks at the next ones.
+  pt: Normalmente, a procura para na primeira rota que corresponde. Com continue, o Alertmanager olha também para as seguintes.
+source: https://prometheus.io/docs/alerting/latest/configuration/
+reviewedBy: []

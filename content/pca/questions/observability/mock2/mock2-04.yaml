@@ -1,0 +1,12 @@
+topic: logs-and-events
+question: An alert says that the errors went up. Where do you find the exact message of one failed request?
+correct: In the logs of the service
+wrong:
+  - In the query of the alert
+  - In the metric up of the service
+  - In the labels of the counter
+explanation:
+  en: The metric shows that there is a problem and since when. The log has the details of each event, and helps to find the cause.
+  pt: A métrica mostra que há um problema e desde quando. O log tem os detalhes de cada evento, e ajuda a encontrar a causa.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

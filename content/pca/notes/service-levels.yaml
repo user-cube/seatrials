@@ -1,0 +1,33 @@
+summary:
+  en: The SLI is what you measure, the SLO is the goal, and the SLA is the contract.
+  pt: O SLI é o que medes, o SLO é o objetivo, e o SLA é o contrato.
+concepts:
+  - term:
+      en: SLI
+      pt: SLI
+    text:
+      en: The part of the requests that succeed, or that are fast.
+      pt: A parte dos pedidos que têm sucesso, ou que são rápidos.
+  - term:
+      en: SLO
+      pt: SLO
+    text:
+      en: 99.9% of the requests succeed in 30 days.
+      pt: 99,9% dos pedidos têm sucesso em 30 dias.
+  - term:
+      en: SLA
+      pt: SLA
+    text:
+      en: An agreement with the users, with consequences if it is missed.
+      pt: Um acordo com os utilizadores, com consequências se falhar.
+  - term:
+      en: Error budget
+      pt: Error budget
+    text:
+      en: "100% minus the SLO: what can fail. With 99.9%, it is 0.1%."
+      pt: "100% menos o SLO: o que pode falhar. Com 99,9%, é 0,1%."
+exam:
+  - en: 99.9% of 1,000,000 requests leaves 1,000 that can fail.
+    pt: 99,9% de 1 000 000 de pedidos deixa 1000 que podem falhar.
+  - en: The burn rate says how fast the budget is used. With 1, it ends exactly at the end of the period.
+    pt: O burn rate diz a que velocidade se gasta o budget. Com 1, acaba exatamente no fim do período.

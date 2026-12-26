@@ -1,0 +1,12 @@
+topic: client-libraries
+question: Which types of metric do the official client libraries offer?
+correct: Counter, gauge, histogram and summary
+wrong:
+  - Counter, timer, meter and histogram
+  - Integer, float, string and boolean
+  - Rate, average, percentile and total
+explanation:
+  en: A counter only goes up, a gauge goes up and down, and the other two are for distributions, such as latency.
+  pt: Um counter só sobe, um gauge sobe e desce, e os outros dois são para distribuições, como a latência.
+source: https://prometheus.io/docs/concepts/metric_types/
+reviewedBy: []

@@ -1,0 +1,16 @@
+topic: configuration-and-scraping
+question: Which part of a scrape configuration changes or drops targets before the scrape?
+correct: relabel_configs
+wrong:
+  - metric_relabel_configs
+  - static_configs
+  - rule_files
+explanation:
+  en: It works with the labels of the target, such as __address__ and the __meta_ labels that service discovery gives.
+  pt: Trabalha com as labels do target, como __address__ e as labels __meta_ que o service discovery dá.
+whyNot:
+  metric_relabel_configs:
+    en: This one works after the scrape, on the samples, before they are stored.
+    pt: Este trabalha depois do scrape, sobre as amostras, antes de serem guardadas.
+source: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+reviewedBy: []

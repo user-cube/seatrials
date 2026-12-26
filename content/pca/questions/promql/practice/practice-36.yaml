@@ -1,0 +1,12 @@
+topic: timestamp-metrics
+question: How do you see for how long each process has been running?
+correct: time() - process_start_time_seconds
+wrong:
+  - rate(process_start_time_seconds[5m])
+  - process_start_time_seconds / 60
+  - process_start_time_seconds offset 1m
+explanation:
+  en: Many client libraries export this metric by default. A small result means that the process restarted a short time ago.
+  pt: Muitas bibliotecas exportam esta métrica por omissão. Um resultado pequeno significa que o processo reiniciou há pouco tempo.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

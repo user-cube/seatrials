@@ -1,0 +1,12 @@
+topic: service-discovery
+question: Which service discovery of Prometheus reads the Pods of a cluster?
+correct: kubernetes_sd_configs
+wrong:
+  - static_configs
+  - file_sd_configs
+  - dns_sd_configs
+explanation:
+  en: "Its field role says what to look for: node, pod, service, endpointslice or ingress. Prometheus needs permission to read them in the API."
+  pt: "O seu campo role diz o que procurar: node, pod, service, endpointslice ou ingress. O Prometheus precisa de permissão para os ler na API."
+source: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+reviewedBy: []

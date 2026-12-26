@@ -1,0 +1,12 @@
+topic: aggregating-over-time
+question: Which query gives the average memory of each instance in the last hour?
+correct: avg_over_time(memory_bytes[1h])
+wrong:
+  - avg by (instance) (memory_bytes[1h])
+  - avg(memory_bytes) offset 1h
+  - rate(memory_bytes[1h])
+explanation:
+  en: The average is over the time of each series, so the result keeps one value per series. avg is over different series, and does not accept a range.
+  pt: A média é sobre o tempo de cada série, por isso o resultado mantém um valor por série. avg é sobre séries diferentes, e não aceita um intervalo.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

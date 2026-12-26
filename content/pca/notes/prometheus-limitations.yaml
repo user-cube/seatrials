@@ -1,0 +1,33 @@
+summary:
+  en: Prometheus prefers to be reliable than to be exact, and each server works alone.
+  pt: O Prometheus prefere ser fiável a ser exato, e cada servidor trabalha sozinho.
+concepts:
+  - term:
+      en: Not for billing
+      pt: Não serve para faturação
+    text:
+      en: It can miss a scrape, and rate gives an estimate.
+      pt: Pode falhar um scrape, e rate dá uma estimativa.
+  - term:
+      en: Cardinality
+      pt: Cardinalidade
+    text:
+      en: Each different value of a label is a new series, and uses memory.
+      pt: Cada valor diferente de uma label é uma série nova, e usa memória.
+  - term:
+      en: High availability
+      pt: Alta disponibilidade
+    text:
+      en: Run two equal servers. The Alertmanager removes the repeated alerts.
+      pt: Corre dois servidores iguais. O Alertmanager remove os alertas repetidos.
+  - term:
+      en: Federation
+      pt: Federação
+    text:
+      en: One server scrapes chosen series of others, from /federate.
+      pt: Um servidor lê séries escolhidas de outros, em /federate.
+exam:
+  - en: Never use the ID or the email of a user as a label.
+    pt: Nunca uses o ID nem o email de um utilizador como label.
+  - en: The local storage is not a cluster. For years of data, use remote write.
+    pt: O armazenamento local não é um cluster. Para anos de dados, usa remote write.

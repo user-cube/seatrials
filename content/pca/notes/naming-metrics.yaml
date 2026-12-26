@@ -1,0 +1,27 @@
+summary:
+  en: A good name says where the metric is from, what it measures and in which unit.
+  pt: Um bom nome diz de onde é a métrica, o que mede e em que unidade.
+concepts:
+  - term:
+      en: Form
+      pt: Forma
+    text:
+      en: prefix_name_unit_total, such as http_request_duration_seconds.
+      pt: prefixo_nome_unidade_total, como http_request_duration_seconds.
+  - term:
+      en: Base units
+      pt: Unidades base
+    text:
+      en: Seconds, bytes, and ratio from 0 to 1. Not milliseconds or percentages.
+      pt: Segundos, bytes, e rácio de 0 a 1. Não milissegundos nem percentagens.
+  - term:
+      en: _total
+      pt: _total
+    text:
+      en: The end of the name of a counter.
+      pt: O fim do nome de um counter.
+exam:
+  - en: 'Put what changes in a label, and not in the name: requests_total{method="get"}.'
+    pt: 'Põe o que muda numa label, e não no nome: requests_total{method="get"}.'
+  - en: The colon (:) is only for recording rules.
+    pt: Os dois pontos (:) são só para recording rules.

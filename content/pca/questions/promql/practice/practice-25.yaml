@@ -1,0 +1,12 @@
+topic: rates-and-derivatives
+question: The scrape interval is 1 minute. Why does rate(requests_total[1m]) often return nothing?
+correct: The range usually has only one sample
+wrong:
+  - The range must be shorter than the interval
+  - The function rate needs a range in hours
+  - The counter must be changed to a gauge
+explanation:
+  en: rate needs at least two samples in the range. A common choice is four times the scrape interval, which also survives a scrape that fails.
+  pt: rate precisa de pelo menos duas amostras no intervalo. Uma escolha comum é quatro vezes o scrape interval, que também sobrevive a um scrape falhado.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: push-and-pull
+question: How does Prometheus normally get the metrics of an application?
+correct: It asks each target for them over HTTP, at regular times
+wrong:
+  - Each application sends them to the server when they change
+  - An agent on each node writes them in the database
+  - It reads them from the standard output of the container
+explanation:
+  en: This is the pull model. The application only shows its metrics in a page, usually /metrics, and Prometheus decides when to read it.
+  pt: Este é o modelo pull. A aplicação só mostra as suas métricas numa página, normalmente /metrics, e é o Prometheus que decide quando a lê.
+source: https://prometheus.io/docs/introduction/overview/
+reviewedBy: []

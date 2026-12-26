@@ -1,0 +1,12 @@
+topic: selecting-data
+question: A target disappears, and its series stop. By default, how far back does Prometheus look for the last sample of a series?
+correct: 5 minutes
+wrong:
+  - 15 seconds
+  - 1 hour
+  - 15 days
+explanation:
+  en: This is the lookback period. When Prometheus knows that the target is gone, it marks the series as stale, and they disappear from the results sooner.
+  pt: Este é o período de lookback. Quando o Prometheus sabe que o target desapareceu, marca as séries como stale, e elas saem dos resultados mais cedo.
+source: https://prometheus.io/docs/prometheus/latest/querying/basics/
+reviewedBy: []

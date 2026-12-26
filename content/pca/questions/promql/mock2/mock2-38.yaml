@@ -1,0 +1,16 @@
+topic: histograms
+question: A histogram has a bucket with le="0.3". Which query gives the part of the requests that took 0.3 seconds or less?
+correct: sum(rate(d_seconds_bucket{le="0.3"}[5m])) / sum(rate(d_seconds_count[5m]))
+wrong:
+  - sum(rate(d_seconds_count[5m])) / sum(rate(d_seconds_bucket{le="0.3"}[5m]))
+  - histogram_quantile(0.3, sum by (le) (rate(d_seconds_bucket[5m])))
+  - sum(rate(d_seconds_sum[5m])) < 0.3
+explanation:
+  en: The bucket counts the requests up to 0.3 seconds, and _count has all of them. This is a common way to measure an SLO of latency.
+  pt: O bucket conta os pedidos até 0,3 segundos, e _count tem todos. É uma forma comum de medir um SLO de latência.
+whyNot:
+  histogram_quantile(0.3, sum by (le) (rate(d_seconds_bucket[5m]))):
+    en: This gives the time under which 30% of the requests are.
+    pt: Isto dá o tempo abaixo do qual estão 30% dos pedidos.
+source: https://prometheus.io/docs/practices/histograms/
+reviewedBy: []

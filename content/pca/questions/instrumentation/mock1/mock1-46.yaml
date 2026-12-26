@@ -1,0 +1,12 @@
+topic: exporters
+question: What is an exporter?
+correct: A program that shows the metrics of another system to Prometheus
+wrong:
+  - A program that copies the data of Prometheus to another database
+  - A program that turns a dashboard into a PDF file
+  - A part of the server that sends the alerts outside
+explanation:
+  en: Use one when you cannot change the code, such as in a database or in the Linux kernel. Prometheus scrapes the exporter.
+  pt: Usa um quando não podes mudar o código, como numa base de dados ou no kernel do Linux. O Prometheus lê o exporter.
+source: https://prometheus.io/docs/instrumenting/exporters/
+reviewedBy: []

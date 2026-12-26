@@ -1,0 +1,12 @@
+topic: rates-and-derivatives
+question: Why must you use rate before sum, as in sum(rate(errors_total[5m]))?
+correct: rate must see when each counter goes back to zero
+wrong:
+  - sum cannot work with numbers that have decimals
+  - sum removes the name of the metric, which rate needs
+  - rate is slower when it receives many series at once
+explanation:
+  en: If one application restarts, its counter starts at zero. In a sum of all of them this looks like a small fall, and rate gives a wrong result.
+  pt: Se uma aplicação reinicia, o seu counter começa em zero. Numa soma de todos isto parece uma pequena descida, e o rate dá um resultado errado.
+source: https://prometheus.io/docs/prometheus/latest/querying/functions/
+reviewedBy: []

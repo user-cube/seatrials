@@ -1,0 +1,16 @@
+topic: data-model-and-labels
+question: A metric has the label method with 4 values and the label status with 5 values. How many series can one instance have?
+correct: "20"
+wrong:
+  - "4"
+  - "5"
+  - "9"
+explanation:
+  en: "Each combination of values is a series: 4 x 5 = 20. This is why one more label can multiply the number of series."
+  pt: "Cada combinação de valores é uma série: 4 x 5 = 20. É por isso que mais uma label pode multiplicar o número de séries."
+whyNot:
+  "9":
+    en: The values multiply, they are not added, because each method can have each status.
+    pt: Os valores multiplicam-se, não se somam, porque cada method pode ter cada status.
+source: https://prometheus.io/docs/practices/instrumentation/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: data-model-and-labels
+question: Which labels does Prometheus add to every series that it scrapes?
+correct: job and instance
+wrong:
+  - name and namespace
+  - host and region
+  - target and interval
+explanation:
+  en: job is the name in the scrape configuration, and instance is the host and port of the target. They show where a series comes from.
+  pt: job é o nome na configuração do scrape, e instance é o host e a porta do target. Mostram de onde vem uma série.
+source: https://prometheus.io/docs/concepts/jobs_instances/
+reviewedBy: []

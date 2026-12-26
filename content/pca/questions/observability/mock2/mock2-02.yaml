@@ -1,0 +1,12 @@
+topic: metrics
+question: What does saturation mean in the four golden signals?
+correct: How full a service is, in its most limited resource
+wrong:
+  - How many requests per second the service receives
+  - How many of the requests of the users have failed
+  - How long the service takes to answer one request
+explanation:
+  en: It can be memory, disk or the time of the processor. Many systems get slower before they reach 100%, so saturation often warns early.
+  pt: Pode ser memória, disco ou tempo do processador. Muitos sistemas ficam mais lentos antes de chegarem a 100%, por isso a saturação avisa muitas vezes cedo.
+source: https://sre.google/sre-book/monitoring-distributed-systems/
+reviewedBy: []

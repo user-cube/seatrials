@@ -1,0 +1,12 @@
+topic: alerting-basics
+question: What is a runbook, often linked in an alert?
+correct: A page with the steps to understand and fix the problem
+wrong:
+  - A list of the people who are on call during this month
+  - A file with the thresholds of all the alerting rules
+  - A record of all the times when the same alert was firing
+explanation:
+  en: The person who receives the alert may not know the service well. A link in the annotations saves time when it matters most.
+  pt: A pessoa que recebe o alerta pode não conhecer bem o serviço. Um link nas annotations poupa tempo quando é mais preciso.
+source: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+reviewedBy: []

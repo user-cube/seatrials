@@ -1,0 +1,33 @@
+summary:
+  en: A counter alone says little. rate shows how fast it goes up, per second.
+  pt: Um counter sozinho diz pouco. rate mostra a que velocidade sobe, por segundo.
+concepts:
+  - term:
+      en: rate
+      pt: rate
+    text:
+      en: The average per second in the whole range. Use it for alerts.
+      pt: A média por segundo no intervalo todo. Usa-a para alertas.
+  - term:
+      en: irate
+      pt: irate
+    text:
+      en: Only the last two samples. For graphs that change fast.
+      pt: Só as duas últimas amostras. Para gráficos que mudam depressa.
+  - term:
+      en: increase
+      pt: increase
+    text:
+      en: "How much it went up in the range: rate x seconds."
+      pt: "Quanto subiu no intervalo: rate x segundos."
+  - term:
+      en: deriv and predict_linear
+      pt: deriv e predict_linear
+    text:
+      en: "For gauges: the change per second, and the value in the future."
+      pt: "Para gauges: a variação por segundo, e o valor no futuro."
+exam:
+  - en: First rate, then sum. The other order hides the restarts of the counters.
+    pt: Primeiro rate, depois sum. A ordem inversa esconde os reinícios dos counters.
+  - en: The range needs at least two samples. Four times the scrape interval is a safe choice.
+    pt: O intervalo precisa de pelo menos duas amostras. Quatro vezes o scrape interval é uma escolha segura.

@@ -1,0 +1,12 @@
+topic: metrics
+question: Which signal is the best base for an alert that must be evaluated every minute?
+correct: Metrics
+wrong:
+  - Logs
+  - Traces
+  - Dashboards
+explanation:
+  en: A metric is a small number that is ready to be compared with a limit. To get the same answer from logs or traces, a system must read many events each time.
+  pt: Uma métrica é um número pequeno, pronto a ser comparado com um limite. Para ter a mesma resposta a partir de logs ou traces, um sistema tem de ler muitos eventos de cada vez.
+source: https://opentelemetry.io/docs/concepts/signals/metrics/
+reviewedBy: []
