@@ -1,0 +1,12 @@
+topic: debugging-pipelines
+question: You want to see in the logs of the Collector the data that goes through it. What do you add?
+correct: The debug exporter
+wrong:
+  - The otlp receiver
+  - The batch processor
+  - The health_check extension
+explanation:
+  en: "Add it to the pipeline, next to the real exporter. verbosity: detailed shows each field."
+  pt: "Acrescenta-o à pipeline, ao lado do exporter real. verbosity: detailed mostra cada campo."
+source: https://opentelemetry.io/docs/collector/troubleshooting/
+reviewedBy: []

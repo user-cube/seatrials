@@ -1,0 +1,12 @@
+topic: data-model
+question: Which part of a span has the trace ID, the span ID and the trace flags?
+correct: The span context
+wrong:
+  - The span status
+  - The span kind
+  - The span links
+explanation:
+  en: It cannot be changed, and it is the part that goes to the next service.
+  pt: Não pode ser mudado, e é a parte que vai para o serviço seguinte.
+source: https://opentelemetry.io/docs/concepts/signals/traces/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: sdk-configuration
+question: With OTLP over HTTP, OTEL_EXPORTER_OTLP_ENDPOINT is http://collector:4318. Where do the traces go?
+correct: collector:4318/v1/traces
+wrong:
+  - collector:4318/
+  - collector:4317/traces
+  - collector:4318/otlp/spans
+explanation:
+  en: The path is added only to this general address. With the variable for one signal, you write the whole address.
+  pt: O caminho só é acrescentado a este endereço geral. Com a variável de um só sinal, escreves o endereço todo.
+source: https://opentelemetry.io/docs/specs/otel/protocol/exporter/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: Two ways to get telemetry. Most teams use both.
+  pt: Duas formas de ter telemetria. A maioria das equipas usa as duas.
+concepts:
+  - term:
+      en: Zero-code
+      pt: Zero-code
+    text:
+      en: An agent. It sees the libraries, and not your business.
+      pt: Um agente. Vê as bibliotecas, e não o teu negócio.
+  - term:
+      en: Code-based
+      pt: Code-based
+    text:
+      en: You call the API. For what only your code knows.
+      pt: Chamas a API. Para o que só o teu código sabe.
+  - term:
+      en: Instrumentation library
+      pt: Biblioteca de instrumentação
+    text:
+      en: Adds telemetry for another library.
+      pt: Acrescenta telemetria a outra biblioteca.
+  - term:
+      en: Native
+      pt: Nativa
+    text:
+      en: The library itself uses the API.
+      pt: A própria biblioteca usa a API.
+exam:
+  - en: Start the SDK before the rest of the application.
+    pt: Arranca o SDK antes do resto da aplicação.
+  - en: A library uses only the API.
+    pt: Uma biblioteca usa só a API.

@@ -1,0 +1,12 @@
+topic: sdk-pipelines
+question: Why is the batch span processor better in production than the simple one?
+correct: It sends many spans together, and not in the path of the request
+wrong:
+  - It sends each of the spans at once, and waits for a positive answer
+  - It keeps all the spans on the disk, and sends them during the night
+  - It sends only the spans with errors, and it deletes all of the others
+explanation:
+  en: The simple one exports each span as it ends. It is good for tests.
+  pt: O simple exporta cada span quando acaba. É bom para testes.
+source: https://opentelemetry.io/docs/specs/otel/trace/sdk/
+reviewedBy: []

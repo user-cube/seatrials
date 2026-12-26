@@ -1,0 +1,12 @@
+topic: pipelines
+question: An application sends data in the Zipkin format, and the backend accepts only OTLP. Can the Collector help?
+correct: Yes, with a zipkin receiver and an OTLP exporter
+wrong:
+  - Yes, but only after a change in the application
+  - No, because a pipeline has only one protocol
+  - No, because Zipkin has no spans and no traces
+explanation:
+  en: Inside the Collector, all the data has the format of OTLP.
+  pt: Dentro do Collector, todos os dados têm o formato do OTLP.
+source: https://opentelemetry.io/docs/collector/architecture/
+reviewedBy: []

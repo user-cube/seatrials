@@ -1,0 +1,12 @@
+topic: data-model
+question: What is the SeverityNumber of a log record for?
+correct: To compare levels from different log libraries
+wrong:
+  - To count how many logs the application has written
+  - To give each of the logs a number of its own
+  - To say how many days a log must be kept
+explanation:
+  en: 9 to 12 is INFO, and 17 to 20 is ERROR. SeverityText has the original word.
+  pt: 9 a 12 é INFO, e 17 a 20 é ERROR. SeverityText tem a palavra original.
+source: https://opentelemetry.io/docs/specs/otel/logs/data-model/
+reviewedBy: []

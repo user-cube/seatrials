@@ -1,0 +1,12 @@
+topic: transforming-data
+question: You want the Pod and Deployment name on all the telemetry, without a change in the applications. What do you use?
+correct: The k8sattributes processor
+wrong:
+  - The debug exporter
+  - The zpages extension
+  - The spanmetrics connector
+explanation:
+  en: It finds the Pod, usually by its IP address, and asks the Kubernetes API. So it needs RBAC permissions.
+  pt: Encontra o Pod, normalmente pelo endereço IP, e pergunta à API do Kubernetes. Por isso precisa de permissões RBAC.
+source: https://opentelemetry.io/docs/collector/transforming-telemetry/
+reviewedBy: []

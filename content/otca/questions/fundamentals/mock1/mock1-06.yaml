@@ -1,0 +1,12 @@
+topic: instrumentation
+question: What does it mean to instrument an application?
+correct: To make it emit telemetry
+wrong:
+  - To make it use less memory
+  - To run it in more regions
+  - To write tests for it
+explanation:
+  en: You can do it in the code, or without a change in the code. Many use the two together.
+  pt: Podes fazê-lo no código, ou sem mudar o código. Muitos usam os dois juntos.
+source: https://opentelemetry.io/docs/concepts/instrumentation/
+reviewedBy: []

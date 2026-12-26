@@ -1,0 +1,33 @@
+summary:
+  en: Near the application (agent), in the middle (gateway), or both.
+  pt: Perto da aplicação (agent), no meio (gateway), ou ambos.
+concepts:
+  - term:
+      en: No Collector
+      pt: Sem Collector
+    text:
+      en: SDK to backend. For development.
+      pt: SDK para o backend. Para desenvolvimento.
+  - term:
+      en: Agent
+      pt: Agent
+    text:
+      en: "One on each host: DaemonSet or sidecar."
+      pt: "Um em cada host: DaemonSet ou sidecar."
+  - term:
+      en: Gateway
+      pt: Gateway
+    text:
+      en: A central group. Credentials and rules in one place.
+      pt: Um grupo central. Credenciais e regras num só sítio.
+  - term:
+      en: core, contrib, ocb
+      pt: core, contrib, ocb
+    text:
+      en: Few components, many, or your own list.
+      pt: Poucos componentes, muitos, ou a tua própria lista.
+exam:
+  - en: "Logs and metrics of the nodes: DaemonSet."
+    pt: "Logs e métricas dos nós: DaemonSet."
+  - en: Each time series needs only one writer.
+    pt: Cada série temporal precisa de um só escritor.

@@ -1,0 +1,12 @@
+topic: deployment
+question: You need logs and metrics from each node of a Kubernetes cluster. How do you run the Collector?
+correct: As a DaemonSet
+wrong:
+  - As a Deployment with one replica
+  - As a CronJob for each night
+  - As a plugin of the kubelet
+explanation:
+  en: Each node has one Pod, which can read the log files of the node.
+  pt: Cada nó tem um Pod, que pode ler os ficheiros de log do nó.
+source: https://opentelemetry.io/docs/platforms/kubernetes/collector/components/
+reviewedBy: []

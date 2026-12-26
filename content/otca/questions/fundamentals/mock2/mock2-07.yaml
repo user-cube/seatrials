@@ -1,0 +1,12 @@
+topic: instrumentation
+question: What is native instrumentation?
+correct: The library itself uses the OpenTelemetry API
+wrong:
+  - The operating system creates all of the spans
+  - The application is written in a compiled language
+  - The backend adds the spans after they arrive
+explanation:
+  en: Then the users of the library need no additional package. This is the goal of the project.
+  pt: Então os utilizadores da biblioteca não precisam de outro pacote. Este é o objetivo do projeto.
+source: https://opentelemetry.io/docs/concepts/instrumentation/libraries/
+reviewedBy: []

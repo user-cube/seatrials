@@ -1,0 +1,12 @@
+topic: signals
+question: What do a trace ID and a span ID in a log record give you?
+correct: You can go from the log to its trace, and back
+wrong:
+  - You can read the log without any other tool
+  - You can delete the log together with its host
+  - You can count the logs without a backend
+explanation:
+  en: The SDK can add them automatically, when a log is written inside an active span.
+  pt: O SDK pode acrescentá-los automaticamente, quando um log é escrito dentro de um span ativo.
+source: https://opentelemetry.io/docs/concepts/signals/logs/
+reviewedBy: []

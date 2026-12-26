@@ -1,0 +1,12 @@
+topic: composability-and-extension
+question: Why are the API and the SDK separate packages?
+correct: A library can use the API, and the application chooses the SDK
+wrong:
+  - The API is for the servers, and the SDK is only for the phones
+  - The API is open source, and a company sells the SDK with support
+  - The API is for the metrics, and the SDK is for the traces and logs
+explanation:
+  en: Without an SDK, the API does nothing, and costs almost nothing.
+  pt: Sem um SDK, a API não faz nada, e quase não custa nada.
+source: https://opentelemetry.io/docs/specs/otel/overview/
+reviewedBy: []

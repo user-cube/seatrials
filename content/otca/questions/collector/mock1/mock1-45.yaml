@@ -1,0 +1,12 @@
+topic: scaling
+question: Tail sampling runs in several Collectors. Why do you need a load-balancing exporter before them?
+correct: All the spans of a trace must get to the same Collector
+wrong:
+  - Each of the spans must get to all of the Collectors
+  - All of the Collectors must have the same IP address
+  - Each Collector can only receive one single trace
+explanation:
+  en: It chooses the Collector by the trace ID. A normal load balancer divides the spans of a trace.
+  pt: Escolhe o Collector pelo trace ID. Um load balancer normal divide os spans de um trace.
+source: https://opentelemetry.io/docs/collector/deploy/gateway/
+reviewedBy: []

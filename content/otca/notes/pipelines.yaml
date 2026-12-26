@@ -1,0 +1,35 @@
+summary:
+  en: Receivers → processors → exporters, for one type of data.
+  pt: Receivers → processors → exporters, para um tipo de dados.
+concepts:
+  - term:
+      en: Receiver
+      pt: Receiver
+    text:
+      en: otlp, prometheus, filelog, zipkin. At least one.
+      pt: otlp, prometheus, filelog, zipkin. Pelo menos um.
+  - term:
+      en: Processor
+      pt: Processor
+    text:
+      en: Optional. They run in the order of the list.
+      pt: Opcional. Correm na ordem da lista.
+  - term:
+      en: Exporter
+      pt: Exporter
+    text:
+      en: otlp_grpc, otlp_http, debug, prometheus. At least one.
+      pt: otlp_grpc, otlp_http, debug, prometheus. Pelo menos um.
+  - term:
+      en: Connector
+      pt: Connector
+    text:
+      en: "The end of one pipeline, and the start of another: spanmetrics."
+      pt: "O fim de uma pipeline, e o início de outra: spanmetrics."
+exam:
+  - en: memory_limiter goes first.
+    pt: O memory_limiter vai em primeiro.
+  - en: A shared receiver gives all the data to each pipeline.
+    pt: Um receiver partilhado dá todos os dados a cada pipeline.
+  - en: "Batches: the batch processor, or batch in the queue of the exporter."
+    pt: "Lotes: o batch processor, ou batch na fila do exporter."

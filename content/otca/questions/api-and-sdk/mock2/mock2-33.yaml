@@ -1,0 +1,12 @@
+topic: sdk-pipelines
+question: The queue of the batch span processor is full. What happens to the next span?
+correct: It is dropped
+wrong:
+  - It is written to the disk
+  - It stops the request
+  - It is sent at once
+explanation:
+  en: The application is more important. Give the processor a bigger queue, or sample more.
+  pt: A aplicação é mais importante. Dá ao processor uma fila maior, ou faz mais sampling.
+source: https://opentelemetry.io/docs/specs/otel/trace/sdk/
+reviewedBy: []

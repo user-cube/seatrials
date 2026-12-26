@@ -1,0 +1,12 @@
+topic: debugging-pipelines
+question: How do you check a Collector configuration file, without starting the Collector?
+correct: otelcol validate --config=config.yaml
+wrong:
+  - otelcol components --config=config.yaml
+  - otelcol start --test=config.yaml
+  - otelcol debug --file=config.yaml
+explanation:
+  en: It is good for a CI pipeline. components shows what this distribution includes.
+  pt: É bom para um pipeline de CI. components mostra o que esta distribuição inclui.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []

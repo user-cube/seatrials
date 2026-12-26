@@ -1,0 +1,12 @@
+topic: collector-configuration
+question: The otlp receiver listens on localhost:4317 in a container, and other Pods cannot reach it. What do you change?
+correct: The endpoint, to the address of the Pod or 0.0.0.0
+wrong:
+  - The name of the receiver, to the name of the Pod
+  - The exporter, to a protocol without any encryption
+  - The pipeline, to a type that accepts other Pods
+explanation:
+  en: localhost is the safe default. On a shared host, use only the interface that you need.
+  pt: localhost é o valor seguro por omissão. Num host partilhado, usa só a interface de que precisas.
+source: https://opentelemetry.io/docs/security/config-best-practices/
+reviewedBy: []

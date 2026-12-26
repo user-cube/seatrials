@@ -1,0 +1,12 @@
+topic: semantic-conventions
+question: You need an attribute that no convention has. How do you choose its name?
+correct: With your own prefix, such as shop.order.id
+wrong:
+  - With the prefix otel, such as otel.order.id
+  - Without a prefix, such as id, because it is short
+  - With a number, such as 1001, because it is unique
+explanation:
+  en: So it does not collide with a future convention. The prefix otel is reserved.
+  pt: Assim não colide com uma convenção futura. O prefixo otel está reservado.
+source: https://opentelemetry.io/docs/specs/semconv/general/naming/
+reviewedBy: []

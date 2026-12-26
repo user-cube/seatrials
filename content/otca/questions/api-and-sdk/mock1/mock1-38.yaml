@@ -1,0 +1,12 @@
+topic: agents
+question: How does the OpenTelemetry Operator know which Pods must be instrumented automatically?
+correct: By an annotation on the Pod or on the namespace
+wrong:
+  - By the name of the image, which ends with otel
+  - By a file that you copy to each one of the nodes
+  - By the number of requests that each Pod receives
+explanation:
+  en: 'For example, instrumentation.opentelemetry.io/inject-java: "true". An Instrumentation object has the settings.'
+  pt: 'Por exemplo, instrumentation.opentelemetry.io/inject-java: "true". Um objeto Instrumentation tem as configurações.'
+source: https://opentelemetry.io/docs/platforms/kubernetes/operator/automatic/
+reviewedBy: []

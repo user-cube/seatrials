@@ -1,0 +1,12 @@
+topic: data-model
+question: What do you call a span without a parent?
+correct: A root span
+wrong:
+  - A client span
+  - An open span
+  - A linked span
+explanation:
+  en: It usually has the time of the whole request. Each trace has one, at the start.
+  pt: Normalmente tem o tempo de todo o pedido. Cada trace tem um, no início.
+source: https://opentelemetry.io/docs/concepts/signals/traces/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: pipelines
+question: What is the job of the memory_limiter processor?
+correct: It refuses data before the Collector has no more memory
+wrong:
+  - It gives the Collector more memory when it needs some
+  - It limits the size of each attribute that goes through
+  - It deletes the oldest data in the memory of the backend
+explanation:
+  en: Put it first in the pipeline. The sender gets an error, and can try again.
+  pt: Põe-no em primeiro na pipeline. Quem envia recebe um erro, e pode tentar outra vez.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: agents
+question: In Kubernetes, you change the Instrumentation object. The running Pods do not change. Why?
+correct: It is used only when a Pod is created
+wrong:
+  - It is used only after one whole day
+  - It is used only in the namespace default
+  - It is used only by Pods with two containers
+explanation:
+  en: The Operator adds an init container and variables to a new Pod. Restart the Deployment.
+  pt: O Operator acrescenta um init container e variáveis a um Pod novo. Reinicia o Deployment.
+source: https://opentelemetry.io/docs/platforms/kubernetes/operator/automatic/
+reviewedBy: []

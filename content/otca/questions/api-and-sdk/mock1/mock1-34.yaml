@@ -1,0 +1,12 @@
+topic: context-propagation
+question: Which HTTP header does OpenTelemetry use by default to send the trace context?
+correct: traceparent
+wrong:
+  - x-request-id
+  - x-trace-token
+  - authorization
+explanation:
+  en: It is a standard of the W3C. tracestate and baggage are separate headers.
+  pt: É um standard do W3C. tracestate e baggage são cabeçalhos separados.
+source: https://opentelemetry.io/docs/concepts/context-propagation/
+reviewedBy: []

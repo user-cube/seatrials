@@ -1,0 +1,12 @@
+topic: composability-and-extension
+question: You publish a library that others use. On which package should it depend?
+correct: Only on the API
+wrong:
+  - Only on the SDK
+  - On the API and an exporter
+  - On the SDK and the Collector
+explanation:
+  en: The user of the library decides which SDK, which sampler and which exporter.
+  pt: É o utilizador da biblioteca que decide que SDK, que sampler e que exporter.
+source: https://opentelemetry.io/docs/concepts/instrumentation/libraries/
+reviewedBy: []

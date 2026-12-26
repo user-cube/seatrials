@@ -1,0 +1,33 @@
+summary:
+  en: The API is what you call. The SDK is what does the work.
+  pt: A API é o que tu chamas. O SDK é o que faz o trabalho.
+concepts:
+  - term:
+      en: API
+      pt: API
+    text:
+      en: For libraries. Without an SDK it does nothing, and it is safe.
+      pt: Para bibliotecas. Sem um SDK não faz nada, e é segura.
+  - term:
+      en: SDK
+      pt: SDK
+    text:
+      en: "For the application: sampler, processors, exporters."
+      pt: "Para a aplicação: sampler, processors, exporters."
+  - term:
+      en: TracerProvider
+      pt: TracerProvider
+    text:
+      en: Has the configuration, and creates the tracers.
+      pt: Tem a configuração, e cria os tracers.
+  - term:
+      en: Resource detector
+      pt: Resource detector
+    text:
+      en: Finds the host, the container or the cloud.
+      pt: Descobre o host, o container ou a cloud.
+exam:
+  - en: "Your own parts: span processor, exporter, sampler, propagator."
+    pt: "Peças tuas: span processor, exporter, sampler, propagator."
+  - en: A new backend is a new exporter. The instrumentation stays.
+    pt: Um backend novo é um exporter novo. A instrumentação fica.

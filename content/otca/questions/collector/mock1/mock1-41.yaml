@@ -1,0 +1,12 @@
+topic: collector-configuration
+question: The Collector must get a password from the environment. What do you write in its configuration?
+correct: ${env:BACKEND_PASSWORD}
+wrong:
+  - "{{ BACKEND_PASSWORD }}"
+  - "%BACKEND_PASSWORD%"
+  - "@file(BACKEND_PASSWORD)"
+explanation:
+  en: So the password is not in the file. For a real $, write $$.
+  pt: Assim, a password não está no ficheiro. Para um $ real, escreve $$.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []

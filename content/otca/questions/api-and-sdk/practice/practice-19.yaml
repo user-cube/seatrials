@@ -1,0 +1,12 @@
+topic: sdk-pipelines
+question: Which decision of a sampler gives a span that is recorded, but not exported?
+correct: RECORD_ONLY
+wrong:
+  - DROP
+  - RECORD_AND_SAMPLE
+  - EXPORT_LATER
+explanation:
+  en: The processors see the span, but the sampled flag is not set.
+  pt: Os processors veem o span, mas a flag sampled não está definida.
+source: https://opentelemetry.io/docs/specs/otel/trace/sdk/
+reviewedBy: []

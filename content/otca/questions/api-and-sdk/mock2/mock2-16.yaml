@@ -1,0 +1,12 @@
+topic: composability-and-extension
+question: An application uses the API, but no SDK is installed. What happens?
+correct: The calls do nothing, and there are no errors
+wrong:
+  - The application stops with an error at the start
+  - The telemetry is written to a file on the disk
+  - The telemetry goes to a public Collector
+explanation:
+  en: This is the no-op implementation. So a library with instrumentation is safe for everybody.
+  pt: Esta é a implementação no-op. Assim, uma biblioteca com instrumentação é segura para todos.
+source: https://opentelemetry.io/docs/specs/otel/overview/
+reviewedBy: []

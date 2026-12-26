@@ -1,0 +1,12 @@
+topic: deployment
+question: What is an advantage of the gateway pattern?
+correct: One central place for the credentials and the rules
+wrong:
+  - One hop less between the application and the backend
+  - One copy of the data in each of the applications
+  - One backend that does not need any storage at all
+explanation:
+  en: The disadvantage is one more thing to operate. Agents and a gateway are often used together.
+  pt: A desvantagem é mais uma coisa para operar. Agentes e um gateway são muitas vezes usados juntos.
+source: https://opentelemetry.io/docs/collector/deploy/gateway/
+reviewedBy: []

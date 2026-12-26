@@ -1,0 +1,12 @@
+topic: error-handling
+question: The Collector restarts, and the data in its queue is lost. How do you avoid it?
+correct: With a persistent queue, in file_storage
+wrong:
+  - With a bigger queue, only in the memory
+  - With a shorter time between two retries
+  - With one more receiver in the pipeline
+explanation:
+  en: Set storage in sending_queue. The data is then on the disk, and is sent after the restart.
+  pt: Define storage em sending_queue. Os dados estão então no disco, e são enviados depois do reinício.
+source: https://opentelemetry.io/docs/collector/resiliency/
+reviewedBy: []

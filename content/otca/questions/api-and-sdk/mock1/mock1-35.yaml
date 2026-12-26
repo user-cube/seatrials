@@ -1,0 +1,12 @@
+topic: context-propagation
+question: What do inject and extract do in a propagator?
+correct: inject writes the context to a carrier, extract reads it
+wrong:
+  - inject reads the context of a carrier, extract writes it
+  - inject adds a new span to a trace, extract removes it
+  - inject starts the exporter, and extract stops it again
+explanation:
+  en: The carrier can be the headers of a request, or the metadata of a message.
+  pt: O carrier podem ser os cabeçalhos de um pedido, ou os metadados de uma mensagem.
+source: https://opentelemetry.io/docs/specs/otel/context/api-propagators/
+reviewedBy: []

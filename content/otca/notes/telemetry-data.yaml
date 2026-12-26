@@ -1,0 +1,33 @@
+summary:
+  en: "Observability: understand a system from its output. The output is the telemetry."
+  pt: "Observabilidade: compreender um sistema pelo que ele emite. O que ele emite é a telemetria."
+concepts:
+  - term:
+      en: Trace
+      pt: Trace
+    text:
+      en: The path of one request.
+      pt: O caminho de um pedido.
+  - term:
+      en: Metric
+      pt: Métrica
+    text:
+      en: A number over time.
+      pt: Um número ao longo do tempo.
+  - term:
+      en: Log
+      pt: Log
+    text:
+      en: A record of an event, with a time.
+      pt: Um registo de um evento, com uma hora.
+  - term:
+      en: OTLP
+      pt: OTLP
+    text:
+      en: The protocol that carries all of them.
+      pt: O protocolo que transporta todos.
+exam:
+  - en: OpenTelemetry creates and sends. It is not a backend and has no dashboards.
+    pt: O OpenTelemetry cria e envia. Não é um backend e não tem dashboards.
+  - en: It comes from OpenTracing and OpenCensus.
+    pt: Vem do OpenTracing e do OpenCensus.

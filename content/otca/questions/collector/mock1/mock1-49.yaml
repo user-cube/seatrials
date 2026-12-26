@@ -1,0 +1,12 @@
+topic: pipelines
+question: What is a connector?
+correct: An exporter of one pipeline, and a receiver of another
+wrong:
+  - A cable between the Collector and its own database
+  - A processor that is shared by all of the pipelines
+  - An extension that shows the state of the Collector
+explanation:
+  en: For example, spanmetrics reads traces, and creates metrics from them.
+  pt: Por exemplo, spanmetrics lê traces, e cria métricas a partir deles.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []

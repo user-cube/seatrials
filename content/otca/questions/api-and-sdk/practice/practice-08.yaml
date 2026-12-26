@@ -1,0 +1,12 @@
+topic: data-model
+question: What is a monotonic sum?
+correct: A sum that can only grow, or start again from zero
+wrong:
+  - A sum that has always the same value in each report
+  - A sum that can only be read by one single backend
+  - A sum that has only one attribute and one value
+explanation:
+  en: A Counter gives it. An UpDownCounter gives a sum that is not monotonic.
+  pt: Um Counter dá-a. Um UpDownCounter dá uma soma que não é monotónica.
+source: https://opentelemetry.io/docs/specs/otel/metrics/data-model/
+reviewedBy: []

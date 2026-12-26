@@ -1,0 +1,12 @@
+topic: signals
+question: You want the 95th percentile of the response time. Which instrument do you use?
+correct: Histogram
+wrong:
+  - Counter
+  - Gauge
+  - UpDownCounter
+explanation:
+  en: It counts the values in buckets, and the backend calculates the percentile.
+  pt: Conta os valores em buckets, e o backend calcula o percentil.
+source: https://opentelemetry.io/docs/concepts/signals/metrics/
+reviewedBy: []

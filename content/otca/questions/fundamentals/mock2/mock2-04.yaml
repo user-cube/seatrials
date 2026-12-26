@@ -1,0 +1,12 @@
+topic: semantic-conventions
+question: What do the semantic conventions define?
+correct: Names, types and meanings of attributes and metrics
+wrong:
+  - Prices, sizes and dates of the stored telemetry
+  - Colors, forms and titles of the dashboards
+  - Users, roles and passwords of the Collector
+explanation:
+  en: They also define span names and kinds, for HTTP, databases, messages and more.
+  pt: Também definem nomes e tipos de spans, para HTTP, bases de dados, mensagens e mais.
+source: https://opentelemetry.io/docs/concepts/semantic-conventions/
+reviewedBy: []

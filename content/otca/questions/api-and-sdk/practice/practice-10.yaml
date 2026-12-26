@@ -1,0 +1,12 @@
+topic: composability-and-extension
+question: What is a TracerProvider?
+correct: It has the configuration, and creates the tracers
+wrong:
+  - It has the backend, and stores all of the traces
+  - It has the headers, and sends them to a service
+  - It has the passwords, and gives them to the users
+explanation:
+  en: An application normally has one. Metrics have a MeterProvider, and logs a LoggerProvider.
+  pt: Uma aplicação tem normalmente um. As métricas têm um MeterProvider, e os logs um LoggerProvider.
+source: https://opentelemetry.io/docs/concepts/signals/traces/
+reviewedBy: []

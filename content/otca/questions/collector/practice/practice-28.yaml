@@ -1,0 +1,12 @@
+topic: scaling
+question: Which sign tells you to look at more capacity, according to the documentation?
+correct: The exporter queue is at 60 to 70% of its capacity
+wrong:
+  - The Collector has been running for more than 30 days
+  - The configuration has more than three pipelines in it
+  - The number of receivers is higher than the exporters
+explanation:
+  en: Compare otelcol_exporter_queue_size with otelcol_exporter_queue_capacity.
+  pt: Compara otelcol_exporter_queue_size com otelcol_exporter_queue_capacity.
+source: https://opentelemetry.io/docs/collector/scaling/
+reviewedBy: []

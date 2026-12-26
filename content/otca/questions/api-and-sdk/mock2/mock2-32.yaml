@@ -1,0 +1,12 @@
+topic: sdk-pipelines
+question: What is an exemplar?
+correct: An example measurement in a metric, with its trace ID
+wrong:
+  - An example configuration in the documentation of the SDK
+  - An example trace that the SDK creates for each test
+  - An example log that shows the format of all the others
+explanation:
+  en: From a slow point in a chart, you can open the trace of a real request.
+  pt: A partir de um ponto lento num gráfico, podes abrir o trace de um pedido real.
+source: https://opentelemetry.io/docs/specs/otel/metrics/data-model/
+reviewedBy: []

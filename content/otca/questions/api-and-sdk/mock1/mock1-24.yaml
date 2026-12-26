@@ -1,0 +1,12 @@
+topic: signals
+question: What is a span?
+correct: One operation, with a start and an end
+wrong:
+  - One request, with all of its services
+  - One server, with all of its processes
+  - One number, with the time of its reading
+explanation:
+  en: Many spans with the same trace ID make a trace.
+  pt: Muitos spans com o mesmo trace ID fazem um trace.
+source: https://opentelemetry.io/docs/concepts/signals/traces/
+reviewedBy: []

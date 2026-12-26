@@ -1,0 +1,12 @@
+topic: transforming-data
+question: What is tail sampling?
+correct: The decision is made after the spans of the trace arrived
+wrong:
+  - The decision is made before the first span of the trace
+  - The last span of each trace is always deleted by the SDK
+  - The last ten traces of each hour are kept in the backend
+explanation:
+  en: So you can keep all the traces with errors, or the slow ones. It needs memory, because it waits.
+  pt: Assim podes guardar todos os traces com erros, ou os lentos. Precisa de memória, porque espera.
+source: https://opentelemetry.io/docs/concepts/sampling/
+reviewedBy: []

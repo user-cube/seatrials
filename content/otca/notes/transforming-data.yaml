@@ -1,0 +1,35 @@
+summary:
+  en: Clean, reduce and complete the data, before it leaves.
+  pt: Limpar, reduzir e completar os dados, antes de saírem.
+concepts:
+  - term:
+      en: transform
+      pt: transform
+    text:
+      en: "Changes data, with OTTL: set, delete_key, replace_pattern."
+      pt: "Muda dados, com OTTL: set, delete_key, replace_pattern."
+  - term:
+      en: filter
+      pt: filter
+    text:
+      en: Drops what matches.
+      pt: Descarta o que corresponde.
+  - term:
+      en: k8sattributes, resourcedetection
+      pt: k8sattributes, resourcedetection
+    text:
+      en: Add the Pod / the host and the cloud.
+      pt: Acrescentam o Pod / o host e a cloud.
+  - term:
+      en: tail_sampling
+      pt: tail_sampling
+    text:
+      en: "Decides when the trace is there: keep errors and slow ones."
+      pt: "Decide quando o trace lá está: guardar erros e lentos."
+exam:
+  - en: "Head: at the start, cheap. Tail: at the end, needs memory."
+    pt: "Head: no início, barato. Tail: no fim, precisa de memória."
+  - en: "Metrics from spans: before the sampling."
+    pt: "Métricas a partir de spans: antes do sampling."
+  - en: "Remove personal data here. Better: do not collect it."
+    pt: "Remove aqui os dados pessoais. Melhor: não os recolher."

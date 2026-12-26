@@ -1,0 +1,12 @@
+topic: telemetry-data
+question: Which three kinds of telemetry are the best known?
+correct: Traces, metrics and logs
+wrong:
+  - Alerts, charts and tickets
+  - Hosts, networks and disks
+  - Tests, builds and releases
+explanation:
+  en: OpenTelemetry calls them signals. Baggage is a signal too, and profiles are a newer one.
+  pt: O OpenTelemetry chama-lhes sinais. A baggage também é um sinal, e os profiles são um mais novo.
+source: https://opentelemetry.io/docs/concepts/signals/
+reviewedBy: []

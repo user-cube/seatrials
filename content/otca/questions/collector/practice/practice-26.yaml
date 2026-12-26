@@ -1,0 +1,12 @@
+topic: deployment
+question: Two Collectors write the same metric with the same attributes. What is the problem?
+correct: The points of the two are mixed in one time series
+wrong:
+  - The backend refuses the two of them for one day
+  - The Collectors close the connection of each other
+  - The metric is converted to a trace with two spans
+explanation:
+  en: This is the single-writer principle. Add an attribute, such as the Pod or the host, to tell them apart.
+  pt: Este é o princípio single-writer. Acrescenta um atributo, como o Pod ou o host, para os distinguir.
+source: https://opentelemetry.io/docs/collector/deploy/gateway/
+reviewedBy: []

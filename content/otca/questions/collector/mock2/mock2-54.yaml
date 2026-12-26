@@ -1,0 +1,12 @@
+topic: transforming-data
+question: What does the resourcedetection processor add?
+correct: Data about the host and the cloud, such as the region
+wrong:
+  - Data about the user, such as the country and the name
+  - Data about the price of each span in the backend
+  - Data about the errors, such as the line of the code
+explanation:
+  en: It asks the environment, for example the metadata service of the cloud.
+  pt: Pergunta ao ambiente, por exemplo ao serviço de metadados da cloud.
+source: https://opentelemetry.io/docs/collector/transforming-telemetry/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: debugging-pipelines
+question: What are zPages?
+correct: Web pages in the Collector, with live data for debugging
+wrong:
+  - Web pages in the backend, with the invoices of each month
+  - Web pages of the project, with the names of all the authors
+  - Web pages in the SDK, with the source code of each of the spans
+explanation:
+  en: It is an extension, on port 55679. /debug/tracez shows running spans and errors.
+  pt: É uma extensão, na porta 55679. /debug/tracez mostra spans em curso e erros.
+source: https://opentelemetry.io/docs/collector/troubleshooting/
+reviewedBy: []

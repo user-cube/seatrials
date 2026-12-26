@@ -1,0 +1,12 @@
+topic: data-model
+question: What does the instrumentation scope tell you?
+correct: Which library or module created the telemetry
+wrong:
+  - Which user or team can read the telemetry
+  - Which network or region has the telemetry
+  - Which hour or day is the end of the telemetry
+explanation:
+  en: It has a name, and usually a version. You give them when you ask for a tracer or a meter.
+  pt: Tem um nome, e normalmente uma versão. Dás os dois quando pedes um tracer ou um meter.
+source: https://opentelemetry.io/docs/concepts/instrumentation-scope/
+reviewedBy: []

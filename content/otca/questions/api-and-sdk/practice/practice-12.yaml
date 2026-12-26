@@ -1,0 +1,12 @@
+topic: sdk-configuration
+question: What is OTEL_CONFIG_FILE for?
+correct: It gives the SDK a YAML file with its whole configuration
+wrong:
+  - It gives the Collector a new place for its log files
+  - It gives the backend a list with the users of a service
+  - It gives the agent a copy of the code of the application
+explanation:
+  en: It can say more than the environment variables, such as Views. The file then has priority over them.
+  pt: Pode dizer mais do que as variáveis de ambiente, como Views. O ficheiro tem então prioridade sobre elas.
+source: https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/
+reviewedBy: []

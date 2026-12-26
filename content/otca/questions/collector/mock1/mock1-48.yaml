@@ -1,0 +1,12 @@
+topic: pipelines
+question: Which parts does every pipeline of the Collector need?
+correct: At least one receiver and one exporter
+wrong:
+  - At least one processor and one exporter
+  - At least one receiver and one extension
+  - At least one connector and one processor
+explanation:
+  en: Processors are optional, but memory_limiter is recommended.
+  pt: Os processors são opcionais, mas memory_limiter é recomendado.
+source: https://opentelemetry.io/docs/collector/architecture/
+reviewedBy: []

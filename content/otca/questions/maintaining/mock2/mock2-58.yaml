@@ -1,0 +1,12 @@
+topic: error-handling
+question: The backend is down for two minutes. What does an OTLP exporter of the Collector do by default?
+correct: It keeps the data in a queue, and tries again
+wrong:
+  - It deletes the data at once, and writes a log
+  - It stops the receivers, and exits with an error
+  - It sends the data back to the application
+explanation:
+  en: The wait gets longer each time. After 5 minutes, or with a full queue, data is lost.
+  pt: A espera fica maior de cada vez. Depois de 5 minutos, ou com a fila cheia, perdem-se dados.
+source: https://opentelemetry.io/docs/collector/resiliency/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: transforming-data
+question: What is OTTL?
+correct: A language to change and filter telemetry in the Collector
+wrong:
+  - A protocol to send telemetry from the SDK to a backend
+  - A format to keep telemetry in the files of the Collector
+  - A program to draw charts of the telemetry of a service
+explanation:
+  en: OpenTelemetry Transformation Language. The transform and filter processors use it.
+  pt: OpenTelemetry Transformation Language. Os processors transform e filter usam-na.
+source: https://opentelemetry.io/docs/collector/transforming-telemetry/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: semantic-conventions
+question: What is a good name for the span of GET /users/42?
+correct: GET /users/{id}
+wrong:
+  - GET /users/42
+  - request-42
+  - example.com/users/42
+explanation:
+  en: A span name needs few different values, so that you can group by it. The real path goes in an attribute.
+  pt: Um nome de span precisa de poucos valores diferentes, para poderes agrupar por ele. O caminho real vai num atributo.
+source: https://opentelemetry.io/docs/specs/semconv/http/http-spans/
+reviewedBy: []

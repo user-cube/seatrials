@@ -1,0 +1,12 @@
+topic: signals
+question: Which span kind does a span have, if you do not choose one?
+correct: INTERNAL
+wrong:
+  - SERVER
+  - CLIENT
+  - CONSUMER
+explanation:
+  en: It is for work inside the process, without a call to another service.
+  pt: É para trabalho dentro do processo, sem uma chamada a outro serviço.
+source: https://opentelemetry.io/docs/specs/otel/trace/api/
+reviewedBy: []

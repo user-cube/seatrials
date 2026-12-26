@@ -1,0 +1,12 @@
+topic: scaling
+question: Which kind of Collector is the easiest to scale?
+correct: Stateless ones, with replicas behind a load balancer
+wrong:
+  - Those that scrape targets, with the same list in each
+  - Those with tail sampling, with a normal load balancer
+  - Those with a disk, with one volume for all of them
+explanation:
+  en: They only receive and send. Scrapers and tail sampling need more planning.
+  pt: Só recebem e enviam. Os que fazem scraping e o tail sampling precisam de mais planeamento.
+source: https://opentelemetry.io/docs/collector/scaling/
+reviewedBy: []

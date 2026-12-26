@@ -1,0 +1,12 @@
+topic: sdk-configuration
+question: What are the default ports of OTLP?
+correct: 4317 for gRPC and 4318 for HTTP
+wrong:
+  - 4318 for gRPC and 4317 for HTTP
+  - 9090 for gRPC and 9091 for HTTP
+  - 8888 for gRPC and 8889 for HTTP
+explanation:
+  en: "Many problems are only a wrong port: gRPC sent to 4318, or HTTP sent to 4317."
+  pt: "Muitos problemas são só uma porta errada: gRPC enviado para 4318, ou HTTP enviado para 4317."
+source: https://opentelemetry.io/docs/specs/otel/protocol/exporter/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: analysis-and-outcomes
+question: What is an SLO?
+correct: A target for the reliability of a service
+wrong:
+  - A tool that measures the time of a request
+  - A contract with a price for each of the errors
+  - A list of the last problems of a service
+explanation:
+  en: For example, 99.9% of the requests in less than 300 ms. The SLI is the measurement.
+  pt: Por exemplo, 99,9% dos pedidos em menos de 300 ms. O SLI é a medição.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

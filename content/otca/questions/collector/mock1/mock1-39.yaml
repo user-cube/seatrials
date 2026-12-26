@@ -1,0 +1,12 @@
+topic: collector-configuration
+question: A receiver is configured in the receivers section, but it does nothing. What is missing?
+correct: It is not in a pipeline of the service section
+wrong:
+  - It is not in the same file as the processors
+  - It does not have the same name as an exporter
+  - It does not have a number after its name
+explanation:
+  en: A component works only when the service section uses it.
+  pt: Um componente só funciona quando a secção service o usa.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []

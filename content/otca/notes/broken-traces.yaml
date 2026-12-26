@@ -1,0 +1,27 @@
+summary:
+  en: "One request, but two traces: the context was lost on the way."
+  pt: "Um pedido, mas dois traces: o context perdeu-se no caminho."
+concepts:
+  - term:
+      en: Header missing
+      pt: Falta o cabeçalho
+    text:
+      en: A proxy removes it, or a client is not instrumented.
+      pt: Um proxy remove-o, ou um cliente não está instrumentado.
+  - term:
+      en: Different formats
+      pt: Formatos diferentes
+    text:
+      en: One uses B3, the other W3C. Set OTEL_PROPAGATORS.
+      pt: Um usa B3, o outro W3C. Define OTEL_PROPAGATORS.
+  - term:
+      en: Threads
+      pt: Threads
+    text:
+      en: The context does not go to a new thread alone.
+      pt: O context não vai sozinho para uma thread nova.
+exam:
+  - en: "A missing parent: lost data, or different sampling."
+    pt: "Falta um pai: dados perdidos, ou sampling diferente."
+  - en: Look at the traceparent on both sides.
+    pt: Vê o traceparent dos dois lados.

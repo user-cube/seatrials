@@ -1,0 +1,12 @@
+topic: deployment
+question: What does the tool ocb do?
+correct: It builds a Collector with only the components you need
+wrong:
+  - It opens the web page with all the traces of a cluster
+  - It changes the configuration of a Collector while it runs
+  - It compares the prices of the most popular backends
+explanation:
+  en: A smaller program has fewer security problems. The input is a YAML file.
+  pt: Um programa mais pequeno tem menos problemas de segurança. A entrada é um ficheiro YAML.
+source: https://opentelemetry.io/docs/collector/extend/ocb/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: telemetry-data
+question: What is observability?
+correct: You can understand a system from outside, by its output
+wrong:
+  - You can stop a system from outside, when it uses too much
+  - You can see the source code of a system on one web page
+  - You can start a system again after a problem, by a script
+explanation:
+  en: You can also ask new questions, without new code. For this, the system must emit telemetry.
+  pt: Podes também fazer perguntas novas, sem código novo. Para isso, o sistema tem de emitir telemetria.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

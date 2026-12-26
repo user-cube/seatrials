@@ -1,0 +1,12 @@
+topic: sdk-configuration
+question: How do you give a service its name, without a change in the code?
+correct: With OTEL_SERVICE_NAME
+wrong:
+  - With OTEL_TRACES_SAMPLER
+  - With OTEL_LOG_LEVEL
+  - With OTEL_PROPAGATORS
+explanation:
+  en: Other attributes go in OTEL_RESOURCE_ATTRIBUTES, such as deployment.environment.name=production.
+  pt: Outros atributos vão em OTEL_RESOURCE_ATTRIBUTES, como deployment.environment.name=production.
+source: https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/
+reviewedBy: []

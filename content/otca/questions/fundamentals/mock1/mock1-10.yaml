@@ -1,0 +1,12 @@
+topic: analysis-and-outcomes
+question: A request goes through ten services and is slow. Which signal shows where the time is lost?
+correct: A trace
+wrong:
+  - A metric
+  - A log
+  - A baggage entry
+explanation:
+  en: Each span has a start and an end, so the longest part is easy to see.
+  pt: Cada span tem um início e um fim, por isso a parte mais longa é fácil de ver.
+source: https://opentelemetry.io/docs/concepts/signals/traces/
+reviewedBy: []

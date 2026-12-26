@@ -1,0 +1,12 @@
+topic: context-propagation
+question: A traceparent header ends with -01. What does it mean?
+correct: The trace is sampled
+wrong:
+  - The trace has one span
+  - The trace has one error
+  - The trace is the first one
+explanation:
+  en: These are the trace flags. 03 is sampled too, with a random trace ID. With 00, the caller did not keep the trace.
+  pt: Estas são as trace flags. 03 também é sampled, com um trace ID aleatório. Com 00, quem chamou não guardou o trace.
+source: https://www.w3.org/TR/trace-context/
+reviewedBy: []

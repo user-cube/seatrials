@@ -1,0 +1,35 @@
+summary:
+  en: Define a component, and then use it in service. Without the second step, it does nothing.
+  pt: Define um componente, e depois usa-o em service. Sem o segundo passo, não faz nada.
+concepts:
+  - term:
+      en: type/name
+      pt: tipo/nome
+    text:
+      en: "otlp_grpc/backup: a second one of the same type."
+      pt: "otlp_grpc/backup: um segundo do mesmo tipo."
+  - term:
+      en: ${env:NAME}
+      pt: ${env:NOME}
+    text:
+      en: A value from the environment. $$ is a real $.
+      pt: Um valor do ambiente. $$ é um $ real.
+  - term:
+      en: extensions
+      pt: extensions
+    text:
+      en: health_check, zpages, file_storage, authentication.
+      pt: health_check, zpages, file_storage, autenticação.
+  - term:
+      en: --config
+      pt: --config
+    text:
+      en: It can be given many times. The last one wins.
+      pt: Pode ser dado várias vezes. O último ganha.
+exam:
+  - en: otelcol validate checks the file.
+    pt: otelcol validate verifica o ficheiro.
+  - en: The older names of otlp_grpc and otlp_http are otlp and otlphttp.
+    pt: Os nomes antigos de otlp_grpc e otlp_http são otlp e otlphttp.
+  - en: A receiver listens on localhost by default. In a container, change it.
+    pt: Um receiver escuta em localhost por omissão. Num container, muda isso.

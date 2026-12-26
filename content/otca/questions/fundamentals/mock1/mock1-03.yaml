@@ -1,0 +1,12 @@
+topic: telemetry-data
+question: What does OpenTelemetry not do?
+correct: It does not store the data, or show it on dashboards
+wrong:
+  - It does not create the traces, or give an ID to them
+  - It does not work with metrics, or with older libraries
+  - It does not send the data, or have a protocol for this
+explanation:
+  en: It creates, collects and exports telemetry. A backend, such as Jaeger or Prometheus, keeps it.
+  pt: Cria, recolhe e exporta telemetria. Um backend, como o Jaeger ou o Prometheus, guarda-a.
+source: https://opentelemetry.io/docs/what-is-opentelemetry/
+reviewedBy: []

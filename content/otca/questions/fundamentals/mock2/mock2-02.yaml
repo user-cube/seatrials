@@ -1,0 +1,12 @@
+topic: telemetry-data
+question: Which two older projects joined to become OpenTelemetry?
+correct: OpenTracing and OpenCensus
+wrong:
+  - Prometheus and Grafana
+  - Jaeger and Zipkin
+  - Fluentd and StatsD
+explanation:
+  en: It is a project of the CNCF. Jaeger is a backend, and works with OpenTelemetry.
+  pt: É um projeto da CNCF. O Jaeger é um backend, e funciona com o OpenTelemetry.
+source: https://opentelemetry.io/docs/what-is-opentelemetry/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: The trace ID travels with the request, so that all the spans join.
+  pt: O trace ID viaja com o pedido, para que todos os spans se juntem.
+concepts:
+  - term:
+      en: traceparent
+      pt: traceparent
+    text:
+      en: version-trace ID-parent ID-flags. 01 and 03 are sampled.
+      pt: versão-trace ID-parent ID-flags. 01 e 03 são sampled.
+  - term:
+      en: tracestate
+      pt: tracestate
+    text:
+      en: Additional data of each vendor.
+      pt: Dados adicionais de cada fabricante.
+  - term:
+      en: inject / extract
+      pt: inject / extract
+    text:
+      en: Write to the headers / read from them.
+      pt: Escrever nos cabeçalhos / ler deles.
+  - term:
+      en: OTEL_PROPAGATORS
+      pt: OTEL_PROPAGATORS
+    text:
+      en: tracecontext,baggage by default. Also b3, jaeger.
+      pt: tracecontext,baggage por omissão. Também b3, jaeger.
+exam:
+  - en: "Queues work too: the context is in the metadata of the message."
+    pt: "As filas também funcionam: o context está nos metadados da mensagem."
+  - en: Do not trust the headers from the internet.
+    pt: Não confies nos cabeçalhos que vêm da internet.

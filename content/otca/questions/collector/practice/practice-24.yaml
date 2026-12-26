@@ -1,0 +1,12 @@
+topic: collector-configuration
+question: You give the Collector two files with --config. What does it do?
+correct: It joins them, and the later one has priority
+wrong:
+  - It uses only the first, and ignores the other
+  - It starts two Collectors, with one file each
+  - It refuses to start, because one is the limit
+explanation:
+  en: So you can have a common file, and small changes for each environment.
+  pt: Assim podes ter um ficheiro comum, e pequenas mudanças para cada ambiente.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []

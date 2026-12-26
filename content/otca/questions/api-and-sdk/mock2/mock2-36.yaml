@@ -1,0 +1,12 @@
+topic: context-propagation
+question: How does the context get from a producer to a consumer, through a message queue?
+correct: In the metadata of the message
+wrong:
+  - In the name of the queue
+  - In the IP address of the broker
+  - In the resource of the producer
+explanation:
+  en: The producer injects, and the consumer extracts. The consumer can use it as the parent, or as a link.
+  pt: O producer faz inject, e o consumer faz extract. O consumer pode usá-lo como pai, ou como link.
+source: https://opentelemetry.io/docs/concepts/context-propagation/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: sdk-configuration
+question: Which sampler does the SDK use, if you set nothing?
+correct: parentbased_always_on
+wrong:
+  - parentbased_always_off
+  - traceidratio with 0.5
+  - a tail sampler
+explanation:
+  en: So all the new traces are kept. This is good for a start, but can be expensive with much traffic.
+  pt: Assim, todos os traces novos são guardados. É bom para começar, mas pode ser caro com muito tráfego.
+source: https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/
+reviewedBy: []

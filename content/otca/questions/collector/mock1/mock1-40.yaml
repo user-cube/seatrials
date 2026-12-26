@@ -1,0 +1,12 @@
+topic: collector-configuration
+question: What does the name otlp_grpc/second mean in the exporters?
+correct: A second exporter of the type otlp_grpc
+wrong:
+  - An exporter that starts after one second
+  - An exporter that is a copy for a failure
+  - An exporter with the version 2 of OTLP
+explanation:
+  en: The form is type/name. You need it for two components of the same type.
+  pt: A forma é tipo/nome. Precisas dela para dois componentes do mesmo tipo.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []

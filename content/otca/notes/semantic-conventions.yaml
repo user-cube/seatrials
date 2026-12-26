@@ -1,0 +1,27 @@
+summary:
+  en: Common names, so that data from different services fits together.
+  pt: Nomes comuns, para que dados de serviços diferentes encaixem.
+concepts:
+  - term:
+      en: service.name
+      pt: service.name
+    text:
+      en: "The name of the service. Without it: unknown_service."
+      pt: "O nome do serviço. Sem ele: unknown_service."
+  - term:
+      en: http.request.method
+      pt: http.request.method
+    text:
+      en: GET, POST… The same in every language.
+      pt: GET, POST… Igual em todas as linguagens.
+  - term:
+      en: Span name
+      pt: Nome do span
+    text:
+      en: GET /users/{id}, and not /users/42.
+      pt: GET /users/{id}, e não /users/42.
+exam:
+  - en: Your own attributes need your own prefix. otel. is reserved.
+    pt: Os teus atributos precisam do teu prefixo. otel. está reservado.
+  - en: Few different values in a span name, and in the attributes of a metric.
+    pt: Poucos valores diferentes no nome de um span, e nos atributos de uma métrica.

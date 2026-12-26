@@ -1,0 +1,12 @@
+topic: telemetry-data
+question: What is OTLP?
+correct: The protocol of OpenTelemetry for all its signals
+wrong:
+  - The query language of the OpenTelemetry backend
+  - The program that installs the agents on the hosts
+  - The list of the companies that support the project
+explanation:
+  en: It works over gRPC and over HTTP. Many backends accept it directly.
+  pt: Funciona sobre gRPC e sobre HTTP. Muitos backends aceitam-no diretamente.
+source: https://opentelemetry.io/docs/specs/otel/protocol/
+reviewedBy: []

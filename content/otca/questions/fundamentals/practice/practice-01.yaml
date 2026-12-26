@@ -1,0 +1,12 @@
+topic: telemetry-data
+question: What is a structured log?
+correct: A log with fields that a program can read, such as JSON
+wrong:
+  - A log with a title on each of the pages, such as a book
+  - A log that only the authors of a program can understand
+  - A log that is written in one line for each day of the week
+explanation:
+  en: You can search by a field, and not only by text. It is easier to convert to OpenTelemetry.
+  pt: Podes procurar por um campo, e não só por texto. É mais fácil de converter para OpenTelemetry.
+source: https://opentelemetry.io/docs/concepts/signals/logs/
+reviewedBy: []

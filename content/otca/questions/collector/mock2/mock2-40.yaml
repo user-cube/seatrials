@@ -1,0 +1,12 @@
+topic: collector-configuration
+question: What does an extension of the Collector do?
+correct: It adds something that is not about processing telemetry
+wrong:
+  - It adds one more attribute to each one of the spans
+  - It adds a longer time to the export of the data
+  - It adds a new signal type to the pipelines
+explanation:
+  en: Examples are health_check, authentication and file_storage. It is listed in service.extensions.
+  pt: Exemplos são health_check, autenticação e file_storage. É listada em service.extensions.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []

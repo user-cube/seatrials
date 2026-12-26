@@ -1,0 +1,12 @@
+topic: analysis-and-outcomes
+question: Why is the average response time not enough to know if the users are happy?
+correct: It hides the few requests that are very slow
+wrong:
+  - It is always higher than the real response time
+  - It counts each request more than one time
+  - It can be calculated only from the traces
+explanation:
+  en: Look at percentiles. A p99 of 5 seconds means that 1 of 100 requests is slower.
+  pt: Vê os percentis. Um p99 de 5 segundos quer dizer que 1 em 100 pedidos é mais lento.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

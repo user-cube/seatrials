@@ -1,0 +1,12 @@
+topic: sdk-configuration
+question: How often does the SDK export metrics by default?
+correct: Every 60 seconds
+wrong:
+  - Every second
+  - Every 5 minutes
+  - After each measurement
+explanation:
+  en: Change it with OTEL_METRIC_EXPORT_INTERVAL, in milliseconds.
+  pt: Muda isto com OTEL_METRIC_EXPORT_INTERVAL, em milissegundos.
+source: https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/
+reviewedBy: []

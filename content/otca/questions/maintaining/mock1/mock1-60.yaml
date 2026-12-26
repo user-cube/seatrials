@@ -1,0 +1,12 @@
+topic: schema-management
+question: What is a schema URL in the telemetry?
+correct: It says which version of the conventions the data follows
+wrong:
+  - It says which address the Collector must send the data to
+  - It says which web page has the dashboard for the data
+  - It says which user is allowed to change the data later
+explanation:
+  en: With it, a tool can convert the names from one version to another.
+  pt: Com ele, uma ferramenta pode converter os nomes de uma versão para outra.
+source: https://opentelemetry.io/docs/specs/otel/schemas/
+reviewedBy: []

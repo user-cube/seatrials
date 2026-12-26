@@ -1,0 +1,50 @@
+sources:
+  - - "OpenTelemetry: Environment variables"
+    - https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/
+  - - "OpenTelemetry: OTLP exporter"
+    - https://opentelemetry.io/docs/specs/otel/protocol/exporter/
+  - - "Collector: Internal telemetry"
+    - https://opentelemetry.io/docs/collector/internal-telemetry/
+  - - "Collector: Resiliency"
+    - https://opentelemetry.io/docs/collector/resiliency/
+items:
+  - value: 46%
+    text:
+      en: of the exam is the API and the SDK
+      pt: do exame é a API e o SDK
+  - value: "4317"
+    text:
+      en: OTLP over gRPC
+      pt: OTLP sobre gRPC
+  - value: "4318"
+    text:
+      en: OTLP over HTTP, with /v1/traces, /v1/metrics and /v1/logs
+      pt: OTLP sobre HTTP, com /v1/traces, /v1/metrics e /v1/logs
+  - value: "8888"
+    text:
+      en: the own metrics of the Collector
+      pt: as métricas do próprio Collector
+  - value: "55679"
+    text:
+      en: zPages
+      pt: zPages
+  - value: 60 s
+    text:
+      en: between two exports of metrics
+      pt: entre duas exportações de métricas
+  - value: 5 s
+    text:
+      en: the longest wait of the batch span processor. At most 512 spans together
+      pt: a maior espera do batch span processor. No máximo 512 spans juntos
+  - value: "2048"
+    text:
+      en: spans in the queue of the SDK. After this, they are dropped
+      pt: spans na fila do SDK. Depois disto, são descartados
+  - value: 5 min
+    text:
+      en: the Collector tries again to send, by default
+      pt: o Collector volta a tentar enviar, por omissão
+  - value: "128"
+    text:
+      en: attributes in a span, by default
+      pt: atributos num span, por omissão

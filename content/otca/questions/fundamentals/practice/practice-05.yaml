@@ -1,0 +1,12 @@
+topic: analysis-and-outcomes
+question: What does high cardinality mean in a metric?
+correct: Its attributes have very many different combinations
+wrong:
+  - Its value is higher than the limit of the alert
+  - Its name is used by very many different services
+  - Its values are exported many times in each second
+explanation:
+  en: Each combination is a time series, and costs memory. A user ID belongs in a span, not in a metric.
+  pt: Cada combinação é uma série temporal, e custa memória. Um ID de utilizador pertence a um span, não a uma métrica.
+source: https://opentelemetry.io/docs/specs/otel/metrics/sdk/
+reviewedBy: []

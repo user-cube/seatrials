@@ -1,0 +1,12 @@
+topic: instrumentation
+question: What is an instrumentation library?
+correct: A library that adds telemetry for another library
+wrong:
+  - A library that has the code of each of the backends
+  - A library that replaces the tests of an application
+  - A library that converts a language to another one
+explanation:
+  en: For example, one for an HTTP client. The best case is native instrumentation, inside the library itself.
+  pt: Por exemplo, uma para um cliente HTTP. O melhor caso é a instrumentação nativa, dentro da própria biblioteca.
+source: https://opentelemetry.io/docs/concepts/instrumentation/libraries/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: signals
+question: One job processes 50 messages, and each one has its own trace. How does the span of the job point to them?
+correct: With span links
+wrong:
+  - With 50 parents
+  - With 50 trace IDs
+  - With span events
+explanation:
+  en: A span has only one parent. A link connects it to spans in other traces.
+  pt: Um span tem só um pai. Um link liga-o a spans noutros traces.
+source: https://opentelemetry.io/docs/concepts/signals/traces/
+reviewedBy: []

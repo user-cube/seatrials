@@ -1,0 +1,12 @@
+topic: signals
+question: What happens to a span if your code never ends it?
+correct: It is not exported
+wrong:
+  - It is exported with an error
+  - It is ended by the backend
+  - It gets the duration zero
+explanation:
+  en: The processor gets a span only after its end. Use the form of your language that ends it automatically.
+  pt: O processor só recebe um span depois do fim. Usa a forma da tua linguagem que o termina automaticamente.
+source: https://opentelemetry.io/docs/specs/otel/trace/api/
+reviewedBy: []

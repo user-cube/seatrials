@@ -1,0 +1,12 @@
+topic: analysis-and-outcomes
+question: Which signal is the best for an alert on the error rate of a service?
+correct: Metrics, because they are small and already added up
+wrong:
+  - Traces, because each of the requests has all its details
+  - Logs, because each line has a text that people can read
+  - Baggage, because it goes from one service to the next one
+explanation:
+  en: After the alert, a trace shows where, and a log shows why.
+  pt: Depois do alerta, um trace mostra onde, e um log mostra porquê.
+source: https://opentelemetry.io/docs/concepts/observability-primer/
+reviewedBy: []

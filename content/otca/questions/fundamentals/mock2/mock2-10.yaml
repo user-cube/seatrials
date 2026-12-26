@@ -1,0 +1,12 @@
+topic: analysis-and-outcomes
+question: Why do teams sample their traces?
+correct: To pay less, and still see how the system works
+wrong:
+  - To see more, and to keep each one of the requests
+  - To make the clock of the servers more precise
+  - To hide the errors from the users of the system
+explanation:
+  en: Most requests are normal and similar. A small, well-chosen part represents them.
+  pt: A maioria dos pedidos é normal e parecida. Uma parte pequena e bem escolhida representa-os.
+source: https://opentelemetry.io/docs/concepts/sampling/
+reviewedBy: []

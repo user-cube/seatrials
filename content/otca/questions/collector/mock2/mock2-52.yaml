@@ -1,0 +1,12 @@
+topic: transforming-data
+question: An attribute has e-mail addresses. What do you do in the Collector, before the data leaves your network?
+correct: Delete it, or replace it with a hash
+wrong:
+  - Move it to the baggage of the trace
+  - Give it a name that nobody will know
+  - Send it only with the gRPC protocol
+explanation:
+  en: The best is not to collect it. A processor such as transform or redaction is the next line of protection.
+  pt: O melhor é não o recolher. Um processor como transform ou redaction é a linha de proteção seguinte.
+source: https://opentelemetry.io/docs/security/handling-sensitive-data/
+reviewedBy: []

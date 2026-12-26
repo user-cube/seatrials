@@ -1,0 +1,12 @@
+topic: pipelines
+question: Which data types can a pipeline of the Collector have?
+correct: Traces, metrics or logs
+wrong:
+  - Only traces
+  - Traces and baggage
+  - Requests or answers
+explanation:
+  en: "The type is in the name: traces, metrics/internal. All the components in it must support this type."
+  pt: "O tipo está no nome: traces, metrics/internal. Todos os componentes nela têm de suportar este tipo."
+source: https://opentelemetry.io/docs/collector/architecture/
+reviewedBy: []

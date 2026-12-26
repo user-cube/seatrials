@@ -1,0 +1,12 @@
+topic: instrumentation
+question: You need the price of the shopping cart in a span. Which instrumentation gives it to you?
+correct: Code-based, because only your code knows it
+wrong:
+  - Zero-code, because it reads all of the variables
+  - None, because a span cannot have any numbers
+  - Zero-code, because it is the default attribute
+explanation:
+  en: "Zero-code sees the libraries: HTTP requests, databases. Business data needs a line in your code."
+  pt: "Zero-code vê as bibliotecas: pedidos HTTP, bases de dados. Dados do negócio precisam de uma linha no teu código."
+source: https://opentelemetry.io/docs/concepts/instrumentation/
+reviewedBy: []

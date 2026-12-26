@@ -1,0 +1,12 @@
+topic: data-model
+question: In a metric with delta temporality, what does each data point have?
+correct: The change since the last report
+wrong:
+  - The total since the start
+  - The difference of two hosts
+  - The average of all of the day
+explanation:
+  en: With cumulative temporality it is the total since a fixed start, as in Prometheus.
+  pt: Com temporalidade cumulativa é o total desde um início fixo, como no Prometheus.
+source: https://opentelemetry.io/docs/specs/otel/metrics/data-model/
+reviewedBy: []

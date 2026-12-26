@@ -1,0 +1,12 @@
+topic: signals
+question: Which newer signal shows which functions use the CPU?
+correct: Profiles
+wrong:
+  - Baggage
+  - Events
+  - Links
+explanation:
+  en: It is newer than the others, so support is different in each language and backend.
+  pt: É mais novo do que os outros, por isso o suporte é diferente em cada linguagem e backend.
+source: https://opentelemetry.io/docs/concepts/signals/profiles/
+reviewedBy: []

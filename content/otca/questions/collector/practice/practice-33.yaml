@@ -1,0 +1,12 @@
+topic: transforming-data
+question: What can you do with the spanmetrics connector?
+correct: Get the number, errors and duration of requests from spans
+wrong:
+  - Get the lost spans back from the metrics of the backend
+  - Get the CPU and memory of each node from its spans
+  - Get the price of each request from the log files
+explanation:
+  en: Do it before the sampling, or the numbers are too small.
+  pt: Fá-lo antes do sampling, ou os números ficam demasiado pequenos.
+source: https://opentelemetry.io/docs/collector/configuration/
+reviewedBy: []
