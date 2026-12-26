@@ -19,4 +19,8 @@ whyNot:
     en: It is a commercial cloud. Google created Kubernetes, but donated it.
     pt: É uma cloud comercial. A Google criou o Kubernetes, mas doou-o.
 source: https://www.cncf.io/projects/kubernetes/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

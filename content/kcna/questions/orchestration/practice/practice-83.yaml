@@ -19,4 +19,8 @@ whyNot:
     en: You could still list them. A Pod that is not ready appears in the list.
     pt: Podias listá-los na mesma. Um Pod que não está pronto aparece na lista.
 source: https://kubernetes.io/docs/reference/access-authn-authz/authorization/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

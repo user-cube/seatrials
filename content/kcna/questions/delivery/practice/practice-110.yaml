@@ -22,4 +22,5 @@ source: https://helm.sh/docs/v3/helm/helm_upgrade/
 aiReviewedBy:
   - Claude Opus 5.6
   - ChatGPT Sol 6.1
-reviewedBy: []
+reviewedBy:
+  - user-cube

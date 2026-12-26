@@ -13,10 +13,11 @@ whyNot:
     en: The Pod would be Pending.
     pt: O Pod estaria Pending.
   Its container image is still being pulled from a registry:
-    en: The container would be waiting, and the Pod would not be Running.
-    pt: O container estaria à espera, e o Pod não estaria Running.
+    en: While the first image is pulled, the Pod is normally Pending.
+    pt: Enquanto a primeira imagem é descarregada, o Pod está normalmente Pending.
   Its container has completed its work and has exited:
-    en: The status would be Completed.
-    pt: O estado seria Completed.
+    en: The status would be Completed, or the container would start again.
+    pt: O estado seria Completed, ou o container voltava a arrancar.
 source: https://kubernetes.io/docs/concepts/workloads/pods/probes/
-reviewedBy: []
+reviewedBy:
+  - user-cube
