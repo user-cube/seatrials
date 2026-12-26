@@ -18,7 +18,5 @@ whyNot:
   "allowPrivilegeEscalation: true":
     en: Setting it to true increases the risk. The safe value is false.
     pt: Com o valor true aumenta o risco. O valor seguro é false.
-source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
+source: https://kubernetes.io/docs/reference/kubernetes-api/core/pod-v1/
 reviewedBy: []

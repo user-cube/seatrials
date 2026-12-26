@@ -18,7 +18,5 @@ whyNot:
   Istio and Linkerd:
     en: Both are service meshes.
     pt: Ambos são service meshes.
-source: https://www.cncf.io/projects/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
+source: https://www.cncf.io/blog/2023/11/07/cncf-gitops-microsurvey-learning-on-the-job-as-gitops-goes-mainstream/
 reviewedBy: []

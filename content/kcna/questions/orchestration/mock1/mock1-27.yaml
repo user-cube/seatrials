@@ -19,5 +19,8 @@ whyNot:
     en: It only gives a DNS alias to another name, usually outside the cluster. It does not expose an application.
     pt: Só cria um alias de DNS para outro nome, normalmente fora do cluster. Não expõe nenhuma aplicação.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy:
   - user-cube

@@ -19,5 +19,8 @@ whyNot:
     en: They are the machines of the cluster. The scheduler chooses one for each Pod, and the Deployment does not manage them.
     pt: São as máquinas do cluster. O scheduler escolhe uma para cada Pod, e o Deployment não as gere.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy:
   - user-cube

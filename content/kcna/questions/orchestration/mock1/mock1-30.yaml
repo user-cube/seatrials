@@ -19,5 +19,7 @@ whyNot:
     en: "By default, Pod traffic is allowed. A Pod is only restricted when a NetworkPolicy selects it, and only in the directions of that policy: ingress, egress or both."
     pt: "Por omissão, o tráfego dos Pods é permitido. Um Pod só fica restringido quando uma NetworkPolicy o seleciona, e só nas direções dessa política: entrada, saída ou ambas."
 source: https://kubernetes.io/docs/concepts/services-networking/
+aiReviewedBy:
+  - Claude Opus 5.6
 reviewedBy:
   - user-cube

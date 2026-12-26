@@ -10,8 +10,8 @@ explanation:
   pt: Remove primeiro os Pods antigos, por isso nada responde até os novos estarem prontos. Útil quando duas versões não podem correr ao mesmo tempo. O Deployment só suporta RollingUpdate e Recreate nativamente.
 whyNot:
   RollingUpdate:
-    en: It replaces Pods little by little, so some keep answering.
-    pt: Substitui os Pods aos poucos, por isso há sempre alguns a responder.
+    en: It replaces Pods little by little, so normally some keep answering.
+    pt: Substitui os Pods aos poucos, por isso normalmente há alguns a responder.
   Canary:
     en: The old version keeps answering while a small share of the traffic goes to the new one.
     pt: A versão antiga continua a responder enquanto uma pequena parte do tráfego vai para a nova.
@@ -19,6 +19,4 @@ whyNot:
     en: The new environment is ready before the traffic moves, so there is almost no downtime.
     pt: O ambiente novo está pronto antes de o tráfego mudar, por isso quase não há interrupção.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy: []

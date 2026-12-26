@@ -18,7 +18,5 @@ whyNot:
   Delivery happens once per year, while deployment happens every month:
     en: Neither one sets how often to release. In both, releases can happen many times a day.
     pt: Nenhuma define a frequência das releases. Em ambas, podem acontecer muitas vezes por dia.
-source: https://glossary.cncf.io/continuous-deployment/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
+source: https://aws.amazon.com/devops/continuous-delivery/
 reviewedBy: []

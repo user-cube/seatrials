@@ -19,5 +19,8 @@ whyNot:
     en: Admission comes last. It only sees requests that are already authorized.
     pt: O controlo de admission vem no fim. Só vê pedidos que já foram autorizados.
 source: https://kubernetes.io/docs/concepts/security/controlling-access/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy:
   - user-cube

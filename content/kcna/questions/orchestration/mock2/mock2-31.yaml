@@ -18,7 +18,5 @@ whyNot:
   Build pipelines that are triggered by each commit:
     en: That is a CI tool, such as Tekton or GitHub Actions.
     pt: Isso é uma ferramenta de CI, como o Tekton ou o GitHub Actions.
-source: https://glossary.cncf.io/service-mesh/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
+source: https://istio.io/latest/about/service-mesh/
 reviewedBy: []

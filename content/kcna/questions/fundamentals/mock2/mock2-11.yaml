@@ -13,12 +13,11 @@ whyNot:
     en: The two versions before the latest also receive patches, so there is time to upgrade.
     pt: As duas versões anteriores à última também recebem patches, para haver tempo de atualizar.
   The most recent five:
-    en: "It is fewer: the fourth and fifth versions no longer receive patches."
-    pt: "São menos: a quarta e a quinta versões já não recebem patches."
+    en: "It is fewer: the project only commits to the latest three."
+    pt: "São menos: o projeto só se compromete com as três mais recentes."
   Every version since 1.0:
     en: Each version only receives patches for about one year.
     pt: Cada versão só recebe patches durante cerca de um ano.
 source: https://kubernetes.io/releases/version-skew-policy/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+reviewedBy:
+  - user-cube

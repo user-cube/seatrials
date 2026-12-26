@@ -19,5 +19,8 @@ whyNot:
     en: The new Pods receive real traffic as soon as they are ready. They are not a copy for testing.
     pt: Os Pods novos recebem tráfego real assim que estão prontos. Não são uma cópia para testes.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy:
   - user-cube

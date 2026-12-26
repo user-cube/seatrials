@@ -13,12 +13,11 @@ whyNot:
     en: It decides whether the container must be restarted, not whether it receives traffic.
     pt: Decide se o container tem de ser reiniciado, não se recebe tráfego.
   Startup probe:
-    en: It runs first and only confirms that the app has started.
-    pt: Corre primeiro e só confirma que a aplicação arrancou.
+    en: It checks that the app has started. If it keeps failing, the container is killed.
+    pt: Verifica se a aplicação arrancou. Se continuar a falhar, o container é terminado.
   Health probe:
     en: Kubernetes has no probe with this name. The three are liveness, readiness and startup.
     pt: O Kubernetes não tem nenhuma probe com este nome. As três são liveness, readiness e startup.
 source: https://kubernetes.io/docs/concepts/workloads/pods/probes/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+reviewedBy:
+  - user-cube

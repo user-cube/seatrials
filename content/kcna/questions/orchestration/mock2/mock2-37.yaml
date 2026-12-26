@@ -1,5 +1,5 @@
 topic: troubleshooting
-question: A container was terminated with the reason OOMKilled. What happened?
+question: A container was terminated with the reason OOMKilled. What is the most common cause?
 correct: It used more memory than its limit allowed
 wrong:
   - It used more CPU than its limit allowed
@@ -19,6 +19,4 @@ whyNot:
     en: A failed readiness probe only stops the traffic to the Pod. It does not end the container.
     pt: Uma readiness probe que falha só corta o tráfego para o Pod. Não termina o container.
 source: https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy: []

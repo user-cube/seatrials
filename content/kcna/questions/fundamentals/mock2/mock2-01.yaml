@@ -16,9 +16,8 @@ whyNot:
     en: It runs a loop too, but only to choose a node for each new Pod.
     pt: Também corre um ciclo, mas só para escolher um nó para cada Pod novo.
   cloud load balancer:
-    en: It only sends traffic from outside to the cluster. It is not part of the control plane.
-    pt: Só encaminha tráfego de fora para o cluster. Não faz parte do control plane.
+    en: It only distributes network traffic. It is not part of the control plane.
+    pt: Só distribui tráfego de rede. Não faz parte do control plane.
 source: https://kubernetes.io/docs/concepts/architecture/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+reviewedBy:
+  - user-cube

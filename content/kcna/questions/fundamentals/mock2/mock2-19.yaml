@@ -6,8 +6,8 @@ wrong:
   - BestEffort
   - Reserved
 explanation:
-  en: "Guaranteed requires exactly this: in every container, CPU and memory limits equal to the requests. With no requests or limits it is BestEffort. The cases in between are Burstable."
-  pt: "Guaranteed exige exatamente isto: em todos os containers, limits de CPU e memória iguais aos requests. Sem requests nem limits é BestEffort. Os casos intermédios são Burstable."
+  en: "Guaranteed needs CPU and memory limits equal to the requests, in every container or on the Pod as a whole. With no requests or limits it is BestEffort. The cases in between are Burstable."
+  pt: "Guaranteed exige limits de CPU e memória iguais aos requests, em todos os containers ou definidos no Pod inteiro. Sem requests nem limits é BestEffort. Os casos intermédios são Burstable."
 whyNot:
   Burstable:
     en: It would be Burstable if any limit were different from its request.

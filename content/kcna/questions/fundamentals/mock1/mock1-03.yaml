@@ -19,5 +19,8 @@ whyNot:
     en: An Ingress brings HTTP(S) traffic from outside the cluster to Services. It does not connect the containers of a Pod.
     pt: Um Ingress leva tráfego HTTP(S) de fora do cluster até aos Services. Não liga os containers de um Pod.
 source: https://kubernetes.io/docs/concepts/workloads/pods/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy:
   - user-cube

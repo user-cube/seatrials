@@ -19,5 +19,8 @@ whyNot:
     en: It runs on each node, not in the control plane, and reports the state of its Pods to the kube-apiserver.
     pt: Corre em cada nó, não faz parte do control plane, e comunica o estado dos seus Pods ao kube-apiserver.
 source: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy:
   - user-cube
