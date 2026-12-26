@@ -1,0 +1,12 @@
+topic: cel-expressions
+question: In CEL, why do you write object.metadata.?labels.orValue({}) and not object.metadata.labels?
+correct: It also works when there are no labels
+wrong:
+  - It is faster when there are many labels
+  - It changes the labels before the check
+  - It reads the labels of the old object
+explanation:
+  en: Without it, a missing field gives an error. has(object.metadata.labels) is another way to check it.
+  pt: Sem isso, um campo em falta dá um erro. has(object.metadata.labels) é outra forma de o verificar.
+source: https://kubernetes.io/docs/reference/using-api/cel/
+reviewedBy: []

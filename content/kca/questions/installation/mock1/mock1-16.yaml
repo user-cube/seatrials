@@ -1,0 +1,12 @@
+topic: controller-flags
+question: What does the flag backgroundScanInterval change?
+correct: How often the existing resources are checked
+wrong:
+  - How long the API server waits for a webhook
+  - How long a policy report is kept in etcd
+  - How often the certificates are created again
+explanation:
+  en: It is for the reports controller, and the default is 1 hour.
+  pt: É para o reports controller, e o valor por omissão é 1 hora.
+source: https://kyverno.io/docs/installation/customization/
+reviewedBy: []

@@ -1,0 +1,25 @@
+summary:
+  en: One program that evaluates policies without a cluster.
+  pt: Um programa que avalia políticas sem um cluster.
+concepts:
+  - term:
+      en: Homebrew
+      pt: Homebrew
+    text:
+      en: brew install kyverno
+      pt: brew install kyverno
+  - term:
+      en: Krew
+      pt: Krew
+    text:
+      en: kubectl krew install kyverno, and then kubectl kyverno.
+      pt: kubectl krew install kyverno, e depois kubectl kyverno.
+  - term:
+      en: CI
+      pt: CI
+    text:
+      en: The binary, or the action for GitHub.
+      pt: O binário, ou a action para o GitHub.
+exam:
+  - en: Use the same version as Kyverno in the cluster.
+    pt: Usa a mesma versão que o Kyverno no cluster.

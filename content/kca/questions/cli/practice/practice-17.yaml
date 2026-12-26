@@ -1,0 +1,12 @@
+topic: installing-the-cli
+question: Which of these is a way to install the Kyverno CLI?
+correct: brew install kyverno
+wrong:
+  - helm install kyverno-cli
+  - kubectl create kyverno
+  - docker network kyverno
+explanation:
+  en: Krew, the binary from the releases page, and an action for GitHub Actions are also possible.
+  pt: O Krew, o binário da página de releases, e uma action para GitHub Actions também são possíveis.
+source: https://kyverno.io/docs/subprojects/kyverno-cli/
+reviewedBy: []

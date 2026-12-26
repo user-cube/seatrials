@@ -1,0 +1,27 @@
+summary:
+  en: More replicas of the admission controller give more capacity. For the others, they only wait.
+  pt: Mais réplicas do admission controller dão mais capacidade. Nos outros, só esperam.
+concepts:
+  - term:
+      en: Admission
+      pt: Admission
+    text:
+      en: 3 replicas or more. All of them answer.
+      pt: 3 réplicas ou mais. Todas respondem.
+  - term:
+      en: Reports, background
+      pt: Reports, background
+    text:
+      en: 2 replicas. One is the leader, and works.
+      pt: 2 réplicas. Uma é a líder, e trabalha.
+  - term:
+      en: Vertical scale
+      pt: Escala vertical
+    text:
+      en: More CPU and memory, for the controllers with a leader.
+      pt: Mais CPU e memória, para os controllers com líder.
+exam:
+  - en: A policy with the kind "*" makes much more work.
+    pt: Uma política com o kind "*" dá muito mais trabalho.
+  - en: "Kyverno down and failurePolicy Fail: the requests are refused."
+    pt: "Kyverno em baixo e failurePolicy Fail: os pedidos são recusados."

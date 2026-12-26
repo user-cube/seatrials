@@ -1,0 +1,12 @@
+topic: image-verification
+question: You want to verify only the images of your company, and not the others. Which field do you use in a verifyImages rule?
+correct: imageReferences, with a pattern
+wrong:
+  - attestors, with a list of names
+  - repository, with the address
+  - required, with the value false
+explanation:
+  en: For example, registry.example.com/*. In an ImageValidatingPolicy, it is matchImageReferences.
+  pt: Por exemplo, registry.example.com/*. Numa ImageValidatingPolicy, é matchImageReferences.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/verify-images/overview/
+reviewedBy: []

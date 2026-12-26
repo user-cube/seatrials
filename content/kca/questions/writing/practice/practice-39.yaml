@@ -1,0 +1,12 @@
+topic: cel-expressions
+question: Which Kyverno function reads a ConfigMap of the cluster in a CEL policy?
+correct: resource.Get()
+wrong:
+  - request.Read()
+  - configMap.Load()
+  - object.Fetch()
+explanation:
+  en: You give the version, the resource, the namespace and the name. This is an addition of Kyverno to normal CEL.
+  pt: Dás a versão, o recurso, o namespace e o nome. Isto é um acrescento do Kyverno ao CEL normal.
+source: https://kyverno.io/docs/policy-types/cel-libraries/
+reviewedBy: []

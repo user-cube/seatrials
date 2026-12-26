@@ -1,0 +1,12 @@
+topic: controller-flags
+question: Kyverno must never process the resources of some namespaces and kinds. Where do you set it, for all the policies?
+correct: In resourceFilters, in the ConfigMap of Kyverno
+wrong:
+  - In preconditions, in each one of the ClusterPolicies
+  - In the metrics settings, in the Service of Kyverno
+  - In a ResourceQuota, in each one of the namespaces
+explanation:
+  en: In the same ConfigMap, webhooks with a namespaceSelector stops the requests even earlier, in the API server.
+  pt: No mesmo ConfigMap, webhooks com um namespaceSelector para os pedidos ainda antes, no API server.
+source: https://kyverno.io/docs/installation/customization/
+reviewedBy: []

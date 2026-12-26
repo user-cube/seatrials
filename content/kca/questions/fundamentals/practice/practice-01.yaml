@@ -1,0 +1,12 @@
+topic: policies-and-rules
+question: What does "policy as code" mean?
+correct: Rules in files, with versions, reviews and tests
+wrong:
+  - Rules in a document, which each person must sign
+  - Rules in the source code of each of the applications
+  - Rules in the head of the most experienced engineer
+explanation:
+  en: A program checks them automatically. With Kyverno, they are also Kubernetes resources.
+  pt: Um programa verifica-as automaticamente. Com o Kyverno, são também recursos do Kubernetes.
+source: https://glossary.cncf.io/policy-as-code/
+reviewedBy: []

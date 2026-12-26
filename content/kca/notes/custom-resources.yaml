@@ -1,0 +1,33 @@
+summary:
+  en: "Everything in Kyverno is a custom resource: policies, exceptions and reports."
+  pt: "Tudo no Kyverno é um custom resource: políticas, exceções e relatórios."
+concepts:
+  - term:
+      en: PolicyReport, ClusterPolicyReport
+      pt: PolicyReport, ClusterPolicyReport
+    text:
+      en: The results, for a namespace and for the cluster.
+      pt: Os resultados, de um namespace e do cluster.
+  - term:
+      en: PolicyException
+      pt: PolicyException
+    text:
+      en: Some resources can skip some policies.
+      pt: Alguns recursos podem saltar algumas políticas.
+  - term:
+      en: UpdateRequest
+      pt: UpdateRequest
+    text:
+      en: "Internal: work that waits for the background controller."
+      pt: "Interno: trabalho à espera do background controller."
+  - term:
+      en: GlobalContextEntry
+      pt: GlobalContextEntry
+    text:
+      en: Data in a cache, for many policies.
+      pt: Dados em cache, para muitas políticas.
+exam:
+  - en: kubectl explain shows the fields of any of them.
+    pt: kubectl explain mostra os campos de qualquer um.
+  - en: Without the CRDs, the policies are deleted too.
+    pt: Sem os CRDs, as políticas também são apagadas.

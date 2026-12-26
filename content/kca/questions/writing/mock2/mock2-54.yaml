@@ -1,0 +1,12 @@
+topic: cel-expressions
+question: You use the same long expression in three validations of a ValidatingPolicy. How do you write it only once?
+correct: In variables, and then use variables.name
+wrong:
+  - In metadata, and then use metadata.name
+  - In matchConstraints, and then use its number
+  - In a ConfigMap, and then use its last line
+explanation:
+  en: Each variable has a name and an expression, and it can use the ones before it.
+  pt: Cada variável tem um nome e uma expressão, e pode usar as anteriores.
+source: https://kyverno.io/docs/policy-types/validating-policy/
+reviewedBy: []

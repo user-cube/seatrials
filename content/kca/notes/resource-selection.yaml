@@ -1,0 +1,33 @@
+summary:
+  en: match says for which resources, and exclude takes some of them out.
+  pt: match diz para que recursos, e exclude tira alguns.
+concepts:
+  - term:
+      en: any / all
+      pt: any / all
+    text:
+      en: OR / AND between the filters.
+      pt: OR / AND entre os filtros.
+  - term:
+      en: kinds
+      pt: kinds
+    text:
+      en: "Pod, or with the group: apps/v1/Deployment."
+      pt: "Pod, ou com o grupo: apps/v1/Deployment."
+  - term:
+      en: Other filters
+      pt: Outros filtros
+    text:
+      en: names, namespaces, selector, namespaceSelector, operations, subjects.
+      pt: names, namespaces, selector, namespaceSelector, operations, subjects.
+  - term:
+      en: matchConstraints
+      pt: matchConstraints
+    text:
+      en: The same idea in the newer types, with resourceRules.
+      pt: A mesma ideia nos tipos mais novos, com resourceRules.
+exam:
+  - en: Inside one filter, everything must be true.
+    pt: Dentro de um filtro, tudo tem de ser verdade.
+  - en: subjects and roles do not work in a background scan.
+    pt: subjects e roles não funcionam num background scan.

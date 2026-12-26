@@ -1,0 +1,12 @@
+topic: helm-installation
+question: After you remove Kyverno, no Pod can be created, with an error about a webhook. What is left?
+correct: The webhook configurations of Kyverno
+wrong:
+  - The policy reports of the namespaces
+  - The Helm repository on your computer
+  - The image of Kyverno on the nodes
+explanation:
+  en: The API server still calls a Service that does not exist. Delete the configurations by hand.
+  pt: O API server ainda chama um Service que não existe. Apaga as configurações à mão.
+source: https://kyverno.io/docs/installation/uninstallation/
+reviewedBy: []

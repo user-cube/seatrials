@@ -1,0 +1,12 @@
+topic: policies-and-rules
+question: What can Kyverno do, that a ValidatingAdmissionPolicy of Kubernetes cannot?
+correct: Check the resources that already exist, and write reports
+wrong:
+  - Use CEL expressions, to look at the fields of the object
+  - Refuse a request, before the object is stored in the cluster
+  - Choose the resources, by their API group and their kind
+explanation:
+  en: Kyverno also has exceptions, generation, image verification and a CLI. The Kubernetes policy needs no additional Pods.
+  pt: O Kyverno também tem exceções, geração, verificação de imagens e um CLI. A política do Kubernetes não precisa de Pods adicionais.
+source: https://kyverno.io/docs/policy-types/validating-policy/
+reviewedBy: []

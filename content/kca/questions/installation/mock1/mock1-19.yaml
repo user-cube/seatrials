@@ -1,0 +1,12 @@
+topic: permissions
+question: Which controller needs permission to create the resources of a generate rule?
+correct: Background controller
+wrong:
+  - Admission controller
+  - Reports controller
+  - Cleanup controller
+explanation:
+  en: Each controller has its own ServiceAccount, so you must give the permission to the right one.
+  pt: Cada controller tem a sua própria ServiceAccount, por isso tens de dar a permissão ao certo.
+source: https://kyverno.io/docs/installation/customization/
+reviewedBy: []

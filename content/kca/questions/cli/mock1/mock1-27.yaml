@@ -1,0 +1,12 @@
+topic: cli-test
+question: Which file does kyverno test look for in a folder, by default?
+correct: kyverno-test.yaml
+wrong:
+  - policy-test.yaml
+  - test-results.yaml
+  - kustomization.yaml
+explanation:
+  en: It has the policies, the resources and the results that you expect. Another name is possible with --file-name.
+  pt: Tem as políticas, os recursos e os resultados que esperas. É possível outro nome com --file-name.
+source: https://kyverno.io/docs/kyverno-cli/reference/kyverno_test/
+reviewedBy: []

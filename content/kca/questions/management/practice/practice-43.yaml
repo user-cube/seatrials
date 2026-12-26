@@ -1,0 +1,12 @@
+topic: metrics
+question: Which metric counts the requests that arrive at Kyverno?
+correct: kyverno_admission_requests_total
+wrong:
+  - kyverno_controller_requeue_total
+  - kyverno_client_queries_total
+  - kyverno_policy_reports_total
+explanation:
+  en: It is a counter, so use rate() or increase() in Prometheus.
+  pt: É um contador, por isso usa rate() ou increase() no Prometheus.
+source: https://kyverno.io/docs/reference/metrics/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: policy-reports
+question: What does a policy report show?
+correct: The state of the resources that exist now
+wrong:
+  - The history of all the requests of the last year
+  - The logs of the Kyverno Pods, for each of the days
+  - The names of the users who have broken a policy
+explanation:
+  en: When a resource is deleted, its report is deleted too. For blocked requests, look at the events and metrics.
+  pt: Quando um recurso é apagado, o relatório dele também é. Para pedidos bloqueados, vê os eventos e as métricas.
+source: https://kyverno.io/docs/guides/reports/
+reviewedBy: []

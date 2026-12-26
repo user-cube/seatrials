@@ -1,0 +1,33 @@
+summary:
+  en: A trigger, such as a new namespace, creates other resources.
+  pt: Um trigger, como um namespace novo, cria outros recursos.
+concepts:
+  - term:
+      en: data
+      pt: data
+    text:
+      en: The content is in the policy.
+      pt: O conteúdo está na política.
+  - term:
+      en: clone
+      pt: clone
+    text:
+      en: A copy of a resource that exists, such as a Secret.
+      pt: Uma cópia de um recurso que existe, como um Secret.
+  - term:
+      en: synchronize
+      pt: synchronize
+    text:
+      en: The copy always follows the source.
+      pt: A cópia segue sempre a origem.
+  - term:
+      en: generateExisting
+      pt: generateExisting
+    text:
+      en: Also for the triggers that are already there.
+      pt: Também para os triggers que já lá estão.
+exam:
+  - en: The background controller needs permission to create this kind.
+    pt: O background controller precisa de permissão para criar este kind.
+  - en: "The policy is deleted: orphanDownstreamOnPolicyDelete says if the copies stay."
+    pt: "A política é apagada: orphanDownstreamOnPolicyDelete diz se as cópias ficam."

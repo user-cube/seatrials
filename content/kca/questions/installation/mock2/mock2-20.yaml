@@ -1,0 +1,12 @@
+topic: high-availability
+question: You only want the policy reports. Which controller must you still install?
+correct: The admission controller, which is always required
+wrong:
+  - The cleanup controller, which deletes the old reports
+  - The background controller, which starts all of the scans
+  - None, because the reports controller can work alone
+explanation:
+  en: The other three are optional. The reports controller makes the reports, but it needs the main component.
+  pt: Os outros três são opcionais. O reports controller faz os relatórios, mas precisa do componente principal.
+source: https://kyverno.io/docs/guides/high-availability/
+reviewedBy: []

@@ -1,0 +1,27 @@
+summary:
+  en: registry/repository:tag is a name that can move. A digest is the content.
+  pt: registry/repositório:tag é um nome que pode mudar. Um digest é o conteúdo.
+concepts:
+  - term:
+      en: Tag
+      pt: Tag
+    text:
+      en: A name, such as v1.20.0. Without a tag, it is latest.
+      pt: Um nome, como v1.20.0. Sem tag, é latest.
+  - term:
+      en: Digest
+      pt: Digest
+    text:
+      en: "@sha256:… of the content. It never changes."
+      pt: "@sha256:… do conteúdo. Nunca muda."
+  - term:
+      en: OCI
+      pt: OCI
+    text:
+      en: The standards for images and registries.
+      pt: Os standards para imagens e registries.
+exam:
+  - en: Without a registry in the name, it is Docker Hub.
+    pt: Sem um registry no nome, é o Docker Hub.
+  - en: A signature is stored in the registry, next to the image.
+    pt: Uma assinatura é guardada no registry, ao lado da imagem.

@@ -1,0 +1,12 @@
+topic: policies-and-rules
+question: What is the difference between a ClusterPolicy and a Policy?
+correct: A Policy works only for the namespace where it is
+wrong:
+  - A Policy works only for the objects without a namespace
+  - A Policy can only report, and it can never block
+  - A Policy has only one rule, and ClusterPolicy has many
+explanation:
+  en: The rest is the same. The newer types have the same idea, such as NamespacedValidatingPolicy.
+  pt: O resto é igual. Os tipos mais novos têm a mesma ideia, como NamespacedValidatingPolicy.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/overview/
+reviewedBy: []

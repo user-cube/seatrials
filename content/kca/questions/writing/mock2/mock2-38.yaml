@@ -1,0 +1,12 @@
+topic: validation-rules
+question: 'In a pattern, what does image: "!*:latest" mean?'
+correct: The image must not end with :latest
+wrong:
+  - The image must end with :latest
+  - The image can be anything, also :latest
+  - The image is changed, and loses :latest
+explanation:
+  en: '! is "not", and * is any text. Other operators are >, <, >=, <=, | and &.'
+  pt: '! é "não", e * é qualquer texto. Outros operadores são >, <, >=, <=, | e &.'
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/
+reviewedBy: []

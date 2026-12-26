@@ -1,0 +1,12 @@
+topic: resource-selection
+question: In a match block of a ClusterPolicy, what is the difference between any and all?
+correct: any is a logical OR, and all is a logical AND
+wrong:
+  - any is a logical AND, and all is a logical OR
+  - any is for namespaces, and all is for the cluster
+  - any is for new objects, and all is for old ones
+explanation:
+  en: The same two words work in exclude, and in the preconditions.
+  pt: As mesmas duas palavras funcionam em exclude, e nas preconditions.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/match-exclude/
+reviewedBy: []

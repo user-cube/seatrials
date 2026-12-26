@@ -1,0 +1,12 @@
+topic: mutation-rules
+question: 'In a strategic merge patch, why do you write (name): "*" in the list of containers?'
+correct: To say that the patch is for every container
+wrong:
+  - To delete the names of all of the containers
+  - To add one more container without any name
+  - To refuse the containers without a name
+explanation:
+  en: Kubernetes joins this list by name. The conditional anchor selects each container that has a name.
+  pt: O Kubernetes junta esta lista pelo nome. A âncora condicional escolhe cada container que tem um nome.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/mutate/
+reviewedBy: []

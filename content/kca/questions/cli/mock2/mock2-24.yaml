@@ -1,0 +1,12 @@
+topic: cli-apply
+question: You run kyverno apply with a mutate policy and a file. What do you see?
+correct: The resource after the change
+wrong:
+  - The resource before the change
+  - The list of the changed clusters
+  - Only an error, because it needs a cluster
+explanation:
+  en: The file on the disk stays the same. With --output, the result goes to another file or folder.
+  pt: O ficheiro no disco fica igual. Com --output, o resultado vai para outro ficheiro ou pasta.
+source: https://kyverno.io/docs/subprojects/kyverno-cli/
+reviewedBy: []

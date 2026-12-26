@@ -1,0 +1,12 @@
+topic: admission-controllers
+question: When does an admission controller see a request?
+correct: After authentication and authorization, and before the object is stored
+wrong:
+  - Before authentication, as soon as the request arrives at the API server
+  - After the object is stored in etcd, and before the scheduler sees it
+  - After the Pod has started, and before it receives the first of its traffic
+explanation:
+  en: So a request that RBAC refuses never gets to Kyverno.
+  pt: Por isso, um pedido que o RBAC recusa nunca chega ao Kyverno.
+source: https://kyverno.io/docs/guides/admission-controllers/
+reviewedBy: []

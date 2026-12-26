@@ -1,0 +1,12 @@
+topic: admission-controllers
+question: What is a dynamic admission controller?
+correct: A program outside the API server, which it calls with a webhook
+wrong:
+  - A part of the kubelet, which it starts for each one of the Pods
+  - A plugin of the scheduler, which it uses to choose a better node
+  - A file on the control plane, which an administrator changes by hand
+explanation:
+  en: You can add one without a change in the API server. Kyverno is an example.
+  pt: Podes acrescentar um sem mudar o API server. O Kyverno é um exemplo.
+source: https://kyverno.io/docs/guides/admission-controllers/
+reviewedBy: []

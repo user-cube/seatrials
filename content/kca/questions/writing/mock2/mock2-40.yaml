@@ -1,0 +1,12 @@
+topic: preconditions
+question: What replaces preconditions in a ValidatingPolicy?
+correct: matchConditions, with CEL expressions
+wrong:
+  - auditAnnotations, with key and value
+  - validationActions, with a list of words
+  - evaluation, with the mode JSON
+explanation:
+  en: All the expressions must be true, or the policy is not used for this request.
+  pt: Todas as expressões têm de ser verdadeiras, ou a política não é usada neste pedido.
+source: https://kyverno.io/docs/guides/migration-to-cel/
+reviewedBy: []

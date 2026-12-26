@@ -1,0 +1,12 @@
+topic: generation-rules
+question: You create a generate policy for new namespaces, but there are already 10. How do they get the resource too?
+correct: With generateExisting
+wrong:
+  - With orphanDownstream
+  - With a second policy for each one
+  - With the background scan interval
+explanation:
+  en: By default, only new triggers count. The trigger is the resource that starts the generation.
+  pt: Por omissão, só contam triggers novos. O trigger é o recurso que começa a geração.
+source: https://kyverno.io/docs/policy-types/generating-policy/
+reviewedBy: []

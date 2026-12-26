@@ -1,0 +1,12 @@
+topic: high-availability
+question: You run three replicas of the reports controller. How many of them process the reports?
+correct: One, which is the leader
+wrong:
+  - Two, and the third one is a backup
+  - Three, each with a part of the reports
+  - Three, each with all of the reports
+explanation:
+  en: The others only wait, so more replicas give availability, and not speed. Give more CPU and memory to go faster.
+  pt: As outras só esperam, por isso mais réplicas dão disponibilidade, e não velocidade. Dá mais CPU e memória para ir mais depressa.
+source: https://kyverno.io/docs/guides/high-availability/
+reviewedBy: []

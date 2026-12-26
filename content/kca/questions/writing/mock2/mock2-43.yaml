@@ -1,0 +1,12 @@
+topic: mutation-rules
+question: You need to insert a container at one exact place of the list. Which method is the best?
+correct: patchesJson6902, with an index in the path
+wrong:
+  - patchStrategicMerge, with the name of the list
+  - generate, with a copy of the whole list in it
+  - validate, with a pattern that has the container
+explanation:
+  en: "For example, op: add with the path /spec/containers/1. A - at the end adds to the end of the list."
+  pt: "Por exemplo, op: add com o path /spec/containers/1. Um - no fim acrescenta ao fim da lista."
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/mutate/
+reviewedBy: []

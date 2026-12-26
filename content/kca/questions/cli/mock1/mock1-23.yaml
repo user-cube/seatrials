@@ -1,0 +1,12 @@
+topic: installing-the-cli
+question: What does the Kyverno CLI need, to check a policy against a local YAML file?
+correct: Only the CLI and the two files
+wrong:
+  - A cluster, with Kyverno installed in it
+  - A cluster, but without Kyverno in it
+  - A registry, with the policies as an image
+explanation:
+  en: This is why it works in a CI pipeline, before anything gets to a cluster.
+  pt: É por isso que funciona num pipeline de CI, antes de alguma coisa chegar a um cluster.
+source: https://kyverno.io/docs/subprojects/kyverno-cli/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: policies-and-rules
+question: Which policy type of the newer API creates a copy of a Secret in each namespace?
+correct: GeneratingPolicy
+wrong:
+  - MutatingPolicy
+  - ValidatingPolicy
+  - ImageValidatingPolicy
+explanation:
+  en: Mutating changes a resource, and generating makes another one. All of them are in policies.kyverno.io/v1.
+  pt: Mutating muda um recurso, e generating faz outro. Todos estão em policies.kyverno.io/v1.
+source: https://kyverno.io/docs/policy-types/overview/
+reviewedBy: []

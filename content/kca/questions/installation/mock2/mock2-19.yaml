@@ -1,0 +1,12 @@
+topic: permissions
+question: A cleanup policy must delete old Jobs. To which controller do you give the permission?
+correct: The cleanup controller
+wrong:
+  - The background controller
+  - The reports controller
+  - The admission controller
+explanation:
+  en: It needs get, list, watch and delete. The label is rbac.kyverno.io/aggregate-to-cleanup-controller.
+  pt: Precisa de get, list, watch e delete. A label é rbac.kyverno.io/aggregate-to-cleanup-controller.
+source: https://kyverno.io/docs/installation/customization/
+reviewedBy: []

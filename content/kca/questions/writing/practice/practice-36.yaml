@@ -1,0 +1,12 @@
+topic: autogen-rules
+question: A rule matches Pods, and Kyverno made automatic rules. Where can you see them?
+correct: In the status of the policy
+wrong:
+  - In the logs of the kubelet
+  - In the labels of the Pods
+  - In the metrics Service
+explanation:
+  en: Their names start with autogen-, and with autogen-cronjob- for a CronJob.
+  pt: Os nomes delas começam por autogen-, e por autogen-cronjob- para um CronJob.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/autogen/
+reviewedBy: []

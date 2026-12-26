@@ -1,0 +1,27 @@
+summary:
+  en: "A finer filter than match: it can look at any field."
+  pt: "Um filtro mais fino que match: pode ver qualquer campo."
+concepts:
+  - term:
+      en: key, operator, value
+      pt: key, operator, value
+    text:
+      en: Equals, NotEquals, AnyIn, AllNotIn, GreaterThan…
+      pt: Equals, NotEquals, AnyIn, AllNotIn, GreaterThan…
+  - term:
+      en: any / all
+      pt: any / all
+    text:
+      en: One is enough / all of them.
+      pt: Uma chega / todas.
+  - term:
+      en: matchConditions
+      pt: matchConditions
+    text:
+      en: The name in the newer types, with CEL. All must be true.
+      pt: O nome nos tipos mais novos, com CEL. Todas têm de ser verdade.
+exam:
+  - en: "Precondition false: the report says skip."
+    pt: "Precondição falsa: o relatório diz skip."
+  - en: For a delete, use request.oldObject.
+    pt: Para um delete, usa request.oldObject.

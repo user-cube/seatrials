@@ -1,0 +1,72 @@
+sources:
+  - - "Kyverno: Installation"
+    - https://kyverno.io/docs/installation/installation/
+  - - Kyverno CLI
+    - https://kyverno.io/docs/subprojects/kyverno-cli/
+  - - "Kyverno: Policy reports"
+    - https://kyverno.io/docs/guides/reports/
+items:
+  - title:
+      en: Install
+      pt: Instalar
+    items:
+      - run: helm repo add kyverno https://kyverno.github.io/kyverno/
+        text:
+          en: The repository of the chart
+          pt: O repositório do chart
+      - run: helm install kyverno kyverno/kyverno -n kyverno --create-namespace
+        text:
+          en: One replica of each controller
+          pt: Uma réplica de cada controller
+      - run: helm upgrade kyverno kyverno/kyverno -n kyverno --reuse-values --set admissionController.replicas=3
+        text:
+          en: Three replicas for the requests
+          pt: Três réplicas para os pedidos
+      - run: kubectl get clusterroles,roles -A | grep kyverno
+        text:
+          en: Its permissions
+          pt: As permissões dele
+  - title:
+      en: CLI
+      pt: CLI
+    items:
+      - run: kyverno apply policy.yaml --resource pod.yaml
+        text:
+          en: Check a file
+          pt: Verificar um ficheiro
+      - run: kyverno apply policy.yaml --cluster --policy-report
+        text:
+          en: Check what runs, as a report
+          pt: Verificar o que corre, como relatório
+      - run: kyverno test .
+        text:
+          en: Run the tests of the folder
+          pt: Correr os testes da pasta
+      - run: kyverno jp query -i pod.yaml 'metadata.name'
+        text:
+          en: Try a JMESPath. Not in the CLI of 1.20
+          pt: Experimentar um JMESPath. Não existe no CLI do 1.20
+  - title:
+      en: In the cluster
+      pt: No cluster
+    items:
+      - run: kubectl get validatingpolicies,mutatingpolicies,generatingpolicies
+        text:
+          en: The policies
+          pt: As políticas
+      - run: kubectl get policyreport -A
+        text:
+          en: The results of each resource
+          pt: Os resultados de cada recurso
+      - run: kubectl get clusterpolicyreport
+        text:
+          en: The same, for resources without a namespace
+          pt: O mesmo, para recursos sem namespace
+      - run: kubectl explain validatingpolicy.spec
+        text:
+          en: The fields that you can use
+          pt: Os campos que podes usar
+      - run: kubectl label pod test cleanup.kyverno.io/ttl=2h
+        text:
+          en: Delete it in two hours
+          pt: Apagá-lo dentro de duas horas

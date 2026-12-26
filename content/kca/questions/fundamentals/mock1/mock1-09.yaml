@@ -1,0 +1,12 @@
+topic: oci-images
+question: In ghcr.io/kyverno/kyverno:v1.20.0, what is ghcr.io?
+correct: The registry
+wrong:
+  - The repository
+  - The tag
+  - The digest
+explanation:
+  en: The repository is kyverno/kyverno, and the tag is v1.20.0. Without a registry, it is Docker Hub.
+  pt: O repositório é kyverno/kyverno, e a tag é v1.20.0. Sem um registry, é o Docker Hub.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

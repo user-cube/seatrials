@@ -1,0 +1,12 @@
+topic: validation-rules
+question: In a ValidatingPolicy, when is a request refused, with the action Deny?
+correct: When the CEL expression is false
+wrong:
+  - When the CEL expression is true
+  - When the message of the rule is empty
+  - When the object has no labels at all
+explanation:
+  en: The expression says what must be true. This is the opposite of deny in a ClusterPolicy.
+  pt: A expressão diz o que tem de ser verdade. É o contrário de deny numa ClusterPolicy.
+source: https://kyverno.io/docs/policy-types/validating-policy/
+reviewedBy: []

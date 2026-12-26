@@ -1,0 +1,12 @@
+topic: autogen-rules
+question: How do you change the kinds for which a ClusterPolicy makes its automatic rules?
+correct: With the annotation pod-policies.kyverno.io/autogen-controllers
+wrong:
+  - With the label cleanup.kyverno.io/autogen in each of the Pods
+  - With the flag backgroundScanInterval in the reports controller
+  - With the field generate.controllers in the status of the policy
+explanation:
+  en: With the value none, there are no automatic rules. In a ValidatingPolicy, it is spec.autogen.podControllers.
+  pt: Com o valor none, não há regras automáticas. Numa ValidatingPolicy, é spec.autogen.podControllers.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/autogen/
+reviewedBy: []

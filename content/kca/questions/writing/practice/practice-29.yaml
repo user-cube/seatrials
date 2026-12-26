@@ -1,0 +1,12 @@
+topic: background-scans
+question: What does a background scan do, when it finds a resource that breaks a policy with Enforce?
+correct: It writes fail in the policy report
+wrong:
+  - It deletes the resource from the cluster
+  - It changes the resource to a good value
+  - It stops the Pods until they are correct
+explanation:
+  en: A scan never blocks or deletes. The next update of the resource can be refused.
+  pt: Um scan nunca bloqueia nem apaga. A próxima atualização do recurso pode ser recusada.
+source: https://kyverno.io/docs/guides/reports/
+reviewedBy: []

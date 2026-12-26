@@ -1,0 +1,27 @@
+summary:
+  en: Prometheus reads them from port 8000, path /metrics.
+  pt: O Prometheus lê-as na porta 8000, caminho /metrics.
+concepts:
+  - term:
+      en: kyverno_admission_requests_total
+      pt: kyverno_admission_requests_total
+    text:
+      en: How many requests.
+      pt: Quantos pedidos.
+  - term:
+      en: kyverno_admission_review_duration_seconds
+      pt: kyverno_admission_review_duration_seconds
+    text:
+      en: How long each one takes.
+      pt: Quanto demora cada um.
+  - term:
+      en: kyverno_controller_reconcile_total
+      pt: kyverno_controller_reconcile_total
+    text:
+      en: The work of the controllers.
+      pt: O trabalho dos controllers.
+exam:
+  - en: Reports show the resources. Metrics show the requests and Kyverno itself.
+    pt: Os relatórios mostram os recursos. As métricas mostram os pedidos e o próprio Kyverno.
+  - en: "_total is a counter: use rate() or increase()."
+    pt: "_total é um contador: usa rate() ou increase()."

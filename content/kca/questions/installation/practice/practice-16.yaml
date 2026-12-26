@@ -1,0 +1,12 @@
+topic: upgrades
+question: What does kyverno migrate do?
+correct: It writes the stored objects again, in the current API version
+wrong:
+  - It changes each ClusterPolicy to one of the newer policy types
+  - It moves the policies from one cluster to another one
+  - It installs the next version of Kyverno in the cluster
+explanation:
+  en: It does not translate the logic. You must write the new policies, and test them, yourself.
+  pt: Não traduz a lógica. Tens de ser tu a escrever as novas políticas, e a testá-las.
+source: https://kyverno.io/docs/policy-types/overview/
+reviewedBy: []

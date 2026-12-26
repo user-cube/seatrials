@@ -1,0 +1,12 @@
+topic: controller-flags
+question: How does Kyverno get the certificate for its webhooks by default?
+correct: It creates one by itself, and renews it
+wrong:
+  - It asks Let's Encrypt for one each month
+  - It uses the certificate of the kubelet
+  - It works without TLS inside the cluster
+explanation:
+  en: The API server only talks to webhooks with TLS. You can also give your own certificates, in Secrets.
+  pt: O API server só fala com webhooks com TLS. Também podes dar os teus próprios certificados, em Secrets.
+source: https://kyverno.io/docs/installation/customization/
+reviewedBy: []

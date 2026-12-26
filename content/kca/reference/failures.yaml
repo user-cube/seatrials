@@ -1,0 +1,46 @@
+sources:
+  - - "Kyverno: Troubleshooting"
+    - https://kyverno.io/docs/guides/troubleshooting/
+  - - "Kyverno: Customization"
+    - https://kyverno.io/docs/installation/customization/
+items:
+  - sign: A policy does nothing
+    run: kubectl get validatingpolicy
+    text:
+      en: READY must be True. In Kyverno 1.20, a ClusterPolicy is not executed at all.
+      pt: READY tem de ser True. No Kyverno 1.20, uma ClusterPolicy não é executada de todo.
+  - sign: A bad Pod is accepted
+    run: kubectl get validatingpolicy <name> -o yaml
+    text:
+      en: The action is Audit, or the namespace is in resourceFilters.
+      pt: A ação é Audit, ou o namespace está em resourceFilters.
+  - sign: failed calling webhook, for every Pod
+    run: kubectl get pods -n kyverno
+    text:
+      en: Kyverno is down, and failurePolicy is Fail. Delete the resource webhooks of Kyverno.
+      pt: O Kyverno está em baixo, e a failurePolicy é Fail. Apaga os webhooks de recursos do Kyverno.
+  - sign: A generated resource does not appear
+    run: kubectl logs -n kyverno deploy/kyverno-background-controller
+    text:
+      en: The background controller has no permission for this kind.
+      pt: O background controller não tem permissão para este kind.
+  - sign: Old namespaces have no generated resource
+    run: kubectl get generatingpolicy <name> -o yaml
+    text:
+      en: Set generateExisting. By default, only new ones count.
+      pt: Define generateExisting. Por omissão, só contam os novos.
+  - sign: A PolicyException has no effect
+    run: kubectl get deploy -n kyverno kyverno-admission-controller -o yaml
+    text:
+      en: Look for enablePolicyException and exceptionNamespace.
+      pt: Procura enablePolicyException e exceptionNamespace.
+  - sign: The background scan refuses a rule
+    run: kubectl describe clusterpolicy <name>
+    text:
+      en: "The rule uses the user or the roles. Set background: false."
+      pt: "A regra usa o utilizador ou as roles. Define background: false."
+  - sign: A TTL label does not delete
+    run: kubectl logs -n kyverno deploy/kyverno-cleanup-controller
+    text:
+      en: The cleanup controller has no permission to delete this kind.
+      pt: O cleanup controller não tem permissão para apagar este kind.

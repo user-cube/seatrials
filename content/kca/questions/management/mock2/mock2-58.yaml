@@ -1,0 +1,12 @@
+topic: policy-exceptions
+question: How do you stop normal users from creating their own exceptions everywhere?
+correct: Allow them in only one namespace, and protect it with RBAC
+wrong:
+  - Give all of the exceptions the same name, and protect it
+  - Delete the exceptions each night, with a cleanup policy
+  - Put the exceptions in the policy, and not in the cluster
+explanation:
+  en: The flag exceptionNamespace gives the namespace. In GitOps, a review of the pull request also helps.
+  pt: A flag exceptionNamespace dá o namespace. Em GitOps, uma revisão do pull request também ajuda.
+source: https://kyverno.io/docs/guides/exceptions/
+reviewedBy: []

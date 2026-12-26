@@ -1,0 +1,12 @@
+topic: variables-and-api-calls
+question: What does {{ request.object.metadata.labels.team || 'none' }} do, if the label does not exist?
+correct: It gives the text none
+wrong:
+  - It gives an error, and the rule fails
+  - It adds the label team to the resource
+  - It refuses the resource with a message
+explanation:
+  en: A variable that cannot be found is an error, so give a default value with ||.
+  pt: Uma variável que não se encontra é um erro, por isso dá um valor por omissão com ||.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/jmespath/
+reviewedBy: []

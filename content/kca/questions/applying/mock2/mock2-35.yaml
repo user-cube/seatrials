@@ -1,0 +1,12 @@
+topic: policy-settings
+question: "You set admission: false in a ClusterPolicy. When does it work?"
+correct: Only in the background scans
+wrong:
+  - Only when a user runs the CLI
+  - Only for the requests of Kyverno
+  - Never, until you delete the field
+explanation:
+  en: It then only makes reports, and slows down no request. The newer field is evaluation.admission.enabled.
+  pt: Só faz então relatórios, e não atrasa nenhum pedido. O campo mais novo é evaluation.admission.enabled.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/policy-settings/
+reviewedBy: []

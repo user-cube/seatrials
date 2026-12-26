@@ -1,0 +1,12 @@
+topic: background-scans
+question: A rule uses {{request.userInfo.username}}. Why must you turn off the background scan?
+correct: There is no user in a scan of existing resources
+wrong:
+  - There is no namespace in a scan of the resources
+  - The scan has no permission to read the user names
+  - The scan accepts only the rules without variables
+explanation:
+  en: "This information exists only in an admission request. Set background: false, or evaluation.background.enabled: false."
+  pt: "Esta informação só existe num pedido de admissão. Define background: false, ou evaluation.background.enabled: false."
+source: https://kyverno.io/docs/guides/reports/
+reviewedBy: []

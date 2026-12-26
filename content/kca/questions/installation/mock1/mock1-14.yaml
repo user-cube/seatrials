@@ -1,0 +1,12 @@
+topic: custom-resources
+question: Which resource has the results of the policies for a namespaced resource?
+correct: PolicyReport
+wrong:
+  - PolicyException
+  - UpdateRequest
+  - GlobalContextEntry
+explanation:
+  en: It is in the same namespace. For resources of the cluster, it is ClusterPolicyReport.
+  pt: Está no mesmo namespace. Para recursos do cluster, é ClusterPolicyReport.
+source: https://kyverno.io/docs/policy-types/overview/
+reviewedBy: []

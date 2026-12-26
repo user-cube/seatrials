@@ -1,0 +1,12 @@
+topic: policy-reports
+question: In a policy report, what does the result error mean?
+correct: The policy could not be evaluated
+wrong:
+  - The resource does not follow the policy
+  - The resource was deleted by the policy
+  - The policy was turned off by a person
+explanation:
+  en: A resource that breaks the policy has fail. An error comes for example from a wrong expression.
+  pt: Um recurso que não cumpre a política tem fail. Um error vem por exemplo de uma expressão errada.
+source: https://kyverno.io/docs/guides/reports/
+reviewedBy: []

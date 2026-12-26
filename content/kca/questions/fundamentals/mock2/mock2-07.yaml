@@ -1,0 +1,12 @@
+topic: admission-controllers
+question: What does a validating webhook answer to the API server?
+correct: If the request is allowed, and a message
+wrong:
+  - The new object, with all of its new fields
+  - The name of the node for the new object
+  - A token, which the user must send again
+explanation:
+  en: The request and the answer are objects of the kind AdmissionReview. Only a mutating webhook can send a patch.
+  pt: O pedido e a resposta são objetos do kind AdmissionReview. Só um webhook mutating pode enviar um patch.
+source: https://kyverno.io/docs/guides/admission-controllers/
+reviewedBy: []

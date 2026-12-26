@@ -1,0 +1,12 @@
+topic: image-verification
+question: What does a verifyImages rule check?
+correct: The signatures and the attestations of an image
+wrong:
+  - The size of an image and the number of its layers
+  - The date of an image and the name of its author
+  - The logs of an image and the ports that it opens
+explanation:
+  en: An attestation is signed information about the image, for example the result of a scan.
+  pt: Uma attestation é informação assinada sobre a imagem, por exemplo o resultado de um scan.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/verify-images/overview/
+reviewedBy: []

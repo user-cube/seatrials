@@ -1,0 +1,12 @@
+topic: helm-installation
+question: How many Deployments does a standard installation of Kyverno have?
+correct: "4"
+wrong:
+  - "1"
+  - "2"
+  - "7"
+explanation:
+  en: Admission, background, reports and cleanup. Only the admission controller is required.
+  pt: Admission, background, reports e cleanup. Só o admission controller é obrigatório.
+source: https://kyverno.io/docs/installation/installation/
+reviewedBy: []

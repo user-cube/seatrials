@@ -1,0 +1,12 @@
+topic: helm-installation
+question: The Helm chart is 3.10.0, and Kyverno is 1.20.0. What does it mean?
+correct: The chart and the application have different versions
+wrong:
+  - The chart is too new, and does not work with Kyverno
+  - The chart installs three copies of the same Kyverno
+  - The chart is for Kubernetes 3.10, and not for 1.20
+explanation:
+  en: Look at appVersion, to find the chart for the Kyverno version that you want.
+  pt: Vê o appVersion, para encontrar o chart da versão do Kyverno que queres.
+source: https://kyverno.io/docs/installation/installation/
+reviewedBy: []

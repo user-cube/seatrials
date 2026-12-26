@@ -1,0 +1,12 @@
+topic: resource-selection
+question: "A rule has in match: any, with Service named staging, and Service in the namespace prod. Which Services match?"
+correct: Each Service that meets one of the two
+wrong:
+  - Only a Service that meets both of them
+  - Only the Services that meet none of them
+  - All of the Services in the whole cluster
+explanation:
+  en: any is an OR between the filters. Inside one filter, all the fields must be right.
+  pt: any é um OR entre os filtros. Dentro de um filtro, todos os campos têm de estar certos.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/match-exclude/
+reviewedBy: []

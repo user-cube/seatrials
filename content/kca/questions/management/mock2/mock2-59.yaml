@@ -1,0 +1,12 @@
+topic: metrics
+question: Which part of the installation does Prometheus read?
+correct: The metrics Service of each controller
+wrong:
+  - The policy reports of each namespace
+  - The logs of the Pods in each node
+  - The webhook of the API server
+explanation:
+  en: They have the port 8000 and the path /metrics. The Helm chart can also create a ServiceMonitor.
+  pt: Têm a porta 8000 e o caminho /metrics. O chart do Helm também pode criar um ServiceMonitor.
+source: https://kyverno.io/docs/guides/monitoring/
+reviewedBy: []

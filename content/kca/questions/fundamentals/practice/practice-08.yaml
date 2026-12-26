@@ -1,0 +1,12 @@
+topic: oci-images
+question: What is a private registry protected with, in a Pod?
+correct: A Secret, named in imagePullSecrets
+wrong:
+  - A label, named in the nodeSelector
+  - A ConfigMap, named in the volumes
+  - A NetworkPolicy, named in the ports
+explanation:
+  en: A frequent Kyverno policy copies this Secret to each new namespace.
+  pt: Uma política frequente do Kyverno copia este Secret para cada namespace novo.
+source: https://kubernetes.io/docs/concepts/containers/images/
+reviewedBy: []

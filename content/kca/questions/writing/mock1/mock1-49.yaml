@@ -1,0 +1,12 @@
+topic: variables-and-api-calls
+question: What does {{ request.object.metadata.name }} give in a ClusterPolicy?
+correct: The name of the resource in the request
+wrong:
+  - The name of the user who sent the request
+  - The name of the policy that has the rule
+  - The name of the namespace of Kyverno
+explanation:
+  en: request.object is the new object. request.oldObject is the one from before an update or a delete.
+  pt: request.object é o objeto novo. request.oldObject é o de antes de um update ou de um delete.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/variables/
+reviewedBy: []

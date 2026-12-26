@@ -1,0 +1,12 @@
+topic: admission-controllers
+question: Which requests never reach a validating admission controller?
+correct: Requests that only read, such as get and list
+wrong:
+  - Requests that delete one of the resources
+  - Requests that come from a service account
+  - Requests that change the scale of a Deployment
+explanation:
+  en: Admission is for create, update, delete and connect. To limit reading, use RBAC.
+  pt: A admissão é para create, update, delete e connect. Para limitar a leitura, usa RBAC.
+source: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+reviewedBy: []

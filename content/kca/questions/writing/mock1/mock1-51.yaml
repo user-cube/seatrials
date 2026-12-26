@@ -1,0 +1,12 @@
+topic: autogen-rules
+question: A policy checks only Pods. What does Kyverno do with a Deployment that creates bad Pods?
+correct: It checks the Deployment too, with rules made automatically
+wrong:
+  - It ignores the Deployment, and also the Pods that it creates
+  - It deletes the Deployment, and creates single Pods in its place
+  - It changes the Deployment, so that it has only one replica
+explanation:
+  en: This is autogen. The user sees the error at once, on the object that they really created.
+  pt: Isto é o autogen. O utilizador vê o erro logo, no objeto que realmente criou.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/autogen/
+reviewedBy: []

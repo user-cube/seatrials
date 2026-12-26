@@ -1,0 +1,33 @@
+summary:
+  en: A short expression that gives true or false. Kubernetes uses the same language.
+  pt: Uma expressão curta que dá true ou false. O Kubernetes usa a mesma linguagem.
+concepts:
+  - term:
+      en: object, oldObject, request
+      pt: object, oldObject, request
+    text:
+      en: What you can look at.
+      pt: O que podes ver.
+  - term:
+      en: all, exists, filter, map
+      pt: all, exists, filter, map
+    text:
+      en: "Work on a list: list.all(c, condition)."
+      pt: "Trabalham numa lista: lista.all(c, condição)."
+  - term:
+      en: has( ) and .?
+      pt: has( ) e .?
+    text:
+      en: Fields that can be missing.
+      pt: Campos que podem faltar.
+  - term:
+      en: variables
+      pt: variables
+    text:
+      en: A name for an expression that you use again.
+      pt: Um nome para uma expressão que voltas a usar.
+exam:
+  - en: The expression says what is right. False means refused.
+    pt: A expressão diz o que está certo. Falso quer dizer recusado.
+  - en: "&& is and, || is or, ! is not."
+    pt: "&& é e, || é ou, ! é não."

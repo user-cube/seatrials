@@ -1,0 +1,12 @@
+topic: policy-exceptions
+question: One application needs to break a policy. How do you allow it, without a change in the policy?
+correct: With a PolicyException
+wrong:
+  - With a PolicyReport
+  - With a second ClusterPolicy
+  - With an UpdateRequest
+explanation:
+  en: It says which policy, and which resources. So the teams of the policy and of the application can work separately.
+  pt: Diz qual política, e quais recursos. Assim, as equipas da política e da aplicação podem trabalhar separadas.
+source: https://kyverno.io/docs/guides/exceptions/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: generation-rules
+question: "What does synchronize: true do in a generate rule?"
+correct: It keeps the generated resource equal to its source
+wrong:
+  - It generates the resources one by one, in their order
+  - It waits until all of the controllers have finished
+  - It copies the policy to the other clusters of the team
+explanation:
+  en: If somebody changes or deletes the copy, Kyverno makes it right again.
+  pt: Se alguém mudar ou apagar a cópia, o Kyverno volta a pô-la certa.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/generate/
+reviewedBy: []

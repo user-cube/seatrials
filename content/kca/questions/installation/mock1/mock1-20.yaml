@@ -1,0 +1,12 @@
+topic: high-availability
+question: What is the smallest number of replicas for a highly available admission controller?
+correct: "3"
+wrong:
+  - "1"
+  - "2"
+  - "5"
+explanation:
+  en: All of them answer requests, because the webhook part has no leader. More replicas also give more capacity.
+  pt: Todas respondem a pedidos, porque a parte do webhook não tem líder. Mais réplicas dão também mais capacidade.
+source: https://kyverno.io/docs/guides/high-availability/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: policies-in-a-cluster
+question: You apply a new policy, and look at it with kubectl get. Which column must be True before it works?
+correct: READY
+wrong:
+  - BACKGROUND
+  - SYNCED
+  - HEALTHY
+explanation:
+  en: Kyverno has then prepared the webhooks. If it is not ready, the status says why.
+  pt: O Kyverno já preparou então os webhooks. Se não estiver ready, o status diz porquê.
+source: https://kyverno.io/docs/guides/troubleshooting/
+reviewedBy: []

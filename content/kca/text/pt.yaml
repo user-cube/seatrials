@@ -1,0 +1,112 @@
+intro: Exames de treino e perguntas por tema sobre o Kyverno e as suas políticas. Primeiro estuda, depois testa-te aqui.
+mockp: 60 perguntas em 90 minutos, totalmente em inglês, como no exame real. Podes guardar e continuar depois.
+topicp: O currículo em 30 temas, com resposta imediata. Cada bloco é uma pergunta e fica preenchido quando a acertas.
+mocks:
+  mock1:
+    - "Mock 1: diagnóstico"
+    - Para veres em que ponto estás, depois de estudares
+  mock2:
+    - "Mock 2: ensaio geral"
+    - Outras 60 novas. Guarda-o para os últimos dias
+  mix:
+    - "Mock final: misto"
+    - 60 com os mesmos pesos, a começar pelas que erraste
+  all:
+    - "Boss final: todas as perguntas"
+    - Todas as perguntas do site, mocks e treino, sem relógio. Guarda e continua quando quiseres
+conf:
+  - - ClusterPolicy / Policy
+    - Todo o cluster / um namespace.
+  - - ClusterPolicy / ValidatingPolicy
+    - Mais antiga, com JMESPath e muitas regras / mais nova, com CEL e uma ação.
+  - - failureAction / failurePolicy
+    - O recurso é mau / o Kyverno não responde.
+  - - match / preconditions
+    - Por kind, nome e label / por qualquer campo.
+  - - exclude / PolicyException
+    - Na política / num objeto próprio.
+  - - pattern / deny
+    - O que é bom / o que é mau.
+  - - ( ) / =( )
+    - Se o valor é este, verifica os outros / se existe, verifica dentro.
+  - - data / clone
+    - O conteúdo está na política / uma cópia de outro recurso.
+  - - synchronize / generateExisting
+    - Mantém a cópia igual / também para triggers antigos.
+  - - Background scan / background controller
+    - É feito pelo reports controller / gera e muda.
+  - - kyverno apply / kyverno test
+    - Verifica recursos / verifica as políticas.
+  - - "| / ||"
+    - "Em JMESPath: o passo seguinte / um valor por omissão."
+  - - fail / error
+    - O recurso é mau / a política não pôde ser avaliada.
+  - - Attestor / attestation
+    - Quem assina / o que a assinatura diz sobre a imagem.
+labs:
+  - Instala o Kyverno com o Helm. Vês os seus quatro controllers. Os webhooks precisam de mais alguns segundos do que os Pods.
+  - Uma política em Audit. O Pod sem a label é criado, e o relatório tem um fail.
+  - "Agora com Deny. O Kyverno recusa o segundo Pod, mas o primeiro continua a correr. O Deployment também não tem a label: vê o que lhe acontece."
+  - O Kyverno acrescenta uma label que não escreveste.
+  - Cada namespace novo recebe um ConfigMap. Tu apagas, e o Kyverno volta a criá-lo.
+  - Agora sem o cluster, com o Kyverno CLI (brew install kyverno). O apply encontra o Pod mau, e o test tem sucesso, porque o esperavas.
+  - Limpa tudo.
+facts:
+  - - "60"
+    - perguntas de escolha múltipla
+  - - 90 min
+    - online, com vigilante remoto
+  - - 75%
+    - para passar, ou 45 certas
+  - - 250 USD
+    - só o exame, com duas tentativas
+  - - 12 meses
+    - para marcar e fazer
+  - - 2 anos
+    - de validade
+rules:
+  - - Identificação
+    - - Documento original, físico, dentro da validade e emitido pelo Estado, como passaporte, cartão de identificação nacional ou carta de condução.
+      - Tem de mostrar nome, fotografia e assinatura. Documentos biométricos sem assinatura são aceites.
+      - Fotocópias, versões digitais e documentos provisórios não são aceites.
+      - O primeiro e o último nome têm de ser exatamente iguais aos da conta Linux Foundation. Não os podes mudar depois de começar o check-in.
+  - - Computador
+    - - Usa um computador pessoal. Os de trabalho são desaconselhados e as máquinas virtuais não são permitidas.
+      - Um só monitor ativo, microfone a funcionar e uma webcam que possas mover.
+      - Faz o teste de sistema da PSI alguns dias antes e reinicia o computador antes do exame.
+      - Fecha tudo o resto. Desliga a firewall e a análise do antivírus se puderes, e volta a ligá-las no fim.
+  - - Sala e secretária
+    - - Sala sossegada, privada e bem iluminada, com a porta fechada e mais ninguém lá dentro.
+      - Nada em cima nem por baixo da secretária, e sem papéis nas paredes.
+      - Sem janela ou luz forte atrás de ti.
+  - - Check-in
+    - - O botão "Take Exam" abre 30 minutos antes da hora marcada.
+      - Fotografas o documento, tiras uma selfie e mostras a sala com a webcam.
+      - Começa no máximo 30 minutos depois da hora marcada. A partir daí perdes a tentativa, sem reembolso.
+      - Só podes cancelar ou remarcar até 24 horas antes.
+  - - Durante o exame
+    - - Sem notas, sites, telemóvel, smartwatch ou segundo dispositivo.
+      - Não leias as perguntas em voz alta nem saias do alcance da webcam sem autorização.
+      - Sem comida nem pastilhas. Podes beber líquidos transparentes em garrafa ou copo transparente, sem rótulo.
+  - - Depois
+    - - O resultado chega por email em 24 horas.
+      - Nunca partilhes perguntas do exame, nem de memória. Podes perder as certificações.
+      - Para renovar, volta a passar no KCA antes de expirar.
+links:
+  - - Página do exame KCA
+    - https://training.linuxfoundation.org/certification/kyverno-certified-associate-kca/
+  - - Currículo (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Manual do candidato
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - Instruções para exames de escolha múltipla
+    - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
+  - - Teste de sistema da PSI
+    - https://syscheck.bridge.psiexams.com/
+checked: Verificado nas páginas oficiais a 25 de dezembro de 2026. As regras e os preços mudam, por isso confirma lá antes do exame.
+courses:
+  - - "Kyverno: Migrating to CEL policies"
+    - https://kyverno.io/docs/guides/migration-to-cel/
+    - O Kyverno 1.20 já não executa ClusterPolicy, mas o currículo ainda usa as palavras dela. Esta página tem as duas formas lado a lado.
+refhint: kyverno apply, PolicyReport…
+noteshint: Mutate, autogen, CEL…

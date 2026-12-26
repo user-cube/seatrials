@@ -1,0 +1,12 @@
+topic: cli-jp
+question: What does the JMESPath spec.containers[].image give for a Pod?
+correct: A list with the image of each container
+wrong:
+  - Only the image of the first container
+  - The number of the images in the Pod
+  - The names of the containers of the Pod
+explanation:
+  en: "[] goes through the list. With [0], you get only the first element."
+  pt: "[] percorre a lista. Com [0], recebes só o primeiro elemento."
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/jmespath/
+reviewedBy: []

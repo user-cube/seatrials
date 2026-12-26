@@ -1,0 +1,12 @@
+topic: cleanup-policies
+question: How do you delete one Pod automatically after two hours, without a policy?
+correct: "With the label cleanup.kyverno.io/ttl: 2h"
+wrong:
+  - "With the annotation kyverno.io/delete: 2h"
+  - "With the label policies.kyverno.io/end: 2h"
+  - "With the field spec.cleanupAfter: 2h"
+explanation:
+  en: The cleanup controller needs the permission to delete this kind. For many resources, use a policy with a schedule.
+  pt: O cleanup controller precisa de permissão para apagar este kind. Para muitos recursos, usa uma política com schedule.
+source: https://kyverno.io/docs/guides/ttl-cleanup/
+reviewedBy: []

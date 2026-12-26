@@ -1,0 +1,12 @@
+topic: generation-rules
+question: A generate rule does nothing. The background controller logs say "forbidden". What is the solution?
+correct: Give its ServiceAccount permission for this kind
+wrong:
+  - Give the user who made the policy more permissions
+  - Give the admission controller three more replicas
+  - Give the policy a name that starts with kyverno
+explanation:
+  en: Use a ClusterRole with the label for the background controller. Kyverno often refuses such a policy at once.
+  pt: Usa um ClusterRole com a label para o background controller. O Kyverno recusa muitas vezes uma política destas logo.
+source: https://kyverno.io/docs/installation/customization/
+reviewedBy: []

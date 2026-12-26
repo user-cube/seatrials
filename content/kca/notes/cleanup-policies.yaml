@@ -1,0 +1,27 @@
+summary:
+  en: Kyverno deletes resources by a schedule, or by a label.
+  pt: O Kyverno apaga recursos por um horário, ou por uma label.
+concepts:
+  - term:
+      en: CleanupPolicy, ClusterCleanupPolicy
+      pt: CleanupPolicy, ClusterCleanupPolicy
+    text:
+      en: "The older types: match, conditions and schedule."
+      pt: "Os tipos antigos: match, conditions e schedule."
+  - term:
+      en: DeletingPolicy
+      pt: DeletingPolicy
+    text:
+      en: The newer type, with CEL in conditions.
+      pt: O tipo mais novo, com CEL em conditions.
+  - term:
+      en: cleanup.kyverno.io/ttl
+      pt: cleanup.kyverno.io/ttl
+    text:
+      en: "A label on one resource: 2h, or a date."
+      pt: "Uma label num recurso: 2h, ou uma data."
+exam:
+  - en: The cleanup controller needs permission to delete.
+    pt: O cleanup controller precisa de permissão para apagar.
+  - en: "No user and no roles: it is not an admission request."
+    pt: "Sem utilizador e sem roles: não é um pedido de admissão."

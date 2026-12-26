@@ -1,0 +1,12 @@
+topic: policy-settings
+question: "What does applyRules: One do in a ClusterPolicy?"
+correct: It stops after the first rule that matches
+wrong:
+  - It allows only one rule in each policy
+  - It applies the policy to only one resource
+  - It applies the rules one time in each hour
+explanation:
+  en: The default is All. It is useful when the rules are alternatives, from the special case to the general one.
+  pt: O valor por omissão é All. É útil quando as regras são alternativas, do caso especial para o geral.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/policy-settings/
+reviewedBy: []

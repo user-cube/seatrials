@@ -1,0 +1,12 @@
+topic: oci-images
+question: What is an image made of?
+correct: Layers, and a manifest that lists them
+wrong:
+  - Pods, and a Service that finds them
+  - Volumes, and a node that mounts them
+  - Policies, and a rule that joins them
+explanation:
+  en: The layers have the files. The digest of the manifest identifies the image.
+  pt: As layers têm os ficheiros. O digest do manifest identifica a imagem.
+source: https://specs.opencontainers.org/image-spec/
+reviewedBy: []

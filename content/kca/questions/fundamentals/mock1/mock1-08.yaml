@@ -1,0 +1,12 @@
+topic: admission-controllers
+question: How does the API server know which requests to send to Kyverno?
+correct: From webhook configurations, which Kyverno creates from the policies
+wrong:
+  - From a list in etcd, which an administrator must write by hand
+  - From the labels of the nodes, which the kubelet sends to Kyverno
+  - From the names of the namespaces, which must start with kyverno
+explanation:
+  en: They are ValidatingWebhookConfiguration and MutatingWebhookConfiguration. Without a policy for Pods, Kyverno does not receive the Pods.
+  pt: São ValidatingWebhookConfiguration e MutatingWebhookConfiguration. Sem uma política para Pods, o Kyverno não recebe os Pods.
+source: https://kyverno.io/docs/introduction/how-kyverno-works/
+reviewedBy: []

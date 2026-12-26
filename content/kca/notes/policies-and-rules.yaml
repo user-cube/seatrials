@@ -1,0 +1,27 @@
+summary:
+  en: Kyverno is a policy engine, and its policies are Kubernetes objects.
+  pt: O Kyverno é um motor de políticas, e as suas políticas são objetos do Kubernetes.
+concepts:
+  - term:
+      en: ClusterPolicy and Policy
+      pt: ClusterPolicy e Policy
+    text:
+      en: "The words of the curriculum: a policy has rules, and each rule has match and one action. Kyverno 1.20 does not run them any more."
+      pt: "As palavras do currículo: uma política tem regras, e cada regra tem match e uma ação. O Kyverno 1.20 já não as executa."
+  - term:
+      en: The newer types
+      pt: Os tipos mais novos
+    text:
+      en: ValidatingPolicy, MutatingPolicy, GeneratingPolicy, DeletingPolicy, ImageValidatingPolicy. They use CEL.
+      pt: ValidatingPolicy, MutatingPolicy, GeneratingPolicy, DeletingPolicy, ImageValidatingPolicy. Usam CEL.
+  - term:
+      en: Namespaced…
+      pt: Namespaced…
+    text:
+      en: Each newer type has a form for one namespace only.
+      pt: Cada tipo mais novo tem uma forma só para um namespace.
+exam:
+  - en: One rule has only one of validate, mutate, generate and verifyImages.
+    pt: Uma regra tem só um de validate, mutate, generate e verifyImages.
+  - en: "Learn both forms: the exam can use either."
+    pt: "Aprende as duas formas: o exame pode usar qualquer uma."

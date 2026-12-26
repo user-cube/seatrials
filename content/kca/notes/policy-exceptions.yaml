@@ -1,0 +1,23 @@
+summary:
+  en: A resource can skip a policy, and nobody changes the policy.
+  pt: Um recurso pode saltar uma política, e ninguém muda a política.
+concepts:
+  - term:
+      en: Newer
+      pt: Mais nova
+    text:
+      en: policyRefs and matchConditions, in policies.kyverno.io.
+      pt: policyRefs e matchConditions, em policies.kyverno.io.
+  - term:
+      en: Older
+      pt: Antiga
+    text:
+      en: exceptions (policyName, ruleNames) and match, in kyverno.io.
+      pt: exceptions (policyName, ruleNames) e match, em kyverno.io.
+exam:
+  - en: "Off by default: enablePolicyException and exceptionNamespace."
+    pt: "Desligadas por omissão: enablePolicyException e exceptionNamespace."
+  - en: The report says skip.
+    pt: O relatório diz skip.
+  - en: Protect them with RBAC and a review.
+    pt: Protege-as com RBAC e uma revisão.

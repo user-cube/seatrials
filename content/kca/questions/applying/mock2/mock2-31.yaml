@@ -1,0 +1,12 @@
+topic: policies-in-a-cluster
+question: Where can you find ready policies, for example for the Pod Security Standards?
+correct: In the policy library of Kyverno
+wrong:
+  - In the status of the API server
+  - In the container image of the CLI
+  - In the settings of the kubelet
+explanation:
+  en: Read each one first, and start with Audit. There is also a Helm chart for the Pod Security policies.
+  pt: Lê cada uma primeiro, e começa com Audit. Há também um chart do Helm para as políticas de Pod Security.
+source: https://kyverno.io/docs/guides/applying-policies/
+reviewedBy: []

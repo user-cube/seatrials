@@ -1,0 +1,12 @@
+topic: yaml-manifests
+question: What do three dashes (---) do in a YAML file?
+correct: They start a new document in the same file
+wrong:
+  - They start a comment that has many lines
+  - They end a list, and start a map after it
+  - They say that the next field is required
+explanation:
+  en: So one file can have a policy, and also the resources to test it.
+  pt: Assim, um ficheiro pode ter uma política, e também os recursos para a testar.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+reviewedBy: []

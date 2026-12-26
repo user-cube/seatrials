@@ -1,0 +1,12 @@
+topic: resource-selection
+question: A rule must work for all the Pods, but not for the ones in kube-system. What do you add to a ClusterPolicy?
+correct: An exclude block, with the namespace
+wrong:
+  - A second match block, with the namespace
+  - A context block, with the namespace
+  - A validate block, with the namespace
+explanation:
+  en: In a ValidatingPolicy, you can use matchConstraints.excludeResourceRules or matchConditions.
+  pt: Numa ValidatingPolicy, podes usar matchConstraints.excludeResourceRules ou matchConditions.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/match-exclude/
+reviewedBy: []

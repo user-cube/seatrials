@@ -1,0 +1,12 @@
+topic: metrics
+question: You want to know how many requests Kyverno has blocked this week. Why do the policy reports not help?
+correct: A blocked resource does not exist, so it has no report
+wrong:
+  - A report has only the names of the policies that work well
+  - A blocked request is stored in a report for only one hour
+  - A report is only made for the resources without a namespace
+explanation:
+  en: Use the metric kyverno_admission_requests_total, with its label for allowed requests, and the events.
+  pt: Usa a métrica kyverno_admission_requests_total, com a label para pedidos permitidos, e os eventos.
+source: https://kyverno.io/docs/guides/reports/
+reviewedBy: []

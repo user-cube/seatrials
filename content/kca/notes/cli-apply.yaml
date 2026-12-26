@@ -1,0 +1,33 @@
+summary:
+  en: What would this policy do with these resources?
+  pt: O que faria esta política com estes recursos?
+concepts:
+  - term:
+      en: --resource
+      pt: --resource
+    text:
+      en: Files on your disk. The short form is -r.
+      pt: Ficheiros no teu disco. A forma curta é -r.
+  - term:
+      en: --cluster
+      pt: --cluster
+    text:
+      en: The resources that run now. It changes nothing.
+      pt: Os recursos que correm agora. Não muda nada.
+  - term:
+      en: --policy-report
+      pt: --policy-report
+    text:
+      en: The result as a report. The short form is -p.
+      pt: O resultado como relatório. A forma curta é -p.
+  - term:
+      en: --set, -f
+      pt: --set, -f
+    text:
+      en: Values that only a real request has.
+      pt: Valores que só um pedido real tem.
+exam:
+  - en: A failure ends with an error, so a CI job stops.
+    pt: Uma falha acaba com um erro, por isso um job de CI para.
+  - en: With a mutate policy, you see the resource after the change.
+    pt: Com uma política de mutate, vês o recurso depois da mudança.

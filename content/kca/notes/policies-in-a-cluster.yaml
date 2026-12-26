@@ -1,0 +1,27 @@
+summary:
+  en: Start with Audit, read the reports, correct, and only then block.
+  pt: Começa com Audit, lê os relatórios, corrige, e só depois bloqueia.
+concepts:
+  - term:
+      en: Audit
+      pt: Audit
+    text:
+      en: Accepts the request, and writes the failure.
+      pt: Aceita o pedido, e escreve a falha.
+  - term:
+      en: Enforce, or Deny
+      pt: Enforce, ou Deny
+    text:
+      en: Refuses the request, with your message.
+      pt: Recusa o pedido, com a tua mensagem.
+  - term:
+      en: READY
+      pt: READY
+    text:
+      en: The policy works only when this is True.
+      pt: A política só funciona quando isto é True.
+exam:
+  - en: Old resources continue to run, also with Enforce.
+    pt: Os recursos antigos continuam a correr, mesmo com Enforce.
+  - en: One failure in any policy is enough to refuse.
+    pt: Uma falha em qualquer política chega para recusar.

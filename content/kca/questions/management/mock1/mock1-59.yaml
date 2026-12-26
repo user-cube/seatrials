@@ -1,0 +1,12 @@
+topic: metrics
+question: In which format does Kyverno give its metrics?
+correct: In the format of Prometheus
+wrong:
+  - In the format of a CSV file
+  - In the format of a policy report
+  - In the format of the Kubernetes audit log
+explanation:
+  en: A Service for the metrics has the port 8000. Kyverno can also send them with OpenTelemetry.
+  pt: Um Service para as métricas tem a porta 8000. O Kyverno também as pode enviar com OpenTelemetry.
+source: https://kyverno.io/docs/guides/monitoring/
+reviewedBy: []

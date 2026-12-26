@@ -1,0 +1,12 @@
+topic: yaml-manifests
+question: How do you see all the fields that a ValidatingPolicy accepts, in the terminal?
+correct: kubectl explain validatingpolicy.spec
+wrong:
+  - kubectl describe validatingpolicy.spec
+  - kubectl get validatingpolicy --fields
+  - kubectl api-resources validatingpolicy
+explanation:
+  en: It reads the schema of the CRD that is installed in your cluster, so the answer is right for your version.
+  pt: Lê o schema do CRD que está instalado no teu cluster, por isso a resposta está certa para a tua versão.
+source: https://kyverno.io/docs/crds/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: admission-controllers
+question: In which order does the API server call the admission webhooks?
+correct: First the mutating ones, and then the validating ones
+wrong:
+  - First the validating ones, and then the mutating ones
+  - All of them together, and then the first answer wins
+  - In the order of their creation, from the oldest one
+explanation:
+  en: The validation then sees the final object, with all the changes.
+  pt: A validação vê então o objeto final, com todas as mudanças.
+source: https://kyverno.io/docs/guides/admission-controllers/
+reviewedBy: []

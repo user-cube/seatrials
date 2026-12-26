@@ -1,0 +1,12 @@
+topic: policy-reports
+question: Which command shows the policy reports of all the namespaces?
+correct: kubectl get policyreport -A
+wrong:
+  - kubectl get kyverno -A
+  - kyverno test --reports -A
+  - kubectl logs policyreport -A
+explanation:
+  en: It shows the numbers of pass, fail, warn, error and skip. The short name is polr.
+  pt: Mostra os números de pass, fail, warn, error e skip. O nome curto é polr.
+source: https://kyverno.io/docs/guides/reports/
+reviewedBy: []

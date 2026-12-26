@@ -1,0 +1,12 @@
+topic: cli-apply
+question: You want to see which running resources break a new policy, before you install it. What do you add to kyverno apply?
+correct: --cluster
+wrong:
+  - --stdin
+  - --registry
+  - --audit-warn
+explanation:
+  en: It reads the resources with your current kubectl context. Add --policy-report to get the result as a report.
+  pt: Lê os recursos com o teu contexto atual do kubectl. Acrescenta --policy-report para receber o resultado como relatório.
+source: https://kyverno.io/docs/kyverno-cli/reference/kyverno_apply/
+reviewedBy: []

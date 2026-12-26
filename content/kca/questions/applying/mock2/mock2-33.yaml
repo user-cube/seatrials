@@ -1,0 +1,12 @@
+topic: resource-selection
+question: Two CRDs in the cluster have the kind NetworkPolicy. How do you select the right one?
+correct: Write the group and the version with the kind
+wrong:
+  - Write the kind in lower case, and with a plural
+  - Write the name of the controller after the kind
+  - Write the kind two times, in different policies
+explanation:
+  en: For example, networking.k8s.io/v1/NetworkPolicy. In the newer types, apiGroups and apiVersions are always there.
+  pt: Por exemplo, networking.k8s.io/v1/NetworkPolicy. Nos tipos mais novos, apiGroups e apiVersions estão sempre lá.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/match-exclude/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: oci-images
+question: Where is the signature of an image usually stored?
+correct: In an OCI registry, next to the image
+wrong:
+  - In etcd, next to the Secret of the image
+  - In the image, as its very last layer
+  - In the node, next to the container runtime
+explanation:
+  en: Tools such as Cosign store it there. Kyverno downloads it to verify the image.
+  pt: Ferramentas como o Cosign guardam-na lá. O Kyverno descarrega-a para verificar a imagem.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/verify-images/sigstore/
+reviewedBy: []

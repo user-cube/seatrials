@@ -1,0 +1,12 @@
+topic: cli-jp
+question: What does kyverno jp query -i pod.yaml "metadata.name" do?
+correct: It prints the name that is in the file
+wrong:
+  - It changes the name that is in the file
+  - It looks for a Pod with this name in the cluster
+  - It checks that the name is allowed by the policies
+explanation:
+  en: It is the fastest way to test an expression, before you put it in a policy.
+  pt: É a forma mais rápida de testar uma expressão, antes de a pores numa política.
+source: https://release-1-18-0.kyverno.io/docs/kyverno-cli/reference/kyverno_jp_query/
+reviewedBy: []

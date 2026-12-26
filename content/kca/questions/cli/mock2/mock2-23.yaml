@@ -1,0 +1,12 @@
+topic: installing-the-cli
+question: You install the Kyverno CLI with Krew. How do you run it?
+correct: kubectl kyverno
+wrong:
+  - kubectl policy
+  - krew kyverno
+  - helm kyverno
+explanation:
+  en: Krew installs plugins of kubectl. With Homebrew or the binary, the command is kyverno.
+  pt: O Krew instala plugins do kubectl. Com o Homebrew ou o binário, o comando é kyverno.
+source: https://kyverno.io/docs/subprojects/kyverno-cli/
+reviewedBy: []

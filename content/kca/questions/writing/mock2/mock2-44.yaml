@@ -1,0 +1,12 @@
+topic: mutation-rules
+question: Can Kyverno change resources that were created before the policy?
+correct: Yes, with a mutate existing rule and its targets
+wrong:
+  - Yes, each mutate rule does it without a setting
+  - No, a mutation is possible only in a new request
+  - No, only a person can change an old resource
+explanation:
+  en: The background controller does it, and it needs the permission to update them. In a MutatingPolicy, it is evaluation.mutateExisting.
+  pt: O background controller faz isso, e precisa de permissão para os atualizar. Numa MutatingPolicy, é evaluation.mutateExisting.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/mutate/
+reviewedBy: []

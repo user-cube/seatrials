@@ -1,0 +1,12 @@
+topic: yaml-manifests
+question: What is the difference between a label and an annotation?
+correct: You can select objects by a label, and not by an annotation
+wrong:
+  - You can select objects by an annotation, and not by a label
+  - A label is for the users, and an annotation is for the nodes
+  - A label is required, and an annotation is always optional
+explanation:
+  en: Both have a key and a value. Annotations can be long, and tools use them for settings.
+  pt: Ambas têm uma chave e um valor. As anotações podem ser longas, e as ferramentas usam-nas para configurações.
+source: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: cli-test
+question: What does kyverno test compare?
+correct: The results that you declared, and the results of the policies
+wrong:
+  - The policies in the cluster, and the policies in the Git folder
+  - The images in the registry, and the images in the manifests
+  - The version of the CLI, and the version of Kyverno in the cluster
+explanation:
+  en: So you can also test that a bad resource is really refused.
+  pt: Assim, podes também testar que um recurso mau é mesmo recusado.
+source: https://kyverno.io/docs/kyverno-cli/reference/kyverno_test/
+reviewedBy: []

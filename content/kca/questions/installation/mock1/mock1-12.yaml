@@ -1,0 +1,12 @@
+topic: helm-installation
+question: Which way to install Kyverno in production does the documentation recommend?
+correct: The Helm chart
+wrong:
+  - The YAML manifest
+  - The kubectl plugin
+  - The container image
+explanation:
+  en: It has options for high availability and for each controller. The YAML manifest is also possible.
+  pt: Tem opções para alta disponibilidade e para cada controller. O manifesto YAML também é possível.
+source: https://kyverno.io/docs/installation/installation/
+reviewedBy: []

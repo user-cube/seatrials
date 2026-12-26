@@ -1,0 +1,12 @@
+topic: policies-and-rules
+question: In which order do the validate rules of different policies give their results?
+correct: The order does not matter, because all of them count
+wrong:
+  - By the name of the policy, and the first one decides
+  - By the date of the policy, and the newest one decides
+  - By the size of the policy, and the largest one decides
+explanation:
+  en: One failure with Enforce is enough to refuse the request. A rule cannot cancel another one.
+  pt: Uma falha com Enforce chega para recusar o pedido. Uma regra não pode cancelar outra.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/overview/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: mutation-rules
+question: A mutate rule adds a label, and a validate rule asks for this label. A new Pod has no label. What happens?
+correct: It is accepted, because the mutation happens first
+wrong:
+  - It is refused, because the validation happens first
+  - It is accepted, but the label is added a minute later
+  - It is refused, because the two rules are in conflict
+explanation:
+  en: All the mutate rules, of all the policies, run before the validate rules.
+  pt: Todas as regras de mutate, de todas as políticas, correm antes das regras de validate.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/overview/
+reviewedBy: []

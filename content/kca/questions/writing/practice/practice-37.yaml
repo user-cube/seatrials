@@ -1,0 +1,12 @@
+topic: cleanup-policies
+question: Can a cleanup policy choose the resources by the user who created them?
+correct: No, this is known only during the admission
+wrong:
+  - Yes, with the field subjects in its match block
+  - Yes, but only for the users with a ServiceAccount
+  - No, a cleanup policy can only choose a namespace
+explanation:
+  en: It works on existing resources. A mutate policy could write the user in a label before.
+  pt: Trabalha com recursos existentes. Uma política de mutate podia escrever antes o utilizador numa label.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cleanup-policy/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: cli-test
+question: In a kyverno-test.yaml, a bad Pod must be refused by the policy. Which result do you write for it?
+correct: fail
+wrong:
+  - pass
+  - skip
+  - deny
+explanation:
+  en: The test is then successful, because the policy gave the expected result.
+  pt: O teste tem então sucesso, porque a política deu o resultado esperado.
+source: https://kyverno.io/docs/kyverno-cli/reference/kyverno_test/
+reviewedBy: []

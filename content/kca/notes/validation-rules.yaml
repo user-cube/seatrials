@@ -1,0 +1,33 @@
+summary:
+  en: A pattern shows a good resource. deny describes a bad one.
+  pt: Um pattern mostra um recurso bom. deny descreve um mau.
+concepts:
+  - term:
+      en: '"*", "?*", "?"'
+      pt: '"*", "?*", "?"'
+    text:
+      en: Any text, also empty / at least one character / exactly one.
+      pt: Qualquer texto, também vazio / pelo menos um caráter / exatamente um.
+  - term:
+      en: ( ) and =( )
+      pt: ( ) e =( )
+    text:
+      en: If this is true, check the others / if it exists, check the inside.
+      pt: Se isto é verdade, verifica os outros / se existe, verifica o interior.
+  - term:
+      en: ^( ) and X( )
+      pt: ^( ) e X( )
+    text:
+      en: At least one in the list / must not exist.
+      pt: Pelo menos um na lista / não pode existir.
+  - term:
+      en: anyPattern
+      pt: anyPattern
+    text:
+      en: One right pattern is enough.
+      pt: Um pattern certo chega.
+exam:
+  - en: deny refuses when it is true. A CEL validation refuses when it is false.
+    pt: deny recusa quando é verdade. Uma validação em CEL recusa quando é falsa.
+  - en: One element in a pattern list is for all the containers.
+    pt: Um elemento numa lista do pattern é para todos os containers.

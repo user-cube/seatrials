@@ -1,0 +1,12 @@
+topic: policy-exceptions
+question: A resource matches a PolicyException. What do you see in the report?
+correct: skip
+wrong:
+  - pass
+  - fail
+  - nothing at all
+explanation:
+  en: So the exception is visible, and nobody forgets it.
+  pt: Assim, a exceção fica visível, e ninguém se esquece dela.
+source: https://kyverno.io/docs/guides/exceptions/
+reviewedBy: []

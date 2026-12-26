@@ -1,0 +1,12 @@
+topic: mutation-rules
+question: "In a mutate rule, what does +(runAsNonRoot): true do?"
+correct: It adds the field only if it is missing
+wrong:
+  - It changes the field, also if it exists
+  - It removes the field if it has the value true
+  - It refuses the Pod if the field is missing
+explanation:
+  en: So the choice of the developer has priority. The name is "add if not present".
+  pt: Assim, a escolha do developer tem prioridade. O nome é "add if not present".
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/mutate/
+reviewedBy: []

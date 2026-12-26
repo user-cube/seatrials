@@ -1,0 +1,33 @@
+summary:
+  en: A flag is an argument of one controller. The ConfigMap is for all of them.
+  pt: Uma flag é um argumento de um controller. O ConfigMap é para todos.
+concepts:
+  - term:
+      en: resourceFilters
+      pt: resourceFilters
+    text:
+      en: "In the ConfigMap: what Kyverno never processes."
+      pt: "No ConfigMap: o que o Kyverno nunca processa."
+  - term:
+      en: webhooks
+      pt: webhooks
+    text:
+      en: "In the ConfigMap: which namespaces the API server does not send."
+      pt: "No ConfigMap: que namespaces o API server não envia."
+  - term:
+      en: backgroundScanInterval
+      pt: backgroundScanInterval
+    text:
+      en: How often the scan runs. 1 hour by default.
+      pt: De quanto em quanto tempo o scan corre. 1 hora por omissão.
+  - term:
+      en: enablePolicyException
+      pt: enablePolicyException
+    text:
+      en: false by default. exceptionNamespace says where.
+      pt: false por omissão. exceptionNamespace diz onde.
+exam:
+  - en: Set the flags in the values of Helm, or an upgrade removes them.
+    pt: Define as flags nos values do Helm, ou uma atualização remove-as.
+  - en: Kyverno makes and renews its own certificate.
+    pt: O Kyverno faz e renova o seu próprio certificado.

@@ -1,0 +1,12 @@
+topic: policies-and-rules
+question: What do you need to know to write a simple Kyverno policy?
+correct: YAML and the resources of Kubernetes
+wrong:
+  - The Rego language and its libraries
+  - The Go language and the Kubernetes SDK
+  - The Lua language and the Envoy filters
+explanation:
+  en: The patterns of a ClusterPolicy look like the resource. The newer types also use short CEL expressions, as Kubernetes does.
+  pt: Os patterns de uma ClusterPolicy parecem-se com o recurso. Os tipos mais novos usam também expressões CEL curtas, como o Kubernetes.
+source: https://kyverno.io/docs/introduction/
+reviewedBy: []

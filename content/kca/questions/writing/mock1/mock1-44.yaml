@@ -1,0 +1,12 @@
+topic: mutation-rules
+question: In a JSON Patch, how do you write the path of the annotation example.com/team?
+correct: /metadata/annotations/example.com~1team
+wrong:
+  - /metadata/annotations/example.com/team
+  - /metadata/annotations/example.com~0team
+  - /metadata/annotations/"example.com/team"
+explanation:
+  en: The character / divides the path, so inside a key it is ~1. The character ~ is ~0.
+  pt: O caráter / divide o caminho, por isso dentro de uma chave é ~1. O caráter ~ é ~0.
+source: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/mutate/
+reviewedBy: []

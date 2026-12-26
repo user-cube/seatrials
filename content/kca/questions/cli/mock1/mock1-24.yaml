@@ -1,0 +1,12 @@
+topic: cli-apply
+question: Which command checks the file pod.yaml against policy.yaml?
+correct: kyverno apply policy.yaml --resource pod.yaml
+wrong:
+  - kyverno test policy.yaml --resource pod.yaml
+  - kyverno check pod.yaml --policy policy.yaml
+  - kubectl apply -f policy.yaml --dry-run pod.yaml
+explanation:
+  en: It prints how many results are pass, fail, warn, error and skip. It does not change the cluster.
+  pt: Escreve quantos resultados são pass, fail, warn, error e skip. Não muda o cluster.
+source: https://kyverno.io/docs/kyverno-cli/reference/kyverno_apply/
+reviewedBy: []
