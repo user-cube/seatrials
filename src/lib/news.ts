@@ -5,6 +5,9 @@ export interface NewsEntry { date: string; exam?: string; page: Page; text: Reco
 
 // The newest first. Only what matters to people who study here, in one sentence: every other change is in the releases on GitHub.
 export const NEWS: NewsEntry[] = [
+  { date: '2026-12-26', exam: 'kcna', page: 'mocks', text: {
+    en: ['Every KCNA question is verified', 'A person checked all 410 questions, after a review by two AI models. The practice questions now explain every wrong answer too.'],
+    pt: ['Todas as perguntas do KCNA estão verificadas', 'Uma pessoa confirmou as 410 perguntas, depois de uma revisão por dois modelos de IA. A prática também explica agora todas as respostas erradas.'] } },
   { date: '2026-12-26', page: 'exams', text: {
     en: ['Mocks and practice have a new look, and a review before you finish', 'A ship crosses the sea as you answer. Before you finish a mock, see every question, with the ones you left blank or flagged. You can also quit without saving anything, or reset your mocks and start again.'],
     pt: ['Os mocks e a prática têm um visual novo, e uma revisão antes de terminares', 'Um navio atravessa o mar à medida que respondes. Antes de terminares um mock, vês todas as perguntas, com as que deixaste em branco ou marcaste. Também podes abandonar sem guardar nada, ou repor os mocks e começar de novo.'] } },
