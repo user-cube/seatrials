@@ -604,6 +604,9 @@ test('the open labs page draws the machines and gives their command', async ({ p
   await expect(page.locator('.has [aria-pressed=true]')).toHaveCount(5);
   for (const name of ['gVisor', 'kube-bench', 'bom', 'Helm']) await page.locator('.has').getByRole('button', { name, exact: true }).click();
   await expect(command).toHaveText('seatrials open --masters 3 --workers 2 --tools helm,falco,trivy');
+  await page.getByRole('button', { name: 'CNPE', exact: true }).click();
+  await expect(command).toHaveText('seatrials open --masters 3 --workers 2 --tools cnpe');
+  await expect(page.locator('.cost')).toContainText('16 GB');
   await page.getByRole('button', { name: 'I create it' }).click();
   await expect(page.getByRole('button', { name: 'CKS', exact: true })).toBeDisabled();
   await expect(machines).toHaveText(['open-lb', 'open-cp1', 'open-cp2', 'open-cp3', 'open-w1', 'open-w2']);

@@ -7,7 +7,7 @@
   import { openLab, SETS, TOOLS, VERSIONS, WORKERS, type Tool } from '../lib/openlab';
 
   let masters = $state(1), workers = $state(1), empty = $state(false), version = $state(VERSIONS[0]), set = $state(''), own = $state<Tool[]>([]);
-  const OWN = 'own', all = Object.keys(TOOLS) as Tool[], choices = ['', ...Object.keys(SETS), OWN];
+  const OWN = 'own', all = Object.keys(TOOLS) as Tool[], choices = ['', OWN, ...Object.keys(SETS)];
   const tools = $derived(set === OWN ? all.filter(id => own.includes(id)) : (SETS[set] ?? []));
   const lab = $derived(openLab(masters, workers, empty, set === OWN ? tools.join() : set, version));
   /** The own choice starts with the tools that were on screen. */
