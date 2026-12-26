@@ -1,0 +1,33 @@
+summary:
+  en: Most problems are a name or a label that does not match. istioctl analyze finds many of them.
+  pt: A maior parte dos problemas é um nome ou uma label que não corresponde. O istioctl analyze encontra muitos.
+concepts:
+  - term:
+      en: istioctl analyze
+      pt: istioctl analyze
+    text:
+      en: For a namespace with -n, for all with -A, or for a file before you apply it.
+      pt: Para um namespace com -n, para todos com -A, ou para um ficheiro antes de o aplicares.
+  - term:
+      en: "503"
+      pt: "503"
+    text:
+      en: The subset does not exist, or its labels match no Pod.
+      pt: O subset não existe, ou as suas labels não correspondem a nenhum Pod.
+  - term:
+      en: 404 at the entrance
+      pt: 404 à entrada
+    text:
+      en: No VirtualService for this host and path, or it does not name the Gateway.
+      pt: Não há VirtualService para este host e caminho, ou não indica o Gateway.
+  - term:
+      en: HTTP rules do nothing
+      pt: As regras de HTTP não fazem nada
+    text:
+      en: The port of the Service has the wrong protocol. Name it http, or use appProtocol.
+      pt: A porta do Service tem o protocolo errado. Chama-lhe http, ou usa appProtocol.
+exam:
+  - en: istioctl x describe pod <pod> shows the rules that a Pod has.
+    pt: istioctl x describe pod <pod> mostra as regras que um Pod tem.
+  - en: "When the objects look right, compare with what the proxy has: istioctl proxy-config."
+    pt: "Quando os objetos parecem certos, compara com o que o proxy tem: istioctl proxy-config."

@@ -1,0 +1,33 @@
+summary:
+  en: istioctl installs everything with one command. Helm installs one chart for each part, in order.
+  pt: O istioctl instala tudo com um comando. O Helm instala um chart por cada parte, por ordem.
+concepts:
+  - term:
+      en: istioctl
+      pt: istioctl
+    text:
+      en: istioctl install --set profile=<profile> -y. It waits until everything is ready.
+      pt: istioctl install --set profile=<perfil> -y. Espera até estar tudo pronto.
+  - term:
+      en: Helm
+      pt: Helm
+    text:
+      en: First istio/base, with the new types of the API, and then istio/istiod, the control plane.
+      pt: Primeiro o istio/base, com os novos tipos da API, e depois o istio/istiod, o control plane.
+  - term:
+      en: More charts
+      pt: Mais charts
+    text:
+      en: istio/gateway for a gateway. istio/cni and istio/ztunnel for the ambient mode.
+      pt: istio/gateway para um gateway. istio/cni e istio/ztunnel para o modo ambient.
+  - term:
+      en: istio-system
+      pt: istio-system
+    text:
+      en: The namespace of the control plane, and the root of the settings for the whole mesh.
+      pt: O namespace do control plane, e a raiz das definições para a mesh toda.
+exam:
+  - en: Before you install, istioctl x precheck looks for problems in the cluster.
+    pt: Antes de instalares, istioctl x precheck procura problemas no cluster.
+  - en: Choose the version of the charts with --version, and wait for istiod with --wait.
+    pt: Escolhe a versão dos charts com --version, e espera pelo istiod com --wait.

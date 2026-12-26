@@ -1,0 +1,35 @@
+summary:
+  en: A ServiceEntry adds a service that is not in Kubernetes to the list that Istio knows. A WorkloadEntry describes one machine.
+  pt: Um ServiceEntry acrescenta à lista que o Istio conhece um serviço que não está no Kubernetes. Um WorkloadEntry descreve uma máquina.
+concepts:
+  - term:
+      en: location
+      pt: location
+    text:
+      en: "MESH_EXTERNAL: outside, without a proxy. MESH_INTERNAL: part of the mesh, with mutual TLS."
+      pt: "MESH_EXTERNAL: fora, sem proxy. MESH_INTERNAL: parte da mesh, com mutual TLS."
+  - term:
+      en: resolution
+      pt: resolution
+    text:
+      en: STATIC uses the addresses of endpoints. DNS asks for the name. NONE uses the address that the client chose.
+      pt: STATIC usa os endereços de endpoints. DNS pergunta pelo nome. NONE usa o endereço que o cliente escolheu.
+  - term:
+      en: exportTo
+      pt: exportTo
+    text:
+      en: 'Who sees it: "." is only its namespace, and "*" is all of them, the default.'
+      pt: 'Quem o vê: "." é só o seu namespace, e "*" é todos, o valor por omissão.'
+  - term:
+      en: WorkloadEntry
+      pt: WorkloadEntry
+    text:
+      en: The address, the labels and the ServiceAccount of a machine. A ServiceEntry finds it with workloadSelector.
+      pt: O endereço, as labels e a ServiceAccount de uma máquina. Um ServiceEntry encontra-a com workloadSelector.
+exam:
+  - en: number is the port for the clients, and targetPort is the one of the machine.
+    pt: number é a porta para os clientes, e targetPort é a da máquina.
+  - en: A ServiceEntry does not create a name in the DNS of the cluster.
+    pt: Um ServiceEntry não cria um nome no DNS do cluster.
+  - en: Timeouts, retries and subsets work for its host too.
+    pt: Os timeouts, as repetições e os subsets também funcionam para o host dele.

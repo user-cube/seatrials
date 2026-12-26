@@ -1,0 +1,33 @@
+summary:
+  en: RequestAuthentication says which tokens are good. An AuthorizationPolicy makes a token necessary.
+  pt: RequestAuthentication diz que tokens são bons. Uma AuthorizationPolicy torna o token obrigatório.
+concepts:
+  - term:
+      en: jwtRules
+      pt: jwtRules
+    text:
+      en: "issuer, and the public keys: jwksUri with an address, or jwks with the text."
+      pt: "issuer, e as chaves públicas: jwksUri com um endereço, ou jwks com o texto."
+  - term:
+      en: requestPrincipals
+      pt: requestPrincipals
+    text:
+      en: <issuer>/<subject> of a good token. "*" is any good token.
+      pt: <issuer>/<subject> de um token bom. "*" é qualquer token bom.
+  - term:
+      en: Claims
+      pt: Claims
+    text:
+      en: "In when: request.auth.claims[<name>], with its values."
+      pt: "Em when: request.auth.claims[<nome>], com os seus values."
+  - term:
+      en: Codes
+      pt: Códigos
+    text:
+      en: "401: the token is false or expired. 403: the policy refuses the request."
+      pt: "401: o token é falso ou expirou. 403: a política recusa o pedido."
+exam:
+  - en: RequestAuthentication alone lets requests without a token in.
+    pt: O RequestAuthentication sozinho deixa entrar pedidos sem token.
+  - en: "The token goes in the header Authorization: Bearer <token>."
+    pt: "O token vai no header Authorization: Bearer <token>."

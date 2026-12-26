@@ -1,0 +1,33 @@
+summary:
+  en: If istiod stops, the proxies go on with the last configuration. New Pods, new rules and new certificates stop.
+  pt: Se o istiod parar, os proxies continuam com a última configuração. Param os Pods novos, as regras novas e os certificados novos.
+concepts:
+  - term:
+      en: See istiod
+      pt: Ver o istiod
+    text:
+      en: kubectl get pods -n istio-system, kubectl describe, and kubectl logs deploy/istiod.
+      pt: kubectl get pods -n istio-system, kubectl describe, e kubectl logs deploy/istiod.
+  - term:
+      en: No new Pods
+      pt: Sem Pods novos
+    text:
+      en: The injection webhook does not answer. See the event FailedCreate of the ReplicaSet.
+      pt: O webhook de injeção não responde. Vê o evento FailedCreate do ReplicaSet.
+  - term:
+      en: New rules refused
+      pt: Regras novas recusadas
+    text:
+      en: The validation webhook does not answer, or the object is wrong. The message says which.
+      pt: O webhook de validação não responde, ou o objeto está errado. A mensagem diz qual.
+  - term:
+      en: No proxy in the Pod
+      pt: Pod sem proxy
+    text:
+      en: Look at the label of the namespace, the label of the Pod, and hostNetwork.
+      pt: Vê a label do namespace, a label do Pod, e hostNetwork.
+exam:
+  - en: Both webhooks use the Service istiod, port 443, which goes to 15017.
+    pt: Os dois webhooks usam o Service istiod, porta 443, que vai para a 15017.
+  - en: "More detail in the log: istioctl admin log --level <scope>:debug."
+    pt: "Mais detalhe no log: istioctl admin log --level <scope>:debug."

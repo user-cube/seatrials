@@ -1,0 +1,33 @@
+summary:
+  en: A profile is the start, and an IstioOperator file changes it. Keep the file, because each installation needs all of it.
+  pt: Um perfil é o ponto de partida, e um ficheiro IstioOperator muda-o. Guarda o ficheiro, porque cada instalação precisa dele todo.
+concepts:
+  - term:
+      en: Profiles
+      pt: Perfis
+    text:
+      en: "default: istiod and an ingress gateway. minimal: only istiod. demo: also an egress gateway. ambient, and empty."
+      pt: "default: istiod e um ingress gateway. minimal: só o istiod. demo: também um egress gateway. ambient, e empty."
+  - term:
+      en: meshConfig
+      pt: meshConfig
+    text:
+      en: "How the mesh behaves: accessLogFile, outboundTrafficPolicy, and defaultConfig for the proxies."
+      pt: "Como a mesh se comporta: accessLogFile, outboundTrafficPolicy, e defaultConfig para os proxies."
+  - term:
+      en: components
+      pt: components
+    text:
+      en: "Which parts run, such as ingressGateways, and their k8s settings: replicas, resources, service."
+      pt: "Que partes correm, como ingressGateways, e as suas definições k8s: réplicas, recursos, service."
+  - term:
+      en: values
+      pt: values
+    text:
+      en: The same values as in the Helm charts.
+      pt: Os mesmos valores dos charts do Helm.
+exam:
+  - en: istioctl install -f <file> needs the whole file. A setting that is not there goes back to its default.
+    pt: istioctl install -f <ficheiro> precisa do ficheiro todo. Uma definição que não esteja lá volta ao valor por omissão.
+  - en: "See the settings in use: kubectl get configmap istio -n istio-system -o yaml."
+    pt: "Vê as definições em uso: kubectl get configmap istio -n istio-system -o yaml."

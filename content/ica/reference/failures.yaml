@@ -1,0 +1,70 @@
+sources:
+  - - Traffic Management Problems
+    - https://istio.io/latest/docs/ops/common-problems/network-issues/
+  - - Security Problems
+    - https://istio.io/latest/docs/ops/common-problems/security-issues/
+  - - Sidecar Injection Problems
+    - https://istio.io/latest/docs/ops/common-problems/injection/
+  - - "Envoy: response flags"
+    - https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage
+items:
+  - sign: Pod with 1/1, no proxy
+    run: kubectl get namespace -L istio-injection,istio.io/rev
+    text:
+      en: The label is missing, is another revision, or came after the Pod. Restart the Pod.
+      pt: Falta a label, é outra revisão, ou veio depois do Pod. Reinicia o Pod.
+  - sign: No new Pods, FailedCreate
+    run: kubectl get events -n <namespace> --field-selector reason=FailedCreate
+    text:
+      en: The injection webhook does not answer. Look at istiod and at its Service.
+      pt: O webhook de injeção não responde. Vê o istiod e o seu Service.
+  - sign: 404 in the ingress gateway
+    run: istioctl proxy-config routes deploy/istio-ingressgateway -n istio-system
+    text:
+      en: No rule for this host and path, or the VirtualService does not name the Gateway.
+      pt: Nenhuma regra para este host e caminho, ou o VirtualService não indica o Gateway.
+  - sign: Refused in the ingress gateway
+    run: istioctl analyze -n <namespace>
+    text:
+      en: No Gateway opened the port. Its selector may match no Pod.
+      pt: Nenhum Gateway abriu a porta. O selector pode não corresponder a nenhum Pod.
+  - sign: 503, flag NC or UH
+    run: istioctl proxy-config endpoints <pod> -n <namespace>
+    text:
+      en: The subset does not exist, or it has no healthy Pod.
+      pt: O subset não existe, ou não tem nenhum Pod saudável.
+  - sign: 503, flag UO
+    run: kubectl get destinationrule -n <namespace> -o yaml
+    text:
+      en: The limits of connectionPool refused the request.
+      pt: Os limites de connectionPool recusaram o pedido.
+  - sign: "504"
+    run: kubectl get virtualservice -n <namespace> -o yaml
+    text:
+      en: The timeout of the route ended.
+      pt: O timeout da rota acabou.
+  - sign: Connection reset
+    run: kubectl get peerauthentication -A
+    text:
+      en: The server accepts only mutual TLS, and the client has no proxy.
+      pt: O servidor só aceita mutual TLS, e o cliente não tem proxy.
+  - sign: "403, RBAC: access denied"
+    run: kubectl get authorizationpolicy -A
+    text:
+      en: "A policy refuses it: the identity, the method, the path, or no token."
+      pt: "Uma política recusa-o: a identidade, o método, o caminho, ou falta o token."
+  - sign: "401"
+    run: kubectl get requestauthentication -A
+    text:
+      en: The token is false, expired, or from another issuer.
+      pt: O token é falso, expirou, ou é de outro issuer.
+  - sign: HTTP rules do nothing
+    run: istioctl x describe pod <pod> -n <namespace>
+    text:
+      en: The port of the Service is not HTTP for Istio. Correct its name or appProtocol.
+      pt: A porta do Service não é HTTP para o Istio. Corrige o nome ou o appProtocol.
+  - sign: External address refused
+    run: kubectl get configmap istio -n istio-system -o yaml
+    text:
+      en: The mode is REGISTRY_ONLY, and there is no ServiceEntry.
+      pt: O modo é REGISTRY_ONLY, e não há um ServiceEntry.

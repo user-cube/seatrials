@@ -1,0 +1,33 @@
+summary:
+  en: By default, the Pods of the mesh can connect to any address. You can refuse the unknown ones, or send everything through one gateway.
+  pt: Por omissão, os Pods da mesh podem ligar-se a qualquer endereço. Podes recusar os desconhecidos, ou enviar tudo por um gateway.
+concepts:
+  - term:
+      en: ALLOW_ANY
+      pt: ALLOW_ANY
+    text:
+      en: "The default of outboundTrafficPolicy: unknown addresses pass."
+      pt: "O valor por omissão de outboundTrafficPolicy: os endereços desconhecidos passam."
+  - term:
+      en: REGISTRY_ONLY
+      pt: REGISTRY_ONLY
+    text:
+      en: Only services that Istio knows. Add an outside one with a ServiceEntry.
+      pt: Só serviços que o Istio conhece. Acrescenta um de fora com um ServiceEntry.
+  - term:
+      en: Egress gateway
+      pt: Egress gateway
+    text:
+      en: A proxy where the traffic leaves. It needs a ServiceEntry, a Gateway and a VirtualService.
+      pt: Um proxy por onde o tráfego sai. Precisa de um ServiceEntry, um Gateway e um VirtualService.
+  - term:
+      en: Two rules
+      pt: Duas regras
+    text:
+      en: "One for gateways: [mesh], to the egress gateway. Another for the gateway, to the real host."
+      pt: "Uma para gateways: [mesh], até ao egress gateway. Outra para o gateway, até ao host real."
+exam:
+  - en: The mode is in meshConfig.outboundTrafficPolicy.mode, in the installation.
+    pt: O modo está em meshConfig.outboundTrafficPolicy.mode, na instalação.
+  - en: The egress gateway does not stop a Pod that goes around its proxy. A NetworkPolicy does.
+    pt: O egress gateway não impede um Pod de contornar o seu proxy. Uma NetworkPolicy impede.

@@ -1,0 +1,35 @@
+summary:
+  en: An AuthorizationPolicy says who can call a workload, and how. Without one, everything is allowed.
+  pt: Uma AuthorizationPolicy diz quem pode chamar um workload, e como. Sem nenhuma, tudo é permitido.
+concepts:
+  - term:
+      en: Order
+      pt: Ordem
+    text:
+      en: CUSTOM, then DENY, then ALLOW. With an ALLOW policy, what matches no rule is refused.
+      pt: CUSTOM, depois DENY, depois ALLOW. Com uma política ALLOW, o que não corresponde a nenhuma regra é recusado.
+  - term:
+      en: from
+      pt: from
+    text:
+      en: principals, such as cluster.local/ns/shop/sa/web, or namespaces. Both need mutual TLS.
+      pt: principals, como cluster.local/ns/shop/sa/web, ou namespaces. Os dois precisam de mutual TLS.
+  - term:
+      en: to
+      pt: to
+    text:
+      en: methods, paths and ports.
+      pt: methods, paths e ports.
+  - term:
+      en: Where
+      pt: Onde
+    text:
+      en: With selector, some Pods. Without it, the namespace. In istio-system, the whole mesh.
+      pt: Com selector, alguns Pods. Sem ele, o namespace. Em istio-system, a mesh toda.
+exam:
+  - en: "Close a namespace: a policy with spec: {}. Then open what is necessary."
+    pt: "Fecha um namespace: uma política com spec: {}. Depois abre o que é necessário."
+  - en: "A refused request gets a 403, with RBAC: access denied."
+    pt: "Um pedido recusado recebe um 403, com RBAC: access denied."
+  - en: In the ambient mode, rules with methods or paths need a waypoint, and targetRefs in place of selector.
+    pt: No modo ambient, regras com métodos ou caminhos precisam de um waypoint, e de targetRefs em vez de selector.

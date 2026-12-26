@@ -1,0 +1,35 @@
+summary:
+  en: A Gateway opens a port of the ingress gateway for some hosts. A VirtualService says where each request goes.
+  pt: Um Gateway abre uma porta do ingress gateway para alguns hosts. Um VirtualService diz para onde vai cada pedido.
+concepts:
+  - term:
+      en: selector
+      pt: selector
+    text:
+      en: "Chooses the Pods of the gateway by label. The usual one is istio: ingressgateway."
+      pt: "Escolhe os Pods do gateway pela label. A habitual é istio: ingressgateway."
+  - term:
+      en: servers
+      pt: servers
+    text:
+      en: The port, the protocol and the hosts that enter.
+      pt: A porta, o protocolo e os hosts que entram.
+  - term:
+      en: gateways
+      pt: gateways
+    text:
+      en: In the VirtualService, the name of the Gateway. From another namespace, <namespace>/<name>.
+      pt: No VirtualService, o nome do Gateway. A partir de outro namespace, <namespace>/<nome>.
+  - term:
+      en: Gateway API
+      pt: Gateway API
+    text:
+      en: "The Kubernetes way: a Gateway with the class istio creates its own proxy, and an HTTPRoute has the rules."
+      pt: "O modo do Kubernetes: um Gateway com a classe istio cria o seu proxy, e um HTTPRoute tem as regras."
+exam:
+  - en: Two types have the name Gateway. Ask for the one of Istio with kubectl get gateways.networking.istio.io.
+    pt: Há dois tipos com o nome Gateway. Pede o do Istio com kubectl get gateways.networking.istio.io.
+  - en: 'Test without DNS: curl -H "Host: <host>" http://<ip>:<port>.'
+    pt: 'Testa sem DNS: curl -H "Host: <host>" http://<ip>:<porta>.'
+  - en: Refused means that the port is closed. A 404 means that no rule matches.
+    pt: "Ligação recusada: a porta está fechada. Um 404: nenhuma regra corresponde."
