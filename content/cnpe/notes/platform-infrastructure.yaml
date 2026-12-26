@@ -1,0 +1,27 @@
+summary:
+  en: Say what the application needs, and let the platform choose where it runs.
+  pt: Diz do que a aplicação precisa, e deixa a plataforma escolher onde corre.
+concepts:
+  - term:
+      en: Compute
+      pt: Computação
+    text:
+      en: topologySpreadConstraints puts the Pods on different nodes. A PodDisruptionBudget keeps some of them during maintenance.
+      pt: topologySpreadConstraints põe os Pods em nós diferentes. Um PodDisruptionBudget mantém alguns durante a manutenção.
+  - term:
+      en: Storage
+      pt: Armazenamento
+    text:
+      en: A StorageClass for each level, such as fast and cheap. WaitForFirstConsumer creates the disk where the Pod is.
+      pt: Uma StorageClass para cada nível, como rápido e barato. WaitForFirstConsumer cria o disco onde está o Pod.
+  - term:
+      en: Network
+      pt: Rede
+    text:
+      en: One Gateway of the platform, and an HTTPRoute of each team.
+      pt: Um Gateway da plataforma, e uma HTTPRoute de cada equipa.
+exam:
+  - en: "reclaimPolicy: Retain keeps the data when somebody deletes the claim."
+    pt: "reclaimPolicy: Retain mantém os dados quando alguém apaga o claim."
+  - en: Only one StorageClass is the default.
+    pt: Só uma StorageClass é a de omissão.

@@ -1,0 +1,39 @@
+summary:
+  en: Git says what should be there. An agent in the cluster makes it so.
+  pt: O Git diz o que lá deve estar. Um agente no cluster trata disso.
+concepts:
+  - term:
+      en: Argo CD
+      pt: Argo CD
+    text:
+      en: "Application: source, destination, syncPolicy."
+      pt: "Application: source, destination, syncPolicy."
+  - term:
+      en: Flux
+      pt: Flux
+    text:
+      en: GitRepository says where, and Kustomization says which folder.
+      pt: GitRepository diz onde, e Kustomization diz que pasta.
+  - term:
+      en: prune
+      pt: prune
+    text:
+      en: Deletes what is no longer in Git.
+      pt: Apaga o que já não está no Git.
+  - term:
+      en: selfHeal
+      pt: selfHeal
+    text:
+      en: "Undoes a change by hand. Only in Argo CD: Flux always does it."
+      pt: "Desfaz uma mudança à mão. Só no Argo CD: o Flux fá-lo sempre."
+  - term:
+      en: The order
+      pt: A ordem
+    text:
+      en: Sync waves in Argo CD, and dependsOn with wait in Flux.
+      pt: Sync waves no Argo CD, e dependsOn com wait no Flux.
+exam:
+  - en: Correct the file in Git, and not the cluster.
+    pt: Corrige o ficheiro no Git, e não o cluster.
+  - en: "Do not wait: annotate with argocd.argoproj.io/refresh=normal, or flux reconcile."
+    pt: "Não esperes: anota com argocd.argoproj.io/refresh=normal, ou flux reconcile."

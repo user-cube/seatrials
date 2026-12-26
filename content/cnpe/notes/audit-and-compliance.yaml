@@ -1,0 +1,33 @@
+summary:
+  en: "Keep a proof: who did what, and what is inside each image."
+  pt: "Guarda uma prova: quem fez o quê, e o que está em cada imagem."
+concepts:
+  - term:
+      en: Audit policy
+      pt: Audit policy
+    text:
+      en: Which requests the API server writes. The first rule that matches wins.
+      pt: Que pedidos o API server escreve. Ganha a primeira regra que corresponde.
+  - term:
+      en: PolicyReport
+      pt: PolicyReport
+    text:
+      en: What passes and what fails, for each object.
+      pt: O que passa e o que falha, para cada objeto.
+  - term:
+      en: SBOM
+      pt: SBOM
+    text:
+      en: trivy image --format cyclonedx --output sbom.json <image>
+      pt: trivy image --format cyclonedx --output sbom.json <imagem>
+  - term:
+      en: Git
+      pt: Git
+    text:
+      en: With GitOps, the history is an audit trail.
+      pt: Com GitOps, o histórico é um registo de auditoria.
+exam:
+  - en: trivy sbom sbom.json looks for vulnerabilities without the image.
+    pt: trivy sbom sbom.json procura vulnerabilidades sem a imagem.
+  - en: "Metadata level for Secrets: never their content."
+    pt: "Nível Metadata para Secrets: nunca o conteúdo."

@@ -1,0 +1,39 @@
+summary:
+  en: Give the new version to a few users, measure, and then go on or go back.
+  pt: Dá a versão nova a poucos utilizadores, mede, e depois avança ou volta atrás.
+concepts:
+  - term:
+      en: Rollout
+      pt: Rollout
+    text:
+      en: A Deployment with steps, from Argo Rollouts.
+      pt: Um Deployment com passos, do Argo Rollouts.
+  - term:
+      en: Canary
+      pt: Canary
+    text:
+      en: setWeight, pause, analysis.
+      pt: setWeight, pause, analysis.
+  - term:
+      en: Blue-green
+      pt: Blue-green
+    text:
+      en: activeService and previewService. Then a switch.
+      pt: activeService e previewService. Depois, uma troca.
+  - term:
+      en: AnalysisTemplate
+      pt: AnalysisTemplate
+    text:
+      en: The test. When it fails, the release goes back.
+      pt: O teste. Quando falha, a release volta atrás.
+  - term:
+      en: Flagger
+      pt: Flagger
+    text:
+      en: Keeps your Deployment, and a Canary object controls it.
+      pt: Mantém o teu Deployment, e um objeto Canary controla-o.
+exam:
+  - en: After a test that fails, the Rollout is Degraded, and the users stay in the old version.
+    pt: Depois de um teste que falha, o Rollout fica Degraded, e os utilizadores ficam na versão antiga.
+  - en: Without a mesh or a Gateway, the weight is the number of Pods.
+    pt: Sem uma mesh ou um Gateway, o peso é o número de Pods.

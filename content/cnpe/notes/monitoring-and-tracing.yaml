@@ -1,0 +1,41 @@
+summary:
+  en: Collect once, for everybody. Alert on what the users feel.
+  pt: Recolhe uma vez, para todos. Alerta sobre o que os utilizadores sentem.
+concepts:
+  - term:
+      en: ServiceMonitor
+      pt: ServiceMonitor
+    text:
+      en: Which Services to read, and the name of the port.
+      pt: Que Services ler, e o nome da porta.
+  - term:
+      en: PrometheusRule
+      pt: PrometheusRule
+    text:
+      en: alert with for, or record.
+      pt: alert com for, ou record.
+  - term:
+      en: Collector
+      pt: Collector
+    text:
+      en: receivers, processors, exporters, and the pipelines that use them.
+      pt: receivers, processors, exporters, e os pipelines que os usam.
+  - term:
+      en: Jaeger
+      pt: Jaeger
+    text:
+      en: Shows each trace, and which step is slow.
+      pt: Mostra cada trace, e que passo é lento.
+  - term:
+      en: Grafana
+      pt: Grafana
+    text:
+      en: A data source, and dashboards on it.
+      pt: Uma data source, e dashboards sobre ela.
+exam:
+  - en: No target? Compare the labels with the selector of the Prometheus.
+    pt: Sem target? Compara as labels com o selector do Prometheus.
+  - en: The collector reads its file only at the start.
+    pt: O collector só lê o ficheiro no arranque.
+  - en: rate(...[1m]) for a counter, always.
+    pt: rate(...[1m]) para um counter, sempre.

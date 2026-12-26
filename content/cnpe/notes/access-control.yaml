@@ -1,0 +1,33 @@
+summary:
+  en: A Role in the namespace, for the group. Test it before you leave.
+  pt: Um Role no namespace, para o grupo. Testa-o antes de saíres.
+concepts:
+  - term:
+      en: view, edit, admin
+      pt: view, edit, admin
+    text:
+      en: ClusterRoles that are ready. Use them in a RoleBinding.
+      pt: ClusterRoles já prontos. Usa-os num RoleBinding.
+  - term:
+      en: resourceNames
+      pt: resourceNames
+    text:
+      en: Only this object. Does not work with create or list.
+      pt: Só este objeto. Não funciona com create ou list.
+  - term:
+      en: AppProject
+      pt: AppProject
+    text:
+      en: What a team can deploy with Argo CD, and where.
+      pt: O que uma equipa pode instalar com o Argo CD, e onde.
+  - term:
+      en: Test
+      pt: Testar
+    text:
+      en: kubectl auth can-i <verb> <resource> --as=<user> -n <namespace>
+      pt: kubectl auth can-i <verbo> <recurso> --as=<user> -n <namespace>
+exam:
+  - en: A pipeline needs its own ServiceAccount, with few permissions.
+    pt: Um pipeline precisa da sua ServiceAccount, com poucas permissões.
+  - en: "* in verbs or resources is almost always too much."
+    pt: "* em verbs ou resources é quase sempre demais."

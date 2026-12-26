@@ -8,7 +8,7 @@ Free, open source practice for the six Kubernetes certifications of the CNCF, th
 
 **[Open the site: seatrials.ruicoelho.dev](https://seatrials.ruicoelho.dev)**
 
-<a href="https://seatrials.ruicoelho.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png"><img src="docs/images/home-light.png" alt="The first page of the site, with a card for each exam: KCNA, KCSA, CKA, CKAD, CKS, CKNE, ICA, PCA, CCA, CGOA, CAPA, KCA, OTCA, CBA and CNPA"></picture></a>
+<a href="https://seatrials.ruicoelho.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png"><img src="docs/images/home-light.png" alt="The first page of the site, with a card for each exam: KCNA, KCSA, CKA, CKAD, CKS, CKNE, ICA, PCA, CCA, CGOA, CAPA, KCA, OTCA, CBA, CNPA and CNPE"></picture></a>
 
 ## Exams
 
@@ -29,6 +29,7 @@ Free, open source practice for the six Kubernetes certifications of the CNCF, th
 | <a href="https://seatrials.ruicoelho.dev/otca"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-otca-dark.png"><img src="docs/images/exam-otca-light.png" width="400" alt="The OTCA page, with a cargo ship that fills up as you practise"></picture></a> | **[OTCA](https://seatrials.ruicoelho.dev/otca)**<br>OpenTelemetry Certified Associate<br><br>**Alpha** | 157 questions<br>2 mock exams<br>Notes and quick reference |
 | <a href="https://seatrials.ruicoelho.dev/cba"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-cba-dark.png"><img src="docs/images/exam-cba-light.png" width="400" alt="The CBA page, with a cargo ship that fills up as you practise"></picture></a> | **[CBA](https://seatrials.ruicoelho.dev/cba)**<br>Certified Backstage Associate<br><br>**Alpha** | 160 questions<br>2 mock exams<br>Notes and quick reference |
 | <a href="https://seatrials.ruicoelho.dev/cnpa"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-cnpa-dark.png"><img src="docs/images/exam-cnpa-light.png" width="400" alt="The CNPA page, with a cargo ship that fills up as you practise"></picture></a> | **[CNPA](https://seatrials.ruicoelho.dev/cnpa)**<br>Certified Cloud Native Platform Engineering Associate<br><br>**Alpha** | 161 questions<br>2 mock exams<br>Notes and quick reference |
+| <a href="https://seatrials.ruicoelho.dev/cnpe"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-cnpe-dark.png"><img src="docs/images/exam-cnpe-light.png" width="400" alt="The CNPE page, with a cargo ship that fills up as you practise"></picture></a> | **[CNPE](https://seatrials.ruicoelho.dev/cnpe)**<br>Certified Cloud Native Platform Engineer<br><br>**Alpha** | 27 hands-on tasks<br>Mock exams on your computer<br>Notes and quick reference |
 
 Each exam follows the domains and weights of its official curriculum, with links to the official pages of each topic and the rules of the exam.
 
@@ -45,7 +46,7 @@ I built it to test myself while I study for Kubestronaut. It helped me pass the 
 
 ## Hands-on exams
 
-The CKA, CKAD, CKS, CKNE and ICA are all on the command line, so they have tasks in place of questions. The site shows them, and the `seatrials` tool prepares each problem in virtual machines on your computer (macOS or Linux) and checks your result.
+The CKA, CKAD, CKS, CKNE, ICA and CNPE are all on the command line, so they have tasks in place of questions. The site shows them, and the `seatrials` tool prepares each problem in virtual machines on your computer (macOS or Linux) and checks your result.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/cka-dark.png">

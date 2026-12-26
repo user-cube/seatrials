@@ -1,0 +1,717 @@
+{
+  "domains": [
+    {
+      "name": "Platform Architecture and Infrastructure",
+      "weight": 15
+    },
+    {
+      "name": "GitOps and Continuous Delivery",
+      "weight": 25
+    },
+    {
+      "name": "Platform APIs and Self-Service Capabilities",
+      "weight": 25
+    },
+    {
+      "name": "Observability and Operations",
+      "weight": 20
+    },
+    {
+      "name": "Security and Policy Enforcement",
+      "weight": 15
+    }
+  ],
+  "tasks": [
+    {
+      "id": "pod-autoscaling",
+      "title": "Scale an application with its load",
+      "domain": "Platform Architecture and Infrastructure",
+      "topics": [
+        "cost-management"
+      ],
+      "minutes": 6,
+      "points": 7,
+      "checks": [
+        {
+          "name": "The HorizontalPodAutoscaler has the right limits and target",
+          "points": 3
+        },
+        {
+          "name": "It waits 60 seconds before it removes replicas",
+          "points": 2
+        },
+        {
+          "name": "It reads the use of the Pods and scales the Deployment",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Deployment <code>web</code> in the namespace <code>front</code> has one replica. The\nmetrics-server runs in the cluster.</p>\n<ul>\n<li>Create a HorizontalPodAutoscaler called <code>web</code> in <code>front</code>, for this Deployment</li>\n<li>It keeps between 2 and 6 replicas</li>\n<li>Its target is an average use of 60% of the CPU that the Pods request</li>\n<li>It waits 60 seconds before it removes replicas, not the default 5 minutes</li>\n</ul>\n<p>Then wait about 30 seconds, until it has read the use of the Pods.</p>",
+      "solution": "<p>A HorizontalPodAutoscaler (HPA) compares the use of the Pods with a target, and changes the replicas of the Deployment.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the application</h3>\n<pre><code class=\"language-bash\">kubectl top pods -n front\nkubectl get deployment web -n front -o jsonpath='{.spec.template.spec.containers[0].resources}'\n</code></pre>\n<p><code>kubectl top</code> works, so there are metrics. The container requests <code>50m</code> of CPU, so the HPA can calculate a percentage.</p>\n<h3>2. Create the HPA</h3>\n<p>Save this as <code>hpa.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: web\n  namespace: front\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: web\n  minReplicas: 2\n  maxReplicas: 6\n  metrics:\n    - type: Resource\n      resource:\n        name: cpu\n        target:\n          type: Utilization\n          averageUtilization: 60\n  behavior:\n    scaleDown:\n      stabilizationWindowSeconds: 60\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f hpa.yaml\n</code></pre>\n<p><code>kubectl autoscale</code> can write all of it except <code>behavior</code>:</p>\n<pre><code class=\"language-bash\">kubectl autoscale deployment web -n front --min=2 --max=6 --cpu=60% --dry-run=client -o yaml &gt; hpa.yaml\n</code></pre>\n<h3>3. Check the result</h3>\n<pre><code class=\"language-bash\">kubectl get hpa -n front\n</code></pre>\n<p>At first, <code>TARGETS</code> shows <code>&lt;unknown&gt;</code>. After about 30 seconds it shows a number, and the Deployment has 2 replicas.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>averageUtilization</code> is a percentage of the request, not of the limit. Without a request, <code>TARGETS</code> stays <code>&lt;unknown&gt;</code>.</li>\n<li><code>kubectl describe hpa web -n front</code> says why an HPA does not scale. <code>ScalingActive</code> is about the metrics.</li>\n<li><code>kubectl explain hpa.spec.behavior.scaleDown</code> shows the fields. The default is 300 seconds to remove replicas, and 0 to add them.</li>\n<li>While an HPA manages a Deployment, do not set <code>replicas</code> yourself: the HPA changes it again.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/\" target=\"_blank\" rel=\"noopener\">Horizontal Pod Autoscaling</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/\" target=\"_blank\" rel=\"noopener\">HorizontalPodAutoscaler walkthrough</a></li>\n</ul>"
+    },
+    {
+      "id": "right-size",
+      "title": "Find the application that wastes the most memory",
+      "domain": "Platform Architecture and Infrastructure",
+      "topics": [
+        "cost-management"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The file has the Deployment that wastes the most",
+          "points": 4
+        },
+        {
+          "name": "It requests what it needs",
+          "points": 4
+        },
+        {
+          "name": "Only this request changed",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The platform pays for the memory that the applications request, also when they do\nnot use it. In the namespace <code>shop</code>, one of the three Deployments requests much\nmore memory than it uses.</p>\n<p>OpenCost runs in the cluster, and <code>http://lab-cp:30093</code> answers from <code>lab-cp</code>. The\npath <code>/allocation?window=1h&amp;aggregate=controller</code> gives, for each Deployment, what\nit requests, what it uses and what it costs. OpenCost has just started, so its\nfirst numbers take about 2 minutes.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The file <code>/opt/most-idle.txt</code> on <code>lab-cp</code> has only the name of this Deployment</li>\n<li>This Deployment requests between 1 and 3 times the memory that it uses</li>\n<li>Its requests of CPU, its limits and the other Deployments stay as they are</li>\n<li>Its Pod runs</li>\n</ul>",
+      "solution": "<p>A request reserves the memory on a node, and nobody else can use it. So the request is what you pay for, and not the use.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Compare the requests with the use</h3>\n<pre><code class=\"language-bash\">until curl -s 'http://lab-cp:30093/allocation?window=1h&amp;aggregate=controller' | jq -e '[.data[0][]? | select(.properties.namespace == &quot;shop&quot; and .ramByteUsageAverage &gt; 0)] | length == 3' &gt; /dev/null; do sleep 10; done\ncurl -s 'http://lab-cp:30093/allocation?window=1h&amp;aggregate=controller' | jq -r '\n  .data[0][] | select(.properties.namespace == &quot;shop&quot;) |\n  [.properties.controller, .ramByteRequestAverage / 1048576, .ramByteUsageAverage / 1048576, .ramCost] | @tsv'\n</code></pre>\n<ul>\n<li>The first command waits until OpenCost has numbers for the three Deployments</li>\n<li>The columns are the name, the request and the use in Mi, and the cost. One Deployment requests 700 Mi, and uses less than 50 Mi</li>\n</ul>\n<h3>2. Write its name</h3>\n<pre><code class=\"language-bash\">name=$(curl -s 'http://lab-cp:30093/allocation?window=1h&amp;aggregate=controller' | jq -r '\n  [.data[0][] | select(.properties.namespace == &quot;shop&quot;)] |\n  max_by(.ramByteRequestAverage - .ramByteUsageAverage).properties.controller')\necho &quot;$name&quot; | tee /opt/most-idle.txt\n</code></pre>\n<h3>3. Lower the request</h3>\n<pre><code class=\"language-bash\">kubectl set resources deployment &quot;$name&quot; -n shop --requests=memory=64Mi\nkubectl rollout status deployment &quot;$name&quot; -n shop\n</code></pre>\n<p>It uses about 40 Mi, so 64 Mi leaves some space. <code>kubectl set resources</code> changes only the memory, and the request of CPU and the limit stay.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get deployments -n shop -o custom-columns='NAME:.metadata.name,MEMORY:.spec.template.spec.containers[0].resources.requests.memory,LIMIT:.spec.template.spec.containers[0].resources.limits.memory'\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>With <code>aggregate=namespace</code> or <code>aggregate=label:team</code>, the same address gives the cost of each team.</li>\n<li>Look at the use of some days, and not of some minutes: an application can need more memory at the end of the month.</li>\n<li>Too little is worse than too much. With a use over the request, the Pod is one of the first to leave a node that has no memory.</li>\n<li>A VerticalPodAutoscaler with <code>updateMode: &quot;Off&quot;</code> recommends the values, and changes nothing.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://opencost.io/docs/integrations/api/\" target=\"_blank\" rel=\"noopener\">OpenCost: API</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/\" target=\"_blank\" rel=\"noopener\">Kubernetes: Resource Management for Pods and Containers</a></li>\n</ul>"
+    },
+    {
+      "id": "storage-class",
+      "title": "Create the default StorageClass",
+      "domain": "Platform Architecture and Infrastructure",
+      "topics": [
+        "platform-infrastructure"
+      ],
+      "minutes": 6,
+      "points": 7,
+      "checks": [
+        {
+          "name": "The StorageClass local-keep has the right settings",
+          "points": 4
+        },
+        {
+          "name": "local-keep is the only default class",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The provisioner <code>rancher.io/local-path</code> runs in the cluster, and the\nStorageClass <code>local-path</code> uses it.</p>\n<ul>\n<li>Create a StorageClass called <code>local-keep</code> with the same provisioner</li>\n<li>Its volumes stay when their claim is deleted</li>\n<li>It creates a volume only when a Pod uses the claim</li>\n<li>Make <code>local-keep</code> the only default class of the cluster</li>\n<li>Do not delete <code>local-path</code></li>\n</ul>",
+      "solution": "<p>A StorageClass says which provisioner creates the volumes, and how. The default class is only an annotation, so the new class needs it, and the old one must lose it.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the classes</h3>\n<pre><code class=\"language-bash\">kubectl get storageclass\n</code></pre>\n<p><code>local-path</code> is the default one. Its YAML is a good start for the new class:</p>\n<pre><code class=\"language-bash\">kubectl get storageclass local-path -o yaml\n</code></pre>\n<h3>2. Create the class</h3>\n<p>Save this as <code>class.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: storage.k8s.io/v1\nkind: StorageClass\nmetadata:\n  name: local-keep\n  annotations:\n    storageclass.kubernetes.io/is-default-class: &quot;true&quot;\nprovisioner: rancher.io/local-path\nreclaimPolicy: Retain\nvolumeBindingMode: WaitForFirstConsumer\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f class.yaml\n</code></pre>\n<ul>\n<li><code>reclaimPolicy: Retain</code> keeps the volume and its data when the claim is deleted. Without this line, it is <code>Delete</code>.</li>\n<li><code>volumeBindingMode: WaitForFirstConsumer</code> waits for a Pod. Without this line, it is <code>Immediate</code>.</li>\n</ul>\n<h3>3. Remove the old default</h3>\n<pre><code class=\"language-bash\">kubectl annotate storageclass local-path storageclass.kubernetes.io/is-default-class=false --overwrite\n</code></pre>\n<h3>4. Check the result</h3>\n<pre><code class=\"language-bash\">kubectl get storageclass\n</code></pre>\n<p>Only <code>local-keep</code> has <code>(default)</code> next to its name.</p>\n<h3>Good to know</h3>\n<ul>\n<li>With two default classes, a claim without a class gets the newest one. It works, but it is easy to get wrong.</li>\n<li>The value of the annotation is text, so it needs the quotes in YAML: <code>&quot;true&quot;</code>.</li>\n<li>You can not change <code>provisioner</code>, <code>reclaimPolicy</code> or <code>volumeBindingMode</code> of a class. To correct them, delete the class and create it again. The volumes it already made stay as they are.</li>\n<li>A claim with <code>storageClassName: &quot;&quot;</code> asks for no class at all, and does not get the default one.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/storage/storage-classes/\" target=\"_blank\" rel=\"noopener\">Storage Classes</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/\" target=\"_blank\" rel=\"noopener\">Change the default StorageClass</a></li>\n</ul>"
+    },
+    {
+      "id": "tenant-limits",
+      "title": "Share a cluster between teams",
+      "domain": "Platform Architecture and Infrastructure",
+      "topics": [
+        "multi-tenancy"
+      ],
+      "minutes": 11,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The namespace has a limit, and the containers have defaults",
+          "points": 3
+        },
+        {
+          "name": "Only 2 Pods can be important",
+          "points": 2
+        },
+        {
+          "name": "Only blue and monitoring reach the applications",
+          "points": 3
+        },
+        {
+          "name": "The team works in its namespace, and nowhere else",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Several teams use this cluster. Today, the team blue can use all of its memory,\nand everybody can reach its applications. Give limits to the namespace <code>blue</code>, so\nthat the teams do not disturb each other.</p>\n<p>The other namespaces are <code>green</code>, of another team, and <code>monitoring</code>, of the\nplatform. Each one has the Deployment and the Service <code>web</code>. The PriorityClass\n<code>important</code> exists.</p>\n<h3>Requirements</h3>\n<p>All of this is for the namespace <code>blue</code>:</p>\n<ul>\n<li>The requests of all the Pods together are up to 1 CPU and <code>1Gi</code> of memory</li>\n<li>Up to 2 Pods can use the PriorityClass <code>important</code>. The others have no limit in their number</li>\n<li>A container that does not say its requests gets <code>50m</code> of CPU and <code>64Mi</code> of memory</li>\n<li>Its Pods accept connections only from Pods of <code>blue</code> and of <code>monitoring</code></li>\n<li>The people of the group <code>team-blue</code> can create and change applications in <code>blue</code>, but not its quotas, and nothing in the other namespaces</li>\n</ul>",
+      "solution": "<p>A namespace is only a name. The quota, the network policy and the permissions make it a place of its own.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Limit what the namespace uses</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: v1\nkind: ResourceQuota\nmetadata:\n  name: compute\n  namespace: blue\nspec:\n  hard:\n    requests.cpu: &quot;1&quot;\n    requests.memory: 1Gi\n---\napiVersion: v1\nkind: ResourceQuota\nmetadata:\n  name: important\n  namespace: blue\nspec:\n  hard:\n    pods: &quot;2&quot;\n  scopeSelector:\n    matchExpressions:\n      - scopeName: PriorityClass\n        operator: In\n        values: [important]\n---\napiVersion: v1\nkind: LimitRange\nmetadata:\n  name: defaults\n  namespace: blue\nspec:\n  limits:\n    - type: Container\n      defaultRequest:\n        cpu: 50m\n        memory: 64Mi\nEOF\n</code></pre>\n<ul>\n<li>With a quota for <code>requests.cpu</code> and <code>requests.memory</code>, a Pod without requests is refused. The LimitRange gives them, so nobody has to change a manifest</li>\n<li>A quota with <code>scopeSelector</code> counts only some Pods, here the ones with the PriorityClass <code>important</code></li>\n</ul>\n<h3>2. Limit who reaches it</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: tenant\n  namespace: blue\nspec:\n  podSelector: {}\n  policyTypes: [Ingress]\n  ingress:\n    - from:\n        - podSelector: {}\n        - namespaceSelector:\n            matchLabels:\n              kubernetes.io/metadata.name: monitoring\nEOF\n</code></pre>\n<p>There are two items in <code>from</code>, each with its own <code>-</code>: one or the other is enough. In only one item, a Pod would need both.</p>\n<h3>3. Give the permissions to the team</h3>\n<pre><code class=\"language-bash\">kubectl create rolebinding team-blue -n blue --clusterrole=edit --group=team-blue\n</code></pre>\n<p>A RoleBinding with the ClusterRole <code>edit</code> gives its permissions only in this namespace. <code>edit</code> can read the quotas, but not change them.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl describe quota -n blue\nkubectl exec -n green deploy/web -- curl -s -m 3 http://web.blue || echo blocked\nkubectl auth can-i create deployments -n blue --as=ana --as-group=team-blue\nkubectl auth can-i create deployments -n green --as=ana --as-group=team-blue\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>The quota counts the new Pods. The ones that run already stay, also when they have no requests.</li>\n<li>Without a limit, a team could give a high priority to everything, and take the place of the others.</li>\n<li>For teams that do not trust each other, a namespace is not enough: use a cluster, or a virtual cluster, for each one.</li>\n<li>Put all of this in a template or in a policy, so that each new namespace has it.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/policy/resource-quotas/\" target=\"_blank\" rel=\"noopener\">Kubernetes: Resource Quotas</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/security/multi-tenancy/\" target=\"_blank\" rel=\"noopener\">Kubernetes: Multi-tenancy</a></li>\n</ul>"
+    },
+    {
+      "id": "analysis-canary",
+      "title": "Stop a bad release with an automatic test",
+      "domain": "GitOps and Continuous Delivery",
+      "topics": [
+        "progressive-delivery"
+      ],
+      "minutes": 10,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The Rollout tests a new version before it goes to everybody",
+          "points": 4
+        },
+        {
+          "name": "The users have the version 2",
+          "points": 3
+        },
+        {
+          "name": "The test accepted the version 2 and stopped the version 3",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Deployment <code>web</code> of the namespace <code>shop</code> changes all of its Pods, also when\nthe new version has an error. Replace it with a Rollout of Argo Rollouts, which\ntests a new version first.</p>\n<p>Each version of the application is a ConfigMap: <code>web-1</code>, which runs now, <code>web-2</code>\nand <code>web-3</code>. To release a version, change the name of the ConfigMap in the volume\n<code>conf</code>. The AnalysisTemplate <code>answers</code> tests a Service, which its argument\n<code>service</code> says. The Service <code>web</code> is for the users, and <code>web-canary</code> for the\ntests of the new version. The plugin <code>kubectl argo rollouts</code> is on <code>lab-cp</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Rollout <code>web</code> has the 4 replicas and the Pods of the Deployment, and the Deployment does not exist anymore</li>\n<li>A release gives the new version to 25% of the Pods, tests it with <code>answers</code> in the Service <code>web-canary</code>, and only then goes to 100%</li>\n<li>Argo Rollouts sends <code>web-canary</code> only to the new version</li>\n<li>Release the version 2, and wait until all the Pods have it</li>\n<li>Then, release the version 3. The test must stop it, and the users stay in the version 2</li>\n</ul>",
+      "solution": "<p>A Rollout is a Deployment with steps. A step can start a test, and a test that fails takes the release back.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See the Deployment and the test</h3>\n<pre><code class=\"language-bash\">kubectl get deployment web -n shop -o yaml\nkubectl get analysistemplate answers -n shop -o yaml\n</code></pre>\n<p>The test sends 20 requests to a Service. With one error, it fails.</p>\n<h3>2. Replace the Deployment with a Rollout</h3>\n<pre><code class=\"language-bash\">kubectl delete deployment web -n shop\nkubectl apply -f - &lt;&lt;'EOF'\napiVersion: argoproj.io/v1alpha1\nkind: Rollout\nmetadata:\n  name: web\n  namespace: shop\nspec:\n  replicas: 4\n  selector:\n    matchLabels:\n      app: web\n  strategy:\n    canary:\n      stableService: web\n      canaryService: web-canary\n      steps:\n        - setWeight: 25\n        - analysis:\n            templates:\n              - templateName: answers\n            args:\n              - name: service\n                value: web-canary\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:alpine\n          ports:\n            - containerPort: 80\n          readinessProbe:\n            httpGet:\n              path: /ready\n              port: 80\n            periodSeconds: 2\n          volumeMounts:\n            - name: conf\n              mountPath: /etc/nginx/conf.d\n      volumes:\n        - name: conf\n          configMap:\n            name: web-1\nEOF\nkubectl wait rollout/web -n shop --for=jsonpath='{.status.phase}'=Healthy --timeout=180s\n</code></pre>\n<ul>\n<li>The template of the Pods is the one of the Deployment. Only <code>strategy</code> is new</li>\n<li>After the last step, the release goes to 100% alone</li>\n<li><code>canaryService</code> gets only the Pods of the new version. Without it, the test would mostly see the old one</li>\n<li><code>stableService</code> gets only the Pods of the old version, so the users are not in the test</li>\n</ul>\n<h3>3. Release the version 2</h3>\n<pre><code class=\"language-bash\">kubectl patch rollout web -n shop --type json -p '[{&quot;op&quot;:&quot;replace&quot;,&quot;path&quot;:&quot;/spec/template/spec/volumes/0/configMap/name&quot;,&quot;value&quot;:&quot;web-2&quot;}]'\nsleep 3\nkubectl wait rollout/web -n shop --for=jsonpath='{.status.phase}'=Healthy --timeout=180s\nkubectl get analysisruns -n shop\n</code></pre>\n<h3>4. Release the version 3</h3>\n<pre><code class=\"language-bash\">kubectl patch rollout web -n shop --type json -p '[{&quot;op&quot;:&quot;replace&quot;,&quot;path&quot;:&quot;/spec/template/spec/volumes/0/configMap/name&quot;,&quot;value&quot;:&quot;web-3&quot;}]'\nkubectl wait rollout/web -n shop --for=jsonpath='{.status.phase}'=Degraded --timeout=180s\nsleep 10\nkubectl argo rollouts get rollout web -n shop\nkubectl get analysisruns -n shop\ncurl -s $(kubectl get service web -n shop -o jsonpath='{.spec.clusterIP}')\n</code></pre>\n<p>The test of the version 3 is <code>Failed</code>. The Rollout is <code>Degraded</code>, and the answer is <code>web 2</code>: this is what we want.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>Degraded</code> says that the version you asked for does not run. To make it <code>Healthy</code> again, put back the version 2 in the Rollout.</li>\n<li>In a real platform, the test asks Prometheus for the rate of errors. The <code>provider</code> can also be a web address.</li>\n<li>Without a mesh or a Gateway, the weight is the number of Pods: 25% of 4 is 1 Pod.</li>\n<li><code>workloadRef</code> in a Rollout uses the template of a Deployment that exists. With it, you do not have to copy the Pods.</li>\n<li><code>kubectl argo rollouts get rollout web -n shop --watch</code> shows the steps as they happen. The plugin also has <code>promote</code>, <code>abort</code> and <code>undo</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://argo-rollouts.readthedocs.io/en/stable/features/canary/\" target=\"_blank\" rel=\"noopener\">Argo Rollouts: Canary</a></li>\n<li><a href=\"https://argo-rollouts.readthedocs.io/en/stable/features/analysis/\" target=\"_blank\" rel=\"noopener\">Argo Rollouts: Analysis</a></li>\n</ul>"
+    },
+    {
+      "id": "argo-application",
+      "title": "Deploy an application from Git with Argo CD",
+      "domain": "GitOps and Continuous Delivery",
+      "topics": [
+        "gitops-workflows"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The Application takes the folder of the repository to the cluster",
+          "points": 4
+        },
+        {
+          "name": "The number of replicas comes from Git",
+          "points": 3
+        },
+        {
+          "name": "Argo CD undoes a change by hand, and deletes what is not in Git",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Deploy the application of the Git repository <code>http://git.platform/shop.git</code> with\nArgo CD. The manifests are in the folder <code>deploy</code> of the branch <code>main</code>.</p>\n<p>Argo CD runs in the namespace <code>argocd</code>, without its web page. It looks at the\nrepository every 20 seconds. You can clone the repository on <code>lab-cp</code>, and push\nto it without a password.</p>\n<h3>Requirements</h3>\n<ul>\n<li>An Application <code>shop</code> in the namespace <code>argocd</code> deploys the folder to the namespace <code>shop</code>, which Argo CD creates</li>\n<li>A commit goes to the cluster alone, and Argo CD also deletes what is no longer in Git</li>\n<li>Argo CD undoes a change that somebody makes by hand in the cluster</li>\n<li>The Deployment <code>web</code> has 3 replicas, and this number is in Git</li>\n</ul>",
+      "solution": "<p>An Application says what to read, and where to put it. With an automatic sync, a commit is all that you need to change the cluster.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Change the number of replicas in Git</h3>\n<pre><code class=\"language-bash\">git clone http://git.platform/shop.git\ncd shop\nsed -i 's/replicas: 2/replicas: 3/' deploy/web.yaml\ngit commit -am 'Run 3 replicas of web'\ngit push\ncd ..\n</code></pre>\n<h3>2. Create the Application</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n  name: shop\n  namespace: argocd\nspec:\n  project: default\n  source:\n    repoURL: http://git.platform/shop.git\n    targetRevision: main\n    path: deploy\n  destination:\n    server: https://kubernetes.default.svc\n    namespace: shop\n  syncPolicy:\n    automated:\n      prune: true\n      selfHeal: true\n    syncOptions:\n      - CreateNamespace=true\nEOF\n</code></pre>\n<ul>\n<li><code>source</code> is the repository, the branch and the folder. <code>destination</code> is the cluster and the namespace</li>\n<li><code>automated</code> applies each commit. <code>prune</code> also deletes what is no longer in Git</li>\n<li><code>selfHeal</code> undoes the changes by hand. Without it, Argo CD only says <code>OutOfSync</code></li>\n<li><code>CreateNamespace=true</code> creates the namespace <code>shop</code></li>\n</ul>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl wait application/shop -n argocd --for=jsonpath='{.status.health.status}'=Healthy --timeout=120s\nkubectl get application shop -n argocd\nkubectl scale deployment web -n shop --replicas=1\nsleep 15\nkubectl get deployment web -n shop\n</code></pre>\n<p>The Application is <code>Synced</code> and <code>Healthy</code>. The Deployment has 3 replicas again: Argo CD undid the change.</p>\n<h3>Good to know</h3>\n<ul>\n<li>The Application is in the namespace of Argo CD, and not in the one of the application.</li>\n<li>Argo CD looks at Git every 3 minutes by default. To ask now: <code>kubectl annotate application shop -n argocd argocd.argoproj.io/refresh=normal</code>.</li>\n<li><code>Synced</code> says that the cluster is the same as Git. <code>Healthy</code> says that the application works. You can have one without the other.</li>\n<li>When you delete an Application, its resources stay, except if it has the finalizer <code>resources-finalizer.argocd.argoproj.io</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/\" target=\"_blank\" rel=\"noopener\">Argo CD: Declarative Setup</a></li>\n<li><a href=\"https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/\" target=\"_blank\" rel=\"noopener\">Argo CD: Automated Sync Policy</a></li>\n</ul>"
+    },
+    {
+      "id": "blue-green",
+      "title": "Move all the users to a new version at once",
+      "domain": "GitOps and Continuous Delivery",
+      "topics": [
+        "progressive-delivery"
+      ],
+      "minutes": 7,
+      "points": 8,
+      "checks": [
+        {
+          "name": "Both versions run with 3 Pods",
+          "points": 4
+        },
+        {
+          "name": "The Service web sends traffic only to the new version",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Deployment <code>web-blue</code> in the namespace <code>portal</code> runs the image\n<code>nginx:stable-alpine</code>, behind the Service <code>web</code>.</p>\n<p>Start the image <code>nginx:alpine</code> next to it. When it is ready, move all the traffic\nto it at once.</p>\n<h3>Requirements</h3>\n<ul>\n<li>A new Deployment <code>web-green</code> in <code>portal</code> has 3 Pods ready, with the image <code>nginx:alpine</code></li>\n<li>The Service <code>web</code> sends traffic only to the Pods of <code>web-green</code></li>\n<li><code>web-blue</code> keeps its 3 Pods and its image, so that you can go back</li>\n<li>Do not delete the Service <code>web</code></li>\n</ul>",
+      "solution": "<p>This is a blue/green release. Both versions run with all their Pods, and the selector of the Service decides which one gets the users. The change is immediate, and so is going back.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See how the Service finds its Pods</h3>\n<pre><code class=\"language-bash\">kubectl get deployment,service -n portal -o wide\n</code></pre>\n<p>The Service selects <code>app=web,version=blue</code>.</p>\n<h3>2. Start the new version</h3>\n<pre><code class=\"language-bash\">kubectl get deployment web-blue -n portal -o yaml | sed 's/blue/green/g; s/nginx:stable-alpine/nginx:alpine/' &gt; green.yaml\nvi green.yaml\n</code></pre>\n<p>Check the name, the three labels <code>version: green</code>, and the image. Delete the lines of <code>metadata</code> that belong to the old Deployment: <code>annotations</code>, <code>creationTimestamp</code>, <code>generation</code>, <code>resourceVersion</code> and <code>uid</code>, and all of <code>status</code>. You can also write the file yourself:</p>\n<pre><code class=\"language-yaml\">apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web-green\n  namespace: portal\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: web\n      version: green\n  template:\n    metadata:\n      labels:\n        app: web\n        version: green\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:alpine\n          ports:\n            - containerPort: 80\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f green.yaml\nkubectl rollout status deployment/web-green -n portal\n</code></pre>\n<p>Nobody uses it yet. The Service still sends everything to <code>web-blue</code>.</p>\n<h3>3. Move the traffic</h3>\n<pre><code class=\"language-bash\">kubectl set selector service web -n portal app=web,version=green\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n portal -o wide --show-labels\nkubectl get endpointslices -n portal -l kubernetes.io/service-name=web\n</code></pre>\n<p>The 3 addresses of the Service are the ones of the green Pods.</p>\n<h3>Good to know</h3>\n<ul>\n<li>To go back, run <code>kubectl set selector service web -n portal app=web,version=blue</code>.</li>\n<li>Test the new version before the users get it: <code>kubectl port-forward -n portal deploy/web-green 8080:80</code>, or a second Service that selects it.</li>\n<li>A blue/green release needs twice the Pods for a while. A canary release needs only a few more, but then users see both versions.</li>\n<li>Move the traffic only after the new Pods are ready. Otherwise the Service has no address to send it to.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/\" target=\"_blank\" rel=\"noopener\">Labels and Selectors</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/services-networking/service/\" target=\"_blank\" rel=\"noopener\">Service</a></li>\n</ul>"
+    },
+    {
+      "id": "deploy-pipeline",
+      "title": "Connect three steps in a pipeline with Tekton",
+      "domain": "GitOps and Continuous Delivery",
+      "topics": [
+        "delivery-pipelines"
+      ],
+      "minutes": 10,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The Pipeline runs the three Tasks in the right order",
+          "points": 3
+        },
+        {
+          "name": "The Pipeline deployed the page of the branch main",
+          "points": 3
+        },
+        {
+          "name": "The test stopped the branch broken",
+          "points": 2
+        },
+        {
+          "name": "The ServiceAccount can do only what is necessary",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The namespace <code>ci</code> has three Tasks of Tekton: <code>clone</code>, <code>test</code> and <code>deploy</code>. Today,\na person runs them by hand. Connect them in a Pipeline, and use it to deploy the\npage of the Git repository <code>http://git.platform/shop.git</code>.</p>\n<p>The Tasks share files in the workspace <code>source</code>. The PersistentVolumeClaim\n<code>source</code> is for this. <code>deploy</code> changes the ConfigMap <code>page</code> of the namespace\n<code>shop</code>. The program <code>tkn</code> is on <code>lab-cp</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The Pipeline <code>release</code> in the namespace <code>ci</code> runs <code>clone</code>, <code>test</code> and <code>deploy</code>, in this order</li>\n<li>Its parameter <code>branch</code> says which branch to clone, and is <code>main</code> when nobody says it</li>\n<li>Run the Pipeline with the ServiceAccount <code>release</code>, for the branch <code>main</code>, until it works</li>\n<li>The ServiceAccount <code>release</code> can read and change only the ConfigMap <code>page</code> in the namespace <code>shop</code>, and nothing more there</li>\n<li>Run it also for the branch <code>broken</code>: the test must fail, and the page must stay the same</li>\n<li>Do not change the Tasks</li>\n</ul>",
+      "solution": "<p>A Pipeline connects Tasks, and a PipelineRun starts it. The order comes from <code>runAfter</code>, and the files go from one to the next in a workspace.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Read the Tasks</h3>\n<pre><code class=\"language-bash\">kubectl get tasks -n ci\nkubectl get task clone -n ci -o yaml\nkubectl get task deploy -n ci -o yaml\n</code></pre>\n<p><code>clone</code> has the parameter <code>branch</code>, and all of them have the workspace <code>source</code>. The command of <code>deploy</code> is <code>kubectl replace</code>, which needs the verbs <code>get</code> and <code>update</code>.</p>\n<h3>2. Create the Pipeline</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: tekton.dev/v1\nkind: Pipeline\nmetadata:\n  name: release\n  namespace: ci\nspec:\n  params:\n    - name: branch\n      default: main\n  workspaces:\n    - name: source\n  tasks:\n    - name: clone\n      taskRef:\n        name: clone\n      params:\n        - name: branch\n          value: $(params.branch)\n      workspaces:\n        - name: source\n    - name: test\n      runAfter: [clone]\n      taskRef:\n        name: test\n      workspaces:\n        - name: source\n    - name: deploy\n      runAfter: [test]\n      taskRef:\n        name: deploy\n      workspaces:\n        - name: source\nEOF\n</code></pre>\n<p>Without <code>runAfter</code>, the three Tasks start at the same time. <code>- name: source</code> alone is enough when the workspace has the same name in the Pipeline and in the Task.</p>\n<h3>3. Give the permissions to the ServiceAccount</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: release\n  namespace: shop\nrules:\n  - apiGroups: [&quot;&quot;]\n    resources: [configmaps]\n    resourceNames: [page]\n    verbs: [get, update]\n---\napiVersion: rbac.authorization.k8s.io/v1\nkind: RoleBinding\nmetadata:\n  name: release\n  namespace: shop\nroleRef:\n  apiGroup: rbac.authorization.k8s.io\n  kind: Role\n  name: release\nsubjects:\n  - kind: ServiceAccount\n    name: release\n    namespace: ci\nEOF\n</code></pre>\n<h3>4. Run it for main</h3>\n<pre><code class=\"language-bash\">kubectl create -f - &lt;&lt;'EOF'\napiVersion: tekton.dev/v1\nkind: PipelineRun\nmetadata:\n  generateName: release-\n  namespace: ci\nspec:\n  pipelineRef:\n    name: release\n  params:\n    - name: branch\n      value: main\n  taskRunTemplate:\n    serviceAccountName: release\n  workspaces:\n    - name: source\n      persistentVolumeClaim:\n        claimName: source\nEOF\nkubectl wait pipelinerun --all -n ci --for=jsonpath='{.status.conditions[0].status}'=True --timeout=240s\nkubectl get configmap page -n shop -o jsonpath='{.data.index\\.html}'\n</code></pre>\n<p>Use <code>create</code>, and not <code>apply</code>: <code>generateName</code> gives a new name to each run.</p>\n<h3>5. Run it for broken</h3>\n<pre><code class=\"language-bash\">tkn pipeline start release -n ci -p branch=broken -s release -w name=source,claimName=source\nsleep 45\ntkn pipelinerun list -n ci\ntkn pipelinerun logs --last -n ci\nkubectl get configmap page -n shop -o jsonpath='{.data.index\\.html}'\n</code></pre>\n<p>The run fails, with <code>The page has no title</code>. The page stays the same, because <code>deploy</code> did not run.</p>\n<h3>Good to know</h3>\n<ul>\n<li>A run is done only one time. To try again, create another PipelineRun, or use <code>tkn pipeline start release --last</code>.</li>\n<li>Tasks of <code>finally</code> run at the end, also after an error. They are good for a message to the team.</li>\n<li>A Task gives a small text to the next one with <code>results</code>, and files with a workspace.</li>\n<li>Each Task is a Pod, and each step is a container in it. <code>kubectl get pods -n ci</code> shows them.</li>\n<li>Tekton Triggers starts a PipelineRun when Git sends a webhook.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://tekton.dev/docs/pipelines/pipelines/\" target=\"_blank\" rel=\"noopener\">Tekton: Pipelines</a></li>\n<li><a href=\"https://tekton.dev/docs/pipelines/pipelineruns/\" target=\"_blank\" rel=\"noopener\">Tekton: PipelineRuns</a></li>\n</ul>"
+    },
+    {
+      "id": "environment-set",
+      "title": "Create an Application for each environment",
+      "domain": "GitOps and Continuous Delivery",
+      "topics": [
+        "gitops-workflows"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The four environments run",
+          "points": 5
+        },
+        {
+          "name": "The Applications come from the folders in Git",
+          "points": 3
+        },
+        {
+          "name": "The Applications apply each commit alone",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Git repository <code>http://git.platform/shop.git</code> has a folder for each\nenvironment: <code>environments/dev</code>, <code>environments/staging</code> and\n<code>environments/production</code>. Deploy all of them with only one object of Argo CD.</p>\n<p>Argo CD runs in the namespace <code>argocd</code>, without its web page. You can clone the\nrepository on <code>lab-cp</code>, and push to it without a password.</p>\n<h3>Requirements</h3>\n<ul>\n<li>An ApplicationSet <code>shop</code> in the namespace <code>argocd</code> creates an Application for each folder in <code>environments</code></li>\n<li>The folder <code>dev</code> gives the Application <code>shop-dev</code>, which uses the namespace <code>shop-dev</code>, and so on. Argo CD creates the namespaces</li>\n<li>The Applications apply each commit alone</li>\n<li>The team wants a new environment: add the folder <code>environments/test</code>, with the same content as <code>dev</code>. A new folder in Git is enough to have its Application, with no change in the ApplicationSet</li>\n</ul>",
+      "solution": "<p>An ApplicationSet has a generator, which gives a list, and a template. Argo CD creates an Application for each item of the list.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Create the ApplicationSet</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: argoproj.io/v1alpha1\nkind: ApplicationSet\nmetadata:\n  name: shop\n  namespace: argocd\nspec:\n  goTemplate: true\n  goTemplateOptions: [missingkey=error]\n  generators:\n    - git:\n        repoURL: http://git.platform/shop.git\n        revision: main\n        requeueAfterSeconds: 20\n        directories:\n          - path: environments/*\n  template:\n    metadata:\n      name: shop-{{ .path.basename }}\n    spec:\n      project: default\n      source:\n        repoURL: http://git.platform/shop.git\n        targetRevision: main\n        path: '{{ .path.path }}'\n      destination:\n        server: https://kubernetes.default.svc\n        namespace: shop-{{ .path.basename }}\n      syncPolicy:\n        automated:\n          prune: true\n          selfHeal: true\n        syncOptions:\n          - CreateNamespace=true\nEOF\n</code></pre>\n<ul>\n<li>The generator <code>git</code> with <code>directories</code> gives each folder that matches <code>environments/*</code></li>\n<li><code>.path.basename</code> is the name of the folder, such as <code>dev</code>. <code>.path.path</code> is all of it, such as <code>environments/dev</code></li>\n<li><code>requeueAfterSeconds</code> says how often it looks for new folders. The default is 3 minutes</li>\n</ul>\n<h3>2. Add the environment</h3>\n<pre><code class=\"language-bash\">git clone http://git.platform/shop.git\ncd shop\ncp -R environments/dev environments/test\ngit add environments/test\ngit commit -m 'Add the environment test'\ngit push\ncd ..\n</code></pre>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">sleep 45\nkubectl get applications -n argocd\nkubectl wait application --all -n argocd --for=jsonpath='{.status.health.status}'=Healthy --timeout=180s\nkubectl get deployments -A -l '!k8s-app' | grep shop-\n</code></pre>\n<p>There are four Applications, <code>Synced</code> and <code>Healthy</code>. <code>production</code> has 2 replicas, and the others 1.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Other generators: <code>list</code> has the items in the object, <code>clusters</code> gives each cluster that Argo CD knows, and <code>matrix</code> combines two of them.</li>\n<li>When a folder goes away, its Application goes away too, with its resources. <code>spec.syncPolicy.preserveResourcesOnDeletion</code> keeps the resources.</li>\n<li>Without <code>goTemplate: true</code>, the template uses the old form: <code>{{path.basename}}</code>.</li>\n<li>Each Application is still a normal one. A change in it by hand is lost: change the ApplicationSet.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators-Git/\" target=\"_blank\" rel=\"noopener\">Argo CD: Git Generator</a></li>\n<li><a href=\"https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/GoTemplate/\" target=\"_blank\" rel=\"noopener\">Argo CD: Go Template</a></li>\n</ul>"
+    },
+    {
+      "id": "flux-order",
+      "title": "Deploy two folders in the right order with Flux",
+      "domain": "GitOps and Continuous Delivery",
+      "topics": [
+        "gitops-workflows"
+      ],
+      "minutes": 9,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Flux reads the repository",
+          "points": 2
+        },
+        {
+          "name": "The two folders are in the cluster, in the right order",
+          "points": 5
+        },
+        {
+          "name": "Flux deleted the ConfigMap that is no longer in Git",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Git repository <code>http://git.platform/fleet.git</code> has two folders in the branch\n<code>main</code>. <code>infrastructure</code> has a CustomResourceDefinition and a namespace, and\n<code>apps</code> has the applications, which need them. Deploy the two with Flux.</p>\n<p>Flux runs in the namespace <code>flux-system</code>, and the program <code>flux</code> is on <code>lab-cp</code>.\nYou can clone the repository, and push to it without a password.</p>\n<h3>Requirements</h3>\n<ul>\n<li>A GitRepository <code>fleet</code> in the namespace <code>flux-system</code> reads the branch <code>main</code> every 30 seconds</li>\n<li>A Kustomization <code>infrastructure</code> and a Kustomization <code>apps</code>, in the same namespace, apply the two folders</li>\n<li>Flux applies <code>apps</code> only when everything of <code>infrastructure</code> is ready</li>\n<li>Flux deletes from the cluster what is no longer in Git</li>\n<li>Nobody uses the ConfigMap <code>old</code> of the namespace <code>shop</code> anymore: after Flux deployed the folders, take it out of Git, and see that Flux deletes it</li>\n</ul>",
+      "solution": "<p>A GitRepository says where the files are. A Kustomization applies one folder of it, and can wait for another Kustomization.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Create the three objects</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: source.toolkit.fluxcd.io/v1\nkind: GitRepository\nmetadata:\n  name: fleet\n  namespace: flux-system\nspec:\n  interval: 30s\n  url: http://git.platform/fleet.git\n  ref:\n    branch: main\n---\napiVersion: kustomize.toolkit.fluxcd.io/v1\nkind: Kustomization\nmetadata:\n  name: infrastructure\n  namespace: flux-system\nspec:\n  interval: 1m\n  retryInterval: 15s\n  path: ./infrastructure\n  prune: true\n  wait: true\n  sourceRef:\n    kind: GitRepository\n    name: fleet\n---\napiVersion: kustomize.toolkit.fluxcd.io/v1\nkind: Kustomization\nmetadata:\n  name: apps\n  namespace: flux-system\nspec:\n  interval: 1m\n  retryInterval: 15s\n  path: ./apps\n  prune: true\n  wait: true\n  dependsOn:\n    - name: infrastructure\n  sourceRef:\n    kind: GitRepository\n    name: fleet\nEOF\n</code></pre>\n<ul>\n<li><code>dependsOn</code> waits until the other Kustomization is <code>Ready</code></li>\n<li><code>wait: true</code> makes it <code>Ready</code> only when all of its objects are ready, such as the CustomResourceDefinition. Without it, it is enough to send them to the cluster</li>\n<li><code>prune: true</code> deletes what is no longer in Git</li>\n</ul>\n<p>This Kustomization is an object of Flux. It is not the file <code>kustomization.yaml</code>, which the folder can also have.</p>\n<h3>2. See the order</h3>\n<pre><code class=\"language-bash\">kubectl wait kustomization.kustomize.toolkit.fluxcd.io --all -n flux-system --for=condition=Ready --timeout=180s\nflux get kustomizations\nkubectl get pages,deployments,configmaps -n shop\n</code></pre>\n<h3>3. Take the ConfigMap out of Git</h3>\n<pre><code class=\"language-bash\">git clone http://git.platform/fleet.git\ncd fleet\ngit rm apps/old.yaml\ngit commit -m 'Delete the ConfigMap old'\ngit push\ncd ..\nflux reconcile kustomization apps --with-source\nkubectl get configmaps -n shop\n</code></pre>\n<p><code>flux reconcile</code> asks Flux to look now. Without it, Flux does the same in less than 2 minutes.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>flux create source git</code> and <code>flux create kustomization</code> write the same objects. With <code>--export</code>, they only print the YAML.</li>\n<li><code>flux get all</code> shows everything, and <code>flux logs --level=error</code> shows only the errors.</li>\n<li><code>flux suspend kustomization apps</code> stops it, for example during an incident. <code>flux resume</code> starts it again.</li>\n<li>A HelmRelease is the same idea for a Helm chart, and also has <code>dependsOn</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://fluxcd.io/flux/components/kustomize/kustomizations/\" target=\"_blank\" rel=\"noopener\">Flux: Kustomization</a></li>\n<li><a href=\"https://fluxcd.io/flux/components/source/gitrepositories/\" target=\"_blank\" rel=\"noopener\">Flux: Git Repositories</a></li>\n</ul>"
+    },
+    {
+      "id": "compose-app",
+      "title": "Give the teams an application with one object",
+      "domain": "Platform APIs and Self-Service Capabilities",
+      "topics": [
+        "self-service-provisioning"
+      ],
+      "minutes": 14,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The two applications are ready",
+          "points": 4
+        },
+        {
+          "name": "The size decides the number of replicas",
+          "points": 3
+        },
+        {
+          "name": "Each Service answers, and the WebApp shows its address",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Crossplane has a new type for the teams, <code>WebApp</code>, in the group\n<code>platform.example.com</code>. Its fields are <code>spec.image</code> and <code>spec.size</code>, which is\n<code>small</code> or <code>large</code>. Nothing happens when a team creates one, because there is no\nComposition. Write it, and then create two applications.</p>\n<p>Crossplane has the functions <code>patch-and-transform</code> and <code>auto-ready</code>. The second\none, as the last step, makes a WebApp <code>Ready</code> when all of its resources are.</p>\n<h3>Requirements</h3>\n<ul>\n<li>A Composition creates a Deployment and a Service for each WebApp, in the same namespace and with the name of the WebApp</li>\n<li>The Pods use the image of the WebApp. <code>small</code> gives 1 replica, and <code>large</code> gives 3</li>\n<li>The Service has the port 80, and sends the requests to the Pods of that WebApp, and to no others</li>\n<li>The field <code>status.address</code> of the WebApp has the cluster IP of its Service</li>\n<li>The WebApp <code>cart</code> of the namespace <code>shop</code> has the image <code>nginx:alpine</code> and the size <code>small</code>, and <code>catalog</code> has the same image and the size <code>large</code>. The two are <code>Ready</code></li>\n</ul>",
+      "solution": "<p>The type says what a team can ask. The Composition says what the platform creates for it, in a pipeline of functions.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See what exists</h3>\n<pre><code class=\"language-bash\">kubectl get functions\nkubectl get compositeresourcedefinition webapps.platform.example.com -o yaml\n</code></pre>\n<h3>2. Create the Composition</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: apiextensions.crossplane.io/v1\nkind: Composition\nmetadata:\n  name: webapps\nspec:\n  compositeTypeRef:\n    apiVersion: platform.example.com/v1\n    kind: WebApp\n  mode: Pipeline\n  pipeline:\n    - step: resources\n      functionRef:\n        name: patch-and-transform\n      input:\n        apiVersion: pt.fn.crossplane.io/v1beta1\n        kind: Resources\n        resources:\n          - name: deployment\n            base:\n              apiVersion: apps/v1\n              kind: Deployment\n              spec:\n                template:\n                  spec:\n                    containers:\n                      - name: web\n                        ports:\n                          - containerPort: 80\n            patches:\n              - fromFieldPath: metadata.name\n                toFieldPath: metadata.name\n              - fromFieldPath: metadata.name\n                toFieldPath: spec.selector.matchLabels.app\n              - fromFieldPath: metadata.name\n                toFieldPath: spec.template.metadata.labels.app\n              - fromFieldPath: spec.image\n                toFieldPath: spec.template.spec.containers[0].image\n              - fromFieldPath: spec.size\n                toFieldPath: spec.replicas\n                transforms:\n                  - type: map\n                    map:\n                      small: 1\n                      large: 3\n          - name: service\n            base:\n              apiVersion: v1\n              kind: Service\n              spec:\n                ports:\n                  - port: 80\n            patches:\n              - fromFieldPath: metadata.name\n                toFieldPath: metadata.name\n              - fromFieldPath: metadata.name\n                toFieldPath: spec.selector.app\n              - type: ToCompositeFieldPath\n                fromFieldPath: spec.clusterIP\n                toFieldPath: status.address\n    - step: ready\n      functionRef:\n        name: auto-ready\nEOF\n</code></pre>\n<ul>\n<li><code>base</code> is the resource, and <code>patches</code> copy values into it. A patch goes from the WebApp to the resource, except <code>ToCompositeFieldPath</code>, which goes back</li>\n<li>The transform <code>map</code> changes <code>small</code> into 1 and <code>large</code> into 3</li>\n<li>The labels use the name of the WebApp, so each Service finds only its own Pods</li>\n<li>Without the step <code>ready</code>, the WebApp waits for a condition <code>Ready</code> that a Deployment does not have</li>\n</ul>\n<h3>3. Create the two applications</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: platform.example.com/v1\nkind: WebApp\nmetadata:\n  name: cart\n  namespace: shop\nspec:\n  image: nginx:alpine\n---\napiVersion: platform.example.com/v1\nkind: WebApp\nmetadata:\n  name: catalog\n  namespace: shop\nspec:\n  image: nginx:alpine\n  size: large\nEOF\nkubectl wait webapp --all -n shop --for=condition=Ready --timeout=180s\nkubectl get webapps,deployments,services -n shop\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">curl -s -o /dev/null -w '%{http_code}\\n' http://$(kubectl get webapp catalog -n shop -o jsonpath='{.status.address}')\n</code></pre>\n<p>The answer is <code>200</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>When a WebApp is not <code>Synced</code>, <code>kubectl describe webapp cart -n shop</code> shows the error in its events.</li>\n<li>Crossplane reconciles all the time. If you delete the Deployment, it comes back. If you delete the WebApp, everything goes away.</li>\n<li>Here, the resources are of Kubernetes. With a provider, <code>base</code> can also be a bucket or a database in a cloud.</li>\n<li>For a kind that Crossplane does not know, give it the permission: a ClusterRole with the label <code>rbac.crossplane.io/aggregate-to-crossplane: &quot;true&quot;</code>.</li>\n<li>In Crossplane 2, a composite resource is in a namespace, and there are no claims.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://docs.crossplane.io/latest/composition/compositions/\" target=\"_blank\" rel=\"noopener\">Crossplane: Compositions</a></li>\n<li><a href=\"https://docs.crossplane.io/latest/guides/function-patch-and-transform/\" target=\"_blank\" rel=\"noopener\">Crossplane: Patch and Transform</a></li>\n</ul>"
+    },
+    {
+      "id": "namespace-defaults",
+      "title": "Prepare each new namespace automatically",
+      "domain": "Platform APIs and Self-Service Capabilities",
+      "topics": [
+        "automation-frameworks",
+        "multi-tenancy"
+      ],
+      "minutes": 11,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The new namespace has its quota",
+          "points": 3
+        },
+        {
+          "name": "The new namespace has its network policy",
+          "points": 3
+        },
+        {
+          "name": "It works for the next namespaces too, and only with the label",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>When a team gets a namespace, somebody adds a quota and a network policy by hand,\nand sometimes forgets. Kyverno runs in the cluster: use it to create the two for\neach new namespace of a team.</p>\n<p>A namespace of a team has the label <code>team</code>, with the name of the team.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Each new namespace with the label <code>team</code> gets the ResourceQuota <code>team</code>: 10 Pods, and <code>2Gi</code> of memory in the requests</li>\n<li>It also gets the NetworkPolicy <code>same-namespace</code>: every Pod accepts only connections from Pods of the same namespace</li>\n<li>A namespace without the label gets nothing</li>\n<li>When somebody deletes one of the two objects, it comes back</li>\n<li>Create the namespace <code>payments</code> for the team <code>blue</code>, and the namespace <code>scratch</code> without the label</li>\n</ul>\n<p>Kyverno can not create a kind of object without the permission for it.</p>",
+      "solution": "<p>A policy of Kyverno can also create objects. It runs when a namespace appears, and keeps the objects as the policy says.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Give the permission to Kyverno</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRole\nmetadata:\n  name: kyverno:background-controller:namespace-defaults\n  labels:\n    rbac.kyverno.io/aggregate-to-background-controller: &quot;true&quot;\nrules:\n  - apiGroups: [&quot;&quot;]\n    resources: [resourcequotas]\n    verbs: [get, list, watch, create, update, patch, delete]\n  - apiGroups: [networking.k8s.io]\n    resources: [networkpolicies]\n    verbs: [get, list, watch, create, update, patch, delete]\nEOF\n</code></pre>\n<p>The background controller creates the objects. The label adds these rules to its permissions.</p>\n<h3>2. Create the policy</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: policies.kyverno.io/v1\nkind: GeneratingPolicy\nmetadata:\n  name: namespace-defaults\nspec:\n  evaluation:\n    synchronize:\n      enabled: true\n  matchConstraints:\n    resourceRules:\n      - apiGroups: [&quot;&quot;]\n        apiVersions: [v1]\n        operations: [CREATE]\n        resources: [namespaces]\n  matchConditions:\n    - name: has-a-team\n      expression: &quot;'team' in object.metadata.?labels.orValue({})&quot;\n  variables:\n    - name: ns\n      expression: object.metadata.name\n    - name: quota\n      expression: &gt;-\n        [{&quot;apiVersion&quot;: dyn(&quot;v1&quot;), &quot;kind&quot;: dyn(&quot;ResourceQuota&quot;),\n          &quot;metadata&quot;: dyn({&quot;name&quot;: &quot;team&quot;, &quot;namespace&quot;: string(variables.ns)}),\n          &quot;spec&quot;: dyn({&quot;hard&quot;: dyn({&quot;pods&quot;: &quot;10&quot;, &quot;requests.memory&quot;: &quot;2Gi&quot;})})}]\n    - name: network\n      expression: &gt;-\n        [{&quot;apiVersion&quot;: dyn(&quot;networking.k8s.io/v1&quot;), &quot;kind&quot;: dyn(&quot;NetworkPolicy&quot;),\n          &quot;metadata&quot;: dyn({&quot;name&quot;: &quot;same-namespace&quot;, &quot;namespace&quot;: string(variables.ns)}),\n          &quot;spec&quot;: dyn({&quot;podSelector&quot;: dyn({}), &quot;policyTypes&quot;: dyn([&quot;Ingress&quot;]),\n            &quot;ingress&quot;: dyn([{&quot;from&quot;: [{&quot;podSelector&quot;: {}}]}])})}]\n  generate:\n    - expression: generator.Apply(variables.ns, variables.quota)\n    - expression: generator.Apply(variables.ns, variables.network)\nEOF\nsleep 15\nkubectl get generatingpolicy namespace-defaults\n</code></pre>\n<ul>\n<li><code>matchConditions</code> leaves out the namespaces without the label <code>team</code></li>\n<li><code>generator.Apply</code> creates the objects of a list in a namespace</li>\n<li><code>synchronize</code> puts back what somebody deletes or changes</li>\n</ul>\n<h3>3. Create the two namespaces</h3>\n<pre><code class=\"language-bash\">kubectl create namespace scratch\nkubectl apply -f - &lt;&lt;'EOF'\napiVersion: v1\nkind: Namespace\nmetadata:\n  name: payments\n  labels:\n    team: blue\nEOF\nsleep 10\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get resourcequota,networkpolicy -n payments\nkubectl get resourcequota,networkpolicy -n scratch\nkubectl delete resourcequota team -n payments\nsleep 10\nkubectl get resourcequota -n payments\n</code></pre>\n<p><code>payments</code> has the two objects, and the quota is there again. <code>scratch</code> has nothing.</p>\n<h3>Good to know</h3>\n<ul>\n<li>When nothing appears, read <code>kubectl logs -n kyverno deploy/kyverno-background-controller</code>. The usual reason is a permission that is missing.</li>\n<li>The policy works for the new namespaces. For the ones that exist, set <code>spec.evaluation.generateExisting.enabled: true</code>.</li>\n<li>With a quota for <code>requests.memory</code>, a Pod without a request is refused. A LimitRange gives it a default.</li>\n<li>The older kind, ClusterPolicy with <code>generate</code>, does the same with a normal YAML, and is deprecated.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kyverno.io/docs/policy-types/generating-policy/\" target=\"_blank\" rel=\"noopener\">Kyverno: GeneratingPolicy</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/policy/resource-quotas/\" target=\"_blank\" rel=\"noopener\">Kubernetes: Resource Quotas</a></li>\n</ul>"
+    },
+    {
+      "id": "operator-install",
+      "title": "Install an operator and use its custom resource",
+      "domain": "Platform APIs and Self-Service Capabilities",
+      "topics": [
+        "platform-operators"
+      ],
+      "minutes": 8,
+      "points": 8,
+      "checks": [
+        {
+          "name": "The operator runs, and the cluster knows its type",
+          "points": 2
+        },
+        {
+          "name": "The Website docs has the right settings",
+          "points": 3
+        },
+        {
+          "name": "The operator made the website",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The folder <code>/opt/website-operator</code> has the manifests of an operator. It makes a\nDeployment and a Service for each <code>Website</code> in the namespace that it watches.</p>\n<ul>\n<li>Install the operator from this folder</li>\n<li>Make it watch the namespace <code>sites</code>, which already exists</li>\n<li>Create a <code>Website</code> called <code>docs</code> in <code>sites</code>, with 3 replicas and the page title <code>Team documentation</code></li>\n</ul>\n<p>The operator makes the Deployment and the Service <code>docs</code>. Do not create them\nyourself.</p>",
+      "solution": "<p>A CustomResourceDefinition (CRD) adds a type to the API. An operator is a controller, in a normal Deployment, that does the work for the objects of that type.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the manifests</h3>\n<pre><code class=\"language-bash\">ls /opt/website-operator\ngrep -A 2 WATCH_NAMESPACE /opt/website-operator/operator.yaml\n</code></pre>\n<p><code>crds.yaml</code> has the type, and <code>operator.yaml</code> has the Deployment and its permissions. The operator watches <code>default</code>, not <code>sites</code>.</p>\n<h3>2. Install the operator</h3>\n<pre><code class=\"language-bash\">kubectl apply -f /opt/website-operator/\nkubectl set env deployment/website-operator -n website-operator WATCH_NAMESPACE=sites\nkubectl rollout status deployment/website-operator -n website-operator\n</code></pre>\n<p>You can also change the value in <code>operator.yaml</code> with <code>sudo</code> before you apply it.</p>\n<h3>3. Find the fields of the new type</h3>\n<pre><code class=\"language-bash\">kubectl api-resources --api-group=web.example.com\nkubectl explain website.spec --recursive\n</code></pre>\n<p>The first command gives the <code>apiVersion</code>, <code>web.example.com/v1alpha1</code>. The second gives the fields: <code>replicas</code>, and <code>title</code> inside <code>page</code>. If it says <code>couldn't find resource</code>, wait some seconds: the cluster has just learned the type.</p>\n<h3>4. Create the Website</h3>\n<p>Save this as <code>website.yaml</code>:</p>\n<pre><code class=\"language-yaml\">apiVersion: web.example.com/v1alpha1\nkind: Website\nmetadata:\n  name: docs\n  namespace: sites\nspec:\n  replicas: 3\n  page:\n    title: Team documentation\n</code></pre>\n<pre><code class=\"language-bash\">kubectl apply -f website.yaml\n</code></pre>\n<h3>5. Check the result</h3>\n<pre><code class=\"language-bash\">kubectl get websites,deployments,services -n sites\n</code></pre>\n<p>After some seconds, the Website shows 3 under <code>READY</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Without its operator, a custom resource is only data in the API: nothing happens.</li>\n<li>When nothing happens, read the logs of the operator: <code>kubectl logs -n website-operator deploy/website-operator</code>.</li>\n<li>The error <code>no matches for kind &quot;Website&quot;</code> means that the CRD is not installed, or that the <code>apiVersion</code> is wrong.</li>\n<li>When you delete a CRD, the cluster also deletes all the objects of its type.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/\" target=\"_blank\" rel=\"noopener\">Custom Resources</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/extend-kubernetes/operator/\" target=\"_blank\" rel=\"noopener\">Operator pattern</a></li>\n</ul>"
+    },
+    {
+      "id": "operator-repair",
+      "title": "Repair an operator that does nothing",
+      "domain": "Platform APIs and Self-Service Capabilities",
+      "topics": [
+        "platform-operators",
+        "platform-incidents"
+      ],
+      "minutes": 9,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Each Website has its Deployment",
+          "points": 4
+        },
+        {
+          "name": "The operator deleted old-sale",
+          "points": 3
+        },
+        {
+          "name": "The operator has only the permissions that it needs",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The teams create objects <code>Website</code>, and an operator makes a Deployment for each\none. Since yesterday, nothing happens in the namespace <code>shop</code>. The operator is the\nDeployment <code>website-operator</code> of the namespace <code>operators</code>, and its Pod is\n<code>Running</code>. Find what is wrong, and repair it.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The operator works for the objects <code>Website</code> of the namespace <code>shop</code>: each one has its Deployment, and the phase <code>Running</code></li>\n<li>The operator finishes the deletion of the Website <code>old-sale</code>. Do not remove its finalizer by hand</li>\n<li>The operator has only the permissions that it needs, and only in the namespace <code>shop</code></li>\n<li>Do not change the program of the operator, which is in a ConfigMap, or the objects <code>Website</code></li>\n</ul>",
+      "solution": "<p>An operator is a normal Pod. Start with its logs: a Pod that is <code>Running</code> can still fail in everything it tries.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Read the logs</h3>\n<pre><code class=\"language-bash\">kubectl get websites -n shop\nkubectl logs -n operators deployment/website-operator --tail=5\n</code></pre>\n<p>The operator looks in the namespace <code>shops</code>, which does not exist. The API says <code>forbidden</code>, because it has no permission there.</p>\n<h3>2. Correct the namespace</h3>\n<pre><code class=\"language-bash\">kubectl set env deployment/website-operator -n operators WATCH_NAMESPACE=shop\nkubectl rollout status deployment/website-operator -n operators --timeout=120s\nsleep 5\nkubectl logs -n operators deployment/website-operator --tail=5\n</code></pre>\n<p>Now it looks in the right place, and is still <code>forbidden</code>.</p>\n<h3>3. Correct who has the permission</h3>\n<pre><code class=\"language-bash\">kubectl get rolebinding website-operator -n shop -o yaml\nkubectl patch rolebinding website-operator -n shop --type json -p '[{&quot;op&quot;:&quot;replace&quot;,&quot;path&quot;:&quot;/subjects/0/namespace&quot;,&quot;value&quot;:&quot;operators&quot;}]'\nsleep 10\nkubectl logs -n operators deployment/website-operator --tail=5\n</code></pre>\n<p>The RoleBinding had a ServiceAccount of the namespace <code>default</code>. The one of the operator is in <code>operators</code>. Now it can read the objects, but not create a Deployment.</p>\n<h3>4. Add what is missing</h3>\n<pre><code class=\"language-bash\">kubectl patch role website-operator -n shop --type json -p '[{&quot;op&quot;:&quot;replace&quot;,&quot;path&quot;:&quot;/rules/2/verbs&quot;,&quot;value&quot;:[&quot;get&quot;,&quot;list&quot;,&quot;watch&quot;,&quot;create&quot;,&quot;patch&quot;,&quot;delete&quot;]}]'\nsleep 20\nkubectl get websites,deployments -n shop\n</code></pre>\n<p><code>home</code> and <code>blog</code> are <code>Running</code>. <code>old-sale</code> is gone: the operator deleted its Deployment, and then its finalizer.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>kubectl auth can-i create deployments -n shop --as=system:serviceaccount:operators:website-operator</code> tests a permission without the operator.</li>\n<li>A finalizer says that somebody must do something before the object goes away. If you remove it by hand, what the operator created can stay forever.</li>\n<li><code>kubectl apply</code> needs <code>get</code>, <code>create</code> and <code>patch</code>.</li>\n<li>An object of a CustomResourceDefinition that nobody handles has no <code>status</code>. This is a quick sign that the operator does not see it.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/concepts/extend-kubernetes/operator/\" target=\"_blank\" rel=\"noopener\">Kubernetes: Operator pattern</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/\" target=\"_blank\" rel=\"noopener\">Kubernetes: Finalizers</a></li>\n</ul>"
+    },
+    {
+      "id": "service-api",
+      "title": "Design an API for the web services of the teams",
+      "domain": "Platform APIs and Self-Service Capabilities",
+      "topics": [
+        "custom-resource-definitions"
+      ],
+      "minutes": 10,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The type exists, and its columns too",
+          "points": 3
+        },
+        {
+          "name": "The API completes what is missing, and refuses what is wrong",
+          "points": 4
+        },
+        {
+          "name": "A gold service needs 2 replicas, and the controller has its status",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The platform needs its own type of object, so that a team asks for a web service\nwith only a few fields. Create the type, and then the first object. There is no\ncontroller yet: another team writes it.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The type is <code>WebService</code>, in the group <code>platform.example.com</code> and the version <code>v1alpha1</code>. The plural is <code>webservices</code>, and <code>kubectl get ws</code> works too. Its objects are in a namespace</li>\n<li><code>spec.image</code> is a text, and it is mandatory</li>\n<li><code>spec.tier</code> is <code>basic</code> or <code>gold</code>. It is <code>basic</code> when nobody says it</li>\n<li><code>spec.replicas</code> is a number from 1 to 5. It is 1 when nobody says it</li>\n<li>The API refuses a <code>gold</code> service with fewer than 2 replicas, with the message <code>A service of the tier gold needs 2 replicas or more</code></li>\n<li><code>kubectl get webservices</code> shows the columns <code>TIER</code> and <code>REPLICAS</code></li>\n<li>The controller writes the text <code>status.address</code>, and only through the subresource <code>status</code></li>\n<li>The WebService <code>cart</code> in the namespace <code>shop</code> has the image <code>nginx:alpine</code>, the tier <code>gold</code> and 2 replicas</li>\n</ul>",
+      "solution": "<p>A CustomResourceDefinition adds a type to the API of Kubernetes. Its schema decides what a team can write, so mistakes stop at <code>kubectl apply</code>.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Create the type</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: apiextensions.k8s.io/v1\nkind: CustomResourceDefinition\nmetadata:\n  name: webservices.platform.example.com\nspec:\n  group: platform.example.com\n  scope: Namespaced\n  names:\n    plural: webservices\n    singular: webservice\n    kind: WebService\n    shortNames: [ws]\n  versions:\n    - name: v1alpha1\n      served: true\n      storage: true\n      subresources:\n        status: {}\n      additionalPrinterColumns:\n        - name: Tier\n          type: string\n          jsonPath: .spec.tier\n        - name: Replicas\n          type: integer\n          jsonPath: .spec.replicas\n      schema:\n        openAPIV3Schema:\n          type: object\n          required: [spec]\n          properties:\n            spec:\n              type: object\n              required: [image]\n              properties:\n                image:\n                  type: string\n                tier:\n                  type: string\n                  enum: [basic, gold]\n                  default: basic\n                replicas:\n                  type: integer\n                  minimum: 1\n                  maximum: 5\n                  default: 1\n              x-kubernetes-validations:\n                - rule: self.tier != 'gold' || self.replicas &gt;= 2\n                  message: A service of the tier gold needs 2 replicas or more\n            status:\n              type: object\n              properties:\n                address:\n                  type: string\nEOF\nkubectl wait --for=condition=Established crd/webservices.platform.example.com --timeout=60s\n</code></pre>\n<ul>\n<li>The name must be the plural, a point and the group</li>\n<li><code>default</code> fills a field that is missing. Then the other rules run, so <code>self.tier</code> and <code>self.replicas</code> always exist in the rule of <code>gold</code></li>\n<li><code>x-kubernetes-validations</code> has rules in CEL. Use it when a rule needs more than one field</li>\n<li>With <code>subresources.status</code>, a normal write ignores <code>status</code>, and only the controller changes it</li>\n</ul>\n<h3>2. Create the object</h3>\n<pre><code class=\"language-bash\">sleep 3\nkubectl apply -f - &lt;&lt;'EOF'\napiVersion: platform.example.com/v1alpha1\nkind: WebService\nmetadata:\n  name: cart\n  namespace: shop\nspec:\n  image: nginx:alpine\n  tier: gold\n  replicas: 2\nEOF\nkubectl get ws -n shop\n</code></pre>\n<h3>3. Try something wrong</h3>\n<pre><code class=\"language-bash\">kubectl patch ws cart -n shop --type merge -p '{&quot;spec&quot;:{&quot;replicas&quot;:1}}'\nkubectl patch ws cart -n shop --type merge -p '{&quot;spec&quot;:{&quot;tier&quot;:&quot;silver&quot;}}'\n</code></pre>\n<p>The API refuses the two, and says why.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>kubectl explain ws.spec</code> shows the fields, with the <code>description</code> of each one if the schema has it.</li>\n<li>Without a controller, the object is only data. Nothing runs because of it.</li>\n<li>A field that is not in the schema is deleted without an error. <code>kubectl apply</code> shows a warning.</li>\n<li><code>self == oldSelf</code> in a rule makes a field that nobody can change later.</li>\n<li>If you delete the CustomResourceDefinition, all of its objects are deleted too.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/\" target=\"_blank\" rel=\"noopener\">Kubernetes: Extend the API with CustomResourceDefinitions</a></li>\n<li><a href=\"https://kubernetes.io/docs/reference/using-api/cel/\" target=\"_blank\" rel=\"noopener\">Kubernetes: CEL</a></li>\n</ul>"
+    },
+    {
+      "id": "delivery-metrics",
+      "title": "Calculate the DORA metrics of three teams",
+      "domain": "Observability and Operations",
+      "topics": [
+        "delivery-metrics"
+      ],
+      "minutes": 9,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Prometheus records the three metrics for each team",
+          "points": 6
+        },
+        {
+          "name": "The metrics use the last 5 minutes",
+          "points": 2
+        },
+        {
+          "name": "The file has the team with the most failures",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The platform counts the deployments of the teams <code>blue</code>, <code>green</code> and <code>red</code>.\nPrometheus already has the numbers. Calculate the DORA metrics from them, so that\na dashboard can show them fast.</p>\n<p>On <code>lab-cp</code>, Prometheus is at <code>http://localhost:30090</code>. The metrics are:</p>\n<ul>\n<li><code>deployments_total</code>, with the labels <code>team</code> and <code>result</code>, which is <code>success</code> or <code>failure</code></li>\n<li><code>deployment_lead_time_seconds_sum</code> and <code>deployment_lead_time_seconds_count</code>, with the label <code>team</code></li>\n</ul>\n<p>The Prometheus takes the rules with the label <code>prometheus: main</code>.</p>\n<h3>Requirements</h3>\n<p>A PrometheusRule <code>delivery</code> in the namespace <code>delivery</code> records three metrics, each with only the label <code>team</code>, and calculated with the last 5 minutes:</p>\n<ul>\n<li><code>team:deployments:rate5m</code>: the deployments for each second</li>\n<li><code>team:change_fail:ratio_rate5m</code>: the part of the deployments that failed, from 0 to 1</li>\n<li><code>team:change_lead_time_seconds:mean5m</code>: the mean lead time, in seconds</li>\n</ul>\n<p>Then, write in the file <code>/opt/worst-team.txt</code> the name of the team with the highest change fail rate, and nothing more.</p>",
+      "solution": "<p>A recording rule calculates a query all the time, and saves the result as a new metric. A dashboard then reads one number, and not thousands.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Look at the numbers</h3>\n<pre><code class=\"language-bash\">curl -s -G http://localhost:30090/api/v1/query --data-urlencode 'query=deployments_total' | jq -c '.data.result[].metric'\n</code></pre>\n<p>There are other labels too, such as <code>pod</code> and <code>instance</code>. <code>sum by (team)</code> leaves only the one that we want.</p>\n<h3>2. Create the rules</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: monitoring.coreos.com/v1\nkind: PrometheusRule\nmetadata:\n  name: delivery\n  namespace: delivery\n  labels:\n    prometheus: main\nspec:\n  groups:\n    - name: delivery\n      rules:\n        - record: team:deployments:rate5m\n          expr: sum by (team) (rate(deployments_total[5m]))\n        - record: team:change_fail:ratio_rate5m\n          expr: |\n            sum by (team) (rate(deployments_total{result=&quot;failure&quot;}[5m]))\n              / sum by (team) (rate(deployments_total[5m]))\n        - record: team:change_lead_time_seconds:mean5m\n          expr: |\n            sum by (team) (rate(deployment_lead_time_seconds_sum[5m]))\n              / sum by (team) (rate(deployment_lead_time_seconds_count[5m]))\nEOF\n</code></pre>\n<ul>\n<li>The metrics are counters, which only go up. <code>rate</code> gives how fast</li>\n<li>The change fail rate is the failures divided by all the deployments</li>\n<li>The mean is the sum divided by the count, each one with <code>rate</code></li>\n</ul>\n<h3>3. Find the team</h3>\n<pre><code class=\"language-bash\">sleep 90\ncurl -s -G http://localhost:30090/api/v1/query --data-urlencode 'query=topk(1, team:change_fail:ratio_rate5m)' |\n  jq -r '.data.result[0].metric.team' | sudo tee /opt/worst-team.txt\n</code></pre>\n<p>Prometheus needs about 1 minute to see a new rule.</p>\n<h3>Good to know</h3>\n<ul>\n<li>The names follow a rule: the labels that stay, the metric, and the operation, with <code>:</code> between them.</li>\n<li>Do not look at the number of failures alone. A team with many more deployments can have more failures and a better rate.</li>\n<li>Use DORA metrics to see how a team changes over time, and not to compare people.</li>\n<li><code>promtool check rules &lt;file&gt;</code> finds a mistake in a rule before Prometheus does.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://prometheus.io/docs/practices/rules/\" target=\"_blank\" rel=\"noopener\">Prometheus: Recording rules</a></li>\n<li><a href=\"https://dora.dev/guides/dora-metrics/\" target=\"_blank\" rel=\"noopener\">DORA: Software delivery metrics</a></li>\n</ul>"
+    },
+    {
+      "id": "service-alert",
+      "title": "Measure two services and alert on their errors",
+      "domain": "Observability and Operations",
+      "topics": [
+        "monitoring-and-tracing"
+      ],
+      "minutes": 10,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Prometheus reads the two services",
+          "points": 4
+        },
+        {
+          "name": "The alert says which service has the errors",
+          "points": 4
+        },
+        {
+          "name": "The rule waits, and looks at the last minute",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Services <code>orders</code> and <code>catalog</code> of the namespace <code>shop</code> have metrics in the\npath <code>/metrics</code>, and nobody reads them. One of the two has many errors. Connect\nthem to Prometheus, and create an alert.</p>\n<p>The Prometheus Operator runs in the namespace <code>monitoring</code>, with the Prometheus\n<code>main</code>. On <code>lab-cp</code>, Prometheus is at <code>http://localhost:30090</code>. The metric is\n<code>http_requests_total</code>, and its label <code>code</code> has the code of the answer.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Prometheus reads the metrics of the two Services, with only one ServiceMonitor, <code>shop</code>, in the namespace <code>shop</code></li>\n<li>A PrometheusRule <code>shop</code> in the namespace <code>shop</code> has the alert <code>TooManyErrors</code></li>\n<li>The alert is for each service with more than 5% of its answers with a code 5xx, in the last minute, for 30 seconds</li>\n<li>The alert has the label <code>severity: page</code>, and keeps the label <code>service</code> with the name of the Service</li>\n<li>Do not change the Prometheus <code>main</code> or the two applications</li>\n</ul>",
+      "solution": "<p>With the Prometheus Operator, you do not change the configuration of Prometheus. You create objects, and the Prometheus takes the ones that its selectors match.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See what the Prometheus accepts, and the Services</h3>\n<pre><code class=\"language-bash\">kubectl get prometheus main -n monitoring -o yaml | grep -A3 -E 'Selector'\nkubectl get services -n shop --show-labels\nkubectl get service orders -n shop -o jsonpath='{.spec.ports}'\n</code></pre>\n<p>The Prometheus takes only objects with the label <code>prometheus: main</code>. The two Services have the label <code>team: shop</code>, and their port has the name <code>metrics</code>.</p>\n<h3>2. Create the ServiceMonitor</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: monitoring.coreos.com/v1\nkind: ServiceMonitor\nmetadata:\n  name: shop\n  namespace: shop\n  labels:\n    prometheus: main\nspec:\n  selector:\n    matchLabels:\n      team: shop\n  endpoints:\n    - port: metrics\n      interval: 5s\nEOF\n</code></pre>\n<p><code>port</code> is the name of the port in the Service, and not its number.</p>\n<h3>3. Create the alert</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: monitoring.coreos.com/v1\nkind: PrometheusRule\nmetadata:\n  name: shop\n  namespace: shop\n  labels:\n    prometheus: main\nspec:\n  groups:\n    - name: shop\n      rules:\n        - alert: TooManyErrors\n          expr: |\n            sum by (service) (rate(http_requests_total{namespace=&quot;shop&quot;, code=~&quot;5..&quot;}[1m]))\n              / sum by (service) (rate(http_requests_total{namespace=&quot;shop&quot;}[1m])) &gt; 0.05\n          for: 30s\n          labels:\n            severity: page\n          annotations:\n            summary: The service {{ $labels.service }} has {{ $value | humanizePercentage }} of errors\nEOF\n</code></pre>\n<ul>\n<li><code>rate</code> gives the requests for each second. The errors divided by all the requests is the part that fails</li>\n<li><code>sum by (service)</code> gives one number for each service, and keeps this label in the alert</li>\n<li>With <code>for: 30s</code>, a short problem does not wake anybody up</li>\n</ul>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">sleep 120\ncurl -s http://localhost:30090/api/v1/targets | jq -r '.data.activeTargets[] | &quot;\\(.labels.service) \\(.health)&quot;'\ncurl -s http://localhost:30090/api/v1/alerts | jq -r '.data.alerts[] | &quot;\\(.state) \\(.annotations.summary)&quot;'\n</code></pre>\n<p>The two services are <code>up</code>, and one alert is <code>firing</code>. Prometheus needs about 2 minutes: 1 to see the new files, and 1 for the numbers and the wait.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Nothing appears in the targets: compare the labels of the ServiceMonitor with the selector of the Prometheus, and then its selector with the labels of the Service.</li>\n<li>An alert is <code>pending</code> during the time of <code>for</code>, and then <code>firing</code>.</li>\n<li>Prometheus only decides that there is an alert. Alertmanager sends the message, and uses <code>severity</code> to choose to whom.</li>\n<li>Alert on what the users feel, such as errors and slow answers, and not on each high CPU.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://prometheus-operator.dev/docs/developer/getting-started/\" target=\"_blank\" rel=\"noopener\">Prometheus Operator: Getting started</a></li>\n<li><a href=\"https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/\" target=\"_blank\" rel=\"noopener\">Prometheus: Alerting rules</a></li>\n</ul>"
+    },
+    {
+      "id": "sync-repair",
+      "title": "Repair three applications that Argo CD can not deploy",
+      "domain": "Observability and Operations",
+      "topics": [
+        "platform-incidents",
+        "gitops-workflows"
+      ],
+      "minutes": 11,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The three Applications work",
+          "points": 6
+        },
+        {
+          "name": "The CronJob is in Git and in the cluster",
+          "points": 2
+        },
+        {
+          "name": "The project still has its limits",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The team <code>shop</code> says that nothing works after the last changes. Its three\nApplications of Argo CD are <code>cart</code>, <code>catalog</code> and <code>reports</code>, in the namespace\n<code>argocd</code>. Each one has a different problem. Find them, and repair them.</p>\n<p>The manifests are in the Git repository <code>http://git.platform/shop.git</code>. You can\nclone it on <code>lab-cp</code>, and push to it without a password. Argo CD looks at it every\n20 seconds.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The three Applications are <code>Synced</code> and <code>Healthy</code>, and their Deployments run in the namespace <code>shop</code></li>\n<li>Everything of the folder <code>reports</code> is in the cluster, also its CronJob. Do not take it out of Git</li>\n<li>The three Applications stay in the project <code>shop</code>. The project allows only the kinds of object that the team uses, only in the namespace <code>shop</code></li>\n<li>A repair in the cluster by hand does not count: Git and Argo CD must say the same</li>\n</ul>",
+      "solution": "<p>The two words of Argo CD say where to look. The sync is about Git and the objects, and the health is about the Pods.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See the three</h3>\n<pre><code class=\"language-bash\">kubectl get applications -n argocd\nkubectl get applications -n argocd -o json | jq -r '.items[] | &quot;\\(.metadata.name): \\([.status.conditions[]?.message, .status.operationState.message?] | map(select(.)) | join(&quot; | &quot;))&quot;' | cut -c1-300\n</code></pre>\n<ul>\n<li><code>cart</code> is <code>Unknown</code>: the folder <code>carts</code> does not exist</li>\n<li><code>catalog</code> is <code>Synced</code>, but not <code>Healthy</code>: the objects are in the cluster, and the Pod does not start</li>\n<li><code>reports</code> is <code>OutOfSync</code>: the project <code>shop</code> does not allow a CronJob</li>\n</ul>\n<h3>2. Correct the folder of cart</h3>\n<pre><code class=\"language-bash\">kubectl patch application cart -n argocd --type merge -p '{&quot;spec&quot;:{&quot;source&quot;:{&quot;path&quot;:&quot;cart&quot;}}}'\n</code></pre>\n<h3>3. Correct the image of catalog, in Git</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n shop\ngit clone http://git.platform/shop.git\ncd shop\nsed -i 's/nginx:alpine-current/nginx:alpine/' catalog/app.yaml\ngit commit -am 'Use an image that exists'\ngit push\ncd ..\n</code></pre>\n<p>The Pod says <code>ErrImagePull</code> or <code>ImagePullBackOff</code>. A change with <code>kubectl set image</code> does not help: Argo CD puts back what is in Git.</p>\n<h3>4. Allow the CronJob in the project</h3>\n<pre><code class=\"language-bash\">kubectl patch appproject shop -n argocd --type json -p '[{&quot;op&quot;:&quot;add&quot;,&quot;path&quot;:&quot;/spec/namespaceResourceWhitelist/-&quot;,&quot;value&quot;:{&quot;group&quot;:&quot;batch&quot;,&quot;kind&quot;:&quot;CronJob&quot;}}]'\n</code></pre>\n<p>Add only the kind that is missing. With <code>*</code>, the team could also create other things, such as a RoleBinding.</p>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">sleep 30\nfor a in cart catalog reports; do\n  kubectl wait application/$a -n argocd --for=jsonpath='{.status.sync.status}'=Synced --timeout=180s\n  kubectl wait application/$a -n argocd --for=jsonpath='{.status.health.status}'=Healthy --timeout=180s\ndone\nkubectl get deployments,cronjobs -n shop\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>kubectl describe application cart -n argocd</code> shows the same messages, and the events.</li>\n<li><code>Progressing</code> for many minutes becomes <code>Degraded</code>, when the Deployment passes its <code>progressDeadlineSeconds</code>.</li>\n<li>An AppProject is a limit for a team: which repositories, which namespaces and which kinds.</li>\n<li>After an incident, ask which test in the pull request could find the problem. A wrong image name is easy to find before the merge.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://argo-cd.readthedocs.io/en/stable/user-guide/projects/\" target=\"_blank\" rel=\"noopener\">Argo CD: Projects</a></li>\n<li><a href=\"https://argo-cd.readthedocs.io/en/stable/operator-manual/health/\" target=\"_blank\" rel=\"noopener\">Argo CD: Resource Health</a></li>\n</ul>"
+    },
+    {
+      "id": "trace-pipeline",
+      "title": "Send the traces to Jaeger without private data",
+      "domain": "Observability and Operations",
+      "topics": [
+        "monitoring-and-tracing"
+      ],
+      "minutes": 10,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The traces of the two applications are in Jaeger",
+          "points": 4
+        },
+        {
+          "name": "The traces have the environment, and not the email",
+          "points": 4
+        },
+        {
+          "name": "The collector drops the traces of health",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The applications of the namespace <code>shop</code> send their traces to an OpenTelemetry\nCollector, the Deployment <code>collector</code> of the namespace <code>tracing</code>. Today, the\ncollector only writes them to its log. Change its configuration, in the ConfigMap\n<code>collector</code>, so that the team sees the traces in Jaeger.</p>\n<p>Jaeger receives OTLP over gRPC, without TLS, at <code>jaeger.tracing:4317</code>. On\n<code>lab-cp</code>, its page and its API are at <code>http://localhost:30686</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The traces of <code>checkout</code> and of <code>payments</code> arrive in Jaeger</li>\n<li>Every trace says where it comes from: the resource has the attribute <code>deployment.environment.name</code> with the value <code>production</code></li>\n<li>The attribute <code>customer.email</code> of the spans never leaves the collector. The other attributes stay</li>\n<li>The collector drops the traces of the service <code>health</code>, which nobody needs</li>\n<li>Do not change the applications</li>\n</ul>",
+      "solution": "<p>A collector has receivers, processors and exporters. Nothing runs until a pipeline uses it.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Get the configuration</h3>\n<pre><code class=\"language-bash\">kubectl get configmap collector -n tracing -o jsonpath='{.data.config\\.yaml}'\n</code></pre>\n<h3>2. Write the new one</h3>\n<pre><code class=\"language-bash\">cat &gt; config.yaml &lt;&lt;'EOF'\nreceivers:\n  otlp:\n    protocols:\n      grpc:\n        endpoint: 0.0.0.0:4317\nprocessors:\n  filter:\n    error_mode: ignore\n    traces:\n      span:\n        - resource.attributes[&quot;service.name&quot;] == &quot;health&quot;\n  resource:\n    attributes:\n      - key: deployment.environment.name\n        value: production\n        action: upsert\n  attributes:\n    actions:\n      - key: customer.email\n        action: delete\n  batch: {}\nexporters:\n  otlp_grpc/jaeger:\n    endpoint: jaeger.tracing:4317\n    tls:\n      insecure: true\nextensions:\n  health_check:\n    endpoint: 0.0.0.0:13133\nservice:\n  extensions: [health_check]\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [filter, resource, attributes, batch]\n      exporters: [otlp_grpc/jaeger]\nEOF\n</code></pre>\n<ul>\n<li><code>filter</code> drops a span when a condition is true</li>\n<li><code>resource</code> changes what is said about the application, and <code>attributes</code> what is said about each span</li>\n<li>The processors run in the order of the pipeline. The filter is first, so there is less work for the others, and <code>batch</code> is last</li>\n</ul>\n<h3>3. Use it</h3>\n<pre><code class=\"language-bash\">kubectl create configmap collector -n tracing --from-file=config.yaml --dry-run=client -o yaml | kubectl apply -f -\nkubectl rollout restart deployment/collector -n tracing\nkubectl rollout status deployment/collector -n tracing --timeout=120s\n</code></pre>\n<p>The collector reads its file only when it starts. That is why it needs the restart.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">sleep 45\ncurl -s http://localhost:30686/api/v3/services | jq -c .services\ncurl -s -G http://localhost:30686/api/v3/traces -d query.service_name=checkout -d query.num_traces=1 \\\n  -d query.start_time_min=$(date -u -d '-1 min' +%FT%TZ) -d query.start_time_max=$(date -u +%FT%TZ) |\n  jq -c '.result.resourceSpans[0] | .resource.attributes, .scopeSpans[0].spans[0].attributes'\n</code></pre>\n<p><code>checkout</code> and <code>payments</code> are there, and <code>health</code> is not. The spans have <code>order.size</code>, and not <code>customer.email</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>When the collector does not start, read <code>kubectl logs -n tracing deploy/collector</code>. It says the line that is wrong.</li>\n<li>The exporter <code>debug</code> with <code>verbosity: detailed</code> writes each span in the log. It is good to see the names of the attributes.</li>\n<li>One place that removes private data is safer than a rule in each application.</li>\n<li>To keep only a part of the traces, use <code>probabilistic_sampler</code>, or <code>tail_sampling</code> to keep all the ones with errors.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://opentelemetry.io/docs/collector/configuration/\" target=\"_blank\" rel=\"noopener\">OpenTelemetry: Collector configuration</a></li>\n<li><a href=\"https://opentelemetry.io/docs/security/handling-sensitive-data/\" target=\"_blank\" rel=\"noopener\">OpenTelemetry: Handling sensitive data</a></li>\n</ul>"
+    },
+    {
+      "id": "trace-requests",
+      "title": "Find a slow service with traces",
+      "domain": "Observability and Operations",
+      "topics": [
+        "monitoring-and-tracing"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Every request makes a trace",
+          "points": 6
+        },
+        {
+          "name": "The slow service is right",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>In the namespace <code>shop</code>, the service <code>web</code> asks three others for each request:\n<code>prices</code>, <code>stock</code> and <code>reviews</code>. One of them is slow, and you want to know\nwhich.</p>\n<p>The namespace is in the mesh of Istio, but the proxies send no traces. Jaeger\nruns in the namespace <code>tracing</code>, and the configuration of Istio already has it\nas a provider, with the name <code>jaeger</code>.</p>\n<p>Create a Telemetry called <code>tracing</code> in <code>shop</code>, and then find the slow service.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Every request in <code>shop</code> makes a trace, and not only some of them</li>\n<li>The traces are in Jaeger, with the four services</li>\n<li><code>/opt/slow.txt</code> on <code>lab-cp</code> has the name of the slow service</li>\n</ul>\n<p>To make a request, and to see the last traces of Jaeger as text:</p>\n<pre><code class=\"language-bash\">curl http://$(kubectl get service web -n shop -o jsonpath='{.spec.clusterIP}'):8080\ntraces\n</code></pre>",
+      "solution": "<p>A trace follows one request through all the services. In a mesh, the proxy of each Pod writes a span, with the time that its service took, and sends it to a place such as Jaeger.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See what is there</h3>\n<pre><code class=\"language-bash\">kubectl get pods -n shop\nkubectl get configmap istio -n istio-system -o yaml\ntraces\n</code></pre>\n<p>The configuration has <code>jaeger</code> in <code>extensionProviders</code>, but nothing uses it, so there are no traces.</p>\n<h3>2. Turn on the traces</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: telemetry.istio.io/v1\nkind: Telemetry\nmetadata:\n  name: tracing\n  namespace: shop\nspec:\n  tracing:\n    - providers:\n        - name: jaeger\n      randomSamplingPercentage: 100\nEOF\n</code></pre>\n<ul>\n<li><code>providers</code> has the name from the configuration of Istio</li>\n<li><code>randomSamplingPercentage</code> is how many requests make a trace. Without it, only 1 in 100 does</li>\n<li>In the namespace <code>istio-system</code>, the same object is for the whole mesh</li>\n</ul>\n<h3>3. Make some requests</h3>\n<pre><code class=\"language-bash\">sleep 5\nip=$(kubectl get service web -n shop -o jsonpath='{.spec.clusterIP}')\nfor i in 1 2 3; do curl -s http://$ip:8080; done\nsleep 8\ntraces\n</code></pre>\n<p>Each trace starts with <code>web</code>, which takes about 650 ms. Look at the lines with <code>answers</code>: two of the other services take some milliseconds, and one takes about 600 ms.</p>\n<h3>4. Write the name</h3>\n<p>Write the name of that service. This finds it alone:</p>\n<pre><code class=\"language-bash\">traces | awk '$4 == &quot;answers&quot; &amp;&amp; $3 != &quot;web.shop&quot; &amp;&amp; $1 &gt; 300 {print $3; exit}' | cut -d. -f1 | sudo tee /opt/slow.txt\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>The proxies do not know which request came from which. The application must copy the headers <code>traceparent</code> and <code>tracestate</code> to its own requests. Without that, each service has a separate trace.</li>\n<li>In production, 100% is a lot of data. Teams often use 1%, or keep only the slow requests and the errors with the OpenTelemetry Collector.</li>\n<li><code>traces</code> is a small program of this lab. In a real cluster, open the page of Jaeger with <code>kubectl port-forward -n tracing service/jaeger 16686</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://istio.io/latest/docs/tasks/observability/distributed-tracing/\" target=\"_blank\" rel=\"noopener\">Istio: Distributed Tracing</a></li>\n<li><a href=\"https://istio.io/latest/docs/reference/config/telemetry/\" target=\"_blank\" rel=\"noopener\">Istio: Telemetry</a></li>\n<li><a href=\"https://www.jaegertracing.io/docs/latest/\" target=\"_blank\" rel=\"noopener\">Jaeger</a></li>\n</ul>"
+    },
+    {
+      "id": "audit-policy",
+      "title": "Record who uses the Secrets",
+      "domain": "Security and Policy Enforcement",
+      "topics": [
+        "audit-and-compliance"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The API server writes the log, and keeps it for the right time",
+          "points": 3
+        },
+        {
+          "name": "The requests about Secrets are there, without the content",
+          "points": 4
+        },
+        {
+          "name": "The changes to the Deployments of prod are there, and nothing else",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The API server of this cluster keeps no record of the requests. Turn on its\naudit log.</p>\n<p>The file <code>/etc/kubernetes/audit/policy.yaml</code> has the start of a policy. The API\nserver can already read this folder, and write in <code>/var/log/kubernetes/audit</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The policy records each request about Secrets, in every namespace, at the level <code>Metadata</code></li>\n<li>It records each change to a Deployment in the namespace <code>prod</code>, at the level <code>Request</code></li>\n<li>It records nothing else</li>\n<li>The log is in <code>/var/log/kubernetes/audit/audit.log</code>. The API server keeps it for 7 days, with 2 old files at most</li>\n</ul>",
+      "solution": "<p>The API server can write a line for each request: who asked, what, when and from where. The policy says which requests, and how much of each one.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Write the policy</h3>\n<pre><code class=\"language-bash\">sudo vi /etc/kubernetes/audit/policy.yaml\n</code></pre>\n<pre><code class=\"language-yaml\">apiVersion: audit.k8s.io/v1\nkind: Policy\nrules:\n  - level: Metadata\n    resources:\n      - group: &quot;&quot;\n        resources: [secrets]\n  - level: Request\n    verbs: [create, update, patch, delete]\n    namespaces: [prod]\n    resources:\n      - group: apps\n        resources: [deployments]\n  - level: None\n</code></pre>\n<p>Or without an editor:</p>\n<pre><code class=\"language-bash\">sudo tee /etc/kubernetes/audit/policy.yaml &gt; /dev/null &lt;&lt;'EOF'\napiVersion: audit.k8s.io/v1\nkind: Policy\nrules:\n  - level: Metadata\n    resources:\n      - group: &quot;&quot;\n        resources: [secrets]\n  - level: Request\n    verbs: [create, update, patch, delete]\n    namespaces: [prod]\n    resources:\n      - group: apps\n        resources: [deployments]\n  - level: None\nEOF\n</code></pre>\n<p>The API server uses the first rule that fits, so <code>None</code> is the last one. The level says how much it writes:</p>\n<table>\n<thead>\n<tr>\n<th>Level</th>\n<th>What it writes</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>None</code></td>\n<td>Nothing</td>\n</tr>\n<tr>\n<td><code>Metadata</code></td>\n<td>Who, what and when</td>\n</tr>\n<tr>\n<td><code>Request</code></td>\n<td>The same, and what the client sent</td>\n</tr>\n<tr>\n<td><code>RequestResponse</code></td>\n<td>The same, and the answer</td>\n</tr>\n</tbody>\n</table>\n<p>For Secrets, use only <code>Metadata</code>. With the others, the log would have their content.</p>\n<h3>2. Turn it on</h3>\n<pre><code class=\"language-bash\">sudo cp /etc/kubernetes/manifests/kube-apiserver.yaml /root/\nsudo vi /etc/kubernetes/manifests/kube-apiserver.yaml\n</code></pre>\n<p>Add these flags to the list in <code>command</code>:</p>\n<pre><code class=\"language-yaml\">    - --audit-policy-file=/etc/kubernetes/audit/policy.yaml\n    - --audit-log-path=/var/log/kubernetes/audit/audit.log\n    - --audit-log-maxage=7\n    - --audit-log-maxbackup=2\n</code></pre>\n<p>Or without an editor:</p>\n<pre><code class=\"language-bash\">sudo sed -i 's#^    - --allow-privileged=true#    - --audit-policy-file=/etc/kubernetes/audit/policy.yaml\\n    - --audit-log-path=/var/log/kubernetes/audit/audit.log\\n    - --audit-log-maxage=7\\n    - --audit-log-maxbackup=2\\n&amp;#' /etc/kubernetes/manifests/kube-apiserver.yaml\n</code></pre>\n<p>The API server starts again, and that takes up to a minute. Wait until this shows the flag, and <code>ok</code>:</p>\n<pre><code class=\"language-bash\">pgrep -af kube-apiserver | grep -o 'audit-policy-file=[^ ]*'\nkubectl get --raw /readyz\n</code></pre>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl get secret db -n prod\nsudo tail -n 1 /var/log/kubernetes/audit/audit.log | jq '{level, verb, user: .user.username, objectRef}'\n</code></pre>\n<p>The last line has the level <code>Metadata</code>, and the name of the Secret or of the list that somebody asked for.</p>\n<h3>Good to know</h3>\n<ul>\n<li>After a change to the policy, restart the API server. It reads the file only when it starts.</li>\n<li>The API server runs in a container, so it needs the two folders as volumes. Here they were ready: look for <code>audit</code> in <code>volumes</code> and <code>volumeMounts</code> of the manifest.</li>\n<li>Each request can have more than one line, one for each stage. <code>omitStages: [RequestReceived]</code> leaves out the first.</li>\n<li><code>--audit-log-maxsize</code> is the most megabytes of a file, before the API server starts a new one.</li>\n<li>If the API server does not start, look for the reason with <code>sudo crictl ps -a</code> and <code>sudo crictl logs &lt;container&gt;</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/\" target=\"_blank\" rel=\"noopener\">Auditing</a></li>\n</ul>"
+    },
+    {
+      "id": "compliance-report",
+      "title": "Report what does not follow a rule, and then enforce it",
+      "domain": "Security and Policy Enforcement",
+      "topics": [
+        "policy-engines",
+        "audit-and-compliance"
+      ],
+      "minutes": 11,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The file has the Deployments that did not follow the rule",
+          "points": 3
+        },
+        {
+          "name": "Every application has the limit, and runs",
+          "points": 3
+        },
+        {
+          "name": "The cluster refuses a new one without the limit",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The platform has a new rule: each container of a Deployment needs a memory limit.\nSome applications of the namespace <code>shop</code> do not have it, and they must not stop.\nUse Kyverno, which runs in the cluster, to find them first, and to refuse them\nonly at the end.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The ValidatingPolicy <code>memory-limits</code> looks at the Deployments of all the namespaces but <code>kube-system</code> and <code>kyverno</code></li>\n<li>First, use it only to report. The file <code>/opt/not-compliant.txt</code> has the names of the Deployments of <code>shop</code> that do not follow the rule, one in each line. Kyverno looks at what exists every 30 seconds</li>\n<li>Give the limit <code>128Mi</code> to these Deployments, and wait until they run</li>\n<li>Then, change the policy, so that the cluster refuses a Deployment without the limit, with the message <code>Each container needs a memory limit</code></li>\n</ul>",
+      "solution": "<p>The same policy can report or refuse. Start with the report, so that nothing stops.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Create the policy, only to report</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: policies.kyverno.io/v1\nkind: ValidatingPolicy\nmetadata:\n  name: memory-limits\nspec:\n  validationActions: [Audit]\n  evaluation:\n    background:\n      enabled: true\n  matchConstraints:\n    namespaceSelector:\n      matchExpressions:\n        - key: kubernetes.io/metadata.name\n          operator: NotIn\n          values: [kube-system, kyverno]\n    resourceRules:\n      - apiGroups: [apps]\n        apiVersions: [v1]\n        operations: [CREATE, UPDATE]\n        resources: [deployments]\n  validations:\n    - message: Each container needs a memory limit\n      expression: &gt;-\n        object.spec.template.spec.containers.all(c,\n          'memory' in c.?resources.?limits.orValue({}))\nEOF\n</code></pre>\n<ul>\n<li><code>validationActions: [Audit]</code> accepts everything, and writes what fails in a report</li>\n<li><code>c.?resources.?limits.orValue({})</code> gives an empty map when a container has no limits. Without this, the rule has an error</li>\n</ul>\n<h3>2. Read the reports</h3>\n<pre><code class=\"language-bash\">sleep 75\nkubectl get policyreports -n shop\nkubectl get policyreports -n shop -o json |\n  jq -r '.items[] | select(any(.results[]; .policy == &quot;memory-limits&quot; and .result == &quot;fail&quot;)) | .scope.name' | sort -u | sudo tee /opt/not-compliant.txt\n</code></pre>\n<p>There is one report for each object. The column <code>FAIL</code> shows the two that do not follow the rule.</p>\n<h3>3. Correct the applications</h3>\n<pre><code class=\"language-bash\">for name in $(cat /opt/not-compliant.txt); do\n  kubectl set resources deployment $name -n shop --limits=memory=128Mi\n  kubectl rollout status deployment/$name -n shop --timeout=120s\ndone\n</code></pre>\n<h3>4. Enforce the rule</h3>\n<pre><code class=\"language-bash\">kubectl patch validatingpolicy memory-limits --type merge -p '{&quot;spec&quot;:{&quot;validationActions&quot;:[&quot;Deny&quot;]}}'\nsleep 10\nkubectl create deployment test --image=nginx:alpine\n</code></pre>\n<p>Kyverno refuses the Deployment, and shows the message.</p>\n<h3>Good to know</h3>\n<ul>\n<li>A policy with <code>Deny</code> looks only at new requests. An application that already runs does not stop, but its next change fails.</li>\n<li><code>Warn</code> shows a message to the person, and accepts the request.</li>\n<li>The reports have the same format in several tools. A dashboard can show them for the audit.</li>\n<li>The program <code>kyverno apply</code> tests the same policy in a pipeline, before the cluster.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kyverno.io/docs/policy-types/validating-policy/\" target=\"_blank\" rel=\"noopener\">Kyverno: ValidatingPolicy</a></li>\n<li><a href=\"https://kyverno.io/docs/guides/reports/\" target=\"_blank\" rel=\"noopener\">Kyverno: Reports</a></li>\n</ul>"
+    },
+    {
+      "id": "image-sbom",
+      "title": "Find a package with an SBOM",
+      "domain": "Security and Policy Enforcement",
+      "topics": [
+        "audit-and-compliance"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "sbom.json is the SBOM of the right image",
+          "points": 5
+        },
+        {
+          "name": "tools runs without that container",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>An SBOM is the list of everything inside an image. The Pod of the Deployment\n<code>tools</code> in the namespace <code>build</code> has three containers, each one with another\nimage. One of the images has the package <code>libcrypto3</code> in the version\n<code>3.3.3-r0</code>, and that version must go.</p>\n<p><code>bom</code> is installed on <code>lab-cp</code>. Use it to find the image.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The file <code>/opt/sbom.json</code> has the SBOM of that image, in the SPDX format, as JSON</li>\n<li>The container with that image is not in the Deployment <code>tools</code> anymore</li>\n<li>The other two containers are the same, and <code>tools</code> has 1 Pod ready</li>\n</ul>",
+      "solution": "<p><code>bom</code> is the SBOM tool of the Kubernetes project. It reads an image from the registry, and writes the list of its packages in the SPDX format.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See the images</h3>\n<pre><code class=\"language-bash\">kubectl get deployment tools -n build -o wide\n</code></pre>\n<h3>2. Make an SBOM of each one</h3>\n<pre><code class=\"language-bash\">cd\nfor v in 3.20.3 3.21.3 3.22.1; do\n  bom generate --image docker.io/library/alpine:$v --format json --output $v.json 2&gt; /dev/null\n  echo &quot;$v: $(jq -r '.packages[] | select(.name == &quot;libcrypto3&quot;) | .versionInfo' $v.json | sort -u)&quot;\ndone\n</code></pre>\n<p><code>alpine:3.21.3</code> has the version <code>3.3.3-r0</code>. <code>bom</code> reads the image for every kind of processor, so the package is in the file more than once.</p>\n<h3>3. Save the file</h3>\n<pre><code class=\"language-bash\">sudo cp 3.21.3.json /opt/sbom.json\n</code></pre>\n<h3>4. Remove the container</h3>\n<pre><code class=\"language-bash\">kubectl edit deployment tools -n build\n</code></pre>\n<p>In <code>spec.template.spec.containers</code>, delete the container with the image <code>alpine:3.21.3</code>: from its <code>- command</code> to the line before the next one. Its name changes each time you start the task.</p>\n<p>The same without an editor:</p>\n<pre><code class=\"language-bash\">kubectl get deployment tools -n build -o json | jq 'del(.spec.template.spec.containers[] | select(.image == &quot;alpine:3.21.3&quot;))' | kubectl replace -f -\n</code></pre>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl rollout status deployment tools -n build\nkubectl get deployment tools -n build -o wide\n</code></pre>\n<p>Two images are left, <code>alpine:3.20.3</code> and <code>alpine:3.22.1</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>bom document outline &lt;file&gt;</code> shows the SBOM as a tree. <code>--format tag-value</code> writes it as text and not as JSON.</li>\n<li>Keep the SBOM of each image that you publish. When there is a new vulnerability, look in the files, and you know at once which images have it.</li>\n<li>SPDX and CycloneDX are the two common formats. <code>trivy image --format spdx-json</code> also writes one.</li>\n<li>The images of Kubernetes have a published SBOM for each version.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes-sigs.github.io/bom/\" target=\"_blank\" rel=\"noopener\">bom</a></li>\n<li><a href=\"https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/\" target=\"_blank\" rel=\"noopener\">Verify Signed Kubernetes Artifacts</a></li>\n</ul>"
+    },
+    {
+      "id": "mesh-mtls",
+      "title": "Encrypt the traffic between Pods with Istio",
+      "domain": "Security and Policy Enforcement",
+      "topics": [
+        "service-communication"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The Pods of bank have the proxy, also the new ones",
+          "points": 4
+        },
+        {
+          "name": "Only the Pods of bank can connect to ledger",
+          "points": 6
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Istio is installed in the cluster, but the namespace <code>bank</code> does not use it. Its\nDeployments <code>web</code> and <code>ledger</code> talk without encryption, and any Pod of the\ncluster can connect to them.</p>\n<p>Put <code>bank</code> in the mesh, and accept only encrypted connections there.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Each Pod of <code>bank</code> has the proxy of Istio, also the Pods that come later</li>\n<li>The Pods of <code>bank</code> accept only mutual TLS, so <code>client</code> in the namespace <code>outside</code> can not connect to <code>ledger</code></li>\n<li><code>web</code> can still connect to <code>ledger</code></li>\n</ul>\n<h3>Good to know</h3>\n<ul>\n<li>Every Deployment here runs <code>nginx</code> on port 80, behind a Service with the same name</li>\n<li>Test with <code>kubectl exec -n outside deploy/client -- wget -qO- -T 3 ledger.bank</code></li>\n</ul>",
+      "solution": "<p>Istio puts a proxy in each Pod. The proxies talk to each other with mutual TLS: the traffic is encrypted, and each side shows a certificate. The application does not change.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Put the namespace in the mesh</h3>\n<pre><code class=\"language-bash\">kubectl label namespace bank istio-injection=enabled\n</code></pre>\n<p>Istio adds the proxy when a Pod is created. So create the Pods again:</p>\n<pre><code class=\"language-bash\">kubectl rollout restart deployment -n bank\nkubectl rollout status deployment web -n bank\nkubectl rollout status deployment ledger -n bank\nkubectl get pods -n bank\n</code></pre>\n<p>Now each Pod has <code>2/2</code> containers.</p>\n<h3>2. Accept only mutual TLS</h3>\n<p>By default, the proxies use mutual TLS with each other, but also accept connections without it. The mode <code>STRICT</code> refuses those:</p>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: security.istio.io/v1\nkind: PeerAuthentication\nmetadata:\n  name: default\n  namespace: bank\nspec:\n  mtls:\n    mode: STRICT\nEOF\n</code></pre>\n<p>With the name <code>default</code> and no <code>selector</code>, it is for every Pod of the namespace.</p>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl exec -n outside deploy/client -- wget -qO- -T 3 ledger.bank\nkubectl exec -n bank deploy/web -- wget -qO- -T 3 ledger.bank\n</code></pre>\n<p>The first one fails, with <code>Connection reset by peer</code>. The second shows the page of <code>nginx</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Do it in this order. With <code>STRICT</code> before the proxies, the Pods without a proxy could not connect to the ones that already have it.</li>\n<li><code>PERMISSIVE</code> is the default mode. It accepts both, so you can move the applications one by one.</li>\n<li>For the whole mesh, create the PeerAuthentication in the namespace <code>istio-system</code>.</li>\n<li>Mutual TLS says who connects. To say what each one can do, use an AuthorizationPolicy.</li>\n<li>Cilium can also encrypt the traffic between nodes, with WireGuard, and without a proxy in each Pod.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/\" target=\"_blank\" rel=\"noopener\">Istio: Mutual TLS Migration</a></li>\n<li><a href=\"https://istio.io/latest/docs/reference/config/security/peer_authentication/\" target=\"_blank\" rel=\"noopener\">Istio: PeerAuthentication</a></li>\n</ul>"
+    },
+    {
+      "id": "owner-constraint",
+      "title": "Refuse the applications that have no owner",
+      "domain": "Security and Policy Enforcement",
+      "topics": [
+        "policy-engines"
+      ],
+      "minutes": 10,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Gatekeeper refuses a Deployment without an owner",
+          "points": 4
+        },
+        {
+          "name": "The kind works for any label",
+          "points": 3
+        },
+        {
+          "name": "The file has the Deployments without an owner",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>During an incident, nobody knew who owns an application. From now on, each\nDeployment needs the label <code>owner</code>. OPA Gatekeeper runs in the cluster, without\nany rule. Create the rule, and find the applications that do not follow it.</p>\n<h3>Requirements</h3>\n<ul>\n<li>A ConstraintTemplate gives the new kind <code>RequiredLabels</code>. Its parameter <code>labels</code> is a list of names of labels</li>\n<li>The constraint <code>deployments-have-owner</code>, of that kind, refuses a Deployment without the label <code>owner</code>, in all the namespaces but <code>kube-system</code> and <code>gatekeeper-system</code></li>\n<li>The message says which label is missing</li>\n<li>The kind works for other labels too: another constraint can ask for <code>team</code> with no change in the template</li>\n<li>The file <code>/opt/no-owner.txt</code> has the Deployments that exist and have no owner, one in each line, as <code>&lt;namespace&gt;/&lt;name&gt;</code>. Gatekeeper looks for them every 20 seconds</li>\n<li>Do not change the applications</li>\n</ul>",
+      "solution": "<p>A ConstraintTemplate has the logic and gives a new kind. A constraint, of that kind, says where to use it and with which values.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. Create the template</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: templates.gatekeeper.sh/v1\nkind: ConstraintTemplate\nmetadata:\n  name: requiredlabels\nspec:\n  crd:\n    spec:\n      names:\n        kind: RequiredLabels\n      validation:\n        openAPIV3Schema:\n          type: object\n          properties:\n            labels:\n              type: array\n              items:\n                type: string\n  targets:\n    - target: admission.k8s.gatekeeper.sh\n      rego: |\n        package requiredlabels\n\n        violation[{&quot;msg&quot;: msg}] {\n          label := input.parameters.labels[_]\n          not input.review.object.metadata.labels[label]\n          msg := sprintf(&quot;The label %v is missing&quot;, [label])\n        }\nEOF\nfor _ in $(seq 30); do kubectl get crd requiredlabels.constraints.gatekeeper.sh &gt;/dev/null 2&gt;&amp;1 &amp;&amp; break; sleep 1; done\nkubectl wait --for=condition=Established crd/requiredlabels.constraints.gatekeeper.sh --timeout=60s\n</code></pre>\n<ul>\n<li>The name of the template is the kind, in lower case</li>\n<li><code>input.review.object</code> is what somebody sends, and <code>input.parameters</code> comes from the constraint</li>\n<li>Each <code>violation</code> is one reason to refuse, with its message</li>\n</ul>\n<h3>2. Create the constraint</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: constraints.gatekeeper.sh/v1beta1\nkind: RequiredLabels\nmetadata:\n  name: deployments-have-owner\nspec:\n  enforcementAction: deny\n  match:\n    kinds:\n      - apiGroups: [apps]\n        kinds: [Deployment]\n    excludedNamespaces: [kube-system, gatekeeper-system]\n  parameters:\n    labels: [owner]\nEOF\n</code></pre>\n<h3>3. Try it</h3>\n<pre><code class=\"language-bash\">sleep 5\nkubectl create deployment test -n shop --image=nginx:alpine\n</code></pre>\n<p>Gatekeeper refuses it, and says <code>The label owner is missing</code>.</p>\n<h3>4. Find the ones that exist</h3>\n<pre><code class=\"language-bash\">sleep 45\nkubectl get requiredlabels deployments-have-owner -o json |\n  jq -r '.status.violations[] | &quot;\\(.namespace)/\\(.name)&quot;' | sort | sudo tee /opt/no-owner.txt\n</code></pre>\n<p>A constraint does not stop what already runs. The audit finds it, and writes it in the <code>status</code> of the constraint.</p>\n<h3>Good to know</h3>\n<ul>\n<li>In a cluster that people use, start with <code>enforcementAction: dryrun</code> or <code>warn</code>. Change it to <code>deny</code> when the list is empty.</li>\n<li>The <code>status</code> has up to 20 violations by default. <code>totalViolations</code> has the real number.</li>\n<li>The <a href=\"https://open-policy-agent.github.io/gatekeeper-library/website/\" target=\"_blank\" rel=\"noopener\">library of Gatekeeper</a> has templates ready to use, also this one.</li>\n<li>Gatekeeper can also use CEL in the template, with the engine <code>K8sNativeValidation</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://open-policy-agent.github.io/gatekeeper/website/docs/howto/\" target=\"_blank\" rel=\"noopener\">Gatekeeper: How to use</a></li>\n<li><a href=\"https://open-policy-agent.github.io/gatekeeper/website/docs/audit/\" target=\"_blank\" rel=\"noopener\">Gatekeeper: Audit</a></li>\n</ul>"
+    },
+    {
+      "id": "reduce-permissions",
+      "title": "Take away the permissions that nobody needs",
+      "domain": "Security and Policy Enforcement",
+      "topics": [
+        "access-control"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "In shop, deployer can only do its work",
+          "points": 5
+        },
+        {
+          "name": "Outside shop, deployer can do nothing",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The ServiceAccount <code>deployer</code> in the namespace <code>ci</code> only updates the images of\nthe Deployments in the namespace <code>shop</code>. But it can do anything in the\ncluster, and it gets its permissions in more than one place.</p>\n<p>Give it only what it needs.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>deployer</code> can <code>get</code>, <code>list</code> and <code>patch</code> the Deployments of <code>shop</code></li>\n<li>It can do nothing else in <code>shop</code>, and nothing in the other namespaces or in the cluster</li>\n<li>The Roles that come with Kubernetes, such as <code>cluster-admin</code> and <code>edit</code>, stay the same</li>\n</ul>\n<p>You can change or delete everything else that gives permissions to <code>deployer</code>.\nNothing else uses it.</p>",
+      "solution": "<p>Kubernetes adds up all the permissions of an account, and no rule takes one away. So find every binding that gives something to the account, not only the first one.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See what the account can do</h3>\n<pre><code class=\"language-bash\">kubectl auth can-i --list -n shop --as=system:serviceaccount:ci:deployer\n</code></pre>\n<p>The line <code>*.*</code> with the verb <code>[*]</code> means everything.</p>\n<h3>2. Find the bindings</h3>\n<p>A ServiceAccount is also in groups, so look for its name and for its namespace:</p>\n<pre><code class=\"language-bash\">kubectl get clusterrolebindings,rolebindings -A -o wide | grep -w ci\n</code></pre>\n<p>There are two:</p>\n<ul>\n<li>The ClusterRoleBinding <code>pipelines</code> gives <code>cluster-admin</code> to <code>ci/deployer</code></li>\n<li>The RoleBinding <code>team</code> in <code>shop</code> gives <code>edit</code> to the group <code>system:serviceaccounts:ci</code>, which has every ServiceAccount of <code>ci</code></li>\n</ul>\n<h3>3. Give the account what it needs</h3>\n<pre><code class=\"language-bash\">kubectl create role deployer -n shop --verb=get,list,patch --resource=deployments.apps\nkubectl create rolebinding deployer -n shop --role=deployer --serviceaccount=ci:deployer\n</code></pre>\n<h3>4. Delete the two bindings</h3>\n<pre><code class=\"language-bash\">kubectl delete clusterrolebinding pipelines\nkubectl delete rolebinding team -n shop\n</code></pre>\n<p>Delete only the bindings. The ClusterRoles <code>cluster-admin</code> and <code>edit</code> come with Kubernetes, and others use them.</p>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">kubectl auth can-i --list -n shop --as=system:serviceaccount:ci:deployer\nkubectl auth can-i delete deployments -n shop --as=system:serviceaccount:ci:deployer\nkubectl auth can-i get secrets -n kube-system --as=system:serviceaccount:ci:deployer\n</code></pre>\n<p>The list has <code>deployments.apps</code> with <code>[get list patch]</code>. Its other lines are for every account, such as <code>/healthz</code>. The two questions answer <code>no</code>.</p>\n<h3>Good to know</h3>\n<ul>\n<li>Every ServiceAccount is in the groups <code>system:serviceaccounts</code>, <code>system:serviceaccounts:&lt;namespace&gt;</code> and <code>system:authenticated</code>.</li>\n<li>You can not change the <code>roleRef</code> of a binding. Delete the binding, and create it again.</li>\n<li>Some permissions give more than they seem. Who can create Pods in a namespace can use its Secrets and its ServiceAccounts. The verbs <code>escalate</code>, <code>bind</code> and <code>impersonate</code> are dangerous too.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://kubernetes.io/docs/reference/access-authn-authz/rbac/\" target=\"_blank\" rel=\"noopener\">Using RBAC Authorization</a></li>\n<li><a href=\"https://kubernetes.io/docs/concepts/security/rbac-good-practices/\" target=\"_blank\" rel=\"noopener\">RBAC Good Practices</a></li>\n</ul>"
+    },
+    {
+      "id": "scan-gate",
+      "title": "Scan each image before the pipeline deploys it",
+      "domain": "Security and Policy Enforcement",
+      "topics": [
+        "pipeline-security",
+        "audit-and-compliance"
+      ],
+      "minutes": 12,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The scan stopped the image with vulnerabilities",
+          "points": 4
+        },
+        {
+          "name": "The good image passed the scan and is in the Deployment",
+          "points": 3
+        },
+        {
+          "name": "The workspace has the SBOM of the last image",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. <code>kubectl</code> works there, also as <code>k</code>.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The Pipeline <code>release</code> of Tekton, in the namespace <code>ci</code>, puts any image in the\nDeployment <code>web</code> of the namespace <code>shop</code>. Add a step that looks at the image\nfirst, with Trivy.</p>\n<p>A run of the Pipeline has the parameter <code>image</code> and the workspace <code>reports</code>, which\nis the PersistentVolumeClaim <code>reports</code>. Use the ServiceAccount <code>release</code>. The\nprogram <code>tkn</code> is on <code>lab-cp</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>A Task <code>scan</code> in the namespace <code>ci</code> uses the image <code>aquasec/trivy:0.77.0</code>, and fails when the image has a vulnerability of the severity <code>CRITICAL</code></li>\n<li>The Task also writes the SBOM of the image, in the format CycloneDX, in the file <code>sbom.json</code> of the workspace <code>reports</code></li>\n<li>The Pipeline runs <code>scan</code>, and then the Task <code>deploy</code>, which does not run when the scan fails. Do not change the Task <code>deploy</code></li>\n<li>Run the Pipeline for the image <code>alpine:3.15.0</code>, which has critical vulnerabilities, and then for <code>alpine:3.23</code>, which goes to the Deployment</li>\n</ul>\n<p>The containers of Trivy have little memory. Do not run the two at the same time.</p>",
+      "solution": "<p>A Task fails when its program ends with a code that is not 0. The next Tasks then do not run, and this is the gate.</p>\n<p>Run every command on <code>lab-cp</code>.</p>\n<h3>1. See the Pipeline</h3>\n<pre><code class=\"language-bash\">kubectl get pipeline release -n ci -o yaml\nkubectl get task deploy -n ci -o yaml\n</code></pre>\n<h3>2. Create the Task, and put it in the Pipeline</h3>\n<pre><code class=\"language-bash\">kubectl apply -f - &lt;&lt;'EOF'\napiVersion: tekton.dev/v1\nkind: Task\nmetadata:\n  name: scan\n  namespace: ci\nspec:\n  params:\n    - name: image\n  workspaces:\n    - name: reports\n  steps:\n    - name: sbom\n      image: aquasec/trivy:0.77.0\n      command: [trivy]\n      args:\n        - image\n        - --cache-dir=$(workspaces.reports.path)/cache\n        - --format=cyclonedx\n        - --output=$(workspaces.reports.path)/sbom.json\n        - $(params.image)\n    - name: vulnerabilities\n      image: aquasec/trivy:0.77.0\n      command: [trivy]\n      args:\n        - image\n        - --cache-dir=$(workspaces.reports.path)/cache\n        - --scanners=vuln\n        - --severity=CRITICAL\n        - --exit-code=1\n        - $(params.image)\n---\napiVersion: tekton.dev/v1\nkind: Pipeline\nmetadata:\n  name: release\n  namespace: ci\nspec:\n  params:\n    - name: image\n  workspaces:\n    - name: reports\n  tasks:\n    - name: scan\n      taskRef:\n        name: scan\n      params:\n        - name: image\n          value: $(params.image)\n      workspaces:\n        - name: reports\n    - name: deploy\n      runAfter: [scan]\n      taskRef:\n        name: deploy\n      params:\n        - name: image\n          value: $(params.image)\nEOF\n</code></pre>\n<ul>\n<li>Without <code>--exit-code=1</code>, Trivy only shows the vulnerabilities, and the Task works</li>\n<li>The SBOM is the first step, so it exists also when the scan fails</li>\n<li><code>--cache-dir</code> keeps the database of vulnerabilities in the workspace. The second run does not download it again</li>\n</ul>\n<h3>3. Run it for the bad image</h3>\n<pre><code class=\"language-bash\">kubectl create -f - &lt;&lt;'EOF'\napiVersion: tekton.dev/v1\nkind: PipelineRun\nmetadata:\n  name: bad\n  namespace: ci\nspec:\n  pipelineRef:\n    name: release\n  params:\n    - name: image\n      value: alpine:3.15.0\n  taskRunTemplate:\n    serviceAccountName: release\n  workspaces:\n    - name: reports\n      persistentVolumeClaim:\n        claimName: reports\nEOF\nkubectl wait pipelinerun/bad -n ci --for=jsonpath='{.status.conditions[0].status}'=False --timeout=600s\ntkn pipelinerun describe bad -n ci\nkubectl get deployment web -n shop -o jsonpath='{.spec.template.spec.containers[0].image}'\n</code></pre>\n<p><code>scan</code> failed, and <code>deploy</code> did not run. The Deployment has the old image.</p>\n<h3>4. Run it for the good image</h3>\n<pre><code class=\"language-bash\">kubectl create -f - &lt;&lt;'EOF'\napiVersion: tekton.dev/v1\nkind: PipelineRun\nmetadata:\n  name: good\n  namespace: ci\nspec:\n  pipelineRef:\n    name: release\n  params:\n    - name: image\n      value: alpine:3.23\n  taskRunTemplate:\n    serviceAccountName: release\n  workspaces:\n    - name: reports\n      persistentVolumeClaim:\n        claimName: reports\nEOF\nkubectl wait pipelinerun/good -n ci --for=jsonpath='{.status.conditions[0].status}'=True --timeout=600s\nkubectl rollout status deployment/web -n shop --timeout=120s\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>tkn pipelinerun logs bad -n ci</code> shows the table of Trivy.</li>\n<li><code>--ignore-unfixed</code> leaves out the vulnerabilities that have no correction yet. Without it, a team can be stopped by something it cannot change.</li>\n<li>Somebody can still deploy without the pipeline. An admission policy, which accepts only signed images, closes this door.</li>\n<li>When a new vulnerability appears, the SBOMs that you kept say which images have it.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><a href=\"https://trivy.dev/docs/latest/guide/target/container_image/\" target=\"_blank\" rel=\"noopener\">Trivy: Container image</a></li>\n<li><a href=\"https://tekton.dev/docs/pipelines/tasks/\" target=\"_blank\" rel=\"noopener\">Tekton: Tasks</a></li>\n</ul>"
+    }
+  ]
+}

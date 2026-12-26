@@ -1,0 +1,63 @@
+sources:
+  - - "Argo CD: Resource Health"
+    - https://argo-cd.readthedocs.io/en/stable/operator-manual/health/
+  - - "Prometheus Operator: Troubleshooting"
+    - https://prometheus-operator.dev/docs/platform/troubleshooting/
+  - - "Crossplane: Troubleshoot"
+    - https://docs.crossplane.io/latest/guides/troubleshoot-crossplane/
+items:
+  - sign: "Application: Unknown"
+    run: kubectl describe application <name> -n argocd
+    text:
+      en: Argo CD cannot read the repository, the branch or the folder.
+      pt: O Argo CD não consegue ler o repositório, o branch ou a pasta.
+  - sign: "Application: OutOfSync for a long time"
+    run: kubectl get application <name> -n argocd -o jsonpath="{.status.operationState.message}"
+    text:
+      en: The project, a policy or the schema refuses an object.
+      pt: O projeto, uma política ou o schema recusa um objeto.
+  - sign: "Kustomization: dependency not ready"
+    run: flux get kustomizations
+    text:
+      en: The other Kustomization has an error. Correct that one first.
+      pt: A outra Kustomization tem um erro. Corrige essa primeiro.
+  - sign: "PipelineRun: Failed"
+    run: tkn pipelinerun logs --last -n <namespace>
+    text:
+      en: A step ended with an error. The next Tasks did not run.
+      pt: Um step acabou com um erro. As Tasks seguintes não correram.
+  - sign: "Rollout: Degraded"
+    run: kubectl argo rollouts get rollout <name>
+    text:
+      en: A test failed, and the release went back.
+      pt: Um teste falhou, e a release voltou atrás.
+  - sign: Custom resource without a status
+    run: kubectl logs -n <namespace> deploy/<operator>
+    text:
+      en: The operator does not see it, or has no permission.
+      pt: O operator não a vê, ou não tem permissão.
+  - sign: "Composite resource: not Synced"
+    run: kubectl describe <kind> <name>
+    text:
+      en: An error in the Composition. The event says which patch.
+      pt: Um erro na Composition. O evento diz que patch.
+  - sign: Prometheus has no target
+    run: kubectl get prometheus -A -o yaml | grep -A3 Selector
+    text:
+      en: The labels of the ServiceMonitor do not match, or the port has another name.
+      pt: As labels do ServiceMonitor não correspondem, ou a porta tem outro nome.
+  - sign: No traces
+    run: kubectl logs -n <namespace> deploy/<collector>
+    text:
+      en: No pipeline uses the exporter, or the address is wrong.
+      pt: Nenhum pipeline usa o exporter, ou o endereço está errado.
+  - sign: Nothing is generated
+    run: kubectl logs -n kyverno deploy/kyverno-background-controller
+    text:
+      en: Kyverno has no permission for this kind.
+      pt: O Kyverno não tem permissão para este kind.
+  - sign: Exceeded quota
+    run: kubectl describe quota -n <namespace>
+    text:
+      en: The namespace is full, or the container has no requests.
+      pt: O namespace está cheio, ou o container não tem requests.

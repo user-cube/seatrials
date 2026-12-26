@@ -1,0 +1,33 @@
+summary:
+  en: A namespace for each team, with a quota, a network policy and permissions.
+  pt: Um namespace por equipa, com uma quota, uma network policy e permissões.
+concepts:
+  - term:
+      en: ResourceQuota
+      pt: ResourceQuota
+    text:
+      en: The limit of the whole namespace. With scopeSelector, only of some Pods.
+      pt: O limite do namespace todo. Com scopeSelector, só de alguns Pods.
+  - term:
+      en: LimitRange
+      pt: LimitRange
+    text:
+      en: The defaults of each container.
+      pt: Os valores por omissão de cada container.
+  - term:
+      en: NetworkPolicy
+      pt: NetworkPolicy
+    text:
+      en: "podSelector: {} in from is all the namespace, and no other."
+      pt: "podSelector: {} em from é o namespace todo, e mais nenhum."
+  - term:
+      en: RoleBinding + edit
+      pt: RoleBinding + edit
+    text:
+      en: A team changes its applications, and not its quota.
+      pt: Uma equipa muda as suas aplicações, e não a sua quota.
+exam:
+  - en: With a quota for memory, a Pod without a request is refused.
+    pt: Com uma quota de memória, um Pod sem request é recusado.
+  - en: "Two items in from: one or the other. One item with two selectors: both."
+    pt: "Dois itens em from: um ou o outro. Um item com dois selectors: os dois."

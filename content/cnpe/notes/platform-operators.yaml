@@ -1,0 +1,33 @@
+summary:
+  en: A controller watches your type, and does the work of a person.
+  pt: Um controller vê o teu tipo, e faz o trabalho de uma pessoa.
+concepts:
+  - term:
+      en: Where to look
+      pt: Onde olhar
+    text:
+      en: The status of the object, its events, and the logs of the operator.
+      pt: O status do objeto, os seus eventos, e os logs do operator.
+  - term:
+      en: forbidden
+      pt: forbidden
+    text:
+      en: The ServiceAccount has no permission. See the Role and the RoleBinding.
+      pt: A ServiceAccount não tem permissão. Vê o Role e o RoleBinding.
+  - term:
+      en: Finalizer
+      pt: Finalizer
+    text:
+      en: The object waits for the operator before it goes away.
+      pt: O objeto espera pelo operator antes de desaparecer.
+  - term:
+      en: ownerReferences
+      pt: ownerReferences
+    text:
+      en: Delete the owner, and the rest goes too.
+      pt: Apaga o dono, e o resto também desaparece.
+exam:
+  - en: "An object with no status: the operator does not see it."
+    pt: "Um objeto sem status: o operator não o vê."
+  - en: Repair the operator. Do not remove the finalizer.
+    pt: Repara o operator. Não tires o finalizer.

@@ -1,0 +1,33 @@
+summary:
+  en: You pay for the requests, and not for the use. Bring one close to the other.
+  pt: Pagas pelos requests, e não pelo uso. Aproxima um do outro.
+concepts:
+  - term:
+      en: OpenCost
+      pt: OpenCost
+    text:
+      en: The cost by namespace, by Deployment or by label, and how much of it is used.
+      pt: O custo por namespace, por Deployment ou por label, e quanto dele é usado.
+  - term:
+      en: Efficiency
+      pt: Eficiência
+    text:
+      en: "Use divided by request. Low: the request is too big."
+      pt: "Uso a dividir pelo request. Baixa: o request é grande demais."
+  - term:
+      en: HorizontalPodAutoscaler
+      pt: HorizontalPodAutoscaler
+    text:
+      en: More Pods with more load. It needs the requests.
+      pt: Mais Pods com mais carga. Precisa dos requests.
+  - term:
+      en: VerticalPodAutoscaler
+      pt: VerticalPodAutoscaler
+    text:
+      en: Better requests. Off mode only recommends.
+      pt: Melhores requests. O modo Off só recomenda.
+exam:
+  - en: "Leave some space over the use: too little memory means OOMKilled."
+    pt: "Deixa alguma folga acima do uso: memória a menos quer dizer OOMKilled."
+  - en: Do not use the two autoscalers for the same resource.
+    pt: Não uses os dois autoscalers para o mesmo recurso.
