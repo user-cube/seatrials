@@ -1,6 +1,9 @@
 <script lang="ts">
+  import Back from '../components/Back.svelte';
   import Explanation from '../components/Explanation.svelte';
+  import FlagIcon from '../components/FlagIcon.svelte';
   import Track from '../components/Track.svelte';
+  import Wave from '../components/Wave.svelte';
   import WeakTopics from '../components/WeakTopics.svelte';
   import { app } from '../lib/app.svelte';
   import { isNew, weakTopics, withFresh } from '../lib/engine';
@@ -8,26 +11,30 @@
   import { clock, pct, sum, topicName } from '../lib/util';
 
   let { run }: { run: Run } = $props();
-  let all = $state(false);
+  let show = $state<'wrong' | 'all' | 'flag'>('wrong');
   const exam = $derived(app.current);
   // In practice only the answered questions count.
-  const items = $derived(run.ids.map((id, i) => ({ q: app.bank[id], picked: run.picked[i], ms: run.spent?.[i] })).filter(x => run.exam || x.picked !== null));
+  const items = $derived(run.ids.map((id, i) => ({ q: app.bank[id], picked: run.picked[i], ms: run.spent?.[i], flagged: run.flags[i] })).filter(x => run.exam || x.picked !== null));
   const right = $derived(items.filter(x => x.picked === 0).length), share = $derived(right / items.length);
   // The score of this mock, as saved. When most questions were not new, it is not a measure.
   const saved = $derived(run.exam ? withFresh(app.progress.tries).at(-1) : undefined);
   const repeat = $derived(!!saved && !isNew(saved));
   const verdict = $derived(!run.exam ? app.t.vp : repeat ? app.t.seenbefore(saved!.of - saved!.fresh!, saved!.of) : share >= 0.85 ? app.t.v85 : share * 100 >= exam.pass ? app.t.v75 : share < 0.6 ? app.t.vlow : app.t.v0(Math.ceil((items.length * exam.pass) / 100) - right));
   const weak = $derived(weakTopics(exam, app.bank, items.map(x => [x.q, x.picked === 0])));
-  const list = $derived(items.filter(x => all || x.picked !== 0));
+  const groups = $derived({ wrong: items.filter(x => x.picked !== 0), all: items, flag: items.filter(x => x.flagged) });
+  const list = $derived(groups[show]);
 
   const domains = $derived(exam.domains.map(d => { const l = items.filter(x => x.q.domain === d.id); return { ...d, total: l.length, right: l.filter(x => x.picked === 0).length }; }).filter(d => d.total));
   const fair = $derived((exam.minutes * 6e4) / exam.questions!);
   const slow = $derived(items.map(x => ({ ...x, ms: x.ms ?? 0 })).filter(x => x.ms >= 1000).sort((a, b) => b.ms - a.ms).slice(0, 5));
 </script>
 
-<section id="res" class="wrap narrow">
-  <button id="back" onclick={() => app.go(run.exam ? 'mocks' : 'topics')}>{app.t.back}</button>
+<div class="banner" id="outcome"><div class="wrap narrow">
+  <Back id="back" href={app.address(run.exam ? 'mocks' : 'topics')} text={run.exam ? app.t.backmocks : app.t.backtopics} />
+  <p class="where">{exam.name} · {app.nameOf(run.kind)}</p>
   <h1 id="score">{pct(right, items.length)}%</h1><p id="verd">{app.t.sum(right, items.length)}{verdict}</p>
+</div><Wave /></div>
+<section id="res" class="wrap narrow">
   {#if run.exam}<p class="soft">{app.t.vnote}</p>{/if}
   {#if run.exam}
     <div id="resfocus"><h2>{app.t.focush}</h2><p>{weak.length ? app.t.focusmock : app.t.focusnone}</p><div id="resweak"><WeakTopics topics={weak} /></div></div>
@@ -50,11 +57,13 @@
       {/if}
     </div>
   {/if}
-  <h2 id="revt">{all ? app.t.allq : app.t.rev(list.length)}</h2>
-  <button id="rall" onclick={() => (all = !all)}>{all ? app.t.onlyw : app.t.all}</button>
+  <h2 id="revt">{app.t.rev(groups.wrong.length)}</h2>
+  <div class="picks">
+    {#each [['wrong', app.t.revwrong], ['all', app.t.revall], ['flag', app.t.revflag]] as const as [key, label]}{#if key !== 'flag' || groups.flag.length}<button data-show={key} aria-pressed={show === key} onclick={() => (show = key)}>{label} <b>{groups[key].length}</b></button>{/if}{/each}
+  </div>
   <div id="rev">
-    {#each list as { q, picked, ms } (q.id)}
-      <article><small>{topicName(q.topic)}{ms !== undefined ? ` · ${app.t.spent(clock(ms))}` : ''}</small><h3 lang="en">{q.question}</h3>
+    {#each list as { q, picked, ms, flagged } (q.id)}
+      <article>{#if flagged}<span class="mark"><FlagIcon />{app.t.flagone}</span> {/if}<small>{topicName(q.topic)}{ms !== undefined ? ` · ${app.t.spent(clock(ms))}` : ''}</small><h3 lang="en">{q.question}</h3>
         {#if picked !== 0}<p class="soft">{app.t.yours}: {picked === null ? app.t.none : q.options[picked]}</p>{/if}
         <p><b>{app.t.right}: {q.correct}</b></p><div><Explanation question={q} {picked} /></div>
       </article>

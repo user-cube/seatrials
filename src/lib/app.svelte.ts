@@ -7,7 +7,7 @@ import { TEXT } from './text';
 import type { Target } from './palette';
 import { readRun, type Saved } from './transfer';
 import type { Bank, ByLang, Exam, ExamEntry, Lab, Lang, Notes, Page, Progress, Question, QuestionFile, Reference, Run, Stage, Text } from './types';
-import { isoDay, topicName } from './util';
+import { isoDay, pct, topicName } from './util';
 
 /** Each page has its own address. The "hash" mode (vite build --mode hash) is for places that only serve index.html. */
 const PATHS = import.meta.env.MODE !== 'hash';
@@ -18,6 +18,8 @@ const json = async <T>(path: string): Promise<T> => {
   return r.json();
 };
 export const colour = (index: number) => `var(--p${index % COLOURS})`;
+
+export interface Notice { text: string; kind: 'ok' | 'gone' | 'bad'; undo?: Saved; exam?: string }
 
 class App {
   settings = $state(loadSettings());
@@ -36,12 +38,16 @@ class App {
   progress = $state<Progress>(emptyProgress());
   run = $state<Run | null>(null);
   result = $state.raw<Run | null>(null);
+  /** The list of all the questions of a mock is open, to check it before finishing. */
+  checking = $state(false);
   reporting = $state.raw<Question | null>(null);
   pdfOpen = $state(false);
   importing = $state(false);
   /** The quick search, and the part and item of a page it asked to show. The Notes and Reference pages take it and set it back to null. */
   searching = $state(false);
   want = $state<{ page: Page; part?: string; item?: string } | null>(null);
+  /** What just happened, shown at the bottom of the screen, with a way back when there is one. */
+  notice = $state.raw<Notice | null>(null);
   /** What the person asked to start while a mock with answers is paused, until they confirm. */
   replacing = $state<string | null>(null);
 
@@ -102,8 +108,10 @@ class App {
   }
 
   // --- Saving
-  saveProgress() { put('cm.state.' + this.current.id, this.progress); }
-  saveRun() { put('cm.run.' + this.current.id, this.run); }
+  // Anything new that is saved takes away an older "Undo", which would delete it.
+  #saved() { if (this.notice?.undo) this.notice = null; }
+  saveProgress() { this.#saved(); put('cm.state.' + this.current.id, this.progress); }
+  saveRun() { this.#saved(); put('cm.run.' + this.current.id, this.run); }
   setLang(lang: Lang) { this.settings.lang = lang; put('cm.settings', this.settings); }
   setDate(date: string) { this.progress.date = date; this.saveProgress(); }
   setStage(stage: Stage) { this.progress.stage = stage; this.saveProgress(); }
@@ -151,7 +159,7 @@ class App {
     const address = this.address(page, undefined, topic);
     if (PATHS) this.#visit(address); else if (location.hash === address) this.route(); else location.hash = address;
   }
-  #show(view: typeof this.view, stay = false) { this.day = isoDay(new Date()); this.replacing = null; this.view = view; if (!stay) scrollTo(0, 0); }
+  #show(view: typeof this.view, stay = false) { this.day = isoDay(new Date()); this.replacing = null; this.checking = false; this.view = view; if (!stay) scrollTo(0, 0); }
   async #open(id: string, left: () => boolean) {
     const exam = await json<Exam>(`exams/${id}/exam.json`);
     const handsOn = this.exams.find(e => e.id === id)?.lab;
@@ -160,7 +168,7 @@ class App {
     if (left()) return;
     const bank: Bank = {};
     exam.domains.forEach((d, i) => { for (const q of lists[i] ?? []) bank[q.id] = { ...q, domain: d.id, options: [q.correct, ...q.wrong] }; });
-    this.topic = ''; this.exam = exam; this.bank = bank; this.notes = notes; this.reference = reference; this.result = null; this.importing = false;
+    this.topic = ''; if (this.notice?.exam !== id) this.notice = null; this.exam = exam; this.bank = bank; this.notes = notes; this.reference = reference; this.result = null; this.importing = false;
     this.progress = loadProgress(id); this.run = readRun(exam, bank, load('cm.run.' + id));
   }
 
@@ -177,7 +185,7 @@ class App {
     const run = this.run, now = Date.now(), d = now - this.#last;
     this.#last = now;
     if (!run?.exam) return true;
-    if (run.spent) run.spent[run.at] += d;
+    if (run.spent && !this.checking) run.spent[run.at] += d;
     if (!engine.isTimed(this.current, run.kind)) return true;
     run.ms -= d;
     if (run.ms > 0) return true;
@@ -187,19 +195,29 @@ class App {
   #pause() { if (this.view === 'quiz' && this.run && this.elapse()) this.saveRun(); }
   moveTo(i: number) {
     if (!this.elapse() || !this.run) return;
-    this.run.at = Math.max(0, Math.min(this.run.ids.length - 1, i)); this.saveRun(); scrollTo(0, 0);
+    this.checking = false; this.run.at = Math.max(0, Math.min(this.run.ids.length - 1, i)); this.saveRun(); scrollTo(0, 0);
   }
   answer(option: number) {
     const run = this.run; if (!run) return;
     run.picked[run.at] = option;
-    if (!run.exam) { engine.record(this.progress, run.ids[run.at], option === 0, isoDay(new Date())); this.saveProgress(); }
+    if (!run.exam) { const id = run.ids[run.at]; (run.before ??= {})[id] ??= engine.remember(this.progress, id); engine.record(this.progress, run.ids[run.at], option === 0, isoDay(new Date())); this.saveProgress(); }
     this.saveRun();
   }
   flag() { const run = this.run; if (run) { run.flags[run.at] = !run.flags[run.at]; this.saveRun(); } }
+  /** Opens or closes the list of all the questions. The clock keeps running, but no question gets that time. */
+  check(on: boolean) { if (!this.elapse()) return; this.checking = on; this.saveRun(); scrollTo(0, 0); }
+  /** Leaves a mock or practice as if it had never started: nothing of it stays. */
+  quit() {
+    const run = this.run; if (!run) return;
+    const old = this.saved, name = this.nameOf(run.kind), lost = run.picked.some(p => p !== null);
+    engine.forget(this.progress, run.before); this.saveProgress();
+    this.run = null; this.saveRun(); this.go(run.exam ? 'mocks' : 'topics');
+    if (lost) this.tell(this.t.quitdone(name), 'gone', old);
+  }
   finish() {
     if (!this.run) return;
     const timed = engine.isTimed(this.current, this.run.kind);
-    if (this.run.exam && (this.run.ms > 0 || !timed)) { const d = Date.now() - this.#last; if (timed) this.run.ms -= d; if (this.run.spent) this.run.spent[this.run.at] += d; }
+    if (this.run.exam && (this.run.ms > 0 || !timed)) { const d = Date.now() - this.#last; if (timed) this.run.ms -= d; if (this.run.spent && !this.checking) this.run.spent[this.run.at] += d; }
     const run = $state.snapshot(this.run);
     this.run = null; this.saveRun();
     this.progress = engine.applyResult($state.snapshot(this.progress), run, Date.now(), isoDay(new Date())); this.saveProgress();
@@ -209,7 +227,24 @@ class App {
   // --- Moving and deleting progress
   get saved(): Saved { return { progress: $state.snapshot(this.progress), run: $state.snapshot(this.run) }; }
   restore({ progress, run }: Saved) { this.progress = progress; this.run = run; this.saveProgress(); this.saveRun(); }
-  wipe() { this.restore({ progress: emptyProgress(), run: null }); }
+  /** Deletes the progress in the open exam. */
+  wipe() { const old = this.saved; this.restore({ progress: emptyProgress(), run: null }); this.tell(this.t.wiped(this.current.name), 'gone', old); }
+  /** Makes one mock new again, or all of them, with a way back. */
+  resetMocks(kind = '') {
+    const old = this.saved, run = old.run?.exam && (!kind || old.run.kind === kind) ? null : old.run;
+    this.restore({ progress: engine.resetMocks(this.current, this.bank, old.progress, kind), run });
+    this.tell(this.t.resetdone(kind && this.nameOf(kind)), 'gone', old);
+  }
+  /** The progress in a few words, such as "120 answered, 80% correct, 2 mocks finished". */
+  summary({ answers, tries, steps }: Progress) {
+    if (this.current.tasks) return this.t.labline(this.tasks.filter(t => steps[t.id]).length);
+    const all = Object.values(answers); return this.t.impline(all.length, pct(all.filter(Boolean).length, all.length), tries.length);
+  }
+
+  // --- Messages
+  /** Says what just happened. "undo" is what was saved before, when the person can go back to it. */
+  tell(text: string, kind: Notice['kind'] = 'ok', undo?: Saved) { this.notice = { text, kind, undo, exam: this.exam?.id }; }
+  undo() { const old = this.notice?.undo; if (old) { this.restore(old); this.tell(this.t.undone); } }
 }
 
 export const app = new App();

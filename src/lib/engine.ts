@@ -1,5 +1,5 @@
 // The rules of mocks and practice. Nothing here touches the page or the storage.
-import type { Bank, Exam, Progress, Question, Run, Try } from './types';
+import type { Bank, Before, Exam, Progress, Question, Run, Try } from './types';
 import { shuffle } from './util';
 
 export const mockNames = (exam: Exam) => Object.keys(exam.text.en.mocks);
@@ -11,6 +11,14 @@ export function record(progress: Progress, id: string, right: boolean, day: stri
   if (!right) progress.mistakes[id] = '';
   else if (progress.mistakes[id] === '') progress.mistakes[id] = day;
   else if (progress.mistakes[id] && progress.mistakes[id] !== day) delete progress.mistakes[id];
+}
+/** What is saved about a question now, and how to put it back. */
+export const remember = (progress: Progress, id: string): Before => ({ ...(id in progress.answers ? { answer: progress.answers[id] } : {}), ...(id in progress.mistakes ? { mistake: progress.mistakes[id] } : {}) });
+export function forget(progress: Progress, before: Record<string, Before> = {}) {
+  for (const [id, { answer, mistake }] of Object.entries(before)) {
+    if (answer === undefined) delete progress.answers[id]; else progress.answers[id] = answer;
+    if (mistake === undefined) delete progress.mistakes[id]; else progress.mistakes[id] = mistake;
+  }
 }
 /** The practice questions of a topic: how many there are, how many were answered, and how many of those were right. */
 export function topicScore(bank: Bank, progress: Progress, topic: string) {
@@ -77,6 +85,22 @@ export function applyResult(progress: Progress, run: Run, now: number, day: stri
     next.tries.push({ kind: run.kind, right: run.picked.filter(p => p === 0).length, of: run.ids.length, at: now, fresh: fresh.length, freshRight: fresh.filter(p => p === 0).length });
   }
   if (run.exam && run.picked.every(p => p !== null)) next.steps[run.kind] = true;
+  return next;
+}
+
+/** What is saved about one mock, or about all of them: its attempts, and the answers to its own questions. */
+export function mockWork(exam: Exam, bank: Bank, progress: Progress, kind = '') {
+  return {
+    tries: progress.tries.filter(t => !kind || t.kind === kind).length,
+    answers: Object.keys(progress.answers).filter(id => isMock(exam, bank[id]?.set) && (!kind || bank[id].set === kind)),
+  };
+}
+/** Progress without one mock, or without any: it is new again. The practice questions stay, also those that a mixed mock asked. */
+export function resetMocks(exam: Exam, bank: Bank, progress: Progress, kind = ''): Progress {
+  const next = structuredClone(progress);
+  next.tries = next.tries.filter(t => kind && t.kind !== kind);
+  for (const id of mockWork(exam, bank, progress, kind).answers) { delete next.answers[id]; delete next.mistakes[id]; }
+  for (const k of kind ? [kind] : mockNames(exam)) { delete next.steps[k]; delete next.steps[k.replace('mock', 'review')]; }
   return next;
 }
 

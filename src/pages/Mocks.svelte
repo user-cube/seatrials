@@ -1,9 +1,10 @@
 <script lang="ts">
   import Banner from '../components/Banner.svelte';
   import Paper from '../components/Paper.svelte';
+  import ResetDialog from '../components/ResetDialog.svelte';
   import Track from '../components/Track.svelte';
   import { app } from '../lib/app.svelte';
-  import { isNew, withFresh } from '../lib/engine';
+  import { isNew, mockWork, withFresh } from '../lib/engine';
   import { stepsOf } from '../lib/plan';
   import { locale, pct } from '../lib/util';
 
@@ -14,6 +15,9 @@
   }));
   // The mock to do next: the one in progress, or the first in the plan not done yet.
   const next = $derived(app.run && app.run.kind in app.t.mocks ? app.run.kind : stepsOf(app.current).find(s => s in app.t.mocks && !app.progress.steps[s] && !tries.some(t => t.kind === s)));
+  // The mocks with something to delete.
+  const used = $derived(Object.keys(app.t.mocks).filter(kind => { const work = mockWork(app.current, app.bank, app.progress, kind); return work.tries || work.answers.length || app.run?.kind === kind; }));
+  let resetting = $state(false);
   const recent = $derived([...tries].reverse().slice(0, 12));
 </script>
 
@@ -34,7 +38,7 @@
         </div>
       {/each}
     </section>
-    <section><h2>{app.t.histh}</h2><div id="hist">
+    <section><div class="heads"><h2>{app.t.histh}</h2>{#if used.length}<button id="reset" class="danger" aria-haspopup="dialog" onclick={() => (resetting = true)}>{app.t.resetb}</button>{/if}</div><div id="hist">
       {#each recent as t (t.at)}
         <div class="try"><b>{app.nameOf(t.kind)}</b><small>{new Date(t.at).toLocaleDateString(locale(app.settings.lang), { day: 'numeric', month: 'short' })}{isNew(t) ? '' : `, ${app.t.isrepeat}`}</small><Track value={t.right} of={t.of} colour="var(--act)" /><b>{pct(t.right, t.of)}%</b></div>
       {:else}<p class="soft">{app.t.hist0}</p>{/each}
@@ -42,4 +46,5 @@
     </div></section>
     <Paper />
   </div>
+  {#if resetting}<ResetDialog kinds={used} onclose={() => (resetting = false)} />{/if}
 </div>

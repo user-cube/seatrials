@@ -2,8 +2,6 @@
   import { app } from '../lib/app.svelte';
   import { addResults, isSolved, labText } from '../lib/lab';
   import { importText, type Saved } from '../lib/transfer';
-  import type { Progress } from '../lib/types';
-  import { pct } from '../lib/util';
   import CodeBlock from './CodeBlock.svelte';
   import Dialog from './Dialog.svelte';
 
@@ -15,7 +13,6 @@
   const lab = $derived(text.trim() ? labText(app.current, text) : null), found = $derived(Object.values(lab ?? {}));
   const result = $derived(text.trim() && !lab ? importText(app.current, app.bank, text) : null);
 
-  const line = ({ answers, tries, steps }: Progress) => { if (app.current.tasks) return app.t.labline(app.tasks.filter(t => steps[t.id]).length); const a = Object.values(answers); return app.t.impline(a.length, pct(a.filter(Boolean).length, a.length), tries.length); };
   function go() {
     if (lab) onimport({ progress: addResults(app.saved.progress, lab), run: app.saved.run }, true);
     else if (result?.ok) onimport(result.saved, false);
@@ -35,7 +32,7 @@
     {#if lab}
       <p>{!app.current.tasks ? app.t.labimpquiz : found.length ? app.t.labimpsum(found.length, found.filter(isSolved).length) : app.t.labimpnone(app.current.name)}</p>
     {:else if result?.ok}
-      <p><b>{app.t.impnow}:</b> {line(app.progress)}<br><b>{app.t.impnew}:</b> {line(result.saved.progress)}</p><p>{app.t.impwarn}</p>
+      <p><b>{app.t.impnow}:</b> {app.summary(app.progress)}<br><b>{app.t.impnew}:</b> {app.summary(result.saved.progress)}</p><p>{app.t.impwarn}</p>
     {:else if result}
       <p>{result.from ? app.t.impother(app.exams.find(e => e.id === result.from)?.name ?? '?') : app.t.impbad}</p>
     {/if}
