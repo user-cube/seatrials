@@ -21,4 +21,5 @@ whyNot:
 source: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
 aiReviewedBy:
   - ChatGPT Sol 6.1
+  - Claude Opus 5.6
 reviewedBy: []

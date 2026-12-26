@@ -19,5 +19,8 @@ whyNot:
     en: Each version only receives patches for about one year.
     pt: Cada versão só recebe patches durante cerca de um ano.
 source: https://kubernetes.io/releases/version-skew-policy/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy:
   - user-cube

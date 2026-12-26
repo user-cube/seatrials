@@ -6,8 +6,8 @@ wrong:
   - ENV
   - EXPOSE
 explanation:
-  en: USER sets the account for the instructions after it and for the process of the container. EXPOSE only documents a port. It does not open it.
-  pt: O USER define a conta para as instruções seguintes e para o processo do container. EXPOSE só documenta uma porta. Não a abre.
+  en: USER sets the account for the RUN commands after it and for the process of the container. EXPOSE only documents a port. It does not open it.
+  pt: O USER define a conta para os comandos RUN seguintes e para o processo do container. EXPOSE só documenta uma porta. Não a abre.
 whyNot:
   RUN:
     en: It runs a command during the build.
@@ -19,6 +19,4 @@ whyNot:
     en: It documents the port that the application uses.
     pt: Documenta a porta que a aplicação usa.
 source: https://docs.docker.com/reference/dockerfile/#user
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy: []

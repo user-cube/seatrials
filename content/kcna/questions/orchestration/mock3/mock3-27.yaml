@@ -6,8 +6,8 @@ wrong:
   - The IP of a Pod, with the container port
   - The DNS name service.namespace.svc only
 explanation:
-  en: A NodePort opens the same port on all the nodes. Every node accepts the traffic, even one that runs no Pod of the Service.
-  pt: Um NodePort abre a mesma porta em todos os nós. Todos os nós aceitam o tráfego, mesmo os que não têm Pods desse Service.
+  en: A NodePort opens the same port on all the nodes. By default, every node accepts the traffic, even one that runs no Pod of the Service.
+  pt: Um NodePort abre a mesma porta em todos os nós. Por omissão, todos os nós aceitam o tráfego, mesmo os que não têm Pods desse Service.
 whyNot:
   The cluster IP of the Service, with its port:
     en: It only works from inside the cluster.
@@ -19,6 +19,4 @@ whyNot:
     en: Only the cluster DNS resolves this name, and a client outside does not use it.
     pt: Só o DNS do cluster resolve este nome, e um cliente de fora não o usa.
 source: https://kubernetes.io/docs/concepts/services-networking/service/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy: []

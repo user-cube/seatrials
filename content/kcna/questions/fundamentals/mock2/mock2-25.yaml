@@ -19,4 +19,8 @@ whyNot:
     en: "The user of the container makes no difference: the writable layer is always lost."
     pt: "O utilizador do container não faz diferença: a camada de escrita perde-se sempre."
 source: https://kubernetes.io/docs/concepts/storage/volumes/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

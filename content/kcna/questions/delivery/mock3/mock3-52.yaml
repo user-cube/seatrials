@@ -1,5 +1,5 @@
 topic: debugging
-question: Your app works locally but fails in the cluster with "connection refused" to localhost:5432. Why?
+question: Your app works locally but fails in the cluster with "connection refused" to localhost:5432. What is the most likely cause?
 correct: The database is not in the same Pod as the app
 wrong:
   - The image of the app was built without any layers
@@ -19,6 +19,4 @@ whyNot:
     en: TCP is the default protocol of Services, and most applications use it.
     pt: O TCP é o protocolo por omissão dos Services, e a maioria das aplicações usa-o.
 source: https://kubernetes.io/docs/concepts/workloads/pods/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy: []

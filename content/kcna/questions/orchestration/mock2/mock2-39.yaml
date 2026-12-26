@@ -22,4 +22,5 @@ source: https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolu
 aiReviewedBy:
   - ChatGPT Sol 6.1
   - Claude Opus 5.6
-reviewedBy: []
+reviewedBy:
+  - user-cube

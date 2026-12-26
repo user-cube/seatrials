@@ -19,4 +19,8 @@ whyNot:
     en: That is a CI tool, such as Tekton or GitHub Actions.
     pt: Isso é uma ferramenta de CI, como o Tekton ou o GitHub Actions.
 source: https://istio.io/latest/about/service-mesh/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

@@ -11,7 +11,7 @@ explanation:
 whyNot:
   All of them, sharing the Pods equally:
     en: The API server works like that. Two active schedulers could work on the same Pod at the same time.
-    pt: O API server é que funciona assim. Dois schedulers ativos podiam tratar o mesmo Pod duas vezes.
+    pt: O API server é que funciona assim. Dois schedulers ativos podiam tratar o mesmo Pod ao mesmo tempo.
   One for each namespace in the cluster:
     en: One scheduler looks after the Pods of every namespace.
     pt: Um só scheduler trata dos Pods de todos os namespaces.
@@ -19,6 +19,4 @@ whyNot:
     en: The agent on each node is the kubelet. The scheduler runs on the control plane.
     pt: O agente em cada nó é o kubelet. O scheduler corre no control plane.
 source: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-scheduler/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy: []

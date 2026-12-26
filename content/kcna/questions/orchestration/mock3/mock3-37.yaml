@@ -18,7 +18,5 @@ whyNot:
   Its liveness probe points to the wrong port number:
     en: Probes start after the container is running, and this one was not created.
     pt: As probes só começam com o container a correr, e este nem foi criado.
-source: https://kubernetes.io/docs/concepts/configuration/configmap/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
+source: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
 reviewedBy: []

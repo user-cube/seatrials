@@ -18,7 +18,5 @@ whyNot:
   Choose the programming language of each service:
     en: Each team chooses its language. A flag is a condition in the code.
     pt: Cada equipa escolhe a sua linguagem. Uma flag é uma condição no código.
-source: https://github.com/open-feature/spec
-aiReviewedBy:
-  - ChatGPT Sol 6.1
+source: https://openfeature.dev/docs/reference/intro/
 reviewedBy: []

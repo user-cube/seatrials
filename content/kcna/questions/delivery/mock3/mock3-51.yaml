@@ -18,7 +18,5 @@ whyNot:
   kubectl top web --env:
     en: top shows CPU and memory in use.
     pt: O top mostra a CPU e a memória em uso.
-source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_exec/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
+source: https://kubernetes.io/docs/tasks/debug/debug-application/get-shell-running-container/
 reviewedBy: []

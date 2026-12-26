@@ -19,4 +19,8 @@ whyNot:
     en: Neither one sets how often to release. In both, releases can happen many times a day.
     pt: Nenhuma define a frequência das releases. Em ambas, podem acontecer muitas vezes por dia.
 source: https://aws.amazon.com/devops/continuous-delivery/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube

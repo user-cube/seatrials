@@ -6,8 +6,8 @@ wrong:
   - BestEffort
   - Reserved
 explanation:
-  en: "Guaranteed needs CPU and memory limits equal to the requests, in every container or on the Pod as a whole. With no requests or limits it is BestEffort. The cases in between are Burstable."
-  pt: "Guaranteed exige limits de CPU e memória iguais aos requests, em todos os containers ou definidos no Pod inteiro. Sem requests nem limits é BestEffort. Os casos intermédios são Burstable."
+  en: Guaranteed needs CPU and memory limits equal to the requests, in every container or on the Pod as a whole. With no requests or limits it is BestEffort. The cases in between are Burstable.
+  pt: Guaranteed exige limits de CPU e memória iguais aos requests, em todos os containers ou definidos no Pod inteiro. Sem requests nem limits é BestEffort. Os casos intermédios são Burstable.
 whyNot:
   Burstable:
     en: It would be Burstable if any limit were different from its request.
@@ -19,4 +19,7 @@ whyNot:
     en: There is no class with this name. The three are Guaranteed, Burstable and BestEffort.
     pt: Não há nenhuma classe com este nome. As três são Guaranteed, Burstable e BestEffort.
 source: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+reviewedBy:
+  - user-cube

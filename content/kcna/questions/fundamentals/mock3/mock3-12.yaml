@@ -19,4 +19,7 @@ whyNot:
     en: It limits how many Pods a planned operation, such as a node drain, can take down at the same time. It does not set CPU or memory.
     pt: Limita quantos Pods uma operação planeada, como o drain de um nó, pode deixar em baixo ao mesmo tempo. Não define CPU nem memória.
 source: https://kubernetes.io/docs/concepts/policy/limit-range/
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
 reviewedBy: []

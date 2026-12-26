@@ -16,9 +16,7 @@ whyNot:
     en: It is the port of the Pods in a Service. It does not choose a controller.
     pt: É a porta dos Pods num Service. Não escolhe um controller.
   With an ExternalName:
-    en: It is a type of Service that gives an alias to an outside name.
-    pt: É um tipo de Service que dá um alias a um nome externo.
+    en: It is a type of Service that gives a DNS alias to another name.
+    pt: É um tipo de Service que dá um alias de DNS a outro nome.
 source: https://kubernetes.io/docs/concepts/services-networking/ingress/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy: []

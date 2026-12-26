@@ -6,8 +6,8 @@ wrong:
   - It replaces all the Pods at once when the images are ready
   - It never finishes, because no Pod may be unavailable
 explanation:
-  en: "maxUnavailable: 0 does not let it remove a Pod first, and maxSurge: 1 lets it add one. Capacity never drops, but the cluster needs room for one extra Pod."
-  pt: "O maxUnavailable: 0 não deixa remover primeiro um Pod, e o maxSurge: 1 deixa acrescentar um. A capacidade nunca baixa, mas o cluster precisa de espaço para mais um Pod."
+  en: "maxUnavailable: 0 does not let it remove a Pod first, and maxSurge: 1 lets it add one. The number of available Pods does not drop, but the cluster needs room for at least one extra Pod."
+  pt: "O maxUnavailable: 0 não deixa remover primeiro um Pod, e o maxSurge: 1 deixa acrescentar um. O número de Pods disponíveis não baixa, mas o cluster precisa de espaço para pelo menos mais um Pod."
 whyNot:
   It removes one old Pod and then it starts the new one:
     en: That would need maxUnavailable of at least 1.
@@ -19,6 +19,4 @@ whyNot:
     en: It can finish, because maxSurge lets it add a new Pod first. Only both values at 0 are not allowed.
     pt: Consegue terminar, porque o maxSurge deixa criar primeiro um Pod novo. Só não é permitido ter os dois valores a 0.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy: []

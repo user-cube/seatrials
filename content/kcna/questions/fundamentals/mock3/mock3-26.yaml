@@ -6,8 +6,8 @@ wrong:
   - The syntax allowed inside a Dockerfile
   - The license of the images in a registry
 explanation:
-  en: It defines the HTTP requests that clients and registries use to exchange images. This is why any compliant client works with any compliant registry.
-  pt: Define os pedidos HTTP que os clientes e os registos usam para trocar imagens. É por isso que qualquer cliente compatível funciona com qualquer registo compatível.
+  en: It defines the HTTP requests that clients and registries use to exchange images. This is why the same client works with different registries.
+  pt: Define os pedidos HTTP que os clientes e os registos usam para trocar imagens. É por isso que o mesmo cliente funciona com registos diferentes.
 whyNot:
   The way in which Pods get IP addresses:
     en: That is the job of the CNI and its plugins.
@@ -19,6 +19,4 @@ whyNot:
     en: The license is chosen by the author of each image.
     pt: A licença é escolhida por quem cria cada imagem.
 source: https://github.com/opencontainers/distribution-spec/blob/HEAD/spec.md
-aiReviewedBy:
-  - ChatGPT Sol 6.1
 reviewedBy: []

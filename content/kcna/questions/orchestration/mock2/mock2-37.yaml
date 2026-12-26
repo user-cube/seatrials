@@ -19,4 +19,8 @@ whyNot:
     en: A failed readiness probe only stops the traffic to the Pod. It does not end the container.
     pt: Uma readiness probe que falha só corta o tráfego para o Pod. Não termina o container.
 source: https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/
-reviewedBy: []
+aiReviewedBy:
+  - Claude Opus 5.6
+  - ChatGPT Sol 6.1
+reviewedBy:
+  - user-cube
