@@ -1,0 +1,33 @@
+summary:
+  en: Disk, group, volume. The volume can grow with a new disk.
+  pt: Disco, grupo, volume. O volume pode crescer com um disco novo.
+concepts:
+  - term:
+      en: Create
+      pt: Criar
+    text:
+      en: pvcreate, vgcreate, lvcreate -n <name> -L 5G <group>
+      pt: pvcreate, vgcreate, lvcreate -n <nome> -L 5G <grupo>
+  - term:
+      en: Grow
+      pt: Crescer
+    text:
+      en: vgextend <group> <disk>, and lvextend -r -L +5G <volume>
+      pt: vgextend <grupo> <disco>, e lvextend -r -L +5G <volume>
+  - term:
+      en: See
+      pt: Ver
+    text:
+      en: pvs, vgs, lvs
+      pt: pvs, vgs, lvs
+  - term:
+      en: Snapshot
+      pt: Snapshot
+    text:
+      en: lvcreate -s -L 1G -n <name> <volume>
+      pt: lvcreate -s -L 1G -n <nome> <volume>
+exam:
+  - en: -r also grows the filesystem.
+    pt: -r também faz crescer o sistema de ficheiros.
+  - en: XFS can not shrink.
+    pt: O XFS não pode encolher.

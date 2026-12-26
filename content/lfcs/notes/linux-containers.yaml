@@ -1,0 +1,33 @@
+summary:
+  en: Podman and Docker use almost the same commands.
+  pt: O Podman e o Docker usam quase os mesmos comandos.
+concepts:
+  - term:
+      en: Run
+      pt: Correr
+    text:
+      en: podman run -d --name web -p 8080:80 -v /srv/web:/data:ro <image>
+      pt: podman run -d --name web -p 8080:80 -v /srv/web:/data:ro <imagem>
+  - term:
+      en: Build
+      pt: Construir
+    text:
+      en: podman build -t <name>:<tag> <folder>
+      pt: podman build -t <nome>:<tag> <pasta>
+  - term:
+      en: Look inside
+      pt: Ver por dentro
+    text:
+      en: podman logs, podman exec -it, podman inspect
+      pt: podman logs, podman exec -it, podman inspect
+  - term:
+      en: With the machine
+      pt: Com a máquina
+    text:
+      en: "Docker: --restart=always. Podman: a .container file for systemd."
+      pt: "Docker: --restart=always. Podman: um ficheiro .container para o systemd."
+exam:
+  - en: -p is <machine>:<container>, and -v too.
+    pt: -p é <máquina>:<container>, e -v também.
+  - en: On SELinux, the volume needs :Z.
+    pt: Com SELinux, o volume precisa de :Z.

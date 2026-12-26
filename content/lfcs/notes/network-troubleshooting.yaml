@@ -1,0 +1,33 @@
+summary:
+  en: "Go step by step: the card, the address, the route, the name, the port."
+  pt: "Vai passo a passo: a placa, o endereço, a rota, o nome, a porta."
+concepts:
+  - term:
+      en: Way
+      pt: Caminho
+    text:
+      en: ip route get <address>, ping, tracepath
+      pt: ip route get <endereço>, ping, tracepath
+  - term:
+      en: Ports
+      pt: Portas
+    text:
+      en: ss -ltnp here. nc -zv <host> <port> from the other side.
+      pt: ss -ltnp aqui. nc -zv <host> <porta> do outro lado.
+  - term:
+      en: Traffic
+      pt: Tráfego
+    text:
+      en: tcpdump -ni any port 80
+      pt: tcpdump -ni any port 80
+  - term:
+      en: Bandwidth
+      pt: Largura de banda
+    text:
+      en: iftop, or ip -s link for the errors.
+      pt: iftop, ou ip -s link para os erros.
+exam:
+  - en: "Refused: nobody listens. Timeout: a firewall, or the route."
+    pt: "Recusado: ninguém escuta. Timeout: uma firewall, ou a rota."
+  - en: "127.0.0.1 in ss: only this machine can connect."
+    pt: "127.0.0.1 no ss: só esta máquina se pode ligar."

@@ -1,0 +1,110 @@
+intro: Tarefas práticas em máquinas Linux reais, e notas sobre cada tema do currículo. Estuda primeiro, e depois resolve as tarefas contra o relógio. As tarefas são sempre em inglês.
+mockp: O LFCS não tem perguntas de escolha múltipla.
+topicp: O LFCS não tem perguntas de escolha múltipla.
+checked: Verificado nas páginas oficiais a 25 de dezembro de 2026. As regras e os preços mudam, por isso confirma lá antes do exame.
+courses:
+  - - Documentação do Ubuntu Server
+    - https://ubuntu.com/server/docs/
+    - Guias curtos, em inglês, para quase tudo o que está no currículo.
+  - - Introduction to Linux (LFS101)
+    - https://training.linuxfoundation.org/training/introduction-to-linux/
+    - Curso gratuito da Linux Foundation, em inglês, para a base.
+mocks: {}
+conf:
+  - - enable / start
+    - Com a máquina / agora.
+  - - reload / restart
+    - Lê os ficheiros outra vez / para e arranca.
+  - - After / Requires
+    - A ordem / traz o outro.
+  - - sysctl -w / sysctl.d
+    - Até ao próximo arranque / sempre.
+  - - ip / netplan
+    - Até ao próximo arranque / sempre.
+  - - dnat / masquerade
+    - Muda para onde vai / muda de quem é.
+  - - drop / reject
+    - Não responde / diz que não.
+  - - bond / bridge
+    - Duas placas como uma / um switch.
+  - - lvextend / lvextend -r
+    - Só o volume / também o sistema de ficheiros.
+  - - df / du
+    - Pergunta ao sistema de ficheiros / soma os ficheiros.
+  - - free / available
+    - Memória sem uso / memória que ainda podes ter.
+  - - usermod -G / -aG
+    - Substitui os grupos / junta um.
+  - - soft / hard
+    - O limite agora / o máximo da pessoa.
+  - - chcon / semanage fcontext
+    - Até ao restorecon / sempre.
+  - - git reset / git revert
+    - Tira o commit / faz o contrário.
+facts:
+  - - 2 h
+    - para resolver as tarefas
+  - - 17-20
+    - tarefas na linha de comandos
+  - - 67%
+    - para passar
+  - - 445 USD
+    - só o exame, com duas tentativas
+  - - "2"
+    - sessões do simulador do exame, de 36 horas cada
+  - - 2 anos
+    - de validade
+links:
+  - - Página do exame LFCS
+    - https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/
+  - - Currículo (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Manual do candidato
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - "Instruções importantes: LFCS"
+    - https://docs.linuxfoundation.org/tc-docs/certification/instructions-lfcs-and-lfce
+  - - Recursos permitidos no exame
+    - https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed
+  - - Perguntas frequentes
+    - https://training.linuxfoundation.org/about/faqs/certification-faq/
+  - - Teste de sistema da PSI
+    - https://syscheck.bridge.psiexams.com/
+rules:
+  - - Antes de marcares
+    - - Não precisas de outra certificação.
+      - As tarefas não dependem de uma distribuição. Treina também com o dnf e o SELinux.
+  - - Identificação
+    - - Documento original, físico, dentro da validade e emitido pelo Estado, como passaporte, cartão de identificação nacional ou carta de condução.
+      - Tem de mostrar nome, fotografia e assinatura.
+      - Fotocópias, versões digitais e documentos provisórios não são aceites.
+      - O primeiro e o último nome têm de ser exatamente iguais aos da conta Linux Foundation.
+  - - Computador
+    - - Usa um computador pessoal. As máquinas virtuais não são permitidas.
+      - Um só monitor ativo, de preferência com 15 polegadas ou mais, com microfone e uma webcam que possas mover.
+      - Faz o teste de sistema da PSI alguns dias antes. Usa um computador onde possas instalar aplicações.
+      - Fecha tudo o resto e liga o portátil à corrente.
+  - - Sala e secretária
+    - - Sala sossegada, privada e bem iluminada, sem mais ninguém lá dentro.
+      - Nada em cima nem por baixo da secretária, e sem papéis nas paredes.
+  - - O ambiente
+    - - Um ambiente Linux remoto, com um terminal. No terminal, copia com Ctrl+Shift+C e cola com Ctrl+Shift+V.
+      - Cada tarefa diz em que máquina trabalhar. Entra com ssh, e usa sudo -i para root. Sai antes de ires para outra.
+      - O git, o vim, o nano e o emacs estão prontos em cada máquina.
+      - Não reinicies a máquina base, e não bloqueies as portas 8080, 4505 e 4506.
+  - - Depois
+    - - O resultado chega por email em 24 horas.
+      - Nunca partilhes tarefas do exame, nem de memória. Podes perder as certificações.
+      - Para renovar, volta a passar no exame antes de expirar.
+labs:
+  - Transforma um script num serviço, e lê o log. Usa uma máquina de testes para tudo isto.
+  - Dá-lhe limites, mata-o, e vê-o voltar.
+  - Dois ficheiros servem de discos. Cria um volume, e fá-lo crescer enquanto está montado.
+  - Uma segunda máquina dentro da primeira. Responde-te, e depois uma regra trava-a.
+  - Primeiro a Eva não consegue ler a nota, e depois consegue.
+  - Limpa, ou apaga a máquina de testes.
+refhint: lvextend, ss, chage…
+noteshint: LVM, ACL, systemd…
+handsp: Tarefas em Linux real, em máquinas virtuais no teu computador. A ferramenta seatrials prepara cada problema e valida o resultado.
+labh: Meia hora em Linux
+labp: Usa uma máquina virtual com Ubuntu, que possas apagar. Nunca uma de produção.
+refp: A versão curta, para consultares enquanto treinas. No exame só tens os manuais e os documentos em /usr/share.

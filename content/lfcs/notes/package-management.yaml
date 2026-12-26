@@ -1,0 +1,33 @@
+summary:
+  en: Find it, install it, keep it, and know which file is from which package.
+  pt: Encontra-o, instala-o, segura-o, e sabe que ficheiro é de que pacote.
+concepts:
+  - term:
+      en: Debian and Ubuntu
+      pt: Debian e Ubuntu
+    text:
+      en: apt install, apt-cache madison, apt-mark hold
+      pt: apt install, apt-cache madison, apt-mark hold
+  - term:
+      en: Red Hat
+      pt: Red Hat
+    text:
+      en: dnf install, dnf list --showduplicates, dnf versionlock
+      pt: dnf install, dnf list --showduplicates, dnf versionlock
+  - term:
+      en: Who owns a file
+      pt: De quem é um ficheiro
+    text:
+      en: dpkg -S <file>, or rpm -qf <file>
+      pt: dpkg -S <ficheiro>, ou rpm -qf <ficheiro>
+  - term:
+      en: Changed files
+      pt: Ficheiros alterados
+    text:
+      en: dpkg --verify, or rpm -V
+      pt: dpkg --verify, ou rpm -V
+exam:
+  - en: A repository has its key in signed-by.
+    pt: Um repositório tem a sua chave em signed-by.
+  - en: "Install one version: apt install <name>=<version>."
+    pt: "Instalar uma versão: apt install <nome>=<versão>."

@@ -1,0 +1,33 @@
+summary:
+  en: Keys and not passwords. Test before you close your session.
+  pt: Chaves e não passwords. Testa antes de fechares a tua sessão.
+concepts:
+  - term:
+      en: Key
+      pt: Chave
+    text:
+      en: ssh-keygen -t ed25519, and then ssh-copy-id <server>.
+      pt: ssh-keygen -t ed25519, e depois ssh-copy-id <servidor>.
+  - term:
+      en: Server
+      pt: Servidor
+    text:
+      en: PasswordAuthentication, PermitRootLogin, AllowUsers, AllowGroups
+      pt: PasswordAuthentication, PermitRootLogin, AllowUsers, AllowGroups
+  - term:
+      en: Client
+      pt: Cliente
+    text:
+      en: Host, HostName, User, Port, IdentityFile
+      pt: Host, HostName, User, Port, IdentityFile
+  - term:
+      en: Tunnel
+      pt: Túnel
+    text:
+      en: ssh -L 8080:localhost:80 <server>
+      pt: ssh -L 8080:localhost:80 <servidor>
+exam:
+  - en: The first value wins, and sshd_config.d comes first.
+    pt: Ganha o primeiro valor, e sshd_config.d vem primeiro.
+  - en: sshd -t, and then systemctl reload ssh.
+    pt: sshd -t, e depois systemctl reload ssh.

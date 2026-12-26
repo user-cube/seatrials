@@ -1,0 +1,42 @@
+sources:
+  - - services(5)
+    - https://manpages.ubuntu.com/manpages/noble/man5/services.5.html
+  - - nfs(5)
+    - https://manpages.ubuntu.com/manpages/noble/man5/nfs.5.html
+  - - vgcreate(8)
+    - https://manpages.ubuntu.com/manpages/noble/man8/vgcreate.8.html
+  - - chmod(1)
+    - https://manpages.ubuntu.com/manpages/noble/man1/chmod.1.html
+items:
+  - value: "22"
+    text:
+      en: SSH
+      pt: SSH
+  - value: "53"
+    text:
+      en: DNS
+      pt: DNS
+  - value: "123"
+    text:
+      en: NTP, over UDP
+      pt: NTP, sobre UDP
+  - value: 389 / 636
+    text:
+      en: LDAP / LDAP over TLS
+      pt: LDAP / LDAP sobre TLS
+  - value: "2049"
+    text:
+      en: NFS
+      pt: NFS
+  - value: "600"
+    text:
+      en: "only the owner reads and writes: keys, swap files, sssd.conf"
+      pt: "só o dono lê e escreve: chaves, ficheiros de swap, sssd.conf"
+  - value: "2775"
+    text:
+      en: "a folder for a group: the new files get the group"
+      pt: "uma pasta para um grupo: os ficheiros novos ficam com o grupo"
+  - value: 4 MiB
+    text:
+      en: an extent of LVM, by default
+      pt: um extent do LVM, por omissão

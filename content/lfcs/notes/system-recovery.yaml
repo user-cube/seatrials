@@ -1,0 +1,33 @@
+summary:
+  en: Start with less, repair, and start again.
+  pt: Arranca com menos, repara, e arranca de novo.
+concepts:
+  - term:
+      en: Boot menu
+      pt: Menu de arranque
+    text:
+      en: Press e, and add systemd.unit=rescue.target to the line linux.
+      pt: Carrega em e, e junta systemd.unit=rescue.target à linha linux.
+  - term:
+      en: Filesystem
+      pt: Sistema de ficheiros
+    text:
+      en: e2fsck for ext4, xfs_repair for XFS. Never while it is mounted.
+      pt: e2fsck para ext4, xfs_repair para XFS. Nunca enquanto está montado.
+  - term:
+      en: Lost superblock
+      pt: Superblock perdido
+    text:
+      en: e2fsck -b 32768 uses a copy.
+      pt: e2fsck -b 32768 usa uma cópia.
+  - term:
+      en: Other root
+      pt: Outra raiz
+    text:
+      en: Mount the disk, and enter with chroot.
+      pt: Monta o disco, e entra com chroot.
+exam:
+  - en: "In the emergency mode, first: mount -o remount,rw /"
+    pt: "No modo de emergência, primeiro: mount -o remount,rw /"
+  - en: A wrong line in /etc/fstab stops the start. nofail avoids it.
+    pt: Uma linha errada em /etc/fstab trava o arranque. nofail evita-o.

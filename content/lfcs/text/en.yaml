@@ -1,0 +1,110 @@
+intro: Hands-on tasks on real Linux machines, and notes on each topic of the curriculum. Study first, then solve the tasks against the clock.
+mockp: The LFCS has no multiple-choice questions.
+topicp: The LFCS has no multiple-choice questions.
+checked: Checked against the official pages on 25 December 2026. Rules and prices change, so confirm them there before your exam.
+courses:
+  - - Ubuntu Server documentation
+    - https://ubuntu.com/server/docs/
+    - Short guides for almost everything in the curriculum.
+  - - Introduction to Linux (LFS101)
+    - https://training.linuxfoundation.org/training/introduction-to-linux/
+    - Free course by the Linux Foundation, for the base.
+mocks: {}
+conf:
+  - - enable / start
+    - With the machine / now.
+  - - reload / restart
+    - Reads the files again / stops and starts.
+  - - After / Requires
+    - The order / brings the other one.
+  - - sysctl -w / sysctl.d
+    - Until the next start / always.
+  - - ip / netplan
+    - Until the next start / always.
+  - - dnat / masquerade
+    - Changes where it goes / changes who it is from.
+  - - drop / reject
+    - No answer / says no.
+  - - bond / bridge
+    - Two cards as one / a switch.
+  - - lvextend / lvextend -r
+    - Only the volume / the filesystem too.
+  - - df / du
+    - Asks the filesystem / adds the files.
+  - - free / available
+    - Memory with no use / memory that you can still get.
+  - - usermod -G / -aG
+    - Replaces the groups / adds one.
+  - - soft / hard
+    - The limit now / the maximum of the person.
+  - - chcon / semanage fcontext
+    - Until restorecon / always.
+  - - git reset / git revert
+    - Takes the commit out / makes the opposite one.
+facts:
+  - - 2 h
+    - to solve the tasks
+  - - 17-20
+    - tasks on the command line
+  - - 67%
+    - to pass
+  - - $445
+    - exam only, two attempts included
+  - - "2"
+    - exam simulator sessions, of 36 hours each
+  - - 2 years
+    - of validity
+links:
+  - - LFCS exam page
+    - https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/
+  - - Curriculum (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Candidate handbook
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - "Important instructions: LFCS"
+    - https://docs.linuxfoundation.org/tc-docs/certification/instructions-lfcs-and-lfce
+  - - Resources allowed during the exam
+    - https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed
+  - - Frequently asked questions
+    - https://training.linuxfoundation.org/about/faqs/certification-faq/
+  - - PSI system check
+    - https://syscheck.bridge.psiexams.com/
+rules:
+  - - Before you book
+    - - No other certification is required.
+      - The tasks do not depend on one distribution. Practice also with dnf and SELinux.
+  - - Identification
+    - - Original, physical and unexpired document issued by a government, such as a passport, national ID card or driver's license.
+      - It must show your name, photo and signature.
+      - Photocopies, digital versions and temporary documents are not accepted.
+      - First and last name must match your Linux Foundation account exactly.
+  - - Computer
+    - - Use a personal computer. Virtual machines are not allowed.
+      - One active monitor only, 15 inches or more is recommended, with a microphone and a webcam you can move.
+      - Run the PSI system check some days before. Use a computer where you can install applications.
+      - Close everything else, and plug in the laptop.
+  - - Room and desk
+    - - A quiet, private and well-lit room, with nobody else in it.
+      - Nothing on or under the desk, and no papers on the walls.
+  - - The environment
+    - - A remote Linux desktop, with a terminal. Copy with Ctrl+Shift+C and paste with Ctrl+Shift+V in the terminal.
+      - Each task says on which host to work. Enter it with ssh, and use sudo -i for root. Exit before you go to another one.
+      - git, vim, nano and emacs are ready on each host.
+      - Do not reboot the base host, and do not block the ports 8080, 4505 and 4506.
+  - - Afterwards
+    - - The result arrives by email within 24 hours.
+      - Never share exam tasks, not even from memory. You can lose your certifications.
+      - To renew, pass the exam again before it expires.
+labs:
+  - Turn a script into a service, and read its log. Use a test machine for all of this.
+  - Give it limits, kill it, and see it come back.
+  - Two files work as disks. Make a volume, and grow it while it is mounted.
+  - A second machine inside the first. It answers you, and then a rule stops it.
+  - First Eva can not read the note, and then she can.
+  - Clean up, or delete the test machine.
+refhint: lvextend, ss, chage…
+noteshint: LVM, ACL, systemd…
+handsp: Tasks on real Linux machines, in virtual machines on your computer. The seatrials tool prepares each problem and checks your result.
+labh: Half an hour on Linux
+labp: Use a virtual machine with Ubuntu, that you can delete. Never a production one.
+refp: The short version, to look something up while you practice. In the exam you have only the manual pages and the documents in /usr/share.

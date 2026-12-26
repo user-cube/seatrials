@@ -1,0 +1,33 @@
+summary:
+  en: useradd creates, usermod changes, chage controls the dates.
+  pt: useradd cria, usermod muda, chage controla as datas.
+concepts:
+  - term:
+      en: Create
+      pt: Criar
+    text:
+      en: useradd -m -s /bin/bash -G <group> <user>
+      pt: useradd -m -s /bin/bash -G <grupo> <utilizador>
+  - term:
+      en: Add to a group
+      pt: Juntar a um grupo
+    text:
+      en: usermod -aG <group> <user>
+      pt: usermod -aG <grupo> <utilizador>
+  - term:
+      en: Close
+      pt: Fechar
+    text:
+      en: usermod -L -e 1 <user>
+      pt: usermod -L -e 1 <utilizador>
+  - term:
+      en: sudo
+      pt: sudo
+    text:
+      en: "A file in /etc/sudoers.d: %web ALL=(root) NOPASSWD: <command>"
+      pt: "Um ficheiro em /etc/sudoers.d: %web ALL=(root) NOPASSWD: <comando>"
+exam:
+  - en: -G without -a takes the user out of the other groups.
+    pt: -G sem -a tira o utilizador dos outros grupos.
+  - en: visudo -c looks for mistakes.
+    pt: visudo -c procura erros.

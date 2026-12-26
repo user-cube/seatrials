@@ -34,6 +34,8 @@ export interface ExamText {
   labs: string[];
   /** Examples in the search boxes, when the ones of the site do not suit the exam. */
   refhint?: string; noteshint?: string;
+  /** For an exam without Kubernetes: the text of the tasks, and the exercises of the reference. */
+  handsp?: string; refp?: string; labh?: string; labp?: string;
 }
 export type Text = InterfaceText & ExamText;
 
@@ -45,6 +47,8 @@ export interface Exam {
   study: Record<string, [title: string, url: string][]>;
   /** Hands-on exams only: the sites that the browser of the real exam can open. */
   docs?: [name: string, url: string][];
+  /** The exam has no browser, only the manual pages and the documents of the machine. */
+  offline?: boolean;
   /** Hands-on exams only: the tasks, from lab.json, and the ones that practice each topic. */
   tasks?: Task[]; practice?: Record<string, string[]>;
   text: { en: ExamText } & Record<string, ExamText>;

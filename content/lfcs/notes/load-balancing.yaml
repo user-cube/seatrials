@@ -1,0 +1,33 @@
+summary:
+  en: One address for the clients, and many servers behind it.
+  pt: Um endereço para os clientes, e muitos servidores atrás.
+concepts:
+  - term:
+      en: nginx
+      pt: nginx
+    text:
+      en: upstream has the servers, and proxy_pass uses it.
+      pt: upstream tem os servidores, e proxy_pass usa-o.
+  - term:
+      en: HAProxy
+      pt: HAProxy
+    text:
+      en: frontend receives, backend has the servers.
+      pt: frontend recebe, backend tem os servidores.
+  - term:
+      en: How to choose
+      pt: Como escolher
+    text:
+      en: In turn, least_conn, or ip_hash.
+      pt: À vez, least_conn, ou ip_hash.
+  - term:
+      en: backup
+      pt: backup
+    text:
+      en: Only when the others fail.
+      pt: Só quando os outros falham.
+exam:
+  - en: Test with nginx -t before the reload.
+    pt: Testa com nginx -t antes do reload.
+  - en: "Send the address of the client: X-Real-IP $remote_addr."
+    pt: "Envia o endereço do cliente: X-Real-IP $remote_addr."

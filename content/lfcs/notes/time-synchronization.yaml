@@ -1,0 +1,33 @@
+summary:
+  en: chrony asks a server for the time, and can also be a server.
+  pt: O chrony pergunta as horas a um servidor, e também pode ser um.
+concepts:
+  - term:
+      en: Client
+      pt: Cliente
+    text:
+      en: server <name> iburst
+      pt: server <nome> iburst
+  - term:
+      en: Server
+      pt: Servidor
+    text:
+      en: allow 10.0.0.0/24, and UDP port 123 open.
+      pt: allow 10.0.0.0/24, e a porta UDP 123 aberta.
+  - term:
+      en: Check
+      pt: Confirmar
+    text:
+      en: chronyc sources. The * is the one in use.
+      pt: chronyc sources. O * é o que está em uso.
+  - term:
+      en: Time zone
+      pt: Fuso horário
+    text:
+      en: timedatectl set-timezone Europe/Lisbon
+      pt: timedatectl set-timezone Europe/Lisbon
+exam:
+  - en: timedatectl says if the clock is synchronized.
+    pt: timedatectl diz se o relógio está sincronizado.
+  - en: The service is chrony on Ubuntu, and chronyd on Red Hat.
+    pt: O serviço é chrony no Ubuntu, e chronyd no Red Hat.

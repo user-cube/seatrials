@@ -1,0 +1,33 @@
+summary:
+  en: df says how full it is. du says who uses it.
+  pt: df diz quanto está cheio. du diz quem o usa.
+concepts:
+  - term:
+      en: Big folders
+      pt: Pastas grandes
+    text:
+      en: du -xh / | sort -h | tail
+      pt: du -xh / | sort -h | tail
+  - term:
+      en: Deleted files
+      pt: Ficheiros apagados
+    text:
+      en: lsof +L1. Restart the service that has them.
+      pt: lsof +L1. Reinicia o serviço que os tem.
+  - term:
+      en: Inodes
+      pt: Inodes
+    text:
+      en: "df -i: too many small files."
+      pt: "df -i: demasiados ficheiros pequenos."
+  - term:
+      en: logrotate
+      pt: logrotate
+    text:
+      en: size, rotate, compress, in /etc/logrotate.d
+      pt: size, rotate, compress, em /etc/logrotate.d
+exam:
+  - en: "df is full and du is not: a deleted file, still open."
+    pt: "df está cheio e du não: um ficheiro apagado, ainda aberto."
+  - en: Test with logrotate -d.
+    pt: Testa com logrotate -d.

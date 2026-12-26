@@ -1,0 +1,33 @@
+summary:
+  en: Key, request, certificate. The key never leaves the server.
+  pt: Chave, pedido, certificado. A chave nunca sai do servidor.
+concepts:
+  - term:
+      en: Request
+      pt: Pedido
+    text:
+      en: openssl req -new -newkey rsa:3072 -nodes
+      pt: openssl req -new -newkey rsa:3072 -nodes
+  - term:
+      en: Self-signed
+      pt: Autoassinado
+    text:
+      en: openssl req -x509 -days 365 -addext subjectAltName=DNS:<name>
+      pt: openssl req -x509 -days 365 -addext subjectAltName=DNS:<nome>
+  - term:
+      en: Read
+      pt: Ler
+    text:
+      en: openssl x509 -in <file> -noout -text
+      pt: openssl x509 -in <ficheiro> -noout -text
+  - term:
+      en: From a server
+      pt: De um servidor
+    text:
+      en: openssl s_client -connect <host>:443
+      pt: openssl s_client -connect <host>:443
+exam:
+  - en: The names go in subjectAltName, and not only in CN.
+    pt: Os nomes vão em subjectAltName, e não só no CN.
+  - en: "Trust a CA on Ubuntu: a .crt file in /usr/local/share/ca-certificates, and update-ca-certificates."
+    pt: "Confiar numa CA no Ubuntu: um ficheiro .crt em /usr/local/share/ca-certificates, e update-ca-certificates."

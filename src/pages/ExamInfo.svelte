@@ -8,7 +8,7 @@
 <div id="exam"><Banner title={app.t.examh} text={app.t.examp(app.current.name)} />
   <div class="wrap page">
     <section><div id="facts">{#each app.t.facts as [value, text]}<div><b>{value}</b><span>{text}</span></div>{/each}</div></section>
-    <section id="open"><h2>{app.t.openh}</h2>{#if app.current.docs}<p>{app.t.openp}</p><OpenDocs /><p class="soft">{app.t.opennote}</p>{:else}<p>{app.t.opennone}</p>{/if}</section>
+    <section id="open"><h2>{app.t.openh}</h2>{#if app.current.docs}<p>{app.t.openp}</p><OpenDocs /><p class="soft">{app.t.opennote}</p>{:else}<p>{app.current.offline ? app.t.openman : app.t.opennone}</p>{/if}</section>
     <section><h2>{app.t.domh}</h2><div id="dom">
       {#each app.current.domains as d (d.id)}<div style:--c={app.colourOf(d.id)}><span class="lid">{d.weight}%</span><h3>{d.name}</h3><p>{#each d.topics as topic, i}{#if i}<br>{/if}{topicName(topic)}{/each}</p></div>{/each}
     </div></section>

@@ -1,0 +1,27 @@
+summary:
+  en: Disk that helps the memory. A partition or a file.
+  pt: Disco que ajuda a memória. Uma partição ou um ficheiro.
+concepts:
+  - term:
+      en: Create
+      pt: Criar
+    text:
+      en: mkswap <disk>, and then swapon <disk>.
+      pt: mkswap <disco>, e depois swapon <disco>.
+  - term:
+      en: File
+      pt: Ficheiro
+    text:
+      en: fallocate -l 1G /swapfile, chmod 600, mkswap
+      pt: fallocate -l 1G /swapfile, chmod 600, mkswap
+  - term:
+      en: Always
+      pt: Sempre
+    text:
+      en: /swapfile none swap sw,pri=5 0 0
+      pt: /swapfile none swap sw,pri=5 0 0
+exam:
+  - en: The higher priority goes first.
+    pt: A prioridade mais alta vai primeiro.
+  - en: See it with swapon --show and free -h.
+    pt: Vê com swapon --show e free -h.

@@ -1,0 +1,799 @@
+{
+  "domains": [
+    {
+      "name": "Operations Deployment",
+      "weight": 25
+    },
+    {
+      "name": "Networking",
+      "weight": 25
+    },
+    {
+      "name": "Storage",
+      "weight": 20
+    },
+    {
+      "name": "Essential Commands",
+      "weight": 20
+    },
+    {
+      "name": "Users and Groups",
+      "weight": 10
+    }
+  ],
+  "tasks": [
+    {
+      "id": "container-service",
+      "title": "Run a container as a service",
+      "domain": "Operations Deployment",
+      "topics": [
+        "linux-containers"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The container runs the right image",
+          "points": 4
+        },
+        {
+          "name": "It reads the prices, and has a limit of memory",
+          "points": 3
+        },
+        {
+          "name": "It starts with the machine",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The folder <code>/opt/shop</code> has a <code>Containerfile</code> and a page. Run it on <code>lab-cp</code> with Podman,\nas root, so that the shop is always there. Podman is installed.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The image is <code>localhost/shop:1.0</code>, from the files of <code>/opt/shop</code></li>\n<li>The container <code>shop</code> runs this image. Port 8080 of the machine goes to port 80 of the container</li>\n<li>The container reads the prices from the folder <code>/srv/prices</code> of the machine, at <code>/usr/share/nginx/html/prices</code>, and it can not change them</li>\n<li>It can use up to 128 MiB of memory</li>\n<li>It starts with the machine</li>\n</ul>",
+      "solution": "<p>Podman has no daemon, so nothing starts the containers after a restart of the machine. systemd can do it: a file in <code>/etc/containers/systemd</code> describes the container, and Podman makes the service from it. This is called Quadlet.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Build the image</h3>\n<pre><code class=\"language-bash\">podman build -t localhost/shop:1.0 /opt/shop\n</code></pre>\n<h3>2. Describe the container</h3>\n<pre><code class=\"language-bash\">mkdir -p /etc/containers/systemd\ncat &gt; /etc/containers/systemd/shop.container &lt;&lt;'EOF'\n[Unit]\nDescription=The shop\n\n[Container]\nContainerName=shop\nImage=localhost/shop:1.0\nPublishPort=8080:80\nVolume=/srv/prices:/usr/share/nginx/html/prices:ro\nPodmanArgs=--memory=128m\n\n[Service]\nRestart=always\n\n[Install]\nWantedBy=multi-user.target\nEOF\n</code></pre>\n<p><code>:ro</code> at the end of the volume means that the container can only read it.</p>\n<h3>3. Start it</h3>\n<pre><code class=\"language-bash\">systemctl daemon-reload\nsystemctl start shop\ntimeout 20 bash -c 'until curl -s http://localhost:8080; do sleep 1; done'\n</code></pre>\n<p><code>daemon-reload</code> makes <code>shop.service</code> from the file. Do not enable it: the section <code>[Install]</code> already does this.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">systemctl status shop --no-pager\npodman ps\ncurl http://localhost:8080/prices/today.txt\npodman stats --no-stream shop\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>Another way: <code>podman run -d --restart=always …</code>, and <code>systemctl enable podman-restart</code>, which starts these containers with the machine.</li>\n<li>With Docker, the daemon does it: <code>docker run -d --restart=unless-stopped …</code>.</li>\n<li>When the service does not exist, <code>/usr/lib/systemd/system-generators/podman-system-generator --dryrun</code> shows the mistake in the file.</li>\n<li>On a machine with SELinux, add <code>:Z</code> to the volume, such as <code>:ro,Z</code>. Without it, the container can not read the folder.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man podman-systemd.unit</code>, <code>man podman-run</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/podman-systemd.unit.5.html\" target=\"_blank\" rel=\"noopener\">podman-systemd.unit(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "filesystem-recovery",
+      "title": "Recover a filesystem",
+      "domain": "Operations Deployment",
+      "topics": [
+        "system-recovery"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The files are back",
+          "points": 5
+        },
+        {
+          "name": "It mounts at each start",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>After a power failure, <code>/srv/data</code> is empty. Its filesystem is ext4, on the disk\n<code>/dev/loop20</code>, and <code>mount</code> refuses it. The files of the customers are there.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The files are again in <code>/srv/data</code>, all of them</li>\n<li>The filesystem is the same one. Do not make a new one</li>\n<li><code>/srv/data</code> mounts by itself at each start. If the disk is missing, the machine starts without it</li>\n</ul>",
+      "solution": "<p>ext4 keeps copies of its superblock, the block that describes the filesystem. When the first one is lost, a copy can repair it.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. See the problem</h3>\n<pre><code class=\"language-bash\">mount /dev/loop20 /srv/data\nfile -s /dev/loop20\n</code></pre>\n<p>The disk has no filesystem that <code>mount</code> knows: the first block is all zeros.</p>\n<h3>2. Find the copies</h3>\n<pre><code class=\"language-bash\">mke2fs -n -b 4096 /dev/loop20\n</code></pre>\n<p><strong><code>-n</code> is essential</strong>: it only shows what it would do. The copies are in the blocks 32768, 65536 and others.</p>\n<h3>3. Repair with a copy</h3>\n<pre><code class=\"language-bash\">e2fsck -y -b 32768 -B 4096 /dev/loop20 || [ $? -le 2 ]\n</code></pre>\n<p><code>e2fsck</code> ends with 1 when it corrected something, so this is not an error. It also writes the first superblock again.</p>\n<h3>4. Correct /etc/fstab</h3>\n<pre><code class=\"language-bash\">uuid=$(blkid -s UUID -o value /dev/loop20)\nsed -i '\\#/srv/data#d' /etc/fstab\necho &quot;UUID=$uuid /srv/data ext4 defaults,nofail 0 2&quot; &gt;&gt; /etc/fstab\nsystemctl daemon-reload\nmount /srv/data\n</code></pre>\n<ul>\n<li>The old line had another UUID, so the mount would fail at each start</li>\n<li><code>nofail</code> lets the machine start when the disk is missing. Without it, the start ends in the emergency mode</li>\n</ul>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">findmnt --verify\nls /srv/data/customers | wc -l\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>Check a filesystem only when it is not mounted.</li>\n<li>Copy the disk first when the data is important: <code>dd if=/dev/loop20 of=/other/copy.img</code>.</li>\n<li>XFS has another tool: <code>xfs_repair</code>.</li>\n<li>When a machine stops in the emergency mode, enter with the root password, run <code>mount -o remount,rw /</code>, and correct <code>/etc/fstab</code>. In a container or a VM without a password, start with <code>systemd.unit=rescue.target</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man e2fsck</code>, <code>man mke2fs</code>, <code>man fstab</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man8/e2fsck.8.html\" target=\"_blank\" rel=\"noopener\">e2fsck(8)</a></li>\n</ul>"
+    },
+    {
+      "id": "kernel-parameters",
+      "title": "Change the parameters of the kernel",
+      "domain": "Operations Deployment",
+      "topics": [
+        "kernel-parameters"
+      ],
+      "minutes": 5,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The machine sends traffic between networks",
+          "points": 3
+        },
+        {
+          "name": "It uses less swap",
+          "points": 4
+        },
+        {
+          "name": "The number of watches is only for now",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The machine <code>lab-cp</code> will send traffic between two networks, and it must use less swap.\nSomebody already tried to change the swap, and after each start the old value comes\nback.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>net.ipv4.ip_forward</code> is <code>1</code>, now and after a restart</li>\n<li><code>vm.swappiness</code> is <code>10</code>, now and after a restart</li>\n<li><code>fs.inotify.max_user_watches</code> is <code>300000</code> now, and after a restart it has the value that it had before</li>\n<li>Do not restart the machine</li>\n</ul>",
+      "solution": "<p><code>sysctl -w</code> changes a parameter now. A file in <code>/etc/sysctl.d</code> changes it at each start. The files run in the order of their names, and the last one wins.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Find who sets the old value</h3>\n<pre><code class=\"language-bash\">grep -r swappiness /etc/sysctl.conf /etc/sysctl.d /usr/lib/sysctl.d\n</code></pre>\n<p>Two files set it: <code>60-swap.conf</code> says 10, and <code>99-zz-vendor.conf</code>, which comes later, says 80.</p>\n<h3>2. Write the values that stay</h3>\n<pre><code class=\"language-bash\">sed -i '/vm.swappiness/d' /etc/sysctl.d/99-zz-vendor.conf\necho 'net.ipv4.ip_forward = 1' &gt; /etc/sysctl.d/70-router.conf\nsysctl --system\n</code></pre>\n<ul>\n<li>The first command takes only this line out of the vendor's file, and the other parameters stay</li>\n<li><code>sysctl --system</code> reads all the files again, in the same order as at the start</li>\n</ul>\n<h3>3. Change one value only for now</h3>\n<pre><code class=\"language-bash\">sysctl -w fs.inotify.max_user_watches=300000\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">sysctl net.ipv4.ip_forward vm.swappiness fs.inotify.max_user_watches\nsystemd-analyze cat-config sysctl.d | grep -E 'ip_forward|swappiness'\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>sysctl -a | grep &lt;word&gt;</code> finds the name of a parameter.</li>\n<li>Each parameter is also a file: <code>vm.swappiness</code> is <code>/proc/sys/vm/swappiness</code>.</li>\n<li><code>sysctl -p &lt;file&gt;</code> reads only one file. A later file can still win at the next start.</li>\n<li>The parameters of the boot itself, such as <code>quiet</code>, are in <code>/etc/default/grub</code>. Run <code>update-grub</code> after you change them.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man sysctl.d</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/sysctl.d.5.html\" target=\"_blank\" rel=\"noopener\">sysctl.d(5)</a></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man8/sysctl.8.html\" target=\"_blank\" rel=\"noopener\">sysctl(8)</a></li>\n</ul>"
+    },
+    {
+      "id": "package-repository",
+      "title": "Install software from another repository",
+      "domain": "Operations Deployment",
+      "topics": [
+        "package-management"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The repository is there, with its own key",
+          "points": 3
+        },
+        {
+          "name": "The right version stays installed",
+          "points": 3
+        },
+        {
+          "name": "tree has the files of its package",
+          "points": 2
+        },
+        {
+          "name": "The owner of the file is right",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The team has its own repository of packages at <code>http://lab-w1:8000</code>, in the flat format:\n<code>deb http://lab-w1:8000/ ./</code>. Its public key is at <code>http://lab-w1:8000/shop.asc</code>.</p>\n<p>On <code>lab-cp</code>, somebody also changed a file of the package <code>tree</code>, and the command no longer\nworks.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>lab-cp</code> uses this repository, and trusts its key only for this repository</li>\n<li>The package <code>shop-agent</code> is installed in the version <code>1.1</code>, and an upgrade of the system does not change it</li>\n<li><code>tree</code> works, with the files of its package</li>\n<li>The file <code>/opt/owner.txt</code> has the name of the package that the file <code>/usr/bin/whatis</code> comes from. Follow the links, if there are any</li>\n</ul>",
+      "solution": "<p>apt trusts a repository because of its key. <code>signed-by</code> says which key is for which repository.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Add the repository</h3>\n<pre><code class=\"language-bash\">install -d -m 0755 /etc/apt/keyrings\ncurl -fsS http://lab-w1:8000/shop.asc -o /etc/apt/keyrings/shop.asc\necho 'deb [signed-by=/etc/apt/keyrings/shop.asc] http://lab-w1:8000/ ./' &gt; /etc/apt/sources.list.d/shop.list\napt-get update\n</code></pre>\n<h3>2. Install one version, and keep it</h3>\n<pre><code class=\"language-bash\">apt-cache madison shop-agent\napt-get install -y shop-agent=1.1\napt-mark hold shop-agent\n</code></pre>\n<p><code>apt-cache madison</code> lists the versions. Without <code>=1.1</code>, apt installs 2.0.</p>\n<h3>3. Repair a package</h3>\n<pre><code class=\"language-bash\">dpkg --verify tree\n</code></pre>\n<p>A <code>5</code> in the third column means that the file is not the one of the package. Install the package again:</p>\n<pre><code class=\"language-bash\">apt-get install -y --reinstall tree\n</code></pre>\n<h3>4. Find the package of a file</h3>\n<pre><code class=\"language-bash\">dpkg -S &quot;$(readlink -f /usr/bin/whatis)&quot; | cut -d: -f1 | tee /opt/owner.txt\n</code></pre>\n<p><code>readlink -f</code> follows the links until the real file.</p>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">shop-agent\napt-mark showhold\ntree --version\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>dpkg -L &lt;package&gt;</code> lists the files of a package, and <code>dpkg -S &lt;file&gt;</code> does the opposite.</li>\n<li><code>apt-file search &lt;file&gt;</code> also finds packages that are not installed.</li>\n<li>A key in <code>/etc/apt/trusted.gpg.d</code> is good for every repository. This is why <code>signed-by</code> is better.</li>\n<li>On Fedora and Red Hat: <code>dnf install</code>, <code>dnf versionlock</code>, <code>rpm -qf &lt;file&gt;</code>, <code>rpm -V &lt;package&gt;</code>, and the repositories are in <code>/etc/yum.repos.d</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man sources.list</code>, <code>man apt-mark</code>, <code>man dpkg</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/sources.list.5.html\" target=\"_blank\" rel=\"noopener\">sources.list(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "scheduled-jobs",
+      "title": "Run jobs at the right time",
+      "domain": "Operations Deployment",
+      "topics": [
+        "scheduled-jobs"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The backup runs on the right days",
+          "points": 4
+        },
+        {
+          "name": "The old job is gone",
+          "points": 1
+        },
+        {
+          "name": "The report has a timer",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The scripts <code>/usr/local/bin/backup-shop</code> and <code>/usr/local/bin/report-shop</code> exist on\n<code>lab-cp</code>, and nobody runs them. The user <code>backup</code> also has an old job, which runs every\nminute and fills the log.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>backup-shop</code> runs from the crontab of the user <code>backup</code>, from Monday to Friday at 02:30</li>\n<li>The old job <code>clean-old</code> of this user does not run any more</li>\n<li><code>report-shop</code> runs at the minutes 0, 15, 30 and 45 of every hour, with a systemd timer called <code>report.timer</code>, as root</li>\n<li>The timer works now and after a restart. When the machine was off at the time of a report, it runs at the next start</li>\n</ul>",
+      "solution": "<p>cron is one line for each job. A systemd timer needs two files, but it has a log, a state, and it can run a job that it missed.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Change the crontab of the user</h3>\n<p><code>crontab -e -u backup</code> opens it in an editor. Remove the line of <code>clean-old</code>, and add the last one:</p>\n<pre><code class=\"language-text\">MAILTO=&quot;&quot;\n0 6 1 * * /usr/bin/true monthly\n30 2 * * 1-5 /usr/local/bin/backup-shop\n</code></pre>\n<p>Or do the same without an editor:</p>\n<pre><code class=\"language-bash\">(crontab -l -u backup | grep -v clean-old; echo '30 2 * * 1-5 /usr/local/bin/backup-shop') | crontab -u backup -\n</code></pre>\n<p>The five fields are minute, hour, day of the month, month and day of the week.</p>\n<h3>2. Create the service and the timer</h3>\n<pre><code class=\"language-bash\">cat &gt; /etc/systemd/system/report.service &lt;&lt;'EOF'\n[Unit]\nDescription=Report of the shop\n\n[Service]\nType=oneshot\nExecStart=/usr/local/bin/report-shop\nEOF\ncat &gt; /etc/systemd/system/report.timer &lt;&lt;'EOF'\n[Unit]\nDescription=Report of the shop, every 15 minutes\n\n[Timer]\nOnCalendar=*:00/15\nPersistent=true\n\n[Install]\nWantedBy=timers.target\nEOF\nsystemctl daemon-reload\nsystemctl enable --now report.timer\n</code></pre>\n<ul>\n<li>A timer starts the service with the same name</li>\n<li><code>Persistent=true</code> runs the job at the start, when the machine was off at its time</li>\n<li>Enable the timer, and not the service</li>\n</ul>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">crontab -l -u backup\nsystemd-analyze calendar --iterations=4 '*:00/15'\nsystemctl list-timers report.timer\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>journalctl -u cron</code> shows the jobs that cron started.</li>\n<li>cron has a short <code>PATH</code>. Write the whole path of each program.</li>\n<li>The files in <code>/etc/cron.d</code> have one more field, the user, before the command.</li>\n<li>For one time only, use <code>at 22:00</code> or <code>systemd-run --on-active=2h &lt;command&gt;</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man 5 crontab</code>, <code>man systemd.timer</code>, <code>man systemd.time</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/systemd.timer.5.html\" target=\"_blank\" rel=\"noopener\">systemd.timer(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "selinux-web-server",
+      "title": "Let a web server work with SELinux",
+      "domain": "Operations Deployment",
+      "topics": [
+        "selinux"
+      ],
+      "minutes": 10,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The website works",
+          "points": 4
+        },
+        {
+          "name": "SELinux still controls nginx",
+          "points": 3
+        },
+        {
+          "name": "The repair stays",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p><code>lab-cp</code> has SELinux, in the mode <code>enforcing</code>. The website of the shop moved to the folder\n<code>/srv/shop</code> and to port 8099, and now nginx does not start. Its configuration has no\nmistakes: SELinux refuses what it asks for.</p>\n<p>The page <code>/stock/</code> of the website comes from another service, on port 9000 of the same machine.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>http://localhost:8099/</code> shows the page of the shop, and <code>http://localhost:8099/stock/</code> shows the stock</li>\n<li>SELinux stays in the mode <code>enforcing</code>, also for nginx, now and after a restart</li>\n<li>nginx can only read the files of <code>/srv/shop</code>, and not write in them</li>\n<li>The repair stays after a restart, and after somebody restores the labels of the disk</li>\n<li>Do not change the configuration of nginx, and do not move the files</li>\n</ul>",
+      "solution": "<p>SELinux gives a type to each process, file and port. nginx runs with the type <code>httpd_t</code>, and the policy says which files, ports and connections this type can use. The new folder, the new port and the connection to the other service are not on its list.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. See what it refuses</h3>\n<pre><code class=\"language-bash\">getenforce\nnginx -t\nsystemctl status nginx --no-pager\nausearch -m avc -ts boot -c nginx -i\n</code></pre>\n<p><code>nginx -t</code> finds no mistake, because you run it as root without limits. The service has the limits. The last command shows the refusal: <code>denied { name_bind }</code>, for the port 8099. Without <code>-c nginx</code>, it also shows what the policy only logs for other programs.</p>\n<h3>2. Allow the port</h3>\n<pre><code class=\"language-bash\">semanage port -l | grep ^http_port_t\nsemanage port -a -t http_port_t -p tcp 8099\nsystemctl restart nginx\ncurl -i http://localhost:8099/\n</code></pre>\n<p>nginx starts, and answers <code>403 Forbidden</code>.</p>\n<p><code>semanage</code> can write a line about a user <code>sddm</code> that does not exist. It is only a warning.</p>\n<h3>3. Give the folder its type</h3>\n<p>Compare it with the default folder of a web server:</p>\n<pre><code class=\"language-bash\">ls -Zd /srv/shop /var/www/html\n</code></pre>\n<p><code>/srv/shop</code> is <code>var_t</code>, and the other one is <code>httpd_sys_content_t</code>, which nginx can only read. Write the rule, and then use it:</p>\n<pre><code class=\"language-bash\">semanage fcontext -a -t httpd_sys_content_t '/srv/shop(/.*)?'\nrestorecon -Rv /srv/shop\ncurl http://localhost:8099/\n</code></pre>\n<p><code>chcon</code> changes the type too, but the next <code>restorecon</code> takes it back.</p>\n<h3>4. Allow the connection to the other service</h3>\n<pre><code class=\"language-bash\">curl -i http://localhost:8099/stock/\ntail -1 /var/log/nginx/error.log\n</code></pre>\n<p>It answers <code>502 Bad Gateway</code>: nginx can not open a connection to port 9000. The policy has a switch for this, a boolean:</p>\n<pre><code class=\"language-bash\">semanage boolean -l | grep httpd_can_network\nsetsebool -P httpd_can_network_connect on\n</code></pre>\n<p>Without <code>-P</code>, it lasts only until the restart.</p>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">curl http://localhost:8099/ http://localhost:8099/stock/\nps -eZ | grep nginx\ngetenforce\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>setenforce 0</code> is a test, and not a repair: when the problem goes away, SELinux was the cause. Go back with <code>setenforce 1</code>.</li>\n<li><code>ausearch -m avc -ts recent | audit2why</code> explains a refusal, and often names the boolean.</li>\n<li><code>audit2allow</code> writes a rule of your own. Use it only when no type and no boolean fits.</li>\n<li>Ubuntu uses AppArmor. This machine has SELinux only for the task, and it blocks only the web server. On Fedora and Red Hat it comes with the system, for every service.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man semanage-port</code>, <code>man semanage-fcontext</code>, <code>man setsebool</code>, <code>man restorecon</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man8/semanage-fcontext.8.html\" target=\"_blank\" rel=\"noopener\">semanage-fcontext(8)</a></li>\n</ul>"
+    },
+    {
+      "id": "service-repair",
+      "title": "Repair a service that does not start",
+      "domain": "Operations Deployment",
+      "topics": [
+        "processes-and-services"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The service answers, with its own user",
+          "points": 5
+        },
+        {
+          "name": "It starts with the machine, and the port is free for it",
+          "points": 5
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The service <code>orders</code> stopped after somebody moved it to <code>lab-cp</code>. It should answer\n<code>orders ok</code> at <code>http://localhost:8080</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>orders</code> answers at <code>http://localhost:8080</code>, and it runs as the user <code>orders</code></li>\n<li>It starts with the machine, and nothing else takes its port</li>\n<li>Do not change <code>/opt/orders/server.py</code></li>\n</ul>",
+      "solution": "<p>Read the reason, correct it, and start again. Here there are three problems, one behind the other.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Read the first error</h3>\n<pre><code class=\"language-bash\">systemctl status orders --no-pager\njournalctl -u orders -n 20 --no-pager\n</code></pre>\n<p><code>status=203/EXEC</code> means that systemd can not run the program. The unit wants <code>/usr/bin/python3.9</code>, and this machine has another version.</p>\n<pre><code class=\"language-bash\">sed -i 's#/usr/bin/python3.9#/usr/bin/python3#' /etc/systemd/system/orders.service\nsystemctl daemon-reload\n</code></pre>\n<p><code>daemon-reload</code> is necessary after each change in a unit file.</p>\n<h3>2. Read the second error</h3>\n<pre><code class=\"language-bash\">systemctl restart orders; sleep 1\njournalctl -u orders -n 20 --no-pager\n</code></pre>\n<p><code>No such file or directory: '/var/lib/orders/started'</code>: the folder of the user does not exist. Create it, with the right owner:</p>\n<pre><code class=\"language-bash\">install -d -o orders -g orders /var/lib/orders\n</code></pre>\n<h3>3. Free the port</h3>\n<pre><code class=\"language-bash\">systemctl restart orders; sleep 1\njournalctl -u orders -n 5 --no-pager\nss -ltnp 'sport = :8080'\n</code></pre>\n<p><code>Address already in use</code>. <code>ss</code> shows the process with the port, and <code>systemctl status &lt;pid&gt;</code> says which service it is from: <code>legacy-web</code>.</p>\n<pre><code class=\"language-bash\">systemctl disable --now legacy-web\nsystemctl enable orders\nsystemctl restart orders\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">systemctl is-enabled orders\ncurl http://localhost:8080\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>status=217/USER</code>: the user of the unit does not exist. <code>status=200/CHDIR</code>: its folder does not exist.</li>\n<li><code>StateDirectory=orders</code> in the unit makes <code>/var/lib/orders</code> with the right owner at each start.</li>\n<li><code>disable</code> does not stop a service, and <code>stop</code> does not disable it. <code>--now</code> does both.</li>\n<li>After many failures in a short time, systemd stops trying. <code>systemctl reset-failed orders</code> clears the counter.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man systemctl</code>, <code>man journalctl</code>, <code>man ss</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/systemd.exec.5.html\" target=\"_blank\" rel=\"noopener\">systemd.exec(5): Process Exit Codes</a></li>\n</ul>"
+    },
+    {
+      "id": "virtual-machine",
+      "title": "Change a virtual machine",
+      "domain": "Operations Deployment",
+      "topics": [
+        "virtual-machines"
+      ],
+      "minutes": 9,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The machine is bigger",
+          "points": 4
+        },
+        {
+          "name": "It has the second disk",
+          "points": 3
+        },
+        {
+          "name": "It starts with the host",
+          "points": 1
+        },
+        {
+          "name": "The old machine is gone",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p><code>lab-cp</code> runs virtual machines with libvirt. The machine <code>billing</code> is too small, and it\ndoes not come back when the host restarts. Nobody uses the machine <code>old-billing</code> any more.</p>\n<p>They have no operating system, so there is nothing to see inside them. Use <code>virsh</code> as root.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>billing</code> has 2 CPUs and 256 MiB of memory, and it runs</li>\n<li>It has a second disk, <code>vdb</code>: a new volume <code>billing-data</code> of 1 GiB in the pool <code>default</code>, also after a restart of the machine</li>\n<li>It starts with the host</li>\n<li><code>old-billing</code> and its disk no longer exist</li>\n</ul>",
+      "solution": "<p>libvirt keeps two descriptions of a machine: the one that runs now, and the one for the next start. <code>--config</code> changes the second.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Change the size</h3>\n<pre><code class=\"language-bash\">virsh destroy billing\nvirsh setvcpus billing 2 --maximum --config\nvirsh setvcpus billing 2 --config\nvirsh setmaxmem billing 256M --config\nvirsh setmem billing 256M --config\n</code></pre>\n<ul>\n<li><code>virsh destroy</code> only turns the machine off, as if you pull the cable. The machine and its disk stay. With an operating system inside, use <code>virsh shutdown</code></li>\n<li>The maximum can not change while the machine runs, and the values can not be over the maximum</li>\n</ul>\n<h3>2. Add the disk</h3>\n<pre><code class=\"language-bash\">virsh vol-create-as default billing-data 1G --format qcow2\nvirsh attach-disk billing &quot;$(virsh vol-path billing-data --pool default)&quot; vdb --subdriver qcow2 --config\n</code></pre>\n<h3>3. Start it, now and with the host</h3>\n<pre><code class=\"language-bash\">virsh autostart billing\nvirsh start billing\n</code></pre>\n<h3>4. Remove the old machine</h3>\n<pre><code class=\"language-bash\">virsh domblklist old-billing\n</code></pre>\n<pre><code class=\"language-bash\">virsh undefine old-billing --remove-all-storage --nvram 2&gt;/dev/null || virsh undefine old-billing --remove-all-storage\n</code></pre>\n<p>It is already off. <code>--nvram</code> is only for the machines that start with UEFI.</p>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">virsh list --all --autostart\nvirsh dominfo billing\nvirsh domblklist billing\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>virsh edit &lt;name&gt;</code> opens the whole description in an editor. <code>virsh dumpxml &lt;name&gt;</code> shows it.</li>\n<li>For a disk now and later, in a machine that runs, use <code>--live --config</code> together.</li>\n<li><code>virsh console &lt;name&gt;</code> opens the console, and Ctrl+] leaves it.</li>\n<li><code>virsh snapshot-create-as &lt;name&gt; before-update</code> keeps the state of a machine before a change.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man virsh</code>, <code>man virt-install</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man1/virsh.1.html\" target=\"_blank\" rel=\"noopener\">virsh(1)</a></li>\n</ul>"
+    },
+    {
+      "id": "bond-and-bridge",
+      "title": "Join network cards",
+      "domain": "Networking",
+      "topics": [
+        "bridges-and-bonds"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The bond joins the two cards",
+          "points": 4
+        },
+        {
+          "name": "It has its address, and it works",
+          "points": 2
+        },
+        {
+          "name": "The bridge has its card and its address",
+          "points": 2
+        },
+        {
+          "name": "They stay after a restart",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p><code>lab-cp</code> has three free network cards: <code>port1</code>, <code>port2</code> and <code>port3</code>. The cables of\n<code>port1</code> and <code>port2</code> go to the same switch, where the address <code>10.40.0.1</code> answers.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>bond0</code> joins <code>port1</code> and <code>port2</code>. One works, and the other takes its place when it fails: the mode is <code>active-backup</code>, and it looks at the cable every 100 ms</li>\n<li><code>bond0</code> has the address <code>10.40.0.10/24</code></li>\n<li><code>br0</code> is a bridge with <code>port3</code>, and it has the address <code>10.50.0.1/24</code></li>\n<li>Both are there after a restart, and the other network cards stay as they are</li>\n</ul>",
+      "solution": "<p>A bond is one card made of two, for the day when a cable fails. A bridge is a switch inside the machine, and the virtual machines use it.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Write the file</h3>\n<pre><code class=\"language-bash\">cat &gt; /etc/netplan/95-ports.yaml &lt;&lt;'EOF'\nnetwork:\n  version: 2\n  ethernets:\n    port1: {}\n    port2: {}\n    port3: {}\n  bonds:\n    bond0:\n      interfaces: [port1, port2]\n      addresses: [10.40.0.10/24]\n      parameters:\n        mode: active-backup\n        mii-monitor-interval: 100\n  bridges:\n    br0:\n      interfaces: [port3]\n      addresses: [10.50.0.1/24]\nEOF\nchmod 600 /etc/netplan/95-ports.yaml\nnetplan apply\n</code></pre>\n<ul>\n<li>The addresses go in the bond and in the bridge, and never in their cards</li>\n<li>Without <code>mii-monitor-interval</code>, the bond does not see that a cable failed</li>\n</ul>\n<h3>2. Confirm</h3>\n<pre><code class=\"language-bash\">timeout 30 bash -c 'until ping -c 1 -W 1 10.40.0.1; do sleep 1; done'\ncat /proc/net/bonding/bond0\nip -brief link show master br0\n</code></pre>\n<h3>3. Try a failure</h3>\n<pre><code class=\"language-bash\">ip link set port1 down\ngrep 'Currently Active' /proc/net/bonding/bond0\nping -c 2 10.40.0.1\nip link set port1 up\n</code></pre>\n<p>The other card takes its place, and the address stays.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>active-backup</code> works with any switch. <code>802.3ad</code> (LACP) uses the two cards together, but the switch must know it.</li>\n<li><code>bridge link</code> shows the cards of each bridge, and <code>bridge fdb show</code> the MAC addresses that it knows.</li>\n<li>To do it only until the next start: <code>ip link add br0 type bridge</code>, and <code>ip link set port3 master br0</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man netplan</code>, <code>man ip-link</code>, <code>man bridge</code></li>\n<li><a href=\"https://netplan.readthedocs.io/en/stable/netplan-yaml/\" target=\"_blank\" rel=\"noopener\">Netplan: YAML configuration</a></li>\n</ul>"
+    },
+    {
+      "id": "load-balancer",
+      "title": "Divide the requests between servers",
+      "domain": "Networking",
+      "topics": [
+        "load-balancing"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The two servers share the requests",
+          "points": 4
+        },
+        {
+          "name": "The third one is only for emergencies",
+          "points": 2
+        },
+        {
+          "name": "The servers know the client",
+          "points": 2
+        },
+        {
+          "name": "lab-cp answers the status",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The shop runs on <code>lab-w1</code>, in three ports: 8081, 8082 and 8083. Each answer has the\nnumber of its server and the address of the client. nginx is installed on <code>lab-cp</code>, and shows its own page.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The port 80 of <code>lab-cp</code> divides the requests between 8081 and 8082 of <code>lab-w1</code></li>\n<li>8083 gets requests only when the other two do not work</li>\n<li>The servers get the real address of the client in the header <code>X-Real-IP</code></li>\n<li>A request to <code>/status</code> answers <code>ok</code> from <code>lab-cp</code>, without the servers</li>\n<li>It works after a restart</li>\n</ul>",
+      "solution": "<p>nginx is a reverse proxy: it receives the request, and asks another server. <code>upstream</code> is the list of these servers.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Write the site</h3>\n<pre><code class=\"language-bash\">cat &gt; /etc/nginx/sites-available/shop &lt;&lt;'EOF'\nupstream shop {\n    server lab-w1:8081;\n    server lab-w1:8082;\n    server lab-w1:8083 backup;\n}\n\nserver {\n    listen 80 default_server;\n\n    location / {\n        proxy_pass http://shop;\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n    }\n\n    location = /status {\n        return 200 &quot;ok\\n&quot;;\n    }\n}\nEOF\nln -s /etc/nginx/sites-available/shop /etc/nginx/sites-enabled/shop\nrm /etc/nginx/sites-enabled/default\n</code></pre>\n<ul>\n<li>Without another word, nginx gives one request to each server, in turn</li>\n<li><code>backup</code> is for the server that waits until the others fail</li>\n<li>The default site also has <code>default_server</code> for the port 80, and only one can have it</li>\n</ul>\n<h3>2. Check and load</h3>\n<pre><code class=\"language-bash\">nginx -t\nsystemctl reload nginx\nsystemctl enable nginx\n</code></pre>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">sleep 2\nfor _ in $(seq 6); do curl -s http://localhost/; done\ncurl http://localhost/status\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>weight=3</code> after a server gives it three times more requests. <code>least_conn;</code> in the upstream chooses the server with fewer connections, and <code>ip_hash;</code> keeps each client in the same one.</li>\n<li><code>502 Bad Gateway</code>: no server answered. The reason is in <code>/var/log/nginx/error.log</code>.</li>\n<li><code>proxy_pass http://shop/;</code>, with the last <code>/</code>, takes the path of the <code>location</code> out of the request.</li>\n<li>HAProxy does the same with <code>frontend</code>, <code>backend</code>, and <code>balance roundrobin</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man nginx</code>, and the examples in <code>/usr/share/doc/nginx</code></li>\n<li><a href=\"https://nginx.org/en/docs/http/load_balancing.html\" target=\"_blank\" rel=\"noopener\">nginx: HTTP Load Balancing</a></li>\n</ul>"
+    },
+    {
+      "id": "network-path",
+      "title": "Find why a server does not answer",
+      "domain": "Networking",
+      "topics": [
+        "network-troubleshooting",
+        "firewall-and-nat"
+      ],
+      "minutes": 10,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The client gets the page",
+          "points": 4
+        },
+        {
+          "name": "The firewall opens only this port",
+          "points": 2
+        },
+        {
+          "name": "The server keeps the repair after a restart",
+          "points": 2
+        },
+        {
+          "name": "The port of the packets is right",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Nodes</h3>\n<p>Work on both nodes. You can use <code>sudo</code> without a password.</p>\n<table>\n<thead>\n<tr>\n<th>Node</th>\n<th>Address</th>\n<th>What it is</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>lab-cp</code></td>\n<td>10.110.0.11</td>\n<td>the client</td>\n</tr>\n<tr>\n<td><code>lab-w1</code></td>\n<td>10.110.0.12</td>\n<td>the server of the shop</td>\n</tr>\n</tbody>\n</table>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\n</code></pre>\n<h3>Task</h3>\n<p>The shop runs with nginx on <code>lab-w1</code>, on port 8088. On <code>lab-w1</code>, <code>curl http://localhost:8088</code>\nworks. On <code>lab-cp</code>, <code>curl http://shop.lab:8088</code> does not. There can be more than one cause.</p>\n<p>Somebody also says that a program on <code>lab-cp</code> sends a UDP packet to <code>lab-w1</code> every 2 seconds,\nand nobody knows to which port.</p>\n<h3>Requirements</h3>\n<ul>\n<li>On <code>lab-cp</code>, <code>curl http://shop.lab:8088</code> shows the page of the shop</li>\n<li>The firewall of <code>lab-w1</code> stays on, and still blocks its other ports, such as 9100</li>\n<li>The repair stays after a restart of both machines</li>\n<li>On <code>lab-cp</code>, the file <code>/opt/port.txt</code> has only the number of the port that gets the UDP packets</li>\n</ul>",
+      "solution": "<p>There are three causes, one behind the other: the name, the firewall and the address where nginx listens. Each repair changes the error, so read it again after each step.</p>\n<p>Run every command as root: <code>sudo -i</code>.</p>\n<h3>1. The name</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">curl -m 5 http://shop.lab:8088\ngetent hosts shop.lab\nip route get 10.110.0.12\nping -c 2 10.110.0.12\n</code></pre>\n<p><code>shop.lab</code> is <code>10.110.0.21</code>, and the server is <code>10.110.0.12</code>. The way to the server works. Find the old address, and correct it:</p>\n<pre><code class=\"language-bash\">grep -n shop.lab /etc/hosts\nsed -i 's/^10.110.0.21 shop.lab$/10.110.0.12 shop.lab/' /etc/hosts\n</code></pre>\n<h3>2. The firewall</h3>\n<p>On <code>lab-cp</code>, the error is now a timeout:</p>\n<pre><code class=\"language-bash\">nc -zv -w 3 shop.lab 8088\n</code></pre>\n<p>A timeout with a <code>ping</code> that works means that something drops the packets. On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">nft list ruleset\n</code></pre>\n<p>The policy is <code>drop</code>, and only port 22 is open. Open the port in the file, and load it again:</p>\n<pre><code class=\"language-bash\">sed -i 's/^\\( *\\)tcp dport 22 accept$/\\1tcp dport { 22, 8088 } accept/' /etc/nftables.conf\nnft -c -f /etc/nftables.conf\nsystemctl restart nftables\n</code></pre>\n<p><code>nft add rule</code> alone would work only until the restart. <code>nft -c</code> looks for mistakes in the file, and changes nothing.</p>\n<h3>3. The address of the service</h3>\n<p>On <code>lab-cp</code>, <code>nc</code> now says <code>Connection refused</code>: the packet arrives, and nobody listens. On <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">ss -ltnp\n</code></pre>\n<p>nginx listens on <code>127.0.0.1:8088</code>, so only <code>lab-w1</code> can connect. Change it to every address:</p>\n<pre><code class=\"language-bash\">grep -rn listen /etc/nginx/sites-enabled\nsed -i 's/listen 127.0.0.1:8088;/listen 8088;/' /etc/nginx/sites-enabled/default\nnginx -t\nsystemctl restart nginx\n</code></pre>\n<h3>4. The port of the packets</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">timeout 10 tcpdump -ni any -c 1 'udp and dst host 10.110.0.12'\n</code></pre>\n<p>The number after <code>10.110.0.12.</code> is the port. Write it in the file:</p>\n<pre><code class=\"language-bash\">echo 7341 &gt; /opt/port.txt\n</code></pre>\n<p><code>ss -unp</code> almost never shows this program, because each socket lives for only a moment.</p>\n<h3>5. Confirm</h3>\n<p>On <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">curl http://shop.lab:8088\nnc -zv -w 3 shop.lab 9100\ncat /opt/port.txt\n</code></pre>\n<p>The second command must still end with a timeout.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>No route to host</code> is about the way, or a machine that is not there. <code>Connection refused</code> is about the service. A timeout is about a firewall.</li>\n<li>When you do not know which side has the problem, run <code>tcpdump -ni any port 8088</code> on both. The packet that arrives and gets no answer shows it.</li>\n<li><code>iftop</code> shows who uses the network, and <code>ip -s link</code> shows the errors of the card.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man tcpdump</code>, <code>man pcap-filter</code>, <code>man ss</code>, <code>man nft</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man8/ss.8.html\" target=\"_blank\" rel=\"noopener\">ss(8)</a></li>\n</ul>"
+    },
+    {
+      "id": "packet-filter",
+      "title": "Filter and translate the traffic",
+      "domain": "Networking",
+      "topics": [
+        "firewall-and-nat"
+      ],
+      "minutes": 10,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The port 8080 goes to the server behind",
+          "points": 3
+        },
+        {
+          "name": "The network behind goes out with the address of lab-cp",
+          "points": 2
+        },
+        {
+          "name": "Only the administration is closed",
+          "points": 3
+        },
+        {
+          "name": "It stays after a restart",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p><code>lab-cp</code> has a small network behind it, <code>192.168.50.0/24</code>, with the web server\n<code>192.168.50.10</code>. Outside, nobody can reach it, and it can not reach anybody.</p>\n<p><code>lab-cp</code> also has two services of its own: the shop, in the port 8000, and its\nadministration, in the port 9000. Today, both are open to everybody.</p>\n<p>nftables and iptables are installed. Use the one that you prefer.</p>\n<h3>Requirements</h3>\n<ul>\n<li>A connection to the port 8080 of <code>lab-cp</code> goes to the port 80 of <code>192.168.50.10</code></li>\n<li>The network <code>192.168.50.0/24</code> goes out with the address of <code>lab-cp</code></li>\n<li>From other machines, the port 9000 of <code>lab-cp</code> is closed. From <code>lab-cp</code> itself, it is open</li>\n<li>The port 8000 and SSH stay open</li>\n<li>All of this is there after a restart</li>\n</ul>\n<p>Use <code>lab-w1</code> to test from another machine: <code>seatrials ssh lab-w1</code>.</p>",
+      "solution": "<p>nftables has all the rules in one file. Here, one table changes the addresses (NAT), and another one filters.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Let the traffic pass between the networks</h3>\n<pre><code class=\"language-bash\">echo 'net.ipv4.ip_forward = 1' &gt; /etc/sysctl.d/70-router.conf\nsysctl --system\n</code></pre>\n<h3>2. Write the rules</h3>\n<pre><code class=\"language-bash\">cat &gt; /etc/nftables.conf &lt;&lt;'EOF'\n#!/usr/sbin/nft -f\nflush ruleset\n\ntable ip nat {\n  chain prerouting {\n    type nat hook prerouting priority dstnat;\n    tcp dport 8080 dnat to 192.168.50.10:80\n  }\n  chain postrouting {\n    type nat hook postrouting priority srcnat;\n    ip saddr 192.168.50.0/24 ip daddr != 192.168.50.0/24 masquerade\n  }\n}\n\ntable inet filter {\n  chain input {\n    type filter hook input priority filter; policy accept;\n    iif &quot;lo&quot; accept\n    tcp dport 9000 drop\n  }\n}\nEOF\nnft -c -f /etc/nftables.conf\n</code></pre>\n<ul>\n<li><code>prerouting</code> changes the destination, before the machine chooses the way. <code>postrouting</code> changes the source, at the end</li>\n<li><code>masquerade</code> uses the address of the card where the traffic goes out</li>\n<li><code>iif &quot;lo&quot; accept</code> comes first, so the machine itself can always use the port 9000</li>\n<li><code>nft -c</code> only checks the file</li>\n</ul>\n<h3>3. Load them, now and at each start</h3>\n<pre><code class=\"language-bash\">systemctl enable nftables\nsystemctl restart nftables\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">nft list ruleset\ncurl http://localhost:9000\n</code></pre>\n<p>From <code>lab-w1</code>:</p>\n<pre><code class=\"language-bash\">curl http://lab-cp:8080\ncurl http://lab-cp:8000\ncurl -m 3 http://lab-cp:9000\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>flush ruleset</code> deletes every rule first. Docker and Kubernetes also write rules, so do not use it on their machines.</li>\n<li>With iptables: <code>iptables -t nat -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination 192.168.50.10:80</code>, and the package <code>iptables-persistent</code> keeps the rules.</li>\n<li>A safer filter has <code>policy drop</code>, and a list of what enters. First, accept <code>ct state established,related</code> and SSH, or you lose your session.</li>\n<li><code>drop</code> gives no answer, and the client waits. <code>reject</code> says at once that the port is closed.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man nft</code>, <code>man iptables</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man8/nft.8.html\" target=\"_blank\" rel=\"noopener\">nft(8)</a></li>\n</ul>"
+    },
+    {
+      "id": "ssh-access",
+      "title": "Make the access with SSH safer",
+      "domain": "Networking",
+      "topics": [
+        "openssh"
+      ],
+      "minutes": 9,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Ana enters with her key",
+          "points": 4
+        },
+        {
+          "name": "No passwords, and no root",
+          "points": 4
+        },
+        {
+          "name": "Only the group remote enters",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Nodes</h3>\n<p>Work on both nodes. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\n</code></pre>\n<h3>Task</h3>\n<p>Ana, the user <code>ana</code> of <code>lab-cp</code>, works every day on <code>lab-w1</code>, where she also has the user\n<code>ana</code>. She writes her password each time, and the server is too open.</p>\n<p>You also enter <code>lab-w1</code> with SSH, and your user is in the group <code>remote</code>. Keep a session\nopen while you change the server, and test before you close it.</p>\n<h3>Requirements</h3>\n<ul>\n<li>On <code>lab-cp</code>, <code>ana</code> enters with <code>ssh files</code>, with no password and no question. This goes to <code>lab-w1</code>, with a key of type ed25519</li>\n<li>On <code>lab-w1</code>, nobody enters with a password, and <code>root</code> does not enter at all</li>\n<li>On <code>lab-w1</code>, only the users of the group <code>remote</code> enter. <code>ana</code> is not in it yet, and <code>tom</code> does not enter any more</li>\n</ul>\n<p>The password of <code>ana</code> on <code>lab-w1</code> is <code>harbour-2026</code>.</p>",
+      "solution": "<p>First the key, then the test, and only then close the door for the passwords.</p>\n<h3>1. Give a name to the connection</h3>\n<p>On <code>lab-cp</code>, as root:</p>\n<pre><code class=\"language-bash\">cat &gt; /etc/ssh/ssh_config.d/files.conf &lt;&lt;'EOF'\nHost files\n  HostName lab-w1\n  User ana\nEOF\nssh-keyscan -t ed25519 lab-w1 &gt; /etc/ssh/ssh_known_hosts\n</code></pre>\n<ul>\n<li>Everybody on <code>lab-cp</code> can now write only <code>ssh files</code>. The file <code>config</code> in the SSH folder of a user does the same for one person</li>\n<li><code>ssh-keyscan</code> keeps the key of the server, so there is no question the first time. On a real network, compare it with the key on the server</li>\n</ul>\n<h3>2. Create the key, and copy it to the server</h3>\n<pre><code class=\"language-bash\">su - ana -c 'ssh-keygen -q -t ed25519 -N &quot;&quot; &lt;&lt;&lt; &quot;&quot;'\nsu - ana -c 'sshpass -p harbour-2026 ssh-copy-id files'\nsu - ana -c 'ssh -o BatchMode=yes files hostname'\n</code></pre>\n<ul>\n<li>The first command creates the key with its default name, and with no password</li>\n<li>By hand, <code>ssh-copy-id files</code> asks for the password of Ana</li>\n<li><code>BatchMode=yes</code> never asks anything, so the last command shows that the key works</li>\n</ul>\n<h3>3. Close the server</h3>\n<p>On <code>lab-w1</code>, as root:</p>\n<pre><code class=\"language-bash\">grep -rE '^(PasswordAuthentication|PermitRootLogin)' /etc/ssh/sshd_config /etc/ssh/sshd_config.d\n</code></pre>\n<p>For sshd, <strong>the first value wins</strong>, and <code>sshd_config.d</code> comes first, in the order of the names. <code>10-old.conf</code> says <code>yes</code>, so a file with a later name would do nothing.</p>\n<pre><code class=\"language-bash\">rm /etc/ssh/sshd_config.d/10-old.conf\ncat &gt; /etc/ssh/sshd_config.d/00-access.conf &lt;&lt;'EOF'\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin no\nAllowGroups remote\nEOF\nusermod -aG remote ana\nsshd -t\nsystemctl reload ssh\n</code></pre>\n<p><code>sshd -t</code> looks for mistakes in the files. Always run it before the reload.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">sshd -T | grep -E '^(passwordauthentication|permitrootlogin|allowgroups)'\n</code></pre>\n<p>And on <code>lab-cp</code>:</p>\n<pre><code class=\"language-bash\">su - ana -c 'ssh files hostname'\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>A reload does not close the sessions that are open. Test in a new terminal, and keep the old one.</li>\n<li>sshd refuses a key when others can write in the home of the user. <code>journalctl -u ssh</code> says so.</li>\n<li><code>ssh -L 8080:localhost:80 files</code> brings a port of the server to your machine. <code>ssh -J &lt;jump&gt; &lt;server&gt;</code> enters through another machine.</li>\n<li><code>Match User tom</code> at the end of the file gives other rules to one user.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man sshd_config</code>, <code>man ssh_config</code>, <code>man ssh-keygen</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/sshd_config.5.html\" target=\"_blank\" rel=\"noopener\">sshd_config(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "static-route",
+      "title": "Configure an address, a route and a name",
+      "domain": "Networking",
+      "topics": [
+        "network-configuration",
+        "static-routing"
+      ],
+      "minutes": 9,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The card has its addresses",
+          "points": 4
+        },
+        {
+          "name": "It reaches the other network",
+          "points": 4
+        },
+        {
+          "name": "lab-w1 lets the traffic pass",
+          "points": 1
+        },
+        {
+          "name": "The name works",
+          "points": 1
+        }
+      ],
+      "statement": "<h3>Nodes</h3>\n<p>Work on both nodes. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\n</code></pre>\n<h3>Task</h3>\n<p><code>lab-cp</code> has a second network card, <code>lan0</code>, with no configuration. Behind <code>lab-w1</code>\nthere is another network, <code>10.30.0.0/24</code>, with the server <code>10.30.0.5</code>. <code>lab-cp</code> does not know the way.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>lan0</code> on <code>lab-cp</code> has the addresses <code>10.20.0.10/24</code> and <code>fd00:20::10/64</code></li>\n<li><code>lab-cp</code> reaches the network <code>10.30.0.0/24</code> through <code>lab-w1</code>, which has the address <code>10.110.0.12</code>. <code>lab-w1</code> lets this traffic pass</li>\n<li>On <code>lab-cp</code>, the name <code>files.shop.internal</code> goes to <code>10.30.0.5</code></li>\n<li>All of this is there after a restart, and the other network cards stay as they are</li>\n</ul>",
+      "solution": "<p><code>ip</code> changes the network now, and a file of Netplan changes it at each start. So write the file, and let Netplan do both.</p>\n<h3>1. Let the traffic pass</h3>\n<p>On <code>lab-w1</code>, as root:</p>\n<pre><code class=\"language-bash\">echo 'net.ipv4.ip_forward = 1' &gt; /etc/sysctl.d/70-router.conf\nsysctl --system\n</code></pre>\n<h3>2. Write the network of lab-cp</h3>\n<p>On <code>lab-cp</code>, as root:</p>\n<pre><code class=\"language-bash\">ip -brief address\nnetplan get\n</code></pre>\n<p>One card has the address <code>10.110.0.11</code>. The route goes there, because <code>lab-w1</code> is in the same network. Its name depends on the machine, so the next command finds it:</p>\n<pre><code class=\"language-bash\">card=$(ip -o -4 address show to 10.110.0.11 | awk '{ print $2 }')\ncat &gt; /etc/netplan/95-shop.yaml &lt;&lt;EOF\nnetwork:\n  version: 2\n  ethernets:\n    lan0:\n      addresses:\n        - 10.20.0.10/24\n        - fd00:20::10/64\n    $card:\n      routes:\n        - to: 10.30.0.0/24\n          via: 10.110.0.12\nEOF\nchmod 600 /etc/netplan/95-shop.yaml\nnetplan apply\n</code></pre>\n<ul>\n<li>Netplan joins all the files of <code>/etc/netplan</code>, so this one only adds to the others</li>\n<li>Over SSH, <code>netplan try</code> is safer: it goes back after 2 minutes, unless you confirm</li>\n</ul>\n<h3>3. Add the name</h3>\n<pre><code class=\"language-bash\">echo '10.30.0.5 files.shop.internal' &gt;&gt; /etc/hosts\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">timeout 20 bash -c 'until ping -c 1 -W 1 files.shop.internal; do sleep 1; done'\nip route get 10.30.0.5\n</code></pre>\n<p><code>ip route get</code> shows the way to an address.</p>\n<h3>Good to know</h3>\n<ul>\n<li>The answer needs a way back too. Here, the server has <code>lab-w1</code> as its default route.</li>\n<li><code>getent hosts &lt;name&gt;</code> asks in the order of <code>/etc/nsswitch.conf</code>: first <code>/etc/hosts</code>, and then DNS. <code>dig</code> asks only DNS.</li>\n<li><code>resolvectl status</code> shows the DNS servers of each card. In Netplan, they are in <code>nameservers</code>.</li>\n<li>With NetworkManager, the tool is <code>nmcli</code>: <code>nmcli connection modify &lt;name&gt; +ipv4.routes &quot;10.30.0.0/24 10.110.0.12&quot;</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man netplan</code>, <code>man ip-route</code>, <code>man resolvectl</code></li>\n<li><a href=\"https://netplan.readthedocs.io/en/stable/netplan-yaml/\" target=\"_blank\" rel=\"noopener\">Netplan: YAML configuration</a></li>\n</ul>"
+    },
+    {
+      "id": "time-server",
+      "title": "Keep the clock right",
+      "domain": "Networking",
+      "topics": [
+        "time-synchronization"
+      ],
+      "minutes": 6,
+      "points": 10,
+      "checks": [
+        {
+          "name": "lab-w1 gives the time to the network",
+          "points": 4
+        },
+        {
+          "name": "lab-cp uses only this server",
+          "points": 5
+        },
+        {
+          "name": "The time zone is right",
+          "points": 1
+        }
+      ],
+      "statement": "<h3>Nodes</h3>\n<p>Work on both nodes. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\n</code></pre>\n<h3>Task</h3>\n<p>The two machines must have the same time. <code>lab-w1</code> gives the time, and <code>lab-cp</code> asks it.\nchrony is installed on both, with its default configuration, and <code>lab-cp</code> still uses servers of the internet.</p>\n<h3>Requirements</h3>\n<ul>\n<li>chrony on <code>lab-w1</code> answers to the network <code>10.110.0.0/24</code>, and to no other. It also answers when it has no other server</li>\n<li>chrony on <code>lab-cp</code> uses <code>lab-w1</code>, and no other server</li>\n<li>Both work after a restart</li>\n<li>The time zone of <code>lab-cp</code> is Lisbon</li>\n</ul>",
+      "solution": "<p>A server says who can ask with <code>allow</code>. A client says who it asks with <code>server</code>.</p>\n<h3>1. Prepare the server</h3>\n<p>On <code>lab-w1</code>, as root:</p>\n<pre><code class=\"language-bash\">cat &gt; /etc/chrony/conf.d/server.conf &lt;&lt;'EOF'\nallow 10.110.0.0/24\nlocal stratum 10\nEOF\nsystemctl restart chrony\n</code></pre>\n<ul>\n<li>Without <code>allow</code>, chrony is only a client, and answers to nobody</li>\n<li><code>local stratum 10</code> lets it answer when it can not reach its own servers. The high number says that it is not a very good clock</li>\n</ul>\n<h3>2. Use it in the other machine</h3>\n<p>On <code>lab-cp</code>, as root. First, turn off the servers that the package brings:</p>\n<pre><code class=\"language-bash\">sed -i -E 's/^(pool|server) /# &amp;/' /etc/chrony/chrony.conf\necho 'server lab-w1 iburst' &gt; /etc/chrony/sources.d/lab.sources\nsystemctl restart chrony\n</code></pre>\n<p><code>iburst</code> sends some questions at the start, so the clock is right after a few seconds.</p>\n<h3>3. Set the time zone</h3>\n<pre><code class=\"language-bash\">timedatectl set-timezone Europe/Lisbon\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">for _ in $(seq 15); do grep -q '\\^\\* lab-w1' &lt;&lt;&lt; &quot;$(chronyc sources)&quot; &amp;&amp; break; sleep 2; done\nchronyc sources\ntimedatectl\n</code></pre>\n<p>The <code>*</code> before <code>lab-w1</code> means that this is the source in use.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>chronyc tracking</code> shows the difference between the clock and the source.</li>\n<li><code>chronyc makestep</code> corrects a big difference at once.</li>\n<li>NTP uses the port 123, UDP. A firewall on the server must let it in.</li>\n<li>Without chrony, Ubuntu uses <code>systemd-timesyncd</code>: its server is in <code>/etc/systemd/timesyncd.conf</code>. It is only a client.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man chrony.conf</code>, <code>man chronyc</code>, <code>man timedatectl</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/chrony.conf.5.html\" target=\"_blank\" rel=\"noopener\">chrony.conf(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "busy-disk",
+      "title": "Find who uses the disk",
+      "domain": "Storage",
+      "topics": [
+        "storage-performance"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The file has the right service",
+          "points": 4
+        },
+        {
+          "name": "It writes less, and it runs",
+          "points": 4
+        },
+        {
+          "name": "The limit stays, and only for this service",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The disk of <code>lab-cp</code> is slow since this morning. Three services write on it: <code>cache</code>,\n<code>index</code> and <code>sync</code>. One of them writes much more than the others.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The file <code>/opt/busiest.txt</code> has the name of the service that writes the most</li>\n<li>This service writes up to 2 MB in each second, now and after a restart. It does not stop</li>\n<li>The other two services stay as they are</li>\n</ul>",
+      "solution": "<p><code>iostat</code> says that a disk is busy, and <code>pidstat -d</code> or <code>iotop</code> say which process does it. Then systemd can give a limit to its service.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Look at the disk, and then at the processes</h3>\n<pre><code class=\"language-bash\">iostat -xz 2 2\npidstat -d 5 1\n</code></pre>\n<p>The column <code>kB_wr/s</code> has the process that writes the most. All of them are the same program, <code>lab-writer</code>, so its name does not help. The PID does:</p>\n<pre><code class=\"language-bash\">pid=$(pidstat -d 5 1 | awk '/Average/ &amp;&amp; $4 ~ /^[0-9.]+$/ { print $5, $3 }' | sort -n | tail -1 | cut -d' ' -f2)\nname=$(ps -o unit= -p &quot;$pid&quot; | xargs basename -s .service)\necho &quot;$name&quot; | tee /opt/busiest.txt\n</code></pre>\n<p><code>ps -o unit=</code> gives the service of a process.</p>\n<h3>2. Give it a limit</h3>\n<pre><code class=\"language-bash\">systemctl set-property &quot;$name&quot; IOWriteBandwidthMax=&quot;/var/tmp 2M&quot;\n</code></pre>\n<ul>\n<li><code>set-property</code> works at once, and writes a file, so the limit stays after a restart</li>\n<li>The path can be a disk or a folder. systemd finds the disk of the folder</li>\n</ul>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">systemctl show &quot;$name&quot; -p IOWriteBandwidthMax\npidstat -d 5 1\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>iotop -o</code> shows only the processes that use the disk now.</li>\n<li>In <code>iostat -x</code>, look at <code>%util</code> and at <code>w_await</code>, the time that each write waits.</li>\n<li><code>systemd-cgtop -i</code> shows the same by service.</li>\n<li><code>IOWeight=50</code> is softer than a limit: the service only waits when others want the disk too.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man pidstat</code>, <code>man iostat</code>, <code>man systemd.resource-control</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/systemd.resource-control.5.html\" target=\"_blank\" rel=\"noopener\">systemd.resource-control(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "grow-volume",
+      "title": "Give more space to an application",
+      "domain": "Storage",
+      "topics": [
+        "logical-volumes"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The new disk is in the group",
+          "points": 2
+        },
+        {
+          "name": "The application has more space, and never stopped",
+          "points": 4
+        },
+        {
+          "name": "The logs have their volume",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>On <code>lab-cp</code>, the application in <code>/srv/app</code> has almost no space. It is on the logical volume\n<code>app</code> of the volume group <code>data</code>, and this group is full. The disk <code>/dev/loop21</code> is new and empty.</p>\n<p>The application runs all the time. Do not unmount <code>/srv/app</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The disk <code>/dev/loop21</code> is in the volume group <code>data</code></li>\n<li><code>/srv/app</code> has at least 650 MiB, with all its files</li>\n<li>A new logical volume <code>logs</code>, of 320 MiB, has the filesystem XFS, and is mounted in <code>/srv/logs</code></li>\n<li>Both are mounted after a restart</li>\n</ul>",
+      "solution": "<p>LVM has three levels: the disks (physical volumes) fill a group, and the logical volumes take space from the group. So a volume can grow on a second disk.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. See the levels</h3>\n<pre><code class=\"language-bash\">pvs; vgs; lvs\ndf -h /srv/app\n</code></pre>\n<p><code>VFree</code> of the group is 0, so there is nothing to give.</p>\n<h3>2. Add the disk to the group</h3>\n<pre><code class=\"language-bash\">vgextend data /dev/loop21\n</code></pre>\n<p>This also prepares the disk, as <code>pvcreate</code> does.</p>\n<h3>3. Make the volume bigger</h3>\n<pre><code class=\"language-bash\">lvextend -r -L 750M data/app\n</code></pre>\n<p><code>-r</code> also makes the filesystem bigger. Without it, the volume grows and the files see no more space. ext4 and XFS grow while they are mounted.</p>\n<h3>4. Create the volume for the logs</h3>\n<pre><code class=\"language-bash\">lvcreate -y -n logs -L 320M data\nmkfs.xfs /dev/data/logs\nmkdir -p /srv/logs\necho '/dev/data/logs /srv/logs xfs defaults 0 0' &gt;&gt; /etc/fstab\nsystemctl daemon-reload\nmount /srv/logs\n</code></pre>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">df -h /srv/app /srv/logs\nlvs -o +devices\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>XFS needs at least 300 MB. ext4 has no such limit.</li>\n<li>LVM rounds up to whole pieces (extents) of 4 MiB.</li>\n<li>ext4 can shrink, but only when it is not mounted: <code>lvreduce -r</code>. XFS can not shrink.</li>\n<li><code>lvcreate -s -n before -L 100M data/app</code> keeps the state of a volume, for example before an upgrade.</li>\n<li>To take a disk away: <code>pvmove /dev/loop20</code>, and then <code>vgreduce data /dev/loop20</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man lvm</code>, <code>man lvextend</code>, <code>man vgextend</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man8/lvextend.8.html\" target=\"_blank\" rel=\"noopener\">lvextend(8)</a></li>\n</ul>"
+    },
+    {
+      "id": "network-share",
+      "title": "Share folders on the network",
+      "domain": "Storage",
+      "topics": [
+        "network-storage",
+        "automounters"
+      ],
+      "minutes": 10,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The server shares the two folders",
+          "points": 4
+        },
+        {
+          "name": "The folders mount when somebody enters",
+          "points": 4
+        },
+        {
+          "name": "autofs does it, also after a restart",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Nodes</h3>\n<p>Work on both nodes. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<pre><code class=\"language-bash\">seatrials ssh lab-w1\n</code></pre>\n<h3>Task</h3>\n<p><code>lab-w1</code> has the folders <code>/srv/docs</code> and <code>/srv/upload</code>. <code>lab-cp</code> must use them over the\nnetwork, with NFS, and mount them only when somebody needs them.</p>\n<p>The NFS server is installed on <code>lab-w1</code>, and autofs on <code>lab-cp</code>. Both have their default configuration.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>lab-w1</code> shares <code>/srv/docs</code> only to read, and <code>/srv/upload</code> to read and write, only with <code>10.110.0.11</code></li>\n<li>On <code>lab-cp</code>, root can not write as root in <code>/srv/upload</code>: this is the default of NFS</li>\n<li>On <code>lab-cp</code>, <code>/shared/docs</code> and <code>/shared/upload</code> mount by themselves when somebody enters, and autofs unmounts them after 60 seconds without use</li>\n<li>Both work after a restart. Do not put them in <code>/etc/fstab</code></li>\n</ul>",
+      "solution": "<p>The server says who can use a folder in <code>/etc/exports</code>. autofs mounts it when somebody enters, so a server that is off does not stop the start of the machine.</p>\n<h3>1. Share the folders</h3>\n<p>On <code>lab-w1</code>, as root:</p>\n<pre><code class=\"language-bash\">cat &gt;&gt; /etc/exports &lt;&lt;'EOF'\n/srv/docs 10.110.0.11(ro,sync,no_subtree_check)\n/srv/upload 10.110.0.11(rw,sync,no_subtree_check)\nEOF\nexportfs -ra\nexportfs -v\n</code></pre>\n<ul>\n<li>There is no space between the address and <code>(</code>. With a space, everybody gets these options</li>\n<li><code>root_squash</code> is the default: root of the other machine becomes <code>nobody</code></li>\n</ul>\n<h3>2. Mount them on demand</h3>\n<p>On <code>lab-cp</code>, as root:</p>\n<pre><code class=\"language-bash\">echo '/shared /etc/auto.shared --timeout=60' &gt; /etc/auto.master.d/shared.autofs\ncat &gt; /etc/auto.shared &lt;&lt;'EOF'\ndocs    -fstype=nfs4,ro lab-w1:/srv/docs\nupload  -fstype=nfs4,rw lab-w1:/srv/upload\nEOF\nsystemctl restart autofs\nsystemctl enable autofs\n</code></pre>\n<p>The first file says which folder autofs controls. The second one, the map, has a line for each name inside it.</p>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">cat /shared/docs/prices.txt\nsu nobody -s /bin/bash -c 'touch /shared/upload/test &amp;&amp; rm /shared/upload/test'\nfindmnt -t nfs4\n</code></pre>\n<p><code>ls /shared</code> is empty before somebody enters. This is normal: use the whole name.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>showmount -e lab-w1</code> shows what a server shares, with NFS version 3.</li>\n<li>Without autofs, a line in <code>/etc/fstab</code> with <code>x-systemd.automount,_netdev</code> also waits for the first use.</li>\n<li>NFS compares the numbers of the users (UID), and not their names. They must be the same in both machines.</li>\n<li>A network block device (NBD) shares a whole disk, and not files: <code>nbd-server</code> on one side, and <code>nbd-client</code> on the other. Only one machine can write in it.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man exports</code>, <code>man auto.master</code>, <code>man 5 autofs</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/exports.5.html\" target=\"_blank\" rel=\"noopener\">exports(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "partitions-and-swap",
+      "title": "Prepare a disk, and add swap",
+      "domain": "Storage",
+      "topics": [
+        "filesystems",
+        "swap-space"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The disk has the two partitions",
+          "points": 2
+        },
+        {
+          "name": "The first one is ready for the files",
+          "points": 3
+        },
+        {
+          "name": "The swap has the right order",
+          "points": 3
+        },
+        {
+          "name": "It stays after a restart",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p><code>lab-cp</code> has a new disk, <code>/dev/loop22</code>, with 1 GiB. The machine also has little memory, and no swap.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The disk has a GPT table with two partitions: the first one with 600 MiB, and the second one with the rest</li>\n<li>The first partition has the filesystem ext4 with the label <code>shared</code>, and is mounted in <code>/srv/shared</code>. Nobody can run a program from it, and its reads do not write the time of access</li>\n<li>The second partition is swap, and it is in use</li>\n<li>The file <code>/swapfile</code>, with 256 MiB, is also swap, and the machine uses it only when the partition is full</li>\n<li>All of this is there after a restart, and <code>/etc/fstab</code> finds the partitions by their UUID</li>\n</ul>",
+      "solution": "<p>Partition, filesystem, <code>/etc/fstab</code>, mount: the order is always the same.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Make the partitions</h3>\n<pre><code class=\"language-bash\">parted -s /dev/loop22 mklabel gpt mkpart shared ext4 1MiB 601MiB mkpart swap linux-swap 601MiB 100%\npartprobe /dev/loop22\nudevadm settle\nlsblk /dev/loop22\n</code></pre>\n<p><code>parted</code> with <code>-s</code> asks nothing. <code>fdisk</code> and <code>gdisk</code> do the same with menus: <code>g</code>, <code>n</code>, <code>w</code>.</p>\n<h3>2. Make the filesystem and the swap</h3>\n<pre><code class=\"language-bash\">mkfs.ext4 -q -L shared /dev/loop22p1\nmkswap /dev/loop22p2\nfallocate -l 256M /swapfile\nchmod 600 /swapfile\nmkswap /swapfile\n</code></pre>\n<h3>3. Write /etc/fstab</h3>\n<pre><code class=\"language-bash\">mkdir -p /srv/shared\ncat &gt;&gt; /etc/fstab &lt;&lt;EOF\nUUID=$(blkid -s UUID -o value /dev/loop22p1) /srv/shared ext4 noexec,noatime 0 2\nUUID=$(blkid -s UUID -o value /dev/loop22p2) none swap sw,pri=10 0 0\n/swapfile none swap sw,pri=5 0 0\nEOF\nsystemctl daemon-reload\nmount -a\nswapon -a\n</code></pre>\n<ul>\n<li>The swap with the higher priority goes first. With the same priority, Linux uses both together</li>\n<li>The name of a disk, such as <code>/dev/loop22</code>, can change after a restart. The UUID does not</li>\n</ul>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">findmnt --verify\nfindmnt /srv/shared\nswapon --show\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>The swap file must be closed to the others (<code>600</code>), because it has what was in the memory.</li>\n<li>On Btrfs and other filesystems with copies, a swap file needs special care: read <code>man swapon</code>.</li>\n<li><code>noexec</code> does not stop <code>bash /srv/shared/script.sh</code>. It stops only the direct run.</li>\n<li><code>tune2fs -l &lt;disk&gt;</code> shows the settings of ext4, and <code>tune2fs -m 1 &lt;disk&gt;</code> keeps less space for root.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man parted</code>, <code>man fstab</code>, <code>man swapon</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/fstab.5.html\" target=\"_blank\" rel=\"noopener\">fstab(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "full-disk",
+      "title": "Free the space of a disk",
+      "domain": "Essential Commands",
+      "topics": [
+        "disk-space"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Half of the disk is free, and nothing is lost",
+          "points": 6
+        },
+        {
+          "name": "logrotate takes care of the file",
+          "points": 4
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The disk of <code>/srv/logs</code> on <code>lab-cp</code> is full, and the service <code>collector</code> can not write any\nmore. The file <code>/srv/logs/app.log</code> is important: do not lose it.</p>\n<h3>Requirements</h3>\n<ul>\n<li>At least half of <code>/srv/logs</code> is free</li>\n<li><code>app.log</code> still has all its lines, or they are in a file next to it, compressed or not</li>\n<li><code>collector</code> runs</li>\n<li>Every day, <code>logrotate</code> changes <code>/srv/logs/app.log</code> for a new file when it has more than 10 MB. It keeps 5 old files, compressed</li>\n</ul>",
+      "solution": "<p><code>df</code> asks the filesystem, and <code>du</code> adds the files that it finds. When the numbers are different, a process still has a file that somebody deleted.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Compare the two numbers</h3>\n<pre><code class=\"language-bash\">df -h /srv/logs\ndu -sh /srv/logs\ndu -ah /srv/logs | sort -h | tail -5\n</code></pre>\n<ul>\n<li><code>du</code> also sees the hidden folders: there is a big file in <code>.cache</code></li>\n<li><code>df</code> says much more than <code>du</code>, so there is also a deleted file</li>\n</ul>\n<h3>2. Remove the big file</h3>\n<p>It is a memory dump of a program that failed, and nobody uses it:</p>\n<pre><code class=\"language-bash\">file /srv/logs/.cache/old/core.1187\nlsof /srv/logs/.cache/old/core.1187\n</code></pre>\n<pre><code class=\"language-bash\">rm /srv/logs/.cache/old/core.1187\n</code></pre>\n<h3>3. Free the deleted file</h3>\n<pre><code class=\"language-bash\">lsof +L1 /srv/logs || true\nsystemctl restart collector\n</code></pre>\n<p><code>+L1</code> lists the open files that have no name any more. The space comes back when the process closes the file, so restart its service.</p>\n<h3>4. Stop it from happening again</h3>\n<pre><code class=\"language-bash\">cat &gt; /etc/logrotate.d/shop &lt;&lt;'EOF'\n/srv/logs/app.log {\n    daily\n    size 10M\n    rotate 5\n    compress\n    missingok\n    notifempty\n}\nEOF\nlogrotate -d /etc/logrotate.d/shop\n</code></pre>\n<p><code>-d</code> only shows what it would do. A timer of systemd, <code>logrotate.timer</code>, runs it every day.</p>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">df -h /srv/logs\nsystemctl status collector logrotate.timer --no-pager\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li>&quot;No space left&quot;, but <code>df -h</code> has space? Look at <code>df -i</code>: there are no more inodes, because of too many small files.</li>\n<li><code>size</code> changes the file only because of its size. <code>maxsize</code> also changes it when the day ends.</li>\n<li>When the program keeps its log open, add <code>copytruncate</code>, or a <code>postrotate</code> that reloads it.</li>\n<li><code>journalctl --vacuum-size=200M</code> makes the journal of systemd smaller.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man df</code>, <code>man du</code>, <code>man lsof</code>, <code>man logrotate</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man8/logrotate.8.html\" target=\"_blank\" rel=\"noopener\">logrotate(8)</a></li>\n</ul>"
+    },
+    {
+      "id": "git-branches",
+      "title": "Join the work of a team with Git",
+      "domain": "Essential Commands",
+      "topics": [
+        "git-basics"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The branch is in main, with its history",
+          "points": 3
+        },
+        {
+          "name": "The prices are right",
+          "points": 3
+        },
+        {
+          "name": "The title is the old one, and nothing disappeared",
+          "points": 2
+        },
+        {
+          "name": "The server has the tag",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The folder <code>/opt/site</code> on <code>lab-cp</code> is a Git repository. It is from the server repository\n<code>/srv/git/site.git</code>, called <code>origin</code>. The branch <code>autumn</code> has new prices, and it is ready.</p>\n<p>A commit of the branch <code>main</code>, <code>Change the title</code>, was a mistake.</p>\n<p>The folder belongs to root. Work as root.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>main</code> has the work of <code>autumn</code>, joined with a merge. The history of the two branches stays</li>\n<li><code>prices.txt</code> has the prices of <code>autumn</code> and the currency of <code>main</code>, <code>EUR</code>, in every line</li>\n<li>A new commit undoes <code>Change the title</code>. The old commit stays in the history</li>\n<li>The last commit has the tag <code>v2.0</code></li>\n<li>The server repository has the new <code>main</code> and the tag</li>\n</ul>",
+      "solution": "<p><code>merge</code> joins two histories. <code>revert</code> makes a new commit with the opposite of an old one, so nobody loses anything.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. See the two branches</h3>\n<pre><code class=\"language-bash\">cd /opt/site\ngit log --oneline --graph --all\n</code></pre>\n<h3>2. Join the branch</h3>\n<pre><code class=\"language-bash\">cd /opt/site\ngit merge autumn || true\ngit status --short\n</code></pre>\n<p>There is a conflict: both branches changed the same lines of <code>prices.txt</code>. <code>UU</code> in the list means this. Git writes the two versions in the file. Leave only the right lines:</p>\n<pre><code class=\"language-bash\">cat &gt; prices.txt &lt;&lt;'EOF'\ntea 4 EUR\ncoffee 3 EUR\ncake 5 EUR\nEOF\ngit add prices.txt\ngit commit -m 'Merge the branch autumn'\n</code></pre>\n<p><code>git add</code> says that the conflict is solved.</p>\n<h3>3. Undo the mistake</h3>\n<pre><code class=\"language-bash\">git revert --no-edit &quot;$(git log --format=%h --grep='^Change the title$' main)&quot;\n</code></pre>\n<h3>4. Add the tag, and send everything</h3>\n<pre><code class=\"language-bash\">git tag -a v2.0 -m 'Autumn'\ngit push origin main v2.0\n</code></pre>\n<p><code>git push</code> alone does not send the tags.</p>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">git log --oneline --graph\ngit ls-remote origin\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>git merge --abort</code> goes back to the state before the merge.</li>\n<li><code>git reset --hard &lt;commit&gt;</code> takes commits out of the history. Do not use it on a branch that others already have.</li>\n<li><code>git log -S&lt;text&gt;</code> finds the commits that added or removed a text, and <code>git blame &lt;file&gt;</code> says who wrote each line.</li>\n<li><code>git stash</code> keeps your changes for later, when you need a clean folder now.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man gittutorial</code>, <code>man git-merge</code>, <code>man git-revert</code></li>\n<li><a href=\"https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging\" target=\"_blank\" rel=\"noopener\">Git: Basic Branching and Merging</a></li>\n</ul>"
+    },
+    {
+      "id": "new-service",
+      "title": "Turn a program into a service",
+      "domain": "Essential Commands",
+      "topics": [
+        "service-units"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The service answers, with its user and its file",
+          "points": 4
+        },
+        {
+          "name": "It comes back after a failure",
+          "points": 3
+        },
+        {
+          "name": "It has its limits",
+          "points": 2
+        },
+        {
+          "name": "It starts with the machine",
+          "points": 1
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The program <code>/opt/stock/stock.py</code> on <code>lab-cp</code> answers in a port, and somebody starts it by hand\neach day. It reads the port from the variable <code>PORT</code>. Sometimes it fails, and nobody sees it.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The service <code>stock</code> runs this program as the user <code>stock</code>, which exists</li>\n<li>The variable <code>PORT</code> comes from the file <code>/etc/stock.conf</code>, which exists. Do not write the port in the unit</li>\n<li>When the program fails, it starts again after 2 seconds</li>\n<li>It can use up to 100 MiB of memory, and the rest of the system is only to read for it, except <code>/var/lib/stock</code></li>\n<li>It starts with the machine, after the network is ready</li>\n</ul>",
+      "solution": "<p>A unit file says what to run, who runs it, what to do when it fails, and when to start.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Write the unit</h3>\n<pre><code class=\"language-bash\">cat &gt; /etc/systemd/system/stock.service &lt;&lt;'EOF'\n[Unit]\nDescription=Stock of the shop\nWants=network-online.target\nAfter=network-online.target\n\n[Service]\nUser=stock\nEnvironmentFile=/etc/stock.conf\nExecStart=/opt/stock/stock.py\nRestart=on-failure\nRestartSec=2\nMemoryMax=100M\nProtectSystem=strict\nReadWritePaths=/var/lib/stock\n\n[Install]\nWantedBy=multi-user.target\nEOF\n</code></pre>\n<ul>\n<li><code>After</code> gives only the order. <code>Wants</code> makes sure that the network is also there</li>\n<li><code>ProtectSystem=strict</code> makes the whole system only to read, and <code>ReadWritePaths</code> opens one folder</li>\n<li><code>WantedBy=multi-user.target</code> is what <code>systemctl enable</code> uses</li>\n</ul>\n<h3>2. Check, and start it</h3>\n<pre><code class=\"language-bash\">systemd-analyze verify /etc/systemd/system/stock.service\nsystemctl daemon-reload\nsystemctl enable --now stock\n</code></pre>\n<h3>3. Try a failure</h3>\n<pre><code class=\"language-bash\">sleep 1\nsystemctl kill --signal=KILL stock\nsleep 4\ncurl http://localhost:8300\n</code></pre>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">systemctl status stock --no-pager\njournalctl -u stock -n 10 --no-pager\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>systemctl edit stock</code> changes only some lines, in a file of its own. <code>systemctl cat stock</code> shows everything together.</li>\n<li><code>Restart=on-failure</code> does not start a program that ended well. <code>Restart=always</code> does.</li>\n<li><code>systemd-analyze security stock</code> lists what else you can close.</li>\n<li>When the program needs more memory than <code>MemoryMax</code>, the kernel kills it, and the log says <code>oom-kill</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man systemd.service</code>, <code>man systemd.unit</code>, <code>man systemd.exec</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/systemd.service.5.html\" target=\"_blank\" rel=\"noopener\">systemd.service(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "server-certificate",
+      "title": "Give a certificate to a web server",
+      "domain": "Essential Commands",
+      "topics": [
+        "tls-certificates"
+      ],
+      "minutes": 9,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The shop answers with HTTPS, and the machine trusts it",
+          "points": 4
+        },
+        {
+          "name": "The certificate is from the CA, for 90 days",
+          "points": 3
+        },
+        {
+          "name": "The private key is strong, and closed",
+          "points": 2
+        },
+        {
+          "name": "The file has the certificate that ends first",
+          "points": 1
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>nginx on <code>lab-cp</code> serves the shop only with HTTP. The company has its own certificate\nauthority (CA) in <code>/opt/ca</code>: the certificate is <code>ca.crt</code>, and its private part is <code>ca-private</code>.</p>\n<p>The folder <code>/opt/certs</code> has the certificates of other servers. One of them ends soon.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>https://shop.internal</code> answers with the shop. The name already goes to <code>lab-cp</code></li>\n<li>The certificate is from this CA, is good for the names <code>shop.internal</code> and <code>www.shop.internal</code>, and ends in 90 days</li>\n<li>Its private key is RSA with 3072 bits or more, or EC, and only root can read it. It is not in <code>/opt</code></li>\n<li><code>lab-cp</code> trusts the CA: <code>curl https://shop.internal</code> works without other options</li>\n<li>The file <code>/opt/ends-first.txt</code> has the name of the file in <code>/opt/certs</code> that ends first</li>\n</ul>",
+      "solution": "<p>The private key stays on the server. The CA gets only a request (CSR), and gives back the certificate.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Create the key and the request</h3>\n<pre><code class=\"language-bash\">mkdir -p /etc/nginx/tls\ncd /etc/nginx/tls\numask 077\nopenssl req -new -newkey rsa:3072 -nodes -subj '/O=Shop/CN=shop.internal' -keyout shop-private -out shop.csr\n</code></pre>\n<p><code>umask 077</code> closes the new files to everybody else. <code>-nodes</code> leaves the key without a password, so nginx can start alone.</p>\n<h3>2. Sign it with the CA</h3>\n<pre><code class=\"language-bash\">cat &gt; shop.ext &lt;&lt;'EOF'\nsubjectAltName = DNS:shop.internal, DNS:www.shop.internal\nextendedKeyUsage = serverAuth\nbasicConstraints = CA:FALSE\nEOF\nopenssl x509 -req -in shop.csr -CA /opt/ca/ca.crt -CAkey /opt/ca/ca-private -CAcreateserial -days 90 -extfile shop.ext -out shop.crt\nchmod 644 shop.crt\n</code></pre>\n<p>The browsers and <code>curl</code> look only at <code>subjectAltName</code>, and not at the <code>CN</code>.</p>\n<h3>3. Use it in nginx</h3>\n<pre><code class=\"language-bash\">cat &gt; /etc/nginx/sites-available/shop &lt;&lt;'EOF'\nserver {\n    listen 80 default_server;\n    listen 443 ssl default_server;\n    server_name shop.internal www.shop.internal;\n    ssl_certificate     /etc/nginx/tls/shop.crt;\n    ssl_certificate_key /etc/nginx/tls/shop-private;\n    root /srv/shop;\n}\nEOF\nnginx -t\nsystemctl reload nginx\n</code></pre>\n<h3>4. Trust the CA</h3>\n<pre><code class=\"language-bash\">install -m 644 /opt/ca/ca.crt /usr/local/share/ca-certificates/shop-ca.crt\nupdate-ca-certificates\n</code></pre>\n<p>The name must end in <code>.crt</code>. On Fedora and Red Hat, the folder is <code>/etc/pki/ca-trust/source/anchors</code>, and the command is <code>update-ca-trust</code>.</p>\n<h3>5. Find the certificate that ends first</h3>\n<pre><code class=\"language-bash\">for file in /opt/certs/*.crt; do\n  echo &quot;$(date -d &quot;$(openssl x509 -in &quot;$file&quot; -noout -enddate | cut -d= -f2)&quot; +%s) $(basename &quot;$file&quot;)&quot;\ndone | sort -n | head -1 | cut -d' ' -f2 | tee /opt/ends-first.txt\n</code></pre>\n<h3>6. Confirm</h3>\n<pre><code class=\"language-bash\">sleep 1\ncurl https://shop.internal\nopenssl s_client -connect shop.internal:443 &lt; /dev/null 2&gt; /dev/null | openssl x509 -noout -issuer -dates -ext subjectAltName\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>openssl x509 -in &lt;file&gt; -noout -text</code> shows everything in a certificate, and <code>openssl req -in &lt;file&gt; -noout -text</code> in a request.</li>\n<li><code>-checkend 2592000</code> ends with an error when the certificate has less than 30 days.</li>\n<li>A key and a certificate are a pair when <code>openssl pkey -in &lt;key&gt; -pubout</code> and <code>openssl x509 -in &lt;certificate&gt; -noout -pubkey</code> give the same.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man openssl-req</code>, <code>man openssl-x509</code>, <code>man update-ca-certificates</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man1/openssl-x509.1ssl.html\" target=\"_blank\" rel=\"noopener\">openssl-x509(1)</a></li>\n</ul>"
+    },
+    {
+      "id": "service-limits",
+      "title": "Find what limits a service",
+      "domain": "Essential Commands",
+      "topics": [
+        "system-performance"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The importer has the memory that it needs",
+          "points": 4
+        },
+        {
+          "name": "The gateway opens enough files",
+          "points": 3
+        },
+        {
+          "name": "The report leaves the CPU to the others",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Three services run on <code>lab-cp</code>, and all of them have a problem:</p>\n<ul>\n<li><code>importer</code> stops a few seconds after each start</li>\n<li><code>gateway</code> answers, but it refuses many connections</li>\n<li><code>report</code> uses all of a CPU, and the other programs are slow</li>\n</ul>\n<h3>Requirements</h3>\n<ul>\n<li><code>importer</code> stays running. It needs 200 MiB of memory: give it a limit of 300 MiB, and not an infinite one</li>\n<li><code>gateway</code> can open <code>4096</code> files at the same time</li>\n<li><code>report</code> uses up to 20% of a CPU, and it does not stop</li>\n<li>All of this is there after a restart. Do not change the programs in <code>/usr/local/bin</code></li>\n</ul>",
+      "solution": "<p>A service has its own limits, in its unit. The log says which one it hit.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. See the reasons</h3>\n<pre><code class=\"language-bash\">systemctl status importer --no-pager\njournalctl -u importer -u gateway -n 20 --no-pager\n</code></pre>\n<ul>\n<li><code>importer</code>: <code>Failed with result 'oom-kill'</code>. It needs more memory than its limit</li>\n<li><code>gateway</code>: <code>Too many open files</code></li>\n</ul>\n<pre><code class=\"language-bash\">systemctl show importer -p MemoryMax\nsystemctl show gateway -p LimitNOFILE\npidstat -u 3 1\n</code></pre>\n<p><code>pidstat -u</code> shows <code>report</code> with about 100% of a CPU.</p>\n<h3>2. Change the limits</h3>\n<pre><code class=\"language-bash\">systemctl set-property importer MemoryMax=300M\nsystemctl set-property report CPUQuota=20%\nmkdir -p /etc/systemd/system/gateway.service.d\ncat &gt; /etc/systemd/system/gateway.service.d/files.conf &lt;&lt;'EOF'\n[Service]\nLimitNOFILE=4096\nEOF\nsystemctl daemon-reload\nsystemctl restart gateway importer\n</code></pre>\n<ul>\n<li><code>set-property</code> works for the limits of the control groups: memory, CPU, disk. It writes the file by itself</li>\n<li><code>LimitNOFILE</code> is a limit of the process, so it needs a file and a restart. <code>systemctl edit gateway</code> opens an editor to write it</li>\n</ul>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">sleep 5\nsystemctl is-active importer gateway report\ngrep 'open files' &quot;/proc/$(systemctl show gateway -p MainPID --value)/limits&quot;\nsystemd-cgtop -n 2 -b --depth=2 | tail -20\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>uptime</code> shows the load: more than the number of CPUs means that processes wait. <code>vmstat 1</code> says for what: <code>r</code> is CPU, <code>b</code> is disk.</li>\n<li><code>renice 10 &lt;pid&gt;</code> only makes a process wait for the others. <code>CPUQuota</code> is a real limit, also when the CPU is free.</li>\n<li><code>/etc/security/limits.conf</code> is for the users who log in. It does nothing for the services.</li>\n<li><code>prlimit --pid &lt;pid&gt;</code> shows and changes the limits of a process that runs.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man systemd.resource-control</code>, <code>man pidstat</code>, <code>man vmstat</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/systemd.resource-control.5.html\" target=\"_blank\" rel=\"noopener\">systemd.resource-control(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "directory-users",
+      "title": "Use the accounts of a directory",
+      "domain": "Users and Groups",
+      "topics": [
+        "ldap-accounts"
+      ],
+      "minutes": 9,
+      "points": 10,
+      "checks": [
+        {
+          "name": "lab-cp knows the users and the groups",
+          "points": 4
+        },
+        {
+          "name": "Maria logs in with her password, and gets a home",
+          "points": 4
+        },
+        {
+          "name": "The connection is safe, and SSSD starts with the machine",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>The company keeps its users in an LDAP server on <code>lab-w1</code>. <code>lab-cp</code> must know them, so that\nnobody creates them again by hand.</p>\n<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Server</td>\n<td><code>ldap://lab-w1</code></td>\n</tr>\n<tr>\n<td>Base</td>\n<td><code>dc=shop,dc=internal</code></td>\n</tr>\n<tr>\n<td>CA of the server</td>\n<td><code>/etc/ssl/certs/shop-ldap.crt</code>, already on <code>lab-cp</code></td>\n</tr>\n</tbody>\n</table>\n<p>The packages of SSSD are installed on <code>lab-cp</code>, with no configuration. The server answers without a user.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>id maria</code> and <code>getent group sailors</code> work on <code>lab-cp</code>, with the data of the LDAP server</li>\n<li><code>maria</code> can log in with her LDAP password, <code>compass-7</code>. The connection with the server is encrypted, and SSSD checks its certificate</li>\n<li>At the first login, she gets a home folder</li>\n<li>It works after a restart, and the local users stay as they are</li>\n</ul>",
+      "solution": "<p>SSSD asks the LDAP server, and keeps the answers. NSS uses it to know the users, and PAM to check the passwords.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Look at the server</h3>\n<pre><code class=\"language-bash\">ldapsearch -x -H ldap://lab-w1 -b dc=shop,dc=internal uid=maria\n</code></pre>\n<h3>2. Configure SSSD</h3>\n<pre><code class=\"language-bash\">cat &gt; /etc/sssd/sssd.conf &lt;&lt;'EOF'\n[sssd]\nservices = nss, pam\ndomains = shop\n\n[domain/shop]\nid_provider = ldap\nauth_provider = ldap\nldap_uri = ldap://lab-w1\nldap_search_base = dc=shop,dc=internal\nldap_id_use_start_tls = true\nldap_tls_cacert = /etc/ssl/certs/shop-ldap.crt\ncache_credentials = true\nEOF\nchmod 600 /etc/sssd/sssd.conf\nsssctl config-check\n</code></pre>\n<ul>\n<li>SSSD does not start when others can read this file</li>\n<li>SSSD never sends a password without encryption. <code>ldap_id_use_start_tls</code> also encrypts the other questions</li>\n</ul>\n<h3>3. Create the home folders, and start it</h3>\n<pre><code class=\"language-bash\">pam-auth-update --enable mkhomedir\nsystemctl enable sssd\nsystemctl restart sssd\n</code></pre>\n<p>The package already added <code>sss</code> to <code>/etc/nsswitch.conf</code> and to PAM.</p>\n<h3>4. Confirm</h3>\n<pre><code class=\"language-bash\">timeout 20 bash -c 'until id maria; do sleep 1; done'\ngetent group sailors\n</code></pre>\n<pre><code class=\"language-bash\">login maria\n</code></pre>\n<p><code>login</code> asks for the password, as in a real session. <code>su - maria</code> as root does not ask, so it does not test the password.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>getent passwd</code> without a name does not list the users of the directory. This is normal, to protect the server.</li>\n<li><code>sss_cache -E</code> forgets the old answers. The logs are in <code>/var/log/sssd</code>.</li>\n<li><code>cache_credentials</code> lets a user enter when the server is off, after one good login.</li>\n<li>On Fedora and Red Hat: <code>authselect select sssd with-mkhomedir</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man sssd.conf</code>, <code>man sssd-ldap</code>, <code>man nsswitch.conf</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/sssd-ldap.5.html\" target=\"_blank\" rel=\"noopener\">sssd-ldap(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "login-environment",
+      "title": "Prepare the sessions of the users",
+      "domain": "Users and Groups",
+      "topics": [
+        "environment-profiles",
+        "resource-limits"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "Everybody has the variable and the programs",
+          "points": 3
+        },
+        {
+          "name": "Only Ana has the alias",
+          "points": 2
+        },
+        {
+          "name": "A new user gets the rules",
+          "points": 2
+        },
+        {
+          "name": "The students have limits",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>Many people use <code>lab-cp</code> at the same time. Prepare their sessions, and stop one person\nfrom using everything. The users <code>ana</code> and <code>rui</code> exist, and the group <code>students</code> has only <code>rui</code>.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Everybody who logs in has the variable <code>SHOP_REGION</code> with the value <code>eu-west</code>, and finds the programs of <code>/opt/shop/bin</code></li>\n<li>Only for <code>ana</code>, <code>ll</code> in the Bash of a login shows <code>ls -la</code></li>\n<li>Each new user gets the file <code>RULES.txt</code> in the home folder, with the text <code>Be kind</code></li>\n<li>A person of the group <code>students</code> can have up to 100 processes, and never more. For a file, the limit is 2048 open files, and the person can raise it to 4096</li>\n<li>The others keep their limits</li>\n</ul>",
+      "solution": "<p>A login reads <code>/etc/profile</code> and the files of <code>/etc/profile.d</code>, for everybody, and then the files in the home of the user.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Prepare all the sessions</h3>\n<pre><code class=\"language-bash\">cat &gt; /etc/profile.d/shop.sh &lt;&lt;'EOF'\nexport SHOP_REGION=eu-west\nexport PATH=&quot;$PATH:/opt/shop/bin&quot;\nEOF\n</code></pre>\n<h3>2. Prepare the session of one user</h3>\n<pre><code class=\"language-bash\">echo &quot;alias ll='ls -la'&quot; &gt;&gt; /home/ana/.bash_aliases\nchown ana: /home/ana/.bash_aliases\n</code></pre>\n<p>On Ubuntu, <code>.profile</code> reads <code>.bashrc</code>, and this one reads <code>.bash_aliases</code>. You can also write the alias at the end of <code>.bashrc</code>.</p>\n<h3>3. Prepare the home of the new users</h3>\n<pre><code class=\"language-bash\">echo 'Be kind' &gt; /etc/skel/RULES.txt\n</code></pre>\n<p><code>useradd -m</code> copies everything in <code>/etc/skel</code>. The users that exist already do not get it.</p>\n<h3>4. Set the limits</h3>\n<pre><code class=\"language-bash\">cat &gt; /etc/security/limits.d/students.conf &lt;&lt;'EOF'\n@students  -     nproc   100\n@students  soft  nofile  2048\n@students  hard  nofile  4096\nEOF\n</code></pre>\n<ul>\n<li><code>@</code> means a group. Without it, the name is a user</li>\n<li>The person can raise the <code>soft</code> limit up to the <code>hard</code> one. <code>-</code> sets both</li>\n</ul>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">su - ana -c shop-info\nsu - rui -c 'ulimit -Su; ulimit -Hu; ulimit -Sn; ulimit -Hn'\n</code></pre>\n<p>The limits are for the new sessions. <code>su -</code> with the <code>-</code> makes a new login.</p>\n<h3>Good to know</h3>\n<ul>\n<li><code>/etc/environment</code> also gives variables to everybody, but it is not a script: only lines with <code>NAME=value</code>.</li>\n<li>A program that cron or systemd starts does not read these files.</li>\n<li><code>ulimit -a</code> shows all the limits of the session, and <code>/proc/&lt;pid&gt;/limits</code> the ones of a process.</li>\n<li><code>loginctl</code> lists the sessions, and <code>systemctl set-property user-1001.slice MemoryMax=1G</code> limits everything that one user runs together.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man bash</code> (the part INVOCATION), <code>man limits.conf</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/limits.conf.5.html\" target=\"_blank\" rel=\"noopener\">limits.conf(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "shared-folder",
+      "title": "Share a folder between users",
+      "domain": "Users and Groups",
+      "topics": [
+        "access-control-lists"
+      ],
+      "minutes": 7,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The group works together",
+          "points": 4
+        },
+        {
+          "name": "Eva reads, and does not write",
+          "points": 3
+        },
+        {
+          "name": "It is closed to the others, and nothing else changed",
+          "points": 3
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>On <code>lab-cp</code>, the group <code>design</code> works in <code>/srv/design</code>. The users <code>ana</code> and <code>rui</code> are in\nthe group. <code>eva</code> is from another team, and <code>guest</code> is from another company.</p>\n<h3>Requirements</h3>\n<ul>\n<li><code>ana</code> and <code>rui</code> can create files in <code>/srv/design</code>, and change the files of each other</li>\n<li><code>eva</code> can read everything, but not change it</li>\n<li>The rules are also for the new files and the new folders, without any other command</li>\n<li>Nobody else enters. <code>guest</code> can not read anything</li>\n<li>The files belong to the same users as before, and only <code>script.sh</code> can run</li>\n</ul>",
+      "solution": "<p>The normal permissions have one owner, one group and the others. An ACL adds more users and groups, and a default ACL goes to each new file.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Close the folder to the others</h3>\n<pre><code class=\"language-bash\">chmod -R o= /srv/design\n</code></pre>\n<h3>2. Give the permissions, now and for the new files</h3>\n<pre><code class=\"language-bash\">setfacl -R -m g:design:rwX,u:eva:rX /srv/design\nsetfacl -R -d -m g:design:rwX,u:eva:rX,o::- /srv/design\n</code></pre>\n<ul>\n<li>The capital <code>X</code> gives the permission to enter the folders, and does not turn the files into programs</li>\n<li>The first command changes what exists. The second one, with <code>-d</code>, writes the default for the new files. You need both</li>\n</ul>\n<h3>3. Confirm</h3>\n<pre><code class=\"language-bash\">getfacl /srv/design\nsu ana -c 'touch /srv/design/test'\nsu rui -c 'echo ok &gt;&gt; /srv/design/test' &amp;&amp; rm /srv/design/test\n</code></pre>\n<pre><code class=\"language-bash\">su eva -c 'cat /srv/design/colors.txt'\nsu guest -c 'ls /srv/design'\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>ls -l</code> shows a <code>+</code> at the end of the permissions when there is an ACL.</li>\n<li>The <code>mask</code> in <code>getfacl</code> is the maximum for the groups and the other users. <code>chmod g=r</code> changes it, and can take away what the ACL gives.</li>\n<li>Without ACLs, <code>chmod g+s &lt;folder&gt;</code> gives the group of the folder to the new files. But they are only to read for the group, unless the <code>umask</code> is <code>002</code>.</li>\n<li><code>setfacl -b &lt;file&gt;</code> removes the ACL. <code>chmod +t &lt;folder&gt;</code> lets only the owner delete each file, as in <code>/tmp</code>.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man setfacl</code>, <code>man getfacl</code>, <code>man acl</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/acl.5.html\" target=\"_blank\" rel=\"noopener\">acl(5)</a></li>\n</ul>"
+    },
+    {
+      "id": "user-accounts",
+      "title": "Prepare the accounts of a team",
+      "domain": "Users and Groups",
+      "topics": [
+        "local-accounts"
+      ],
+      "minutes": 8,
+      "points": 10,
+      "checks": [
+        {
+          "name": "The two users and the group are right",
+          "points": 4
+        },
+        {
+          "name": "The dates are right",
+          "points": 2
+        },
+        {
+          "name": "Tom does not enter, and his files stay",
+          "points": 2
+        },
+        {
+          "name": "The group can restart nginx, and nothing else",
+          "points": 2
+        }
+      ],
+      "statement": "<h3>Node</h3>\n<p>Work on <code>lab-cp</code>. You can use <code>sudo</code> without a password.</p>\n<pre><code class=\"language-bash\">seatrials ssh lab-cp\n</code></pre>\n<h3>Task</h3>\n<p>On <code>lab-cp</code>, Ana and Rui join the team of the website, and Tom leaves the company. The\nusers <code>ana</code> and <code>rui</code> do not exist, and <code>tom</code> does.</p>\n<h3>Requirements</h3>\n<ul>\n<li>The group <code>web</code> has the number 3000. <code>ana</code> and <code>rui</code> are in it, and each one has a group of their own</li>\n<li><code>ana</code> has the number 3001, a home folder, and the shell Bash. <code>rui</code> has the number 3002, no home folder, and can not log in</li>\n<li>The account of <code>rui</code> ends on 31 December 2027</li>\n<li>The password of <code>ana</code> lasts 90 days, and she gets a warning 14 days before</li>\n<li><code>tom</code> can not enter in any way, and keeps his files</li>\n<li>The group <code>web</code> can run <code>systemctl restart nginx</code> as root without a password, and nothing else</li>\n</ul>",
+      "solution": "<p><code>useradd</code> creates the account, <code>chage</code> controls the dates, and <code>sudo</code> gives one command and not everything.</p>\n<p>Run every command on <code>lab-cp</code>, as root: <code>sudo -i</code>.</p>\n<h3>1. Create the group and the users</h3>\n<pre><code class=\"language-bash\">groupadd -g 3000 web\nuseradd -u 3001 -m -s /bin/bash -G web ana\nuseradd -u 3002 -M -s /usr/sbin/nologin -G web -e 2027-12-31 rui\n</code></pre>\n<ul>\n<li><code>-G</code> is for the other groups. <code>-g</code> would change the main one</li>\n<li><code>-m</code> creates the home folder, and <code>-M</code> does not</li>\n</ul>\n<h3>2. Control the password</h3>\n<pre><code class=\"language-bash\">chage -M 90 -W 14 ana\nchage -l ana\n</code></pre>\n<p><code>passwd ana</code> gives her a password. She can change it at the first login with <code>chage -d 0 ana</code>.</p>\n<h3>3. Close an account</h3>\n<pre><code class=\"language-bash\">usermod --lock --expiredate 1 --shell /usr/sbin/nologin tom\nrm /etc/sudoers.d/tom\n</code></pre>\n<p><code>--lock</code> closes only the password, and an SSH key would still work. A date in the past closes the whole account.</p>\n<h3>4. Give one command to the group</h3>\n<pre><code class=\"language-bash\">cat &gt; /etc/sudoers.d/web &lt;&lt;'EOF'\n%web ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx\nEOF\nchmod 440 /etc/sudoers.d/web\nvisudo -c\n</code></pre>\n<p><code>visudo -c</code> looks for mistakes. With a mistake, sudo can stop working for everybody, so use <code>visudo -f /etc/sudoers.d/web</code> to write the file.</p>\n<h3>5. Confirm</h3>\n<pre><code class=\"language-bash\">id ana; id rui\nsudo -l -U ana\nchage -l tom\n</code></pre>\n<h3>Good to know</h3>\n<ul>\n<li><code>userdel -r tom</code> deletes the user and the files. Look for other files first: <code>find / -user tom</code>.</li>\n<li><code>usermod -G web ana</code> without <code>-a</code> takes her out of all the other groups. Use <code>usermod -aG</code>.</li>\n<li>The defaults for new users are in <code>/etc/login.defs</code> and <code>/etc/default/useradd</code>, and the files of a new home are in <code>/etc/skel</code>.</li>\n<li>A <code>*</code> in a sudo rule accepts much more than you think. Write the whole command.</li>\n</ul>\n<h3>Read more</h3>\n<ul>\n<li><code>man useradd</code>, <code>man chage</code>, <code>man sudoers</code></li>\n<li><a href=\"https://manpages.ubuntu.com/manpages/noble/man5/sudoers.5.html\" target=\"_blank\" rel=\"noopener\">sudoers(5)</a></li>\n</ul>"
+    }
+  ]
+}

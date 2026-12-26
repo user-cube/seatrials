@@ -1,0 +1,33 @@
+summary:
+  en: The users are on a server. SSSD brings them to this machine.
+  pt: Os utilizadores estão num servidor. O SSSD trá-los para esta máquina.
+concepts:
+  - term:
+      en: sssd.conf
+      pt: sssd.conf
+    text:
+      en: id_provider, ldap_uri, ldap_search_base. Mode 600.
+      pt: id_provider, ldap_uri, ldap_search_base. Modo 600.
+  - term:
+      en: NSS
+      pt: NSS
+    text:
+      en: "sss in /etc/nsswitch.conf: who the users are."
+      pt: "sss em /etc/nsswitch.conf: quem são os utilizadores."
+  - term:
+      en: PAM
+      pt: PAM
+    text:
+      en: Checks the password, and mkhomedir creates the home folder.
+      pt: Verifica a password, e o mkhomedir cria a pasta.
+  - term:
+      en: Test
+      pt: Testar
+    text:
+      en: getent passwd <user>, ldapsearch -x
+      pt: getent passwd <utilizador>, ldapsearch -x
+exam:
+  - en: "No login without TLS: SSSD refuses it."
+    pt: "Sem TLS não há login: o SSSD recusa."
+  - en: Old answers? sss_cache -E.
+    pt: Respostas antigas? sss_cache -E.

@@ -1,0 +1,33 @@
+summary:
+  en: NFS shares files, and NBD shares a whole disk.
+  pt: O NFS partilha ficheiros, e o NBD partilha um disco inteiro.
+concepts:
+  - term:
+      en: Server
+      pt: Servidor
+    text:
+      en: /etc/exports, and then exportfs -ra.
+      pt: /etc/exports, e depois exportfs -ra.
+  - term:
+      en: Client
+      pt: Cliente
+    text:
+      en: mount -t nfs <server>:/srv/docs /mnt
+      pt: mount -t nfs <servidor>:/srv/docs /mnt
+  - term:
+      en: root_squash
+      pt: root_squash
+    text:
+      en: root of the client is nobody on the server. This is the default.
+      pt: root do cliente é nobody no servidor. É o valor por omissão.
+  - term:
+      en: NBD
+      pt: NBD
+    text:
+      en: nbd-server, and nbd-client <server> -N <name> /dev/nbd0
+      pt: nbd-server, e nbd-client <servidor> -N <nome> /dev/nbd0
+exam:
+  - en: No space before the parenthesis in /etc/exports.
+    pt: Sem espaço antes do parêntesis em /etc/exports.
+  - en: In /etc/fstab, add _netdev.
+    pt: Em /etc/fstab, junta _netdev.

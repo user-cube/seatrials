@@ -1,0 +1,33 @@
+summary:
+  en: What to run, who runs it, what to do when it fails, when to start.
+  pt: O que correr, quem o corre, o que fazer quando falha, quando arrancar.
+concepts:
+  - term:
+      en: "[Service]"
+      pt: "[Service]"
+    text:
+      en: ExecStart, User, EnvironmentFile, Restart
+      pt: ExecStart, User, EnvironmentFile, Restart
+  - term:
+      en: "[Unit]"
+      pt: "[Unit]"
+    text:
+      en: After is the order. Wants and Requires bring the other one too.
+      pt: After é a ordem. Wants e Requires trazem também o outro.
+  - term:
+      en: "[Install]"
+      pt: "[Install]"
+    text:
+      en: WantedBy=multi-user.target, for enable.
+      pt: WantedBy=multi-user.target, para o enable.
+  - term:
+      en: Change a unit
+      pt: Mudar uma unit
+    text:
+      en: "systemctl edit <name>: only your lines."
+      pt: "systemctl edit <nome>: só as tuas linhas."
+exam:
+  - en: ExecStart needs the whole path.
+    pt: ExecStart precisa do caminho completo.
+  - en: Check it with systemd-analyze verify.
+    pt: Confirma com systemd-analyze verify.

@@ -1,0 +1,33 @@
+summary:
+  en: libvirt runs the virtual machines, and virsh controls it.
+  pt: O libvirt corre as máquinas virtuais, e o virsh controla-o.
+concepts:
+  - term:
+      en: State
+      pt: Estado
+    text:
+      en: virsh list --all, start, shutdown, destroy
+      pt: virsh list --all, start, shutdown, destroy
+  - term:
+      en: Size
+      pt: Tamanho
+    text:
+      en: setvcpus and setmem, with --config for the next start.
+      pt: setvcpus e setmem, com --config para o próximo arranque.
+  - term:
+      en: With the host
+      pt: Com o host
+    text:
+      en: virsh autostart <name>
+      pt: virsh autostart <nome>
+  - term:
+      en: New machine
+      pt: Máquina nova
+    text:
+      en: virt-install, or virsh define with an XML file.
+      pt: virt-install, ou virsh define com um ficheiro XML.
+exam:
+  - en: destroy only turns it off. undefine deletes it.
+    pt: destroy só a desliga. undefine apaga-a.
+  - en: --live is now, --config is after a restart. Use both.
+    pt: --live é agora, --config é depois de reiniciar. Usa os dois.
