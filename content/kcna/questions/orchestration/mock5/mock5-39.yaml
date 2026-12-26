@@ -18,7 +18,6 @@ whyNot:
   At the DNS records of the Service:
     en: DNS only matters when there are Pods to reach.
     pt: O DNS só importa quando há Pods a que chegar.
-source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+source: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
+reviewedBy:
+  - user-cube

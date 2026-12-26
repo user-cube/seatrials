@@ -6,8 +6,8 @@ wrong:
   - The GitOps agent is not allowed to apply Secret objects from Git
   - The cluster rejects Secrets that come from Git
 explanation:
-  en: A Secret manifest only has base64, which anyone can decode. Encrypt the values before you commit them, or keep them in an external secret store that the cluster reads.
-  pt: Um manifesto de Secret só tem base64, que qualquer pessoa consegue descodificar. Cifra os valores antes do commit, ou guarda-os num cofre externo que o cluster lê.
+  en: A Secret manifest has the values in plain text or in base64, which anyone can decode. Encrypt the values before you commit them, or keep them in an external secret store that the cluster reads.
+  pt: Um manifesto de Secret tem os valores em texto simples ou em base64, que qualquer pessoa consegue descodificar. Cifra os valores antes do commit, ou guarda-os num cofre externo que o cluster lê.
 whyNot:
   Git cannot store files that contain base64:
     en: base64 is plain text, and Git stores it like any other.
@@ -19,6 +19,5 @@ whyNot:
     en: The API server does not know where a manifest came from.
     pt: O API server não sabe de onde veio um manifesto.
 source: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+reviewedBy:
+  - user-cube

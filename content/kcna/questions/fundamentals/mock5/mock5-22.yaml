@@ -6,8 +6,8 @@ wrong:
   - It removes files from the image after the build
   - It lists files that the container cannot open
 explanation:
-  en: Files listed there are never sent to the builder, so COPY cannot add them by mistake. This keeps secrets and large folders out, and the build is faster.
-  pt: Os ficheiros indicados nunca são enviados para o builder, por isso o COPY não os pode acrescentar por engano. Isto deixa de fora segredos e pastas grandes, e o build fica mais rápido.
+  en: Files listed there stay out of the build context, so COPY cannot add them by mistake. This keeps secrets and large folders out, and the build is faster.
+  pt: Os ficheiros indicados ficam fora do build context, por isso o COPY não os pode acrescentar por engano. Isto deixa de fora segredos e pastas grandes, e o build fica mais rápido.
 whyNot:
   It hides files from users of the container:
     en: A file that was left out is not in the image at all.
@@ -19,6 +19,5 @@ whyNot:
     en: File permissions do that. This file only matters for the build.
     pt: Isso fazem as permissões dos ficheiros. Este ficheiro só importa no build.
 source: https://docs.docker.com/build/concepts/context/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+reviewedBy:
+  - user-cube

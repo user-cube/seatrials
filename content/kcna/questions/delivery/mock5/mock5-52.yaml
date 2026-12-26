@@ -21,4 +21,6 @@ whyNot:
 source: https://kubernetes.io/docs/tasks/debug/debug-cluster/kubectl-node-debug/
 aiReviewedBy:
   - ChatGPT Sol 6.1
-reviewedBy: []
+  - Claude Opus 5.6
+reviewedBy:
+  - user-cube

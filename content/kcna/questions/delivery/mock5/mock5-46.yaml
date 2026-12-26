@@ -18,7 +18,6 @@ whyNot:
   The rollout is undone if a probe fails once:
     en: A failed probe only delays the rollout. Kubernetes does not undo it by itself.
     pt: Uma probe que falha só atrasa o rollout. O Kubernetes não o desfaz sozinho.
-source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+source: https://kubernetes.io/docs/concepts/workloads/pods/probes/
+reviewedBy:
+  - user-cube

@@ -18,7 +18,6 @@ whyNot:
   It cuts the power of a node that fails:
     en: The name comes from electricity, but the pattern works on requests.
     pt: O nome vem da eletricidade, mas o padrão atua sobre pedidos.
-source: https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/
-aiReviewedBy:
-  - ChatGPT Sol 6.1
-reviewedBy: []
+source: https://istio.io/latest/docs/concepts/traffic-management/#circuit-breakers
+reviewedBy:
+  - user-cube
