@@ -5,6 +5,9 @@ export interface NewsEntry { date: string; exam?: string; page: Page; text: Reco
 
 // The newest first. Only what matters to people who study here, in one sentence: every other change is in the releases on GitHub.
 export const NEWS: NewsEntry[] = [
+  { date: '2026-12-26', page: 'exams', text: {
+    en: ['The KCNA is ready, the CKA is in review, and the other exams are at an early stage', 'The exams at an early stage are now marked as Alpha. You can use them, but they can contain several mistakes, so check what looks wrong in the official pages. The seatrials tool marks them as experimental.'],
+    pt: ['O KCNA está pronto, o CKA está em revisão, e os outros exames estão numa fase inicial', 'Os exames numa fase inicial têm agora a marca Alpha. Já os podes usar, mas podem conter vários erros, por isso confirma nas páginas oficiais o que te parecer errado. A ferramenta seatrials marca-os como experimentais.'] } },
   { date: '2026-12-25', exam: 'cka', page: 'tasks', text: {
     en: ['8 new tasks', 'Half of them are about troubleshooting. Every topic of the exam now has at least one task.'],
     pt: ['8 tarefas novas', 'Metade é sobre resolução de problemas. Cada tema do exame já tem pelo menos uma tarefa.'] } },

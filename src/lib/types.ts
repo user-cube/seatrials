@@ -8,7 +8,7 @@ export type Page = SitePage | 'home' | 'mocks' | 'topics' | 'notes' | 'reference
 export type Maturity = 'alpha' | 'beta';
 
 /** One line of public/exams/index.json. "soon" exams only show a card. The ones with
- * a "maturity" work, but are not complete: nobody has reviewed an "alpha" exam yet.
+ * a "maturity" work, but are not complete: an "alpha" exam is at an early stage, and can contain several mistakes.
  * "review" shows a second label: somebody is checking the content now.
  * "lab" exams are hands-on: they have tasks (lab.json) in place of questions, and the build counts them in "tasks".
  * For the others it counts every question in "bank", and the "mocks". "questions", "minutes" and "pass" are the rules of the real exam. */
