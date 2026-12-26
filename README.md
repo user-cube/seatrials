@@ -71,7 +71,7 @@ seatrials cka --exam             # a mock exam, against the clock
 
 ### Open labs
 
-The tool also makes machines without a task. Choose the number of masters and workers, a cluster or empty machines, the version of Kubernetes and the tools, and [the Open labs page](https://seatrials.ruicoelho.dev/labs) gives you the command.
+The tool also makes machines without a task. Choose the number of masters and workers, a cluster or empty machines, the version of Kubernetes and the tools of an exam, from the CKA to the ones of the Golden Kubestronaut, and [the Open labs page](https://seatrials.ruicoelho.dev/labs) gives you the command.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/labs-dark.png">

@@ -228,10 +228,10 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--up);border:1p
 .vm{margin:0;width:128px;padding:12px 10px;border-radius:8px;text-align:center;color:#0b1d3c;background:var(--c);border:2px solid var(--c)}.vm b,.vm small{display:block}.vm small{font-size:14px;line-height:1.3}.vm.cp{--c:var(--p1)}.vm.w{--c:#5fd6c1}.vm.lb{--c:#8ac6f2}.vm.bare{background:none;color:var(--ink);border-style:dashed}
 .cost{font-weight:650}#labs .lasts h3{font-size:17px;margin:0 0 8px}#labs .cmd{max-width:640px}@media(min-width:760px){#labs .lasts.two{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:599px){.vm{width:calc(33.3% - 7px);padding:10px 4px}.vm b{font-size:15px}.vm small{font-size:12.5px}}
-.vm small{color:inherit}.pick .seg button{white-space:nowrap;flex:auto}
+.vm small{color:inherit}.pick .seg{flex-wrap:wrap}.pick .seg button{white-space:nowrap;flex:auto;padding-inline:11px}
 @media(max-width:759px){#nav-main.site{grid-auto-columns:auto}#nav-main.site a{padding-inline:0;font-size:12px}}
 .dock .has{gap:6px;padding-top:12px;border-top:1px dashed var(--line)}.has li,.has button{margin:0;font-size:15px;font-weight:650;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px}div.has{display:flex;flex-wrap:wrap;justify-content:center}.has button{min-height:40px;padding-inline:15px;color:var(--soft);border-style:dashed}.has [aria-pressed=true]{background:var(--act);color:var(--onact);border:1px solid var(--act)}
-@media(max-width:599px){.pick>div{max-width:100%}.pick .seg{flex-wrap:wrap}.pick .seg button{padding-inline:12px}}
+@media(max-width:599px){.pick>div{max-width:100%}.pick .seg button{padding-inline:12px}}
 /* The cluster map */
 #cluster .page{gap:22px}#cluster .seg{flex-wrap:wrap;margin:0;justify-self:start}.cluster{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:30px 12px}
 .plane,.node{display:grid;gap:10px;padding:10px 12px 12px;border-radius:14px;background:var(--up);align-content:start}.plane{grid-column:1/-1;grid-template-columns:repeat(3,1fr);--c:var(--p1);row-gap:44px}.plane h2,.node h2{grid-column:1/-1;font-size:15px;font-weight:650;letter-spacing:0;color:var(--soft);margin:0 0 -4px}.plane h2{margin-bottom:-38px}
