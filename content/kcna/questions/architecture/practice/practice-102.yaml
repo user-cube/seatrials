@@ -12,5 +12,11 @@ whyNot:
   Incubating:
     en: It is the next level, for projects with more adoption.
     pt: É o nível seguinte, para projetos com mais adoção.
+  Graduated:
+    en: It is the highest level, for stable projects that are widely adopted.
+    pt: É o nível mais alto, para projetos estáveis e muito adotados.
+  Archived:
+    en: It is for projects that are no longer active.
+    pt: É para projetos que já não estão ativos.
 source: https://github.com/cncf/toc/blob/HEAD/process/README.md
 reviewedBy: []

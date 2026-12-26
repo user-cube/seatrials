@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: A claim gets at least what it asked for, and the volume may be larger. One volume binds to one claim only, so no other claim can use the space that is left.
   pt: Um pedido recebe pelo menos o que pediu, e o volume pode ser maior. Cada volume liga-se a um só pedido, por isso nenhum outro pode usar o espaço que sobra.
+whyNot:
+  The PVC stays Pending until a 5 GiB volume exists:
+    en: The size does not have to be the same. A larger volume also works.
+    pt: O tamanho não tem de ser igual. Um volume maior também serve.
+  The volume is split, and 5 GiB stay free for others:
+    en: A volume is never split between claims.
+    pt: Um volume nunca é dividido entre pedidos.
+  The volume is reduced to 5 GiB before it is bound:
+    en: Kubernetes does not reduce volumes.
+    pt: O Kubernetes não reduz volumes.
 source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
 reviewedBy: []

@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: The control plane turns your rules into configuration for the proxies. The requests themselves pass only through the proxies, which are the data plane.
   pt: O control plane transforma as tuas regras em configuração para os proxies. Os pedidos passam só pelos proxies, que são o data plane.
+whyNot:
+  It forwards every request between the services itself:
+    en: The proxies do that. They are the data plane.
+    pt: Isso fazem os proxies, que são o data plane.
+  It builds the container images used by the services:
+    en: Images are built before the deployment, usually in the CI.
+    pt: As imagens são construídas antes do deployment, normalmente no CI.
+  It replaces the CNI plugin that gives Pods an address:
+    en: The Pods still get their address from the CNI plugin.
+    pt: Os Pods continuam a receber o endereço do plugin CNI.
 source: https://istio.io/latest/docs/ops/deployment/architecture/
 reviewedBy: []

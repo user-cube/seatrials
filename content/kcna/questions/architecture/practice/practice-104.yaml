@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: If one company owned the project, it could decide alone and shut out the others. Neutral governance builds trust, so competing companies can contribute to the same project.
   pt: Se uma empresa fosse dona do projeto, podia decidir sozinha e excluir as outras. A governação neutra cria confiança e permite que empresas concorrentes contribuam para o mesmo projeto.
+whyNot:
+  So that the projects can be sold to the company that bids most:
+    en: "A neutral home avoids exactly that: one company owning the project."
+    pt: "Uma casa neutra evita precisamente isso: uma empresa ser dona do projeto."
+  So that only non-profit organizations may use the source code:
+    en: Anyone may use the code, companies included.
+    pt: Qualquer um pode usar o código, incluindo empresas.
+  So that each project is maintained by exactly one large vendor:
+    en: "The goal is the opposite: maintainers from several companies."
+    pt: "O objetivo é o contrário: maintainers de várias empresas."
 source: https://github.com/cncf/foundation/blob/HEAD/charter.md
 reviewedBy: []

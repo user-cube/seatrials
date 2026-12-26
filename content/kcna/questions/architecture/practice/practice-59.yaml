@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: It is the highest level, for projects that have already proved themselves. It requires production adoption and a security audit, among other things.
   pt: É o nível mais alto, para projetos que já deram provas. Exige, entre outras coisas, adoção em produção e uma auditoria de segurança.
+whyNot:
+  It has been merged into the core Kubernetes repository:
+    en: Each project keeps its own repositories. The level does not change that.
+    pt: Cada projeto mantém os seus repositórios. O nível não muda isso.
+  It is no longer maintained and should be replaced soon:
+    en: That is closer to Archived.
+    pt: Isso está mais perto de Archived.
+  It has become a commercial product sold by the CNCF:
+    en: CNCF projects are open source. The CNCF does not sell them.
+    pt: Os projetos da CNCF são open source. A CNCF não os vende.
 source: https://github.com/cncf/toc/blob/HEAD/process/README.md
 reviewedBy: []

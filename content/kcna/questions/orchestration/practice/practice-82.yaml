@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: The namespace only goes away after everything in it is gone, and a finalizer can hold that back. Find what is left in the namespace and why its controller cannot clean it up.
   pt: O namespace só desaparece depois de tudo o que tem dentro, e um finalizer pode travar isso. Descobre o que resta no namespace e porque é que o controller não o consegue limpar.
+whyNot:
+  The namespace holds more than one hundred running Pods:
+    en: Many Pods can make it slower, but they do not block it.
+    pt: Muitos Pods podem torná-lo mais lento, mas não o bloqueiam.
+  The namespace has no ResourceQuota that applies to it:
+    en: A ResourceQuota is optional and does not affect the deletion.
+    pt: Uma ResourceQuota é opcional e não afeta a eliminação.
+  Its name is also used as a label on one of the nodes:
+    en: Labels on nodes have no link to the namespace.
+    pt: As labels dos nós não têm ligação ao namespace.
 source: https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/
 reviewedBy: []

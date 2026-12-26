@@ -9,8 +9,14 @@ explanation:
   en: It has at least one request, but does not meet the rules for Guaranteed.
   pt: Tem pelo menos um request, mas não cumpre as regras de Guaranteed.
 whyNot:
+  Guaranteed:
+    en: That needs CPU and memory limits equal to the requests.
+    pt: Para isso são precisos limits de CPU e memória iguais aos requests.
   BestEffort:
     en: That needs no requests or limits at all. One request is enough to leave it.
     pt: Exige não haver requests nem limits. Basta um request para deixar de o ser.
+  Critical:
+    en: There is no QoS class with this name.
+    pt: Não há nenhuma classe de QoS com este nome.
 source: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
 reviewedBy: []

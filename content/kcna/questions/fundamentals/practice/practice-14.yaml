@@ -15,5 +15,8 @@ whyNot:
   The rule must be met to schedule, and running Pods are evicted later:
     en: '"IgnoredDuringExecution" means that running Pods are left alone.'
     pt: '"IgnoredDuringExecution" quer dizer que não se mexe nos Pods que já correm.'
+  The rule is checked only after the Pod has started on some node:
+    en: "It is the opposite: it counts during scheduling and is ignored later."
+    pt: "É o contrário: conta no agendamento e é ignorada depois."
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
 reviewedBy: []

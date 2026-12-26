@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: The runtime captures stdout and stderr. Files inside the container do not show up.
   pt: O runtime captura stdout e stderr. Ficheiros dentro do container não aparecem.
+whyNot:
+  To a file inside the /var/log directory:
+    en: kubectl logs does not read files inside the container.
+    pt: O kubectl logs não lê ficheiros dentro do container.
+  To a table in an external database:
+    en: kubectl logs only shows what the runtime captured, not a database.
+    pt: O kubectl logs só mostra o que o runtime capturou, não uma base de dados.
+  To an annotation on its own Pod:
+    en: Annotations hold small notes about an object, not logs.
+    pt: As annotations guardam pequenas notas sobre um objeto, não logs.
 source: https://kubernetes.io/docs/concepts/cluster-administration/logging/
 reviewedBy: []

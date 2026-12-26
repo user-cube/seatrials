@@ -12,5 +12,11 @@ whyNot:
   Chart.yaml:
     en: "It describes the chart: name, version and dependencies."
     pt: "Descreve o chart: nome, versão e dependências."
+  templates.yaml:
+    en: Templates live in the templates folder, and hold no default values.
+    pt: Os templates ficam na pasta templates e não têm os valores por omissão.
+  defaults.json:
+    en: Helm does not use a file with this name.
+    pt: O Helm não usa nenhum ficheiro com este nome.
 source: https://helm.sh/docs/topics/charts/
 reviewedBy: []

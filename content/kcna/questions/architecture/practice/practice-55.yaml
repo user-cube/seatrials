@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: It reads the source, such as the length of a queue, and adjusts the replicas to the work waiting. KEDA works with the HPA and can scale to zero.
   pt: Lê a origem, como o tamanho de uma fila, e ajusta as réplicas ao trabalho em espera. O KEDA trabalha com o HPA e permite escalar até zero.
+whyNot:
+  Knative Build:
+    en: It was for building images. Scaling is not its purpose.
+    pt: Servia para construir imagens. Escalar não é a sua função.
+  Keycloak:
+    en: It manages users and logins.
+    pt: Gere utilizadores e autenticação.
+  Kubeflow:
+    en: It is a platform for machine learning.
+    pt: É uma plataforma para machine learning.
 source: https://github.com/kedacore/keda
 reviewedBy: []

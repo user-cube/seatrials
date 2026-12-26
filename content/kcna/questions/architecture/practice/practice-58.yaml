@@ -9,8 +9,14 @@ explanation:
   en: Google created Kubernetes and donated it to the CNCF, as its first project. The CNCF is part of the Linux Foundation.
   pt: A Google criou o Kubernetes e doou-o à CNCF, como primeiro projeto. A CNCF faz parte da Linux Foundation.
 whyNot:
+  Apache Software Foundation:
+    en: It hosts other open source projects, such as Kafka.
+    pt: Acolhe outros projetos open source, como o Kafka.
   Open Container Initiative:
     en: The OCI maintains container standards. It does not host Kubernetes.
     pt: A OCI mantém normas de containers. Não acolhe o Kubernetes.
+  Google Cloud Platform:
+    en: It is a commercial cloud. Google created Kubernetes, but donated it.
+    pt: É uma cloud comercial. A Google criou o Kubernetes, mas doou-o.
 source: https://github.com/cncf/foundation/blob/HEAD/charter.md
 reviewedBy: []

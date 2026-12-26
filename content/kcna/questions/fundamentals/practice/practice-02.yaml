@@ -12,5 +12,11 @@ whyNot:
   The scheduler moves the Pod to a new node:
     en: The container restarts in the same Pod, on the same node.
     pt: O container reinicia no mesmo Pod, no mesmo nó.
+  The Service stops sending it any traffic:
+    en: That is what a failed readiness probe does.
+    pt: Isso é o que faz uma readiness probe que falha.
+  The Deployment rolls back to the old image:
+    en: A Deployment does not roll back by itself.
+    pt: Um Deployment não volta atrás sozinho.
 source: https://kubernetes.io/docs/concepts/workloads/pods/probes/
 reviewedBy: []

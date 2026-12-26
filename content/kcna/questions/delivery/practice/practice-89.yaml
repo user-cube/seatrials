@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: This way, an image with a serious flaw does not reach the cluster. Scan again later too, since new vulnerabilities are found in old images.
   pt: Assim, uma imagem com uma falha grave não chega ao cluster. Convém repetir o scan mais tarde, porque surgem vulnerabilidades novas em imagens antigas.
+whyNot:
+  Only after users have reported a security problem:
+    en: By then the image is already running, and the damage may be done.
+    pt: Nessa altura a imagem já está a correr, e o mal pode estar feito.
+  Only once a year, as a part of the external audit:
+    en: New vulnerabilities appear all the time, so once a year is too late.
+    pt: Surgem vulnerabilidades novas a toda a hora, por isso uma vez por ano é tarde demais.
+  Never, because the base images are always secure:
+    en: Base images can have vulnerabilities too.
+    pt: As imagens base também podem ter vulnerabilidades.
 source: https://kubernetes.io/docs/concepts/security/cloud-native-security/
 reviewedBy: []

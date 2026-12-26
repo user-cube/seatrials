@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: auth can-i asks the API server and answers yes or no, without creating anything. With --as you can test the permissions of another user or ServiceAccount.
   pt: O auth can-i pergunta ao API server e responde yes ou no, sem criar nada. Com --as podes testar as permissões de outro utilizador ou ServiceAccount.
+whyNot:
+  kubectl get permissions deployments:
+    en: permissions is not a type of resource.
+    pt: permissions não é um tipo de recurso.
+  kubectl config view --can-create:
+    en: config view shows your kubeconfig, which does not hold permissions.
+    pt: O config view mostra o teu kubeconfig, que não tem permissões.
+  kubectl describe user --deployments:
+    en: Kubernetes has no User object that you can describe.
+    pt: O Kubernetes não tem nenhum objeto User que possas consultar.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i/
 reviewedBy: []

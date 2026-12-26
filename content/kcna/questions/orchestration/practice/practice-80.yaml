@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: The application starts and exits, so its own output usually tells you why.
   pt: A aplicação arranca e termina, por isso o que ela escreveu costuma dizer porquê.
+whyNot:
+  Delete the namespace and then deploy again:
+    en: You would lose everything in it, and the problem would probably come back.
+    pt: Perdias tudo o que lá está, e o problema provavelmente voltava.
+  Add more worker nodes to the same cluster:
+    en: The Pod already has a node. It starts there and then fails.
+    pt: O Pod já tem um nó. Arranca lá e depois falha.
+  Open the Service to traffic from outside:
+    en: Traffic does not fix an application that stops.
+    pt: O tráfego não corrige uma aplicação que para.
 source: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
 reviewedBy: []

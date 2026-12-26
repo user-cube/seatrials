@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: scale changes only the number of replicas, and the Deployment creates or removes Pods to match. In a GitOps cluster, change replicas in Git instead, or the agent may revert it.
   pt: O scale altera só o número de réplicas, e o Deployment cria ou remove Pods para lá chegar. Num cluster com GitOps devias mudar replicas no Git, senão o agente pode reverter.
+whyNot:
+  kubectl resize deployment web --pods=5:
+    en: kubectl has no resize command.
+    pt: O kubectl não tem o comando resize.
+  kubectl rollout deployment web --count=5:
+    en: rollout follows, restarts or undoes updates. It does not set the number of replicas.
+    pt: O rollout acompanha, reinicia ou desfaz atualizações. Não define o número de réplicas.
+  kubectl expose deployment web --replicas=5:
+    en: expose creates a Service.
+    pt: O expose cria um Service.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_scale/
 reviewedBy: []

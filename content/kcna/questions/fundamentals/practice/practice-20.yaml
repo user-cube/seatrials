@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: Docker builds standard images, so containerd and CRI-O run them without changes. Only the way the kubelet talks to the runtime changed.
   pt: O Docker cria imagens normalizadas, por isso o containerd e o CRI-O correm-nas sem alterações. Só mudou a forma como o kubelet fala com o runtime.
+whyNot:
+  They are converted into VM images by the kubelet at start:
+    en: The kubelet does not convert images.
+    pt: O kubelet não converte imagens.
+  They are rebuilt by containerd each time a Pod is created:
+    en: Nothing is rebuilt. The runtime uses the image as it is.
+    pt: Nada é reconstruído. O runtime usa a imagem tal como está.
+  They contain a small Docker engine inside of the image:
+    en: An image has the files of the app, not the tool that built it.
+    pt: Uma imagem tem os ficheiros da aplicação, não a ferramenta que a construiu.
 source: https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you/
 reviewedBy: []

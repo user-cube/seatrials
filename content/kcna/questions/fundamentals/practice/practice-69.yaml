@@ -12,5 +12,11 @@ whyNot:
   ENTRYPOINT runs during the build, CMD runs at container start:
     en: Both apply when the container starts. The instruction that runs during the build is RUN.
     pt: Ambos se aplicam quando o container arranca. A instrução que corre durante o build é RUN.
+  ENTRYPOINT is for Linux images, CMD is for Windows images:
+    en: Both exist in images for Linux and for Windows.
+    pt: Ambas existem em imagens para Linux e para Windows.
+  ENTRYPOINT sets the user, CMD sets the working directory:
+    en: Those are the USER and WORKDIR instructions.
+    pt: Isso são as instruções USER e WORKDIR.
 source: https://docs.docker.com/reference/dockerfile/#understand-how-cmd-and-entrypoint-interact
 reviewedBy: []

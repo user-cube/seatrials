@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: Kubernetes only stores the policy. The network plugin applies it, so with a plugin that does not support policies nothing happens, and you get no error. Calico and Cilium support them.
   pt: O Kubernetes só guarda a policy. Quem a aplica é o plugin de rede, por isso com um plugin que não suporta policies nada acontece, e não recebes nenhum erro. O Calico e o Cilium suportam-nas.
+whyNot:
+  The cluster has no Ingress controller installed:
+    en: An Ingress controller handles HTTP from outside. It does not apply these policies.
+    pt: Um Ingress controller trata do HTTP que vem de fora. Não aplica estas políticas.
+  The Pods have no ServiceAccount of their own:
+    en: Every Pod has a ServiceAccount, and policies select Pods by label.
+    pt: Todos os Pods têm uma ServiceAccount, e as políticas escolhem os Pods por label.
+  The cluster DNS has not loaded the new policy:
+    en: DNS resolves names. It does not read policies.
+    pt: O DNS resolve nomes. Não lê políticas.
 source: https://kubernetes.io/docs/concepts/services-networking/network-policies/
 reviewedBy: []

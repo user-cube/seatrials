@@ -9,8 +9,14 @@ explanation:
   en: The project supports kubectl one minor version away from the API server, in both directions. For example, with the API server on 1.36 you can use kubectl 1.35, 1.36 or 1.37.
   pt: O projeto suporta o kubectl a uma versão minor de distância do API server, nos dois sentidos. Por exemplo, com o API server na 1.36 podes usar kubectl 1.35, 1.36 ou 1.37.
 whyNot:
+  Any version of the same major release:
+    en: Only one minor version of difference is supported.
+    pt: Só é suportada uma versão minor de diferença.
   Three minor versions newer only:
     en: Three versions is the limit for the kubelet, and it can only be older, never newer.
     pt: Três versões é o limite do kubelet, e só pode ser mais antigo, nunca mais recente.
+  It must match the exact patch version:
+    en: Patch versions can be different. What counts is the minor version.
+    pt: As versões patch podem ser diferentes. O que conta é a versão minor.
 source: https://kubernetes.io/releases/version-skew-policy/
 reviewedBy: []

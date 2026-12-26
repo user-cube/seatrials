@@ -12,5 +12,11 @@ whyNot:
   The application does not use any database or any other service:
     en: It can use a database. What matters is that the instance itself keeps nothing.
     pt: Pode usar uma base de dados. O que conta é a própria instância não guardar nada.
+  The application cannot be restarted without losing some requests:
+    en: "It is the opposite: without local data, a restart is easy."
+    pt: "É o contrário: sem dados locais, reiniciar é fácil."
+  Each user is always served by the same instance of the application:
+    en: That is needed when the instance keeps data about the user.
+    pt: Isso é preciso quando a instância guarda dados do utilizador.
 source: https://glossary.cncf.io/stateless-apps/
 reviewedBy: []

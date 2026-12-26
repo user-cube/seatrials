@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: etcd needs a majority of members to work, and one more member to reach an even number does not help. With 3 members you tolerate 1 failure. With 4 you still tolerate only 1.
   pt: O etcd precisa da maioria dos membros para funcionar, e mais um membro para chegar a um número par não ajuda. Com 3 membros toleras 1 falha. Com 4 continuas a tolerar só 1.
+whyNot:
+  It lets each member store a different part of the data:
+    en: Every member stores all the data.
+    pt: Todos os membros guardam todos os dados.
+  It allows writes to continue without any quorum at all:
+    en: Without quorum, etcd does not accept writes.
+    pt: Sem quorum, o etcd não aceita escritas.
+  It is needed for the members to use different versions:
+    en: Members normally run the same version. The number of members does not matter for that.
+    pt: Os membros correm normalmente a mesma versão. O número de membros não conta para isso.
 source: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
 reviewedBy: []

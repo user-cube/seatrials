@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: A claim stays Pending until there is a volume to bind to. With WaitForFirstConsumer, Pending is also normal until a Pod uses the PVC.
   pt: Um pedido fica em Pending até haver um volume a que se ligar. Com WaitForFirstConsumer, Pending também é normal até existir um Pod que use o PVC.
+whyNot:
+  The Pod that uses it has too many replicas running:
+    en: The claim does not depend on the number of replicas.
+    pt: O pedido não depende do número de réplicas.
+  The Service in front of the Pod has no endpoints:
+    en: A Service has nothing to do with storage.
+    pt: Um Service não tem nada a ver com armazenamento.
+  The container is using more memory than its limit:
+    en: The container would be killed. That does not affect the claim.
+    pt: O container seria terminado. Isso não afeta o pedido.
 source: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
 reviewedBy: []

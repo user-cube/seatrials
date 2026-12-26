@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: It reads the state of the system and translates it into the format that Prometheus understands. node_exporter, for example, exposes the metrics of a Linux host.
   pt: Lê o estado do sistema e traduz-o para o formato que o Prometheus entende. O node_exporter, por exemplo, expõe as métricas de uma máquina Linux.
+whyNot:
+  It sends the alerts from Prometheus to the on-call team:
+    en: That is the job of Alertmanager.
+    pt: Isso é função do Alertmanager.
+  It moves old metrics from Prometheus to cheaper storage:
+    en: That needs a long-term storage system, such as Thanos.
+    pt: Para isso é preciso um sistema de armazenamento de longo prazo, como o Thanos.
+  It draws the dashboards that are based on PromQL queries:
+    en: That is usually done with Grafana.
+    pt: Isso faz-se normalmente com o Grafana.
 source: https://prometheus.io/docs/instrumenting/exporters/
 reviewedBy: []

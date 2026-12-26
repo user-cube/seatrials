@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: "It works as an admission webhook: the API server asks it about each request before saving the object. This way you can require, for example, that every image comes from your own registry."
   pt: "Funciona como um admission webhook: o API server consulta-o sobre cada pedido antes de guardar o objeto. Assim podes exigir, por exemplo, que todas as imagens venham do teu próprio registo."
+whyNot:
+  It scans running containers and stops those that look infected:
+    en: That is runtime security, with tools such as Falco.
+    pt: Isso é runtime security, com ferramentas como o Falco.
+  It encrypts the traffic between the Pods of different namespaces:
+    en: That is usually done by a service mesh or the network plugin.
+    pt: Isso faz normalmente um service mesh ou o plugin de rede.
+  It creates user accounts and stores the passwords of each one:
+    en: Kubernetes does not store user accounts. They come from an outside identity system.
+    pt: O Kubernetes não guarda contas de utilizador. Vêm de um sistema de identidade externo.
 source: https://kubernetes.io/docs/concepts/policy/
 reviewedBy: []

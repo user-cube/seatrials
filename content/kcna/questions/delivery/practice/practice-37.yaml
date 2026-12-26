@@ -12,5 +12,11 @@ whyNot:
   Deploying to production automatically after each single commit:
     en: That is continuous deployment, which comes after CI.
     pt: Isso é continuous deployment, que vem depois do CI.
+  Connecting several clusters so that they share their workloads:
+    en: CI is about the code. It does not connect clusters.
+    pt: O CI trata do código. Não liga clusters.
+  Writing the documentation of the code in the same repository:
+    en: That is a good habit, but CI is about integrating and testing changes.
+    pt: É um bom hábito, mas o CI trata de integrar e testar alterações.
 source: https://glossary.cncf.io/continuous-integration/
 reviewedBy: []

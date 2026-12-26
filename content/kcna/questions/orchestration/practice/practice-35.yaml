@@ -12,5 +12,11 @@ whyNot:
   emptyDir:
     en: It is a new, empty directory for the Pod, not one that already exists on the node.
     pt: É uma pasta nova e vazia para o Pod, não uma que já existe no nó.
+  configMap:
+    en: It mounts the data of a ConfigMap.
+    pt: Monta os dados de um ConfigMap.
+  persistentVolumeClaim:
+    en: It mounts the storage that a claim asked for.
+    pt: Monta o armazenamento que foi pedido num claim.
 source: https://kubernetes.io/docs/concepts/storage/volumes/
 reviewedBy: []

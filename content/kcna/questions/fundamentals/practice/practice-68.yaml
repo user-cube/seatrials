@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: A preferred rule adds to the node's score. A required rule would leave the Pod Pending.
   pt: Uma regra preferred só soma pontos ao nó. Uma regra required deixaria o Pod em Pending.
+whyNot:
+  Required node affinity:
+    en: The Pod would stay Pending if no SSD node had room.
+    pt: O Pod ficava Pending se nenhum nó com SSD tivesse espaço.
+  A NoSchedule taint on SSD nodes:
+    en: It would keep your Pods away from those nodes.
+    pt: Afastava os teus Pods desses nós.
+  nodeName with the SSD node:
+    en: It fixes the Pod to one node, with no alternative.
+    pt: Prende o Pod a um só nó, sem alternativa.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
 reviewedBy: []

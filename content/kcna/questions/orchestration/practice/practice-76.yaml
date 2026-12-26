@@ -12,5 +12,11 @@ whyNot:
   "runAsNonRoot: true":
     en: It limits which user runs the process. That user may still be able to write.
     pt: Limita o utilizador que corre o processo. Esse utilizador pode na mesma escrever.
+  "allowPrivilegeEscalation: false":
+    en: It stops a process from getting more privileges than its parent.
+    pt: Impede um processo de ganhar mais privilégios do que o processo pai.
+  "hostPID: false":
+    en: It keeps the Pod from seeing the processes of the node.
+    pt: Impede o Pod de ver os processos do nó.
 source: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
 reviewedBy: []

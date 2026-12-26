@@ -15,5 +15,8 @@ whyNot:
   It never pulls and fails if the image is not on the node:
     en: That is the Never policy.
     pt: Isso é a política Never.
+  It pulls the image only when the tag is set to latest:
+    en: The tag does not matter for this policy. It only looks at whether the node has the image.
+    pt: A tag não conta para esta política. Só interessa se o nó já tem a imagem.
 source: https://kubernetes.io/docs/concepts/containers/images/
 reviewedBy: []

@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: It counts things that happened, and those only add up. Total requests is a counter. Memory in use is a gauge, because it goes up and down.
   pt: Conta coisas que aconteceram, e essas só se acumulam. Total de pedidos é counter. Memória usada é gauge, porque sobe e desce.
+whyNot:
+  Gauge:
+    en: It is for values that go up and down, such as the memory in use.
+    pt: É para valores que sobem e descem, como a memória em uso.
+  Histogram:
+    en: It counts observations in buckets, such as how long requests take.
+    pt: Conta observações em buckets, como a duração dos pedidos.
+  Summary:
+    en: It summarizes observations, often as percentiles.
+    pt: Resume observações, muitas vezes em percentis.
 source: https://prometheus.io/docs/concepts/metric_types/
 reviewedBy: []

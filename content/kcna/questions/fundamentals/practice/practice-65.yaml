@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: You choose the label that divides the cluster, such as the zone, and the scheduler balances the Pods between the groups. maxSkew sets how uneven the distribution may be.
   pt: Escolhes a label que divide o cluster, como a zona, e o scheduler equilibra os Pods entre os grupos. O maxSkew define quão desigual pode ser a distribuição.
+whyNot:
+  nodeSelector:
+    en: It only limits the nodes a Pod can use. It does not balance the Pods.
+    pt: Só limita os nós que um Pod pode usar. Não equilibra os Pods.
+  PriorityClass:
+    en: It decides which Pods matter more, not where they are spread.
+    pt: Decide que Pods são mais importantes, não como se distribuem.
+  tolerations:
+    en: They let a Pod accept the taints of a node.
+    pt: Permitem que um Pod aceite as taints de um nó.
 source: https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/
 reviewedBy: []

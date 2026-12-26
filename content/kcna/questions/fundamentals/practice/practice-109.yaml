@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: kubectl patch sends only the fields you want to change, which also makes it useful in scripts. kubectl edit opens the whole object in an editor. The other two only show information.
   pt: O kubectl patch envia só os campos que queres mudar, por isso também serve para scripts. O kubectl edit abre o objeto inteiro num editor. Os outros dois só mostram informação.
+whyNot:
+  kubectl edit:
+    en: It opens the whole object in an editor.
+    pt: Abre o objeto inteiro num editor.
+  kubectl explain:
+    en: It shows the documentation of a type of resource.
+    pt: Mostra a documentação de um tipo de recurso.
+  kubectl describe:
+    en: It shows the details of an object, without changing it.
+    pt: Mostra os detalhes de um objeto, sem o alterar.
 source: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch/
 reviewedBy: []

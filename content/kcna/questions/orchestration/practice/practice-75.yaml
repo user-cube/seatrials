@@ -12,5 +12,11 @@ whyNot:
   The Service named api in the default namespace only:
     en: DNS starts with the namespace of the Pod that asks, not with default.
     pt: O DNS começa pelo namespace do Pod que pergunta, não pelo default.
+  The first Pod called api in any of the namespaces:
+    en: A Pod is not found by its name alone. That is what Services are for.
+    pt: Um Pod não se encontra só pelo nome. É para isso que servem os Services.
+  The node called api in the same availability zone:
+    en: The cluster DNS has no records for nodes.
+    pt: O DNS do cluster não tem registos para nós.
 source: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/
 reviewedBy: []

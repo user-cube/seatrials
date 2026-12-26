@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: Only changed layers are rebuilt, pushed and pulled.
   pt: Só as layers alteradas são reconstruídas, enviadas e descarregadas.
+whyNot:
+  Each layer runs in its own isolated container at runtime:
+    en: All the layers together form the filesystem of one container.
+    pt: Todas as layers juntas formam o sistema de ficheiros de um container.
+  Layers encrypt the files of the application on the disk:
+    en: Layers do not encrypt anything.
+    pt: As layers não cifram nada.
+  Layers allow an image to run without a container runtime:
+    en: An image always needs a runtime to run.
+    pt: Uma imagem precisa sempre de um runtime para correr.
 source: https://docs.docker.com/build/cache/
 reviewedBy: []

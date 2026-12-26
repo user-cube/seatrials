@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: The selector says which Pods belong to the Service, and the EndpointSlices list their addresses. The control plane updates EndpointSlices as matching Pods come and go.
   pt: O selector diz que Pods pertencem ao Service, e os EndpointSlices listam os endereços deles. O control plane atualiza os EndpointSlices à medida que os Pods correspondentes aparecem e desaparecem.
+whyNot:
+  A fixed list of Pod names in its manifest:
+    en: Pods change all the time, so a fixed list would soon be wrong.
+    pt: Os Pods mudam a toda a hora, por isso uma lista fixa ficava logo desatualizada.
+  The owner references of each ReplicaSet:
+    en: They link Pods to the ReplicaSet that created them. A Service uses labels.
+    pt: Ligam os Pods ao ReplicaSet que os criou. Um Service usa labels.
+  The IP addresses stored in a ConfigMap:
+    en: A ConfigMap holds settings for applications.
+    pt: Um ConfigMap guarda configurações para aplicações.
 source: https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/
 reviewedBy: []

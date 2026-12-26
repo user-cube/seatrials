@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: It prints the client and server versions, which helps you check version skew.
   pt: Mostra as versões do cliente e do servidor, útil para verificar o desfasamento entre elas.
+whyNot:
+  kubectl cluster-info:
+    en: It shows the addresses of the control plane and of cluster services.
+    pt: Mostra os endereços do control plane e de serviços do cluster.
+  kubectl api-versions:
+    en: It lists the versions of the API, such as apps/v1.
+    pt: Lista as versões da API, como apps/v1.
+  kubectl config view:
+    en: It shows your kubeconfig.
+    pt: Mostra o teu kubeconfig.
 source: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_version/
 reviewedBy: []

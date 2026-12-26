@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: "The admission controller reads the labels of the namespace to know which level to apply. Example: pod-security.kubernetes.io/enforce: restricted. There are also audit and warn modes."
   pt: "O admission controller lê as labels do namespace para saber que nível aplicar. Exemplo: pod-security.kubernetes.io/enforce: restricted. Há também os modos audit e warn."
+whyNot:
+  With annotations on each node:
+    en: The level is set on the namespace. Nodes play no part in it.
+    pt: O nível é definido no namespace. Os nós não contam para isso.
+  With a ConfigMap in kube-system:
+    en: No ConfigMap is needed. The label of each namespace is enough.
+    pt: Não é preciso nenhum ConfigMap. Basta a label de cada namespace.
+  With a toleration on each Pod:
+    en: Tolerations are about scheduling, not security.
+    pt: As tolerations tratam do agendamento, não da segurança.
 source: https://kubernetes.io/docs/concepts/security/pod-security-admission/
 reviewedBy: []

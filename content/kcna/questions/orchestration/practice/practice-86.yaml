@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: "It is the model for the claims: the StatefulSet creates one for each replica. Each replica gets its own PVC and keeps it when it is recreated."
   pt: "É o modelo dos pedidos: o StatefulSet cria um para cada réplica. Cada réplica tem o seu PVC e mantém-no quando é recriada."
+whyNot:
+  With a shared hostPath:
+    en: Every Pod on a node would see the same directory of that node.
+    pt: Todos os Pods de um nó viam a mesma diretoria desse nó.
+  With one PVC for all replicas:
+    en: All replicas would share the same volume.
+    pt: Todas as réplicas partilhavam o mesmo volume.
+  With an emptyDir per node:
+    en: An emptyDir belongs to one Pod and disappears with it.
+    pt: Um emptyDir pertence a um Pod e desaparece com ele.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
 reviewedBy: []

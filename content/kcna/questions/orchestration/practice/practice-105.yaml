@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: The proxies, such as Envoy, handle the requests between services. A separate control plane tells them how to route and secure that traffic.
   pt: Os proxies, como o Envoy, tratam dos pedidos entre serviços. Um control plane à parte diz-lhes como encaminhar e proteger esse tráfego.
+whyNot:
+  The etcd members that store the rules of the mesh:
+    en: etcd belongs to Kubernetes. The data plane is what carries the requests.
+    pt: O etcd pertence ao Kubernetes. O data plane é o que transporta os pedidos.
+  The dashboards that show the traffic of each service:
+    en: Dashboards only show the traffic. They do not carry it.
+    pt: Os dashboards só mostram o tráfego. Não o transportam.
+  The API server and the scheduler of the cluster:
+    en: Those are part of the control plane of Kubernetes.
+    pt: Esses fazem parte do control plane do Kubernetes.
 source: https://istio.io/latest/docs/ops/deployment/architecture/
 reviewedBy: []

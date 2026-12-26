@@ -9,8 +9,14 @@ explanation:
   en: Each bucket counts the values up to a limit, such as requests that took less than 0.5 seconds. With histograms you can estimate percentiles such as p95 latency.
   pt: Cada bucket conta os valores até um limite, como os pedidos que demoraram menos de 0,5 segundos. Com histogramas podes estimar percentis, como a latência p95.
 whyNot:
+  Counter:
+    en: It is one number that only goes up.
+    pt: É um único número que só sobe.
   Gauge:
     en: It is a single value that goes up and down, without buckets.
     pt: É um valor único que sobe e desce, sem buckets.
+  Label:
+    en: It is not a metric type. Labels tell apart the series of a metric.
+    pt: Não é um tipo de métrica. As labels distinguem as séries de uma métrica.
 source: https://prometheus.io/docs/concepts/metric_types/
 reviewedBy: []

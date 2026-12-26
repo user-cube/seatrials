@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: The Pod is waiting for the ConfigMap, and starts by itself once it exists. ConfigMaps and Secrets must be in the same namespace as the Pod.
   pt: O Pod está à espera do ConfigMap e arranca sozinho quando este existir. ConfigMaps e Secrets têm de estar no mesmo namespace do Pod.
+whyNot:
+  Increase the memory limit of the container in the Pod:
+    en: The events point to a ConfigMap, not to a lack of memory.
+    pt: Os eventos apontam para um ConfigMap, não para falta de memória.
+  Delete the node on which the Pod has been scheduled:
+    en: The Pod would wait for the same ConfigMap on any other node.
+    pt: O Pod esperava pelo mesmo ConfigMap em qualquer outro nó.
+  Change the Service type of the Pod to LoadBalancer:
+    en: A Service only affects traffic, not the start of the Pod.
+    pt: Um Service só afeta o tráfego, não o arranque do Pod.
 source: https://kubernetes.io/docs/concepts/configuration/configmap/
 reviewedBy: []

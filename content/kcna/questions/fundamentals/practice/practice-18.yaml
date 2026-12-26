@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: A build starts from another image, and FROM says which one. RUN executes during the build. CMD sets the default command when the container starts.
   pt: Um build parte de outra imagem, e o FROM diz qual. RUN executa durante o build. CMD define o comando por omissão quando o container arranca.
+whyNot:
+  RUN:
+    en: It runs a command during the build.
+    pt: Corre um comando durante o build.
+  COPY:
+    en: It copies files into the image.
+    pt: Copia ficheiros para a imagem.
+  CMD:
+    en: It sets the default command of the container.
+    pt: Define o comando por omissão do container.
 source: https://docs.docker.com/reference/dockerfile/#from
 reviewedBy: []

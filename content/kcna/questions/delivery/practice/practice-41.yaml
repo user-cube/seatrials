@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: "With 4 replicas and maxSurge: 1, there can be up to 5 Pods during the update. maxUnavailable is how many may be missing. revisionHistoryLimit is the history."
   pt: "Com 4 réplicas e maxSurge: 1, pode haver até 5 Pods durante a atualização. maxUnavailable é quantos podem faltar. revisionHistoryLimit é o histórico."
+whyNot:
+  How many Pods may be unavailable during the update:
+    en: That is maxUnavailable.
+    pt: Isso é o maxUnavailable.
+  How many old ReplicaSets are kept for a rollback:
+    en: That is revisionHistoryLimit.
+    pt: Isso é o revisionHistoryLimit.
+  How many seconds to wait before a Pod is replaced:
+    en: It is a number or percentage of Pods, not a time.
+    pt: É um número ou percentagem de Pods, não um tempo.
 source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
 reviewedBy: []

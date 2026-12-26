@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: FinOps brings engineering, finance and business teams together, so that decisions about the cloud take both cost and value into account. It is a way of working, not a tool.
   pt: O FinOps junta as equipas de engenharia, finanças e negócio, para que as decisões sobre a cloud tenham em conta o custo e o valor. É uma forma de trabalhar, não uma ferramenta.
+whyNot:
+  A Kubernetes controller that deletes the Pods that cost the most:
+    en: It is a way of working, not a program that runs in the cluster.
+    pt: É uma forma de trabalhar, não um programa que corre no cluster.
+  A CNCF certification for people who work in finance departments:
+    en: It is a practice, not a certification, and it also involves engineering teams.
+    pt: É uma prática, não uma certificação, e envolve também as equipas de engenharia.
+  A discount that cloud providers give to open source projects:
+    en: Discounts can lower the bill, but FinOps is about how teams decide on spending.
+    pt: Os descontos podem baixar a fatura, mas o FinOps trata de como as equipas decidem os gastos.
 source: https://www.finops.org/introduction/what-is-finops/
 reviewedBy: []

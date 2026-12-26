@@ -9,8 +9,14 @@ explanation:
   en: "The helper shares the network and can share volumes with the app, so it adds functions without changing the app. Examples: service mesh proxies and log agents."
   pt: "O auxiliar partilha a rede e pode partilhar volumes com a aplicação, por isso acrescenta funções sem a alterar. Exemplos: proxies de um service mesh e agentes de logs."
 whyNot:
+  A second cluster that takes over when the first cluster fails:
+    en: That is a plan for disaster recovery. A sidecar is just a container.
+    pt: Isso é um plano de recuperação de desastres. Um sidecar é só um container.
   A Pod that runs on each node to collect the metrics of the node:
     en: That is a DaemonSet. A sidecar lives inside the same Pod as the app.
     pt: Isso é um DaemonSet. Um sidecar vive no mesmo Pod que a aplicação.
+  A Service that forwards the traffic to an external database:
+    en: A Service is a network object. A sidecar runs in the Pod, beside the app.
+    pt: Um Service é um objeto de rede. Um sidecar corre no Pod, ao lado da aplicação.
 source: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
 reviewedBy: []

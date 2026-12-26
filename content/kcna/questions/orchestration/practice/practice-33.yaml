@@ -8,5 +8,15 @@ wrong:
 explanation:
   en: Running says the process exists. READY says it can receive traffic.
   pt: Running diz que o processo existe. READY diz que pode receber tráfego.
+whyNot:
+  Its container has not been assigned to any of the nodes:
+    en: The Pod would be Pending.
+    pt: O Pod estaria Pending.
+  Its container image is still being pulled from a registry:
+    en: The container would be waiting, and the Pod would not be Running.
+    pt: O container estaria à espera, e o Pod não estaria Running.
+  Its container has completed its work and has exited:
+    en: The status would be Completed.
+    pt: O estado seria Completed.
 source: https://kubernetes.io/docs/concepts/workloads/pods/probes/
 reviewedBy: []
