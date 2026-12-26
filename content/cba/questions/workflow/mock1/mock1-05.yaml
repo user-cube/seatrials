@@ -1,0 +1,12 @@
+topic: local-development
+question: Which command creates the files of a new plugin?
+correct: yarn new
+wrong:
+  - yarn add
+  - yarn start
+  - yarn init
+explanation:
+  en: You choose the type, such as a frontend plugin or a backend plugin, and give an ID.
+  pt: Escolhes o tipo, como um plugin de frontend ou de backend, e dás um ID.
+source: https://backstage.io/docs/tooling/cli/module-new/
+reviewedBy: []

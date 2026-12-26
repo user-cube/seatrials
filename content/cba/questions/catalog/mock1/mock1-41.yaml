@@ -1,0 +1,12 @@
+topic: automated-ingestion
+question: What does an entity provider do?
+correct: It brings entities from an external source
+wrong:
+  - It shows entities on a page of the portal
+  - It gives each entity to one of the teams
+  - It checks the permissions for each entity
+explanation:
+  en: "A processor works after it: it validates and changes the entities."
+  pt: "Um processor trabalha depois: valida e altera as entidades."
+source: https://backstage.io/docs/features/software-catalog/life-of-an-entity/
+reviewedBy: []

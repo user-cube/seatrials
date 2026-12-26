@@ -1,0 +1,12 @@
+topic: docker-image
+question: The container starts with two --config files. Which values are used when both have a key?
+correct: The values of the last file
+wrong:
+  - The values of the first file
+  - The shorter of the two values
+  - None, because it is an error
+explanation:
+  en: "In the default image: app-config.yaml, and then app-config.production.yaml."
+  pt: "Na imagem por omissão: app-config.yaml, e depois app-config.production.yaml."
+source: https://backstage.io/docs/deployment/docker/
+reviewedBy: []

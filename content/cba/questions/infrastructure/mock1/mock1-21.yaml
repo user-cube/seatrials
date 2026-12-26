@@ -1,0 +1,12 @@
+topic: configuration
+question: How do you give a token to app-config.yaml, without writing it in the file?
+correct: "token: ${GITHUB_TOKEN}"
+wrong:
+  - "token: @GITHUB_TOKEN"
+  - "token: secret(GITHUB_TOKEN)"
+  - "token: <GITHUB_TOKEN>"
+explanation:
+  en: The value comes from an environment variable, at the start of the process.
+  pt: O valor vem de uma variável de ambiente, no arranque do processo.
+source: https://backstage.io/docs/conf/writing/
+reviewedBy: []

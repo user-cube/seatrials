@@ -1,0 +1,12 @@
+topic: framework
+question: What is Backstage?
+correct: A framework to build a developer portal
+wrong:
+  - A service to host the code of a company
+  - A tool to run pipelines in a cluster
+  - A platform to store container images
+explanation:
+  en: You build your own portal with it. It came from Spotify, and is now a CNCF project.
+  pt: Constróis o teu próprio portal com ele. Nasceu no Spotify, e é agora um projeto da CNCF.
+source: https://backstage.io/docs/overview/what-is-backstage/
+reviewedBy: []

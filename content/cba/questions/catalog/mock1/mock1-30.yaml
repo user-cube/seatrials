@@ -1,0 +1,12 @@
+topic: why-the-catalog
+question: What does a System group in the catalog?
+correct: Components, APIs and resources that work together
+wrong:
+  - People that work together in the same office
+  - Clusters that are in the same region or zone
+  - Templates that were written by the same team
+explanation:
+  en: A Domain groups systems, by a part of the business.
+  pt: Um Domain agrupa systems, por uma parte do negócio.
+source: https://backstage.io/docs/features/software-catalog/system-model/
+reviewedBy: []

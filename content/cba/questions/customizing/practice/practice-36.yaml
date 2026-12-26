@@ -1,0 +1,12 @@
+topic: react-code
+question: What does an empty array mean at the end of useEffect(…, [])?
+correct: Run it once, after the first render
+wrong:
+  - Run it never, because there is no value
+  - Run it after every render, many times
+  - Run it before the first render, only once
+explanation:
+  en: With [id], it runs again when id changes. In development, strict mode runs it twice.
+  pt: Com [id], corre de novo quando o id muda. Em desenvolvimento, o strict mode corre-o duas vezes.
+source: https://react.dev/reference/react/useEffect
+reviewedBy: []

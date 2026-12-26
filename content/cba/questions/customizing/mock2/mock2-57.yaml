@@ -1,0 +1,12 @@
+topic: material-ui
+question: What does <Grid item xs={12} md={4}> do on a small screen, and on a medium one?
+correct: The whole width, and then a third of it
+wrong:
+  - A third of the width, and then the whole width
+  - 12 pixels of the width, and then 4 pixels of it
+  - 12 items in each line, and then 4 items in each
+explanation:
+  en: xs is for all the sizes from the smallest, and md from the medium screens.
+  pt: xs é para todos os tamanhos a partir do mais pequeno, e md a partir dos ecrãs médios.
+source: https://v4.mui.com/components/grid/
+reviewedBy: []

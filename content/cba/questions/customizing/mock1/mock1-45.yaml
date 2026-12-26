@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: The ID of a backend plugin is todo. At which path is its API?
+correct: /api/todo
+wrong:
+  - /todo
+  - /plugins/todo/api
+  - /backend/v1/todo
+explanation:
+  en: Each backend plugin gets its own path, from its ID.
+  pt: Cada plugin de backend tem o seu próprio caminho, a partir do seu ID.
+source: https://backstage.io/docs/backend-system/building-plugins-and-modules/index/
+reviewedBy: []

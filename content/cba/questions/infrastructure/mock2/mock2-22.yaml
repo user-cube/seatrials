@@ -1,0 +1,12 @@
+topic: production
+question: You run Backstage in Kubernetes. Which object do you use for the backend?
+correct: A Deployment
+wrong:
+  - A DaemonSet
+  - A CronJob
+  - A StatefulSet
+explanation:
+  en: "It has no state of its own: the data is in an external PostgreSQL."
+  pt: "Não tem estado próprio: os dados estão num PostgreSQL externo."
+source: https://backstage.io/docs/deployment/k8s/
+reviewedBy: []

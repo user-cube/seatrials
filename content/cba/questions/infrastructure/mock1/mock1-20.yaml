@@ -1,0 +1,12 @@
+topic: configuration
+question: You need a setting only on your computer, and not in Git. Where do you put it?
+correct: app-config.local.yaml
+wrong:
+  - app-config.production.yaml
+  - catalog-info.yaml
+  - packages/app/package.json
+explanation:
+  en: It is loaded after app-config.yaml, and wins. The project ignores it in Git.
+  pt: É carregado depois de app-config.yaml, e ganha. O projeto ignora-o no Git.
+source: https://backstage.io/docs/conf/writing/
+reviewedBy: []

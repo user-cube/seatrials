@@ -1,0 +1,12 @@
+topic: customizing-plugins
+question: Why is a change inside node_modules a bad idea?
+correct: The next install removes it
+wrong:
+  - The browser cannot load it
+  - The linter always rejects it
+  - The backend must approve it
+explanation:
+  en: It is also not in Git. Use the options of the plugin, an override, or yarn patch.
+  pt: Também não está no Git. Usa as opções do plugin, um override, ou yarn patch.
+source: https://yarnpkg.com/concepts/patches
+reviewedBy: []

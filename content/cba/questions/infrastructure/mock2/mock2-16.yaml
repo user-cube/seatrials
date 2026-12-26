@@ -1,0 +1,12 @@
+topic: framework
+question: Which one is not a core feature of Backstage?
+correct: A container registry
+wrong:
+  - Software Catalog
+  - Software Templates
+  - TechDocs
+explanation:
+  en: Backstage shows data from other tools, and does not replace them.
+  pt: O Backstage mostra dados de outras ferramentas, e não as substitui.
+source: https://backstage.io/docs/overview/architecture-overview/
+reviewedBy: []

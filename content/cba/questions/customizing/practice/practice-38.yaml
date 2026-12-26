@@ -1,0 +1,12 @@
+topic: material-ui
+question: Which component of Backstage gives a box with a title, for the page of an entity?
+correct: InfoCard
+wrong:
+  - TitleBar
+  - BoxPanel
+  - PageFrame
+explanation:
+  en: It comes from @backstage/core-components, and uses the Card of Material UI.
+  pt: Vem de @backstage/core-components, e usa o Card do Material UI.
+source: https://backstage.io/docs/plugins/integrating-plugin-into-software-catalog/
+reviewedBy: []

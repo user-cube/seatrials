@@ -1,0 +1,12 @@
+topic: customizing-plugins
+question: Where do you change the title of the app and the name of the organization?
+correct: In app-config.yaml
+wrong:
+  - In catalog-info.yaml
+  - In package.json
+  - In the Dockerfile
+explanation:
+  en: app.title and organization.name.
+  pt: app.title e organization.name.
+source: https://backstage.io/docs/conf/writing/
+reviewedBy: []

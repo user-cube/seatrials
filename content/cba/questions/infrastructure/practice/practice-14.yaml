@@ -1,0 +1,12 @@
+topic: configuration
+question: What does ${HOST:-localhost} mean in app-config.yaml?
+correct: The variable HOST, or localhost if it is empty
+wrong:
+  - The variable HOST, without the word localhost
+  - The variable localhost, with the value of HOST
+  - Two variables, and the app uses the longer one
+explanation:
+  en: Without the default, a missing variable makes the whole value undefined.
+  pt: Sem o valor por omissão, uma variável em falta torna o valor todo undefined.
+source: https://backstage.io/docs/conf/writing/
+reviewedBy: []

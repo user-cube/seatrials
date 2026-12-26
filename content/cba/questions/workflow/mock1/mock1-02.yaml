@@ -1,0 +1,12 @@
+topic: local-projects
+question: You run yarn start in the root of a new app. What starts?
+correct: The frontend and the backend, as two processes
+wrong:
+  - The backend only, and it also builds an image
+  - The frontend only, with an example catalog
+  - All the packages, each one with its own port
+explanation:
+  en: The frontend is on port 3000, and the backend on port 7007.
+  pt: O frontend fica na porta 3000, e o backend na porta 7007.
+source: https://backstage.io/docs/getting-started/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: why-the-catalog
+question: Which problem does the Software Catalog solve?
+correct: Nobody knows which software exists, and who owns it
+wrong:
+  - Nobody knows how to write tests for a big project
+  - The images are too large for the nodes of a cluster
+  - The pipelines are too slow in the middle of the day
+explanation:
+  en: It is one place with all the services, libraries and sites, and with their owners.
+  pt: É um só lugar com todos os serviços, bibliotecas e sites, e com os seus donos.
+source: https://backstage.io/docs/features/software-catalog/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: automated-ingestion
+question: You changed a catalog file five seconds ago, and the portal has the old text. Why?
+correct: The catalog reads the files from time to time
+wrong:
+  - The catalog reads each file only one time
+  - The portal needs a new image for each change
+  - The owner must accept the change in the portal
+explanation:
+  en: You can also refresh the entity on its page. Webhooks make it faster.
+  pt: Também podes atualizar a entidade na página dela. Os webhooks tornam-no mais rápido.
+source: https://backstage.io/docs/features/software-catalog/life-of-an-entity/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: dependencies
+question: How do you move all the @backstage packages to a new release?
+correct: yarn backstage-cli versions:bump
+wrong:
+  - yarn add @backstage/release@latest
+  - npx @backstage/create-app --update
+  - yarn install --immutable --latest
+explanation:
+  en: It changes them together, because the versions of one release are tested together.
+  pt: Muda-os em conjunto, porque as versões de uma release são testadas juntas.
+source: https://backstage.io/docs/getting-started/keeping-backstage-updated/
+reviewedBy: []

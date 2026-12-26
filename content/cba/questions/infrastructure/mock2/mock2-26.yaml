@@ -1,0 +1,12 @@
+topic: client-and-server
+question: How do the built-in plugins use the database?
+correct: Each plugin has its own logical database
+wrong:
+  - All the plugins share the same tables in it
+  - Only the catalog plugin can use a database
+  - Each user has a database for the settings
+explanation:
+  en: So each plugin can change its tables without a problem for the others.
+  pt: Assim, cada plugin pode mudar as suas tabelas sem problemas para os outros.
+source: https://backstage.io/docs/overview/architecture-overview/
+reviewedBy: []

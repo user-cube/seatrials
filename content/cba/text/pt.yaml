@@ -1,0 +1,114 @@
+intro: Exames de treino e perguntas por tema sobre o Backstage, o seu catálogo e os seus plugins. Primeiro estuda, depois testa-te aqui.
+mockp: 60 perguntas em 90 minutos, totalmente em inglês, como no exame real. Podes guardar e continuar depois.
+topicp: O currículo em 19 temas, com resposta imediata. Cada bloco é uma pergunta e fica preenchido quando a acertas.
+mocks:
+  mock1:
+    - "Mock 1: diagnóstico"
+    - Para veres em que ponto estás, depois de estudares
+  mock2:
+    - "Mock 2: ensaio geral"
+    - Outras 60 novas. Guarda-o para os últimos dias
+  mix:
+    - "Mock final: misto"
+    - 60 com os mesmos pesos, a começar pelas que erraste
+  all:
+    - "Boss final: todas as perguntas"
+    - Todas as perguntas do site, mocks e treino, sem relógio. Guarda e continua quando quiseres
+conf:
+  - - app-config.yaml / catalog-info.yaml
+    - Configura o portal / descreve uma peça de software.
+  - - packages / plugins
+    - A aplicação e o backend / os plugins que escreves.
+  - - yarn install / yarn add
+    - O que está nos ficheiros / algo novo.
+  - - yarn tsc / yarn tsc:full
+    - O teu código, rápido / as bibliotecas também, para o CI.
+  - - Host build / multi-stage build
+    - Constrói fora do Docker / tudo dentro do Docker.
+  - - Component / Resource
+    - Software / a infraestrutura de que precisa.
+  - - System / Domain
+    - Agrupa components / agrupa systems.
+  - - Label / anotação
+    - Para filtrar / para ligar a outra ferramenta.
+  - - Entity provider / processor
+    - Traz entidades / valida-as e altera-as.
+  - - "type: url / type: file"
+    - Para produção / para exemplos locais.
+  - - integrations / catalog.providers
+    - Como entrar num host / o que procurar lá.
+  - - Plugin / módulo
+    - Uma funcionalidade / um acrescento a um plugin.
+  - - Service / extension point
+    - O Backstage dá-o a um plugin / um plugin dá-o aos seus módulos.
+  - - props / state
+    - Do pai / do próprio.
+  - - Material UI / Backstage UI
+    - O tema está em JavaScript / o tema está em variáveis CSS.
+labs:
+  - Cria uma aplicação. Precisa de Node.js, Yarn e alguns minutos. Encontra o frontend, o backend e os scripts.
+  - Duas entidades, num ficheiro no teu computador. Abre localhost:3000 e procura checkout. Deixa a correr.
+  - "Num segundo terminal, pergunta à API. Sem token: 401. Depois encontra as relações, e as anotações que não escreveste."
+  - "Na raiz do projeto. Um erro de tipos: o yarn tsc encontra-o, e o yarn start não."
+  - Um plugin de backend. O comando também o acrescenta ao backend.
+  - A variável de ambiente ganha ao ficheiro.
+  - Do código à imagem. O Dockerfile usa os dois ficheiros em dist.
+facts:
+  - - "60"
+    - perguntas de escolha múltipla
+  - - 90 min
+    - online, com vigilante remoto
+  - - 75%
+    - para passar, ou 45 certas
+  - - 250 USD
+    - só o exame, com duas tentativas
+  - - 12 meses
+    - para marcar e fazer
+  - - 2 anos
+    - de validade
+rules:
+  - - Identificação
+    - - Documento original, físico, dentro da validade e emitido pelo Estado, como passaporte, cartão de identificação nacional ou carta de condução.
+      - Tem de mostrar nome, fotografia e assinatura. Documentos biométricos sem assinatura são aceites.
+      - Fotocópias, versões digitais e documentos provisórios não são aceites.
+      - O primeiro e o último nome têm de ser exatamente iguais aos da conta Linux Foundation. Não os podes mudar depois de começar o check-in.
+  - - Computador
+    - - Usa um computador pessoal. Os de trabalho são desaconselhados e as máquinas virtuais não são permitidas.
+      - Um só monitor ativo, microfone a funcionar e uma webcam que possas mover.
+      - Faz o teste de sistema da PSI alguns dias antes e reinicia o computador antes do exame.
+      - Fecha tudo o resto. Desliga a firewall e a análise do antivírus se puderes, e volta a ligá-las no fim.
+  - - Sala e secretária
+    - - Sala sossegada, privada e bem iluminada, com a porta fechada e mais ninguém lá dentro.
+      - Nada em cima nem por baixo da secretária, e sem papéis nas paredes.
+      - Sem janela ou luz forte atrás de ti.
+  - - Check-in
+    - - O botão "Take Exam" abre 30 minutos antes da hora marcada.
+      - Fotografas o documento, tiras uma selfie e mostras a sala com a webcam.
+      - Começa no máximo 30 minutos depois da hora marcada. A partir daí perdes a tentativa, sem reembolso.
+      - Só podes cancelar ou remarcar até 24 horas antes.
+  - - Durante o exame
+    - - Sem notas, sites, telemóvel, smartwatch ou segundo dispositivo.
+      - Não leias as perguntas em voz alta nem saias do alcance da webcam sem autorização.
+      - Sem comida nem pastilhas. Podes beber líquidos transparentes em garrafa ou copo transparente, sem rótulo.
+  - - Depois
+    - - O resultado chega por email em 24 horas.
+      - Nunca partilhes perguntas do exame, nem de memória. Podes perder as certificações.
+      - Para renovar, volta a passar no CBA antes de expirar.
+links:
+  - - Página do exame CBA
+    - https://training.linuxfoundation.org/certification/certified-backstage-associate-cba/
+  - - Currículo (CNCF)
+    - https://github.com/cncf/curriculum
+  - - Manual do candidato
+    - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2
+  - - Instruções para exames de escolha múltipla
+    - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
+  - - Teste de sistema da PSI
+    - https://syscheck.bridge.psiexams.com/
+checked: Verificado nas páginas oficiais a 25 de dezembro de 2026. As regras e os preços mudam, por isso confirma lá antes do exame.
+courses:
+  - - "Backstage: Standalone installation"
+    - https://backstage.io/docs/getting-started/
+    - "Cria uma aplicação e corre-a. Depois, muda um plugin: um terço do exame é sobre personalizar o Backstage."
+refhint: yarn, 7007, owner…
+noteshint: Entity, plugin, tsc…

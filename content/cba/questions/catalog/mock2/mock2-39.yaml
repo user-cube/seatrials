@@ -1,0 +1,12 @@
+topic: ingestion-problems
+question: You registered a file, and the entity does not appear. Where do you look?
+correct: In the unprocessed entities, and in the backend log
+wrong:
+  - In the settings of the user, and in the sidebar
+  - In the templates, and in the list of their tasks
+  - In the file yarn.lock, and in the list of plugins
+explanation:
+  en: An error in the file does not stop the catalog. It only keeps this entity out.
+  pt: Um erro no ficheiro não para o catálogo. Só deixa esta entidade de fora.
+source: https://backstage.io/docs/features/software-catalog/unprocessed-entities/
+reviewedBy: []

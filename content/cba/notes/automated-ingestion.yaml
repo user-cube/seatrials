@@ -1,0 +1,27 @@
+summary:
+  en: A provider finds the entities, so nobody has to register them.
+  pt: Um provider encontra as entidades, e ninguém tem de as registar.
+concepts:
+  - term:
+      en: Entity provider
+      pt: Entity provider
+    text:
+      en: Brings entities from outside.
+      pt: Traz entidades de fora.
+  - term:
+      en: Processor
+      pt: Processor
+    text:
+      en: Validates and changes them.
+      pt: Valida-as e altera-as.
+  - term:
+      en: Stitching
+      pt: Stitching
+    text:
+      en: Joins the parts. Now it is visible.
+      pt: Junta as partes. Agora está visível.
+exam:
+  - en: "GitHub needs three things: the module, the integration, and catalog.providers.github."
+    pt: "O GitHub precisa de três coisas: o módulo, a integração, e catalog.providers.github."
+  - en: A change takes some minutes. A webhook makes it faster.
+    pt: Uma mudança demora alguns minutos. Um webhook torna-a mais rápida.

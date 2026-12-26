@@ -1,0 +1,12 @@
+topic: material-ui
+question: Which package has the Button and the Grid of Material UI v4?
+correct: "@material-ui/core"
+wrong:
+  - "@backstage/theme"
+  - "@material-ui/icons"
+  - "@backstage/catalog-model"
+explanation:
+  en: The icons are in @material-ui/icons. Version 5 has the name @mui/material.
+  pt: Os ícones estão em @material-ui/icons. A versão 5 tem o nome @mui/material.
+source: https://v4.mui.com/getting-started/installation/
+reviewedBy: []

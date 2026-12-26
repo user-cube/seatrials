@@ -1,0 +1,12 @@
+topic: production
+question: The portal is at https://portal.example.com, but the browser still calls localhost:7007. What is wrong?
+correct: backend.baseUrl still has the local value
+wrong:
+  - The database has the address of your computer
+  - The browser needs an extension for the portal
+  - The image was built on a computer with no network
+explanation:
+  en: Set app.baseUrl and backend.baseUrl for production, for example in app-config.production.yaml.
+  pt: Define app.baseUrl e backend.baseUrl para produção, por exemplo em app-config.production.yaml.
+source: https://backstage.io/docs/deployment/k8s/
+reviewedBy: []

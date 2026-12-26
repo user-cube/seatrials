@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: What does a backend plugin offer, so that modules can add things to it?
+correct: An extension point
+wrong:
+  - A route reference
+  - A software template
+  - A theme provider
+explanation:
+  en: For example, the catalog has one for new entity providers and processors.
+  pt: Por exemplo, o catálogo tem um para novos entity providers e processors.
+source: https://backstage.io/docs/backend-system/architecture/extension-points/
+reviewedBy: []

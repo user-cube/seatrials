@@ -1,0 +1,12 @@
+topic: manual-locations
+question: You register a file of a private GitHub repository. The catalog cannot read it. What is missing?
+correct: An integration with a token, in app-config.yaml
+wrong:
+  - A copy of the file, in the image of the backend
+  - A user with the name github, in the same catalog
+  - A new plugin, in the page of the component
+explanation:
+  en: Under integrations.github, with the host and the token.
+  pt: Em integrations.github, com o host e o token.
+source: https://backstage.io/docs/integrations/
+reviewedBy: []

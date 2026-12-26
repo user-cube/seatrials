@@ -1,0 +1,12 @@
+topic: client-and-server
+question: How do two backend plugins speak to each other?
+correct: Over the network, with their HTTP APIs
+wrong:
+  - With a direct call to a function in code
+  - With the tables of the other in a query
+  - With a file, in a folder that they share
+explanation:
+  en: They are independent, so you can also move one to another backend.
+  pt: São independentes, por isso também podes mover um para outro backend.
+source: https://backstage.io/docs/overview/architecture-overview/
+reviewedBy: []

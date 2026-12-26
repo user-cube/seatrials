@@ -1,0 +1,27 @@
+summary:
+  en: catalog-info.yaml, next to the code. It looks like Kubernetes.
+  pt: catalog-info.yaml, ao lado do código. Parece-se com Kubernetes.
+concepts:
+  - term:
+      en: Component
+      pt: Component
+    text:
+      en: Needs type, lifecycle and owner.
+      pt: Precisa de type, lifecycle e owner.
+  - term:
+      en: Reference
+      pt: Referência
+    text:
+      en: kind:namespace/name
+      pt: kind:namespace/name
+  - term:
+      en: Relations
+      pt: Relações
+    text:
+      en: You write one side. The catalog adds the other.
+      pt: Escreves um lado. O catálogo acrescenta o outro.
+exam:
+  - en: "owner: payments means group:default/payments."
+    pt: "owner: payments significa group:default/payments."
+  - en: Separate two entities in a file with ---.
+    pt: Separa duas entidades num ficheiro com ---.

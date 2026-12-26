@@ -1,0 +1,12 @@
+topic: typescript
+question: Which script does the documentation recommend for type checks in CI?
+correct: yarn tsc:full
+wrong:
+  - yarn tsc
+  - yarn lint
+  - yarn build:all
+explanation:
+  en: It also checks the types of the libraries, and is not incremental. It is slower, and finds more.
+  pt: Verifica também os tipos das bibliotecas, e não é incremental. É mais lento, e encontra mais.
+source: https://backstage.io/docs/tooling/cli/build-system/#type-checking
+reviewedBy: []

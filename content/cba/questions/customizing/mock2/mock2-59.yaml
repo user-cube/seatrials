@@ -1,0 +1,12 @@
+topic: material-ui
+question: Why do you write theme.spacing(2) and not 16px in a style?
+correct: The space then follows the theme of the app
+wrong:
+  - The browser reads numbers faster than pixels
+  - The value 16px is not allowed in React code
+  - The space is then different for each visitor
+explanation:
+  en: "The same is true for the colors: theme.palette.primary.main."
+  pt: "O mesmo vale para as cores: theme.palette.primary.main."
+source: https://v4.mui.com/customization/spacing/
+reviewedBy: []

@@ -1,0 +1,33 @@
+summary:
+  en: An annotation connects an entity to another tool.
+  pt: Uma anotação liga uma entidade a outra ferramenta.
+concepts:
+  - term:
+      en: github.com/project-slug
+      pt: github.com/project-slug
+    text:
+      en: The repository, as org/name.
+      pt: O repositório, como org/nome.
+  - term:
+      en: backstage.io/techdocs-ref
+      pt: backstage.io/techdocs-ref
+    text:
+      en: "Where the documentation is: dir:."
+      pt: "Onde está a documentação: dir:."
+  - term:
+      en: backstage.io/source-location
+      pt: backstage.io/source-location
+    text:
+      en: Where the code is.
+      pt: Onde está o código.
+  - term:
+      en: backstage.io/managed-by-location
+      pt: backstage.io/managed-by-location
+    text:
+      en: The catalog writes it. Not you.
+      pt: É o catálogo que a escreve. Não tu.
+exam:
+  - en: "A tab says that an annotation is missing: add it to the catalog file."
+    pt: "Um separador diz que falta uma anotação: acrescenta-a ao ficheiro do catálogo."
+  - en: "Label: to filter. Annotation: to connect."
+    pt: "Label: para filtrar. Anotação: para ligar."

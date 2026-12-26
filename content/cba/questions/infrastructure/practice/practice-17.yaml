@@ -1,0 +1,12 @@
+topic: client-and-server
+question: A user opens /api/catalog/entities without a token. What is the answer?
+correct: 401, because the backend needs a token
+wrong:
+  - 200, because the catalog is always public
+  - 404, because the catalog has only a page
+  - 500, because the backend cannot read this
+explanation:
+  en: The frontend sends the token of the signed-in user. Another service needs its own token.
+  pt: O frontend envia o token do utilizador com sessão. Outro serviço precisa do seu próprio token.
+source: https://backstage.io/docs/auth/service-to-service-auth/
+reviewedBy: []

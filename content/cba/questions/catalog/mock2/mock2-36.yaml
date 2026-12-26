@@ -1,0 +1,12 @@
+topic: annotations
+question: The CI tab of a component says that an annotation is missing. Where do you add it?
+correct: In metadata.annotations, in its catalog file
+wrong:
+  - In catalog.annotations, in the file app-config.yaml
+  - In spec.annotations, in the page of the component
+  - In package.json, in the folder of the CI plugin
+explanation:
+  en: Then the catalog reads the file again, and the tab shows the data.
+  pt: Depois, o catálogo volta a ler o ficheiro, e o separador mostra os dados.
+source: https://backstage.io/docs/features/software-catalog/well-known-annotations/
+reviewedBy: []

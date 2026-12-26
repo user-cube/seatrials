@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: You update a plugin that has a frontend and a backend part. Which one do you deploy first?
+correct: The backend, or both together
+wrong:
+  - The frontend, and then the backend
+  - Only the one that has more changes
+  - The order makes no difference at all
+explanation:
+  en: A new frontend can call an API that the old backend does not have.
+  pt: Um frontend novo pode chamar uma API que o backend antigo não tem.
+source: https://backstage.io/docs/overview/versioning-policy/
+reviewedBy: []

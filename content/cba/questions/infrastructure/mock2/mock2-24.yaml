@@ -1,0 +1,12 @@
+topic: production
+question: Which paths does Backstage give for the probes of Kubernetes?
+correct: /.backstage/health/v1/readiness and …/liveness
+wrong:
+  - /api/catalog/health/readiness and …/liveness
+  - /healthz/backstage/v1/readiness and …/liveness
+  - /metrics/backstage/health/readiness and …/liveness
+explanation:
+  en: They are on the port of the backend, 7007.
+  pt: Estão na porta do backend, 7007.
+source: https://backstage.io/docs/backend-system/core-services/root-health/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: populating-the-catalog
+question: "You write system: shop in a Component. What does the catalog do in the System?"
+correct: It adds the relation hasPart
+wrong:
+  - It changes the file of the System
+  - It removes the owner of the System
+  - It creates the System, if it is missing
+explanation:
+  en: "Relations work in both directions: partOf and hasPart. You write only one side."
+  pt: "As relações funcionam nas duas direções: partOf e hasPart. Escreves só um lado."
+source: https://backstage.io/docs/features/software-catalog/well-known-relations/
+reviewedBy: []

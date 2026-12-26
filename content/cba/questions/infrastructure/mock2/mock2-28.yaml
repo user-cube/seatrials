@@ -1,0 +1,12 @@
+topic: client-and-server
+question: The browser blocks a call from a frontend plugin to another site, because of CORS. What helps?
+correct: A proxy endpoint in the backend
+wrong:
+  - A larger timeout in the browser
+  - A second frontend for the plugin
+  - A new annotation in the catalog
+explanation:
+  en: The browser then speaks only to the backend, and CORS does not apply between two servers.
+  pt: O browser fala então só com o backend, e o CORS não se aplica entre dois servidores.
+source: https://backstage.io/docs/plugins/proxying/
+reviewedBy: []

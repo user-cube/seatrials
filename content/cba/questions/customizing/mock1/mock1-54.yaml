@@ -1,0 +1,12 @@
+topic: react-code
+question: You show a list with map(). What does each element need?
+correct: A key that is unique in the list
+wrong:
+  - A name that is unique in the app
+  - A style that has a fixed height
+  - A hook that has its own state
+explanation:
+  en: React uses it to know which element changed. Without it, you see a warning.
+  pt: O React usa-a para saber que elemento mudou. Sem ela, vês um aviso.
+source: https://react.dev/learn/rendering-lists
+reviewedBy: []

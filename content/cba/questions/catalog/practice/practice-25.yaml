@@ -1,0 +1,12 @@
+topic: manual-locations
+question: You press Unregister entity on a component. The next day it is there again. Why?
+correct: A provider or the configuration adds it again
+wrong:
+  - The browser keeps the old pages for some days
+  - An entity can only be removed by its main owner
+  - The catalog needs a week to remove one entity
+explanation:
+  en: Remove its file, or the location in app-config.yaml.
+  pt: Remove o ficheiro, ou a localização em app-config.yaml.
+source: https://backstage.io/docs/features/software-catalog/life-of-an-entity/
+reviewedBy: []

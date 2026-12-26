@@ -1,0 +1,12 @@
+topic: local-projects
+question: What do you need on your computer to run a Backstage project locally?
+correct: Node.js and Yarn
+wrong:
+  - Kubernetes and Helm
+  - Python and a C compiler
+  - Java and a web server
+explanation:
+  en: Use a Node.js version that the release supports. Docker is for the image, and for some features.
+  pt: Usa uma versão de Node.js que a release suporte. O Docker é para a imagem, e para algumas funcionalidades.
+source: https://backstage.io/docs/getting-started/
+reviewedBy: []

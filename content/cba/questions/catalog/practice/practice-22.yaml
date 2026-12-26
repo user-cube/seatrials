@@ -1,0 +1,12 @@
+topic: annotations
+question: Who writes backstage.io/managed-by-location?
+correct: The catalog, when it reads the entity
+wrong:
+  - The owner, in the file of the entity
+  - The browser, when the page is opened
+  - The CI, at the end of each pipeline
+explanation:
+  en: It says from where the entity came. It helps you to find the right file.
+  pt: Diz de onde veio a entidade. Ajuda-te a encontrar o ficheiro certo.
+source: https://backstage.io/docs/features/software-catalog/well-known-annotations/
+reviewedBy: []

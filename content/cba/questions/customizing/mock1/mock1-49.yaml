@@ -1,0 +1,12 @@
+topic: customizing-plugins
+question: In the new frontend system, you install a plugin with yarn. What more does it need?
+correct: Nothing, if the app discovers its packages
+wrong:
+  - A new Route for it, in the file App.tsx
+  - A new image, with the plugin in the name
+  - A new version of React, for each plugin
+explanation:
+  en: "With app.packages: all, the app finds the plugin. You can change it in app.extensions."
+  pt: "Com app.packages: all, a aplicação encontra o plugin. Podes mudá-lo em app.extensions."
+source: https://backstage.io/docs/getting-started/configure-app-with-plugins/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: why-the-catalog
+question: A service uses a PostgreSQL database. Which kind do you use for the database?
+correct: Resource
+wrong:
+  - API
+  - System
+  - Location
+explanation:
+  en: A Resource is infrastructure that a component needs. The component has dependsOn for it.
+  pt: Um Resource é infraestrutura de que um componente precisa. O componente tem dependsOn para ele.
+source: https://backstage.io/docs/features/software-catalog/system-model/
+reviewedBy: []

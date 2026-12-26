@@ -1,0 +1,12 @@
+topic: populating-the-catalog
+question: One file describes a Component and its API. How do you separate them?
+correct: With a line that has ---
+wrong:
+  - "With a line that has ###"
+  - With a comma and an empty line
+  - "You cannot: each needs one file"
+explanation:
+  en: YAML allows many documents in one file, as in Kubernetes.
+  pt: O YAML permite muitos documentos num ficheiro, como no Kubernetes.
+source: https://backstage.io/docs/features/software-catalog/descriptor-format/
+reviewedBy: []

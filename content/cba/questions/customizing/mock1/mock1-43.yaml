@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: What does a plugin need a backend part for?
+correct: To use a database, a secret or a slow job
+wrong:
+  - To have its own page, or a link to a page
+  - To use React components, or to show icons
+  - To be able to change the colors of the app
+explanation:
+  en: What only shows data can be a frontend plugin alone.
+  pt: O que só mostra dados pode ser apenas um plugin de frontend.
+source: https://backstage.io/docs/overview/architecture-overview/
+reviewedBy: []

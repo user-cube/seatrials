@@ -1,0 +1,12 @@
+topic: production
+question: After each restart, the components that people registered are gone. What is the probable cause?
+correct: The database is in memory
+wrong:
+  - The browser has an old cache
+  - The backend has two copies
+  - The catalog file has no owner
+explanation:
+  en: Use an external PostgreSQL. What is in app-config.yaml always comes back, and this can hide the problem.
+  pt: Usa um PostgreSQL externo. O que está em app-config.yaml volta sempre, e isto pode esconder o problema.
+source: https://backstage.io/docs/getting-started/config/database/
+reviewedBy: []

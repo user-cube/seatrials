@@ -1,0 +1,12 @@
+topic: configuration
+question: You start the backend with --config my.yaml only. What about app-config.yaml?
+correct: It is not loaded, unless you also give it with --config
+wrong:
+  - It is loaded first, and then my.yaml changes its values
+  - It is loaded last, and it changes the values of my.yaml
+  - The backend does not start, because it needs two files
+explanation:
+  en: With any --config flag, the default files are not read. Give all of them, and the last one wins.
+  pt: Com qualquer opção --config, os ficheiros por omissão não são lidos. Indica-os todos, e o último ganha.
+source: https://backstage.io/docs/conf/writing/
+reviewedBy: []

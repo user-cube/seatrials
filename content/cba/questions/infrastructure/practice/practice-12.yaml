@@ -1,0 +1,12 @@
+topic: framework
+question: What does the Kubernetes plugin show?
+correct: The state of the workloads of an entity
+wrong:
+  - The price of all the nodes of a cluster
+  - The commands that a user wrote in a shell
+  - The source code of the Kubernetes project
+explanation:
+  en: It is for the owner of a service, and not for the administrator of the cluster.
+  pt: É para o dono de um serviço, e não para o administrador do cluster.
+source: https://backstage.io/docs/features/kubernetes/
+reviewedBy: []

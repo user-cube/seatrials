@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: Where does yarn new put the code of a new plugin?
+correct: In the plugins folder, as a package
+wrong:
+  - In packages/app/src, as a component
+  - In node_modules, as a dependency
+  - In app-config.yaml, as a new section
+explanation:
+  en: It has its own package.json. So you can test it and publish it alone.
+  pt: Tem o seu próprio package.json. Assim, podes testá-lo e publicá-lo sozinho.
+source: https://backstage.io/docs/frontend-system/building-plugins/index/
+reviewedBy: []

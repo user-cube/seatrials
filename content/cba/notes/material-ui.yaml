@@ -1,0 +1,33 @@
+summary:
+  en: Ready components. The theme gives them one look.
+  pt: Componentes prontos. O tema dá-lhes um só aspeto.
+concepts:
+  - term:
+      en: Grid
+      pt: Grid
+    text:
+      en: 12 columns. A container, with items.
+      pt: 12 colunas. Um container, com items.
+  - term:
+      en: Typography
+      pt: Typography
+    text:
+      en: Text, with variant="h5".
+      pt: Texto, com variant="h5".
+  - term:
+      en: makeStyles
+      pt: makeStyles
+    text:
+      en: CSS classes that use the theme.
+      pt: Classes CSS que usam o tema.
+  - term:
+      en: createUnifiedTheme
+      pt: createUnifiedTheme
+    text:
+      en: The colors of your company.
+      pt: As cores da tua empresa.
+exam:
+  - en: v4 is @material-ui/core. v5 is @mui/material.
+    pt: v4 é @material-ui/core. v5 é @mui/material.
+  - en: Backstage UI is the newer system, with CSS variables.
+    pt: O Backstage UI é o sistema mais novo, com variáveis CSS.

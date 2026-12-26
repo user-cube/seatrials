@@ -1,0 +1,12 @@
+topic: customizing-plugins
+question: In the older frontend system, which file has the sidebar of the app?
+correct: packages/app/src/components/Root/Root.tsx
+wrong:
+  - packages/backend/src/sidebar/index.ts
+  - packages/app/public/sidebar.html
+  - plugins/sidebar/src/plugin.ts
+explanation:
+  en: You add a SidebarItem, with an icon, a text and the path.
+  pt: Acrescentas um SidebarItem, com um ícone, um texto e o caminho.
+source: https://backstage.io/docs/getting-started/configure-app-with-plugins--old/
+reviewedBy: []

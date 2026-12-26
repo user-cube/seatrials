@@ -1,0 +1,12 @@
+topic: dependencies
+question: Which command installs all the dependencies of the project?
+correct: yarn install
+wrong:
+  - yarn tsc
+  - yarn start
+  - yarn new
+explanation:
+  en: Run it in the root, after git clone. It covers all the packages of the monorepo.
+  pt: Corre-o na raiz, depois do git clone. Abrange todos os pacotes do monorepo.
+source: https://backstage.io/docs/tooling/cli/module-build/
+reviewedBy: []

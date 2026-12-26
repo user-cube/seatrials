@@ -1,0 +1,12 @@
+topic: local-projects
+question: You want to start only the backend, for local development. What do you run?
+correct: yarn workspace backend start
+wrong:
+  - yarn build:backend --watch
+  - yarn backstage-cli backend:only
+  - yarn new --select backend-plugin
+explanation:
+  en: Each package has its own start script. The root script starts the two.
+  pt: Cada pacote tem o seu script start. O script da raiz arranca os dois.
+source: https://backstage.io/docs/tooling/cli/module-build/
+reviewedBy: []

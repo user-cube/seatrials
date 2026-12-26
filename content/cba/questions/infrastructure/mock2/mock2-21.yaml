@@ -1,0 +1,12 @@
+topic: configuration
+question: Your frontend plugin reads a value from the configuration, but gets nothing. The value is in the file. Why?
+correct: Its visibility in the schema is not frontend
+wrong:
+  - The value must be in capital letters in the file
+  - A frontend plugin can never read configuration
+  - The file must be in the folder of the plugin
+explanation:
+  en: By default, values stay in the backend. This protects the secrets. Mark it with @visibility frontend.
+  pt: Por omissão, os valores ficam no backend. Isto protege os segredos. Marca-o com @visibility frontend.
+source: https://backstage.io/docs/conf/defining/
+reviewedBy: []

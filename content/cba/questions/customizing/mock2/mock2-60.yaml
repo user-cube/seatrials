@@ -1,0 +1,12 @@
+topic: material-ui
+question: Backstage has a second, newer UI system. What is its name, and how do you change its look?
+correct: Backstage UI, with CSS variables
+wrong:
+  - Backstage Next, with YAML files
+  - Material UI v6, with a new theme
+  - Spotify UI, with an online editor
+explanation:
+  en: For example, --bui-bg-app. The two systems live together for now.
+  pt: Por exemplo, --bui-bg-app. Os dois sistemas convivem, por agora.
+source: https://backstage.io/docs/conf/user-interface/
+reviewedBy: []

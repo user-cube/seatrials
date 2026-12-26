@@ -1,0 +1,12 @@
+topic: production
+question: Why should you not use the guest sign-in in production?
+correct: Anyone can enter, without an identity
+wrong:
+  - It is slow, when there are many users
+  - It works only with a paid licence
+  - It deletes the catalog at the end
+explanation:
+  en: Configure a provider, such as GitHub, Google or Okta.
+  pt: Configura um provider, como GitHub, Google ou Okta.
+source: https://backstage.io/docs/auth/
+reviewedBy: []

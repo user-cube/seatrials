@@ -1,0 +1,12 @@
+topic: dependencies
+question: Why should you not add the dependencies of a plugin to the package.json in the root?
+correct: They belong to the package that uses them
+wrong:
+  - The file in the root is only for the scripts
+  - Yarn does not read the file in the root at all
+  - The root can have only ten of the dependencies
+explanation:
+  en: Then each package is complete, and you can publish it.
+  pt: Assim, cada pacote está completo, e podes publicá-lo.
+source: https://backstage.io/docs/getting-started/
+reviewedBy: []

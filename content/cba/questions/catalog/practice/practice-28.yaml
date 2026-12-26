@@ -1,0 +1,12 @@
+topic: automated-ingestion
+question: What are the three steps of an entity in the catalog, in order?
+correct: Ingestion, processing, stitching
+wrong:
+  - Processing, ingestion, publishing
+  - Stitching, building, processing
+  - Discovery, approval, ingestion
+explanation:
+  en: Stitching puts all the parts together. Only then the entity is visible.
+  pt: O stitching junta todas as partes. Só então a entidade fica visível.
+source: https://backstage.io/docs/features/software-catalog/life-of-an-entity/
+reviewedBy: []

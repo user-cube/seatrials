@@ -1,0 +1,12 @@
+topic: annotations
+question: What is the difference between a label and an annotation in an entity?
+correct: A label classifies, and an annotation refers to other systems
+wrong:
+  - A label is for the people, and an annotation is for the browser
+  - A label is always required, and an annotation is always optional
+  - A label comes from the catalog, and an annotation from the users
+explanation:
+  en: You can filter by a label. An annotation is usually an ID or a path in another tool.
+  pt: Podes filtrar por uma label. Uma anotação é normalmente um ID ou um caminho noutra ferramenta.
+source: https://backstage.io/docs/features/software-catalog/descriptor-format/
+reviewedBy: []

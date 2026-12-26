@@ -1,0 +1,12 @@
+topic: typescript
+question: Where does the configuration of the TypeScript compiler live?
+correct: In tsconfig.json, in the root
+wrong:
+  - In app-config.yaml, under backend
+  - In .eslintrc.js, in each package
+  - In yarn.lock, for each dependency
+explanation:
+  en: It extends the configuration of the Backstage CLI. The project is one compilation.
+  pt: Estende a configuração do CLI do Backstage. O projeto é uma só compilação.
+source: https://backstage.io/docs/tooling/cli/build-system/#type-checking
+reviewedBy: []

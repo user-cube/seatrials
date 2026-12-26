@@ -1,0 +1,33 @@
+summary:
+  en: app-config.yaml is for the frontend and the backend.
+  pt: app-config.yaml é para o frontend e para o backend.
+concepts:
+  - term:
+      en: app-config.local.yaml
+      pt: app-config.local.yaml
+    text:
+      en: Only on your computer. Not in Git.
+      pt: Só no teu computador. Não vai para o Git.
+  - term:
+      en: --config
+      pt: --config
+    text:
+      en: Only these files are read. The last one wins.
+      pt: Só estes ficheiros são lidos. O último ganha.
+  - term:
+      en: ${NAME}
+      pt: ${NAME}
+    text:
+      en: An environment variable.
+      pt: Uma variável de ambiente.
+  - term:
+      en: APP_CONFIG_…
+      pt: APP_CONFIG_…
+    text:
+      en: Wins over all the files.
+      pt: Ganha a todos os ficheiros.
+exam:
+  - en: Objects are merged. Lists are replaced.
+    pt: Os objetos são combinados. As listas são substituídas.
+  - en: The frontend only sees values with @visibility frontend.
+    pt: O frontend só vê valores com @visibility frontend.

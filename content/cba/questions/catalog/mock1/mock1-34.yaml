@@ -1,0 +1,12 @@
+topic: annotations
+question: What are annotations for, in an entity?
+correct: They connect the entity to other systems and plugins
+wrong:
+  - They tell the readers who the owner of the entity is
+  - They give the order of the entities in the main list
+  - They say which users can see the page of the entity
+explanation:
+  en: For example, github.com/project-slug. The plugin reads it, and shows the right data.
+  pt: Por exemplo, github.com/project-slug. O plugin lê-a, e mostra os dados certos.
+source: https://backstage.io/docs/features/software-catalog/well-known-annotations/
+reviewedBy: []

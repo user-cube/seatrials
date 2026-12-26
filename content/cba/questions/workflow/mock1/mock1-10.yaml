@@ -1,0 +1,12 @@
+topic: typescript
+question: A file has React elements, in TypeScript. Which extension does it need?
+correct: .tsx
+wrong:
+  - .ts
+  - .jsx
+  - .json
+explanation:
+  en: With .ts, the compiler does not accept JSX.
+  pt: Com .ts, o compilador não aceita JSX.
+source: https://www.typescriptlang.org/docs/handbook/jsx.html
+reviewedBy: []

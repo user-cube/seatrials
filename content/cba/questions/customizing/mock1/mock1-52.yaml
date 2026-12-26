@@ -1,0 +1,12 @@
+topic: react-code
+question: Which hook gives a component a value that it can change?
+correct: useState
+wrong:
+  - useEffect
+  - useApi
+  - useContext
+explanation:
+  en: const [open, setOpen] = useState(false). When you call setOpen, React renders again.
+  pt: const [open, setOpen] = useState(false). Quando chamas setOpen, o React volta a desenhar.
+source: https://react.dev/reference/react/useState
+reviewedBy: []

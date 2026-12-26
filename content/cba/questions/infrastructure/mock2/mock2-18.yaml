@@ -1,0 +1,12 @@
+topic: framework
+question: What are the three main parts of the architecture of Backstage?
+correct: Core, app and plugins
+wrong:
+  - Master, worker and proxy
+  - Catalog, cluster and cloud
+  - Model, view and controller
+explanation:
+  en: The core comes from the project, the app is yours, and the plugins add the features.
+  pt: O core vem do projeto, a app é tua, e os plugins acrescentam as funcionalidades.
+source: https://backstage.io/docs/overview/architecture-overview/
+reviewedBy: []

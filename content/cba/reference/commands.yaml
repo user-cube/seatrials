@@ -1,0 +1,80 @@
+sources:
+  - - "Backstage: Standalone installation"
+    - https://backstage.io/docs/getting-started/
+  - - "Backstage: Build system"
+    - https://backstage.io/docs/tooling/cli/build-system/
+  - - "Backstage: Building a Docker image"
+    - https://backstage.io/docs/deployment/docker/
+items:
+  - title:
+      en: Every day
+      pt: Todos os dias
+    items:
+      - run: npx @backstage/create-app@latest
+        text:
+          en: A new app
+          pt: Uma aplicação nova
+      - run: yarn install
+        text:
+          en: The dependencies
+          pt: As dependências
+      - run: yarn start
+        text:
+          en: Frontend and backend
+          pt: Frontend e backend
+      - run: yarn new
+        text:
+          en: A new plugin or module
+          pt: Um plugin ou módulo novo
+      - run: yarn test
+        text:
+          en: The tests
+          pt: Os testes
+      - run: yarn lint:all
+        text:
+          en: All the code, with ESLint
+          pt: Todo o código, com o ESLint
+  - title:
+      en: Plugins and versions
+      pt: Plugins e versões
+    items:
+      - run: yarn --cwd packages/app add <plugin>
+        text:
+          en: A frontend plugin
+          pt: Um plugin de frontend
+      - run: yarn --cwd packages/backend add <plugin>
+        text:
+          en: A backend plugin
+          pt: Um plugin de backend
+      - run: yarn backstage-cli versions:bump
+        text:
+          en: The latest release
+          pt: A última release
+      - run: yarn backstage-cli config:check
+        text:
+          en: Check the configuration
+          pt: Verificar a configuração
+  - title:
+      en: From the code to an image
+      pt: Do código à imagem
+    items:
+      - run: yarn install --immutable
+        text:
+          en: Fails if yarn.lock is old
+          pt: Falha se o yarn.lock for antigo
+      - run: yarn tsc
+        text:
+          en: The types
+          pt: Os tipos
+      - run: yarn build:backend
+        text:
+          en: The bundle, with the frontend in it
+          pt: O bundle, com o frontend lá dentro
+      - run: docker image build . -f packages/backend/Dockerfile --tag backstage
+        text:
+          en: The image, from the root
+          pt: A imagem, a partir da raiz
+      - run: docker run -it -p 7007:7007 backstage
+        text:
+          en: Try it
+          pt: Experimentar

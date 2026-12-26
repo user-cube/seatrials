@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: What does createFrontendPlugin need as a minimum?
+correct: The ID of the plugin
+wrong:
+  - A database for the plugin
+  - An icon for the sidebar
+  - An entity in the catalog
+explanation:
+  en: It is part of the new frontend system. The extensions, such as a page, come after.
+  pt: Faz parte do novo sistema de frontend. As extensões, como uma página, vêm depois.
+source: https://backstage.io/docs/frontend-system/building-plugins/index/
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: framework
+question: Who usually works on the Backstage app of a company?
+correct: A platform team, for the other developers
+wrong:
+  - Each developer, on a personal copy of the app
+  - The Backstage project, as a paid service
+  - The security team, for the external users
+explanation:
+  en: The other teams use it, add their software, and can write plugins.
+  pt: As outras equipas usam-na, acrescentam o seu software, e podem escrever plugins.
+source: https://backstage.io/docs/overview/what-is-backstage/
+reviewedBy: []

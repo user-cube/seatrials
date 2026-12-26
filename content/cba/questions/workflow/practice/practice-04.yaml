@@ -1,0 +1,12 @@
+topic: local-development
+question: What is the backstage.role field in package.json for?
+correct: It tells the CLI how to build and start the package
+wrong:
+  - It tells the portal which users can open the package
+  - It tells the catalog which team owns this package now
+  - It tells Yarn which registry has the latest version
+explanation:
+  en: For example, frontend-plugin or backend-plugin.
+  pt: Por exemplo, frontend-plugin ou backend-plugin.
+source: https://backstage.io/docs/tooling/cli/build-system/#package-roles
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: dependencies
+question: What is yarn.lock for?
+correct: It fixes the exact version of each dependency
+wrong:
+  - It stops two people from changing the same file
+  - It keeps the passwords for the private registry
+  - It says which people can publish the packages
+explanation:
+  en: Commit it. With yarn install --immutable, CI fails if it does not match.
+  pt: Faz commit dele. Com yarn install --immutable, o CI falha se não corresponder.
+source: https://yarnpkg.com/cli/install
+reviewedBy: []

@@ -1,0 +1,12 @@
+topic: material-ui
+question: Which component makes a primary button in Material UI?
+correct: <Button variant="contained" color="primary">
+wrong:
+  - <Primary type="button" style="contained">
+  - <Card variant="button" color="primary">
+  - <button class="primary" size="contained">
+explanation:
+  en: contained has a background. outlined has only a border, and text has none.
+  pt: contained tem fundo. outlined tem só uma borda, e text não tem nenhuma.
+source: https://v4.mui.com/components/buttons/
+reviewedBy: []

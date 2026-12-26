@@ -1,0 +1,12 @@
+topic: ingestion-problems
+question: What is an orphan entity?
+correct: An entity that no location refers to anymore
+wrong:
+  - An entity that does not have an owner now
+  - An entity that has no page with documents
+  - An entity that is a copy of another entity
+explanation:
+  en: For example, its file moved. By default, the catalog removes it.
+  pt: Por exemplo, o ficheiro dela mudou de sítio. Por omissão, o catálogo remove-a.
+source: https://backstage.io/docs/features/software-catalog/life-of-an-entity/
+reviewedBy: []

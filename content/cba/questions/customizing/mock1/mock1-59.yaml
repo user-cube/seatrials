@@ -1,0 +1,12 @@
+topic: material-ui
+question: You need the colors of your company in the whole app. What do you change?
+correct: The theme of the app
+wrong:
+  - The style of each plugin
+  - The logo of the app
+  - The settings of each user
+explanation:
+  en: Create it with createUnifiedTheme, and give it to the app. All the components follow it.
+  pt: Cria-o com createUnifiedTheme, e dá-o à aplicação. Todos os componentes o seguem.
+source: https://backstage.io/docs/conf/user-interface/
+reviewedBy: []

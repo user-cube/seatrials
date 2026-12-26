@@ -1,0 +1,12 @@
+topic: local-development
+question: What does yarn new ask you first?
+correct: What type of thing to create
+wrong:
+  - Which release of Backstage to use
+  - Which database your plugin needs
+  - Which team will own the new code
+explanation:
+  en: Such as a frontend plugin, a backend plugin or a module. Then it asks for the ID.
+  pt: Como um plugin de frontend, um plugin de backend ou um módulo. Depois pede o ID.
+source: https://backstage.io/docs/tooling/cli/module-new/
+reviewedBy: []

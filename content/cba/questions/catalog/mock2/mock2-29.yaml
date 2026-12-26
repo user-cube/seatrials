@@ -1,0 +1,12 @@
+topic: why-the-catalog
+question: Where is the source of truth for the metadata of a component?
+correct: In a YAML file, in its repository
+wrong:
+  - In the browser of its main owner
+  - In the image, as a set of labels
+  - In a table that you edit by hand
+explanation:
+  en: The catalog reads it. The team changes it as code, with a review.
+  pt: O catálogo lê-o. A equipa muda-o como código, com uma revisão.
+source: https://backstage.io/docs/features/software-catalog/
+reviewedBy: []

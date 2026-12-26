@@ -1,0 +1,12 @@
+topic: frontend-and-backend-plugins
+question: You install a backend plugin. Which line makes the backend use it?
+correct: backend.add(import('<plugin>'))
+wrong:
+  - app.addPlugin(require('<plugin>'))
+  - catalog.register(new URL('<plugin>'))
+  - createRoot(document).render('<plugin>')
+explanation:
+  en: It goes in packages/backend/src/index.ts, before backend.start().
+  pt: Vai em packages/backend/src/index.ts, antes de backend.start().
+source: https://backstage.io/docs/backend-system/building-backends/index/
+reviewedBy: []

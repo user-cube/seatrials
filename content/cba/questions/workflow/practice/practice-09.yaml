@@ -1,0 +1,12 @@
+topic: docker-image
+question: Why does the Dockerfile copy skeleton.tar.gz before the code?
+correct: Docker can use its cache for the dependencies
+wrong:
+  - Docker cannot copy more than one file at a time
+  - The code must be the first thing that is removed
+  - The skeleton has the secrets for the next steps
+explanation:
+  en: It has only the package.json files. If they do not change, yarn does not install again.
+  pt: Tem só os ficheiros package.json. Se não mudarem, o yarn não volta a instalar.
+source: https://backstage.io/docs/deployment/docker/
+reviewedBy: []

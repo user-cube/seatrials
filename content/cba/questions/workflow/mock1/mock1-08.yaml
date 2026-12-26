@@ -1,0 +1,12 @@
+topic: typescript
+question: What does yarn tsc do in a Backstage project?
+correct: It checks the types and writes type definitions
+wrong:
+  - It runs the tests and writes a coverage report
+  - It formats the code and corrects small mistakes
+  - It bundles the frontend and the backend together
+explanation:
+  en: The type definitions go to dist-types, and the build uses them.
+  pt: As definições de tipos vão para dist-types, e o build usa-as.
+source: https://backstage.io/docs/tooling/cli/build-system/#type-checking
+reviewedBy: []

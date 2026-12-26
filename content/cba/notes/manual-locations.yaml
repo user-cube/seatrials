@@ -1,0 +1,31 @@
+summary:
+  en: A location is an address that the catalog reads again and again.
+  pt: Uma location é um endereço que o catálogo lê uma e outra vez.
+concepts:
+  - term:
+      en: In the portal
+      pt: No portal
+    text:
+      en: Register existing component, with a URL.
+      pt: Register existing component, com um URL.
+  - term:
+      en: In app-config.yaml
+      pt: Em app-config.yaml
+    text:
+      en: catalog.locations. Users cannot remove it.
+      pt: catalog.locations. Os utilizadores não a podem remover.
+  - term:
+      en: "type: url"
+      pt: "type: url"
+    text:
+      en: For production. Needs an integration.
+      pt: Para produção. Precisa de uma integração.
+  - term:
+      en: "type: file"
+      pt: "type: file"
+    text:
+      en: For local development.
+      pt: Para desenvolvimento local.
+exam:
+  - en: A private repository needs a token in integrations.
+    pt: Um repositório privado precisa de um token em integrations.

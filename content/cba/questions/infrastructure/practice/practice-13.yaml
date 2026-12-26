@@ -1,0 +1,12 @@
+topic: configuration
+question: How do you check that the configuration files match the schema?
+correct: yarn backstage-cli config:check
+wrong:
+  - yarn backstage-cli config:start
+  - yarn tsc app-config.yaml
+  - yarn install --check-config
+explanation:
+  en: config:print shows the final result, and config:docs the possible keys.
+  pt: config:print mostra o resultado final, e config:docs as chaves possíveis.
+source: https://backstage.io/docs/tooling/cli/module-config/
+reviewedBy: []

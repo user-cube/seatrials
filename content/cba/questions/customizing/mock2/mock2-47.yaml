@@ -1,0 +1,12 @@
+topic: customizing-plugins
+question: You want a new tab on the page of each service. Which page do you change in the older frontend system?
+correct: EntityPage.tsx, in packages/app
+wrong:
+  - Root.tsx, in packages/app
+  - index.ts, in packages/backend
+  - plugin.ts, in the catalog plugin
+explanation:
+  en: You add an EntityLayout.Route, with a path, a title and the content.
+  pt: Acrescentas um EntityLayout.Route, com um path, um title e o conteúdo.
+source: https://backstage.io/docs/features/software-catalog/catalog-customization--old/
+reviewedBy: []

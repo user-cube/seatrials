@@ -1,0 +1,12 @@
+topic: ingestion-problems
+question: Two files have a Component with the same name, in the same namespace. What happens?
+correct: One is used, and the other gives a conflict
+wrong:
+  - Both are used, and the page shows the two
+  - Both are removed, and the catalog is empty
+  - The catalog adds a number to the second name
+explanation:
+  en: Look in the log. Change the name of one of them, or its namespace.
+  pt: Vê no log. Muda o nome de um deles, ou o seu namespace.
+source: https://backstage.io/docs/features/software-catalog/configuration/
+reviewedBy: []

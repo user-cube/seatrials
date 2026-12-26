@@ -1,0 +1,12 @@
+topic: react-code
+question: What does a React component return?
+correct: What to show, written in JSX
+wrong:
+  - A string that has only HTML in it
+  - The file where its code is kept
+  - The number of times it was used
+explanation:
+  en: It is a function. Its name starts with a capital letter.
+  pt: É uma função. O nome dela começa por maiúscula.
+source: https://react.dev/learn/your-first-component
+reviewedBy: []

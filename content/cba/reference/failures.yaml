@@ -1,0 +1,58 @@
+sources:
+  - - "Backstage: Catalog configuration"
+    - https://backstage.io/docs/features/software-catalog/configuration/
+  - - "Backstage: Writing configuration"
+    - https://backstage.io/docs/conf/writing/
+  - - "Backstage: Debugging"
+    - https://backstage.io/docs/tooling/local-dev/debugging/
+items:
+  - sign: The page is empty, with network errors
+    run: curl localhost:7007/.backstage/health/v1/readiness
+    text:
+      en: "No answer: the backend is not running. Read the log of yarn start."
+      pt: "Sem resposta: o backend não está a correr. Lê o log do yarn start."
+  - sign: An entity does not appear
+    run: LOG_LEVEL=debug yarn start
+    text:
+      en: Look for its name in the log. It has an error, or its kind is not in catalog.rules.
+      pt: Procura o nome dela no log. Tem um erro, ou o kind não está em catalog.rules.
+  - sign: The catalog cannot read a URL
+    run: grep -A4 integrations app-config.yaml
+    text:
+      en: The host needs an integration, with a token.
+      pt: O host precisa de uma integração, com um token.
+  - sign: A tab says that an annotation is missing
+    run: cat catalog-info.yaml
+    text:
+      en: Add it in metadata.annotations, and push.
+      pt: Acrescenta-a em metadata.annotations, e faz push.
+  - sign: A configuration value is undefined
+    run: yarn backstage-cli config:print
+    text:
+      en: An environment variable is missing, or a list was replaced.
+      pt: Falta uma variável de ambiente, ou uma lista foi substituída.
+  - sign: The frontend does not see a value
+    run: yarn backstage-cli config:print --frontend
+    text:
+      en: Its schema needs @visibility frontend.
+      pt: O schema dele precisa de @visibility frontend.
+  - sign: Invalid hook call
+    run: yarn why react
+    text:
+      en: There must be only one version. Or the hook is in an if.
+      pt: Só pode haver uma versão. Ou o hook está num if.
+  - sign: yarn start works, and CI fails
+    run: yarn tsc:full
+    text:
+      en: yarn start does not check the types.
+      pt: yarn start não verifica os tipos.
+  - sign: The image build cannot find skeleton.tar.gz
+    run: yarn build:backend
+    text:
+      en: It must run before, and the context is the root.
+      pt: Tem de correr antes, e o contexto é a raiz.
+  - sign: The catalog is empty after a restart
+    run: grep -A6 "database:" app-config*.yaml
+    text:
+      en: The database is in memory. Use PostgreSQL.
+      pt: A base de dados está em memória. Usa PostgreSQL.
