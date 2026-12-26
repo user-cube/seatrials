@@ -1,5 +1,5 @@
 import { spawn, type ChildProcess } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
@@ -11,13 +11,16 @@ import type { QuestionFile } from '../../src/lib/types';
 const PORT = 4190, URL = `http://localhost:${PORT}/`;
 let folder: string, server: ChildProcess;
 // Each question is one file, named after its id.
-const file = (id = 'mock1-01') => readFileSync(join(folder, `kcna/questions/fundamentals/${id.replace(/-\d+$/, '')}/${id}.yaml`), 'utf8');
+const path = (id: string) => join(folder, `kcna/questions/fundamentals/${id.replace(/-\d+$/, '')}/${id}.yaml`);
+const file = (id = 'mock1-01') => readFileSync(path(id), 'utf8');
 const question = (id: string) => ({ ...parse(file(id)), id }) as QuestionFile;
 
 test.beforeEach(async ({ isMobile }) => {
   test.skip(isMobile, 'runs once');
   folder = mkdtempSync(join(tmpdir(), 'content-'));
   cpSync('content', folder, { recursive: true });
+  // The tests start from a question that an AI model reviewed and no person verified, whatever the real one says.
+  writeFileSync(path('mock1-01'), file().replace(/^(aiReviewedBy|reviewedBy):[^]*/m, 'aiReviewedBy:\n  - Some model 1\nreviewedBy: []\n'));
   server = spawn(process.execPath, ['scripts/review.mjs'], { env: { ...process.env, CONTENT_DIR: folder, PORT: String(PORT) } });
   await new Promise(ready => server.stdout!.once('data', ready));
 });
@@ -30,6 +33,7 @@ test('verifies, corrects and takes back', async ({ page, context }) => {
   await page.getByLabel('Where').selectOption('KCNA: mock1');
   await page.getByLabel('Search').fill(id);
   await expect(page.locator('#meta')).toContainText('kcna/mock1-01');
+  await expect(page.locator('#meta')).toContainText('AI review: ');
   // Only after a name and the source
   const verify = page.locator('#verify');
   await expect(verify).toBeDisabled();
@@ -57,6 +61,8 @@ test('verifies, corrects and takes back', async ({ page, context }) => {
   await expect(page.locator('#msg')).toHaveText('kcna/mock1-01 saved.');
   expect(question(id).explanation.en).toBe('A better explanation.');
   expect(question(id).reviewedBy).toEqual([]);
+  expect(question(id).aiReviewedBy).toBeUndefined();
+  await expect(page.locator('#meta')).not.toContainText('AI review');
 
   // The rules of the questions apply
   await page.locator('#exppt').fill('');

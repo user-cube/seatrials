@@ -19,7 +19,7 @@ export const CONTENT = fileURLToPath(new URL('../content/', import.meta.url));
 const SITE = fileURLToPath(new URL('../public/exams/', import.meta.url));
 
 /** The order of the fields of a question, in the files of the site and in content/. */
-export const ORDER = ['id', 'set', 'topic', 'question', 'correct', 'wrong', 'explanation', 'whyNot', 'source', 'reviewedBy'];
+export const ORDER = ['id', 'set', 'topic', 'question', 'correct', 'wrong', 'explanation', 'whyNot', 'source', 'aiReviewedBy', 'reviewedBy'];
 
 export const readYaml = path => parse(readFileSync(path, 'utf8'));
 /** Long texts stay on one line, so a change shows as one changed line. */

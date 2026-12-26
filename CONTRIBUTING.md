@@ -58,6 +58,7 @@ The name of the file is the id of the question. The folders are its domain and i
 - `whyNot` is optional. Use it for a wrong answer that is easy to confuse with the right one, and say in one or two short sentences why it is wrong. Skip it when the explanation already says so. The text must match the wrong answer exactly. People see it only when they choose that answer, and in the PDF.
 - `source` is the official page that supports the answer. Prefer the documentation of the project itself.
 - Leave `reviewedBy` empty in new questions, and empty it again when you change the meaning of one.
+- `aiReviewedBy` is optional: the AI models that checked the whole question, as it is now, against its source, such as `Claude Opus 5.6`. It is shown apart, and never counts as verified. Leave it out in new questions, and take it out when you change one.
 - If you cannot write one of the explanations, say so in the pull request and someone can translate it.
 
 Before you open the pull request:
@@ -82,7 +83,14 @@ It opens no window by itself: go to http://localhost:4180. The page runs only on
 4. Correct what is wrong and press "Verified, next", or skip the question if you are not sure.
 5. When you finish, run `npm run questions` and open a pull request. You can review many questions in one.
 
-Only use your own name, and only for questions you have checked yourself. Changing a question removes the verifications it had, because those people saw the old version.
+Only use your own name, and only for questions you have checked yourself. Changing a question removes the verifications and the AI reviews it had, because they were of the old version.
+
+### With an AI model
+
+An AI review finds mistakes before a person looks, but it never counts as verified. Two skills in `.agents/skills/` say how to do it, and they work in Claude Code (through `.claude/skills/`) and in Codex:
+
+- `review-questions` checks questions against their sources, reports the problems and records the model in the ones without any.
+- `settle-review` checks what a review says and goes through it with you, one question at a time.
 
 ## Update the exam information
 

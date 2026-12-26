@@ -58,7 +58,7 @@ for (const entry of index) {
   for (const [part, list] of [['failures', ref.failures.map(f => f.sign)], ['commands', ref.commands.flatMap(g => g.items.map(c => c.run))], ['numbers', ref.numbers.map(n => n.value)]]) if (new Set(list).size !== list.length) fail(`reference/${part}.yaml has a repeated entry`);
   if (exam.labs.length !== exam.text.en.labs.length) fail('"labs" and text.en.labs must have the same length');
   if (entry.lab) { console.log(`${exam.name}: ${read(`exams/${entry.id}/lab.json`).tasks.length} tasks, ${exam.domains.flatMap(d => d.topics).length} topics, ${Object.keys(notes).length} with notes.`); continue; }
-  const ids = new Set(), texts = new Set(); let total = 0, longest = 0, reviewed = 0;
+  const ids = new Set(), texts = new Set(); let total = 0, longest = 0, reviewed = 0, ai = 0;
   for (const d of exam.domains) {
     if (!/^[A-Za-z]+$/.test(d.id)) fail(`domain id "${d.id}" must use letters only`);
       const count = {};
@@ -72,12 +72,13 @@ for (const entry of index) {
       for (const problem of questionProblems(q)) bad(problem);
       if (Array.isArray(q.wrong) && q.correct?.length > Math.max(...q.wrong.map(w => w.length))) longest++;
       if (q.reviewedBy?.length) reviewed++;
+      if (q.aiReviewedBy) ai++;
     }
     for (const m of mocks) if (count[m] !== d.perMock) fail(`${d.file}: ${m} has ${count[m] || 0} questions, expected ${d.perMock}`);
   }
   // If the correct answer is usually the longest one, people learn to guess instead of learning the topic.
   if (longest / total > .4) fail(`the correct answer is the longest in ${longest} of ${total} questions; keep it under 40%`);
-  console.log(`${exam.name}: ${total} questions. Correct answer is the longest in ${Math.round(longest / total * 100)}%. Reviewed by people: ${reviewed}.`);
+  console.log(`${exam.name}: ${total} questions. Correct answer is the longest in ${Math.round(longest / total * 100)}%. Reviewed by people: ${reviewed}, by AI: ${ai}.`);
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log('OK');

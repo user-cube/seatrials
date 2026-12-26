@@ -18,5 +18,6 @@ export function questionProblems(q) {
   for (const l of LANGS) if (!text(q.explanation?.[l])) out.push(`missing explanation in "${l}"`);
   if (!/^https:\/\/\S+$/.test(q.source ?? '')) out.push('needs a "source": the https address of an official page');
   if (!Array.isArray(q.reviewedBy) || !q.reviewedBy.every(isUser)) out.push('"reviewedBy" must be a list of GitHub user names, or []');
+  if ('aiReviewedBy' in q && (!Array.isArray(q.aiReviewedBy) || !q.aiReviewedBy.length || !q.aiReviewedBy.every(text) || new Set(q.aiReviewedBy).size !== q.aiReviewedBy.length)) out.push('"aiReviewedBy" must be a list of different AI models, such as Claude Opus 5.6, or left out');
   return out;
 }
