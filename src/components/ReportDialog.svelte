@@ -4,15 +4,16 @@
   import { issueUrl, reportText, type Problem } from '../lib/report';
   import type { Question } from '../lib/types';
   import Dialog from './Dialog.svelte';
+  import Note from './Note.svelte';
 
   let { question }: { question: Question } = $props();
-  let problem = $state<Problem>('answer'), details = $state(''), status = $state('');
+  let problem = $state<Problem>('answer'), details = $state(''), status = $state(''), failed = $state(false);
   let box: HTMLTextAreaElement;
   const report = $derived(reportText(app.current.id, question, problem, details, app.settings.lang));
 
   async function copy() {
     const text = `${report.title}\n\n${report.body}`;
-    try { await navigator.clipboard.writeText(text); status = app.t.repcopied; } catch { box.value = text; box.select(); status = app.t.repfail; }
+    try { await navigator.clipboard.writeText(text); status = app.t.repcopied; failed = false; } catch { failed = true; box.value = text; box.select(); status = app.t.repfail; }
   }
 </script>
 
@@ -27,5 +28,5 @@
     {#if REPO}<a id="repgo" class="btn" target="_blank" rel="noopener" href={issueUrl(report)}>{app.t.repgo}</a>{/if}
     <button type="button" id="repcopy" onclick={copy}>{app.t.repcopy}</button><button>{app.t.close}</button>
   </div>
-  <p id="repok" role="status">{status}</p>
+  <div id="repok" role="status">{#if status}<Note text={status} kind={failed ? 'bad' : 'ok'} />{/if}</div>
 </Dialog>

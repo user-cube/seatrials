@@ -46,12 +46,21 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
     await page.locator('[data-go=mock1]').click();
     for (let i = 0; i < 12; i++) { await page.locator('#opts button').nth(i % 4).click(); await page.locator('#next').click(); }
     await page.locator('#flag').click();
+    await check(page);
     await page.locator('#end').click();
+    await check(page);
+    await page.locator('#quit').click();
+    await check(page);
+    await page.getByRole('button', { name: 'Keep going' }).click();
+    await page.locator('#finish').click();
     await check(page);
     await page.locator('#yes').click();
     await check(page);
     await page.locator('#back').click();
     await check(page);
+    await page.locator('#reset').click();
+    await check(page);
+    await page.keyboard.press('Escape');
     await page.goto('/kcna');
     await expect(page.locator('#focus')).toBeVisible();
     await check(page);
@@ -81,6 +90,16 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
     await page.goto('/kcna-mocks');
     await page.locator('[data-go=mock2]').click();
     await expect(page.locator('#replace')).toBeVisible();
+    await check(page);
+  });
+  test('deleting the progress, and the message after it', async ({ page }) => {
+    await page.goto('/kcna');
+    await page.getByLabel('I have studied').check();
+    await page.locator('#wipe').click();
+    await expect(page.locator('#wiping')).toBeVisible();
+    await check(page);
+    await page.locator('#wipe2').click();
+    await expect(page.locator('#undo')).toBeVisible();
     await check(page);
   });
   test('practice and the windows', async ({ page }) => {

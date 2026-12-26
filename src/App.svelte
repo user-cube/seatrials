@@ -1,6 +1,7 @@
 <script lang="ts">
   import Footer from './components/Footer.svelte';
   import Header from './components/Header.svelte';
+  import Toast from './components/Toast.svelte';
   import Palette from './components/Palette.svelte';
   import PdfDialog from './components/PdfDialog.svelte';
   import ReplaceDialog from './components/ReplaceDialog.svelte';
@@ -50,6 +51,7 @@
     {/if}
     {#if app.view !== 'loading'}<Footer />{/if}
   {/if}
+  <Toast />
   {#if app.reporting}<ReportDialog question={app.reporting} />{/if}
   {#if app.replacing && app.run}<ReplaceDialog run={app.run} kind={app.replacing} />{/if}
   {#if app.pdfOpen}<PdfDialog />{/if}

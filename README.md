@@ -113,7 +113,9 @@ The tool has its own repository, with other ways to install it: [seatrials-lab](
 **Test**
 
 - Timed mocks of 60 questions in 90 minutes, a mixed one that starts with the questions you missed, and a final boss with every question and no clock
+- A review before you finish a mock: every question, with the ones you left blank or flagged
 - Practice by domain or by topic, with an explanation after each answer
+- Save and continue later, quit without saving anything, or reset one mock or all of them
 - Notes on the wrong answers that are easy to confuse
 
 **Review**
@@ -134,7 +136,7 @@ The tool has its own repository, with other ways to install it: [seatrials-lab](
 
 - Interface and explanations in English and Portuguese. Questions and tasks are always in English, like the exam
 - Keyboard shortcuts, light and dark themes, and a PDF of the questions with the answers at the end
-- Progress stays in your browser. Export and import it to change device
+- Progress stays in your browser. Export and import it to change device. If you delete it, the site first says what you will lose, and you can undo it
 
 ## Privacy
 

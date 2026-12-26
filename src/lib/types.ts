@@ -105,4 +105,8 @@ export interface Run {
   picked: (number | null)[]; flags: boolean[]; at: number;
   /** time left, and time spent per question, in milliseconds */
   ms: number; spent?: number[];
+  /** Practice only: what was saved about each question before it was answered here, to put it back when the person quits. */
+  before?: Record<string, Before>;
 }
+/** The last answer and the mistake of a question, when it had them. */
+export interface Before { answer?: boolean; mistake?: string }

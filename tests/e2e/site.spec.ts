@@ -39,12 +39,17 @@ test('a whole mock with the keyboard', async ({ page, isMobile }) => {
     await page.keyboard.press(await letter(page, i <= 48));
     await page.keyboard.press('Enter');
   }
-  await expect(page.getByRole('button', { name: 'Keep going' })).toBeFocused(); // a second Enter must not finish
+  await expect(page.locator('#check h1')).toBeFocused();
+  await page.keyboard.press('Enter'); // a second Enter must not finish
+  await expect(page.locator('#check')).toBeVisible();
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  await expect(page.locator('#finishing')).toContainText('You answered everything.');
+  await expect(page.getByRole('button', { name: 'Keep going' })).toBeFocused();
   await page.getByRole('button', { name: 'Finish now' }).click();
   await expect(page.locator('#score')).toHaveText('80%');
   await expect(page.getByRole('heading', { name: 'What to review next' })).toBeVisible();
   await expect(page.locator('#rev article')).toHaveCount(12);
-  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('link', { name: 'All mocks' }).click();
   await expect(page.locator('#hist .try')).toHaveCount(1);
 });
 
@@ -78,6 +83,7 @@ test('mistakes come back until they are right on two days', async ({ page }) => 
   await page.locator('[data-go=storage]').click();
   await page.locator('#opts button').nth('abcd'.indexOf(await letter(page, false))).click();
   await expect(page.locator('.origin a')).toHaveAttribute('href', /^https:/);
+  await expect(page.locator('.origin .tag').first()).toHaveText(/^(Verified by|Not verified yet)/);
   const review = async () => {
     await openPage(page, 'topics');
     await page.locator('[data-go=err]').click();
@@ -100,6 +106,7 @@ test('a repeated mock is marked and does not change the advice', async ({ page }
   for (let i = 0; i < 2; i++) {
     await page.locator('.card [data-go=mock1]').click();
     await page.locator('#end').click();
+    await page.locator('#finish').click();
     await page.locator('#yes').click();
     if (!i) await page.locator('#back').click();
   }
@@ -408,11 +415,22 @@ test('deleting the progress asks first, and can be undone', async ({ page }) => 
   await expect(page.locator('#stats b').first()).toContainText('1/');
   await page.getByRole('button', { name: 'Delete progress' }).click();
   await expect(page.locator('#stats b').first()).toContainText('1/');
+  await expect(page.locator('#wiping')).toContainText('1 task solved');
+  await page.getByRole('button', { name: 'Keep my progress' }).click();
+  await expect(page.locator('#wiping')).toHaveCount(0);
+  await expect(page.locator('#stats b').first()).toContainText('1/');
+  await page.getByRole('button', { name: 'Delete progress' }).click();
   await page.locator('#wipe2').click();
   await expect(page.locator('#prog0')).toBeVisible();
-  await expect(page.locator('#dataok')).toHaveText('Your progress in this exam was deleted.');
+  await expect(page.locator('#toast')).toContainText('Your CKA progress was deleted.');
   await page.locator('#undo').click();
   await expect(page.locator('#stats b').first()).toContainText('1/');
+  // Something new was saved after deleting: going back would lose it
+  await page.getByRole('button', { name: 'Delete progress' }).click();
+  await page.locator('#wipe2').click();
+  await expect(page.locator('#undo')).toBeVisible();
+  await page.getByLabel('I have studied').check();
+  await expect(page.locator('#undo')).toHaveCount(0);
   await page.goto('/about');
   await expect(page.locator('#legal')).toContainText('trademarks of The Linux Foundation');
 });
@@ -853,4 +871,120 @@ test.describe('when the questions do not load', () => {
     await page.getByRole('button', { name: 'Try again' }).click();
     await expect(page.getByRole('heading', { name: 'Test what you know for the KCNA' })).toBeVisible();
   });
+});
+
+test('the review before finishing shows what is blank and flagged, and the result keeps the flags', async ({ page }) => {
+  await page.goto('/kcna-mocks');
+  await page.locator('[data-go=mock1]').click();
+  await page.locator('#opts button').first().click();
+  await page.locator('#next').click();
+  await page.locator('#flag').click();
+  const flagged = (await page.locator('#q').textContent())!;
+  await page.getByRole('button', { name: 'Review and finish' }).click();
+  await expect(page.locator('#check h1')).toBeFocused();
+  await expect(page.locator('#check li')).toHaveCount(60);
+  await page.getByRole('button', { name: 'No answer 59' }).click();
+  await expect(page.locator('#check li')).toHaveCount(59);
+  await page.getByRole('button', { name: 'Flagged 1' }).click();
+  await expect(page.locator('#check li')).toHaveCount(1);
+  // A question opens to change the answer, and Escape closes the list
+  await page.locator('#check li button').click();
+  await expect(page.locator('#q')).toHaveText(flagged);
+  await expect(page.locator('#pos')).toHaveText('2 of 60');
+  await page.locator('#end').click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#q')).toHaveText(flagged);
+  // After the last question comes the review, not the result
+  await page.locator('#map button').last().click();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#check')).toBeVisible();
+  await page.locator('#finish').click();
+  await expect(page.locator('#finishing')).toContainText('59 questions have no answer, and count as wrong');
+  await expect(page.locator('#finishing')).toContainText('1 question is flagged');
+  await page.getByRole('button', { name: 'Keep going' }).click();
+  await expect(page.locator('#check')).toBeVisible();
+  await page.locator('#finish').click();
+  await page.locator('#yes').click();
+  await page.locator('#res').getByRole('button', { name: 'Flagged 1' }).click();
+  await expect(page.locator('#rev article')).toHaveCount(1);
+  await expect(page.locator('#rev h3')).toHaveText(flagged);
+});
+
+test('quitting a mock or practice saves nothing', async ({ page }) => {
+  const progress = () => page.evaluate(() => { const { answers, mistakes, tries } = JSON.parse(localStorage.getItem('cm.state.kcna') ?? '{}'); return { answers, mistakes, tries, run: JSON.parse(localStorage.getItem('cm.run.kcna') ?? 'null') }; });
+  // One answer that stays, from a practice that was saved
+  await page.goto('/kcna-topics');
+  await page.locator('[data-go=storage]').click();
+  await page.locator('#opts button').nth('abcd'.indexOf(await letter(page, false))).click();
+  await page.locator('#leave').click();
+  const before = await progress();
+  // The same topic again: every question answered, some of them right, also after a reload
+  await openPage(page, 'topics');
+  await page.locator('.topic[data-go=storage]').click();
+  await page.locator('#opts button').first().click();
+  await page.locator('#next').click();
+  await page.reload();
+  await page.locator('.topic[data-go=storage]').waitFor();
+  await openPage(page, 'home');
+  await page.locator('#cta button, #cta a').first().click();
+  while (await page.locator('#next').textContent() !== 'See result') { if (await page.locator('#opts button').first().isEnabled()) await page.locator('#opts button').nth('abcd'.indexOf(await letter(page))).click(); await page.locator('#next').click(); }
+  expect(await progress()).not.toEqual({ ...before, run: null });
+  await page.locator('#quit').click();
+  await page.getByRole('button', { name: 'Keep going' }).click();
+  await expect(page.locator('#quiz')).toBeVisible();
+  await page.locator('#quit').click();
+  await page.getByRole('button', { name: 'Quit without saving' }).click();
+  await expect(page.locator('#topiclist')).toBeVisible();
+  await expect(page.locator('#toast')).toContainText('Storage was closed. Nothing was saved.');
+  expect(await progress()).toEqual({ ...before, run: null });
+  // A mock without answers has nothing to lose, so it does not ask
+  await openPage(page, 'mocks');
+  await page.locator('[data-go=mock1]').click();
+  await page.locator('#quit').click();
+  await expect(page.locator('#mocklist')).toBeVisible();
+  expect(await progress()).toEqual({ ...before, run: null });
+});
+
+test('practice asks before it finishes only when questions are left', async ({ page }) => {
+  await page.goto('/kcna-topics');
+  await page.locator('[data-go=storage]').click();
+  await page.locator('#opts button').first().click();
+  await page.locator('#end').click();
+  await expect(page.locator('#finishing')).toContainText('questions have no answer');
+  await page.getByRole('button', { name: 'Keep going' }).click();
+  while (await page.locator('#next').textContent() !== 'See result') { if (await page.locator('#opts button').first().isEnabled()) await page.locator('#opts button').first().click(); await page.locator('#next').click(); }
+  await page.locator('#next').click();
+  await expect(page.locator('#finishing')).toBeVisible(); // the last question has no answer yet
+  await page.getByRole('button', { name: 'Keep going' }).click();
+  await page.locator('#opts button').first().click();
+  await page.locator('#next').click();
+  await expect(page.locator('#score')).toBeVisible();
+});
+
+test('resetting the mocks asks first, resets only what was chosen, and can be undone', async ({ page }) => {
+  await page.goto('/kcna-mocks');
+  await expect(page.locator('#hist')).toBeVisible();
+  await expect(page.locator('#reset')).toHaveCount(0); // nothing to reset yet
+  for (const kind of ['mock1', 'mock2']) {
+    await page.locator(`.card [data-go=${kind}]`).click();
+    await page.locator('#end').click();
+    await page.locator('#finish').click();
+    await page.locator('#yes').click();
+    await page.locator('#back').click();
+  }
+  await page.locator('#reset').click();
+  await expect(page.locator('#resetting')).toContainText('2 attempts and their scores');
+  await page.locator('#resetting').getByLabel('Mock 1').check();
+  await expect(page.locator('#resetting')).toContainText('Your answers to 60 questions');
+  await page.locator('#resetgo').click();
+  await expect(page.locator('#hist .try')).toHaveCount(1);
+  await expect(page.locator('#hist .try')).toContainText('Mock 2');
+  await expect(page.locator('#toast')).toContainText('Mock 1 was reset.');
+  await page.locator('#undo').click();
+  await expect(page.locator('#hist .try')).toHaveCount(2);
+  await page.locator('#reset').click();
+  await page.locator('#resetgo').click();
+  await expect(page.locator('#hist .try')).toHaveCount(0);
+  await expect(page.locator('#reset')).toHaveCount(0);
+  await expect(page.locator('.card').first()).toContainText('Not started');
 });

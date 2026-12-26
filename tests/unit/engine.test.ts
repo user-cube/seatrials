@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { applyResult, isNew, isTimed, isStudied, lastNew, mistakes, newRun, pick, record, topicScore, weakTopics } from '../../src/lib/engine';
+import { applyResult, isNew, isTimed, isStudied, lastNew, mistakes, newRun, pick, record, resetMocks, topicScore, weakTopics } from '../../src/lib/engine';
 import { bank, emptyProgress, exam } from './data';
 
 const DAY = '2026-12-16';
@@ -92,4 +92,18 @@ test('finishing any mock checks its step, even one added later', () => {
   const run = newRun(exam, bank, emptyProgress(), 'mock4', DAY);
   run.picked = run.ids.map(() => 0);
   expect(applyResult(emptyProgress(), run, 1, DAY).steps.mock4).toBe(true);
+});
+
+test('resetting a mock makes it new again and leaves the rest', () => {
+  let progress = emptyProgress();
+  record(progress, 'practice-01', false, DAY);
+  for (const kind of ['mock1', 'mock2']) { const run = newRun(exam, bank, progress, kind, DAY); run.picked = run.ids.map(() => 2); progress = applyResult(progress, run, 1, DAY); }
+  progress.steps.review1 = true;
+  const one = resetMocks(exam, bank, progress, 'mock1');
+  expect(one.tries.map(t => t.kind)).toEqual(['mock2']);
+  expect(one.steps).toEqual({ mock2: true });
+  expect([one.answers, one.mistakes].map(x => Object.keys(x).length)).toEqual([61, 61]);
+  const all = resetMocks(exam, bank, progress);
+  expect(all).toEqual({ ...emptyProgress(), answers: { 'practice-01': false }, mistakes: { 'practice-01': '' } });
+  expect(progress.tries).toHaveLength(2); // the old one stays, for the Undo
 });
