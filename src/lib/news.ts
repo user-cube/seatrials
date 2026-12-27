@@ -5,6 +5,12 @@ export interface NewsEntry { date: string; exam?: string; page: Page; text: Reco
 
 // The newest first. Only what matters to people who study here, in one sentence: every other change is in the releases on GitHub.
 export const NEWS: NewsEntry[] = [
+  { date: '2026-12-27', exam: 'cka', page: 'tasks', text: {
+    en: ['The seatrials tool has a menu, and you can do a whole task in one window', 'Run seatrials to choose a task, and press the O key to open a shell in a node. If you need help, the solution opens one step at a time. When you finish, "seatrials leave" deletes the machines and keeps your results. For all of this, update the tool with "brew upgrade seatrials".'],
+    pt: ['A ferramenta seatrials tem um menu, e podes fazer uma tarefa inteira numa só janela', 'Corre seatrials para escolher uma tarefa, e usa a tecla O para abrir uma shell num nó. Se precisares de ajuda, a solução abre um passo de cada vez. Quando acabares, "seatrials leave" apaga as máquinas e guarda os teus resultados. Para teres tudo isto, atualiza a ferramenta com "brew upgrade seatrials".'] } },
+  { date: '2026-12-27', exam: 'cka', page: 'tasks', text: {
+    en: ['See what went wrong in a hands-on mock exam', 'When the mock exam of the tool ends, open each task to see your checks, what it asked for and the solution.'],
+    pt: ['Vê o que falhou num mock prático', 'Quando o mock da ferramenta termina, abre cada tarefa para veres as tuas verificações, o que era pedido e a solução.'] } },
   { date: '2026-12-26', exam: 'kcna', page: 'mocks', text: {
     en: ['Every KCNA question is verified', 'A person checked all 410 questions, after a review by two AI models. The practice questions now explain every wrong answer too.'],
     pt: ['Todas as perguntas do KCNA estão verificadas', 'Uma pessoa confirmou as 410 perguntas, depois de uma revisão por dois modelos de IA. A prática também explica agora todas as respostas erradas.'] } },
