@@ -28,7 +28,7 @@
 </script>
 
 <figure class="video">
-  <video controls muted playsinline preload="none" width="1280" height="780" src={video.src} poster={video.poster} aria-label={label}>
+  <video controls muted playsinline preload="none" width="1600" height="1120" src={video.src} poster={video.poster} aria-label={label}>
     {#key app.settings.lang}<track kind="captions" srclang={app.settings.lang} label={app.settings.lang === 'pt' ? 'Português' : 'English'} src={video.captions[app.settings.lang]} {@attach captions}>{/key}
   </video>
   <figcaption>{caption || app.t.videohint}</figcaption>

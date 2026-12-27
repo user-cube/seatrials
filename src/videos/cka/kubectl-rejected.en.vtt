@@ -1,22 +1,22 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.742
+00:00:00.000 --> 00:00:04.707
 1. Read the error
 
-00:00:04.742 --> 00:00:08.664
+00:00:04.707 --> 00:00:08.620
 The API server answers, but its certificate ended
 
-00:00:08.664 --> 00:00:13.432
+00:00:08.620 --> 00:00:13.366
 2. Find which certificate ended
 
-00:00:13.432 --> 00:00:18.684
+00:00:13.366 --> 00:00:18.607
 Only apiserver is invalid. The others are valid for months.
 
-00:00:18.684 --> 00:00:25.134
+00:00:18.607 --> 00:00:25.030
 3. Renew it. The authority stays the same, so the kubeconfig files still work.
 
-00:00:25.134 --> 00:00:31.801
+00:00:25.030 --> 00:00:31.570
 4. Stop the container, and the kubelet starts it with the new certificate
 
-00:00:31.801 --> 00:00:49.800
+00:00:31.570 --> 00:00:49.520
 5. Confirm. It can take some minutes, and the wait is cut.

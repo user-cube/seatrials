@@ -1,22 +1,22 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.742
+00:00:00.000 --> 00:00:04.707
 1. Lê o erro
 
-00:00:04.742 --> 00:00:08.664
+00:00:04.707 --> 00:00:08.620
 O API server responde, mas o certificado dele expirou
 
-00:00:08.664 --> 00:00:13.432
+00:00:08.620 --> 00:00:13.366
 2. Descobre que certificado expirou
 
-00:00:13.432 --> 00:00:18.684
+00:00:13.366 --> 00:00:18.607
 Só o apiserver está inválido. Os outros são válidos durante meses.
 
-00:00:18.684 --> 00:00:25.134
+00:00:18.607 --> 00:00:25.030
 3. Renova-o. A autoridade é a mesma, por isso os kubeconfig continuam a servir.
 
-00:00:25.134 --> 00:00:31.801
+00:00:25.030 --> 00:00:31.570
 4. Para o contentor, e o kubelet arranca-o com o certificado novo
 
-00:00:31.801 --> 00:00:49.800
+00:00:31.570 --> 00:00:49.520
 5. Confirma. Pode demorar alguns minutos, e a espera foi cortada.

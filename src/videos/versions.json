@@ -1,13 +1,13 @@
 {
-  "cka/api-server-down": "0af04bc0",
-  "cka/app-start": "dec7c6f1",
-  "cka/kubectl-rejected": "20d0688d",
-  "cka/log-search": "79ce8925",
-  "cka/metrics-top": "9c398a5d",
-  "cka/node-not-ready": "e1d755c9",
-  "cka/pods-evicted": "a8115797",
-  "cka/pods-pending": "91cdc266",
-  "cka/probe-failures": "b9385bca",
-  "cka/silent-service": "e5df33f3",
-  "tour": "4c0065e9"
+  "cka/api-server-down": "102e5349",
+  "cka/app-start": "5834933e",
+  "cka/kubectl-rejected": "55ad416d",
+  "cka/log-search": "5bb2dda2",
+  "cka/metrics-top": "2a903e49",
+  "cka/node-not-ready": "00d5567a",
+  "cka/pods-evicted": "199ea703",
+  "cka/pods-pending": "fc28eb9b",
+  "cka/probe-failures": "da6a03ed",
+  "cka/silent-service": "e0bcd0f8",
+  "tour": "4ad24748"
 }

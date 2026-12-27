@@ -1,19 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:11.175
+00:00:00.000 --> 00:00:11.202
 1. O Service não responde. Olha para os Pods dele.
 
-00:00:11.175 --> 00:00:16.078
+00:00:11.202 --> 00:00:16.105
 Os Pods não estão prontos, e o Service não lhes envia tráfego. E reiniciam.
 
-00:00:16.078 --> 00:00:21.644
+00:00:16.105 --> 00:00:21.675
 2. Lê os eventos. Com mais de um Pod, junta --show-events.
 
-00:00:21.644 --> 00:00:27.875
+00:00:21.675 --> 00:00:27.906
 A readiness pede uma página que não existe. A liveness usa a porta errada.
 
-00:00:27.875 --> 00:00:42.213
+00:00:27.906 --> 00:00:42.237
 3. Corrige as duas: porta 80 na liveness, e o caminho / na readiness
 
-00:00:42.213 --> 00:00:55.800
+00:00:42.237 --> 00:00:55.840
 4. Confirma: o Service responde, e os Pods não reiniciam

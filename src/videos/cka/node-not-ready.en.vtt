@@ -1,28 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.970
+00:00:00.000 --> 00:00:06.946
 1. Look at the node, from lab-cp
 
-00:00:06.970 --> 00:00:12.443
+00:00:06.946 --> 00:00:12.412
 The kubelet stopped sending the state of the node, so look at it first
 
-00:00:12.443 --> 00:00:16.588
+00:00:12.412 --> 00:00:16.528
 2. The broken kubelet is the one of lab-w1
 
-00:00:16.588 --> 00:00:20.513
+00:00:16.528 --> 00:00:20.448
 It is stopped, and disabled at boot
 
-00:00:20.513 --> 00:00:25.424
+00:00:20.448 --> 00:00:25.356
 Enable it, so that it also starts after a restart of the node
 
-00:00:25.424 --> 00:00:34.267
+00:00:25.356 --> 00:00:34.186
 3. It stops again after each start. The log says why.
 
-00:00:34.267 --> 00:00:38.192
+00:00:34.186 --> 00:00:38.106
 The file is called ca.crt, and not ca-cert.crt
 
-00:00:38.192 --> 00:00:58.572
+00:00:38.106 --> 00:00:58.459
 4. Correct the path in the configuration of the kubelet
 
-00:00:58.572 --> 00:01:09.880
+00:00:58.459 --> 00:01:09.760
 5. Confirm on lab-cp: the node is Ready, and the Deployment has its 2 Pods

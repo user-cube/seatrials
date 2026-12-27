@@ -1,28 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.262
+00:00:00.000 --> 00:00:07.236
 1. Look at the status of the Pods: each Deployment fails in its own way
 
-00:00:07.262 --> 00:00:14.974
+00:00:07.236 --> 00:00:14.928
 2. For CreateContainerConfigError, read the events of the Pods of api
 
-00:00:14.974 --> 00:00:20.920
+00:00:14.928 --> 00:00:20.870
 The ConfigMap has database_host, and the Deployment asks for db_host
 
-00:00:20.920 --> 00:00:27.223
+00:00:20.870 --> 00:00:27.170
 The Deployment must not change, so add the key to the ConfigMap
 
-00:00:27.223 --> 00:00:37.145
+00:00:27.170 --> 00:00:37.081
 The Pods start by themselves, with the right value
 
-00:00:37.145 --> 00:00:42.941
+00:00:37.081 --> 00:00:42.884
 3. worker starts and stops again and again. See how its last run ended.
 
-00:00:42.941 --> 00:00:46.866
+00:00:42.884 --> 00:00:46.806
 OOMKilled: it used more memory than its limit of 32Mi
 
-00:00:46.866 --> 00:00:56.507
+00:00:46.806 --> 00:00:56.424
 Raise the limit, up to the maximum that the task allows
 
-00:00:56.507 --> 00:01:03.920
+00:00:56.424 --> 00:01:03.840
 4. Confirm: every Pod is ready

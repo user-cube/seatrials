@@ -1,19 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:10.645
+00:00:00.000 --> 00:00:10.693
 1. Ask why the Pods wait
 
-00:00:10.645 --> 00:00:15.019
+00:00:10.693 --> 00:00:15.103
 One node has too little CPU, and the other one has a taint
 
-00:00:15.019 --> 00:00:25.679
+00:00:15.103 --> 00:00:25.862
 2. See how much CPU is reserved on lab-w1, and who reserves it
 
-00:00:25.679 --> 00:00:30.885
+00:00:25.862 --> 00:00:31.113
 The scheduler counts what the Pods ask for, and not what they use
 
-00:00:30.885 --> 00:00:39.912
+00:00:31.113 --> 00:00:40.145
 3. Lower the request of report. Only the CPU changes.
 
-00:00:39.912 --> 00:00:55.880
+00:00:40.145 --> 00:00:56.240
 4. Confirm: checkout has its 2 Pods, and report did not lose any
