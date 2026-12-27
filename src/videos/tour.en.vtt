@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.836
+Open the tool and choose the exam
+
+00:00:03.836 --> 00:00:08.162
+Find a task by its name
+
+00:00:08.162 --> 00:00:11.648
+The tool creates the machines. The wait of 2 minutes is cut.
+
+00:00:11.648 --> 00:00:16.548
+Read the task: the node lab-w1 is NotReady
+
+00:00:16.548 --> 00:00:22.618
+The O key opens a shell in a node
+
+00:00:22.618 --> 00:00:28.571
+On lab-w1, the kubelet is stopped and disabled
+
+00:00:28.571 --> 00:00:35.663
+Enable it and start it. Then read the log.
+
+00:00:35.663 --> 00:00:39.096
+The log says that the path of a certificate is wrong
+
+00:00:39.096 --> 00:00:46.468
+Correct the path and restart the kubelet
+
+00:00:46.468 --> 00:00:49.150
+The node needs a few seconds. Then the C key checks your work.
+
+00:00:49.150 --> 00:00:54.160
+Task solved: 8 of 8 points

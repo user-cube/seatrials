@@ -100,6 +100,10 @@ Rules and prices are in `facts`, `rules` and `checked`, in `content/<exam>/text/
 
 The notes are in `content/<exam>/notes/<topic>.yaml`: a `summary`, the base `concepts` (a `term` and a `text`) and the `exam` points. The quick reference is in `content/<exam>/reference/`: `failures.yaml`, `commands.yaml` and `numbers.yaml`, each with its `sources` and its `items`, except "Easy to mix up" (`conf`), which is in the text files, and the exercises (`labs` in `exam.yaml` and in the text files). Keep it short: one idea per point, in both languages. Choose points from the public curriculum, never from what someone saw in the exam. Every fact must be in the official pages of its topic (`study` in `exam.yaml`) or of its part (`sources`).
 
+## Add a video of a solution
+
+The videos are in `src/videos/`, and a program in [seatrials-lab](https://github.com/user-cube/seatrials-lab/tree/main/videos) records them. Each one has four files with the name of the task: `.mp4`, `.jpg`, `.en.vtt` and `.pt.vtt`. When all four are there, the video appears in the solution of that task. Do not edit the captions here: change them in the tape and record again.
+
 ## Add an exam
 
 This works for multiple-choice exams, such as the KCNA and the KCSA. Hands-on exams like the CKA have `lab: true` in `index.yaml`, and `lab.json` in place of question files, with the tasks of [seatrials-lab](https://github.com/user-cube/seatrials-lab). Do not edit that file by hand: change the task there, and its release opens a pull request here with the new file. A task can belong to more than one exam. Each one lists its `topics` in its `task.yaml`, and the build links the tasks and the topics of the notes from them. Their `exam.yaml` has no `questions`, `perMock`, `file` or `practice`, but it has `docs`: the sites that the browser of the exam can open. They still need notes, a quick reference and the image. With `maturity: alpha`, a hands-on exam can start with only its topics, as the CKS does: leave out `lab.json`, `notes/` and `reference/`, use `[]` for `labs` and `conf`, and the pages say what is still to come.
