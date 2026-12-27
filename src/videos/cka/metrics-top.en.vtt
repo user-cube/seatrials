@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:15.412
+1. kubectl top does not work. Look at the metrics-server.
+
+00:00:15.412 --> 00:00:20.679
+It looks for the nodes by their names, which the Pods can not resolve
+
+00:00:20.679 --> 00:00:34.729
+2. Use the IP addresses, and do not check the certificates of the kubelets
+
+00:00:34.729 --> 00:00:58.385
+Do this only in a lab. In production, sign the certificates of the kubelets.
+
+00:00:58.385 --> 00:01:06.825
+3. The first numbers take about 30 seconds. Then sort the Pods by CPU.
+
+00:01:06.825 --> 00:01:18.520
+4. Write the first name in the file

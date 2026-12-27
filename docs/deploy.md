@@ -8,6 +8,7 @@ If you publish your own copy, change `src/config.ts` first:
 
 - `SITE` is the published site. Shared links need it for their picture.
 - `REPO` is the repository. It gets the problem reports as issues.
+- `VIDEOS` is where the videos are. You can keep this address, or use your own bucket and change it in `public/_headers` too.
 
 ## Cloudflare Pages (recommended)
 

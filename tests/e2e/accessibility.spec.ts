@@ -73,6 +73,13 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
     for (let i = 0; i < 5; i++) await page.locator('#forward').click();
     await check(page);
   });
+  test('the video of a solution', async ({ page }) => {
+    await page.goto('/cka-tasks');
+    await page.locator('[data-t=node-not-ready]').click();
+    await page.locator('.task summary').click();
+    await expect(page.locator('.task video')).toBeVisible();
+    await check(page);
+  });
   test('the results of the lab', async ({ page }) => {
     await page.goto('/cka');
     await page.locator('[data-import]').click();

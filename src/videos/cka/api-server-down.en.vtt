@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.855
+1. kubectl does not work, so look at the containers with crictl
+
+00:00:11.855 --> 00:00:16.426
+The scheduler stopped. The API server runs, but does not answer. etcd runs.
+
+00:00:16.426 --> 00:00:26.427
+2. Read the log of the last container of the API server
+
+00:00:26.427 --> 00:00:40.127
+It can not connect to etcd on port 2389. Compare the ports.
+
+00:00:40.127 --> 00:00:49.445
+etcd uses 2379. Correct the file, and the kubelet starts the Pod again.
+
+00:00:49.445 --> 00:00:58.034
+3. kubectl works again after about 1 minute. The Pods are still Pending.
+
+00:00:58.034 --> 00:01:11.714
+The scheduler is not ready, so nobody chooses a node for the Pods
+
+00:01:11.714 --> 00:01:23.201
+Its kubeconfig is called scheduler.conf, and not scheduler.yaml
+
+00:01:23.201 --> 00:01:35.320
+4. Confirm: every component is ready, and the Pods run

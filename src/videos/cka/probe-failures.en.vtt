@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.175
+1. The Service does not answer. Look at its Pods.
+
+00:00:11.175 --> 00:00:16.078
+The Pods are not ready, so the Service sends them no traffic. They also restart.
+
+00:00:16.078 --> 00:00:21.644
+2. Read the events. With more than one Pod, add --show-events.
+
+00:00:21.644 --> 00:00:27.875
+Readiness asks for a page that does not exist. Liveness uses a wrong port.
+
+00:00:27.875 --> 00:00:42.213
+3. Correct both: port 80 for liveness, and the path / for readiness
+
+00:00:42.213 --> 00:00:55.800
+4. Confirm: the Service answers, and the Pods do not restart

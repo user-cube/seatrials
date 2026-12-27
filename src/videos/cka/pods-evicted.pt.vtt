@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.931
+1. O nó expulsa os Pods, e os novos ficam Pending
+
+00:00:09.931 --> 00:00:18.233
+2. O nó diz que não tem memória livre. Será verdade?
+
+00:00:18.233 --> 00:00:22.648
+Há muita memória disponível, por isso o errado é o limite, e não o uso
+
+00:00:22.648 --> 00:00:26.686
+3. Vê os limites na configuração do kubelet
+
+00:00:26.686 --> 00:00:31.101
+Expulsa Pods quando há menos de 90% da memória livre
+
+00:00:31.101 --> 00:00:45.558
+4. Muda para 100Mi, o valor por omissão, e reinicia o kubelet
+
+00:00:45.558 --> 00:00:54.192
+5. Confirma: não há falta de memória, e dois Pods correm
+
+00:00:54.192 --> 00:01:07.120
+Os Pods expulsos ficam na lista. Podes apagá-los.

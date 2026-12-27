@@ -4,9 +4,11 @@
   import Banner from '../components/Banner.svelte';
   import CodeBlock from '../components/CodeBlock.svelte';
   import OpenDocs from '../components/OpenDocs.svelte';
+  import Video from '../components/Video.svelte';
   import { LAB } from '../config';
   import { app } from '../lib/app.svelte';
   import { topicName } from '../lib/util';
+  import { videoOf } from '../lib/videos';
 
   const START = 'start', install = 'brew install user-cube/tap/seatrials', go = 'go install github.com/user-cube/seatrials-lab/cmd/seatrials@latest';
   const tasks = $derived(app.tasks), order = $derived(app.plan), first = $derived(app.nextTask);
@@ -15,6 +17,7 @@
   const domain = $derived(app.current.domains.find(d => d.name === task?.domain));
   const next = $derived(order[order.findIndex(t => t.id === chosen) + 1]);
   const topics = $derived(app.topicsOf(chosen)), best = $derived(app.progress.lab?.[chosen]);
+  const tour = videoOf('tour'), film = $derived(task && videoOf(task.id));
 
   let top: HTMLElement, index: HTMLElement;
   async function open(id: string) {
@@ -65,7 +68,7 @@
             <div class="text" lang="en" {@attach blocks}>{@html task.statement}</div>
             <h3>{app.t.labchecks}</h3>
             <div class="forexam checks" lang="en"><ul>{#each task.checks as c (c.name)}<li>{c.name} <small>{app.t.labpoints(c.points)}</small></li>{/each}</ul></div>
-            <details><summary>{app.t.labsolution}</summary><div class="text" lang="en" {@attach blocks}>{@html task.solution}</div></details>
+            <details><summary>{app.t.labsolution}</summary>{#if film}<Video video={film} label={app.t.videosolution(task.title)} />{/if}<div class="text" lang="en" {@attach blocks}>{@html task.solution}</div></details>
             <div class="foot">
               <label class="solved"><input type="checkbox" checked={!!app.progress.steps[task.id]} onchange={e => app.setStep(task.id, e.currentTarget.checked)}><b>{app.t.marksolved}</b></label>
               <div class="row">
@@ -84,6 +87,7 @@
       {:else}
         <article class="note" style:--c="var(--act)">
           <header><h2>{app.t.labstart}</h2></header>
+          {#if tour}<p class="lead">{app.t.videotourp}</p><Video video={tour} label={app.t.videotour} />{/if}
           <div class="points">
             <div class="point"><h3><span class="n">1</span>{app.t.labneed}</h3><p>{app.t.labneedp}</p></div>
             <div class="point"><h3><span class="n">2</span>{app.t.labinstall}</h3><p>{app.t.labinstallp} <a href="https://brew.sh" target="_blank" rel="noopener">brew.sh</a></p><CodeBlock text={install} /><p>{app.t.labgo} <a href="https://lima-vm.io/docs/installation/" target="_blank" rel="noopener">Lima</a></p><CodeBlock text={go} /></div>

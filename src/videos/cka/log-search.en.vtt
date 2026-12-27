@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:12.738
+1. The Pod has two containers, and one restart
+
+00:00:12.738 --> 00:00:17.366
+2. The current log of app has no error
+
+00:00:17.366 --> 00:00:23.085
+Use --previous to read the container from before the restart
+
+00:00:23.085 --> 00:00:31.769
+Write the line in the file. sudo does not apply to >, so use sudo tee.
+
+00:00:31.769 --> 00:00:40.021
+3. Do the same with the errors of proxy, without --previous
+
+00:00:40.021 --> 00:00:50.720
+4. Check both files. The number of errors changes each time.
