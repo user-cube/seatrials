@@ -6,3 +6,6 @@ export const REPO: string = 'https://github.com/user-cube/seatrials';
 
 /** The repository of the seatrials tool, which prepares and checks the tasks of the hands-on exams. */
 export const LAB: string = 'https://github.com/user-cube/seatrials-lab';
+
+/** Where the videos are, without a slash at the end. They are not in this repository, because Git would keep every version of them. `public/_headers` needs this address too. */
+export const VIDEOS: string = 'https://docs.ruicoelho.dev/seatrials';

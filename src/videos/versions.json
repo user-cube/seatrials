@@ -1,0 +1,13 @@
+{
+  "cka/api-server-down": "0af04bc0",
+  "cka/app-start": "dec7c6f1",
+  "cka/kubectl-rejected": "20d0688d",
+  "cka/log-search": "79ce8925",
+  "cka/metrics-top": "9c398a5d",
+  "cka/node-not-ready": "e1d755c9",
+  "cka/pods-evicted": "a8115797",
+  "cka/pods-pending": "91cdc266",
+  "cka/probe-failures": "b9385bca",
+  "cka/silent-service": "e5df33f3",
+  "tour": "4c0065e9"
+}

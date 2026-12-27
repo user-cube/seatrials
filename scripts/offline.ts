@@ -16,7 +16,7 @@ export function offline(): Plugin {
     closeBundle() {
       const files = readdirSync(out, { recursive: true, withFileTypes: true })
         .filter(f => f.isFile()).map(f => relative(out, join(f.parentPath, f.name)).split(sep).join('/'))
-        .filter(f => !SKIP.has(f) && !f.startsWith('og') && !f.endsWith('.mp4') && (f === 'index.html' || !f.endsWith('.html'))).sort();
+        .filter(f => !SKIP.has(f) && !f.startsWith('og') && (f === 'index.html' || !f.endsWith('.html'))).sort();
       const hash = createHash('sha256');
       for (const f of files) hash.update(f).update(readFileSync(join(out, f)));
       const list = files.map(f => (f === 'index.html' ? './' : f));

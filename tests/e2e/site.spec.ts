@@ -997,6 +997,7 @@ test('the videos of the tool have captions in the language of the site', async (
   await page.locator('.task summary').click();
   const video = page.locator('.task video'), caption = page.locator('.task figcaption');
   await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute('src', /^https:.*\/cka\/node-not-ready\.[0-9a-f]{8}\.mp4$/);
   // The browser of the tests may not play this kind of video, so the captions are read from the file.
   const cues = () => video.evaluate(async (v: HTMLVideoElement) => (await fetch(v.querySelector('track')!.src)).text());
   expect(await cues()).toContain('Look at the node, from lab-cp');
@@ -1008,4 +1009,9 @@ test('the videos of the tool have captions in the language of the site', async (
   await page.locator('.task summary').click();
   await expect(page.locator('.task details .text')).toBeVisible();
   await expect(page.locator('.task video')).toHaveCount(0);
+  // The CKAD shares this task with the CKA, and its video too.
+  await page.goto('/ckad-tasks');
+  await page.locator('[data-t=log-search]').click();
+  await page.locator('.task summary').click();
+  await expect(page.locator('.task video')).toBeVisible();
 });

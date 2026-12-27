@@ -102,7 +102,7 @@ The notes are in `content/<exam>/notes/<topic>.yaml`: a `summary`, the base `con
 
 ## Add a video of a solution
 
-The videos are in `src/videos/`, and a program in [seatrials-lab](https://github.com/user-cube/seatrials-lab/tree/main/videos) records them. Each one has four files with the name of the task: `.mp4`, `.jpg`, `.en.vtt` and `.pt.vtt`. When all four are there, the video appears in the solution of that task. Do not edit the captions here: change them in the tape and record again.
+A program in [seatrials-lab](https://github.com/user-cube/seatrials-lab/tree/main/videos) records the videos. They are in a bucket, at the address `VIDEOS` of `src/config.ts`, because Git would keep every version of them. A task that is in more than one exam has one video, in the folder of the exam that it comes from. Here, `src/videos/<exam>/` has three files for each one, with the name of the task: `.jpg`, `.en.vtt` and `.pt.vtt`. `src/videos/versions.json` has the version of each video, which is part of its name in the bucket. With all of them, the video appears in the solution of that task. Upload the video before you merge. Do not edit the captions here: change them in the tape and record again.
 
 ## Add an exam
 
