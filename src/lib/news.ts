@@ -6,8 +6,8 @@ export interface NewsEntry { date: string; exam?: string; page: Page; text: Reco
 // The newest first. Only what matters to people who study here, in one sentence: every other change is in the releases on GitHub.
 export const NEWS: NewsEntry[] = [
   { date: '2026-12-27', exam: 'cka', page: 'tasks', text: {
-    en: ['See the seatrials tool in action', 'A video of one minute shows a CKA task from start to end. The task "Repair a node that is NotReady" also has a video of its solution, step by step. Both have captions.'],
-    pt: ['Vê a ferramenta seatrials em ação', 'Um vídeo de um minuto mostra uma tarefa do CKA do princípio ao fim. A tarefa "Repair a node that is NotReady" também tem um vídeo da solução, passo a passo. Os dois têm legendas.'] } },
+    en: ['See the seatrials tool in action', 'A video of one minute shows a CKA task from start to end. The 10 Troubleshooting tasks also have a video of their solution, step by step. Every video has captions.'],
+    pt: ['Vê a ferramenta seatrials em ação', 'Um vídeo de um minuto mostra uma tarefa do CKA do princípio ao fim. As 10 tarefas de Troubleshooting também têm um vídeo da solução, passo a passo. Todos os vídeos têm legendas.'] } },
   { date: '2026-12-27', exam: 'cka', page: 'tasks', text: {
     en: ['The seatrials tool has a menu, and you can do a whole task in one window', 'Run seatrials to choose a task, and press the O key to open a shell in a node. If you need help, the solution opens one step at a time. When you finish, "seatrials leave" deletes the machines and keeps your results. For all of this, update the tool with "brew upgrade seatrials".'],
     pt: ['A ferramenta seatrials tem um menu, e podes fazer uma tarefa inteira numa só janela', 'Corre seatrials para escolher uma tarefa, e usa a tecla O para abrir uma shell num nó. Se precisares de ajuda, a solução abre um passo de cada vez. Quando acabares, "seatrials leave" apaga as máquinas e guarda os teus resultados. Para teres tudo isto, atualiza a ferramenta com "brew upgrade seatrials".'] } },
