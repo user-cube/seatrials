@@ -1,28 +1,34 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.946
+00:00:00.000 --> 00:00:07.460
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.460 --> 00:00:12.584
 1. Olha para o nó, a partir do lab-cp
 
-00:00:06.946 --> 00:00:12.412
+00:00:12.584 --> 00:00:16.994
 O kubelet deixou de enviar o estado do nó, por isso é o primeiro a ver
 
-00:00:12.412 --> 00:00:16.528
+00:00:16.994 --> 00:00:22.322
 2. O kubelet avariado é o do lab-w1
 
-00:00:16.528 --> 00:00:20.448
+00:00:22.322 --> 00:00:26.241
 Está parado, e desativado no arranque
 
-00:00:20.448 --> 00:00:25.356
+00:00:26.241 --> 00:00:31.143
 Ativa-o, para que também arranque depois de o nó reiniciar
 
-00:00:25.356 --> 00:00:34.186
+00:00:31.143 --> 00:00:39.971
 3. Volta a parar depois de cada arranque. O log diz porquê.
 
-00:00:34.186 --> 00:00:38.106
+00:00:39.971 --> 00:00:43.891
 O ficheiro chama-se ca.crt, e não ca-cert.crt
 
-00:00:38.106 --> 00:00:58.459
+00:00:43.891 --> 00:01:03.385
 4. Corrige o caminho na configuração do kubelet
 
-00:00:58.459 --> 00:01:09.760
+00:01:03.385 --> 00:01:15.816
 5. Confirma no lab-cp: o nó está Ready, e o Deployment tem os 2 Pods
+
+00:01:15.816 --> 00:01:22.280
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

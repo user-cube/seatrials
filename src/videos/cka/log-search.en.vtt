@@ -1,19 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:12.680
+00:00:00.000 --> 00:00:07.366
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.366 --> 00:00:18.267
 1. The Pod has two containers, and one restart
 
-00:00:12.680 --> 00:00:17.305
+00:00:18.267 --> 00:00:22.852
 2. The current log of app has no error
 
-00:00:17.305 --> 00:00:23.016
+00:00:22.852 --> 00:00:28.517
 Use --previous to read the container from before the restart
 
-00:00:23.016 --> 00:00:31.701
+00:00:28.517 --> 00:00:37.130
 Write the line in the file. sudo does not apply to >, so use sudo tee.
 
-00:00:31.701 --> 00:00:39.940
+00:00:37.130 --> 00:00:45.316
 3. Do the same with the errors of proxy, without --previous
 
-00:00:39.940 --> 00:00:50.600
+00:00:45.316 --> 00:00:55.757
 4. Check both files. The number of errors changes each time.
+
+00:00:55.757 --> 00:01:02.160
+Back in the task, the C key checks the work: every check passes

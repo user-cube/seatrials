@@ -1,16 +1,22 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:13.832
+00:00:00.000 --> 00:00:07.373
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.373 --> 00:00:19.342
 1. Look at the manifests. The operator watches the wrong namespace.
 
-00:00:13.832 --> 00:00:28.927
+00:00:19.342 --> 00:00:34.113
 2. Install it, and change the namespace
 
-00:00:28.927 --> 00:00:39.952
+00:00:34.113 --> 00:00:45.066
 3. Ask the cluster for the fields of the new type
 
-00:00:39.952 --> 00:00:51.244
+00:00:45.066 --> 00:00:56.333
 4. Create the Website
 
-00:00:51.244 --> 00:00:59.680
+00:00:56.333 --> 00:01:04.582
 5. Confirm: the operator made the Deployment and the Service
+
+00:01:04.582 --> 00:01:11.080
+Back in the task, the C key checks the work: every check passes

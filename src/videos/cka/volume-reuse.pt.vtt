@@ -1,13 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:13.851
+00:00:00.000 --> 00:00:07.372
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.372 --> 00:00:19.432
 1. O volume está Released: ainda se lembra do pedido antigo
 
-00:00:13.851 --> 00:00:25.269
+00:00:19.432 --> 00:00:30.759
 2. Tira essa referência, e o volume fica Available
 
-00:00:25.269 --> 00:00:37.200
+00:00:30.759 --> 00:00:42.665
 3. Cria o pedido. O volumeName pede este volume.
 
-00:00:37.200 --> 00:00:54.640
+00:00:42.665 --> 00:00:59.791
 4. Confirma: o Pod arrancou sozinho, com os dados antigos
+
+00:00:59.791 --> 00:01:06.240
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

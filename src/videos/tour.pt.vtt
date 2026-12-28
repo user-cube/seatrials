@@ -1,25 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.060
+00:00:00.000 --> 00:00:05.051
 Abre a ferramenta. Na primeira vez, o menu começa no tutorial.
 
-00:00:05.060 --> 00:00:10.010
-A ferramenta cria duas máquinas com Kubernetes. A espera foi cortada.
+00:00:05.051 --> 00:00:10.000
+A ferramenta cria duas máquinas com Kubernetes. O navio mostra o progresso.
 
-00:00:10.010 --> 00:00:15.883
+00:00:10.000 --> 00:00:19.787
+No porto, a grua descarrega os contentores que estão prontos. A espera foi cortada.
+
+00:00:19.787 --> 00:00:25.659
 Isto é uma tarefa. A nota azul diz o que fazer a seguir.
 
-00:00:15.883 --> 00:00:21.009
+00:00:25.659 --> 00:00:30.784
 A tecla C verifica o teu trabalho, e diz o que falta
 
-00:00:21.009 --> 00:00:26.993
+00:00:30.784 --> 00:00:38.487
 A solução abre um passo de cada vez
 
-00:00:26.993 --> 00:00:39.204
+00:00:38.487 --> 00:00:50.689
 A tecla O abre uma shell numa máquina. Faz a tarefa aí.
 
-00:00:39.204 --> 00:00:46.739
+00:00:50.689 --> 00:00:58.262
 Verifica outra vez: está tudo certo, e a tarefa fica resolvida
 
-00:00:46.739 --> 00:00:50.760
+00:00:58.262 --> 00:01:02.280
 Agora escolhe um exame. As tarefas funcionam da mesma forma.

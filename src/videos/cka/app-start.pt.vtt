@@ -1,28 +1,34 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.236
+00:00:00.000 --> 00:00:07.754
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.754 --> 00:00:13.299
 1. Olha para o estado dos Pods: cada Deployment falha à sua maneira
 
-00:00:07.236 --> 00:00:14.928
+00:00:13.299 --> 00:00:20.999
 2. Para CreateContainerConfigError, lê os eventos dos Pods do api
 
-00:00:14.928 --> 00:00:20.870
+00:00:20.999 --> 00:00:26.938
 O ConfigMap tem database_host, e o Deployment pede db_host
 
-00:00:20.870 --> 00:00:27.170
+00:00:26.938 --> 00:00:33.231
 O Deployment não pode mudar, por isso junta a chave ao ConfigMap
 
-00:00:27.170 --> 00:00:37.081
+00:00:33.231 --> 00:00:43.157
 Os Pods arrancam sozinhos, com o valor certo
 
-00:00:37.081 --> 00:00:42.884
+00:00:43.157 --> 00:00:48.945
 3. O worker arranca e para repetidamente. Vê como acabou a última vez.
 
-00:00:42.884 --> 00:00:46.806
+00:00:48.945 --> 00:00:52.865
 OOMKilled: usou mais memória do que o limite de 32Mi
 
-00:00:46.806 --> 00:00:56.424
+00:00:52.865 --> 00:01:02.484
 Sobe o limite, até ao máximo que a tarefa permite
 
-00:00:56.424 --> 00:01:03.840
+00:01:02.484 --> 00:01:09.786
 4. Confirma: todos os Pods estão prontos
+
+00:01:09.786 --> 00:01:16.320
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

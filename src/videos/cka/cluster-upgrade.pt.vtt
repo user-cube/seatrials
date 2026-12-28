@@ -1,31 +1,37 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:28.438
+00:00:00.000 --> 00:00:07.477
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.477 --> 00:00:34.669
 1. Primeiro o kubeadm, nos dois nós. Cada versão tem o seu repositório.
 
-00:00:28.438 --> 00:00:51.951
+00:00:34.669 --> 00:00:58.735
 O mesmo no lab-w1. As esperas foram cortadas.
 
-00:00:51.951 --> 00:01:02.296
+00:00:58.735 --> 00:01:09.081
 2. Atualiza o control plane. Demora alguns minutos, e a espera foi cortada.
 
-00:01:02.296 --> 00:01:06.575
+00:01:09.081 --> 00:01:13.360
 Os nós ainda mostram 1.37: é a versão do kubelet
 
-00:01:06.575 --> 00:01:28.989
+00:01:13.360 --> 00:01:35.786
 3. Esvazia o lab-cp, e atualiza o kubelet dele
 
-00:01:28.989 --> 00:01:39.030
+00:01:35.786 --> 00:01:46.260
 Deixa-o aceitar Pods outra vez
 
-00:01:39.030 --> 00:01:47.619
+00:01:46.260 --> 00:01:55.375
 4. No worker: primeiro a configuração, com upgrade node
 
-00:01:47.619 --> 00:01:57.190
+00:01:55.375 --> 00:02:05.470
 Esvazia-o a partir do lab-cp
 
-00:01:57.190 --> 00:02:18.284
+00:02:05.470 --> 00:02:27.028
 Depois o kubelet dele
 
-00:02:18.284 --> 00:02:28.440
+00:02:27.028 --> 00:02:37.070
 5. Confirma: os dois nós estão Ready na 1.38, e a aplicação corre
+
+00:02:37.070 --> 00:02:43.680
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

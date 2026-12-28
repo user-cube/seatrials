@@ -1,19 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:15.412
+00:00:00.000 --> 00:00:07.391
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.391 --> 00:00:20.986
 1. O kubectl top não funciona. Olha para o metrics-server.
 
-00:00:15.412 --> 00:00:20.679
+00:00:20.986 --> 00:00:26.189
 Procura os nós pelo nome, que os Pods não conseguem resolver
 
-00:00:20.679 --> 00:00:34.727
+00:00:26.189 --> 00:00:40.104
 2. Usa os endereços IP, e não verifiques os certificados dos kubelets
 
-00:00:34.727 --> 00:00:57.324
+00:00:40.104 --> 00:01:02.270
 Faz isto só num lab. Em produção, assina os certificados dos kubelets.
 
-00:00:57.324 --> 00:01:05.744
+00:01:02.270 --> 00:01:10.595
 3. Os primeiros números demoram cerca de 30 segundos. Depois ordena os Pods por CPU.
 
-00:01:05.744 --> 00:01:17.440
+00:01:10.595 --> 00:01:22.090
 4. Escreve o primeiro nome no ficheiro
+
+00:01:22.090 --> 00:01:28.480
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

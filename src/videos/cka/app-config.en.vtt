@@ -1,13 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:09.055
+00:00:00.000 --> 00:00:07.462
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.462 --> 00:00:14.754
 1. Create the Secret
 
-00:00:09.055 --> 00:00:16.262
+00:00:14.754 --> 00:00:21.914
 The ConfigMap already exists. The Deployment needs only the key mode.
 
-00:00:16.262 --> 00:00:38.458
+00:00:21.914 --> 00:00:44.056
 2. Add the variable, the volume, and the place where the container sees it
 
-00:00:38.458 --> 00:00:52.280
+00:00:44.056 --> 00:00:57.723
 3. Confirm: the variable and the file are in the container
+
+00:00:57.723 --> 00:01:04.240
+Back in the task, the C key checks the work: every check passes

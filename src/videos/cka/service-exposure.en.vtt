@@ -1,19 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:13.022
+00:00:00.000 --> 00:00:07.367
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.367 --> 00:00:18.587
 1. The Service has no endpoints. Compare its selector with the Pods.
 
-00:00:13.022 --> 00:00:17.432
+00:00:18.587 --> 00:00:22.942
 It looks for app=website, and the Pods have app=web
 
-00:00:17.432 --> 00:00:26.678
+00:00:22.942 --> 00:00:32.093
 2. The container listens on 8080, and the Service sends traffic to 80
 
-00:00:26.678 --> 00:00:46.400
+00:00:32.093 --> 00:00:51.643
 3. Correct both. targetPort can be the name of the port.
 
-00:00:46.400 --> 00:01:08.464
+00:00:51.643 --> 00:01:13.518
 4. Let kubectl write the NodePort Service, and add the port 30080
 
-00:01:08.464 --> 00:01:21.920
+00:01:13.518 --> 00:01:26.736
 5. Confirm: it answers on both nodes
+
+00:01:26.736 --> 00:01:33.120
+Back in the task, the C key checks the work: every check passes

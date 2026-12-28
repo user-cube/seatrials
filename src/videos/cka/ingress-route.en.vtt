@@ -1,13 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:11.263
+00:00:00.000 --> 00:00:07.364
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.364 --> 00:00:16.840
 1. Look at the class, the Services and the certificate
 
-00:00:11.263 --> 00:00:29.678
+00:00:16.840 --> 00:00:35.109
 2. One command creates the Ingress. The * makes the path a Prefix.
 
-00:00:29.678 --> 00:00:41.561
+00:00:35.109 --> 00:00:46.882
 3. Confirm: each path goes to its Service
 
-00:00:41.561 --> 00:00:53.880
+00:00:46.882 --> 00:00:58.988
 HTTPS uses the certificate of the Secret
+
+00:00:58.988 --> 00:01:05.400
+Back in the task, the C key checks the work: every check passes

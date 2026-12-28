@@ -1,19 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:11.202
+00:00:00.000 --> 00:00:07.366
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.366 --> 00:00:16.732
 1. The Service does not answer. Look at its Pods.
 
-00:00:11.202 --> 00:00:16.105
+00:00:16.732 --> 00:00:21.570
 The Pods are not ready, so the Service sends them no traffic. They also restart.
 
-00:00:16.105 --> 00:00:21.675
+00:00:21.570 --> 00:00:27.116
 2. Read the events. With more than one Pod, add --show-events.
 
-00:00:21.675 --> 00:00:27.906
+00:00:27.116 --> 00:00:33.265
 Readiness asks for a page that does not exist. Liveness uses a wrong port.
 
-00:00:27.906 --> 00:00:42.237
+00:00:33.265 --> 00:00:47.421
 3. Correct both: port 80 for liveness, and the path / for readiness
 
-00:00:42.237 --> 00:00:55.840
+00:00:47.421 --> 00:01:00.762
 4. Confirm: the Service answers, and the Pods do not restart
+
+00:01:00.762 --> 00:01:07.200
+Back in the task, the C key checks the work: every check passes
