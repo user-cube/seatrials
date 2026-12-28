@@ -2,7 +2,7 @@
   // The quick reference, in the same shape as the notes: an index of the parts, then one part at a time.
   // Each point has its own subheading and the information under it. A search shows every point that matches.
   import { tick, untrack } from 'svelte';
-  import Banner from '../components/Banner.svelte';
+  import Banner from '../components/ExamBanner.svelte';
   import CodeBlock from '../components/CodeBlock.svelte';
   import { app } from '../lib/app.svelte';
   import { finder } from '../lib/find';
@@ -27,7 +27,7 @@
   const parts = $derived(all.filter(p => p.items.length));
   const open = $derived(chosen || 'mixed');
   const shown = $derived(searching ? parts : all.filter(p => p.id === open));
-  const next = $derived(all[all.findIndex(p => p.id === open) + 1]);
+  const next = $derived(all.slice(all.findIndex(p => p.id === open) + 1).find(p => p.items.length));
   const sources: Record<string, [string, string][] | undefined> = $derived({ failures: data.sources.failures, commands: data.sources.commands, numbers: data.sources.numbers });
 
   /** An exam at an early stage has no quick reference yet. */
@@ -53,18 +53,21 @@
   {#if nothing}
   <div class="wrap page"><section id="noreference"><h2>{app.t.norefh}</h2><p>{app.t.norefp}</p><button class="go" onclick={() => app.go('notes')}>{app.t.seetopics}</button></section></div>
   {:else}
-  <div class="wrap sheet">
+  <div class="wrap sheet reading-sheet">
     <aside id="index">
+      <p class="reading-index-title">{app.t.refgo}</p>
       <label id="find">{app.t.reffind}<input type="search" placeholder={app.t.refhint} autocomplete="off" autocapitalize="off" spellcheck="false" bind:value={words}></label>
       <p id="found" role="status">{searching ? (parts.length ? app.t.refcount(parts.reduce((n, p) => n + p.items.length, 0)) : app.t.refnone) : ''}</p>
+      {#if searching}<button class="reading-clear" onclick={() => words = ''}>{app.settings.lang === 'pt' ? 'Limpar pesquisa' : 'Clear search'}</button>{/if}
       <nav id="picker" class="picker" aria-label={app.t.refgo}>
         <div style:--c="var(--act)"><ul>
-          {#each (searching ? parts : all) as p (p.id)}<li><button data-go={p.id} aria-pressed={!searching && p.id === open} onclick={() => choose(p.id)}>{p.title}{searching ? ` (${p.items.length})` : ''}</button></li>{/each}
+          {#each (searching ? parts : all.filter(p => lists[p.id].length)) as p (p.id)}<li><button data-go={p.id} aria-pressed={!searching && p.id === open} onclick={() => choose(p.id)}><span>{p.title}{searching ? ` (${p.items.length})` : ''}</span><small class="reading-count" aria-hidden="true">{p.items.length}</small></button></li>{/each}
         </ul></div>
       </nav>
     </aside>
 
     <div id="shown" tabindex="-1" bind:this={top}>
+      {#if searching && !parts.length}<div class="reading-empty"><h2>{app.t.refnone}</h2><p>{app.settings.lang === 'pt' ? 'Experimenta outro termo ou limpa a pesquisa para voltar à secção.' : 'Try another term or clear the search to return to your section.'}</p><button onclick={() => words = ''}>{app.settings.lang === 'pt' ? 'Limpar pesquisa' : 'Clear search'}</button></div>{/if}
       {#each shown as p (p.id)}
         <section id={p.id} class="note refpart" style:--c="var(--act)">
           <header><h2>{p.title}</h2></header>

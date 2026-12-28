@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Banner from '../components/Banner.svelte';
+  import Banner from '../components/ExamBanner.svelte';
   import Paper from '../components/Paper.svelte';
   import ResetDialog from '../components/ResetDialog.svelte';
   import Track from '../components/Track.svelte';
