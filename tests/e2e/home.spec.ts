@@ -112,3 +112,29 @@ test('the home navigation keeps every site page accessible on small screens', as
     await expect(page.locator('#nav-main [aria-current=page]')).toHaveText(name);
   }
 });
+
+test('a search looks in every group, and coming back keeps the group', async ({ page }) => {
+  await page.goto('/');
+  const golden = page.getByRole('button', { name: 'Golden Kubestronaut' }), cards = page.locator('.cert-card');
+  await page.getByRole('searchbox').fill('pca');
+  await expect(cards.locator('.cert-id')).toHaveText(['PCA']);
+  await expect(page.locator('.result-count')).toHaveText('1 certification');
+  await expect(page.locator('.group-tabs [aria-pressed=true]')).toHaveCount(0);
+  // A group closes the search.
+  await golden.click();
+  await expect(page.getByRole('searchbox')).toHaveValue('');
+  await expect(cards).toHaveCount(11);
+  await cards.getByRole('link').first().click();
+  await expect(page.locator('#ttl')).toBeVisible();
+  await page.goBack();
+  await expect(golden).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the home page shows the right answers and the last mock of an exam in progress', async ({ page }) => {
+  await page.goto('/kcna-topics');
+  await page.locator('#topiclist button').first().click();
+  await page.keyboard.press('a');
+  await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem('cm.state.kcna') ?? '{}').answers ?? {}).length === 1);
+  await page.goto('/');
+  await expect(page.locator('.saved-list a[href$=kcna] small')).toHaveText(/^1 answered, (0|100)% correct$/);
+});

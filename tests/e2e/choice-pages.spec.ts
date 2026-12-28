@@ -10,9 +10,9 @@ test('all multiple-choice exams use the approved layout and their own identity',
     for (const part of parts) {
       await page.goto('/' + exam.id + part);
       await expect(page.locator('main h1')).toBeVisible();
-      await expect(page.locator('.kcna-pages')).toHaveCount(1);
+      await expect(page.locator('.exam-pages')).toHaveCount(1);
       if (part) {
-        await expect(page.locator('.kcna-page-context > span')).toHaveText(exam.name);
+        await expect(page.locator('.exam-page-context > span')).toHaveText(exam.name);
       } else {
         await expect(page.locator('.exam-container')).toHaveText(exam.name);
         await expect(page.locator('.ship-framed')).toBeVisible();
@@ -20,7 +20,7 @@ test('all multiple-choice exams use the approved layout and their own identity',
     }
   }
   await page.goto('/ckad-notes');
-  await expect(page.locator('.kcna-page-context > span')).toHaveText('CKAD');
+  await expect(page.locator('.exam-page-context > span')).toHaveText('CKAD');
 });
 
 test('multiple-choice pages fit small screens in English and Portuguese', async ({ page }) => {

@@ -11,7 +11,7 @@ test('all practical exams share the approved layout and task search', async ({ p
       await page.goto('/' + exam.id + part);
       await expect(page.locator('main h1')).toBeVisible();
       if (!part) await expect(page.locator('.ship-framed')).toBeVisible();
-      else await expect(page.locator('.kcna-page-context>span')).toHaveText(exam.name);
+      else await expect(page.locator('.exam-page-context>span')).toHaveText(exam.name);
       if (part === '-tasks') {
         await openTaskPicker(page);
         const first = page.locator('#picker [data-t]:not([data-t=start])').first();

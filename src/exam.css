@@ -1,107 +1,109 @@
 /* Certification identity is an accent, independent of domain and answer colours. */
-.kcna-banner{background:linear-gradient(180deg,light-dark(#f5faff,#0c1a30),transparent 80px),linear-gradient(115deg,light-dark(#edf7ff,#11243f),light-dark(#c3e5ff,#1b3b60))}
-.kcna-banner>.wrap{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:40px;align-items:center;padding-block:32px 28px}
-.kcna-page-context{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:var(--soft);margin-bottom:16px}
-.kcna-page-context>span{background:var(--exam-colour);color:#0b1d3c;padding:4px 9px;font-weight:800;border-radius:4px;letter-spacing:.02em}
-.kcna-banner h1{font-size:clamp(34px,4.6vw,56px);line-height:1.08;letter-spacing:-.04em;margin-bottom:16px}
-.kcna-page-description{font-size:17px;line-height:1.6;color:light-dark(#345577,#cfdfef);max-width:68ch;margin:0}
-.kcna-page-symbol{width:116px;height:116px;display:grid;place-items:center;justify-self:end;border:1px solid light-dark(#729dc530,#a7d9ff26);border-radius:24px;background:light-dark(#ffffff38,#8fd3ff08)}
-.kcna-page-symbol svg{width:58px;height:58px;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.kcna-pages #mocklist{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.kcna-pages #mocklist .card{background:var(--bg);border:1px solid var(--line);padding:22px}
-.kcna-pages #mocklist .card.next{border:2px solid var(--act);padding:21px}
-.kcna-pages #mocklist .card h2{font-size:24px}
-.kcna-pages #mocklist .card p{font-size:15px;line-height:1.65}
-.kcna-pages #mocklist .badge{font-size:11px}
-.kcna-pages .paper{background:none;border-top:1px solid var(--line);border-radius:0;padding:24px 0 0}
-.kcna-pages #err .item{border:0;padding:0 0 24px;border-bottom:1px solid var(--line)}
-.kcna-pages #topiclist{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.kcna-pages #topiclist>div{border-top-width:4px}
-.kcna-pages #topiclist h2{min-height:0;font-size:21px;margin-block:4px 16px}
-.kcna-pages #topics .topic{background:var(--bg);font-size:16px}
-.kcna-pages #topics .load i{height:7px}
-.kcna-pages #reviewed{font-size:14px;line-height:1.65}
-.kcna-pages .sheet{padding-top:32px;gap:32px}
-.kcna-pages #index #find input{border:1px solid var(--line);background:var(--bg);min-height:46px}
-.kcna-pages #picker :is(a,button){min-height:44px;font-size:15px}
-.kcna-pages #picker h2{line-height:1.5}
-.kcna-pages .note header{border-left-width:4px}
-.kcna-pages .note .lead{font-size:17px;line-height:1.7}
-.kcna-pages .forexam{background:var(--bg);border-left:3px solid var(--line);border-radius:0;padding:16px 20px}
-.kcna-pages .point{padding-block:18px}
-.kcna-pages .point p{line-height:1.7}
-.kcna-pages #facts b{font-size:38px}
-.kcna-pages #facts span{font-size:15px}
-.kcna-pages #dom>div{background:var(--bg);border:1px solid var(--line)}
-.kcna-pages #dom .lid{height:58px;font-size:29px}
-.kcna-pages #rules{gap:28px 48px}
-@media(max-width:959px){.kcna-pages #mocklist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.exam-banner{background:linear-gradient(180deg,light-dark(#f5faff,#0c1a30),transparent 80px),linear-gradient(115deg,light-dark(#edf7ff,#11243f),light-dark(#c3e5ff,#1b3b60))}
+.exam-banner>.wrap{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:40px;align-items:center;padding-block:32px 28px}
+.exam-page-context{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:var(--soft);margin-bottom:16px}
+.exam-page-context>span{background:var(--exam-colour);color:#0b1d3c;padding:4px 9px;font-weight:800;border-radius:4px;letter-spacing:.02em}
+.exam-banner h1{font-size:clamp(34px,4.6vw,56px);line-height:1.08;letter-spacing:-.04em;margin-bottom:16px}
+.exam-page-description{font-size:17px;line-height:1.6;color:light-dark(#345577,#cfdfef);max-width:68ch;margin:0}
+.exam-page-symbol{width:116px;height:116px;display:grid;place-items:center;justify-self:end;border:1px solid light-dark(#729dc530,#a7d9ff26);border-radius:24px;background:light-dark(#ffffff38,#8fd3ff08)}
+.exam-page-symbol svg{width:58px;height:58px;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.exam-pages #mocklist{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.exam-pages #mocklist .card{background:var(--bg);border:1px solid var(--line);padding:22px}
+.exam-pages #mocklist .card.next{border:2px solid var(--act);padding:21px}
+.exam-pages #mocklist .card h2{font-size:24px}
+.exam-pages #mocklist .card p{font-size:15px;line-height:1.65}
+.exam-pages #mocklist .badge{font-size:12px}
+.exam-pages .paper{background:none;border-top:1px solid var(--line);border-radius:0;padding:24px 0 0}
+.exam-pages #err .item{border:0;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.exam-pages #topiclist{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.exam-pages #topiclist>div{border-top-width:4px}
+.exam-pages #topiclist h2{min-height:0;font-size:21px;margin-block:4px 16px}
+.exam-pages #topics .topic{background:var(--bg);font-size:16px}
+.exam-pages #topics .load i{height:7px}
+.exam-pages #reviewed{font-size:14px;line-height:1.65}
+.exam-pages .sheet{padding-top:32px;gap:32px}
+.exam-pages #index #find input{border:1px solid var(--line);background:var(--bg);min-height:46px}
+.exam-pages #picker :is(a,button){min-height:44px;font-size:15px}
+.exam-pages #picker h2{line-height:1.5}
+.exam-pages .note header{border-left-width:4px}
+.exam-pages .note .lead{font-size:17px;line-height:1.7}
+.exam-pages .forexam{background:var(--bg);border-left:3px solid var(--line);border-radius:0;padding:16px 20px}
+.exam-pages .point{padding-block:18px}
+.exam-pages .point p{line-height:1.7}
+.exam-pages #facts b{font-size:38px}
+.exam-pages #facts span{font-size:15px}
+.exam-pages #dom>div{background:var(--bg);border:1px solid var(--line)}
+.exam-pages #dom .lid{height:58px;font-size:29px}
+.exam-pages #rules{gap:28px 48px}
+@media(max-width:959px){.exam-pages #mocklist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:759px){
-  .kcna-banner>.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-block:24px}
-  .kcna-page-symbol{display:none}
-  .kcna-page-context{font-size:12px}
-  .kcna-page-description{font-size:16px}
-  .kcna-pages #topiclist{grid-template-columns:minmax(0,1fr);gap:28px}
-  .kcna-pages #err .item{flex-wrap:wrap}
-  .kcna-pages #facts b{font-size:30px}
+  .exam-banner>.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-block:24px}
+  .exam-page-symbol{display:none}
+  .exam-page-context{font-size:12px}
+  .exam-page-description{font-size:16px}
+  .exam-pages #topiclist{grid-template-columns:minmax(0,1fr);gap:28px}
+  .exam-pages #err .item{flex-wrap:wrap}
+  .exam-pages #facts b{font-size:30px}
 }
 @media(max-width:899px){
-  .kcna-pages .sheet{gap:20px}
-  .kcna-pages #picker{position:static;display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:200px;overflow-y:auto;scrollbar-width:auto;margin:0;padding:8px 4px;border-block:1px solid var(--line);background:none}
-  .kcna-pages #picker :is(a,button){white-space:normal;line-height:1.4;min-height:48px;font-size:14px}
-  .kcna-pages #picker h2{position:static;width:auto;height:auto;clip-path:none;grid-column:1/-1;margin:10px 0 0}
-  .kcna-pages #reference #picker{grid-template-columns:minmax(0,1fr)}
+  .exam-pages .sheet{gap:20px}
+  .exam-pages #picker{position:static;display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:200px;overflow-y:auto;scrollbar-width:auto;margin:0;padding:8px 4px;border-block:1px solid var(--line);background:none}
+  .exam-pages #picker :is(a,button){white-space:normal;line-height:1.4;min-height:48px;font-size:14px}
+  .exam-pages #picker h2{position:static;width:auto;height:auto;clip-path:none;grid-column:1/-1;margin:10px 0 0}
+  .exam-pages #reference #picker{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:479px){.kcna-pages #mocklist{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:479px){.exam-pages #mocklist{grid-template-columns:minmax(0,1fr)}}
 /* Notes and reference are reading spaces: a quiet index and one clear text column. */
-.kcna-pages .reading-sheet{column-gap:48px;row-gap:24px;padding-block:36px 64px}
+.exam-pages .reading-sheet{column-gap:48px;row-gap:24px;padding-block:36px 64px}
 .reading-index-title{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:0 0 16px}
-.kcna-pages .reading-sheet #index #find{font-size:14px;gap:8px}
-.kcna-pages .reading-sheet #index #find input{font-size:16px;min-height:46px;border-radius:8px}
+.exam-pages .reading-sheet #index #find{font-size:14px;gap:8px}
+.exam-pages .reading-sheet #index #find input{font-size:16px;min-height:46px;border-radius:8px}
 .reading-clear{background:none;border:0;color:var(--act);min-height:44px;padding:6px 0;font-size:14px}
-.kcna-pages .reading-sheet #picker{gap:22px}
-.kcna-pages .reading-sheet #picker h2{font-size:12px;letter-spacing:.035em;font-weight:700;text-transform:none;padding-left:10px;margin-bottom:7px}
-.kcna-pages .reading-sheet #picker :is(a,button){padding:9px 12px;line-height:1.5;border-radius:6px;font-size:14px}
-.kcna-pages .reading-sheet #picker :is([aria-current],[aria-pressed=true]){background:var(--up);color:var(--ink)}
-.kcna-pages #reference .reading-sheet #picker button{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.exam-pages .reading-sheet #picker{gap:22px}
+.exam-pages .reading-sheet #picker h2{font-size:12px;letter-spacing:.035em;font-weight:700;text-transform:none;padding-left:10px;margin-bottom:7px}
+.exam-pages .reading-sheet #picker :is(a,button){padding:9px 12px;line-height:1.5;border-radius:6px;font-size:14px}
+.exam-pages .reading-sheet #picker :is([aria-current],[aria-pressed=true]){background:var(--up);color:var(--ink)}
+.exam-pages #reference .reading-sheet #picker button{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .reading-count{font-size:12px;color:var(--soft);font-weight:500;flex:none}
-.kcna-pages .reading-sheet #shown{max-width:760px;width:100%;scroll-margin-top:24px}
-.kcna-pages .reading-sheet .note{margin-bottom:32px;padding-bottom:28px}
-.kcna-pages .reading-sheet .note header{padding-left:16px;margin-bottom:20px}
-.kcna-pages .reading-sheet .note h2{font-size:clamp(26px,3vw,34px);line-height:1.2;letter-spacing:-.025em}
-.kcna-pages .reading-sheet .note .domain{display:block;font-size:11px;letter-spacing:.06em;margin-bottom:6px}
-.kcna-pages .reading-sheet .note .lead{font-size:18px;line-height:1.75;max-width:65ch;color:var(--soft);margin-bottom:24px}
-.kcna-pages .reading-sheet .seg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:20px;margin-bottom:24px}
-.kcna-pages .reading-sheet .seg button{border-radius:0;padding:10px 0;min-height:46px;color:var(--soft);font-size:15px}
-.kcna-pages .reading-sheet .seg button[aria-pressed=true]{box-shadow:inset 0 -3px var(--act);background:none;color:var(--ink)}
-.kcna-pages .reading-sheet .forexam{background:none;border:0;padding:0}
-.kcna-pages .reading-sheet .forexam li{padding-block:8px;line-height:1.7;padding-left:26px}
-.kcna-pages .reading-sheet .forexam li::before{top:1em}
-.kcna-pages .reading-sheet .point{border:0;padding:0 0 24px;margin:0 0 24px}
-.kcna-pages .reading-sheet .point h3{font-size:19px;line-height:1.4;margin-bottom:8px}
-.kcna-pages .reading-sheet .point p{line-height:1.75;max-width:68ch}
-.kcna-pages .reading-sheet .points>.group{display:block;border-top:1px solid var(--line);padding-top:20px;margin-top:12px;margin-bottom:20px;line-height:1.6}
-.kcna-pages .reading-sheet .point .cmd{margin-top:14px}
-.kcna-pages .reading-sheet .foot{border-top:1px solid var(--line);padding-top:20px;gap:16px}
-.kcna-pages .reading-sheet .foot>.row{width:100%;justify-content:space-between;gap:12px}
-.kcna-pages .reading-sheet .foot :is(button,a.btn){font-size:14px;max-width:100%;white-space:normal;text-align:left}
+.exam-pages .reading-sheet #shown{max-width:760px;width:100%;scroll-margin-top:24px}
+.exam-pages .reading-sheet .note{margin-bottom:32px;padding-bottom:28px}
+.exam-pages .reading-sheet .note header{padding-left:16px;margin-bottom:20px}
+.exam-pages .reading-sheet .note h2{font-size:clamp(26px,3vw,34px);line-height:1.2;letter-spacing:-.025em}
+.exam-pages .reading-sheet .note .domain{display:block;font-size:12px;letter-spacing:.06em;margin-bottom:6px}
+.exam-pages .reading-sheet .note .lead{font-size:18px;line-height:1.75;max-width:65ch;color:var(--soft);margin-bottom:24px}
+.exam-pages .reading-sheet .seg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:20px;margin-bottom:24px}
+.exam-pages .reading-sheet .seg button{border-radius:0;padding:10px 0;min-height:46px;color:var(--soft);font-size:15px}
+.exam-pages .reading-sheet .seg button[aria-pressed=true]{box-shadow:inset 0 -3px var(--act);background:none;color:var(--ink)}
+.exam-pages .reading-sheet .forexam{background:none;border:0;padding:0}
+.exam-pages .reading-sheet .forexam li{padding-block:8px;line-height:1.7;padding-left:26px}
+.exam-pages .reading-sheet .forexam li::before{top:1em}
+.exam-pages .reading-sheet .point{border:0;padding:0 0 24px;margin:0 0 24px}
+.exam-pages .reading-sheet .point h3{font-size:19px;line-height:1.4;margin-bottom:8px}
+.exam-pages .reading-sheet .point p{line-height:1.75;max-width:68ch}
+.exam-pages .reading-sheet .points>.group{display:block;border-top:1px solid var(--line);padding-top:20px;margin-top:12px;margin-bottom:20px;line-height:1.6}
+.exam-pages .reading-sheet .point .cmd{margin-top:14px}
+.exam-pages .reading-sheet .foot{border-top:1px solid var(--line);padding-top:20px;gap:16px}
+.exam-pages .reading-sheet .foot>.row{width:100%;justify-content:space-between;gap:12px}
+.exam-pages .reading-sheet .foot :is(button,a.btn){font-size:14px;max-width:100%;white-space:normal;text-align:left}
 .reading-empty{padding-block:24px}
 .reading-empty p{font-size:16px;color:var(--soft);margin-bottom:20px}
-@media(min-width:900px){.kcna-pages .reading-sheet{grid-template-columns:260px minmax(0,1fr)}.reading-sheet #index{border-right:1px solid var(--line);padding-right:24px}}
+@media(min-width:900px){.exam-pages .reading-sheet{grid-template-columns:260px minmax(0,1fr)}.reading-sheet #index{border-right:1px solid var(--line);padding-right:24px}}
 @media(max-width:899px){
-  .kcna-pages .reading-sheet{gap:24px;padding-top:24px}
-  .kcna-pages .reading-sheet #index{display:block}
+  .exam-pages .reading-sheet{gap:24px;padding-top:24px}
+  .exam-pages .reading-sheet #index{display:block}
   .reading-index-title{margin-bottom:12px}
-  .kcna-pages .reading-sheet #picker{gap:6px 12px;max-height:220px;padding:8px 4px}
-  .kcna-pages .reading-sheet #picker :is(a,button){border:0;min-height:44px;background:none;font-size:14px}
-  .kcna-pages .reading-sheet #picker h2{margin-block:14px 6px}
-  .kcna-pages .reading-sheet .note .lead{font-size:17px}
-  .kcna-pages .reading-sheet .seg{gap:12px}
-  .kcna-pages .reading-sheet .seg button{font-size:14px}
-  .kcna-pages .reading-sheet .foot>.row{flex-direction:column;align-items:stretch}
+  .exam-pages .reading-sheet #picker{gap:6px 12px;max-height:220px;padding:8px 4px}
+  .exam-pages .reading-sheet #picker :is(a,button){border:0;min-height:44px;background:none;font-size:14px}
+  .exam-pages .reading-sheet #picker h2{margin-block:14px 6px}
+  .exam-pages .reading-sheet .note .lead{font-size:17px}
+  .exam-pages .reading-sheet .seg{gap:12px}
+  .exam-pages .reading-sheet .seg button{font-size:14px}
+  .exam-pages .reading-sheet .foot>.row{flex-direction:column;align-items:stretch}
 }
 .task-picker-toggle{display:none}
 .task-count{font-size:13px;color:var(--soft);margin:10px 0 16px}
+.task-video-marker{display:inline-block;vertical-align:middle;width:17px;height:17px;margin-left:7px;fill:none;stroke:var(--act);stroke-width:1.5}
+.task-video-marker path{fill:var(--act);stroke:none}
 .practical-sheet #picker{margin-top:16px}
 .practical-sheet #picker button{line-height:1.5;padding-block:9px}
 .practical-sheet #picker h2{margin-bottom:8px}
@@ -121,9 +123,9 @@
   .task-picker-toggle{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;background:var(--bg);font-size:15px;min-height:64px}
   .task-picker-toggle::after{content:'⌄';position:absolute;right:36px}
   .task-picker-toggle span{font-size:13px;color:var(--soft);font-weight:450;max-width:90%;line-height:1.5}
-  .practical-sheet .task-picker-search,.kcna-pages .practical-sheet #picker{display:none}
+  .practical-sheet .task-picker-search,.exam-pages .practical-sheet #picker{display:none}
   .practical-sheet .task-picker-search.expanded{display:block;padding-top:16px}
-  .kcna-pages .practical-sheet #picker.expanded{display:block;max-height:360px;overflow-y:auto;margin-top:12px;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+  .exam-pages .practical-sheet #picker.expanded{display:block;max-height:360px;overflow-y:auto;margin-top:12px;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
   .practical-sheet #picker>div,.practical-sheet #picker ul{display:block}
   .practical-sheet #picker h2{margin-top:18px}
   .practical-sheet #picker li{display:block}

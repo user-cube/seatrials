@@ -40,7 +40,7 @@
 
 <svelte:window onkeydown={key} />
 
-<div class:kcna-pages={!!app.exam && !isSitePage(app.view) && app.view !== 'quiz' && app.view !== 'loading'} class:exam-layout={!!app.exam && !isSitePage(app.view) && app.view !== 'quiz' && app.view !== 'loading'} style:--exam-colour={examColour(app.exam?.id ?? '')} style:--pass="{app.exam?.pass ?? 75}%">
+<div class:exam-pages={!!app.exam && !isSitePage(app.view) && app.view !== 'quiz' && app.view !== 'loading'} class:exam-layout={!!app.exam && !isSitePage(app.view) && app.view !== 'quiz' && app.view !== 'loading'} style:--exam-colour={examColour(app.exam?.id ?? '')} style:--pass="{app.exam?.pass ?? 75}%">
   {#if app.view === 'quiz'}
     {#if app.run}<main><Quiz run={app.run} /></main>{/if}
   {:else if isSitePage(app.view)}

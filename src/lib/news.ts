@@ -5,7 +5,7 @@ export interface NewsEntry { date: string; exam?: string; page: Page; text: Reco
 
 // The newest first. Only what matters to people who study here, in one sentence: every other change is in the releases on GitHub.
 export const NEWS: NewsEntry[] = [
-  { date: '2026-12-27', page: 'exams', text: {
+  { date: '2026-12-28', page: 'exams', text: {
     en: ['Website design improvements', 'A refreshed design with more consistent navigation, clearer content and improvements for mobile.'],
     pt: ['Melhorias no design do website', 'Um visual renovado, com navegação mais consistente, conteúdo mais claro e melhorias para mobile.'] } },
   { date: '2026-12-27', exam: 'cka', page: 'tasks', text: {

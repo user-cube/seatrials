@@ -35,6 +35,20 @@
 
   function follow(to: string) { id = to; at = 0; if (stopped && own(stopped)) stopped = null; }
   function stop(part: Part | null) { stopped = part; at = 0; }
+  /** Goes to a step. On small screens the panel stays on top, and the page moves until the parts of the step are under it. */
+  async function step(to: number) {
+    at = to;
+    if (!to || !matchMedia('(max-width: 959px)').matches) return;
+    await tick();
+    const panel = document.getElementById('step')!, sticky = getComputedStyle(panel).position === 'sticky';
+    const boxes = [...map.querySelectorAll('.busy')].map(el => el.getBoundingClientRect());
+    if (!boxes.length) return;
+    const top = Math.min(...boxes.map(b => b.top)), bottom = Math.max(...boxes.map(b => b.bottom)), over = (sticky ? panel.offsetHeight : 0) + 24;
+    if (top >= over && bottom <= innerHeight - 12) return;
+    // In the middle of the free space, or from the first part when they do not all fit.
+    const free = innerHeight - over, away = Math.max(12, (free - (bottom - top)) / 2);
+    scrollBy({ top: top - over - away, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
   async function select(kind: Part) {
     chosen = chosen === kind ? null : kind;
     if (chosen && matchMedia('(max-width: 959px)').matches) {
@@ -120,9 +134,9 @@
         <p class="map-step-status">{at && !ended ? app.t.mapstep(at, path.steps.length) : ended ? ui.done : ui.ready}</p>
         <div class="map-step-track" aria-hidden="true">{#each path.steps as _, i}<span class:complete={at > i} class:current={at === i + 1}></span>{/each}</div>
         <p id="said" aria-live="polite">{#if now.stop}<b>{app.t.mapwithout(PARTS[stopped!].name)}</b>{' '}{/if}{@render said(text)}{#if ended && stopped && unused(path, stopped)}{' '}<b>{app.t.mapunused(PARTS[stopped].name)}</b>{/if}</p>
-        <div class="row map-step-actions"><button id="back" disabled={!at} onclick={() => at--}>{app.t.mapback}</button>
+        <div class="row map-step-actions"><button id="back" disabled={!at} onclick={() => step(at - 1)}>{app.t.mapback}</button>
           {#if ended}<button id="again" class="go" onclick={() => (at = 0)}>{app.t.mapagain}</button>
-          {:else}<button id="forward" class="go" disabled={now.blocked} onclick={() => at++}>{at ? app.t.mapnext : app.t.mapgo}</button>{/if}
+          {:else}<button id="forward" class="go" disabled={now.blocked} onclick={() => step(at + 1)}>{at ? app.t.mapnext : app.t.mapgo}</button>{/if}
         </div>
         {#if stopped}<div class="map-failure"><span>{ui.failure}: <b lang="en">{PARTS[stopped].name}</b></span><button onclick={() => stop(null)}>{ui.reset}</button></div>{/if}
         {#if ended}<p class="soft"><a href={path.docs[1]} target="_blank" rel="noopener" lang="en">{path.docs[0]}</a></p>{/if}

@@ -13,10 +13,10 @@
   };
 </script>
 
-  <div class="kcna-banner">
+  <div class="exam-banner">
     <div class="wrap">
-      <div><p class="kcna-page-context"><span>{app.current.name}</span> {app.current.title}</p><h1>{title}</h1><p class="kcna-page-description">{text}</p>{@render children?.()}</div>
-      <div class="kcna-page-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d={icons[app.view] ?? icons.exam} /></svg></div>
+      <div><p class="exam-page-context"><span>{app.current.name}</span> {app.current.title}</p><h1>{title}</h1><p class="exam-page-description">{text}</p>{@render children?.()}</div>
+      <div class="exam-page-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d={icons[app.view] ?? icons.exam} /></svg></div>
     </div>
     <svg class="exam-header-wave" viewBox="0 0 1440 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13C180 40 320-10 540 13S900 36 1100 14s250-6 340 0v18H0Z"/></svg>
   </div>

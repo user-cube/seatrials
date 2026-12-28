@@ -47,6 +47,8 @@ class App {
   searching = $state(false);
   /** The exam switcher opens the catalogue, rather than the home-page introduction. */
   choosingExam = false;
+  /** The group of exams that is open in the catalogue. */
+  examGroup = 'kubestronaut';
   want = $state<{ page: Page; part?: string; item?: string } | null>(null);
   /** What just happened, shown at the bottom of the screen, with a way back when there is one. */
   notice = $state.raw<Notice | null>(null);

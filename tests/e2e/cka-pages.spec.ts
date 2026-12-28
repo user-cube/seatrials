@@ -5,11 +5,11 @@ test('CKA pages share the approved practical exam frame', async ({ page }) => {
   for (const part of ['', '-tasks', '-notes', '-reference', '-exam']) {
     await page.goto('/cka' + part);
     await expect(page.locator('main h1')).toBeVisible();
-    if (part) await expect(page.locator('.kcna-page-context>span')).toHaveText('CKA');
+    if (part) await expect(page.locator('.exam-page-context>span')).toHaveText('CKA');
     else await expect(page.locator('.ship-framed')).toBeVisible();
   }
   await page.goto('/ckad-notes');
-  await expect(page.locator('.kcna-page-context>span')).toHaveText('CKAD');
+  await expect(page.locator('.exam-page-context>span')).toHaveText('CKAD');
 });
 
 test('CKA pages fit small screens in both languages', async ({ page }) => {

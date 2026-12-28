@@ -24,8 +24,7 @@
   }
   $effect(() => { app.view; closeMenu(); });
   const names = { exams: 'nexams', kubestronaut: 'nkube', map: 'nmap', labs: 'nlabs', news: 'nnews', about: 'nabout' } as const;
-  const certifications = $derived(app.settings.lang === 'pt' ? 'Certificações' : 'Certifications');
-  const nameOf = (page: typeof SITE_PAGES[number]) => page === 'exams' ? certifications : app.t[names[page]];
+  const nameOf = (page: typeof SITE_PAGES[number]) => app.t[names[page]];
   function theme() {
     const root = document.documentElement;
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;

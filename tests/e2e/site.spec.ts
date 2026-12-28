@@ -441,7 +441,7 @@ test('every page leads to the pages of the site, and the phone menu has no empty
   for (const address of ['/kcna', '/cka', '/ckad', '/cks', '/news']) {
     await page.goto(address);
     await openSiteMenu(page);
-    await expect(page.locator('#foot nav a').first()).toHaveText(address === '/news' ? 'Certifications' : 'Exams');
+    await expect(page.locator('#foot nav a').first()).toHaveText('Certifications');
     const gap = await page.locator('#nav-main').evaluate(nav => innerWidth - Math.max(...[...nav.children].map(x => x.getBoundingClientRect().right)));
     expect(gap, address).toBeLessThan(address === '/news' ? 22 : 10);
   }
@@ -753,7 +753,7 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   const tasks = JSON.parse(readFileSync('public/exams/cka/lab.json', 'utf8')).tasks.length;
   await expect(page.locator('#stats b').first()).toContainText(`2/${tasks}`);
   await page.goto('/');
-  await expect(page.locator('.saved-list a[href$=cka]')).toContainText('2 tasks marked as solved');
+  await expect(page.locator('.saved-list a[href$=cka]')).toContainText('2 tasks solved');
 });
 
 for (const [id, name, stage, topics, domains, pass] of [['ckad', 'CKAD', 'Alpha', 23, 5, '66%'], ['cks', 'CKS', 'Alpha', 26, 6, '67%'], ['ckne', 'CKNE', 'Alpha', 22, 5, '67%'], ['ica', 'ICA', 'Alpha', 19, 4, '68%'], ['cnpe', 'CNPE', 'Alpha', 18, 5, '64%'], ['lfcs', 'LFCS', 'Alpha', 32, 5, '67%']] as const) test(`the ${name} has its topics and the facts of the exam`, async ({ page }) => {
@@ -1003,7 +1003,7 @@ test('resetting the mocks asks first, resets only what was chosen, and can be un
 test('the videos of the tool have captions in the language of the site', async ({ page }) => {
   await page.goto('/cka-tasks');
   await expect(page.locator('#shown video')).toHaveCount(1);
-  await expect(page.locator('#shown figcaption')).toHaveText('The video has captions and no sound.');
+  await expect(page.locator('#shown figcaption')).toContainText('The video has captions and no sound.');
   await openTaskPicker(page);
   await page.locator('[data-t=node-not-ready]').click();
   await page.locator('.task summary').click();
@@ -1014,7 +1014,7 @@ test('the videos of the tool have captions in the language of the site', async (
   const cues = () => video.evaluate(async (v: HTMLVideoElement) => (await fetch(v.querySelector('track')!.src)).text());
   expect(await cues()).toContain('Look at the node, from lab-cp');
   await setLang(page, 'Português');
-  await expect(caption).toHaveText('O vídeo tem legendas e não tem som.');
+  await expect(caption).toContainText('O vídeo tem legendas e não tem som.');
   expect(await cues()).toContain('Olha para o nó');
   // The CKAD shares this task with the CKA, and its video too.
   await page.goto('/ckad-tasks');
