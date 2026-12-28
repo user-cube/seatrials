@@ -716,7 +716,7 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   await page.getByLabel('I solved this task').check();
   await page.locator('[data-t=start]').click();
   await expect(page.locator('#shown [data-next]')).toHaveAttribute('data-next', second);
-  await expect(page.locator('#shown .cmd code').nth(2)).toHaveText(`seatrials start ${second}`);
+  await expect(page.locator('#shown .cmd code').nth(3)).toHaveText(`seatrials start ${second}`);
   await page.locator('[data-t=node-not-ready]').click();
   await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
   await expect(page.locator('.task .checks li').first()).toBeVisible();

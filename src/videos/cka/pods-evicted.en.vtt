@@ -1,25 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:09.931
+00:00:00.000 --> 00:00:09.945
 1. The node evicts the Pods, and the new ones stay Pending
 
-00:00:09.931 --> 00:00:18.233
+00:00:09.945 --> 00:00:18.247
 2. The node says that it has no memory left. Is it true?
 
-00:00:18.233 --> 00:00:22.648
+00:00:18.247 --> 00:00:22.657
 A lot of memory is available, so the limit is wrong, and not the use
 
-00:00:22.648 --> 00:00:26.686
+00:00:22.657 --> 00:00:26.694
 3. Look at the limits in the configuration of the kubelet
 
-00:00:26.686 --> 00:00:31.101
+00:00:26.694 --> 00:00:31.104
 It evicts Pods when less than 90% of the memory is free
 
-00:00:31.101 --> 00:00:45.558
+00:00:31.104 --> 00:00:45.535
 4. Change it to 100Mi, the default, and restart the kubelet
 
-00:00:45.558 --> 00:00:54.192
+00:00:45.535 --> 00:00:54.146
 5. Confirm: no memory pressure, and two Pods run
 
-00:00:54.192 --> 00:01:07.120
+00:00:54.146 --> 00:01:07.000
 The evicted Pods stay in the list. You can delete them.

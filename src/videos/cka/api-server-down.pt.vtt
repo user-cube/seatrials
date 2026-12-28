@@ -1,28 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:11.855
+00:00:00.000 --> 00:00:11.760
 1. O kubectl não funciona, por isso vê os contentores com o crictl
 
-00:00:11.855 --> 00:00:16.426
+00:00:11.760 --> 00:00:16.327
 O scheduler parou. O API server corre, mas não responde. O etcd está a correr.
 
-00:00:16.426 --> 00:00:26.427
+00:00:16.327 --> 00:00:26.316
 2. Lê o log do último contentor do API server
 
-00:00:26.427 --> 00:00:40.127
+00:00:26.316 --> 00:00:40.004
 Não consegue ligar ao etcd na porta 2389. Compara as portas.
 
-00:00:40.127 --> 00:00:49.445
+00:00:40.004 --> 00:00:49.306
 O etcd usa a 2379. Corrige o ficheiro, e o kubelet arranca o Pod outra vez.
 
-00:00:49.445 --> 00:00:58.034
+00:00:49.306 --> 00:00:57.870
 3. O kubectl volta a funcionar após cerca de 1 minuto. Os Pods continuam Pending.
 
-00:00:58.034 --> 00:01:11.714
+00:00:57.870 --> 00:01:11.516
 O scheduler não está pronto, por isso ninguém escolhe um nó para os Pods
 
-00:01:11.714 --> 00:01:23.201
+00:01:11.516 --> 00:01:22.982
 O kubeconfig chama-se scheduler.conf, e não scheduler.yaml
 
-00:01:23.201 --> 00:01:35.320
+00:01:22.982 --> 00:01:35.080
 4. Confirma: todos os componentes estão prontos, e os Pods correm

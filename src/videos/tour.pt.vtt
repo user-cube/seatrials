@@ -1,34 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.836
-Abre a ferramenta e escolhe o exame
+00:00:00.000 --> 00:00:05.060
+Abre a ferramenta. Na primeira vez, o menu começa no tutorial.
 
-00:00:03.836 --> 00:00:08.162
-Procura uma tarefa pelo nome
+00:00:05.060 --> 00:00:10.010
+A ferramenta cria duas máquinas com Kubernetes. A espera foi cortada.
 
-00:00:08.162 --> 00:00:11.648
-A ferramenta cria as máquinas. A espera de 2 minutos foi cortada.
+00:00:10.010 --> 00:00:15.883
+Isto é uma tarefa. A nota azul diz o que fazer a seguir.
 
-00:00:11.648 --> 00:00:16.548
-Lê a tarefa: o nó lab-w1 está NotReady
+00:00:15.883 --> 00:00:21.009
+A tecla C verifica o teu trabalho, e diz o que falta
 
-00:00:16.548 --> 00:00:22.618
-A tecla O abre uma shell num nó
+00:00:21.009 --> 00:00:26.993
+A solução abre um passo de cada vez
 
-00:00:22.618 --> 00:00:28.571
-No lab-w1, o kubelet está parado e desativado
+00:00:26.993 --> 00:00:39.204
+A tecla O abre uma shell numa máquina. Faz a tarefa aí.
 
-00:00:28.571 --> 00:00:35.663
-Ativa-o e arranca-o. Depois lê o log.
+00:00:39.204 --> 00:00:46.739
+Verifica outra vez: está tudo certo, e a tarefa fica resolvida
 
-00:00:35.663 --> 00:00:39.096
-O log diz que o caminho de um certificado está errado
-
-00:00:39.096 --> 00:00:46.468
-Corrige o caminho e reinicia o kubelet
-
-00:00:46.468 --> 00:00:49.150
-O nó precisa de alguns segundos. Depois, a tecla C verifica o teu trabalho.
-
-00:00:49.150 --> 00:00:54.160
-Tarefa resolvida: 8 de 8 pontos
+00:00:46.739 --> 00:00:50.760
+Agora escolhe um exame. As tarefas funcionam da mesma forma.

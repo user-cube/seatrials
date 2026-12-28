@@ -57,6 +57,7 @@ The CKA, CKAD, CKS, CKNE, ICA, CNPE and LFCS are all on the command line, so the
 ```sh
 brew install user-cube/tap/seatrials
 seatrials                        # a menu with the exams, the mock exams and your open lab
+seatrials tutorial               # learn how the tool works
 seatrials start node-not-ready   # one task
 seatrials cka --exam             # a mock exam, against the clock
 seatrials status                 # your task, the time and the machines that run
