@@ -39,6 +39,12 @@
     try { localStorage.setItem('cm.theme', root.dataset.theme); } catch { /* not saved */ }
   }
   const close = () => more?.hidePopover?.();
+  function changeExam(event: MouseEvent) {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    app.choosingExam = true;
+    app.go('exams');
+  }
 </script>
 
 {#snippet langGroup(id: string)}
@@ -53,9 +59,9 @@
 {/snippet}
 
 <header id="head" class:inexam={!!exam}><div class="wrap">
-  <a class="logo" href={app.address('exams')}><svg viewBox="0 0 30 24" aria-hidden="true"><path class="c0" d="M0 13h14v11H0z" /><path class="c1" d="M16 13h14v11H16z" /><path class="c2" d="M8 0h14v11H8z" /></svg><span>Sea Trials</span></a>
+  <a class="logo" href={app.address('exams')} aria-label="Sea Trials"><svg viewBox="0 0 30 24" aria-hidden="true"><path class="c0" d="M0 13h14v11H0z" /><path class="c1" d="M16 13h14v11H16z" /><path class="c2" d="M8 0h14v11H8z" /></svg><span>Sea Trials</span></a>
   {#if exam}
-    <a id="switch" data-p="exams" href={app.address('exams')} aria-label={app.t.change(app.maturity ? `${exam.name} ${app.t[app.maturity]}` : exam.name)} title={app.t.change(exam.name)}>{exam.name}{#if app.maturity}{' '}<span class="maturity">{app.t[app.maturity]}</span>{/if}</a>
+    <a id="switch" data-p="exams" href={app.address('exams')} onclick={changeExam} aria-label={app.t.change(app.maturity ? `${exam.name} ${app.t[app.maturity]}` : exam.name)} title={app.t.change(exam.name)}>{exam.name}{#if app.maturity}{' '}<span class="maturity">{app.t[app.maturity]}</span>{/if}</a>
   {/if}
   <div class="row">
     {@render langGroup('lang')}

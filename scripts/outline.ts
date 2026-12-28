@@ -25,7 +25,7 @@ export function siteOutline(page: 'exams' | 'kubestronaut' | 'map' | 'labs' | 'n
   const pages = [link('./', t.nexams), link('./kubestronaut', t.nkube), link('./map', t.nmap), link('./labs', t.nlabs), link('./news', t.nnews), link('./about', t.nabout)];
   const pairs = (items: readonly (readonly string[])[]) => items.map(([name, text]) => h(3, name) + p(text)).join('');
   const [title, text, body] = {
-    exams: () => [t.exams, t.examsp, list(examLinks(exams))],
+    exams: () => ['Prepare on shore. Prove it at sea.', 'Practice for Kubernetes and CNCF certifications. Find out what you know, work on your weak spots, and approach your exam with more confidence.', h(2, 'Choose your next challenge') + list(examLinks(exams))],
     kubestronaut: () => [t.kubeh, t.kubep, h(2, t.steph) + pairs(t.steps) + h(2, t.lasth) + pairs(t.last)],
     map: () => [t.maph, t.mapp, Object.values(PARTS).map(x => h(3, x.name) + p(x.text.en)).join('') + PATHS.map(x => h(2, x.name.en) + `<ol>${x.steps.map(s => `<li>${rich(s.text.en)}</li>`).join('')}</ol>` + p(x.end.en)).join('')],
     labs: () => [t.olh, t.olp, list(t.oldo.map(([name, run]) => `${safe(name)}: ${code(run)}`))],

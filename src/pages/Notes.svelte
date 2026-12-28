@@ -2,7 +2,7 @@
   // Study notes by topic: a short summary, the base concepts and what helps most in the exam.
   // One topic at a time, so the page stays easy to read, each with its own address. A search shows every topic that matches.
   import { tick, untrack } from 'svelte';
-  import Banner from '../components/Banner.svelte';
+  import Banner from '../components/ExamBanner.svelte';
   import Sources from '../components/Sources.svelte';
   import { app } from '../lib/app.svelte';
   import { finder } from '../lib/find';
@@ -53,10 +53,12 @@
 </script>
 
 <div id="notes"><Banner title={app.t.notesh} text={app.t.notesp} />
-  <div class="wrap sheet">
+  <div class="wrap sheet reading-sheet">
     <aside id="index">
+      <p class="reading-index-title">{app.t.notespick}</p>
       <label id="find">{app.t.reffind}<input type="search" placeholder={app.t.noteshint} autocomplete="off" autocapitalize="off" spellcheck="false" bind:value={words}></label>
       <p id="found" role="status">{searching ? (shown.length ? app.t.notescount(shown.length) : app.t.refnone) : ''}</p>
+      {#if searching}<button class="reading-clear" onclick={() => words = ''}>{app.settings.lang === 'pt' ? 'Limpar pesquisa' : 'Clear search'}</button>{/if}
       <nav id="picker" aria-label={app.t.notespick} bind:this={index}>
         {#each app.current.domains as d (d.id)}
           <div style:--c={app.colourOf(d.id)}><h2>{d.name} <small>{d.weight}%</small></h2>
@@ -67,6 +69,7 @@
     </aside>
 
     <div id="shown" tabindex="-1" bind:this={top}>
+      {#if searching && !shown.length}<div class="reading-empty"><h2>{app.t.refnone}</h2><p>{app.settings.lang === 'pt' ? 'Experimenta outro termo ou limpa a pesquisa para voltar ao tema.' : 'Try another term or clear the search to return to your topic.'}</p><button onclick={() => words = ''}>{app.settings.lang === 'pt' ? 'Limpar pesquisa' : 'Clear search'}</button></div>{/if}
       {#each shown as { topic, domain, name, summary, concepts, exam } (topic)}
         <article class="note" style:--c={app.colourOf(domain)}>
           <header><small class="domain">{app.current.domains.find(d => d.id === domain)?.name}</small><h2 id="note-{topic}">{name}</h2></header>

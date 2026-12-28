@@ -45,6 +45,8 @@ class App {
   importing = $state(false);
   /** The quick search, and the part and item of a page it asked to show. The Notes and Reference pages take it and set it back to null. */
   searching = $state(false);
+  /** The exam switcher opens the catalogue, rather than the home-page introduction. */
+  choosingExam = false;
   want = $state<{ page: Page; part?: string; item?: string } | null>(null);
   /** What just happened, shown at the bottom of the screen, with a way back when there is one. */
   notice = $state.raw<Notice | null>(null);

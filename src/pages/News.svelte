@@ -1,16 +1,17 @@
 <script lang="ts">
-  import Banner from '../components/Banner.svelte';
+  import Banner from '../components/SiteBanner.svelte';
   import { LAB, REPO } from '../config';
-  import { app, colour } from '../lib/app.svelte';
+  import { app } from '../lib/app.svelte';
+  import { examColour } from '../lib/exam-colours';
   import { NEWS } from '../lib/news';
 
   const day = $derived(new Intl.DateTimeFormat(app.settings.lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }));
   const days = [...new Set(NEWS.map(entry => entry.date))];
   const examOf = (id?: string) => app.exams.find(exam => exam.id === id);
-  const colourOf = (id?: string) => id && colour(app.exams.findIndex(exam => exam.id === id));
+  const colourOf = (id?: string) => id ? examColour(id) : undefined;
 </script>
 
-<div id="news"><Banner title={app.t.newsh} text={app.t.newsp} />
+<div id="news"><Banner title={app.t.newsh} text={app.t.newsp} scene="news" />
   <div class="wrap page">
     <section>
       <ol class="route log">

@@ -5,6 +5,9 @@ export interface NewsEntry { date: string; exam?: string; page: Page; text: Reco
 
 // The newest first. Only what matters to people who study here, in one sentence: every other change is in the releases on GitHub.
 export const NEWS: NewsEntry[] = [
+  { date: '2026-12-27', page: 'exams', text: {
+    en: ['Website design improvements', 'A refreshed design with more consistent navigation, clearer content and improvements for mobile.'],
+    pt: ['Melhorias no design do website', 'Um visual renovado, com navegação mais consistente, conteúdo mais claro e melhorias para mobile.'] } },
   { date: '2026-12-27', exam: 'cka', page: 'tasks', text: {
     en: ['Learn the seatrials tool with a tutorial', 'A small task on real machines, with a note that says what to do next. It does not count in your results. Update the tool with "brew upgrade seatrials", and run "seatrials tutorial".'],
     pt: ['Aprende a usar a ferramenta seatrials com um tutorial', 'Uma tarefa pequena em máquinas reais, com uma nota que diz o que fazer a seguir. Não conta para os teus resultados. Atualiza a ferramenta com "brew upgrade seatrials" e corre "seatrials tutorial".'] } },

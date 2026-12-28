@@ -1,6 +1,7 @@
 <script lang="ts">
   import Footer from './components/Footer.svelte';
   import Header from './components/Header.svelte';
+  import SiteLayout from './components/SiteLayout.svelte';
   import Toast from './components/Toast.svelte';
   import Palette from './components/Palette.svelte';
   import PdfDialog from './components/PdfDialog.svelte';
@@ -8,6 +9,9 @@
   import ReportDialog from './components/ReportDialog.svelte';
   import { app } from './lib/app.svelte';
   import { titleOf } from './lib/title';
+  import { isSitePage } from './lib/plan';
+  import { examColour } from './lib/exam-colours';
+  import './exam.css';
   import About from './pages/About.svelte';
   import ClusterMap from './pages/ClusterMap.svelte';
   import ExamInfo from './pages/ExamInfo.svelte';
@@ -36,9 +40,12 @@
 
 <svelte:window onkeydown={key} />
 
-<div style:--pass="{app.exam?.pass ?? 75}%">
+<div class:kcna-pages={!!app.exam && !isSitePage(app.view) && app.view !== 'quiz' && app.view !== 'loading'} class:exam-layout={!!app.exam && !isSitePage(app.view) && app.view !== 'quiz' && app.view !== 'loading'} style:--exam-colour={examColour(app.exam?.id ?? '')} style:--pass="{app.exam?.pass ?? 75}%">
   {#if app.view === 'quiz'}
     {#if app.run}<main><Quiz run={app.run} /></main>{/if}
+  {:else if isSitePage(app.view)}
+    {@const Page = pages[app.view]}
+    <SiteLayout>{#key app.view}<Page />{/key}</SiteLayout>
   {:else}
     <Header />
     {#if app.view === 'result'}

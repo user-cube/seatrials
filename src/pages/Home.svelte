@@ -2,16 +2,15 @@
   import Format from '../components/Format.svelte';
   import LabProgress from '../components/LabProgress.svelte';
   import Ship from '../components/Ship.svelte';
+  import ShipWaves from '../components/ShipWaves.svelte';
   import Stage from '../components/Stage.svelte';
   import Titles from '../components/Titles.svelte';
   import Track from '../components/Track.svelte';
   import Transfer from '../components/Transfer.svelte';
-  import Wave from '../components/Wave.svelte';
   import WeakTopics from '../components/WeakTopics.svelte';
   import { app } from '../lib/app.svelte';
   import { weakTopics } from '../lib/engine';
   import { isReview, stepsOf } from '../lib/plan';
-  import type { Stage as StageName } from '../lib/types';
   import { pct } from '../lib/util';
 
   const exam = $derived(app.current), answers = $derived(app.progress.answers);
@@ -22,13 +21,13 @@
   const next = $derived(stepsOf(exam).find(step => !app.progress.steps[step] && step !== 'last' && !(isReview(step) && !app.mistakes.due.length)) ?? 'mix');
   const task = $derived(app.nextTask);
   const toStage = () => document.getElementById('stage')?.scrollIntoView();
-  function choose(stage: StageName) { app.setStage(stage); toStage(); }
   const readConfusions = () => app.open({ page: 'reference', part: 'mixed' });
 </script>
 
-<div id="home">
+<div id="home" class="header-preview ship-framed">
   <div class="hero">
-    <div class="wrap pitch"><div class="labels"><Format lab={!!exam.tasks} /><Titles /></div><h1 id="ttl">{app.t.ttl(exam.name)}</h1><p>{app.t.intro}</p>
+    <div class="wrap exam-intro">
+    <div class="pitch"><div class="exam-identity"><span class="exam-container">{exam.name}</span><div class="exam-identity-text"><span>{exam.title}</span><Format lab={!!exam.tasks} /></div></div><h1 id="ttl">{app.t.ttl(exam.name)}</h1><p>{app.t.intro}</p>
       <div class="row" id="cta">
         {#if app.run}
           <button class="go" data-go="resume" onclick={() => app.resume()}>{app.t.cont} {app.nameOf(app.run.kind)}</button><span>{app.t.stopped(app.run.at + 1, app.run.ids.length)}</span>
@@ -41,13 +40,15 @@
         {:else if app.stage === 'study'}
           <button class="go" onclick={toStage}>{app.t.tostudy}</button>
         {:else}
-          <button class="go" onclick={() => choose('test')}>{app.t.stagebtn.test}</button><button onclick={() => choose('study')}>{app.t.stagebtn.study}</button>
+          <button class="go" onclick={toStage}>{app.settings.lang === 'pt' ? 'Escolher como preparar-me' : 'Choose how to prepare'}</button>
         {/if}
       </div>
+      <div class="exam-path-labels"><Titles /></div>
     </div>
-    <div class="scene"><i class="orb"></i><i class="cloud"></i><i class="cloud two"></i><i class="cloud three"></i><Ship /><Wave /></div>
+    <figure class="exam-voyage"><div class="scene"><i class="orb"></i><Ship /><ShipWaves /></div><figcaption>{app.t.shipnote}</figcaption></figure>
+    </div>
+    <svg class="exam-header-wave" viewBox="0 0 1440 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13C180 40 320-10 540 13S900 36 1100 14s250-6 340 0v18H0Z"/></svg>
   </div>
-  <div class="sea"><p class="wrap">{app.t.shipnote}</p></div>
 
   <div class="wrap page">
     {#if app.maturity}<p id="maturitynote"><span class="maturity">{app.t[app.maturity]}</span>{#if app.review}<span class="inreview">{app.t.inreview}</span>{/if} {app.maturity === 'alpha' && app.tasks.length ? (Object.keys(app.notes ?? {}).length ? app.t.alphalab : app.t.alphatasks) : app.t[`${app.maturity}p`]}</p>{/if}

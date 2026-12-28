@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Banner from '../components/Banner.svelte';
+  import Banner from '../components/ExamBanner.svelte';
   import OpenDocs from '../components/OpenDocs.svelte';
   import { app } from '../lib/app.svelte';
   import { topicName } from '../lib/util';

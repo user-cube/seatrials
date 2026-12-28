@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
+import { openSiteMenu, openTaskPicker } from './site-menu';
 
 // Contrast, names for screen readers, headings, form labels and more, by the WCAG 2.2 AA rules that a program can check.
 async function check(page: Page) {
@@ -30,6 +31,13 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
     await page.route('**/exams/kcna/exam.json', route => route.abort());
     await page.goto('/kcna');
     await expect(page.locator('#failed')).toBeVisible();
+    await check(page);
+  });
+  test('the expanded mobile site menu', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await openSiteMenu(page);
+    await expect(page.locator('.site-menu-toggle')).toHaveAttribute('aria-expanded', 'true');
     await check(page);
   });
   test('studying and reviewing', async ({ page }) => {
@@ -75,9 +83,17 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
   });
   test('the video of a solution', async ({ page }) => {
     await page.goto('/cka-tasks');
+    await openTaskPicker(page);
     await page.locator('[data-t=node-not-ready]').click();
     await page.locator('.task summary').click();
     await expect(page.locator('.task video')).toBeVisible();
+    await check(page);
+  });
+  test('the CKA task search on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/cka-tasks');
+    await openTaskPicker(page);
+    await page.locator('.task-picker-search input').fill('node');
     await check(page);
   });
   test('the results of the lab', async ({ page }) => {

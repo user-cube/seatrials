@@ -1,18 +1,26 @@
 <script lang="ts">
   // The tasks of a hands-on exam, in the same sheet as the notes. This page is for reading: the seatrials tool prepares and checks the work.
   import { mount, tick, unmount, untrack } from 'svelte';
-  import Banner from '../components/Banner.svelte';
+  import Banner from '../components/ExamBanner.svelte';
   import CodeBlock from '../components/CodeBlock.svelte';
   import OpenDocs from '../components/OpenDocs.svelte';
   import Video from '../components/Video.svelte';
   import { LAB } from '../config';
   import { app } from '../lib/app.svelte';
+  import { finder } from '../lib/find';
   import { topicName } from '../lib/util';
   import { videoOf } from '../lib/videos';
 
   const START = 'start', install = 'brew install user-cube/tap/seatrials', go = 'go install github.com/user-cube/seatrials-lab/cmd/seatrials@latest';
   const tasks = $derived(app.tasks), order = $derived(app.plan), first = $derived(app.nextTask);
   let chosen = $state(START);
+  let words = $state(''), pickerOpen = $state(false);
+  const modern = true;
+  const matches = $derived(finder(words));
+  const visible = $derived(order.filter(t => matches(t.title, t.domain)));
+  const ui = $derived(app.settings.lang === 'pt'
+    ? { search: 'Procurar tarefa', hint: 'Nome ou domínio', none: 'Nenhuma tarefa encontrada.', local: 'Executa no teu computador', localp: 'Esta página mostra o enunciado. O comando prepara o lab no terminal.', tasks: 'tarefas', close: 'Fechar lista' }
+    : { search: 'Find a task', hint: 'Name or domain', none: 'No tasks found.', local: 'Run on your computer', localp: 'This page shows the task. Run the command in your terminal to prepare the lab.', tasks: 'tasks', close: 'Close list' });
   const task = $derived(tasks.find(t => t.id === chosen));
   const domain = $derived(app.current.domains.find(d => d.name === task?.domain));
   const next = $derived(order[order.findIndex(t => t.id === chosen) + 1]);
@@ -22,6 +30,7 @@
   let top: HTMLElement, index: HTMLElement;
   async function open(id: string) {
     chosen = id;
+    pickerOpen = false;
     await tick();
     if (top.getBoundingClientRect().top < 0) top.scrollIntoView();
     top.focus({ preventScroll: true });
@@ -43,17 +52,24 @@
 </script>
 
 <div id="tasks"><Banner title={app.t.handsh} text={app.t.handsp} />
-  <div class="wrap sheet">
+  <div class="wrap sheet" class:practical-sheet={modern}>
     <aside id="index">
-      <nav id="picker" aria-label={app.t.taskpick} bind:this={index}>
+      {#if modern}
+        <button class="task-picker-toggle" aria-expanded={pickerOpen} aria-controls="picker" onclick={() => pickerOpen = !pickerOpen}>{app.t.taskpick}<span>{task?.title ?? app.t.labstart}</span></button>
+        <div class="task-picker-search" class:expanded={pickerOpen}><label id="find">{ui.search}<input type="search" bind:value={words} placeholder={ui.hint} /></label><p class="task-count" role="status">{visible.length} {ui.tasks}</p></div>
+      {/if}
+      <nav id="picker" class:task-picker={modern} class:expanded={pickerOpen} aria-label={app.t.taskpick} bind:this={index}>
         {#if first}<div style:--c="var(--act)"><ul><li><button data-t={START} aria-pressed={!task} onclick={() => open(START)}>{app.t.labstart}</button></li></ul></div>{/if}
         {#each app.current.domains as d (d.id)}
-          {@const mine = order.filter(t => t.domain === d.name)}
+          {@const mine = (modern ? visible : order).filter(t => t.domain === d.name)}
+          {#if !modern || !words.trim() || mine.length}
           <div style:--c={app.colourOf(d.id)}><h2>{d.name} <small>{d.weight}%</small></h2>
             {#if mine.length}<ul>{#each mine as t (t.id)}<li><button data-t={t.id} aria-pressed={t.id === chosen} onclick={() => open(t.id)}>{t.title}{#if app.progress.steps[t.id]}<span class="tick" aria-hidden="true"></span><span class="vh">, {app.t.solved}</span>{/if}</button></li>{/each}</ul>
             {:else}<p class="soft none">{app.t.notasks}</p>{/if}
           </div>
+          {/if}
         {/each}
+        {#if modern && words.trim() && !visible.length}<p class="soft">{ui.none}</p>{/if}
       </nav>
     </aside>
 
@@ -63,6 +79,7 @@
           <article class="note task" style:--c={app.colourOf(domain.id)}>
             <header><small class="domain">{domain.name}</small><h2>{task.title}</h2></header>
             <p class="lead">{app.t.labmeta(task.minutes, task.points)}{#if best}<br><span id="best">{app.t.labbest(best.points, best.total, Math.ceil(best.seconds / 60))}</span>{/if}</p>
+            {#if modern}<div class="task-run-note"><b>{ui.local}</b><p>{ui.localp}</p></div>{/if}
             <CodeBlock text={`seatrials start ${task.id}`} />
             <!-- The texts come from the lab repository, and its export drops raw HTML. -->
             <div class="text" lang="en" {@attach blocks}>{@html task.statement}</div>
