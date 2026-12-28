@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { openSiteMenu, openTaskPicker } from './site-menu';
+import { openSiteMenu, openIndex } from './site-menu';
 
 // Contrast, names for screen readers, headings, form labels and more, by the WCAG 2.2 AA rules that a program can check.
 async function check(page: Page) {
@@ -83,7 +83,7 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
   });
   test('the video of a solution', async ({ page }) => {
     await page.goto('/cka-tasks');
-    await openTaskPicker(page);
+    await openIndex(page);
     await page.locator('[data-t=node-not-ready]').click();
     await page.locator('.task summary').click();
     await expect(page.locator('.task video')).toBeVisible();
@@ -92,8 +92,14 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
   test('the CKA task search on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/cka-tasks');
-    await openTaskPicker(page);
+    await openIndex(page);
     await page.locator('.task-picker-search input').fill('node');
+    await check(page);
+  });
+  for (const address of ['kcna-notes', 'cka-reference']) test(`the index of ${address} on a phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/' + address);
+    await openIndex(page);
     await check(page);
   });
   test('the results of the lab', async ({ page }) => {

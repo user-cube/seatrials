@@ -3,6 +3,7 @@
   // One topic at a time, so the page stays easy to read, each with its own address. A search shows every topic that matches.
   import { tick, untrack } from 'svelte';
   import Banner from '../components/ExamBanner.svelte';
+  import IndexToggle from '../components/IndexToggle.svelte';
   import Sources from '../components/Sources.svelte';
   import { app } from '../lib/app.svelte';
   import { finder } from '../lib/find';
@@ -10,6 +11,8 @@
   import { topicName } from '../lib/util';
 
   let words = $state('');
+  /** On phones the index opens to choose a topic, and closes when there is one. */
+  let listOpen = $state(false);
   /** One part of a topic at a time, so a topic never fills the screen: what helps in the exam, or the base concepts. */
   let part = $state<'exam' | 'concepts'>('exam');
   const notes = $derived(app.notes as Notes), found = $derived(finder(words)), searching = $derived(!!words.trim());
@@ -30,7 +33,7 @@
   const next = $derived(order[order.findIndex(o => o.topic === open) + 1]?.topic);
 
   let top: HTMLElement, index: HTMLElement;
-  // On phones the index is one row that scrolls sideways: keep the open topic in view.
+  // Keep the open topic in view in the index.
   $effect(() => { open; searching; tick().then(() => index?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' })); });
   // A new topic in the address starts at its first part. The quick search can also ask for an item: show it, scroll to it and make it blink once.
   let last = app.topic;
@@ -38,11 +41,15 @@
     const topic = app.topic, w = app.want?.page === 'notes' ? app.want : null;
     if (w ? w.part !== topic : topic === last) return; // nothing new, or the address has not changed yet
     last = topic;
-    untrack(() => { words = ''; part = w?.item ? 'concepts' : 'exam'; app.want = null; });
+    untrack(() => { words = ''; listOpen = false; part = w?.item ? 'concepts' : 'exam'; app.want = null; });
     show(w?.item);
   });
-  /** The link of the open topic does not change the address, but it still ends a search. */
-  function endSearch(e: MouseEvent) { if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) words = ''; }
+  /** The link of the open topic does not change the address, but it still ends a search and closes the index. */
+  function choose(e: MouseEvent, topic: string) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    words = ''; listOpen = false;
+    if (topic === open) show();
+  }
   async function show(item?: string) {
     await tick();
     const el = item ? top.querySelector<HTMLElement>(`[data-key="${item}"]`) : null;
@@ -59,10 +66,11 @@
       <label id="find">{app.t.reffind}<input type="search" placeholder={app.t.noteshint} autocomplete="off" autocapitalize="off" spellcheck="false" bind:value={words}></label>
       <p id="found" role="status">{searching ? (shown.length ? app.t.notescount(shown.length) : app.t.refnone) : ''}</p>
       {#if searching}<button class="reading-clear" onclick={() => words = ''}>{app.settings.lang === 'pt' ? 'Limpar pesquisa' : 'Clear search'}</button>{/if}
-      <nav id="picker" aria-label={app.t.notespick} bind:this={index}>
+      {#if !searching}<IndexToggle bind:open={listOpen} controls="picker" label={app.t.notespick} current={topicName(open)} />{/if}
+      <nav id="picker" class:searching class:expanded={listOpen} aria-label={app.t.notespick} bind:this={index}>
         {#each app.current.domains as d (d.id)}
           <div style:--c={app.colourOf(d.id)}><h2>{d.name} <small>{d.weight}%</small></h2>
-            <ul>{#each d.topics as topic (topic)}<li><a data-go={topic} href={app.address('notes', undefined, topic)} aria-current={!searching && topic === open ? 'page' : undefined} onclick={endSearch}>{topicName(topic)}</a></li>{/each}</ul>
+            <ul>{#each d.topics as topic (topic)}<li><a data-go={topic} href={app.address('notes', undefined, topic)} aria-current={!searching && topic === open ? 'page' : undefined} onclick={e => choose(e, topic)}>{topicName(topic)}</a></li>{/each}</ul>
           </div>
         {/each}
       </nav>

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openTaskPicker } from './site-menu';
+import { openIndex } from './site-menu';
 
 test('CKA pages share the approved practical exam frame', async ({ page }) => {
   for (const part of ['', '-tasks', '-notes', '-reference', '-exam']) {
@@ -21,7 +21,7 @@ test('CKA pages fit small screens in both languages', async ({ page }) => {
         await page.goto('/cka' + part);
         await expect(page.locator('main h1')).toBeVisible();
         if (part === '-tasks') {
-          await openTaskPicker(page);
+          await openIndex(page);
           await page.locator('[data-t=node-not-ready]').click();
           await expect(page.locator('.task h2')).toBeVisible();
         }
@@ -33,14 +33,14 @@ test('CKA pages fit small screens in both languages', async ({ page }) => {
 
 test('CKA task picker searches by title and domain and opens a task', async ({ page }) => {
   await page.goto('/cka-tasks');
-  await openTaskPicker(page);
+  await openIndex(page);
   await page.locator('.task-picker-search input').fill('node NotReady');
   await expect(page.locator('#picker [data-t]:not([data-t=start])')).toHaveCount(1);
   await page.locator('[data-t=node-not-ready]').click();
   await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
   await expect(page.locator('.task-run-note')).toContainText('terminal');
   await page.getByLabel('I solved this task').check();
-  await openTaskPicker(page);
+  await openIndex(page);
   await expect(page.locator('[data-t=node-not-ready] .tick')).toBeAttached();
   await page.locator('.task-picker-search input').fill('no-such-task');
   await expect(page.locator('#picker')).toContainText('No tasks found.');

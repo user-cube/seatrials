@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
-import { openTaskPicker } from './site-menu';
+import { openIndex } from './site-menu';
 
 const exams = (parse(readFileSync('content/index.yaml', 'utf8')) as { id: string; name: string; lab?: boolean; soon?: boolean }[]).filter(exam => exam.lab && !exam.soon);
 
@@ -13,7 +13,7 @@ test('all practical exams share the approved layout and task search', async ({ p
       if (!part) await expect(page.locator('.ship-framed')).toBeVisible();
       else await expect(page.locator('.exam-page-context>span')).toHaveText(exam.name);
       if (part === '-tasks') {
-        await openTaskPicker(page);
+        await openIndex(page);
         const first = page.locator('#picker [data-t]:not([data-t=start])').first();
         const title = (await first.innerText()).trim();
         await page.locator('.task-picker-search input').fill(title);
@@ -34,7 +34,7 @@ test('practical exams fit small phones in both languages', async ({ page }) => {
         await page.goto('/' + exam.id + part);
         await expect(page.locator('main h1')).toBeVisible();
         if (part === '-tasks') {
-          await openTaskPicker(page);
+          await openIndex(page);
           await page.locator('#picker [data-t]:not([data-t=start])').first().click();
           await expect(page.locator('.task h2')).toBeVisible();
         }

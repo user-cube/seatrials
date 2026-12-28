@@ -3,6 +3,7 @@
   import { mount, tick, unmount, untrack } from 'svelte';
   import Banner from '../components/ExamBanner.svelte';
   import CodeBlock from '../components/CodeBlock.svelte';
+  import IndexToggle from '../components/IndexToggle.svelte';
   import OpenDocs from '../components/OpenDocs.svelte';
   import Video from '../components/Video.svelte';
   import { LAB } from '../config';
@@ -53,8 +54,8 @@
 <div id="tasks"><Banner title={app.t.handsh} text={app.t.handsp} />
   <div class="wrap sheet practical-sheet">
     <aside id="index">
-      <button class="task-picker-toggle" aria-expanded={pickerOpen} aria-controls="picker" onclick={() => pickerOpen = !pickerOpen}>{app.t.taskpick}<span>{task?.title ?? app.t.labstart}</span></button>
-      <div class="task-picker-search" class:expanded={pickerOpen}><label id="find">{ui.search}<input type="search" bind:value={words} placeholder={ui.hint} /></label><p class="task-count" role="status">{visible.length} {visible.length === 1 ? ui.task : ui.tasks}</p></div>
+      <div class="task-picker-search"><label id="find">{ui.search}<input type="search" bind:value={words} oninput={() => pickerOpen = true} placeholder={ui.hint} /></label><p class="task-count" role="status">{visible.length} {visible.length === 1 ? ui.task : ui.tasks}</p></div>
+      <IndexToggle bind:open={pickerOpen} controls="picker" label={app.t.taskpick} current={task?.title ?? app.t.labstart} />
       <nav id="picker" class="task-picker" class:expanded={pickerOpen} aria-label={app.t.taskpick} bind:this={index}>
         {#if first}<div style:--c="var(--act)"><ul><li><button data-t={START} aria-pressed={!task} onclick={() => open(START)}>{app.t.labstart}</button></li></ul></div>{/if}
         {#each app.current.domains as d (d.id)}
