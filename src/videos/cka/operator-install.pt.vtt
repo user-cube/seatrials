@@ -1,16 +1,22 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:13.832
+00:00:00.000 --> 00:00:07.373
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.373 --> 00:00:19.342
 1. Vê os manifestos. O operador vigia o namespace errado.
 
-00:00:13.832 --> 00:00:28.927
+00:00:19.342 --> 00:00:34.113
 2. Instala-o, e muda o namespace
 
-00:00:28.927 --> 00:00:39.952
+00:00:34.113 --> 00:00:45.066
 3. Pergunta ao cluster quais são os campos do tipo novo
 
-00:00:39.952 --> 00:00:51.244
+00:00:45.066 --> 00:00:56.333
 4. Cria o Website
 
-00:00:51.244 --> 00:00:59.680
+00:00:56.333 --> 00:01:04.582
 5. Confirma: o operador fez o Deployment e o Service
+
+00:01:04.582 --> 00:01:11.080
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

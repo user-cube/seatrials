@@ -1,19 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:10.693
+00:00:00.000 --> 00:00:07.358
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.358 --> 00:00:16.255
 1. Pergunta porque é que os Pods esperam
 
-00:00:10.693 --> 00:00:15.103
+00:00:16.255 --> 00:00:20.606
 A um nó falta CPU, e o outro tem um taint
 
-00:00:15.103 --> 00:00:25.862
+00:00:20.606 --> 00:00:31.197
 2. Vê quanto CPU está reservado no lab-w1, e quem o reserva
 
-00:00:25.862 --> 00:00:31.113
+00:00:31.197 --> 00:00:36.375
 O scheduler conta o que os Pods pedem, e não o que usam
 
-00:00:31.113 --> 00:00:40.145
+00:00:36.375 --> 00:00:45.330
 3. Baixa o pedido do report. Só muda o CPU.
 
-00:00:40.145 --> 00:00:56.240
+00:00:45.330 --> 00:01:01.113
 4. Confirma: o checkout tem os 2 Pods, e o report não perdeu nenhum
+
+00:01:01.113 --> 00:01:07.520
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

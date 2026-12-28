@@ -1,13 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:12.238
+00:00:00.000 --> 00:00:07.362
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.362 --> 00:00:17.813
 1. There are metrics, and the container asks for CPU. The HPA needs both.
 
-00:00:12.238 --> 00:00:20.027
+00:00:17.813 --> 00:00:25.540
 2. Let kubectl write most of the file
 
-00:00:20.027 --> 00:00:32.775
+00:00:25.540 --> 00:00:38.192
 Only behavior is missing: 60 seconds before it removes replicas
 
-00:00:32.775 --> 00:00:43.320
+00:00:38.192 --> 00:00:48.534
 3. After about 30 seconds, it knows the use, and there are 2 Pods
+
+00:00:48.534 --> 00:00:54.960
+Back in the task, the C key checks the work: every check passes

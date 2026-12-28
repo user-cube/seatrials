@@ -1,22 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:15.896
+00:00:00.000 --> 00:00:07.467
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.467 --> 00:00:21.611
 1. The namespace shop is gone. Find how etcd runs.
 
-00:00:15.896 --> 00:00:38.695
+00:00:21.611 --> 00:00:44.422
 2. Save the current state first, with the three files that you found
 
-00:00:38.695 --> 00:00:45.506
+00:00:44.422 --> 00:00:51.233
 3. Stop the control plane: move its files out of the folder
 
-00:00:45.506 --> 00:01:02.980
+00:00:51.233 --> 00:01:08.684
 etcd and the API server are not in the list any more. Restore to a new folder.
 
-00:01:02.980 --> 00:01:14.104
+00:01:08.684 --> 00:01:19.800
 4. Point the volume of etcd to the new folder. Change only this path.
 
-00:01:14.104 --> 00:01:30.179
+00:01:19.800 --> 00:01:36.891
 Put the files back, and restart the kubelet on both nodes
 
-00:01:30.179 --> 00:01:38.200
+00:01:36.891 --> 00:01:44.806
 5. After about 1 minute, the namespace is back with everything in it
+
+00:01:44.806 --> 00:01:51.320
+Back in the task, the C key checks the work: every check passes

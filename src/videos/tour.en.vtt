@@ -1,25 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.060
+00:00:00.000 --> 00:00:05.051
 Open the tool. The first time, the menu starts at the tutorial.
 
-00:00:05.060 --> 00:00:10.010
-The tool creates two machines with Kubernetes. The wait is cut.
+00:00:05.051 --> 00:00:10.000
+The tool creates two machines with Kubernetes. The ship shows the progress.
 
-00:00:10.010 --> 00:00:15.883
+00:00:10.000 --> 00:00:19.787
+In the port, the crane unloads the containers that are ready. The wait is cut.
+
+00:00:19.787 --> 00:00:25.659
 This is a task. The blue note says what to do next.
 
-00:00:15.883 --> 00:00:21.009
+00:00:25.659 --> 00:00:30.784
 The C key checks your work, and says what is missing
 
-00:00:21.009 --> 00:00:26.993
+00:00:30.784 --> 00:00:38.487
 The solution opens one step at a time
 
-00:00:26.993 --> 00:00:39.204
+00:00:38.487 --> 00:00:50.689
 The O key opens a shell in a machine. Do the task there.
 
-00:00:39.204 --> 00:00:46.739
+00:00:50.689 --> 00:00:58.262
 Check again: every check passes, and the task is solved
 
-00:00:46.739 --> 00:00:50.760
+00:00:58.262 --> 00:01:02.280
 Now choose an exam. The tasks work in the same way.

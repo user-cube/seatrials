@@ -1,16 +1,22 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:10.782
+00:00:00.000 --> 00:00:07.375
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.375 --> 00:00:16.414
 1. Ask why the Pods wait
 
-00:00:10.782 --> 00:00:15.183
+00:00:16.414 --> 00:00:20.771
 No node accepts them: each one has a taint that they do not tolerate
 
-00:00:15.183 --> 00:00:33.003
+00:00:20.771 --> 00:00:38.467
 2. There is a second problem: lab-w1 has 2 CPUs, and each Pod asks for 4
 
-00:00:33.003 --> 00:00:56.989
+00:00:38.467 --> 00:01:01.172
 3. Lower the request, set the memory limit, and add a toleration
 
-00:00:56.989 --> 00:01:05.200
+00:01:01.172 --> 00:01:09.213
 4. Confirm: both Pods run on lab-w1
+
+00:01:09.213 --> 00:01:15.640
+Back in the task, the C key checks the work: every check passes

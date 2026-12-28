@@ -1,22 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.707
+00:00:00.000 --> 00:00:07.360
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.360 --> 00:00:10.377
 1. Lê o erro
 
-00:00:04.707 --> 00:00:08.620
+00:00:10.377 --> 00:00:14.243
 O API server responde, mas o certificado dele expirou
 
-00:00:08.620 --> 00:00:13.366
+00:00:14.243 --> 00:00:18.949
 2. Descobre que certificado expirou
 
-00:00:13.366 --> 00:00:18.607
+00:00:18.949 --> 00:00:24.129
 Só o apiserver está inválido. Os outros são válidos durante meses.
 
-00:00:18.607 --> 00:00:25.030
+00:00:24.129 --> 00:00:30.457
 3. Renova-o. A autoridade é a mesma, por isso os kubeconfig continuam a servir.
 
-00:00:25.030 --> 00:00:31.570
+00:00:30.457 --> 00:00:36.918
 4. Para o contentor, e o kubelet arranca-o com o certificado novo
 
-00:00:31.570 --> 00:00:49.520
+00:00:36.918 --> 00:00:54.605
 5. Confirma. Pode demorar alguns minutos, e a espera foi cortada.
+
+00:00:54.605 --> 00:01:01.000
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

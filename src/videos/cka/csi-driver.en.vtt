@@ -1,16 +1,22 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:14.282
+00:00:00.000 --> 00:00:07.472
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.472 --> 00:00:20.087
 1. The Pods wait for a claim, and there is no driver for NFS
 
-00:00:14.282 --> 00:00:29.668
+00:00:20.087 --> 00:00:35.463
 2. Install the driver with Helm
 
-00:00:29.668 --> 00:00:41.103
+00:00:35.463 --> 00:00:46.903
 It has a Pod on each node, and a controller that creates the volumes
 
-00:00:41.103 --> 00:00:54.554
+00:00:46.903 --> 00:01:00.354
 3. The class uses the driver. ReadWriteMany is for Pods on many nodes.
 
-00:00:54.554 --> 00:01:06.760
+00:01:00.354 --> 00:01:12.470
 4. Confirm: the claim is Bound, and one Pod runs on each node
+
+00:01:12.470 --> 00:01:19.120
+Back in the task, the C key checks the work: every check passes

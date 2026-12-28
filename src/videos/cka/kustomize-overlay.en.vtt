@@ -1,13 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:10.139
+00:00:00.000 --> 00:00:07.371
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.371 --> 00:00:15.765
 1. Look at the base
 
-00:00:10.139 --> 00:00:24.086
+00:00:15.765 --> 00:00:29.697
 2. The overlay says only what is different
 
-00:00:24.086 --> 00:00:40.521
+00:00:29.697 --> 00:00:44.150
 3. Read the result before you apply it
 
-00:00:40.521 --> 00:00:48.920
+00:00:44.150 --> 00:00:52.300
 4. Confirm: 3 Pods, with the new image
+
+00:00:52.300 --> 00:00:58.720
+Back in the task, the C key checks the work: every check passes

@@ -64,6 +64,8 @@ seatrials status                 # your task, the time and the machines that run
 seatrials leave                  # leave the task, and delete its machines
 ```
 
+In the menu, press `t` to choose the colours: the ones of your terminal, or one of 8 themes.
+
 ### The map of the cluster
 
 [The map](https://seatrials.ruicoelho.dev/map) shows what happens inside Kubernetes, step by step. Stop a part, and see what no longer works. It needs no installation.

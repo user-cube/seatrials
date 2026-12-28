@@ -1,22 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:26.377
+00:00:00.000 --> 00:00:07.467
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.467 --> 00:00:32.239
 1. O client não chega ao api. Experimenta também sem o Service.
 
-00:00:26.377 --> 00:00:31.280
+00:00:32.239 --> 00:00:37.144
 O endereço do Pod também falha: o problema é a rede entre os nós
 
-00:00:31.280 --> 00:00:41.151
+00:00:37.144 --> 00:00:47.441
 2. Um nó tem de encaminhar os pacotes dos Pods. Compara os dois nós.
 
-00:00:41.151 --> 00:00:45.074
+00:00:47.441 --> 00:00:51.364
 É 1 no lab-cp, e 0 no lab-w1
 
-00:00:45.074 --> 00:00:52.214
+00:00:51.364 --> 00:00:58.506
 3. Procura o ficheiro que o define. Ganha o último, por ordem do nome.
 
-00:00:52.214 --> 00:01:12.933
+00:00:58.506 --> 00:01:19.722
 4. Corrige o ficheiro, e carrega-os todos outra vez
 
-00:01:12.933 --> 00:01:22.440
+00:01:19.722 --> 00:01:29.137
 5. Confirma: o api responde
+
+00:01:29.137 --> 00:01:35.760
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

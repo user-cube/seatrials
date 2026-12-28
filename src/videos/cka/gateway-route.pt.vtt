@@ -1,13 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:10.744
+00:00:00.000 --> 00:00:07.463
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.463 --> 00:00:16.522
 1. Vê a classe e os Services
 
-00:00:10.744 --> 00:00:19.430
+00:00:16.522 --> 00:00:25.280
 2. O Gateway é a entrada: uma classe, uma porta e um protocolo
 
-00:00:19.430 --> 00:00:34.885
+00:00:25.280 --> 00:00:40.737
 3. A HTTPRoute envia os caminhos para os Services
 
-00:00:34.885 --> 00:00:53.920
+00:00:40.737 --> 00:00:59.659
 4. Confirma: cada caminho vai para o seu Service
+
+00:00:59.659 --> 00:01:06.240
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

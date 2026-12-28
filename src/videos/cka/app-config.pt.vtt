@@ -1,13 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:09.055
+00:00:00.000 --> 00:00:07.462
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.462 --> 00:00:14.754
 1. Cria o Secret
 
-00:00:09.055 --> 00:00:16.262
+00:00:14.754 --> 00:00:21.914
 O ConfigMap já existe. O Deployment só precisa da chave mode.
 
-00:00:16.262 --> 00:00:38.458
+00:00:21.914 --> 00:00:44.056
 2. Junta a variável, o volume, e o sítio onde o contentor o vê
 
-00:00:38.458 --> 00:00:52.280
+00:00:44.056 --> 00:00:57.723
 3. Confirma: a variável e o ficheiro estão no contentor
+
+00:00:57.723 --> 00:01:04.240
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo
