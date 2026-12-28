@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.744
+1. Look at the class and the Services
+
+00:00:10.744 --> 00:00:19.430
+2. The Gateway is the entry: a class, a port and a protocol
+
+00:00:19.430 --> 00:00:34.885
+3. The HTTPRoute sends the paths to the Services
+
+00:00:34.885 --> 00:00:53.920
+4. Confirm: each path goes to its Service

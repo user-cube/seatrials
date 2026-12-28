@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:16.003
+1. A atualização não acaba. Vê porquê.
+
+00:00:16.003 --> 00:00:19.926
+A imagem nova não existe. Os Pods antigos continuam a correr.
+
+00:00:19.926 --> 00:00:31.566
+2. Vê o histórico, e a imagem da revisão 1
+
+00:00:31.566 --> 00:00:39.258
+3. Volta uma revisão atrás
+
+00:00:39.258 --> 00:00:51.887
+4. Muda a estratégia: nunca menos de 3 Pods prontos
+
+00:00:51.887 --> 00:01:05.520
+5. Confirma: a imagem antiga, e 3 Pods prontos

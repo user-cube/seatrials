@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.676
+1. The control plane has a taint, so the Pods need a toleration
+
+00:00:08.676 --> 00:00:13.811
+2. Create the PriorityClass
+
+00:00:13.811 --> 00:00:41.291
+3. Write the DaemonSet. The init container and nginx share one volume.
+
+00:00:41.291 --> 00:00:57.960
+4. Confirm: one Pod on each node, and each one serves the page

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.055
+1. Cria o Secret
+
+00:00:09.055 --> 00:00:16.262
+O ConfigMap já existe. O Deployment só precisa da chave mode.
+
+00:00:16.262 --> 00:00:38.458
+2. Junta a variável, o volume, e o sítio onde o contentor o vê
+
+00:00:38.458 --> 00:00:52.280
+3. Confirma: a variável e o ficheiro estão no contentor

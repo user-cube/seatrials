@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.263
+1. Look at the class, the Services and the certificate
+
+00:00:11.263 --> 00:00:29.678
+2. One command creates the Ingress. The * makes the path a Prefix.
+
+00:00:29.678 --> 00:00:41.561
+3. Confirm: each path goes to its Service
+
+00:00:41.561 --> 00:00:53.880
+HTTPS uses the certificate of the Secret

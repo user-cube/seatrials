@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:15.896
+1. O namespace shop desapareceu. Descobre como corre o etcd.
+
+00:00:15.896 --> 00:00:38.695
+2. Primeiro guarda o estado atual, com os três ficheiros que encontraste
+
+00:00:38.695 --> 00:00:45.506
+3. Para o control plane: tira os ficheiros da pasta
+
+00:00:45.506 --> 00:01:02.980
+O etcd e o API server já não estão na lista. Restaura para uma pasta nova.
+
+00:01:02.980 --> 00:01:14.104
+4. Aponta o volume do etcd para a pasta nova. Muda só este caminho.
+
+00:01:14.104 --> 00:01:30.179
+Põe os ficheiros de volta, e reinicia o kubelet nos dois nós
+
+00:01:30.179 --> 00:01:38.200
+5. Após cerca de 1 minuto, o namespace está de volta com tudo lá dentro

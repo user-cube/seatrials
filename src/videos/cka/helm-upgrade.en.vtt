@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:13.541
+1. Look at the version of the release, and at its own values
+
+00:00:13.541 --> 00:00:27.619
+2. Add the repository, and look for the version
+
+00:00:27.619 --> 00:00:39.718
+3. Upgrade, and keep the other values of the release
+
+00:00:39.718 --> 00:00:56.440
+4. Confirm: the new version, the same values, and 2 Pods

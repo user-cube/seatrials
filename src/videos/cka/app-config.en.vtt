@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.055
+1. Create the Secret
+
+00:00:09.055 --> 00:00:16.262
+The ConfigMap already exists. The Deployment needs only the key mode.
+
+00:00:16.262 --> 00:00:38.458
+2. Add the variable, the volume, and the place where the container sees it
+
+00:00:38.458 --> 00:00:52.280
+3. Confirm: the variable and the file are in the container

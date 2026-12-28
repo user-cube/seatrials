@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:28.438
+1. First kubeadm, on both nodes. Each version has its own repository.
+
+00:00:28.438 --> 00:00:51.951
+The same on lab-w1. The waits are cut.
+
+00:00:51.951 --> 00:01:02.296
+2. Upgrade the control plane. It takes some minutes, and the wait is cut.
+
+00:01:02.296 --> 00:01:06.575
+The nodes still show 1.37: this is the version of the kubelet
+
+00:01:06.575 --> 00:01:28.989
+3. Drain lab-cp, and upgrade its kubelet
+
+00:01:28.989 --> 00:01:39.030
+Let it accept Pods again
+
+00:01:39.030 --> 00:01:47.619
+4. On the worker: first the configuration, with upgrade node
+
+00:01:47.619 --> 00:01:57.190
+Drain it from lab-cp
+
+00:01:57.190 --> 00:02:18.284
+Then its kubelet
+
+00:02:18.284 --> 00:02:28.440
+5. Confirm: both nodes are Ready on 1.38, and the application runs
