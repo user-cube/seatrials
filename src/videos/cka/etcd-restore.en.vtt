@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:15.896
+1. The namespace shop is gone. Find how etcd runs.
+
+00:00:15.896 --> 00:00:38.695
+2. Save the current state first, with the three files that you found
+
+00:00:38.695 --> 00:00:45.506
+3. Stop the control plane: move its files out of the folder
+
+00:00:45.506 --> 00:01:02.980
+etcd and the API server are not in the list any more. Restore to a new folder.
+
+00:01:02.980 --> 00:01:14.104
+4. Point the volume of etcd to the new folder. Change only this path.
+
+00:01:14.104 --> 00:01:30.179
+Put the files back, and restart the kubelet on both nodes
+
+00:01:30.179 --> 00:01:38.200
+5. After about 1 minute, the namespace is back with everything in it

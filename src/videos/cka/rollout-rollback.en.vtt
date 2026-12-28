@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:16.003
+1. The update does not finish. See why.
+
+00:00:16.003 --> 00:00:19.926
+The new image does not exist. The old Pods still run.
+
+00:00:19.926 --> 00:00:31.566
+2. Look at the history, and at the image of revision 1
+
+00:00:31.566 --> 00:00:39.258
+3. Go back one revision
+
+00:00:39.258 --> 00:00:51.887
+4. Change the strategy: never fewer than 3 Pods ready
+
+00:00:51.887 --> 00:01:05.520
+5. Confirm: the old image, and 3 Pods ready

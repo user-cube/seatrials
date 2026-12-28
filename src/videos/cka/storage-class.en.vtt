@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.272
+1. local-path is the default class
+
+00:00:07.272 --> 00:00:21.849
+2. Write the new class. Retain keeps the volumes.
+
+00:00:21.849 --> 00:00:25.765
+Now there are two default classes
+
+00:00:25.765 --> 00:00:33.501
+3. Take the mark away from the old one
+
+00:00:33.501 --> 00:00:40.520
+4. Confirm: only local-keep is the default

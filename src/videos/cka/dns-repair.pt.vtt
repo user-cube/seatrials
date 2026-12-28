@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.405
+1. O CoreDNS responde às perguntas dos Pods. Ele próprio não tem Pods.
+
+00:00:08.405 --> 00:00:17.793
+Dá-lhe outra vez 2 Pods
+
+00:00:17.793 --> 00:00:36.892
+2. Os nomes de fora do cluster funcionam, e os dos Services não
+
+00:00:36.892 --> 00:00:50.131
+3. Compara o domínio do CoreDNS com o que os Pods usam
+
+00:00:50.131 --> 00:01:10.088
+Tem de ser cluster.local. Depois reinicia o CoreDNS.
+
+00:01:10.088 --> 00:01:19.880
+4. Confirma: o Service tem um endereço

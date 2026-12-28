@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:13.851
+1. O volume está Released: ainda se lembra do pedido antigo
+
+00:00:13.851 --> 00:00:25.269
+2. Tira essa referência, e o volume fica Available
+
+00:00:25.269 --> 00:00:37.200
+3. Cria o pedido. O volumeName pede este volume.
+
+00:00:37.200 --> 00:00:54.640
+4. Confirma: o Pod arrancou sozinho, com os dados antigos

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.782
+1. Ask why the Pods wait
+
+00:00:10.782 --> 00:00:15.183
+No node accepts them: each one has a taint that they do not tolerate
+
+00:00:15.183 --> 00:00:33.003
+2. There is a second problem: lab-w1 has 2 CPUs, and each Pod asks for 4
+
+00:00:33.003 --> 00:00:56.989
+3. Lower the request, set the memory limit, and add a toleration
+
+00:00:56.989 --> 00:01:05.200
+4. Confirm: both Pods run on lab-w1

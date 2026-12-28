@@ -1004,14 +1004,14 @@ test('the videos of the tool have captions in the language of the site', async (
   await setLang(page, 'Português');
   await expect(caption).toHaveText('O vídeo tem legendas e não tem som.');
   expect(await cues()).toContain('Olha para o nó');
-  // A task without a video shows only the text.
-  await page.locator('[data-t=cluster-upgrade]').click();
-  await page.locator('.task summary').click();
-  await expect(page.locator('.task details .text')).toBeVisible();
-  await expect(page.locator('.task video')).toHaveCount(0);
   // The CKAD shares this task with the CKA, and its video too.
   await page.goto('/ckad-tasks');
   await page.locator('[data-t=log-search]').click();
   await page.locator('.task summary').click();
   await expect(page.locator('.task video')).toBeVisible();
+  // A task without a video shows only the text.
+  await page.locator('[data-t=api-versions]').click();
+  await page.locator('.task summary').click();
+  await expect(page.locator('.task details .text')).toBeVisible();
+  await expect(page.locator('.task video')).toHaveCount(0);
 });
