@@ -4,6 +4,7 @@
   import { tick, untrack } from 'svelte';
   import Banner from '../components/ExamBanner.svelte';
   import CodeBlock from '../components/CodeBlock.svelte';
+  import IndexToggle from '../components/IndexToggle.svelte';
   import { app } from '../lib/app.svelte';
   import { finder } from '../lib/find';
   import type { Reference } from '../lib/types';
@@ -12,6 +13,8 @@
   type Item = { key: string; title: string; text: string; run?: string; group?: string; chip?: string; code?: boolean };
 
   let words = $state(''), chosen = $state('');
+  /** On phones the index opens to choose a part, and closes when there is one. */
+  let listOpen = $state(false);
   const data = $derived(app.reference as Reference), found = $derived(finder(words)), searching = $derived(!!words.trim());
 
   // Each item keeps a key from its place in the file, so the quick search can point at it.
@@ -34,9 +37,9 @@
   const nothing = $derived(all.length > 0 && !Object.values(lists).some(l => l.length));
 
   let top = $state<HTMLElement>();
-  function choose(id: string) { chosen = id; words = ''; show(); }
+  function choose(id: string) { chosen = id; words = ''; listOpen = false; show(); }
   // The quick search can ask for a part and an item: show it and make it blink once.
-  $effect(() => { const w = app.want; if (w?.page !== 'reference') return; untrack(() => { chosen = w.part ?? chosen; words = ''; app.want = null; }); show(w.item); });
+  $effect(() => { const w = app.want; if (w?.page !== 'reference') return; untrack(() => { chosen = w.part ?? chosen; words = ''; listOpen = false; app.want = null; }); show(w.item); });
   async function show(key?: string) {
     await tick();
     if (!top) return;
@@ -59,7 +62,8 @@
       <label id="find">{app.t.reffind}<input type="search" placeholder={app.t.refhint} autocomplete="off" autocapitalize="off" spellcheck="false" bind:value={words}></label>
       <p id="found" role="status">{searching ? (parts.length ? app.t.refcount(parts.reduce((n, p) => n + p.items.length, 0)) : app.t.refnone) : ''}</p>
       {#if searching}<button class="reading-clear" onclick={() => words = ''}>{app.settings.lang === 'pt' ? 'Limpar pesquisa' : 'Clear search'}</button>{/if}
-      <nav id="picker" class="picker" aria-label={app.t.refgo}>
+      {#if !searching}<IndexToggle bind:open={listOpen} controls="picker" label={app.t.refgo} current={all.find(p => p.id === open)?.title ?? ''} />{/if}
+      <nav id="picker" class="picker" class:searching class:expanded={listOpen} aria-label={app.t.refgo}>
         <div style:--c="var(--act)"><ul>
           {#each (searching ? parts : all.filter(p => lists[p.id].length)) as p (p.id)}<li><button data-go={p.id} aria-pressed={!searching && p.id === open} onclick={() => choose(p.id)}><span>{p.title}{searching ? ` (${p.items.length})` : ''}</span><small class="reading-count" aria-hidden="true">{p.items.length}</small></button></li>{/each}
         </ul></div>

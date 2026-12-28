@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { openSiteMenu, openTaskPicker } from './site-menu';
+import { openSiteMenu, openIndex } from './site-menu';
 
 // The right answer to each question, from the question files.
 const right = new Map<string, string>();
@@ -292,12 +292,15 @@ test('searches the quick reference', async ({ page }) => {
   await expect(page.locator('#mixed')).toBeVisible();
   await expect(page.locator('#shown section')).toHaveCount(1);
   for (const id of ['failures', 'commands', 'numbers', 'labs']) {
+    await openIndex(page);
     await page.locator(`.picker [data-go=${id}]`).click();
     await expect(page.locator('#' + id)).toBeVisible();
   }
+  await openIndex(page);
   await page.locator('.picker [data-go=commands]').click();
   await expect(page.locator('#commands .group').first()).toBeVisible();
   await expect(page.locator('#commands .point').first().getByRole('button', { name: 'Copy' })).toBeVisible();
+  await openIndex(page);
   await page.locator('.picker [data-go=numbers]').click();
   await page.getByRole('button', { name: 'Next: Half an hour on a cluster' }).click();
   await expect(page.locator('#labs')).toBeVisible();
@@ -329,6 +332,7 @@ test('reads the notes of a topic, searches them and practices from them', async 
   await expect(page.locator('#found')).toHaveText('1 topic');
   await expect(page.locator('#notes .note h2')).toHaveText('Storage');
   await page.getByLabel('Search', { exact: true }).fill('');
+  await openIndex(page);
   await page.locator('#picker [data-go=storage]').click();
   await expect(page.locator('#picker [data-go=storage]')).toHaveAttribute('aria-current', 'page');
   await page.getByRole('button', { name: 'Practice: Storage' }).click();
@@ -352,6 +356,7 @@ test('each topic of the notes has its own address, title and text', async ({ pag
   await open('Network policies');
   await expect(page.locator('#picker [aria-current]')).toHaveText('Network policies');
   await page.evaluate(() => { (window as unknown as { same: boolean }).same = true; });
+  await openIndex(page);
   await page.locator('#picker [data-go=services]').click();
   await open('Services');
   await expect(page).toHaveURL(/\/cka-notes-services$/);
@@ -365,6 +370,11 @@ test('each topic of the notes has its own address, title and text', async ({ pag
   // The link of the open topic ends a search.
   await page.getByLabel('Search', { exact: true }).fill('zzz');
   await expect(page.locator('#shown .note')).toHaveCount(0);
+  // On phones the results take the place of the index until the search is cleared.
+  if (await page.locator('#picker').isHidden()) {
+    await page.locator('#index').getByRole('button', { name: 'Clear search' }).click();
+    await openIndex(page);
+  }
   await page.locator('#picker [data-go=services]').click();
   await open('Services');
   // The menu goes to the start of the notes, and Back returns to a topic, also of another exam.
@@ -717,14 +727,14 @@ test('a hands-on exam has the pages of the others, with tasks in place of questi
   // It suggests the first task of the index that is not solved yet.
   const [first, second] = await page.locator('[data-t]:not([data-t=start])').evaluateAll(all => all.map(e => (e as HTMLElement).dataset.t!));
   await expect(page.locator('#shown [data-next]')).toHaveAttribute('data-next', first);
-  await openTaskPicker(page);
+  await openIndex(page);
   await page.locator(`[data-t=${first}]`).click();
   await page.getByLabel('I solved this task').check();
-  await openTaskPicker(page);
+  await openIndex(page);
   await page.locator('[data-t=start]').click();
   await expect(page.locator('#shown [data-next]')).toHaveAttribute('data-next', second);
   await expect(page.locator('#shown .cmd code').nth(3)).toHaveText(`seatrials start ${second}`);
-  await openTaskPicker(page);
+  await openIndex(page);
   await page.locator('[data-t=node-not-ready]').click();
   await expect(page.locator('.task h2')).toHaveText('Repair a node that is NotReady');
   await expect(page.locator('.task .checks li').first()).toBeVisible();
@@ -791,6 +801,7 @@ test('a hands-on exam at an early stage has its topics, and says what is still t
   await expect(page.locator('#picker button')).toHaveCount(0);
   await page.getByRole('button', { name: 'See the topics' }).click();
   await expect(page).toHaveURL(/\/ckne-notes$/);
+  await openIndex(page);
   await page.locator('#picker [data-go=l4-services]').click();
   await expect(page).toHaveURL(/\/ckne-notes-l4-services$/);
   await expect(page.locator('#shown .lead')).toContainText('Nobody has written the notes');
@@ -814,7 +825,7 @@ test('an exam with tasks and no notes yet says so, and opens its tasks', async (
   await openPage(page, 'tasks');
   const tasks = JSON.parse(readFileSync('public/exams/ica/lab.json', 'utf8')).tasks.length;
   await expect(page.locator('#picker button')).toHaveCount(tasks + 1); // and how to start
-  await openTaskPicker(page);
+  await openIndex(page);
   await page.locator('#picker [data-t=mesh-mtls]').click();
   await expect(page.locator('#shown .domain')).toHaveText('Securing Workloads');
 });
@@ -827,15 +838,16 @@ test('the CKAD has the tasks that it shares with the CKA, in its own domains', a
   await openPage(page, 'tasks');
   const tasks = JSON.parse(readFileSync('public/exams/ckad/lab.json', 'utf8')).tasks.length;
   await expect(page.locator('#picker button')).toHaveCount(tasks + 1); // and how to start
-  await openTaskPicker(page);
+  await openIndex(page);
   await page.locator('#picker [data-t=ingress-route]').click();
   await expect(page.locator('#shown .domain')).toHaveText('Services and Networking');
-  await openTaskPicker(page);
+  await openIndex(page);
   await page.locator('#picker [data-t=app-start]').click();
   await expect(page.locator('#shown .domain')).toHaveText('Application Observability and Maintenance');
   await expect(page.locator('#nav-main a')).toHaveText(['Home', 'Tasks', 'Notes', 'Reference', 'Exam']);
   // The notes open the tasks of their topic.
   await openPage(page, 'notes');
+  await openIndex(page);
   await page.locator('#picker [data-go=secrets]').click();
   await expect(page.locator('#shown h2').first()).toHaveText('Secrets');
   await page.locator('#shown [data-go=app-config]').click();
@@ -1004,7 +1016,7 @@ test('the videos of the tool have captions in the language of the site', async (
   await page.goto('/cka-tasks');
   await expect(page.locator('#shown video')).toHaveCount(1);
   await expect(page.locator('#shown figcaption')).toContainText('The video has captions and no sound.');
-  await openTaskPicker(page);
+  await openIndex(page);
   await page.locator('[data-t=node-not-ready]').click();
   await page.locator('.task summary').click();
   const video = page.locator('.task video'), caption = page.locator('.task figcaption');
@@ -1018,12 +1030,12 @@ test('the videos of the tool have captions in the language of the site', async (
   expect(await cues()).toContain('Olha para o nó');
   // The CKAD shares this task with the CKA, and its video too.
   await page.goto('/ckad-tasks');
-  await openTaskPicker(page);
+  await openIndex(page);
   await page.locator('[data-t=log-search]').click();
   await page.locator('.task summary').click();
   await expect(page.locator('.task video')).toBeVisible();
   // A task without a video shows only the text.
-  await openTaskPicker(page);
+  await openIndex(page);
   await page.locator('[data-t=api-versions]').click();
   await page.locator('.task summary').click();
   await expect(page.locator('.task details .text')).toBeVisible();

@@ -5,8 +5,9 @@ export async function openSiteMenu(page: Page) {
   if (await toggle.isVisible() && await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
 }
 
-export async function openTaskPicker(page: Page) {
-  const toggle = page.locator('.task-picker-toggle');
-  if (new URL(page.url()).pathname.endsWith('-tasks')) await toggle.waitFor({ state: 'attached' });
+/** On phones the index of the tasks, the notes and the reference is closed behind a button. */
+export async function openIndex(page: Page) {
+  const toggle = page.locator('.index-toggle');
+  if (/-(tasks|notes|reference)/.test(new URL(page.url()).pathname)) await toggle.waitFor({ state: 'attached' });
   if (await toggle.isVisible() && await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
 }
