@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:23.205
+1. api can not reach db. Look at the policy and at the labels.
+
+00:00:23.205 --> 00:00:34.511
+2. Policies add up, so a new one can open the way without a change to the first
+
+00:00:34.511 --> 00:00:39.184
+Two items under from: either one is enough
+
+00:00:39.184 --> 00:00:51.917
+3. Confirm: api and monitoring reach db
+
+00:00:51.917 --> 00:01:09.920
+web and the other namespaces still do not

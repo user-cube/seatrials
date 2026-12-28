@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.160
+1. Compare the volume with the claim
+
+00:00:10.160 --> 00:00:15.061
+The class, the access mode and the size are all different
+
+00:00:15.061 --> 00:00:35.047
+2. Most of a claim can not change, so create it again
+
+00:00:35.047 --> 00:00:47.991
+3. Create the Pod with this claim
+
+00:00:47.991 --> 00:01:00.000
+4. Confirm: the Pod serves the page of the volume

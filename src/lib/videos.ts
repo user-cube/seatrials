@@ -10,7 +10,7 @@ export interface Video { src: string; poster: string; captions: Record<Lang, str
 // By name, without the folder: a task that is in more than one exam has one video, in the folder of the exam that it comes from.
 const byName = new Map(Object.entries(versions).map(([path, version]) => [path.slice(path.lastIndexOf('/') + 1), { path, version }]));
 
-/** The video with this name, such as "tour" or the id of a task. Most tasks have none yet. */
+/** The video with this name, such as "tour" or the id of a task. Not every task has one. */
 export function videoOf(name: string): Video | undefined {
   const found = byName.get(name);
   if (!found) return;

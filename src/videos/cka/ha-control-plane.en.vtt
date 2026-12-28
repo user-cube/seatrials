@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:14.675
+1. Create the first node, with a common address for all the API servers
+
+00:00:14.675 --> 00:00:20.902
+The first join command is for control plane nodes. Keep it.
+
+00:00:20.902 --> 00:00:29.199
+Set up kubectl for your user
+
+00:00:29.199 --> 00:00:41.687
+2. Install a network plugin
+
+00:00:41.687 --> 00:00:57.643
+3. Run it on lab-w1, with the address of this node at the end
+
+00:00:57.643 --> 00:01:10.280
+4. Confirm: both nodes are control planes, and each one has its etcd

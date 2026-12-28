@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:14.675
+1. Cria o primeiro nó, com um endereço comum para todos os API servers
+
+00:00:14.675 --> 00:00:20.902
+O primeiro comando join é para nós do control plane. Guarda-o.
+
+00:00:20.902 --> 00:00:29.199
+Configura o kubectl para o teu utilizador
+
+00:00:29.199 --> 00:00:41.687
+2. Instala um plugin de rede
+
+00:00:41.687 --> 00:00:57.643
+3. Corre-o no lab-w1, com o endereço deste nó no fim
+
+00:00:57.643 --> 00:01:10.280
+4. Confirma: os dois nós são control plane, e cada um tem o seu etcd

@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:22.691
+1. Prepara o nó: módulos do kernel, e deixa-o encaminhar tráfego
+
+00:00:22.691 --> 00:00:45.210
+Instala o containerd, com o driver de cgroup systemd. As esperas foram cortadas.
+
+00:00:45.210 --> 00:01:22.387
+Junta o repositório da versão, e instala as ferramentas
+
+00:01:22.387 --> 00:01:31.405
+Faz tudo isto também no lab-w1. Esta parte foi cortada.
+
+00:01:31.405 --> 00:01:42.258
+2. Cria o control plane, com o endereço e a rede dos Pods da tarefa
+
+00:01:42.258 --> 00:01:50.884
+Configura o kubectl para o teu utilizador
+
+00:01:50.884 --> 00:02:00.361
+3. Instala um plugin de rede. Sem ele, os nós não ficam Ready.
+
+00:02:00.361 --> 00:02:10.320
+4. Mostra o comando join
+
+00:02:10.320 --> 00:02:20.718
+Corre-o no lab-w1 com sudo. Aqui está num ficheiro.
+
+00:02:20.718 --> 00:02:31.720
+5. Confirma: os dois nós estão Ready, e os Pods correm

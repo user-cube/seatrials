@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:13.832
+1. Look at the manifests. The operator watches the wrong namespace.
+
+00:00:13.832 --> 00:00:28.927
+2. Install it, and change the namespace
+
+00:00:28.927 --> 00:00:39.952
+3. Ask the cluster for the fields of the new type
+
+00:00:39.952 --> 00:00:51.244
+4. Create the Website
+
+00:00:51.244 --> 00:00:59.680
+5. Confirm: the operator made the Deployment and the Service

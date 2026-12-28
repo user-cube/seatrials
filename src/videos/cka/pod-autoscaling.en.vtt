@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:12.238
+1. There are metrics, and the container asks for CPU. The HPA needs both.
+
+00:00:12.238 --> 00:00:20.027
+2. Let kubectl write most of the file
+
+00:00:20.027 --> 00:00:32.775
+Only behavior is missing: 60 seconds before it removes replicas
+
+00:00:32.775 --> 00:00:43.320
+3. After about 30 seconds, it knows the use, and there are 2 Pods

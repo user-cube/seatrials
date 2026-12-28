@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:26.377
+1. The client does not reach api. Try it without the Service too.
+
+00:00:26.377 --> 00:00:31.280
+The address of the Pod fails too, so the problem is the network between the nodes
+
+00:00:31.280 --> 00:00:41.151
+2. A node must forward the packets of its Pods. Compare both nodes.
+
+00:00:41.151 --> 00:00:45.074
+It is 1 on lab-cp, and 0 on lab-w1
+
+00:00:45.074 --> 00:00:52.214
+3. Find the file that sets it. The last one, by name, wins.
+
+00:00:52.214 --> 00:01:12.933
+4. Correct the file, and load all of them again
+
+00:01:12.933 --> 00:01:22.440
+5. Confirm: api answers

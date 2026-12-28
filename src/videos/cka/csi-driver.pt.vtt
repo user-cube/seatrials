@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:14.282
+1. Os Pods esperam por um pedido, e não há driver para NFS
+
+00:00:14.282 --> 00:00:29.668
+2. Instala o driver com o Helm
+
+00:00:29.668 --> 00:00:41.103
+Tem um Pod em cada nó, e um controlador que cria os volumes
+
+00:00:41.103 --> 00:00:54.554
+3. A classe usa o driver. O ReadWriteMany é para Pods em vários nós.
+
+00:00:54.554 --> 00:01:06.760
+4. Confirma: o pedido está Bound, e corre um Pod em cada nó

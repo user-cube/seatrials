@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:23.205
+1. O api não chega ao db. Vê a política e as labels.
+
+00:00:23.205 --> 00:00:34.511
+2. As políticas somam-se: uma nova abre o caminho sem mudar a primeira
+
+00:00:34.511 --> 00:00:39.184
+Dois itens em from: basta um deles
+
+00:00:39.184 --> 00:00:51.917
+3. Confirma: o api e o monitoring chegam ao db
+
+00:00:51.917 --> 00:01:09.920
+O web e os outros namespaces continuam sem chegar
