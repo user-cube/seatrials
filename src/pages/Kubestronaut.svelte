@@ -42,6 +42,7 @@
           </div>
         </div>
       </div>
+      <p><a class="own-path" href={app.address('path')}>{app.path.exams.length ? app.t.npath : app.t.pathbuild}</a></p>
     </section>
 
     <section id="compare"><h2>{app.t.comph}</h2>

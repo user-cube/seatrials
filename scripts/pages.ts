@@ -72,12 +72,13 @@ export function pages(): Plugin {
         const trail = (...steps: [name: string, path: string][]) => ({ '@type': 'BreadcrumbList', itemListElement: [['Sea Trials', ''], ...steps].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}/${path}` })) });
         write('', titleOf('exams', t), own(/<meta name="description" content="(.*)">/), 'og.png', siteOutline('exams', t, exams), { '@type': 'WebSite', name: 'Sea Trials', url: `${SITE}/` });
         const site = {
+          path: 'Build your own path of Kubernetes and CNCF certifications. Choose the exams, put them in order, and see which one is next. Free, with no account.',
           kubestronaut: t.kubep,
           map: 'An interactive map of a Kubernetes cluster. Follow what happens when you create a Deployment or a node fails, and stop a part to see what no longer works.',
           labs: 'Free Kubernetes labs on your own computer, without a task. Choose how many machines you want, break the cluster, and go back to a saved copy.',
           news: 'What changed on Sea Trials: new exams, questions, hands-on tasks and notes for the Kubernetes and CNCF certifications, the newest first.',
           about: t.whyp,
-        }, heading = { kubestronaut: t.kubeh, map: t.maph, labs: t.olh, news: t.newsh, about: t.whyh };
+        }, heading = { path: t.pathh, kubestronaut: t.kubeh, map: t.maph, labs: t.olh, news: t.newsh, about: t.whyh };
         for (const page of Object.keys(site) as (keyof typeof site)[]) write(page, titleOf(page, t), site[page], 'og.png', siteOutline(page, t, exams), trail([heading[page], page]));
         for (const entry of exams) if (!entry.soon) {
           const { id } = entry, exam = read<Exam>(`${id}/exam.json`);

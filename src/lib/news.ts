@@ -5,6 +5,9 @@ export interface NewsEntry { date: string; exam?: string; page: Page; text: Reco
 
 // The newest first. Only what matters to people who study here, in one sentence: every other change is in the releases on GitHub.
 export const NEWS: NewsEntry[] = [
+  { date: '2026-12-28', page: 'path', text: {
+    en: ['Build your own path', 'Choose the certifications you want, put them in order and mark the ones you passed. The site shows which one is next, with your progress in each.'],
+    pt: ['Constrói o teu caminho', 'Escolhe as certificações que queres fazer, põe-nas por ordem e marca as que já fizeste. O site mostra qual é a próxima, com o teu progresso em cada uma.'] } },
   { date: '2026-12-28', page: 'exams', text: {
     en: ['Website design improvements', 'A refreshed design with more consistent navigation, clearer content and improvements for mobile.'],
     pt: ['Melhorias no design do website', 'Um visual renovado, com navegação mais consistente, conteúdo mais claro e melhorias para mobile.'] } },

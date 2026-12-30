@@ -23,7 +23,7 @@
     if (event.key === 'Escape' && menuOpen) { event.preventDefault(); closeMenu(true); }
   }
   $effect(() => { app.view; closeMenu(); });
-  const names = { exams: 'nexams', kubestronaut: 'nkube', map: 'nmap', labs: 'nlabs', news: 'nnews', about: 'nabout' } as const;
+  const names = { exams: 'nexams', path: 'npath', kubestronaut: 'nkube', map: 'nmap', labs: 'nlabs', news: 'nnews', about: 'nabout' } as const;
   const nameOf = (page: typeof SITE_PAGES[number]) => app.t[names[page]];
   function theme() {
     const root = document.documentElement;

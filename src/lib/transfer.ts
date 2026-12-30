@@ -1,34 +1,36 @@
-// Export and import of the progress in one exam.
+// Export and import of the progress in one exam. The path of the person goes with it, when they have one.
 import { isMock, mockNames } from './engine';
 import { readResults } from './lab';
+import { readPath } from './path';
 import { stepsOf } from './plan';
-import type { Bank, Before, Exam, Progress, Run } from './types';
+import type { Bank, Before, Exam, Path, Progress, Run } from './types';
 import { complete } from './storage';
 import { parseDay } from './util';
 
 const VERSION = 2; // version 1 had no "exam": it was always the KCNA
 
-export interface Saved { progress: Progress; run: Run | null }
+/** Without a "path", the one in the browser stays as it is. */
+export interface Saved { progress: Progress; run: Run | null; path?: Path }
 export type Import = { ok: true; saved: Saved } | { ok: false; from?: string };
 
 // The second name is the old one of this site: its exports still work.
 const APPS = ['sea-trials', 'cluster-mocks'];
-export const exportText = (exam: Exam, { progress, run }: Saved) =>
-  JSON.stringify({ app: 'sea-trials', version: VERSION, exam: exam.id, saved: new Date().toISOString(), ...progress, run });
+export const exportText = (exam: Exam, { progress, run, path }: Saved) =>
+  JSON.stringify({ app: 'sea-trials', version: VERSION, exam: exam.id, saved: new Date().toISOString(), ...progress, run, ...(path?.exams.length ? { path } : {}) });
 
 const isObject = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
 const isInt = (x: unknown, min: number, max: number): x is number => Number.isInteger(x) && (x as number) >= min && (x as number) <= max;
 
 const isMistake = (x: unknown): x is string => typeof x === 'string' && /^(\d{4}-\d{2}-\d{2})?$/.test(x);
 
-/** Imported data comes from outside: keep only known ids and values of the expected type. */
-export function importText(exam: Exam, bank: Bank, text: string): Import {
+/** Imported data comes from outside: keep only known ids and values of the expected type. "exams" are the ids that a path can have. */
+export function importText(exam: Exam, bank: Bank, text: string, exams: string[]): Import {
   let d: unknown;
   try { d = JSON.parse(text.trim()); } catch { return { ok: false }; }
   if (!isObject(d) || !APPS.includes(d.app as string) || !isInt(d.version, 1, VERSION) || !isObject(d.answers) || !isObject(d.steps) || !Array.isArray(d.tries)) return { ok: false };
   const from = d.version === 1 ? 'kcna' : String(d.exam);
   if (from !== exam.id) return { ok: false, from };
-  const lab = readResults(exam, d.lab);
+  const lab = readResults(exam, d.lab), path = readPath(d.path, exams);
   const steps = d.steps, studied = isObject(d.studied) ? d.studied : {}, topics = exam.domains.flatMap(x => x.topics);
   return {
     ok: true,
@@ -45,6 +47,7 @@ export function importText(exam: Exam, bank: Bank, text: string): Import {
         date: typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && !isNaN(parseDay(d.date).getTime()) ? d.date : '',
       }),
       run: readRun(exam, bank, d.run),
+      ...(path.exams.length ? { path } : {}),
     },
   };
 }

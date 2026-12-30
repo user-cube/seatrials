@@ -98,7 +98,7 @@ test('the home navigation keeps every site page accessible on small screens', as
     await page.goto('/');
     await openSiteMenu(page);
     const links = page.locator('.site-header nav a');
-    await expect(links).toHaveText(['Certifications', 'Kubestronaut', 'Map', 'Open labs', 'News', 'About']);
+    await expect(links).toHaveText(['Certifications', 'My path', 'Kubestronaut', 'Map', 'Open labs', 'News', 'About']);
     await expect(page.locator('.site-header nav [aria-current=page]')).toHaveText('Certifications');
     for (const link of await links.all()) await expect(link).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);

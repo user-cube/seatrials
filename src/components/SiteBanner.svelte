@@ -5,8 +5,8 @@
 
   let { title, text, scene }: { title: string; text: string; scene: Exclude<SitePage, 'exams'> } = $props();
   const labels = {
-    en: { kubestronaut: 'Chart your course', map: 'Navigate the cluster', labs: 'Your own testing ground', news: "The ship’s log", about: 'The story behind Sea Trials' },
-    pt: { kubestronaut: 'Traça o teu rumo', map: 'Navega pelo cluster', labs: 'O teu espaço para experimentar', news: 'Diário de bordo', about: 'A história do Sea Trials' },
+    en: { path: 'One port at a time', kubestronaut: 'Chart your course', map: 'Navigate the cluster', labs: 'Your own testing ground', news: "The ship’s log", about: 'The story behind Sea Trials' },
+    pt: { path: 'Um porto de cada vez', kubestronaut: 'Traça o teu rumo', map: 'Navega pelo cluster', labs: 'O teu espaço para experimentar', news: 'Diário de bordo', about: 'A história do Sea Trials' },
   };
 </script>
 
