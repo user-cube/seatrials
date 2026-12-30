@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 
 export async function openSiteMenu(page: Page) {
+  await page.locator('#nav-main').waitFor({ state: 'attached' }); // before the page loads, the button would look hidden
   const toggle = page.locator('.site-menu-toggle');
   if (await toggle.isVisible() && await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
 }
