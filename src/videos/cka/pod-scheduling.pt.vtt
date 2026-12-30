@@ -1,16 +1,22 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:10.782
+00:00:00.000 --> 00:00:07.375
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.375 --> 00:00:16.414
 1. Pergunta porque é que os Pods esperam
 
-00:00:10.782 --> 00:00:15.183
+00:00:16.414 --> 00:00:20.771
 Nenhum nó os aceita: cada um tem um taint que eles não toleram
 
-00:00:15.183 --> 00:00:33.003
+00:00:20.771 --> 00:00:38.467
 2. Há um segundo problema: o lab-w1 tem 2 CPUs, e cada Pod pede 4
 
-00:00:33.003 --> 00:00:56.989
+00:00:38.467 --> 00:01:01.172
 3. Baixa o pedido, define o limite de memória, e junta uma toleration
 
-00:00:56.989 --> 00:01:05.200
+00:01:01.172 --> 00:01:09.213
 4. Confirma: os dois Pods correm no lab-w1
+
+00:01:09.213 --> 00:01:15.640
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

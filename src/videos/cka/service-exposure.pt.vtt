@@ -1,19 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:13.022
+00:00:00.000 --> 00:00:07.367
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.367 --> 00:00:18.587
 1. O Service não tem endpoints. Compara o selector com os Pods.
 
-00:00:13.022 --> 00:00:17.432
+00:00:18.587 --> 00:00:22.942
 Procura app=website, e os Pods têm app=web
 
-00:00:17.432 --> 00:00:26.678
+00:00:22.942 --> 00:00:32.093
 2. O contentor escuta na 8080, e o Service envia o tráfego para a 80
 
-00:00:26.678 --> 00:00:46.400
+00:00:32.093 --> 00:00:51.643
 3. Corrige os dois. O targetPort pode ser o nome da porta.
 
-00:00:46.400 --> 00:01:08.464
+00:00:51.643 --> 00:01:13.518
 4. Deixa o kubectl escrever o Service NodePort, e junta a porta 30080
 
-00:01:08.464 --> 00:01:21.920
+00:01:13.518 --> 00:01:26.736
 5. Confirma: responde nos dois nós
+
+00:01:26.736 --> 00:01:33.120
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

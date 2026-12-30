@@ -1,22 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.707
+00:00:00.000 --> 00:00:07.360
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.360 --> 00:00:10.377
 1. Read the error
 
-00:00:04.707 --> 00:00:08.620
+00:00:10.377 --> 00:00:14.243
 The API server answers, but its certificate ended
 
-00:00:08.620 --> 00:00:13.366
+00:00:14.243 --> 00:00:18.949
 2. Find which certificate ended
 
-00:00:13.366 --> 00:00:18.607
+00:00:18.949 --> 00:00:24.129
 Only apiserver is invalid. The others are valid for months.
 
-00:00:18.607 --> 00:00:25.030
+00:00:24.129 --> 00:00:30.457
 3. Renew it. The authority stays the same, so the kubeconfig files still work.
 
-00:00:25.030 --> 00:00:31.570
+00:00:30.457 --> 00:00:36.918
 4. Stop the container, and the kubelet starts it with the new certificate
 
-00:00:31.570 --> 00:00:49.520
+00:00:36.918 --> 00:00:54.605
 5. Confirm. It can take some minutes, and the wait is cut.
+
+00:00:54.605 --> 00:01:01.000
+Back in the task, the C key checks the work: every check passes

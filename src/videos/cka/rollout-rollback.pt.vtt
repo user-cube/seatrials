@@ -1,19 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:16.003
+00:00:00.000 --> 00:00:07.378
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.378 --> 00:00:21.556
 1. A atualização não acaba. Vê porquê.
 
-00:00:16.003 --> 00:00:19.926
+00:00:21.556 --> 00:00:25.430
 A imagem nova não existe. Os Pods antigos continuam a correr.
 
-00:00:19.926 --> 00:00:31.566
+00:00:25.430 --> 00:00:36.983
 2. Vê o histórico, e a imagem da revisão 1
 
-00:00:31.566 --> 00:00:39.258
+00:00:36.983 --> 00:00:44.615
 3. Volta uma revisão atrás
 
-00:00:39.258 --> 00:00:51.887
+00:00:44.615 --> 00:00:57.145
 4. Muda a estratégia: nunca menos de 3 Pods prontos
 
-00:00:51.887 --> 00:01:05.520
+00:00:57.145 --> 00:01:10.543
 5. Confirma: a imagem antiga, e 3 Pods prontos
+
+00:01:10.543 --> 00:01:17.000
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

@@ -1,13 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:08.676
+00:00:00.000 --> 00:00:07.381
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.381 --> 00:00:14.284
 1. The control plane has a taint, so the Pods need a toleration
 
-00:00:08.676 --> 00:00:13.811
+00:00:14.284 --> 00:00:19.362
 2. Create the PriorityClass
 
-00:00:13.811 --> 00:00:41.291
+00:00:19.362 --> 00:00:45.347
 3. Write the DaemonSet. The init container and nginx share one volume.
 
-00:00:41.291 --> 00:00:57.960
+00:00:45.347 --> 00:01:01.750
 4. Confirm: one Pod on each node, and each one serves the page
+
+00:01:01.750 --> 00:01:08.200
+Back in the task, the C key checks the work: every check passes

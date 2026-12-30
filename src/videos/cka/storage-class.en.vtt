@@ -1,16 +1,22 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.272
+00:00:00.000 --> 00:00:07.362
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.362 --> 00:00:12.841
 1. local-path is the default class
 
-00:00:07.272 --> 00:00:21.849
+00:00:12.841 --> 00:00:27.412
 2. Write the new class. Retain keeps the volumes.
 
-00:00:21.849 --> 00:00:25.765
+00:00:27.412 --> 00:00:31.280
 Now there are two default classes
 
-00:00:25.765 --> 00:00:33.501
+00:00:31.280 --> 00:00:38.947
 3. Take the mark away from the old one
 
-00:00:33.501 --> 00:00:40.520
+00:00:38.947 --> 00:00:45.776
 4. Confirm: only local-keep is the default
+
+00:00:45.776 --> 00:00:52.160
+Back in the task, the C key checks the work: every check passes

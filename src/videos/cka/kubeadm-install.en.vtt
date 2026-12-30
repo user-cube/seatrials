@@ -1,31 +1,37 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:22.691
+00:00:00.000 --> 00:00:07.455
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.455 --> 00:00:28.476
 1. Prepare the node: kernel modules, and let it forward traffic
 
-00:00:22.691 --> 00:00:45.210
+00:00:28.476 --> 00:00:50.985
 Install containerd, with the systemd cgroup driver. The waits are cut.
 
-00:00:45.210 --> 00:01:22.387
+00:00:50.985 --> 00:01:28.573
 Add the repository of the version, and install the tools
 
-00:01:22.387 --> 00:01:31.405
+00:01:28.573 --> 00:01:38.065
 Do all of this on lab-w1 too. This part is cut.
 
-00:01:31.405 --> 00:01:42.258
+00:01:38.065 --> 00:01:48.918
 2. Create the control plane, with the address and the Pod network of the task
 
-00:01:42.258 --> 00:01:50.884
+00:01:48.918 --> 00:01:57.548
 Set up kubectl for your user
 
-00:01:50.884 --> 00:02:00.361
+00:01:57.548 --> 00:02:06.840
 3. Install a network plugin. The nodes are not Ready without one.
 
-00:02:00.361 --> 00:02:10.320
+00:02:06.840 --> 00:02:17.330
 4. Print the join command
 
-00:02:10.320 --> 00:02:20.718
+00:02:17.330 --> 00:02:28.183
 Run it on lab-w1 with sudo. Here it is in a file.
 
-00:02:20.718 --> 00:02:31.720
+00:02:28.183 --> 00:02:39.084
 5. Confirm: both nodes are Ready, and the Pods run
+
+00:02:39.084 --> 00:02:45.680
+Back in the task, the C key checks the work: every check passes

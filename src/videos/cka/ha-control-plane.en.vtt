@@ -1,19 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:14.675
+00:00:00.000 --> 00:00:07.457
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.457 --> 00:00:20.391
 1. Create the first node, with a common address for all the API servers
 
-00:00:14.675 --> 00:00:20.902
+00:00:20.391 --> 00:00:26.615
 The first join command is for control plane nodes. Keep it.
 
-00:00:20.902 --> 00:00:29.199
+00:00:26.615 --> 00:00:34.898
 Set up kubectl for your user
 
-00:00:29.199 --> 00:00:41.687
+00:00:34.898 --> 00:00:47.413
 2. Install a network plugin
 
-00:00:41.687 --> 00:00:57.643
+00:00:47.413 --> 00:01:03.870
 3. Run it on lab-w1, with the address of this node at the end
 
-00:00:57.643 --> 00:01:10.280
+00:01:03.870 --> 00:01:16.389
 4. Confirm: both nodes are control planes, and each one has its etcd
+
+00:01:16.389 --> 00:01:22.880
+Back in the task, the C key checks the work: every check passes

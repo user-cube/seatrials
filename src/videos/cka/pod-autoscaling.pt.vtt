@@ -1,13 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:12.238
+00:00:00.000 --> 00:00:07.362
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.362 --> 00:00:17.813
 1. Há métricas, e o contentor pede CPU. O HPA precisa das duas coisas.
 
-00:00:12.238 --> 00:00:20.027
+00:00:17.813 --> 00:00:25.540
 2. Deixa o kubectl escrever quase todo o ficheiro
 
-00:00:20.027 --> 00:00:32.775
+00:00:25.540 --> 00:00:38.192
 Só falta o behavior: 60 segundos antes de retirar réplicas
 
-00:00:32.775 --> 00:00:43.320
+00:00:38.192 --> 00:00:48.534
 3. Após cerca de 30 segundos, já sabe o uso, e há 2 Pods
+
+00:00:48.534 --> 00:00:54.960
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

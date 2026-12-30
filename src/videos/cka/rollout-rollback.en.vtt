@@ -1,19 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:16.003
+00:00:00.000 --> 00:00:07.378
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.378 --> 00:00:21.556
 1. The update does not finish. See why.
 
-00:00:16.003 --> 00:00:19.926
+00:00:21.556 --> 00:00:25.430
 The new image does not exist. The old Pods still run.
 
-00:00:19.926 --> 00:00:31.566
+00:00:25.430 --> 00:00:36.983
 2. Look at the history, and at the image of revision 1
 
-00:00:31.566 --> 00:00:39.258
+00:00:36.983 --> 00:00:44.615
 3. Go back one revision
 
-00:00:39.258 --> 00:00:51.887
+00:00:44.615 --> 00:00:57.145
 4. Change the strategy: never fewer than 3 Pods ready
 
-00:00:51.887 --> 00:01:05.520
+00:00:57.145 --> 00:01:10.543
 5. Confirm: the old image, and 3 Pods ready
+
+00:01:10.543 --> 00:01:17.000
+Back in the task, the C key checks the work: every check passes

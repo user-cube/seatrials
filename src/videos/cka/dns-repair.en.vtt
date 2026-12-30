@@ -1,19 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:08.405
+00:00:00.000 --> 00:00:07.451
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.451 --> 00:00:14.139
 1. CoreDNS answers the questions of the Pods. It has no Pods itself.
 
-00:00:08.405 --> 00:00:17.793
+00:00:14.139 --> 00:00:23.661
 Give it 2 Pods again
 
-00:00:17.793 --> 00:00:36.892
+00:00:23.661 --> 00:00:43.114
 2. Names outside the cluster work, and names of Services do not
 
-00:00:36.892 --> 00:00:50.131
+00:00:43.114 --> 00:00:56.339
 3. Compare the domain of CoreDNS with the one that the Pods use
 
-00:00:50.131 --> 00:01:10.088
+00:00:56.339 --> 00:01:16.336
 It must be cluster.local. Then restart CoreDNS.
 
-00:01:10.088 --> 00:01:19.880
+00:01:16.336 --> 00:01:25.970
 4. Confirm: the Service has an address
+
+00:01:25.970 --> 00:01:32.560
+Back in the task, the C key checks the work: every check passes

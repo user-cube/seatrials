@@ -1,25 +1,31 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:09.945
+00:00:00.000 --> 00:00:07.465
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.465 --> 00:00:15.701
 1. O nó expulsa os Pods, e os novos ficam Pending
 
-00:00:09.945 --> 00:00:18.247
+00:00:15.701 --> 00:00:24.466
 2. O nó diz que não tem memória livre. Será verdade?
 
-00:00:18.247 --> 00:00:22.657
+00:00:24.466 --> 00:00:28.877
 Há muita memória disponível, por isso o errado é o limite, e não o uso
 
-00:00:22.657 --> 00:00:26.694
+00:00:28.877 --> 00:00:32.915
 3. Vê os limites na configuração do kubelet
 
-00:00:26.694 --> 00:00:31.104
+00:00:32.915 --> 00:00:37.327
 Expulsa Pods quando há menos de 90% da memória livre
 
-00:00:31.104 --> 00:00:45.535
+00:00:37.327 --> 00:00:52.300
 4. Muda para 100Mi, o valor por omissão, e reinicia o kubelet
 
-00:00:45.535 --> 00:00:54.146
+00:00:52.300 --> 00:01:00.945
 5. Confirma: não há falta de memória, e dois Pods correm
 
-00:00:54.146 --> 00:01:07.000
+00:01:00.945 --> 00:01:13.712
 Os Pods expulsos ficam na lista. Podes apagá-los.
+
+00:01:13.712 --> 00:01:20.240
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo

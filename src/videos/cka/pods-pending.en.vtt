@@ -1,19 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:10.693
+00:00:00.000 --> 00:00:07.358
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.358 --> 00:00:16.255
 1. Ask why the Pods wait
 
-00:00:10.693 --> 00:00:15.103
+00:00:16.255 --> 00:00:20.606
 One node has too little CPU, and the other one has a taint
 
-00:00:15.103 --> 00:00:25.862
+00:00:20.606 --> 00:00:31.197
 2. See how much CPU is reserved on lab-w1, and who reserves it
 
-00:00:25.862 --> 00:00:31.113
+00:00:31.197 --> 00:00:36.375
 The scheduler counts what the Pods ask for, and not what they use
 
-00:00:31.113 --> 00:00:40.145
+00:00:36.375 --> 00:00:45.330
 3. Lower the request of report. Only the CPU changes.
 
-00:00:40.145 --> 00:00:56.240
+00:00:45.330 --> 00:01:01.113
 4. Confirm: checkout has its 2 Pods, and report did not lose any
+
+00:01:01.113 --> 00:01:07.520
+Back in the task, the C key checks the work: every check passes

@@ -1,16 +1,22 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:23.205
+00:00:00.000 --> 00:00:07.389
+This is the task. The O key opens a shell in a machine.
+
+00:00:07.389 --> 00:00:28.715
 1. api can not reach db. Look at the policy and at the labels.
 
-00:00:23.205 --> 00:00:34.511
+00:00:28.715 --> 00:00:40.096
 2. Policies add up, so a new one can open the way without a change to the first
 
-00:00:34.511 --> 00:00:39.184
+00:00:40.096 --> 00:00:44.718
 Two items under from: either one is enough
 
-00:00:39.184 --> 00:00:51.917
+00:00:44.718 --> 00:00:57.296
 3. Confirm: api and monitoring reach db
 
-00:00:51.917 --> 00:01:09.920
+00:00:57.296 --> 00:01:15.005
 web and the other namespaces still do not
+
+00:01:15.005 --> 00:01:23.440
+Back in the task, the C key checks the work: every check passes

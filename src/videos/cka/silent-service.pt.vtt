@@ -1,22 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:15.532
+00:00:00.000 --> 00:00:07.373
+Esta é a tarefa. A tecla O abre uma shell numa máquina.
+
+00:00:07.373 --> 00:00:21.035
 1. O Service orders não responde, mas tem o endereço do Pod
 
-00:00:15.532 --> 00:00:24.575
+00:00:21.035 --> 00:00:30.007
 Experimenta o Pod sem o Service
 
-00:00:24.575 --> 00:00:29.830
+00:00:30.007 --> 00:00:35.195
 O Pod responde. Só falha o endereço do Service: isso é o kube-proxy.
 
-00:00:29.830 --> 00:00:38.795
+00:00:35.195 --> 00:00:44.080
 2. Olha para o kube-proxy, e lê o log
 
-00:00:38.795 --> 00:00:44.049
+00:00:44.080 --> 00:00:49.268
 O modo é iptable, que não existe. O certo é iptables.
 
-00:00:44.049 --> 00:01:02.173
+00:00:49.268 --> 00:01:07.225
 3. Corrige o ConfigMap, e reinicia os Pods para o lerem
 
-00:01:02.173 --> 00:01:16.760
+00:01:07.225 --> 00:01:21.550
 4. Confirma: o Service responde
+
+00:01:21.550 --> 00:01:27.960
+De volta à tarefa, a tecla C verifica o trabalho: está tudo certo
