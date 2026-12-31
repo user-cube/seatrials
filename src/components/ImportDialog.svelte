@@ -11,7 +11,7 @@
   const text = $derived(file ?? pasted);
   /** The results of the seatrials tool. They add to the progress, and an export of this site replaces it. */
   const lab = $derived(text.trim() ? labText(app.current, text) : null), found = $derived(Object.values(lab ?? {}));
-  const result = $derived(text.trim() && !lab ? importText(app.current, app.bank, text) : null);
+  const result = $derived(text.trim() && !lab ? importText(app.current, app.bank, text, app.openIds) : null);
 
   function go() {
     if (lab) onimport({ progress: addResults(app.saved.progress, lab), run: app.saved.run }, true);
@@ -32,7 +32,7 @@
     {#if lab}
       <p>{!app.current.tasks ? app.t.labimpquiz : found.length ? app.t.labimpsum(found.length, found.filter(isSolved).length) : app.t.labimpnone(app.current.name)}</p>
     {:else if result?.ok}
-      <p><b>{app.t.impnow}:</b> {app.summary(app.progress)}<br><b>{app.t.impnew}:</b> {app.summary(result.saved.progress)}</p><p>{app.t.impwarn}</p>
+      <p><b>{app.t.impnow}:</b> {app.summary(app.progress)}<br><b>{app.t.impnew}:</b> {app.summary(result.saved.progress)}{#if result.saved.path}<br><b>{app.t.pathh}:</b> {app.namesOf(result.saved.path.exams)}{/if}</p><p>{result.saved.path ? app.t.impwarnpath : app.t.impwarn}</p>
     {:else if result}
       <p>{result.from ? app.t.impother(app.exams.find(e => e.id === result.from)?.name ?? '?') : app.t.impbad}</p>
     {/if}

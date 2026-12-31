@@ -23,7 +23,7 @@ test('marks what is solved and keeps what the person marked', () => {
   const progress = addResults({ ...emptyProgress(), steps: { b1: true } }, { a1: result(10), a2: result(4), b1: result(2) });
   expect(progress.steps).toEqual({ a1: true, b1: true });
   expect(exam.tasks!.map(t => pointsOf(progress, t))).toEqual([10, 4, 10, 0, 0]);
-  expect(importText(exam, {}, exportText(exam, { progress, run: null }))).toEqual({ ok: true, saved: { progress, run: null } });
+  expect(importText(exam, {}, exportText(exam, { progress, run: null }), [])).toEqual({ ok: true, saved: { progress, run: null } });
 });
 test('says what to practice next: missing points, then slow ones, then new ones', () => {
   const next = (lab: Parameters<typeof addResults>[1]) => practiceNext(exam, addResults(emptyProgress(), lab)).map(p => `${p.task.id} ${p.why}`);

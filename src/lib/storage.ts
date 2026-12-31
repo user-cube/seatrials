@@ -1,4 +1,4 @@
-// Everything is saved in this browser. Keys: cm.settings, cm.theme, and cm.state.<exam> and cm.run.<exam> for each exam.
+// Everything is saved in this browser. Keys: cm.settings, cm.theme, cm.path, and cm.state.<exam> and cm.run.<exam> for each exam.
 import type { Lang, Progress } from './types';
 
 export function load<T>(key: string): T | null {

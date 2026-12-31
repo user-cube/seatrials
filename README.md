@@ -140,9 +140,10 @@ The tool has its own repository, with other ways to install it: [seatrials-lab](
 
 **Use it your way**
 
+- [Your own path](https://seatrials.ruicoelho.dev/path): choose the certifications you want, or start with the Kubestronaut set, put them in order and mark the ones you passed. You always see which one is next
 - Interface and explanations in English and Portuguese. Questions and tasks are always in English, like the exam
 - Keyboard shortcuts, light and dark themes, and a PDF of the questions with the answers at the end
-- Progress stays in your browser. Export and import it to change device. If you delete it, the site first says what you will lose, and you can undo it
+- Progress stays in your browser. Export and import it to change device, and your path goes with it. If you delete it, the site first says what you will lose, and you can undo it
 
 ## Privacy
 

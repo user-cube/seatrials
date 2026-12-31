@@ -15,7 +15,7 @@ async function check(page: Page) {
 // The pages of each exam, from the list of the site, so a new exam is checked without a change here.
 const exams = (parse(readFileSync('content/index.yaml', 'utf8')) as { id: string }[]).map(({ id }) => id);
 const parts = (id: string) => ['', ...(existsSync(`content/${id}/lab.json`) ? ['-tasks'] : ['-mocks', '-topics']), '-notes', '-reference', '-exam'];
-const groups: Record<string, string[]> = { site: ['', 'kubestronaut', 'map', 'labs', 'news', 'about', '404.html'], ...Object.fromEntries(exams.map(id => [id, parts(id).map(part => id + part)])), topics: ['kcna-notes-storage', 'cka-notes-network-policies'] };
+const groups: Record<string, string[]> = { site: ['', 'path', 'kubestronaut', 'map', 'labs', 'news', 'about', '404.html'], ...Object.fromEntries(exams.map(id => [id, parts(id).map(part => id + part)])), topics: ['kcna-notes-storage', 'cka-notes-network-policies'] };
 
 for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme, () => {
   test.use({ colorScheme });
@@ -71,6 +71,25 @@ for (const colorScheme of ['light', 'dark'] as const) test.describe(colorScheme,
     await page.keyboard.press('Escape');
     await page.goto('/kcna');
     await expect(page.locator('#focus')).toBeVisible();
+    await check(page);
+  });
+  test('a path, while it changes, and the windows before something goes', async ({ page }) => {
+    await page.goto('/path');
+    await page.locator('[data-start=golden]').click();
+    await expect(page.locator('.stops li')).toHaveCount(17);
+    await check(page);
+    await page.locator('#path-pass').click();
+    await page.locator('#path-edit').click();
+    await check(page);
+    await page.locator('[data-remove=ica]').click();
+    await expect(page.locator('#unpath')).toBeVisible();
+    await check(page);
+    await page.locator('#unpath-go').click();
+    await page.locator('#path-clear').click();
+    await check(page);
+    await page.locator('#unpath-go').click();
+    await page.locator('[data-start=own]').click();
+    await page.locator('summary').click();
     await check(page);
   });
   test('the map, with a stopped part', async ({ page }) => {

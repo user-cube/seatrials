@@ -1,6 +1,6 @@
 // The rules of mocks and practice. Nothing here touches the page or the storage.
-import type { Bank, Before, Exam, Progress, Question, Run, Try } from './types';
-import { shuffle } from './util';
+import type { Bank, Before, Exam, ExamEntry, Progress, Question, Run, Try } from './types';
+import { pct, shuffle } from './util';
 
 export const mockNames = (exam: Exam) => Object.keys(exam.text.en.mocks);
 export const isMock = (exam: Exam, kind: string) => Object.hasOwn(exam.text.en.mocks, kind);
@@ -50,6 +50,11 @@ export function withFresh(tries: Try[]): Try[] {
 /** The last score that measures something, or undefined. */
 export const lastNew = (tries: Try[]) => withFresh(tries).filter(isNew).at(-1);
 
+/** The progress in one exam, without its files: the questions answered or the tasks solved, how many of them the exam has, and the share of right answers. */
+export function overview(exam: ExamEntry, { answers, steps, tries }: Progress) {
+  const count = exam.lab ? Object.entries(steps).filter(([id, done]) => done && id !== 'last').length : Object.keys(answers).length;
+  return { count, of: (exam.lab ? exam.tasks : exam.bank) ?? 0, right: pct(Object.values(answers).filter(Boolean).length, count), last: lastNew(tries) };
+}
 
 /** The questions for a mock ("mock1", "mix", "all"), the mistakes ("err"), a domain or a topic. */
 export function pick(exam: Exam, bank: Bank, progress: Progress, kind: string, day: string): string[] {

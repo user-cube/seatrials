@@ -24,6 +24,16 @@
     {/each}
     <path d="M34 154V43h59" stroke="var(--scene-ink)" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 7"/>
     <path d="m85 37 8 6-8 6" stroke="var(--scene-ink)" stroke-width="2"/>
+  {:else if scene === 'path'}
+    <path d="M52 170c40 24 74 10 92-20s44-46 78-26 66 4 84-32" stroke="var(--scene-ink)" stroke-opacity=".5" stroke-width="3" stroke-dasharray="4 8" stroke-linecap="round"/>
+    {#each [[22, 128, '#20cbb0', true], [112, 108, '#429fff', true], [198, 90, '#ffbd2e', false]] as [x, y, colour, done]}
+      <g transform="translate({x} {y})">
+        <rect width="72" height="42" rx="3" fill={colour as string}/>
+        {#each [11, 23, 35, 47, 59] as rib}<path d="M{rib} 4v34" stroke="#0b1d3c" stroke-opacity=".16" stroke-width="3"/>{/each}
+        {#if done}<circle cx="36" cy="21" r="13" fill="#0b1d3c"/><path d="m30 21 5 5 8-9" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>{/if}
+      </g>
+    {/each}
+    <path d="M310 96V34" stroke="var(--scene-ink)" stroke-width="4" stroke-linecap="round"/><path d="M310 36h46l-10 14 10 14h-46z" fill="#ff7064"/>
   {:else if scene === 'map'}
     <path d="M40 49h255v138H40zM104 30v175m64-175v175m64-175v175M22 95h293M22 141h293" stroke="currentColor" stroke-opacity=".1"/>
     <path d="M86 164 195 62l110 102H86Z" stroke="var(--scene-ink)" stroke-width="3" stroke-dasharray="5 7" stroke-linejoin="round"/>

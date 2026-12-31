@@ -3,7 +3,8 @@
   import Helmet from '../components/Helmet.svelte';
   import { app } from '../lib/app.svelte';
   import { examColour } from '../lib/exam-colours';
-  import { lastNew } from '../lib/engine';
+  import { overview } from '../lib/engine';
+  import { nextOn } from '../lib/path';
   import { loadProgress } from '../lib/storage';
   import { REQUIRED } from '../lib/titles';
   import type { ExamEntry } from '../lib/types';
@@ -65,15 +66,13 @@
     document.getElementById(id)?.scrollIntoView();
   }
   const saved = $derived(exams.map(exam => {
-    const progress = loadProgress(exam.id);
-    const count = exam.lab ? Object.entries(progress.steps).filter(([id, done]) => done && id !== 'last').length : Object.keys(progress.answers).length;
-    const last = lastNew(progress.tries), right = Object.values(progress.answers).filter(Boolean).length;
-    return { exam, count, last, right: pct(right, count) };
+    return { exam, ...overview(exam, loadProgress(exam.id)) };
   }).filter(item => !item.exam.soon && item.count > 0));
   // A search looks in every group: who searches for an exam may not know its group.
   const wanted = $derived(query.trim().toLowerCase());
   const visible = $derived(exams.filter(exam => (wanted || REQUIRED.includes(exam.id) === (group === 'kubestronaut')) && (filter === 'all' || (filter === 'hands' ? exam.lab : !exam.lab)) && `${exam.name} ${exam.title}`.toLowerCase().includes(wanted)));
   const entry = $derived(exams.find(exam => exam.id === 'kcna' && !exam.maturity && !exam.soon));
+  const next = $derived(nextOn(app.path));
   const status = (exam: ExamEntry) => exam.soon ? t.soon : exam.maturity === 'alpha' ? t.alpha : exam.maturity === 'beta' ? t.beta : t.ready;
 </script>
 
@@ -110,6 +109,7 @@
         <div class="start-icon" aria-hidden="true">{#if saved.length}↗{:else}<Helmet />{/if}</div>
         <div class="start-copy"><p class="eyebrow">{saved.length ? t.returning : t.start}</p><h2 id="start-heading">{saved.length ? t.returningTitle : t.startTitle}</h2><p>{saved.length ? t.returningp : t.startp}</p>
           {#if saved.length}<div class="saved-list">{#each saved as { exam, count, right, last } (exam.id)}<a href={href(exam.id)}><b>{t.continue} {exam.name} <span aria-hidden="true">↗</span></b><small>{exam.lab ? app.t.labline(count) : app.t.examline(count, right)}{#if last}<br>{app.t.lastmock(pct(last.right, last.of))}{/if}</small></a>{/each}</div>{/if}
+          <a class="text-link own-path" href={href('path')}>{app.path.exams.length ? app.t.npath : app.t.pathbuild}{next ? ` · ${app.t.pathnext}: ${app.namesOf([next])}` : ''}{@render arrow()}</a>
         </div>
         {#if !saved.length && entry}<a class="secondary" href={href(entry.id)}>{t.startCta}{@render arrow()}</a>{/if}
       </section>
@@ -143,6 +143,7 @@
   .intro{display:grid;grid-template-columns:1.08fr 1fr;gap:54px;align-items:center;padding-block:38px 64px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;margin:0 0 14px;color:var(--green)}.intro-copy .eyebrow{display:flex;align-items:center;gap:8px}.eyebrow>span{width:6px;height:6px;border-radius:50%;background:var(--green)}h1{font-size:clamp(42px,4.6vw,65px);letter-spacing:-.055em;line-height:1.08;font-weight:800;margin:0 0 23px;text-wrap:initial}h1 em{font-style:normal;color:var(--green)}.lead{font-size:17px;color:var(--muted);max-width:47ch;margin-bottom:25px}.actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap}.primary,.secondary{display:inline-flex;justify-content:center;align-items:center;gap:16px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;min-height:48px;padding:12px 18px}.primary{background:var(--green);color:var(--ongreen)!important;border:1px solid var(--green)}.primary:hover{filter:brightness(.92)}.text-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:13px;font-weight:700;text-decoration:none}.text-link:hover{text-decoration:underline;text-underline-offset:4px}.arrow{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;flex:none}.assurances{list-style:none;display:flex;gap:22px;padding:0;margin:22px 0 0;font-size:12px;color:var(--muted)}.assurances li{margin:0;display:flex;gap:6px;align-items:center}.assurances span{color:var(--green);font-weight:800}
   .voyage-card{border:1px solid var(--border);background:var(--tint);border-radius:16px;overflow:hidden;position:relative}.voyage-heading{display:flex;align-items:center;gap:13px;padding:24px 25px 0}.compass{border:1px solid var(--border);display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;font-size:28px;color:var(--green)}.voyage-heading h2{font-size:15px;margin:0 0 2px;letter-spacing:-.02em}.voyage-heading p{font-size:12px;color:var(--muted);margin:0}.illustration{padding:0 8px}.illustration svg{display:block;width:100%}.voyage-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 12px;padding:12px 24px 17px}.voyage-foot p{font-size:12px;color:var(--muted);margin:0}.voyage-foot a{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-decoration:none;min-height:32px}.voyage-foot a:hover{text-decoration:underline}
   .content{display:grid;gap:65px;padding-bottom:72px}.start-card{scroll-margin-top:24px;display:flex;gap:23px;align-items:center;border:1px solid var(--border);border-radius:12px;padding:26px 30px;background:var(--surface);box-shadow:0 3px 0 light-dark(#e8ede6,#0b1822)}.start-icon{display:grid;place-items:center;width:54px;height:54px;flex:none;border-radius:12px;background:var(--tint);color:var(--green);font-size:32px}.start-icon :global(svg){width:29px;height:29px}.start-copy{flex:1}.start-copy .eyebrow{font-size:12px;margin-bottom:5px}h2{font-size:29px;letter-spacing:-.035em;line-height:1.2}.start-copy h2{font-size:23px;margin:0 0 5px}.start-copy>p:last-of-type{font-size:13px;max-width:72ch;color:var(--muted);margin:0}.secondary{border:1px solid var(--border);background:var(--surface);white-space:nowrap}.secondary:hover{border-color:var(--green);background:var(--tint)}.saved-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.saved-list a{padding:9px 14px;background:var(--tint);border:1px solid var(--border);border-radius:8px;text-decoration:none}.saved-list a:hover{border-color:var(--green)}.saved-list b{display:block;font-size:14px}.saved-list small{font-size:12px;color:var(--muted)}
+  .own-path{color:var(--green)!important;margin-top:8px}
   #certifications{scroll-margin-top:24px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.section-heading .eyebrow{margin-bottom:9px}.section-heading h2{margin:0 0 9px}.section-heading p:not(.eyebrow){color:var(--muted);font-size:14px;margin:0}.path-link{white-space:nowrap;color:var(--green)!important;font-size:12px}.path-link :global(.helmet){width:19px;height:19px}.catalogue-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--border)}.group-tabs{display:flex;gap:3px;padding:4px;background:var(--tint);border-radius:9px}.group-tabs button{border:0;background:none;min-height:40px;padding:8px 14px;font-size:12px;border-radius:6px;color:var(--muted)}.group-tabs button[aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:0 1px 4px #00000010}.search{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:0 12px;min-height:44px;width:330px}.search svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.7}.search input{background:none;color:var(--text);border:0;min-width:0;width:100%;height:42px;font-size:12px}.search input::placeholder{color:var(--muted)}.search:focus-within{outline:2px solid var(--green);outline-offset:2px}.search input:focus-visible{outline:0}.filter-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px}.filters{display:flex;gap:5px}.filters button{min-height:36px;border:1px solid transparent;background:none;color:var(--muted);border-radius:20px;padding:5px 13px;font-size:12px}.filters button[aria-pressed=true]{border-color:var(--border);background:var(--surface);color:var(--text)}.result-count{font-size:12px;color:var(--muted)}
   .cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .cert-card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .15s,transform .15s}

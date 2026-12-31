@@ -2,7 +2,7 @@ import type { InterfaceText, TEXT } from './text';
 
 export type Lang = keyof typeof TEXT;
 /** The pages of the site itself, outside any exam. */
-export type SitePage = 'exams' | 'kubestronaut' | 'map' | 'labs' | 'news' | 'about';
+export type SitePage = 'exams' | 'path' | 'kubestronaut' | 'map' | 'labs' | 'news' | 'about';
 export type Page = SitePage | 'home' | 'mocks' | 'topics' | 'notes' | 'reference' | 'exam' | 'tasks';
 
 export type Maturity = 'alpha' | 'beta';
@@ -98,6 +98,9 @@ export interface Progress {
   /** exam date as YYYY-MM-DD, or empty */
   date: string;
 }
+
+/** The certifications that a person wants, in their order, and the ones they passed. The ids are the ones of the exams. The names are also the saved format. */
+export interface Path { exams: string[]; passed: string[] }
 
 /** A mock or a practice in progress. All the lists have one item per question. The names are also the saved format. */
 export interface Run {

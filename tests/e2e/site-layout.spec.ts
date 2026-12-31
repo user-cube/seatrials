@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { openSiteMenu } from './site-menu';
 
-const pages = ['', 'kubestronaut', 'map', 'labs', 'news', 'about'];
+const pages = ['', 'path', 'kubestronaut', 'map', 'labs', 'news', 'about'];
 
 test('public pages share their frame, active navigation and preferences', async ({ page }) => {
   for (const [index, address] of pages.entries()) {
@@ -10,9 +10,9 @@ test('public pages share their frame, active navigation and preferences', async 
     await expect(page.locator('header')).toHaveCount(1);
     await expect(page.locator('main')).toHaveCount(1);
     await expect(page.locator('footer')).toHaveCount(1);
-    await expect(page.locator('#nav-main a')).toHaveCount(6);
+    await expect(page.locator('#nav-main a')).toHaveCount(7);
     await expect(page.locator('#nav-main [aria-current=page]')).toHaveAttribute('data-p', address || 'exams');
-    await expect(page.locator('.site-footer nav a')).toHaveCount(7);
+    await expect(page.locator('.site-footer nav a')).toHaveCount(8);
     await expect(page.locator('main h1')).toBeVisible();
     if (index) {
       await expect(page.locator('.site-banner')).toBeVisible();
@@ -94,13 +94,13 @@ test('mobile hamburger opens, closes and every link responds to touch', async ({
         const text = range.getBoundingClientRect();
         return { top: rect.top, left: rect.left, right: rect.right, bottom: rect.bottom, height: rect.height, textLeft: text.left, textRight: text.right };
       }));
-      expect(new Set(boxes.map(box => box.top)).size).toBe(6);
+      expect(new Set(boxes.map(box => box.top)).size).toBe(7);
       for (const box of boxes) {
         expect(box.height).toBeGreaterThanOrEqual(44);
         expect(box.textLeft).toBeGreaterThanOrEqual(box.left);
         expect(box.textRight).toBeLessThanOrEqual(box.right);
       }
-      for (const address of ['kubestronaut', 'map', 'labs', 'news', 'about', 'exams']) {
+      for (const address of ['path', 'kubestronaut', 'map', 'labs', 'news', 'about', 'exams']) {
         await openSiteMenu(page);
         await page.locator(`#nav-main [data-p=${address}]`).tap();
         await expect(page.locator(`#nav-main [data-p=${address}]`)).toHaveAttribute('aria-current', 'page');

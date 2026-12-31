@@ -1,12 +1,13 @@
 // The state of the site and everything that changes it. Components read "app" and call its methods.
 import { nameOf, placeOf, type Place } from './address';
 import * as engine from './engine';
+import { emptyPath, markPassed, nextOn, readPath } from './path';
 import { menuOf, planOf, stageOf } from './plan';
 import { emptyProgress, load, loadProgress, loadSettings, put } from './storage';
 import { TEXT } from './text';
 import type { Target } from './palette';
 import { readRun, type Saved } from './transfer';
-import type { Bank, ByLang, Exam, ExamEntry, Lab, Lang, Notes, Page, Progress, Question, QuestionFile, Reference, Run, Stage, Text } from './types';
+import type { Bank, ByLang, Exam, ExamEntry, Lab, Lang, Notes, Page, Path, Progress, Question, QuestionFile, Reference, Run, Stage, Text } from './types';
 import { isoDay, pct, topicName } from './util';
 
 /** Each page has its own address. The "hash" mode (vite build --mode hash) is for places that only serve index.html. */
@@ -19,11 +20,13 @@ const json = async <T>(path: string): Promise<T> => {
 };
 export const colour = (index: number) => `var(--p${index % COLOURS})`;
 
-export interface Notice { text: string; kind: 'ok' | 'gone' | 'bad'; undo?: Saved; exam?: string }
+export interface Notice { text: string; kind: 'ok' | 'gone' | 'bad'; /** Puts back what there was, and says so. */ undo?: () => string; exam?: string }
 
 class App {
   settings = $state(loadSettings());
   exams = $state.raw<ExamEntry[]>([]);
+  /** The certifications that the person wants. */
+  path = $state.raw<Path>(emptyPath());
   /** What is on screen. "loading" until we know which exam to open, "failed" when its files did not arrive. */
   view = $state<Page | 'loading' | 'failed' | 'quiz' | 'result'>('loading');
 
@@ -60,6 +63,8 @@ class App {
   /** Mock exams are fully in English, like the real one. Practice keeps the chosen language around the English questions. */
   quizText = $derived(this.run?.exam ? this.#texts('en') : this.t);
   ids = $derived(Object.keys(this.bank));
+  /** The exams that have pages here. */
+  openIds = $derived(this.exams.filter(e => !e.soon).map(e => e.id));
   stage = $derived(stageOf(this.progress));
   /** Today, read again whenever a page opens. */
   day = $state(isoDay(new Date()));
@@ -116,13 +121,14 @@ class App {
   #saved() { if (this.notice?.undo) this.notice = null; }
   saveProgress() { this.#saved(); put('cm.state.' + this.current.id, this.progress); }
   saveRun() { this.#saved(); put('cm.run.' + this.current.id, this.run); }
+  savePath(path: Path) { this.#saved(); this.path = path; put('cm.path', path); }
   setLang(lang: Lang) { this.settings.lang = lang; put('cm.settings', this.settings); }
   setDate(date: string) { this.progress.date = date; this.saveProgress(); }
   setStage(stage: Stage) { this.progress.stage = stage; this.saveProgress(); }
   setStudied(topic: string, done: boolean) { this.progress.studied[topic] = done; this.saveProgress(); }
   setStep(step: string, done: boolean) { this.progress.steps[step] = done; this.saveProgress(); }
 
-  // --- Addresses: ./ to choose an exam, /kubestronaut, /map, /labs, /news and /about, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam. Each topic of the notes has one too, such as /kcna-notes-storage. Hands-on exams have /cka-tasks in place of mocks and topics
+  // --- Addresses: ./ to choose an exam, /path, /kubestronaut, /map, /labs, /news and /about, then /kcna, /kcna-mocks, /kcna-topics, /kcna-notes, /kcna-reference and /kcna-exam. Each topic of the notes has one too, such as /kcna-notes-storage. Hands-on exams have /cka-tasks in place of mocks and topics
   /** The address of a page, of the open exam unless you name another, or of one topic of the notes. */
   address(page: Page, exam = this.exam?.id, topic?: string) {
     const name = nameOf({ page, exam, topic });
@@ -142,6 +148,7 @@ class App {
   #visit(address: string) { if (new URL(address, location.href).href !== location.href) history.pushState(null, '', address); this.route(); }
   async start() {
     try { this.exams = await json<ExamEntry[]>('exams/index.json'); } catch { this.#show('failed'); return; }
+    this.path = readPath(load('cm.path'), this.openIds);
     addEventListener(PATHS ? 'popstate' : 'hashchange', () => this.route());
     if (PATHS) document.addEventListener('click', e => this.#follow(e));
     await this.route();
@@ -229,8 +236,8 @@ class App {
   }
 
   // --- Moving and deleting progress
-  get saved(): Saved { return { progress: $state.snapshot(this.progress), run: $state.snapshot(this.run) }; }
-  restore({ progress, run }: Saved) { this.progress = progress; this.run = run; this.saveProgress(); this.saveRun(); }
+  get saved(): Saved { return { progress: $state.snapshot(this.progress), run: $state.snapshot(this.run), path: this.path }; }
+  restore({ progress, run, path }: Saved) { this.progress = progress; this.run = run; this.saveProgress(); this.saveRun(); if (path) this.savePath(path); }
   /** Deletes the progress in the open exam. */
   wipe() { const old = this.saved; this.restore({ progress: emptyProgress(), run: null }); this.tell(this.t.wiped(this.current.name), 'gone', old); }
   /** Makes one mock new again, or all of them, with a way back. */
@@ -245,10 +252,22 @@ class App {
     const all = Object.values(answers); return this.t.impline(all.length, pct(all.filter(Boolean).length, all.length), tries.length);
   }
 
+  // --- The path
+  namesOf(ids: string[]) { return ids.map(id => this.exams.find(e => e.id === id)?.name ?? id).join(', '); }
+  /** Changes the path and says what changed, with a way back. */
+  changePath(path: Path, text: string, kind: Notice['kind'] = 'ok') {
+    const old = this.path;
+    this.savePath(path); this.notice = { text, kind, undo: () => { this.savePath(old); return this.t.pathundone; }, exam: this.exam?.id };
+  }
+  pass(id: string, done: boolean) {
+    const path = markPassed(this.path, id, done), next = nextOn(path);
+    this.changePath(path, done ? this.t.pathpassed(this.namesOf([id]), next ? this.namesOf([next]) : '') : this.t.pathunpassed(this.namesOf([id])));
+  }
+
   // --- Messages
   /** Says what just happened. "undo" is what was saved before, when the person can go back to it. */
-  tell(text: string, kind: Notice['kind'] = 'ok', undo?: Saved) { this.notice = { text, kind, undo, exam: this.exam?.id }; }
-  undo() { const old = this.notice?.undo; if (old) { this.restore(old); this.tell(this.t.undone); } }
+  tell(text: string, kind: Notice['kind'] = 'ok', undo?: Saved) { this.notice = { text, kind, undo: undo && (() => { this.restore(undo); return this.t.undone; }), exam: this.exam?.id }; }
+  undo() { const back = this.notice?.undo; if (back) this.tell(back()); }
 }
 
 export const app = new App();

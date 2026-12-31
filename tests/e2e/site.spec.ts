@@ -552,7 +552,7 @@ test.describe('a slow connection', () => {
 test('the pages outside the exams have their own menu', async ({ page, request }) => {
   await page.goto('/');
   const menu = page.locator('#nav-main a');
-  await expect(page.locator('.site-header nav a')).toHaveText(['Certifications', 'Kubestronaut', 'Map', 'Open labs', 'News', 'About']);
+  await expect(page.locator('.site-header nav a')).toHaveText(['Certifications', 'My path', 'Kubestronaut', 'Map', 'Open labs', 'News', 'About']);
 
   await openSiteMenu(page);
   await page.locator('.site-header nav').getByRole('link', { name: 'Kubestronaut', exact: true }).click();
@@ -569,16 +569,16 @@ test('the pages outside the exams have their own menu', async ({ page, request }
   for (const name of ['How long it lasts', 'How you get it', 'What you get']) await expect(page.getByRole('heading', { name })).toBeVisible();
 
   await openSiteMenu(page);
-  await menu.nth(4).click();
+  await menu.nth(5).click();
   await expect(page).toHaveURL(/\/news$/);
   await expect(page.locator('.log time').first()).toHaveText(/^\d+ \w+ \d{4}$|^\w+ \d+, \d{4}$/);
   await page.getByRole('link', { name: 'The first 13 hands-on tasks' }).click();
   await expect(page).toHaveURL(/\/ckad-tasks$/);
   await page.goBack();
-  await expect(menu).toHaveCount(6);
+  await expect(menu).toHaveCount(7);
 
   await openSiteMenu(page);
-  await menu.nth(5).click();
+  await menu.nth(6).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { name: 'Why I built this' })).toBeVisible();
   await expect(page.locator('.voyage li b')).toHaveText(['KCNA', 'CKA', 'CKAD', 'KCSA', 'CKS', 'CKNE']);
@@ -589,7 +589,7 @@ test('the pages outside the exams have their own menu', async ({ page, request }
   await page.goto('/kcna');
   await expect(menu.first()).toHaveText('Home');
   await page.locator('.counts a').first().click();
-  await expect(menu.nth(1)).toHaveAttribute('aria-current', 'page');
+  await expect(menu.nth(2)).toHaveAttribute('aria-current', 'page');
 });
 
 test('the map follows a path, and shows what a stopped part changes', async ({ page }) => {
