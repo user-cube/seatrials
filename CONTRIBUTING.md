@@ -100,6 +100,8 @@ Rules and prices are in `facts`, `rules` and `checked`, in `content/<exam>/text/
 
 The notes are in `content/<exam>/notes/<topic>.yaml`: a `summary`, the base `concepts` (a `term` and a `text`) and the `exam` points. The quick reference is in `content/<exam>/reference/`: `failures.yaml`, `commands.yaml` and `numbers.yaml`, each with its `sources` and its `items`, except "Easy to mix up" (`conf`), which is in the text files, and the exercises (`labs` in `exam.yaml` and in the text files). Keep it short: one idea per point, in both languages. Choose points from the public curriculum, never from what someone saw in the exam. Every fact must be in the official pages of its topic (`study` in `exam.yaml`) or of its part (`sources`).
 
+If the author of the site has complete notes on another site, put their address in `fullNotes`, in `exam.yaml`. The notes page of that exam then links to them.
+
 ## Add a video of a solution
 
 A program in [seatrials-lab](https://github.com/user-cube/seatrials-lab/tree/main/videos) records the videos. They are in a bucket, at the address `VIDEOS` of `src/config.ts`, because Git would keep every version of them. A task that is in more than one exam has one video, in the folder of the exam that it comes from. Here, `src/videos/<exam>/` has three files for each one, with the name of the task: `.jpg`, `.en.vtt` and `.pt.vtt`. `src/videos/versions.json` has the version of each video, which is part of its name in the bucket. With all of them, the video appears in the solution of that task. Upload the video before you merge. Do not edit the captions here: change them in the tape and record again.

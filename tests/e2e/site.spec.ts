@@ -317,6 +317,7 @@ test('reads the notes of a topic, searches them and practices from them', async 
   await expect(page).toHaveURL(/\/kcna-notes$/);
   await expect(page).toHaveTitle('KCNA: Notes by topic · Sea Trials');
   await expect(page.locator('#notes .note')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'Read the full KCNA notes' })).toHaveAttribute('href', 'https://notes.ruicoelho.dev/kcna/');
   await expect(page.locator('#note-core-concepts')).toBeVisible();
   await expect(page.locator('#notes .forexam')).toBeVisible();
   await expect(page.locator('#notes .point')).toHaveCount(0);

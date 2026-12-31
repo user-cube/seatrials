@@ -5,6 +5,7 @@
 .exam-page-context>span{background:var(--exam-colour);color:#0b1d3c;padding:4px 9px;font-weight:800;border-radius:4px;letter-spacing:.02em}
 .exam-banner h1{font-size:clamp(34px,4.6vw,56px);line-height:1.08;letter-spacing:-.04em;margin-bottom:16px}
 .exam-page-description{font-size:17px;line-height:1.6;color:light-dark(#345577,#cfdfef);max-width:68ch;margin:0}
+.full-notes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:20px 0 0;font-size:15px;color:light-dark(#345577,#cfdfef)}
 .exam-page-symbol{width:116px;height:116px;display:grid;place-items:center;justify-self:end;border:1px solid light-dark(#729dc530,#a7d9ff26);border-radius:24px;background:light-dark(#ffffff38,#8fd3ff08)}
 .exam-page-symbol svg{width:58px;height:58px;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .exam-pages #mocklist{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
