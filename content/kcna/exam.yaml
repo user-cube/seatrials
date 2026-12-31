@@ -5,6 +5,7 @@ questions: 60
 minutes: 90
 pass: 75
 price: 250
+fullNotes: https://notes.ruicoelho.dev/kcna/
 domains:
   - id: F
     name: Kubernetes Fundamentals

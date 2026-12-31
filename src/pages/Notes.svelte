@@ -59,7 +59,9 @@
   }
 </script>
 
-<div id="notes"><Banner title={app.t.notesh} text={app.t.notesp} />
+<div id="notes"><Banner title={app.t.notesh} text={app.t.notesp}>
+    {#if app.current.fullNotes}<p class="full-notes"><a class="btn" href={app.current.fullNotes} target="_blank" rel="noopener">{app.t.notesfull(app.current.name)} ↗</a><span>{app.t.notesfullp}</span></p>{/if}
+  </Banner>
   <div class="wrap sheet reading-sheet">
     <aside id="index">
       <p class="reading-index-title">{app.t.notespick}</p>

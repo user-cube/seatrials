@@ -134,7 +134,7 @@ The tool has its own repository, with other ways to install it: [seatrials-lab](
 **Look up**
 
 - A map of the cluster: follow a Deployment, a Service or a node that fails, step by step
-- Notes for each topic: a short summary, the base concepts and what helps most in the exam
+- Notes for each topic: a short summary, the base concepts and what helps most in the exam. For the KCNA there are also [the full notes](https://notes.ruicoelho.dev/kcna/) of the author
 - A quick reference: what to check when something fails, commands and default values
 - Search in the notes, the reference and the pages with <kbd>⌘K</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd>
 

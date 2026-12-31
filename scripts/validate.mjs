@@ -18,6 +18,7 @@ for (const entry of index) {
   const mocks = Object.keys(exam.text.en.mocks).filter(m => m !== 'mix' && m !== 'all');
   if (exam.domains.reduce((n, d) => n + d.weight, 0) !== 100) fail('domain weights must add up to 100');
   // A hands-on exam in alpha can start with only its topics, and get its tasks and its notes later. What it has is still checked.
+  if ('fullNotes' in exam && !/^https:/.test(exam.fullNotes)) fail('"fullNotes" must be an https address');
   const early = entry.lab && entry.maturity === 'alpha' && (!read(`exams/${entry.id}/lab.json`).tasks.length || !Object.keys(read(`exams/${entry.id}/notes.json`)).length);
   if (entry.lab) {
     // Hands-on exams: the tasks come from lab.json, which the seatrials tool exports. "practice" says which tasks go with each topic.

@@ -45,6 +45,8 @@ export interface Exam {
   domains: Domain[]; labs: string[];
   /** Official pages to study each topic from. */
   study: Record<string, [title: string, url: string][]>;
+  /** The complete notes of the author, on another site. */
+  fullNotes?: string;
   /** Hands-on exams only: the sites that the browser of the real exam can open. */
   docs?: [name: string, url: string][];
   /** The exam has no browser, only the manual pages and the documents of the machine. */
